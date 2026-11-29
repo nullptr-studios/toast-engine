@@ -1,61 +1,63 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classassets_1_1Asset.html" title="Base class for all engine assets." alt="" coords="19,655,127,682"/>
-<area shape="rect" id="Node000001" href="$classassets_1_1Animation.html" title="One clip asset (.tanim)." alt="" coords="211,603,349,630"/>
-<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="140,649,224,629,220,633,143,653"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1AudioBank.html" title=" " alt="" coords="209,655,350,682"/>
-<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="141,666,211,667,207,670,143,671"/>
-<area shape="rect" id="Node000003" href="$classassets_1_1AudioStrings.html" title=" " alt="" coords="203,707,356,734"/>
-<area shape="poly" id="edge4_Node000000_Node000003" title=" " alt="" coords="141,683,224,705,220,708,143,688"/>
+<area shape="rect" id="Node000000" href="$classassets_1_1Asset.html" title="Base class for all engine assets." alt="" coords="19,836,127,864"/>
+<area shape="rect" id="Node000001" href="$classassets_1_1Animation.html" title="One clip asset (.tanim)." alt="" coords="211,707,349,734"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="94,823,135,783,187,745,218,733,215,737,190,749,139,787,99,826"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AudioBank.html" title=" " alt="" coords="209,759,350,786"/>
+<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="116,827,188,797,228,785,224,789,190,802,120,831"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AudioStrings.html" title=" " alt="" coords="203,811,356,838"/>
+<area shape="poly" id="edge4_Node000000_Node000003" title=" " alt="" coords="140,839,205,832,201,836,144,844"/>
 <area shape="rect" id="Node000004" href="$classassets_1_1Curve.html" title=" " alt="" coords="225,291,334,318"/>
-<area shape="poly" id="edge5_Node000000_Node000004" title=" " alt="" coords="73,639,80,575,98,492,112,448,132,405,156,365,187,329,204,317,226,310,223,314,207,322,190,333,161,368,136,407,117,450,103,494,85,576,78,639"/>
+<area shape="poly" id="edge5_Node000000_Node000004" title=" " alt="" coords="76,820,125,550,157,408,172,357,187,329,204,316,227,309,223,313,207,321,191,333,177,359,162,409,130,551,82,821"/>
 <area shape="rect" id="Node000006" href="$classassets_1_1Data.html" title=" " alt="" coords="229,343,331,370"/>
-<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="75,639,85,584,105,515,138,443,160,410,187,381,206,368,230,361,227,365,208,373,190,385,164,414,142,446,110,517,90,585,80,639"/>
+<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="75,820,88,722,112,591,127,525,144,465,164,415,187,381,206,367,230,360,227,364,208,372,191,385,169,418,150,467,132,526,117,592,94,723,80,821"/>
 <area shape="rect" id="Node000022" href="$classassets_1_1DetailTexture.html" title=" " alt="" coords="201,395,359,422"/>
-<area shape="poly" id="edge22_Node000000_Node000022" title=" " alt="" coords="78,639,91,594,112,539,144,482,164,456,187,433,210,421,207,425,190,437,168,459,148,485,117,541,96,596,83,641"/>
-<area shape="rect" id="Node000026" href="$classassets_1_1EnvironmentMap.html" title="Holds no pixels: the environment pass decodes the file from Handle::path() when it switches maps." alt="" coords="189,759,371,786"/>
-<area shape="poly" id="edge23_Node000000_Node000026" title=" " alt="" coords="103,690,144,718,190,743,223,757,218,759,188,748,142,722,105,695"/>
-<area shape="rect" id="Node000027" href="$classassets_1_1Font.html" title=" " alt="" coords="230,811,330,838"/>
-<area shape="poly" id="edge24_Node000000_Node000027" title=" " alt="" coords="91,693,134,746,160,773,190,796,232,814,227,816,187,800,157,777,130,749,92,698"/>
-<area shape="rect" id="Node000028" href="$classassets_1_1LocalizationBase.html" title=" " alt="" coords="189,863,370,890"/>
-<area shape="poly" id="edge25_Node000000_Node000028" title=" " alt="" coords="84,694,103,731,125,772,154,813,190,848,213,861,208,863,187,852,150,816,121,775,98,733,85,699"/>
-<area shape="rect" id="Node000031" href="$classassets_1_1Mesh.html" title=" " alt="" coords="227,915,333,942"/>
-<area shape="poly" id="edge28_Node000000_Node000031" title=" " alt="" coords="80,694,96,741,117,796,148,852,168,878,190,900,208,911,229,920,224,922,205,916,187,904,164,881,144,855,112,798,91,743,80,700"/>
-<area shape="rect" id="Node000023" href="$classassets_1_1Prefab.html" title=" " alt="" coords="223,135,336,162"/>
-<area shape="poly" id="edge29_Node000000_Node000023" title=" " alt="" coords="77,639,126,382,158,247,173,200,187,173,203,161,224,153,221,157,206,165,191,177,178,202,163,249,131,383,82,640"/>
-<area shape="rect" id="Node000032" href="$classassets_1_1Schema.html" title="Asset wrapping a parsed .schema.json." alt="" coords="218,967,342,994"/>
-<area shape="poly" id="edge30_Node000000_Node000032" title=" " alt="" coords="78,695,90,752,110,820,142,891,164,923,190,952,220,970,215,971,187,956,160,927,138,894,105,822,85,753,78,701"/>
-<area shape="rect" id="Node000033" href="$classassets_1_1Script.html" title=" " alt="" coords="226,1019,334,1046"/>
-<area shape="poly" id="edge31_Node000000_Node000033" title=" " alt="" coords="76,695,85,761,103,843,117,887,136,930,161,969,190,1004,207,1015,228,1025,223,1026,204,1020,187,1008,156,972,132,932,112,889,98,845,80,762,75,701"/>
-<area shape="rect" id="Node000034" href="$classassets_1_1Shader.html" title=" " alt="" coords="222,1071,338,1098"/>
-<area shape="poly" id="edge32_Node000000_Node000034" title=" " alt="" coords="74,695,81,770,96,866,111,917,131,968,157,1015,191,1056,205,1067,224,1076,218,1077,202,1071,187,1060,152,1018,126,970,106,919,91,867,75,771,74,701"/>
-<area shape="rect" id="Node000035" href="$classassets_1_1Skeleton.html" title="Bone hierarchy (.tskel) posed by toast::SkeletalNode, plus the skins bound to it." alt="" coords="216,1123,344,1150"/>
-<area shape="poly" id="edge33_Node000000_Node000035" title=" " alt="" coords="78,695,95,790,119,913,151,1031,170,1077,191,1108,218,1127,213,1127,187,1112,165,1080,146,1033,113,915,90,791,78,700"/>
-<area shape="rect" id="Node000036" href="$classassets_1_1Texture.html" title="Asset representing a texture, currently holding raw KTX2 bytes." alt="" coords="220,1175,340,1202"/>
-<area shape="poly" id="edge34_Node000000_Node000036" title=" " alt="" coords="78,695,92,800,115,939,130,1009,148,1073,168,1125,191,1160,204,1171,222,1181,217,1180,202,1175,187,1164,163,1127,143,1075,125,1011,110,940,87,801,77,700"/>
-<area shape="rect" id="Node000037" href="$classassets_1_1UIElement.html" title=" " alt="" coords="210,447,350,474"/>
-<area shape="poly" id="edge35_Node000000_Node000037" title=" " alt="" coords="82,639,98,604,121,562,150,521,187,485,212,473,209,477,190,489,154,524,125,565,103,606,87,641"/>
-<area shape="rect" id="Node000038" href="$classassets_1_1UIImage.html" title=" " alt="" coords="217,499,343,526"/>
-<area shape="poly" id="edge36_Node000000_Node000038" title=" " alt="" coords="89,640,130,588,157,560,187,537,218,524,214,528,190,541,160,564,134,591,94,643"/>
-<area shape="rect" id="Node000039" href="$classassets_1_1UIStyle.html" title=" " alt="" coords="221,551,339,578"/>
-<area shape="poly" id="edge37_Node000000_Node000039" title=" " alt="" coords="102,643,142,615,188,589,222,577,219,581,190,594,144,619,106,646"/>
-<area shape="rect" id="Node000024" href="$classassets_1_1VoxelModel.html" title=" " alt="" coords="207,187,353,214"/>
-<area shape="poly" id="edge38_Node000000_Node000024" title=" " alt="" coords="75,639,90,546,113,422,146,304,165,257,187,225,208,212,205,217,191,229,170,260,151,306,119,424,95,547,81,640"/>
-<area shape="rect" id="Node000025" href="$classassets_1_1VoxelPalette.html" title=" " alt="" coords="204,239,356,266"/>
-<area shape="poly" id="edge39_Node000000_Node000025" title=" " alt="" coords="71,639,75,566,91,470,106,418,126,367,152,319,187,277,207,265,204,269,190,281,157,322,131,369,111,420,96,471,81,567,77,639"/>
+<area shape="poly" id="edge22_Node000000_Node000022" title=" " alt="" coords="71,820,73,744,88,640,102,585,123,530,151,479,187,433,207,421,204,425,191,437,155,482,128,532,107,586,93,641,79,744,76,821"/>
+<area shape="rect" id="Node000026" href="$classassets_1_1EnvironmentMap.html" title="Holds no pixels: the environment pass decodes the file from Handle::path() when it switches maps." alt="" coords="189,863,371,890"/>
+<area shape="poly" id="edge23_Node000000_Node000026" title=" " alt="" coords="141,856,190,863,186,866,143,861"/>
+<area shape="rect" id="Node000027" href="$classassets_1_1Font.html" title=" " alt="" coords="230,915,330,942"/>
+<area shape="poly" id="edge24_Node000000_Node000027" title=" " alt="" coords="116,868,190,899,232,914,227,917,188,904,118,873"/>
+<area shape="rect" id="Node000028" href="$classassets_1_1LocalizationBase.html" title=" " alt="" coords="189,967,370,994"/>
+<area shape="poly" id="edge25_Node000000_Node000028" title=" " alt="" coords="96,873,138,914,190,952,219,965,214,967,187,956,135,918,97,878"/>
+<area shape="rect" id="Node000031" href="$classassets_1_1Mesh.html" title=" " alt="" coords="227,1019,333,1046"/>
+<area shape="poly" id="edge28_Node000000_Node000031" title=" " alt="" coords="87,875,129,940,157,975,190,1004,229,1022,224,1024,187,1008,153,978,125,944,87,880"/>
+<area shape="rect" id="Node000023" href="$classassets_1_1Prefab.html" title=" " alt="" coords="223,447,336,474"/>
+<area shape="poly" id="edge29_Node000000_Node000023" title=" " alt="" coords="72,820,78,752,94,663,109,615,129,568,154,524,187,485,203,473,224,466,221,470,206,478,190,489,159,527,134,570,114,617,100,664,83,753,77,821"/>
+<area shape="rect" id="Node000032" href="$classassets_1_1Schema.html" title="Asset wrapping a parsed .schema.json." alt="" coords="218,1071,342,1098"/>
+<area shape="poly" id="edge30_Node000000_Node000032" title=" " alt="" coords="82,876,99,918,121,966,151,1014,190,1056,220,1073,215,1074,187,1060,147,1018,116,968,94,920,82,881"/>
+<area shape="rect" id="Node000033" href="$classassets_1_1Script.html" title=" " alt="" coords="226,1123,334,1150"/>
+<area shape="poly" id="edge31_Node000000_Node000033" title=" " alt="" coords="79,876,93,928,113,990,145,1054,166,1082,190,1108,207,1119,228,1128,223,1130,205,1124,187,1112,162,1086,141,1056,108,992,88,930,79,882"/>
+<area shape="rect" id="Node000034" href="$classassets_1_1Shader.html" title=" " alt="" coords="222,1175,338,1202"/>
+<area shape="poly" id="edge32_Node000000_Node000034" title=" " alt="" coords="77,876,88,938,106,1014,121,1053,139,1092,162,1128,190,1160,205,1170,224,1179,219,1181,203,1175,187,1164,158,1131,135,1095,116,1055,101,1015,82,939,76,882"/>
+<area shape="rect" id="Node000035" href="$classassets_1_1Skeleton.html" title="Bone hierarchy (.tskel) posed by toast::SkeletalNode, plus the skins bound to it." alt="" coords="216,1227,344,1254"/>
+<area shape="poly" id="edge33_Node000000_Node000035" title=" " alt="" coords="75,877,83,947,100,1036,114,1084,133,1130,159,1174,190,1212,218,1230,213,1231,187,1216,154,1177,129,1133,109,1086,94,1038,78,948,75,882"/>
+<area shape="rect" id="Node000036" href="$classassets_1_1Texture.html" title="Asset representing a texture, currently holding raw KTX2 bytes." alt="" coords="220,1279,340,1306"/>
+<area shape="poly" id="edge34_Node000000_Node000036" title=" " alt="" coords="74,877,79,956,93,1059,107,1114,128,1169,155,1219,191,1264,204,1274,222,1284,217,1285,202,1279,187,1268,151,1222,123,1171,102,1116,88,1060,73,956,73,882"/>
+<area shape="rect" id="Node000037" href="$classassets_1_1UIElement.html" title=" " alt="" coords="210,1331,350,1358"/>
+<area shape="poly" id="edge35_Node000000_Node000037" title=" " alt="" coords="78,877,94,977,117,1108,132,1174,149,1234,169,1283,191,1316,213,1333,207,1333,187,1320,164,1285,144,1236,127,1176,112,1109,88,978,77,882"/>
+<area shape="rect" id="Node000038" href="$classassets_1_1UIImage.html" title=" " alt="" coords="217,1383,343,1410"/>
+<area shape="poly" id="edge36_Node000000_Node000038" title=" " alt="" coords="77,876,91,986,113,1133,128,1208,146,1275,167,1331,191,1368,203,1378,219,1388,213,1387,200,1382,187,1372,162,1333,141,1277,123,1209,108,1134,86,987,77,881"/>
+<area shape="rect" id="Node000039" href="$classassets_1_1UIStyle.html" title=" " alt="" coords="221,603,339,630"/>
+<area shape="poly" id="edge37_Node000000_Node000039" title=" " alt="" coords="80,821,94,780,116,732,147,683,187,641,222,625,219,629,190,645,151,686,121,735,99,782,85,822"/>
+<area shape="rect" id="Node000040" href="$classassets_1_1Video.html" title=" " alt="" coords="226,655,334,682"/>
+<area shape="poly" id="edge38_Node000000_Node000040" title=" " alt="" coords="85,821,125,757,154,722,187,693,227,676,223,680,190,697,157,726,129,760,90,823"/>
+<area shape="rect" id="Node000024" href="$classassets_1_1VoxelModel.html" title=" " alt="" coords="207,499,353,526"/>
+<area shape="poly" id="edge39_Node000000_Node000024" title=" " alt="" coords="74,820,82,761,101,685,116,645,135,606,158,569,187,537,208,525,205,529,190,541,162,573,139,609,121,647,106,687,88,762,79,821"/>
+<area shape="rect" id="Node000025" href="$classassets_1_1VoxelPalette.html" title=" " alt="" coords="204,551,356,578"/>
+<area shape="poly" id="edge40_Node000000_Node000025" title=" " alt="" coords="76,820,88,770,109,708,141,644,162,615,187,589,209,577,206,581,190,593,166,618,145,647,114,710,93,772,82,821"/>
 <area shape="rect" id="Node000007" href="$classassets_1_1Action.html" title="Asset representing one input action loaded from a .taction file." alt="" coords="463,317,575,345"/>
 <area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="345,347,464,335,460,339,348,352"/>
 <area shape="rect" id="Node000008" href="$classassets_1_1AudioBus.html" title=" " alt="" coords="453,369,585,397"/>
 <area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="345,361,455,374,450,377,348,366"/>
 <area shape="rect" id="Node000009" href="$classassets_1_1AudioEvent.html" title=" " alt="" coords="446,421,592,449"/>
-<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="345,372,372,381,396,394,420,406,458,420,454,422,418,411,394,398,370,386,347,377"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="345,372,372,381,396,394,420,406,458,420,454,422,418,411,394,398,370,386,347,376"/>
 <area shape="rect" id="Node000010" href="$classassets_1_1AudioPort.html" title=" " alt="" coords="452,473,586,501"/>
-<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="345,367,373,381,390,401,397,421,405,440,421,458,454,476,449,477,417,463,400,443,392,423,385,404,369,385,346,372"/>
+<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="345,367,373,381,390,401,397,421,405,440,421,458,454,476,449,478,417,463,400,443,392,423,385,404,369,385,347,372"/>
 <area shape="rect" id="Node000011" href="$classassets_1_1AudioSnapshot.html" title=" " alt="" coords="435,525,603,553"/>
 <area shape="poly" id="edge11_Node000006_Node000011" title=" " alt="" coords="345,365,373,381,386,398,394,415,397,448,401,480,408,495,421,511,440,524,435,525,417,514,404,498,396,481,392,448,388,416,382,400,369,385,346,370"/>
 <area shape="rect" id="Node000012" href="$classassets_1_1AudioVca.html" title=" " alt="" coords="453,577,585,605"/>
 <area shape="poly" id="edge12_Node000006_Node000012" title=" " alt="" coords="345,364,373,381,390,405,397,428,397,474,396,497,397,519,405,541,421,563,436,574,455,583,450,585,433,578,417,566,400,543,392,520,391,497,392,474,392,429,385,407,369,385,346,369"/>
 <area shape="rect" id="Node000013" href="$classassets_1_1ColorScheme.html" title=" " alt="" coords="440,629,598,657"/>
-<area shape="poly" id="edge13_Node000006_Node000013" title=" " alt="" coords="345,364,373,381,393,411,401,441,401,471,397,501,393,530,394,558,401,586,421,615,443,631,438,632,417,618,397,589,388,559,388,529,392,500,396,471,396,442,388,414,369,385,346,369"/>
+<area shape="poly" id="edge13_Node000006_Node000013" title=" " alt="" coords="345,364,373,381,393,411,401,441,401,471,397,501,393,530,394,558,401,586,421,615,443,631,438,632,417,618,397,589,388,559,388,529,392,500,396,471,396,442,388,414,369,385,347,369"/>
 <area shape="rect" id="Node000014" href="$classassets_1_1DestructionMaterial.html" title=" " alt="" coords="419,681,619,709"/>
 <area shape="poly" id="edge14_Node000006_Node000014" title=" " alt="" coords="345,363,373,381,396,418,405,455,404,491,397,527,391,562,390,597,398,632,421,667,437,680,432,681,417,670,393,634,384,598,386,561,392,526,398,490,400,455,392,420,369,385,346,369"/>
 <area shape="rect" id="Node000015" href="$classassets_1_1Haptic.html" title="Asset representing a single haptic effect loaded from a .thaptic file." alt="" coords="462,5,576,33"/>
@@ -69,18 +71,18 @@
 <area shape="rect" id="Node000020" href="$classassets_1_1PhysicsMaterial.html" title=" " alt="" coords="432,213,606,241"/>
 <area shape="poly" id="edge20_Node000006_Node000020" title=" " alt="" coords="344,342,369,328,385,310,392,291,400,271,417,252,443,240,439,244,421,256,405,274,397,293,390,312,373,332,348,345"/>
 <area shape="rect" id="Node000021" href="$classassets_1_1PostProcessProfile.html" title=" " alt="" coords="424,265,614,293"/>
-<area shape="poly" id="edge21_Node000006_Node000021" title=" " alt="" coords="344,337,370,327,418,303,459,292,455,295,420,308,372,332,348,341"/>
+<area shape="poly" id="edge21_Node000006_Node000021" title=" " alt="" coords="344,337,370,327,418,303,458,292,455,296,420,308,372,332,348,341"/>
 <area shape="rect" id="Node000019" href="$classassets_1_1MaterialInstance.html" title="Mirrors a parent Material&#39;s parameters, overriding only the values it sets." alt="" coords="667,161,848,189"/>
-<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="596,173,669,174,664,177,599,178"/>
-<area shape="rect" id="Node000029" href="$classassets_1_1ImageLocalization.html" title=" " alt="" coords="424,837,614,865"/>
-<area shape="poly" id="edge26_Node000028_Node000029" title=" " alt="" coords="385,863,426,860,421,862,387,868"/>
-<area shape="rect" id="Node000030" href="$classassets_1_1Localization.html" title=" " alt="" coords="444,889,594,917"/>
-<area shape="poly" id="edge27_Node000028_Node000030" title=" " alt="" coords="385,886,446,894,441,896,386,891"/>
-<area shape="rect" id="Node000005" href="$classassets_1_1ISaveable.html" title="Inherit from this class to allow an asset to be saved." alt="" coords="5,265,141,293"/>
-<area shape="poly" id="edge40_Node000005_Node000004" title=" " alt="" coords="155,287,227,296,223,300,158,292"/>
-<area shape="poly" id="edge41_Node000005_Node000006" title=" " alt="" coords="117,298,190,327,231,341,226,344,188,332,119,302"/>
-<area shape="poly" id="edge42_Node000005_Node000022" title=" " alt="" coords="96,302,139,342,190,380,219,393,214,395,187,384,135,346,97,307"/>
-<area shape="poly" id="edge43_Node000005_Node000023" title=" " alt="" coords="94,252,135,211,187,173,224,159,221,163,190,177,138,215,98,255"/>
-<area shape="poly" id="edge44_Node000005_Node000024" title=" " alt="" coords="115,256,188,225,227,213,224,217,190,230,119,260"/>
-<area shape="poly" id="edge45_Node000005_Node000025" title=" " alt="" coords="154,266,206,260,202,264,158,270"/>
+<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="596,173,669,174,665,177,599,177"/>
+<area shape="rect" id="Node000029" href="$classassets_1_1ImageLocalization.html" title=" " alt="" coords="424,941,614,969"/>
+<area shape="poly" id="edge26_Node000028_Node000029" title=" " alt="" coords="385,967,426,964,421,967,387,972"/>
+<area shape="rect" id="Node000030" href="$classassets_1_1Localization.html" title=" " alt="" coords="444,993,594,1021"/>
+<area shape="poly" id="edge27_Node000028_Node000030" title=" " alt="" coords="385,990,446,998,441,1000,387,995"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1ISaveable.html" title="Inherit from this class to allow an asset to be saved." alt="" coords="5,421,141,449"/>
+<area shape="poly" id="edge41_Node000005_Node000004" title=" " alt="" coords="94,408,135,367,187,329,226,314,223,318,190,333,138,371,98,411"/>
+<area shape="poly" id="edge42_Node000005_Node000006" title=" " alt="" coords="115,412,188,381,230,368,226,372,190,386,119,416"/>
+<area shape="poly" id="edge43_Node000005_Node000022" title=" " alt="" coords="154,423,202,417,198,421,158,426"/>
+<area shape="poly" id="edge44_Node000005_Node000023" title=" " alt="" coords="154,443,225,452,221,455,157,448"/>
+<area shape="poly" id="edge45_Node000005_Node000024" title=" " alt="" coords="117,454,190,483,228,497,224,500,188,488,119,458"/>
+<area shape="poly" id="edge46_Node000005_Node000025" title=" " alt="" coords="96,458,139,498,190,536,219,549,214,551,187,540,135,502,97,463"/>
 </map>

@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Triggers turn a raw input sample into an action value and discrete events." alt="" coords="148,5,311,50"/>
 <area shape="rect" id="Node000002" href="$parse__util_8hpp.html" title="Small helpers shared by the TOML parsing paths of triggers, modifiers and binds." alt="" coords="293,98,406,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="261,48,320,88,315,90,261,53"/>
-<area shape="rect" id="Node000003" href="$value_8hpp.html" title="Value type shared by triggers, modifiers and actionsg." alt="" coords="132,174,218,201"/>
+<area shape="rect" id="Node000003" href="$input_2value_8hpp.html" title="Value type shared by triggers, modifiers and actionsg." alt="" coords="132,174,218,201"/>
 <area shape="poly" id="edge12_Node000001_Node000003" title=" " alt="" coords="224,48,187,160,182,158,220,52"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="5,325,102,353"/>
 <area shape="poly" id="edge15_Node000001_Node000006" title=" " alt="" coords="195,52,154,85,103,131,56,186,36,217,21,250,19,266,21,281,36,312,31,313,16,283,13,266,16,249,32,215,52,183,99,127,150,81,198,48"/>

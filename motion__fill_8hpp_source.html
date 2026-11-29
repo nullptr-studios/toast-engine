@@ -174,31 +174,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('motion__fill_8
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    uint32_t width = 0;</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    uint32_t height = 0;</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    uint32_t ignore_written = 0;</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  };</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="keyword">struct </span>Target {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    std::optional&lt;vma::raii::Image&gt; image;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    std::optional&lt;vk::raii::ImageView&gt; view;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">mutable</span> sync::ImageState state;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  };</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  <span class="keywordtype">void</span> createTarget(Target&amp; target, vk::Format format, std::string_view debug_name) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    uint32_t padding = 0;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  };</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keyword">struct </span>Target {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    std::optional&lt;vma::raii::Image&gt; image;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    std::optional&lt;vk::raii::ImageView&gt; view;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">mutable</span> sync::ImageState state;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  };</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keyword">const</span> VulkanCore* m_core = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  vk::Extent2D m_extent {};</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  ShaderLayout m_shader_layout;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  VulkanPipeline m_pipeline;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  vk::raii::Sampler m_point_sampler = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  std::vector&lt;vk::raii::DescriptorSet&gt; m_descriptor_sets;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  DescriptorCache&lt;std::array&lt;vk::ImageView, 4&gt;&gt; m_bound_views;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  Target m_motion;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  Target m_reactive;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>};</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keywordtype">void</span> createTarget(Target&amp; target, vk::Format format, std::string_view debug_name) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keyword">const</span> VulkanCore* m_core = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  vk::Extent2D m_extent {};</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  ShaderLayout m_shader_layout;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  VulkanPipeline m_pipeline;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  vk::raii::Sampler m_point_sampler = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  std::vector&lt;vk::raii::DescriptorSet&gt; m_descriptor_sets;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  DescriptorCache&lt;std::array&lt;vk::ImageView, 4&gt;&gt; m_bound_views;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  Target m_motion;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  Target m_reactive;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>};</div>
 </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>}</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>}</div>
 <div class="ttc" id="aclassrenderer_1_1MotionFill_html_a81811a7d09d5e786b7f1abf76dc83f58"><div class="ttname"><a href="classrenderer_1_1MotionFill.html#a81811a7d09d5e786b7f1abf76dc83f58">renderer::MotionFill::motionView</a></div><div class="ttdeci">auto motionView() const -&gt; vk::ImageView</div><div class="ttdoc">RGBA16F xy current minus previous uv, z reactive, w 1 when the scene wrote it.</div><div class="ttdef"><b>Definition</b> motion_fill.hpp:35</div></div>
 <div class="ttc" id="aclassrenderer_1_1MotionFill_html_ac14fb2f2cde8fd5e04ae12f61964bb6e"><div class="ttname"><a href="classrenderer_1_1MotionFill.html#ac14fb2f2cde8fd5e04ae12f61964bb6e">renderer::MotionFill::record</a></div><div class="ttdeci">auto record(vk::CommandBuffer cmd, uint32_t frame_index, const glm::mat4 &amp;reprojection, bool ignore_written) -&gt; bool</div><div class="ttdoc">False when not ready and nothing was recorded.</div><div class="ttdef"><b>Definition</b> motion_fill.cpp:95</div></div>
 <div class="ttc" id="aclassrenderer_1_1MotionFill_html_ac84e37c06567b865fccc1f907b2a9ae6"><div class="ttname"><a href="classrenderer_1_1MotionFill.html#ac84e37c06567b865fccc1f907b2a9ae6">renderer::MotionFill::reactiveView</a></div><div class="ttdeci">auto reactiveView() const -&gt; vk::ImageView</div><div class="ttdoc">R8 reactive in [0,1].</div><div class="ttdef"><b>Definition</b> motion_fill.hpp:41</div></div>

@@ -118,56 +118,45 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('renderer__sett
   <div class="headertitle"><div class="title">renderer_settings.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;optional&gt;</code><br />
+<div class="textblock"><code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
 <code>#include &lt;<a class="el" href="export_8hpp_source.html">toast/export.hpp</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="settings_8hpp_source.html">toast/settings/settings.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="params_2value_8hpp_source.html">toast/params/value.hpp</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for renderer_settings.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="renderer__settings_8hpp__incl.png" border="0" usemap="#aengine_2src_2toast_2renderer_2settings_2renderer__settings_8hpp" loading="lazy" alt=""/></div>
 <map name="aengine_2src_2toast_2renderer_2settings_2renderer__settings_8hpp" id="aengine_2src_2toast_2renderer_2settings_2renderer__settings_8hpp">
-<area shape="rect" title=" " alt="" coords="126,5,349,50"/>
-<area shape="rect" title=" " alt="" coords="5,174,80,201"/>
-<area shape="poly" title=" " alt="" coords="211,53,72,166,68,162,210,48"/>
-<area shape="rect" title=" " alt="" coords="104,174,200,201"/>
-<area shape="poly" title=" " alt="" coords="228,49,168,161,164,158,223,52"/>
-<area shape="rect" href="export_8hpp.html" title=" " alt="" coords="224,174,352,201"/>
-<area shape="poly" title=" " alt="" coords="246,48,282,159,276,159,242,52"/>
-<area shape="rect" href="settings_8hpp.html" title=" " alt="" coords="568,98,762,126"/>
-<area shape="poly" title=" " alt="" coords="349,48,583,93,579,96,349,53"/>
-<area shape="poly" title=" " alt="" coords="565,120,355,141,227,156,95,176,94,171,226,151,354,135,570,118"/>
-<area shape="poly" title=" " alt="" coords="565,125,407,147,216,176,215,171,406,142,570,123"/>
-<area shape="poly" title=" " alt="" coords="595,127,368,173,367,168,600,125"/>
-<area shape="rect" title=" " alt="" coords="554,174,609,201"/>
-<area shape="poly" title=" " alt="" coords="653,125,609,166,606,161,648,127"/>
-<area shape="rect" title=" " alt="" coords="632,174,698,201"/>
-<area shape="poly" title=" " alt="" coords="667,124,667,160,663,156,663,128"/>
-<area shape="rect" title=" " alt="" coords="722,174,784,201"/>
-<area shape="poly" title=" " alt="" coords="682,124,729,164,723,163,680,129"/>
-<area shape="rect" title=" " alt="" coords="808,174,898,201"/>
-<area shape="poly" title=" " alt="" coords="699,124,808,168,803,168,698,129"/>
-<area shape="rect" title=" " alt="" coords="922,174,1008,201"/>
-<area shape="poly" title=" " alt="" coords="719,124,909,172,904,172,719,129"/>
-<area shape="rect" title=" " alt="" coords="1000,249,1064,277"/>
-<area shape="poly" title=" " alt="" coords="763,114,837,121,913,132,979,148,1004,159,1022,172,1031,186,1037,202,1038,236,1034,232,1031,203,1026,188,1018,176,1001,163,977,153,912,137,837,126,763,120"/>
-<area shape="rect" title=" " alt="" coords="1280,174,1338,201"/>
-<area shape="poly" title=" " alt="" coords="763,114,989,132,1125,148,1267,174,1262,173,1125,153,988,137,763,120"/>
-<area shape="rect" href="lock__profiling_8hpp.html" title=" " alt="" coords="1082,174,1256,201"/>
-<area shape="poly" title=" " alt="" coords="756,124,1070,171,1065,172,756,129"/>
-<area shape="rect" title=" " alt="" coords="1362,174,1486,201"/>
-<area shape="poly" title=" " alt="" coords="762,117,1023,137,1350,173,1344,174,1022,142,762,122"/>
-<area shape="rect" title=" " alt="" coords="376,174,443,201"/>
-<area shape="poly" title=" " alt="" coords="622,126,458,175,457,170,617,127"/>
-<area shape="rect" title=" " alt="" coords="467,174,530,201"/>
-<area shape="poly" title=" " alt="" coords="638,125,543,170,541,165,633,127"/>
-<area shape="poly" title=" " alt="" coords="1147,201,1070,244,1069,239,1142,203"/>
-<area shape="rect" title=" " alt="" coords="1276,249,1417,277"/>
-<area shape="poly" title=" " alt="" coords="1201,199,1304,243,1298,243,1200,204"/>
-<area shape="rect" title=" " alt="" coords="1441,249,1556,277"/>
-<area shape="poly" title=" " alt="" coords="1229,199,1429,246,1423,246,1228,205"/>
-<area shape="rect" title=" " alt="" coords="1087,249,1251,277"/>
-<area shape="poly" title=" " alt="" coords="1171,200,1171,235,1167,232,1167,204"/>
+<area shape="rect" title=" " alt="" coords="248,5,471,50"/>
+<area shape="rect" title=" " alt="" coords="5,174,71,201"/>
+<area shape="poly" title=" " alt="" coords="317,53,79,169,77,164,314,48"/>
+<area shape="rect" title=" " alt="" coords="94,174,168,201"/>
+<area shape="poly" title=" " alt="" coords="330,52,164,167,161,162,326,49"/>
+<area shape="rect" title=" " alt="" coords="471,98,568,126"/>
+<area shape="poly" title=" " alt="" coords="402,48,483,90,478,91,401,53"/>
+<area shape="rect" href="export_8hpp.html" title=" " alt="" coords="591,98,720,126"/>
+<area shape="poly" title=" " alt="" coords="438,48,596,93,591,94,438,53"/>
+<area shape="rect" href="params_2value_8hpp.html" title="Storage types of parameters and the mapping from C++." alt="" coords="272,98,447,126"/>
+<area shape="poly" title=" " alt="" coords="361,48,362,84,357,81,358,53"/>
+<area shape="poly" title=" " alt="" coords="294,129,86,175,85,170,293,124"/>
+<area shape="poly" title=" " alt="" coords="321,126,184,172,183,167,316,126"/>
+<area shape="rect" title=" " alt="" coords="370,174,439,201"/>
+<area shape="poly" title=" " alt="" coords="369,124,391,161,386,159,366,129"/>
+<area shape="rect" title=" " alt="" coords="464,174,567,201"/>
+<area shape="poly" title=" " alt="" coords="388,124,476,167,471,167,387,129"/>
+<area shape="rect" title=" " alt="" coords="590,174,763,201"/>
+<area shape="poly" title=" " alt="" coords="417,124,607,169,602,170,416,129"/>
+<area shape="rect" title=" " alt="" coords="788,174,846,201"/>
+<area shape="poly" title=" " alt="" coords="447,122,617,145,775,173,770,173,616,150,447,127"/>
+<area shape="rect" title=" " alt="" coords="870,174,961,201"/>
+<area shape="poly" title=" " alt="" coords="447,121,460,123,656,144,743,154,857,173,851,173,743,159,656,149,459,128,447,127"/>
+<area shape="rect" title=" " alt="" coords="986,174,1045,201"/>
+<area shape="poly" title=" " alt="" coords="448,122,460,123,602,135,714,140,827,149,973,174,967,174,826,154,714,146,601,140,459,128,448,127"/>
+<area shape="rect" title=" " alt="" coords="192,174,260,201"/>
+<area shape="poly" title=" " alt="" coords="338,126,264,169,261,164,333,127"/>
+<area shape="rect" title=" " alt="" coords="284,174,346,201"/>
+<area shape="poly" title=" " alt="" coords="354,125,333,162,329,158,349,128"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -200,18 +189,20 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a4e7d10c862c3e2577571d28ce4319905" id="r_a4e7d10c862c3e2577571d28ce4319905"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacerenderer.html#a4e7d10c862c3e2577571d28ce4319905">renderer::registerRendererStartupSettings</a> ()</td></tr>
+<tr class="memitem:a4e7d10c862c3e2577571d28ce4319905" id="r_a4e7d10c862c3e2577571d28ce4319905"><td class="memItemLeft"><a id="a4e7d10c862c3e2577571d28ce4319905" name="a4e7d10c862c3e2577571d28ce4319905"></a>
+void&#160;</td><td class="memItemRight"><b>renderer::registerRendererStartupSettings</b> ()</td></tr>
 <tr class="memitem:a9edc6f6486f8dbb9b1ed51ddb3c8e925" id="r_a9edc6f6486f8dbb9b1ed51ddb3c8e925"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacerenderer.html#a9edc6f6486f8dbb9b1ed51ddb3c8e925">renderer::registerRendererSettings</a> (<a class="el" href="classrenderer_1_1VulkanRenderer.html">VulkanRenderer</a> &amp;renderer)</td></tr>
-<tr class="memitem:a33a2b4ce281eab29737825137684d052" id="r_a33a2b4ce281eab29737825137684d052"><td class="memItemLeft"><a id="a33a2b4ce281eab29737825137684d052" name="a33a2b4ce281eab29737825137684d052"></a>
-auto&#160;</td><td class="memItemRight"><b>renderer::presetDrivenValue</b> (std::string_view key) -&gt; std::optional&lt; toast::settings::Value &gt;</td></tr>
-<tr class="memdesc:a33a2b4ce281eab29737825137684d052"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nothing under Custom or for a setting no tier drives. <br /></td></tr>
+<tr class="memitem:aa6a4ff471e5915947c731738657e4b0a" id="r_aa6a4ff471e5915947c731738657e4b0a"><td class="memItemLeft"><a id="aa6a4ff471e5915947c731738657e4b0a" name="aa6a4ff471e5915947c731738657e4b0a"></a>
+auto&#160;</td><td class="memItemRight"><b>renderer::presetDrivenValue</b> (std::string_view key) -&gt; std::optional&lt; toast::params::Value &gt;</td></tr>
+<tr class="memitem:a795cb79350abb0d15dbcc71d8b3c1481" id="r_a795cb79350abb0d15dbcc71d8b3c1481"><td class="memItemLeft"><a id="a795cb79350abb0d15dbcc71d8b3c1481" name="a795cb79350abb0d15dbcc71d8b3c1481"></a>
+void&#160;</td><td class="memItemRight"><b>renderer::testSetPreset</b> (uint32_t preset)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ac55069aefc3e79304cb08184ca9983b5" id="r_ac55069aefc3e79304cb08184ca9983b5"><td class="memItemLeft"><a id="ac55069aefc3e79304cb08184ca9983b5" name="ac55069aefc3e79304cb08184ca9983b5"></a>
 constexpr std::string_view&#160;</td><td class="memItemRight"><b>renderer::k_hdr_output</b> = &quot;renderer.display.hdr&quot;</td></tr>
 <tr class="memitem:a833def4e32bf9be3dec12e5396d16463" id="r_a833def4e32bf9be3dec12e5396d16463"><td class="memItemLeft"><a id="a833def4e32bf9be3dec12e5396d16463" name="a833def4e32bf9be3dec12e5396d16463"></a>
-constexpr std::string_view&#160;</td><td class="memItemRight"><b>renderer::k_debug_overlay_in_game</b> = &quot;renderer.debug.overlay_in_game&quot;</td></tr>
+constexpr std::string_view&#160;</td><td class="memItemRight"><b>renderer::k_debug_overlay_in_game</b> = &quot;renderer.display.debug_overlay&quot;</td></tr>
 <tr class="memdesc:a833def4e32bf9be3dec12e5396d16463"><td class="mdescLeft">&#160;</td><td class="mdescRight">F3 in game view flips it. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>

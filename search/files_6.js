@@ -16,5 +16,6 @@ var searchData=
   ['gpu_5ftimer_2ecpp_13',['gpu_timer.cpp',['../gpu__timer_8cpp.html',1,'']]],
   ['gpu_5ftimer_2ehpp_14',['gpu_timer.hpp',['../gpu__timer_8hpp.html',1,'']]],
   ['gpu_5ftypes_2ehpp_15',['gpu_types.hpp',['../gpu__types_8hpp.html',1,'']]],
-  ['grid_5fpass_2ehpp_16',['grid_pass.hpp',['../grid__pass_8hpp.html',1,'']]]
+  ['grid_5fpass_2ehpp_16',['grid_pass.hpp',['../grid__pass_8hpp.html',1,'']]],
+  ['group_2ehpp_17',['group.hpp',['../group_8hpp.html',1,'']]]
 ];

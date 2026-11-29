@@ -680,6 +680,8 @@ auto&#160;</td><td class="memItemRight"><b>materialUsesCutout</b> (<a class="el"
 auto&#160;</td><td class="memItemRight"><b>getReflectionProbePassMutable</b> () const noexcept -&gt; <a class="el" href="classrenderer_1_1ReflectionProbePass.html">ReflectionProbePass</a> *</td></tr>
 <tr class="memitem:a6048fa38f29d5e95d11c1c63ec68592b" id="r_a6048fa38f29d5e95d11c1c63ec68592b"><td class="memItemLeft"><a id="a6048fa38f29d5e95d11c1c63ec68592b" name="a6048fa38f29d5e95d11c1c63ec68592b"></a>
 void&#160;</td><td class="memItemRight"><b>setActiveCamera</b> (<a class="el" href="classtoast_1_1Camera.html">toast::Camera</a> *camera)</td></tr>
+<tr class="memitem:a66f02da1269586e88c8c1748d6958c81" id="r_a66f02da1269586e88c8c1748d6958c81"><td class="memItemLeft"><a id="a66f02da1269586e88c8c1748d6958c81" name="a66f02da1269586e88c8c1748d6958c81"></a>
+void&#160;</td><td class="memItemRight"><b>setCameraOverride</b> (<a class="el" href="classtoast_1_1Camera.html">toast::Camera</a> *camera)</td></tr>
 <tr class="memitem:a53c7215a7977a512bfd20d07ac90c054" id="r_a53c7215a7977a512bfd20d07ac90c054"><td class="memItemLeft"><a id="a53c7215a7977a512bfd20d07ac90c054" name="a53c7215a7977a512bfd20d07ac90c054"></a>
 void&#160;</td><td class="memItemRight"><b>forgetCamera</b> (const <a class="el" href="classtoast_1_1Camera.html">toast::Camera</a> *camera)</td></tr>
 <tr class="memitem:aaa29927b09c177220619e0ebd51dd159" id="r_aaa29927b09c177220619e0ebd51dd159"><td class="memItemLeft"><a id="aaa29927b09c177220619e0ebd51dd159" name="aaa29927b09c177220619e0ebd51dd159"></a>
@@ -693,6 +695,13 @@ void&#160;</td><td class="memItemRight"><b>setOutlinedNodes</b> (std::vector&lt;
 <tr class="memdesc:aa7a325bc384592da55da7a6b62ba0965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Node rids whose meshes and voxels get the selection outline. <br /></td></tr>
 <tr class="memitem:a5a46e434d7d11074125c6e1102c38285" id="r_a5a46e434d7d11074125c6e1102c38285"><td class="memItemLeft"><a id="a5a46e434d7d11074125c6e1102c38285" name="a5a46e434d7d11074125c6e1102c38285"></a>
 auto&#160;</td><td class="memItemRight"><b>isNodeOutlined</b> (uint64_t node_rid) const -&gt; bool</td></tr>
+<tr class="memitem:ad4242b49e702897c660bdb6efba7a42e" id="r_ad4242b49e702897c660bdb6efba7a42e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad4242b49e702897c660bdb6efba7a42e">flushSubmissions</a> ()</td></tr>
+<tr class="memitem:a59f8f16ff2a7765a6fb16f6af3256e62" id="r_a59f8f16ff2a7765a6fb16f6af3256e62"><td class="memItemLeft"><a id="a59f8f16ff2a7765a6fb16f6af3256e62" name="a59f8f16ff2a7765a6fb16f6af3256e62"></a>
+void&#160;</td><td class="memItemRight"><b>waitGpuIdle</b> ()</td></tr>
+<tr class="memdesc:a59f8f16ff2a7765a6fb16f6af3256e62"><td class="mdescLeft">&#160;</td><td class="mdescRight">flushSubmissions then a device wait, for code about to free what recorded frames reference <br /></td></tr>
+<tr class="memitem:a1aba08c8d1187ef5804e6edb56103a2b" id="r_a1aba08c8d1187ef5804e6edb56103a2b"><td class="memItemLeft"><a id="a1aba08c8d1187ef5804e6edb56103a2b" name="a1aba08c8d1187ef5804e6edb56103a2b"></a>
+auto&#160;</td><td class="memItemRight"><b>pipelinesSettled</b> () const noexcept -&gt; bool</td></tr>
+<tr class="memdesc:a1aba08c8d1187ef5804e6edb56103a2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">True once a frame was drawn without building any pipeline, the game window stays hidden until then. <br /></td></tr>
 <tr class="memitem:acbf2bff132777ae1e214fe9f29729ef4" id="r_acbf2bff132777ae1e214fe9f29729ef4"><td class="memItemLeft"><a id="acbf2bff132777ae1e214fe9f29729ef4" name="acbf2bff132777ae1e214fe9f29729ef4"></a>
 void&#160;</td><td class="memItemRight"><b>setDebugDrawEnabled</b> (bool enabled) noexcept</td></tr>
 <tr class="memitem:a2092fc1560fed853d62e90b3ed1ee66c" id="r_a2092fc1560fed853d62e90b3ed1ee66c"><td class="memItemLeft"><a id="a2092fc1560fed853d62e90b3ed1ee66c" name="a2092fc1560fed853d62e90b3ed1ee66c"></a>
@@ -718,9 +727,9 @@ void&#160;</td><td class="memItemRight"><b>setTaaEnabled</b> (bool enabled) noex
 <tr class="memitem:a0a75f59acf3ca163763a5654c7f5db5c" id="r_a0a75f59acf3ca163763a5654c7f5db5c"><td class="memItemLeft"><a id="a0a75f59acf3ca163763a5654c7f5db5c" name="a0a75f59acf3ca163763a5654c7f5db5c"></a>
 void&#160;</td><td class="memItemRight"><b>setRenderScale</b> (float scale)</td></tr>
 <tr class="memdesc:a0a75f59acf3ca163763a5654c7f5db5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recreates every target. <br /></td></tr>
-<tr class="memitem:ac84c5668ac2d80f1b8cc0d5656567218" id="r_ac84c5668ac2d80f1b8cc0d5656567218"><td class="memItemLeft"><a id="ac84c5668ac2d80f1b8cc0d5656567218" name="ac84c5668ac2d80f1b8cc0d5656567218"></a>
-void&#160;</td><td class="memItemRight"><b>requestSettingValue</b> (std::string key, toast::settings::Value value)</td></tr>
-<tr class="memdesc:ac84c5668ac2d80f1b8cc0d5656567218"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread safe and applied at the next tick. <br /></td></tr>
+<tr class="memitem:a5d13e863f58b51925175fb21fa7628f5" id="r_a5d13e863f58b51925175fb21fa7628f5"><td class="memItemLeft"><a id="a5d13e863f58b51925175fb21fa7628f5" name="a5d13e863f58b51925175fb21fa7628f5"></a>
+void&#160;</td><td class="memItemRight"><b>requestSettingValue</b> (std::string path, toast::params::Value value)</td></tr>
+<tr class="memdesc:a5d13e863f58b51925175fb21fa7628f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread safe and applied at the next tick. <br /></td></tr>
 <tr class="memitem:ac3c74d11d1402b0a4f72343f54f69d0d" id="r_ac3c74d11d1402b0a4f72343f54f69d0d"><td class="memItemLeft"><a id="ac3c74d11d1402b0a4f72343f54f69d0d" name="ac3c74d11d1402b0a4f72343f54f69d0d"></a>
 auto&#160;</td><td class="memItemRight"><b>renderScale</b> () const noexcept -&gt; float</td></tr>
 <tr class="memitem:a63a1374c85b273a54f8a2ba93b1805c5" id="r_a63a1374c85b273a54f8a2ba93b1805c5"><td class="memItemLeft"><a id="a63a1374c85b273a54f8a2ba93b1805c5" name="a63a1374c85b273a54f8a2ba93b1805c5"></a>
@@ -786,6 +795,34 @@ static constexpr uint32_t&#160;</td><td class="memItemRight"><b>k_volumetric_qua
 static VulkanRenderer *&#160;</td><td class="memItemRight"><b>instance</b> = nullptr</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ad4242b49e702897c660bdb6efba7a42e" name="ad4242b49e702897c660bdb6efba7a42e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4242b49e702897c660bdb6efba7a42e">&#9670;&#160;</a></span>flushSubmissions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void renderer::VulkanRenderer::flushSubmissions </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Returns once every frame handed to the submit thread reached the queue and was presented </p><dl class="section note"><dt>Note</dt><dd>Never while holding graphicsSubmitMutex, the submit thread takes it </dd></dl>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph.png" border="0" usemap="#aclassrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph" id="aclassrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph">
+<area shape="rect" title=" " alt="" coords="240,5,426,50"/>
+<area shape="rect" href="classrenderer_1_1VulkanRenderer.html#a59f8f16ff2a7765a6fb16f6af3256e62" title="flushSubmissions then a device wait, for code about to free what recorded frames reference" alt="" coords="5,5,192,50"/>
+<area shape="poly" title=" " alt="" coords="222,28,192,30,192,25,227,27"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a7d823d3d74dae4e9167e5c7631df4205" name="a7d823d3d74dae4e9167e5c7631df4205"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7d823d3d74dae4e9167e5c7631df4205">&#9670;&#160;</a></span>getEnvironmentPassMutable()</h2>
 

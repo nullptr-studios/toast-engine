@@ -3,6 +3,7 @@ var dir_86f88daaaf08922b03db05b762deb37a =
     [ "animation.hpp", "animation_8hpp.html", "animation_8hpp" ],
     [ "asset_field_access.hpp", "asset__field__access_8hpp.html", "asset__field__access_8hpp" ],
     [ "asset_manager.hpp", "asset__manager_8hpp.html", "asset__manager_8hpp" ],
+    [ "asset_params.hpp", "asset__params_8hpp.html", "asset__params_8hpp" ],
     [ "asset_registry.hpp", "asset__registry_8hpp_source.html", null ],
     [ "assets.hpp", "assets_2assets_8hpp.html", "assets_2assets_8hpp" ],
     [ "binary_io.hpp", "binary__io_8hpp.html", "binary__io_8hpp" ],
@@ -25,5 +26,6 @@ var dir_86f88daaaf08922b03db05b762deb37a =
     [ "shader.hpp", "shader_8hpp.html", "shader_8hpp" ],
     [ "skeleton.hpp", "skeleton_8hpp.html", "skeleton_8hpp" ],
     [ "texture.hpp", "texture_8hpp.html", "texture_8hpp" ],
-    [ "types.hpp", "types_8hpp.html", null ]
+    [ "types.hpp", "types_8hpp.html", null ],
+    [ "video.hpp", "video_8hpp.html", "video_8hpp" ]
 ];

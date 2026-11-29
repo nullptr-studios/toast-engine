@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fracture_8hpp_
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;numbers&gt;</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;span&gt;</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;<a class="code" href="palette_8hpp.html">toast/voxel/palette.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;<a class="code" href="voxel_2palette_8hpp.html">toast/voxel/palette.hpp</a>&gt;</span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;<a class="code" href="voxel__constants_8hpp.html">toast/voxel/voxel_constants.hpp</a>&gt;</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;<a class="code" href="voxel__volume_8hpp.html">toast/voxel/voxel_volume.hpp</a>&gt;</span></div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &lt;tracy/Tracy.hpp&gt;</span></div>
@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fracture_8hpp_
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> distance_squared = glm::dot(offset, offset);</div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordflow">if</span> (distance_squared &lt;= best) {</div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>      best = distance_squared;</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>      out = materials.materials[<a class="code hl_function" href="palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a>(palette, materials, index)];</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>      out = materials.materials[<a class="code hl_function" href="voxel_2palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a>(palette, materials, index)];</div>
 <div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    }</div>
 <div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>  });</div>
 <div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>  <span class="keywordflow">return</span> out;</div>
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fracture_8hpp_
 <div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>  forEachSolidVoxel(volume, low, high, [&amp;](glm::ivec3 voxel, glm::vec3 center, uint8_t index) {</div>
 <div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keyword">const</span> glm::vec3 offset = center - request.point;</div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> distance = glm::length(offset);</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keyword">const</span> voxel::PhysicalMaterial&amp; material = materials.materials[<a class="code hl_function" href="palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a>(palette, materials, index)];</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keyword">const</span> voxel::PhysicalMaterial&amp; material = materials.materials[<a class="code hl_function" href="voxel_2palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a>(palette, materials, index)];</div>
 <div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <a class="code hl_struct" href="structphysics_1_1FractureCandidate.html">FractureCandidate</a> candidate {</div>
 <div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>      .distance = distance,</div>
 <div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>      .cost = voxelBreakEnergy(material),</div>
@@ -714,7 +714,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fracture_8hpp_
 <div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>    <span class="keywordflow">if</span> (index == voxel::k_empty_palette_index) {</div>
 <div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>      <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>    }</div>
-<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>    <span class="keywordflow">return</span> &amp;materials.materials[<a class="code hl_function" href="palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a>(palette, materials, index)];</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>    <span class="keywordflow">return</span> &amp;materials.materials[<a class="code hl_function" href="voxel_2palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a>(palette, materials, index)];</div>
 <div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>  };</div>
 <div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span> </div>
 <div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>  <span class="keyword">const</span> std::array&lt;glm::ivec3, k_unglue_neighbor_count&gt; k_faces {</div>
@@ -831,8 +831,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fracture_8hpp_
 <div class="ttc" id="afracture__profile_8hpp_html"><div class="ttname"><a href="fracture__profile_8hpp.html">fracture_profile.hpp</a></div><div class="ttdoc">How a material breaks: how the energy of a hit is spent and how coarse its cracks are.</div></div>
 <div class="ttc" id="afracture__random_8hpp_html"><div class="ttname"><a href="fracture__random_8hpp.html">fracture_random.hpp</a></div><div class="ttdoc">Deterministic randomness for destruction.</div></div>
 <div class="ttc" id="ahardness_8hpp_html"><div class="ttname"><a href="hardness_8hpp.html">hardness.hpp</a></div><div class="ttdoc">Tiers of how hard a material is to break.</div></div>
-<div class="ttc" id="apalette_8hpp_html"><div class="ttname"><a href="palette_8hpp.html">palette.hpp</a></div></div>
-<div class="ttc" id="apalette_8hpp_html_a7aa5050da71e23fb06c2e4ce736c7618"><div class="ttname"><a href="palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a></div><div class="ttdeci">auto resolveMaterialIndex(const Palette &amp;palette, const MaterialLibrary &amp;library, uint8_t palette_index) noexcept -&gt; uint32_t</div><div class="ttdoc">The library must not be empty.</div><div class="ttdef"><b>Definition</b> palette.hpp:187</div></div>
 <div class="ttc" id="aphysics__settings_8hpp_html"><div class="ttname"><a href="physics__settings_8hpp.html">physics_settings.hpp</a></div></div>
 <div class="ttc" id="astructphysics_1_1Crater_html"><div class="ttname"><a href="structphysics_1_1Crater.html">physics::Crater</a></div><div class="ttdef"><b>Definition</b> fracture.hpp:76</div></div>
 <div class="ttc" id="astructphysics_1_1EnergySplit_html"><div class="ttname"><a href="structphysics_1_1EnergySplit.html">physics::EnergySplit</a></div><div class="ttdef"><b>Definition</b> fracture.hpp:424</div></div>
@@ -842,6 +840,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fracture_8hpp_
 <div class="ttc" id="astructphysics_1_1Penetration_html"><div class="ttname"><a href="structphysics_1_1Penetration.html">physics::Penetration</a></div><div class="ttdef"><b>Definition</b> fracture.hpp:131</div></div>
 <div class="ttc" id="astructphysics_1_1UnglueRegion_html"><div class="ttname"><a href="structphysics_1_1UnglueRegion.html">physics::UnglueRegion</a></div><div class="ttdef"><b>Definition</b> fracture.hpp:64</div></div>
 <div class="ttc" id="astructvoxel_1_1PhysicalMaterial_html_a4de68ddf70a8e0af9e4a51ee5d6b8aff"><div class="ttname"><a href="structvoxel_1_1PhysicalMaterial.html#a4de68ddf70a8e0af9e4a51ee5d6b8aff">voxel::PhysicalMaterial::toughness</a></div><div class="ttdeci">float toughness</div><div class="ttdoc">kJ/m³ it takes to break per m3</div><div class="ttdef"><b>Definition</b> palette.hpp:144</div></div>
+<div class="ttc" id="avoxel_2palette_8hpp_html"><div class="ttname"><a href="voxel_2palette_8hpp.html">palette.hpp</a></div></div>
+<div class="ttc" id="avoxel_2palette_8hpp_html_a7aa5050da71e23fb06c2e4ce736c7618"><div class="ttname"><a href="voxel_2palette_8hpp.html#a7aa5050da71e23fb06c2e4ce736c7618">voxel::resolveMaterialIndex</a></div><div class="ttdeci">auto resolveMaterialIndex(const Palette &amp;palette, const MaterialLibrary &amp;library, uint8_t palette_index) noexcept -&gt; uint32_t</div><div class="ttdoc">The library must not be empty.</div><div class="ttdef"><b>Definition</b> palette.hpp:187</div></div>
 <div class="ttc" id="avoxel__constants_8hpp_html"><div class="ttname"><a href="voxel__constants_8hpp.html">voxel_constants.hpp</a></div></div>
 <div class="ttc" id="avoxel__volume_8hpp_html"><div class="ttname"><a href="voxel__volume_8hpp.html">voxel_volume.hpp</a></div></div>
 <div class="ttc" id="avoxel__volume_8hpp_html_acf94ad27ae1a71d3c1a98e4d0914cf3e"><div class="ttname"><a href="voxel__volume_8hpp.html#acf94ad27ae1a71d3c1a98e4d0914cf3e">voxel::brickOf</a></div><div class="ttdeci">auto brickOf(glm::ivec3 voxel) noexcept -&gt; glm::ivec3</div><div class="ttdoc">Arithmetic shift so voxel -1 lands in brick -1.</div><div class="ttdef"><b>Definition</b> voxel_volume.hpp:27</div></div>

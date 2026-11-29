@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('stamp_8hpp_sou
 <a href="stamp_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="palette_8hpp.html">palette.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="voxel_2palette_8hpp.html">palette.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="voxel__constants_8hpp.html">voxel_constants.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="voxel__volume_8hpp.html">voxel_volume.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
@@ -319,7 +319,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('stamp_8hpp_sou
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>}</div>
 <div class="ttc" id="aclassvoxel_1_1Volume_html"><div class="ttname"><a href="classvoxel_1_1Volume.html">voxel::Volume</a></div><div class="ttdef"><b>Definition</b> voxel_volume.hpp:36</div></div>
 <div class="ttc" id="aexport_8hpp_html"><div class="ttname"><a href="export_8hpp.html">export.hpp</a></div></div>
-<div class="ttc" id="apalette_8hpp_html"><div class="ttname"><a href="palette_8hpp.html">palette.hpp</a></div></div>
 <div class="ttc" id="astamp_8hpp_html_a697405fedb3924564d74c53946602920"><div class="ttname"><a href="stamp_8hpp.html#a697405fedb3924564d74c53946602920">voxel::placementFromTransform</a></div><div class="ttdeci">auto placementFromTransform(const glm::mat4 &amp;transform, float voxel_size=k_voxel_size, float tolerance=1e-4f) -&gt; std::optional&lt; LatticePlacement &gt;</div><div class="ttdoc">Matrix entries within tolerance of 0 or +/-1 and translation within a millimetre of a voxel boundary.</div><div class="ttdef"><b>Definition</b> stamp.hpp:94</div></div>
 <div class="ttc" id="astamp_8hpp_html_a82d46d56f9e50950396aec7aa91eba2d"><div class="ttname"><a href="stamp_8hpp.html#a82d46d56f9e50950396aec7aa91eba2d">voxel::placeVoxel</a></div><div class="ttdeci">auto placeVoxel(const LatticePlacement &amp;placement, glm::ivec3 voxel) noexcept -&gt; glm::ivec3</div><div class="ttdoc">A flipped axis lands cell [v, v + 1] on [-v - 1, -v] hence the -1.</div><div class="ttdef"><b>Definition</b> stamp.hpp:83</div></div>
 <div class="ttc" id="astamp_8hpp_html_ac4204c2958c44b445c98ce2bd10f8432"><div class="ttname"><a href="stamp_8hpp.html#ac4204c2958c44b445c98ce2bd10f8432">voxel::PaletteRemapTable</a></div><div class="ttdeci">std::array&lt; uint8_t, k_palette_size &gt; PaletteRemapTable</div><div class="ttdoc">Index 0 always maps to 0.</div><div class="ttdef"><b>Definition</b> stamp.hpp:138</div></div>
@@ -331,6 +330,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('stamp_8hpp_sou
 <div class="ttc" id="astructvoxel_1_1Palette_html"><div class="ttname"><a href="structvoxel_1_1Palette.html">voxel::Palette</a></div><div class="ttdoc">Entry 0 is the empty voxel and must stay all zero.</div><div class="ttdef"><b>Definition</b> palette.hpp:97</div></div>
 <div class="ttc" id="astructvoxel_1_1StampResult_html"><div class="ttname"><a href="structvoxel_1_1StampResult.html">voxel::StampResult</a></div><div class="ttdef"><b>Definition</b> stamp.hpp:181</div></div>
 <div class="ttc" id="astructvoxel_1_1StampResult_html_a5d8402bd2b4f8c5b246670bc135b2576"><div class="ttname"><a href="structvoxel_1_1StampResult.html#a5d8402bd2b4f8c5b246670bc135b2576">voxel::StampResult::voxels_unmapped</a></div><div class="ttdeci">uint32_t voxels_unmapped</div><div class="ttdoc">Skipped since stamping them as empty would erase the target.</div><div class="ttdef"><b>Definition</b> stamp.hpp:187</div></div>
+<div class="ttc" id="avoxel_2palette_8hpp_html"><div class="ttname"><a href="voxel_2palette_8hpp.html">palette.hpp</a></div></div>
 <div class="ttc" id="avoxel__constants_8hpp_html"><div class="ttname"><a href="voxel__constants_8hpp.html">voxel_constants.hpp</a></div></div>
 <div class="ttc" id="avoxel__volume_8hpp_html"><div class="ttname"><a href="voxel__volume_8hpp.html">voxel_volume.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

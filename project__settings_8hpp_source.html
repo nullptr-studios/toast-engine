@@ -124,108 +124,124 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('project__setti
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;array&gt;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;filesystem&gt;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;format&gt;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;<a class="code" href="types_8hpp.html">toast/assets/types.hpp</a>&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;<a class="code" href="export_8hpp.html">toast/export.hpp</a>&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span>toast {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classtoast_1_1GameplaySettings.html">   19</a></span><span class="keyword">class </span>TOAST_API <a class="code hl_class" href="classtoast_1_1GameplaySettings.html">GameplaySettings</a> {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keyword">auto</span> initScene()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">return</span> m_init_scene;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  }</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="keyword">auto</span> player()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">return</span> m_player;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  }</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keyword">friend</span> <span class="keyword">class </span>ProjectSettings;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <a class="code hl_class" href="classassets_1_1Handle.html">assets::Handle&lt;assets::Prefab&gt;</a> m_init_scene;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <a class="code hl_class" href="classassets_1_1Handle.html">assets::Handle&lt;assets::Prefab&gt;</a> m_player;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;<a class="code" href="types_8hpp.html">toast/assets/types.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;<a class="code" href="export_8hpp.html">toast/export.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span>toast {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span>params {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">class </span><a class="code hl_class" href="classtoast_1_1params_1_1Files.html">Files</a>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">namespace </span>detail {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">struct </span><a class="code hl_struct" href="structtoast_1_1detail_1_1ProjectGroups.html">ProjectGroups</a>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classtoast_1_1GameplaySettings.html">   28</a></span><span class="keyword">class </span>TOAST_API <a class="code hl_class" href="classtoast_1_1GameplaySettings.html">GameplaySettings</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="keyword">auto</span> initScene()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">return</span> m_init_scene;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <span class="keyword">auto</span> player()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">return</span> m_player;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  }</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keyword">friend</span> <span class="keyword">class </span>ProjectSettings;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <a class="code hl_class" href="classassets_1_1Handle.html">assets::Handle&lt;assets::Prefab&gt;</a> m_init_scene;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <a class="code hl_class" href="classassets_1_1Handle.html">assets::Handle&lt;assets::Prefab&gt;</a> m_player;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>};</div>
 </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classtoast_1_1UISettings.html">   37</a></span><span class="keyword">class </span>TOAST_API <a class="code hl_class" href="classtoast_1_1UISettings.html">UISettings</a> {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="keyword">auto</span> colorScheme()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> m_color_scheme;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  [[nodiscard]]</div>
-<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classtoast_1_1UISettings.html#a5620e3b008d438fe14117e63daf7758b">   46</a></span>  <span class="keyword">auto</span> <a class="code hl_function" href="classtoast_1_1UISettings.html#a5620e3b008d438fe14117e63daf7758b">languages</a>() const -&gt; const std::vector&lt;std::<span class="keywordtype">string</span>&gt;&amp; {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">return</span> m_languages;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classtoast_1_1UISettings.html">   46</a></span><span class="keyword">class </span>TOAST_API <a class="code hl_class" href="classtoast_1_1UISettings.html">UISettings</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="keyword">auto</span> colorScheme()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">return</span> m_color_scheme;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  [[nodiscard]]</div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classtoast_1_1UISettings.html#a5620e3b008d438fe14117e63daf7758b">   55</a></span>  <span class="keyword">auto</span> <a class="code hl_function" href="classtoast_1_1UISettings.html#a5620e3b008d438fe14117e63daf7758b">languages</a>() const -&gt; const std::vector&lt;std::<span class="keywordtype">string</span>&gt;&amp; {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">return</span> m_languages;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  }</div>
 </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classtoast_1_1ProjectSettings.html">ProjectSettings</a>;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <a class="code hl_class" href="classassets_1_1Handle.html">assets::Handle&lt;assets::ColorScheme&gt;</a> m_color_scheme;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  std::vector&lt;std::string&gt; m_languages {<span class="stringliteral">&quot;en&quot;</span>};</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>};</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classtoast_1_1ProjectSettings.html">ProjectSettings</a>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <a class="code hl_class" href="classassets_1_1Handle.html">assets::Handle&lt;assets::ColorScheme&gt;</a> m_color_scheme;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  std::vector&lt;std::string&gt; m_languages {<span class="stringliteral">&quot;en&quot;</span>};</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>};</div>
 </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="foldopen" id="foldopen00056" data-start="{" data-end="};">
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classtoast_1_1PhysicsSettings.html">   56</a></span><span class="keyword">class </span>TOAST_API <a class="code hl_class" href="classtoast_1_1PhysicsSettings.html">PhysicsSettings</a> {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  ;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
-</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classtoast_1_1ProjectSettings.html">   61</a></span><span class="keyword">class </span>TOAST_API ProjectSettings {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keyword">explicit</span> ProjectSettings(<span class="keyword">const</span> std::filesystem::path&amp; path);</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keyword">static</span> <span class="keyword">auto</span> get() -&gt; ProjectSettings* { <span class="keywordflow">return</span> instance; }</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keyword">static</span> <span class="keyword">auto</span> name() -&gt; std::string_view { <span class="keywordflow">return</span> instance-&gt;m_name; }</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="keyword">static</span> <span class="keyword">auto</span> version() -&gt; std::string {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;v{}.{}.{}&quot;</span>, instance-&gt;m_version[0], instance-&gt;m_version[1], instance-&gt;m_version[2]);</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classtoast_1_1ProjectSettings.html#af73c9a2e78a0d35d6d828266ff58a72f">   74</a></span>  <span class="keyword">static</span> <span class="keyword">auto</span> <a class="code hl_function" href="classtoast_1_1ProjectSettings.html#af73c9a2e78a0d35d6d828266ff58a72f">databases</a>() -&gt; <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; { <span class="keywordflow">return</span> instance-&gt;m_databases; }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="keyword">static</span> <span class="keyword">auto</span> gameplaySettings() -&gt; <span class="keyword">const</span> <a class="code hl_class" href="classtoast_1_1GameplaySettings.html">GameplaySettings</a>&amp; { <span class="keywordflow">return</span> instance-&gt;m_gameplay_settings; }</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="keyword">static</span> <span class="keyword">auto</span> uiSettings() -&gt; <span class="keyword">const</span> UISettings&amp; { <span class="keywordflow">return</span> instance-&gt;m_ui_settings; }</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classtoast_1_1ProjectSettings.html#a9b78e7b969fc5a2d3054be8cadf8a7d1">   81</a></span>  <span class="keyword">static</span> <span class="keyword">auto</span> <a class="code hl_function" href="classtoast_1_1ProjectSettings.html#a9b78e7b969fc5a2d3054be8cadf8a7d1">maxTickRate</a>() -&gt; <span class="keywordtype">unsigned</span> { <span class="keywordflow">return</span> instance != <span class="keyword">nullptr</span> ? instance-&gt;m_max_tick_rate : k_default_max_tick_rate; }</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">unsigned</span> k_default_max_tick_rate = 500;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keyword">static</span> <span class="keyword">inline</span> <a class="code hl_class" href="classtoast_1_1ProjectSettings.html">ProjectSettings</a>* instance = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  std::string m_name;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  std::array&lt;unsigned, 3&gt; m_version {1, 0, 0};</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="keywordtype">unsigned</span> m_max_tick_rate = k_default_max_tick_rate;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  std::vector&lt;std::string&gt; m_databases;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  GameplaySettings m_gameplay_settings;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  UISettings m_ui_settings;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>};</div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="};">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classtoast_1_1PhysicsSettings.html">   65</a></span><span class="keyword">class </span>TOAST_API <a class="code hl_class" href="classtoast_1_1PhysicsSettings.html">PhysicsSettings</a> {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  ;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>};</div>
 </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="};">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classtoast_1_1ProjectSettings.html">   70</a></span><span class="keyword">class </span>TOAST_API ProjectSettings {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keyword">explicit</span> ProjectSettings(<span class="keyword">const</span> std::filesystem::path&amp; path, <a class="code hl_class" href="classtoast_1_1params_1_1Files.html">params::Files</a>* files = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  ~ProjectSettings();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  ProjectSettings(<span class="keyword">const</span> ProjectSettings&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="keyword">auto</span> operator=(<span class="keyword">const</span> ProjectSettings&amp;) -&gt; ProjectSettings&amp; = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="keyword">static</span> <span class="keyword">auto</span> get() -&gt; ProjectSettings* { <span class="keywordflow">return</span> instance; }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keyword">static</span> <span class="keyword">auto</span> name() -&gt; std::string_view { <span class="keywordflow">return</span> instance-&gt;m_name; }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keyword">static</span> <span class="keyword">auto</span> version() -&gt; std::string {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;v{}.{}.{}&quot;</span>, instance-&gt;m_version[0], instance-&gt;m_version[1], instance-&gt;m_version[2]);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classtoast_1_1ProjectSettings.html#af73c9a2e78a0d35d6d828266ff58a72f">   87</a></span>  <span class="keyword">static</span> <span class="keyword">auto</span> <a class="code hl_function" href="classtoast_1_1ProjectSettings.html#af73c9a2e78a0d35d6d828266ff58a72f">databases</a>() -&gt; <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; { <span class="keywordflow">return</span> instance-&gt;m_databases; }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="keyword">static</span> <span class="keyword">auto</span> gameplaySettings() -&gt; <span class="keyword">const</span> <a class="code hl_class" href="classtoast_1_1GameplaySettings.html">GameplaySettings</a>&amp; { <span class="keywordflow">return</span> instance-&gt;m_gameplay_settings; }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <span class="keyword">static</span> <span class="keyword">auto</span> uiSettings() -&gt; <span class="keyword">const</span> UISettings&amp; { <span class="keywordflow">return</span> instance-&gt;m_ui_settings; }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classtoast_1_1ProjectSettings.html#a9b78e7b969fc5a2d3054be8cadf8a7d1">   94</a></span>  <span class="keyword">static</span> <span class="keyword">auto</span> <a class="code hl_function" href="classtoast_1_1ProjectSettings.html#a9b78e7b969fc5a2d3054be8cadf8a7d1">maxTickRate</a>() -&gt; <span class="keywordtype">unsigned</span> { <span class="keywordflow">return</span> instance != <span class="keyword">nullptr</span> ? instance-&gt;m_max_tick_rate : k_default_max_tick_rate; }</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">unsigned</span> k_default_max_tick_rate = 500;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="keyword">static</span> <span class="keyword">inline</span> <a class="code hl_class" href="classtoast_1_1ProjectSettings.html">ProjectSettings</a>* instance = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  std::string m_name;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  std::array&lt;unsigned, 3&gt; m_version {1, 0, 0};</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <span class="keywordtype">unsigned</span> m_max_tick_rate = k_default_max_tick_rate;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  std::vector&lt;std::string&gt; m_databases;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  GameplaySettings m_gameplay_settings;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  UISettings m_ui_settings;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  std::unique_ptr&lt;detail::ProjectGroups&gt; m_groups;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>};</div>
+</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
 <div class="ttc" id="aclassassets_1_1Handle_html"><div class="ttname"><a href="classassets_1_1Handle.html">assets::Handle</a></div><div class="ttdoc">Type-safe smart pointer for assets.</div><div class="ttdef"><b>Definition</b> core_types.hpp:155</div></div>
-<div class="ttc" id="aclasstoast_1_1GameplaySettings_html"><div class="ttname"><a href="classtoast_1_1GameplaySettings.html">toast::GameplaySettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:19</div></div>
-<div class="ttc" id="aclasstoast_1_1PhysicsSettings_html"><div class="ttname"><a href="classtoast_1_1PhysicsSettings.html">toast::PhysicsSettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:56</div></div>
-<div class="ttc" id="aclasstoast_1_1ProjectSettings_html"><div class="ttname"><a href="classtoast_1_1ProjectSettings.html">toast::ProjectSettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:61</div></div>
-<div class="ttc" id="aclasstoast_1_1ProjectSettings_html_a9b78e7b969fc5a2d3054be8cadf8a7d1"><div class="ttname"><a href="classtoast_1_1ProjectSettings.html#a9b78e7b969fc5a2d3054be8cadf8a7d1">toast::ProjectSettings::maxTickRate</a></div><div class="ttdeci">static auto maxTickRate() -&gt; unsigned</div><div class="ttdoc">0 is uncapped</div><div class="ttdef"><b>Definition</b> project_settings.hpp:81</div></div>
-<div class="ttc" id="aclasstoast_1_1ProjectSettings_html_af73c9a2e78a0d35d6d828266ff58a72f"><div class="ttname"><a href="classtoast_1_1ProjectSettings.html#af73c9a2e78a0d35d6d828266ff58a72f">toast::ProjectSettings::databases</a></div><div class="ttdeci">static auto databases() -&gt; const std::vector&lt; std::string &gt; &amp;</div><div class="ttdoc">List of content database names.</div><div class="ttdef"><b>Definition</b> project_settings.hpp:74</div></div>
-<div class="ttc" id="aclasstoast_1_1UISettings_html"><div class="ttname"><a href="classtoast_1_1UISettings.html">toast::UISettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:37</div></div>
-<div class="ttc" id="aclasstoast_1_1UISettings_html_a5620e3b008d438fe14117e63daf7758b"><div class="ttname"><a href="classtoast_1_1UISettings.html#a5620e3b008d438fe14117e63daf7758b">toast::UISettings::languages</a></div><div class="ttdeci">auto languages() const -&gt; const std::vector&lt; std::string &gt; &amp;</div><div class="ttdoc">the first entry is the default</div><div class="ttdef"><b>Definition</b> project_settings.hpp:46</div></div>
+<div class="ttc" id="aclasstoast_1_1GameplaySettings_html"><div class="ttname"><a href="classtoast_1_1GameplaySettings.html">toast::GameplaySettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:28</div></div>
+<div class="ttc" id="aclasstoast_1_1PhysicsSettings_html"><div class="ttname"><a href="classtoast_1_1PhysicsSettings.html">toast::PhysicsSettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:65</div></div>
+<div class="ttc" id="aclasstoast_1_1ProjectSettings_html"><div class="ttname"><a href="classtoast_1_1ProjectSettings.html">toast::ProjectSettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:70</div></div>
+<div class="ttc" id="aclasstoast_1_1ProjectSettings_html_a9b78e7b969fc5a2d3054be8cadf8a7d1"><div class="ttname"><a href="classtoast_1_1ProjectSettings.html#a9b78e7b969fc5a2d3054be8cadf8a7d1">toast::ProjectSettings::maxTickRate</a></div><div class="ttdeci">static auto maxTickRate() -&gt; unsigned</div><div class="ttdoc">0 is uncapped</div><div class="ttdef"><b>Definition</b> project_settings.hpp:94</div></div>
+<div class="ttc" id="aclasstoast_1_1ProjectSettings_html_af73c9a2e78a0d35d6d828266ff58a72f"><div class="ttname"><a href="classtoast_1_1ProjectSettings.html#af73c9a2e78a0d35d6d828266ff58a72f">toast::ProjectSettings::databases</a></div><div class="ttdeci">static auto databases() -&gt; const std::vector&lt; std::string &gt; &amp;</div><div class="ttdoc">List of content database names.</div><div class="ttdef"><b>Definition</b> project_settings.hpp:87</div></div>
+<div class="ttc" id="aclasstoast_1_1UISettings_html"><div class="ttname"><a href="classtoast_1_1UISettings.html">toast::UISettings</a></div><div class="ttdef"><b>Definition</b> project_settings.hpp:46</div></div>
+<div class="ttc" id="aclasstoast_1_1UISettings_html_a5620e3b008d438fe14117e63daf7758b"><div class="ttname"><a href="classtoast_1_1UISettings.html#a5620e3b008d438fe14117e63daf7758b">toast::UISettings::languages</a></div><div class="ttdeci">auto languages() const -&gt; const std::vector&lt; std::string &gt; &amp;</div><div class="ttdoc">the first entry is the default</div><div class="ttdef"><b>Definition</b> project_settings.hpp:55</div></div>
+<div class="ttc" id="aclasstoast_1_1params_1_1Files_html"><div class="ttname"><a href="classtoast_1_1params_1_1Files.html">toast::params::Files</a></div><div class="ttdef"><b>Definition</b> files.hpp:73</div></div>
 <div class="ttc" id="aexport_8hpp_html"><div class="ttname"><a href="export_8hpp.html">export.hpp</a></div></div>
+<div class="ttc" id="astructtoast_1_1detail_1_1ProjectGroups_html"><div class="ttname"><a href="structtoast_1_1detail_1_1ProjectGroups.html">toast::detail::ProjectGroups</a></div><div class="ttdef"><b>Definition</b> project_settings.cpp:12</div></div>
 <div class="ttc" id="atypes_8hpp_html"><div class="ttname"><a href="types_8hpp.html">types.hpp</a></div><div class="ttdoc">Concrete asset types for the Toast engine.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -1,6 +1,6 @@
 <map id="engine/src/toast/voxel/stamp.hpp" name="engine/src/toast/voxel/stamp.hpp">
 <area shape="rect" id="Node000001" title=" " alt="" coords="820,5,985,50"/>
-<area shape="rect" id="Node000002" href="$palette_8hpp.html" title=" " alt="" coords="542,98,637,126"/>
+<area shape="rect" id="Node000002" href="$voxel_2palette_8hpp.html" title=" " alt="" coords="542,98,637,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="817,52,653,97,651,92,822,49"/>
 <area shape="rect" id="Node000003" href="$voxel__constants_8hpp.html" title=" " alt="" coords="848,342,1002,370"/>
 <area shape="poly" id="edge27_Node000001_Node000003" title=" " alt="" coords="906,48,908,125,905,172,899,219,891,241,883,258,878,273,881,293,890,312,903,331,898,329,886,315,876,295,873,273,878,256,886,239,893,218,900,171,902,125,902,52"/>

@@ -6,6 +6,7 @@ var dir_eb483000e46a928aea5884b32cf6e2a0 =
     [ "bind.hpp", "bind_8hpp.html", "bind_8hpp" ],
     [ "haptics_system.hpp", "haptics__system_8hpp.html", "haptics__system_8hpp" ],
     [ "input_events.hpp", "input__events_8hpp.html", "input__events_8hpp" ],
+    [ "input_params.hpp", "input__params_8hpp.html", "input__params_8hpp" ],
     [ "input_system.cpp", "input__system_8cpp.html", null ],
     [ "input_system.hpp", "input__system_8hpp.html", "input__system_8hpp" ],
     [ "keycodes.cpp", "keycodes_8cpp.html", "keycodes_8cpp" ],
@@ -14,5 +15,5 @@ var dir_eb483000e46a928aea5884b32cf6e2a0 =
     [ "parse_util.hpp", "parse__util_8hpp.html", null ],
     [ "trackpad_math.hpp", "trackpad__math_8hpp.html", "trackpad__math_8hpp" ],
     [ "trigger.hpp", "input_2trigger_8hpp.html", "input_2trigger_8hpp" ],
-    [ "value.hpp", "value_8hpp.html", "value_8hpp" ]
+    [ "value.hpp", "input_2value_8hpp.html", "input_2value_8hpp" ]
 ];

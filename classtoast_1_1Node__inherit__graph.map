@@ -1,99 +1,99 @@
 <map id="toast::Node" name="toast::Node">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,655,102,682"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1IController.html" title=" " alt="" coords="173,265,304,293"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,640,230,291,230,296,70,642"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1AudioContext.html" title="Handles loading and loading AudioBanks." alt="" coords="163,499,314,526"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="66,640,99,587,122,560,148,537,174,525,171,529,151,541,125,564,103,590,71,642"/>
-<area shape="rect" id="Node000005" href="$classtoast_1_1AudioEmitter.html" title=" " alt="" coords="165,551,312,578"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="77,643,110,615,148,589,180,577,177,581,151,594,113,619,81,646"/>
-<area shape="rect" id="Node000006" href="$classtoast_1_1CameraController.html" title="Manages switching between different active cameras." alt="" coords="150,603,327,630"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="115,649,188,629,185,633,118,653"/>
-<area shape="rect" id="Node000007" href="$classtoast_1_1MusicPlayer.html" title="Manages multi&#45;track music with smooth crossfades between tracks." alt="" coords="168,655,309,682"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="116,666,169,667,165,670,119,671"/>
-<area shape="rect" id="Node000008" href="$classtoast_1_1Node3D.html" title=" " alt="" coords="181,707,296,734"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="116,684,189,705,184,708,118,689"/>
-<area shape="rect" id="Node000061" href="$classtoast_1_1Panel.html" title=" " alt="" coords="190,759,287,786"/>
-<area shape="poly" id="edge46_Node000001_Node000061" title=" " alt="" coords="78,690,113,718,151,743,192,760,187,763,148,748,110,722,80,695"/>
-<area shape="rect" id="Node000062" href="$classtoast_1_1PanelContext.html" title=" " alt="" coords="164,811,312,838"/>
-<area shape="poly" id="edge47_Node000001_Node000062" title=" " alt="" coords="68,694,103,747,125,773,151,796,175,809,170,811,148,800,122,777,99,750,69,699"/>
-<area shape="rect" id="Node000063" href="$classtoast_1_1StateMachine.html" title=" " alt="" coords="163,863,314,890"/>
-<area shape="poly" id="edge48_Node000001_Node000063" title=" " alt="" coords="62,695,77,731,94,772,119,813,151,848,172,861,167,863,148,852,115,816,90,775,72,733,62,700"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,707,102,734"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1IController.html" title=" " alt="" coords="173,291,304,318"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,692,231,316,231,321,70,693"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1AudioContext.html" title="Handles loading and loading AudioBanks." alt="" coords="163,551,314,578"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="66,692,99,639,122,612,148,589,174,577,171,581,151,593,125,616,103,642,71,694"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1AudioEmitter.html" title=" " alt="" coords="165,603,312,630"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="77,695,110,667,148,641,180,629,177,633,151,646,113,671,81,698"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1CameraController.html" title="Manages switching between different active cameras." alt="" coords="150,655,327,682"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="115,701,188,681,185,685,118,705"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1MusicPlayer.html" title="Manages multi&#45;track music with smooth crossfades between tracks." alt="" coords="168,707,309,734"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="116,718,169,719,165,722,119,723"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Node3D.html" title=" " alt="" coords="181,759,296,786"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="116,736,189,757,184,760,118,741"/>
+<area shape="rect" id="Node000062" href="$classtoast_1_1Panel.html" title=" " alt="" coords="190,811,287,838"/>
+<area shape="poly" id="edge46_Node000001_Node000062" title=" " alt="" coords="78,742,113,770,151,795,192,812,187,815,148,800,110,774,80,747"/>
+<area shape="rect" id="Node000063" href="$classtoast_1_1PanelContext.html" title=" " alt="" coords="164,863,312,890"/>
+<area shape="poly" id="edge47_Node000001_Node000063" title=" " alt="" coords="68,746,103,799,125,825,151,848,175,861,170,863,148,852,122,829,99,802,69,751"/>
+<area shape="rect" id="Node000064" href="$classtoast_1_1StateMachine.html" title=" " alt="" coords="163,915,314,942"/>
+<area shape="poly" id="edge48_Node000001_Node000064" title=" " alt="" coords="62,747,77,783,94,824,119,865,151,900,172,913,167,915,148,904,115,868,90,827,72,785,62,752"/>
 <area shape="rect" id="Node000003" href="$classinput_1_1PlayerController.html" title="Controller driven by a human player." alt="" coords="381,57,548,85"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,250,270,215,298,173,333,131,373,96,400,83,397,88,377,100,336,135,302,176,275,218,256,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,276,266,235,294,187,329,138,373,96,399,83,395,88,377,100,333,141,298,190,271,238,253,278"/>
 <area shape="rect" id="Node000009" href="$classphysics_1_1Collider.html" title=" " alt="" coords="400,109,529,137"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="308,706,325,692,335,676,343,656,354,606,358,546,359,480,359,351,363,296,372,253,389,218,409,185,451,135,449,140,414,188,394,220,378,255,368,297,365,351,364,480,363,546,359,606,348,658,340,679,329,696,312,709"/>
-<area shape="rect" id="Node000013" href="$classphysics_1_1Joint3D.html" title=" " alt="" coords="402,265,527,293"/>
-<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="308,706,325,692,351,654,362,618,364,583,361,547,356,510,353,470,357,428,373,382,388,355,407,330,448,291,445,296,411,333,393,358,377,384,363,429,359,471,361,509,366,546,370,583,368,619,355,657,329,696,312,709"/>
-<area shape="rect" id="Node000018" href="$classphysics_1_1Rigidbody.html" title=" " alt="" coords="393,395,536,422"/>
-<area shape="poly" id="edge17_Node000008_Node000018" title=" " alt="" coords="308,705,325,692,346,660,354,629,353,597,348,565,343,533,343,500,351,467,373,433,394,420,391,424,377,437,356,469,348,500,349,532,354,564,358,596,359,629,351,662,329,696,312,709"/>
-<area shape="rect" id="Node000022" href="$classphysics_1_1Trigger.html" title=" " alt="" coords="404,447,526,474"/>
-<area shape="poly" id="edge21_Node000008_Node000022" title=" " alt="" coords="308,705,325,692,342,667,350,642,351,616,348,591,346,565,347,538,355,512,373,485,386,475,405,468,401,471,389,479,377,489,359,514,352,539,351,565,354,590,356,616,355,643,347,669,329,696,312,709"/>
-<area shape="rect" id="Node000023" href="$classtoast_1_1AnimationPlayer.html" title="Drives node transforms from an Animation clip." alt="" coords="380,499,550,526"/>
-<area shape="poly" id="edge22_Node000008_Node000023" title=" " alt="" coords="308,704,325,692,339,673,346,655,348,616,351,577,358,557,373,537,394,525,390,529,377,541,363,560,356,578,354,617,351,656,344,676,329,696,311,708"/>
-<area shape="rect" id="Node000024" href="$classtoast_1_1AudioEmitterBase.html" title="Base class for shape&#45;based audio emitters." alt="" coords="375,551,554,578"/>
-<area shape="poly" id="edge23_Node000008_Node000024" title=" " alt="" coords="308,703,325,692,336,680,343,668,348,642,354,616,361,602,373,589,396,577,392,581,377,593,366,605,359,617,354,643,348,669,341,683,329,696,312,707"/>
-<area shape="rect" id="Node000029" href="$classtoast_1_1AudioListener.html" title=" " alt="" coords="389,603,540,630"/>
-<area shape="poly" id="edge28_Node000008_Node000029" title=" " alt="" coords="308,701,326,692,340,680,349,667,358,654,374,641,403,629,399,633,376,645,362,657,353,670,344,683,328,696,312,705"/>
-<area shape="rect" id="Node000030" href="$classtoast_1_1BoneAttachment.html" title="Follows one bone of its parent SkeletalNode, offsets go on its children." alt="" coords="379,655,550,682"/>
-<area shape="poly" id="edge29_Node000008_Node000030" title=" " alt="" coords="309,702,403,681,399,685,312,706"/>
-<area shape="rect" id="Node000031" href="$classtoast_1_1Camera.html" title=" " alt="" coords="408,707,521,734"/>
-<area shape="poly" id="edge30_Node000008_Node000031" title=" " alt="" coords="310,718,410,719,405,722,312,723"/>
-<area shape="rect" id="Node000032" href="$classtoast_1_1FogVolume.html" title=" " alt="" coords="398,759,532,786"/>
-<area shape="poly" id="edge31_Node000008_Node000032" title=" " alt="" coords="310,734,403,757,399,759,311,740"/>
-<area shape="rect" id="Node000033" href="$classtoast_1_1IrradianceVolume.html" title="A box filled with a regular grid of probes storing the light arriving at each point." alt="" coords="376,811,553,838"/>
-<area shape="poly" id="edge32_Node000008_Node000033" title=" " alt="" coords="309,736,328,745,344,758,353,771,362,784,376,796,403,809,398,811,374,800,358,787,349,774,340,761,326,749,311,741"/>
-<area shape="rect" id="Node000034" href="$classtoast_1_1Light.html" title=" " alt="" coords="418,863,512,890"/>
-<area shape="poly" id="edge33_Node000008_Node000034" title=" " alt="" coords="309,733,329,745,341,758,348,772,354,798,359,824,366,836,377,848,396,860,420,870,414,871,394,865,373,852,361,839,354,825,348,799,343,773,336,761,325,749,310,739"/>
-<area shape="rect" id="Node000039" href="$classtoast_1_1MeshNode.html" title=" " alt="" coords="399,915,530,942"/>
-<area shape="poly" id="edge38_Node000008_Node000039" title=" " alt="" coords="309,732,329,745,344,765,351,785,354,824,356,863,363,881,377,900,401,917,396,917,373,904,358,884,351,864,348,825,346,786,339,768,325,749,310,737"/>
-<area shape="rect" id="Node000040" href="$classtoast_1_1Panel3D.html" title=" " alt="" coords="407,967,522,994"/>
-<area shape="poly" id="edge39_Node000008_Node000040" title=" " alt="" coords="309,732,329,745,347,772,355,798,356,825,354,851,351,876,352,902,359,927,377,952,391,963,409,973,404,973,388,967,373,956,355,929,347,903,346,876,348,850,351,825,350,799,342,774,325,749,310,737"/>
-<area shape="rect" id="Node000041" href="$classtoast_1_1ReflectionProbe.html" title="A volume in which reflections are reprojected onto local geometry instead of infinity." alt="" coords="382,1019,547,1046"/>
-<area shape="poly" id="edge40_Node000008_Node000041" title=" " alt="" coords="310,731,329,745,351,779,359,812,358,845,354,877,349,909,348,941,356,972,377,1004,393,1018,388,1018,373,1008,351,974,343,941,343,908,348,876,353,844,354,812,346,781,325,749,310,737"/>
-<area shape="rect" id="Node000042" href="$classtoast_1_1SkeletalNode.html" title="Also ticked outside Play by Workspace::tickAnimationPreviews()." alt="" coords="390,1071,539,1098"/>
-<area shape="poly" id="edge41_Node000008_Node000042" title=" " alt="" coords="309,731,329,745,344,765,354,786,363,825,361,864,354,903,346,941,344,979,353,1018,363,1037,377,1056,393,1071,388,1070,373,1060,358,1040,348,1019,339,980,341,941,348,902,356,864,358,826,349,787,339,768,325,749,310,736"/>
-<area shape="rect" id="Node000043" href="$classtoast_1_1Volume.html" title=" " alt="" coords="409,1123,520,1150"/>
-<area shape="poly" id="edge42_Node000008_Node000043" title=" " alt="" coords="310,731,329,745,346,769,357,792,364,816,367,839,363,884,354,929,344,974,341,1018,343,1040,350,1063,361,1085,377,1108,392,1120,411,1131,406,1130,389,1125,373,1112,356,1088,345,1065,338,1042,335,1018,339,973,348,928,358,883,361,839,359,817,352,794,341,772,325,749,310,736"/>
-<area shape="rect" id="Node000048" href="$classtoast_1_1Voxel.html" title=" " alt="" coords="416,1175,513,1202"/>
-<area shape="poly" id="edge45_Node000008_Node000048" title=" " alt="" coords="310,731,329,745,348,772,361,799,368,826,371,852,366,904,354,955,341,1006,337,1057,339,1082,346,1108,358,1134,377,1160,395,1174,418,1185,413,1184,392,1179,373,1164,354,1137,341,1110,334,1083,331,1057,336,1005,348,954,360,903,365,852,363,827,356,801,344,775,325,749,310,736"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="308,758,325,744,336,727,344,706,355,653,360,589,361,520,361,383,364,324,372,278,390,236,411,195,454,135,451,140,416,198,394,238,378,280,369,325,366,383,367,520,366,589,361,653,349,708,340,730,329,748,312,761"/>
+<area shape="rect" id="Node000013" href="$classphysics_1_1Joint3D.html" title=" " alt="" coords="402,291,527,318"/>
+<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="308,758,325,744,351,706,363,670,366,635,364,600,356,524,359,481,373,434,389,399,410,367,452,317,449,321,414,370,394,402,377,436,365,482,362,524,369,599,372,635,369,672,356,709,329,748,312,761"/>
+<area shape="rect" id="Node000019" href="$classphysics_1_1Rigidbody.html" title=" " alt="" coords="393,447,536,474"/>
+<area shape="poly" id="edge18_Node000008_Node000019" title=" " alt="" coords="308,757,325,744,346,712,354,681,353,649,348,617,343,585,343,552,351,519,373,485,394,472,391,476,377,489,356,521,348,552,349,584,354,616,358,648,359,681,351,714,329,748,312,761"/>
+<area shape="rect" id="Node000023" href="$classphysics_1_1Trigger.html" title=" " alt="" coords="404,499,526,526"/>
+<area shape="poly" id="edge22_Node000008_Node000023" title=" " alt="" coords="308,757,325,744,342,719,350,694,351,668,348,643,346,617,347,590,355,564,373,537,386,527,405,520,401,523,389,531,377,541,359,566,352,591,351,617,354,642,356,668,355,695,347,721,329,748,312,761"/>
+<area shape="rect" id="Node000024" href="$classtoast_1_1AnimationPlayer.html" title="Drives node transforms from an Animation clip." alt="" coords="380,551,550,578"/>
+<area shape="poly" id="edge23_Node000008_Node000024" title=" " alt="" coords="308,756,325,744,339,725,346,707,348,668,351,629,358,609,373,589,394,577,390,581,377,593,363,612,356,630,354,669,351,708,344,728,329,748,311,760"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1AudioEmitterBase.html" title="Base class for shape&#45;based audio emitters." alt="" coords="375,603,554,630"/>
+<area shape="poly" id="edge24_Node000008_Node000025" title=" " alt="" coords="308,755,325,744,336,732,343,720,348,694,354,668,361,654,373,641,396,629,392,633,377,645,366,657,359,669,354,695,348,721,341,735,329,748,312,759"/>
+<area shape="rect" id="Node000030" href="$classtoast_1_1AudioListener.html" title=" " alt="" coords="389,655,540,682"/>
+<area shape="poly" id="edge29_Node000008_Node000030" title=" " alt="" coords="308,753,326,744,340,732,349,719,358,706,374,693,403,681,399,685,376,697,362,709,353,722,344,735,328,748,312,757"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1BoneAttachment.html" title="Follows one bone of its parent SkeletalNode, offsets go on its children." alt="" coords="379,707,550,734"/>
+<area shape="poly" id="edge30_Node000008_Node000031" title=" " alt="" coords="309,754,403,733,399,737,312,758"/>
+<area shape="rect" id="Node000032" href="$classtoast_1_1Camera.html" title=" " alt="" coords="408,759,521,786"/>
+<area shape="poly" id="edge31_Node000008_Node000032" title=" " alt="" coords="310,770,410,771,405,774,312,775"/>
+<area shape="rect" id="Node000033" href="$classtoast_1_1FogVolume.html" title=" " alt="" coords="398,811,532,838"/>
+<area shape="poly" id="edge32_Node000008_Node000033" title=" " alt="" coords="310,786,403,809,399,811,311,792"/>
+<area shape="rect" id="Node000034" href="$classtoast_1_1IrradianceVolume.html" title="A box filled with a regular grid of probes storing the light arriving at each point." alt="" coords="376,863,553,890"/>
+<area shape="poly" id="edge33_Node000008_Node000034" title=" " alt="" coords="309,788,328,797,344,810,353,823,362,836,376,848,403,861,398,863,374,852,358,839,349,826,340,813,326,801,311,793"/>
+<area shape="rect" id="Node000035" href="$classtoast_1_1Light.html" title=" " alt="" coords="418,915,512,942"/>
+<area shape="poly" id="edge34_Node000008_Node000035" title=" " alt="" coords="309,785,329,797,341,810,348,824,354,850,359,876,366,888,377,900,396,912,420,922,414,923,394,917,373,904,361,891,354,877,348,851,343,825,336,813,325,801,310,791"/>
+<area shape="rect" id="Node000040" href="$classtoast_1_1MeshNode.html" title=" " alt="" coords="399,967,530,994"/>
+<area shape="poly" id="edge39_Node000008_Node000040" title=" " alt="" coords="309,784,329,797,344,817,351,837,354,876,356,915,363,933,377,952,401,969,396,969,373,956,358,936,351,916,348,877,346,838,339,820,325,801,310,789"/>
+<area shape="rect" id="Node000041" href="$classtoast_1_1Panel3D.html" title=" " alt="" coords="407,1019,522,1046"/>
+<area shape="poly" id="edge40_Node000008_Node000041" title=" " alt="" coords="309,784,329,797,347,824,355,850,356,877,354,903,351,928,352,954,359,979,377,1004,391,1015,409,1025,404,1025,388,1019,373,1008,355,981,347,955,346,928,348,902,351,877,350,851,342,826,325,801,310,789"/>
+<area shape="rect" id="Node000042" href="$classtoast_1_1ReflectionProbe.html" title="A volume in which reflections are reprojected onto local geometry instead of infinity." alt="" coords="382,1071,547,1098"/>
+<area shape="poly" id="edge41_Node000008_Node000042" title=" " alt="" coords="310,783,329,797,351,831,359,864,358,897,354,929,349,961,348,993,356,1024,377,1056,393,1070,388,1070,373,1060,351,1026,343,993,343,960,348,928,353,896,354,864,346,833,325,801,310,789"/>
+<area shape="rect" id="Node000043" href="$classtoast_1_1SkeletalNode.html" title="Also ticked outside Play by Workspace::tickAnimationPreviews()." alt="" coords="390,1123,539,1150"/>
+<area shape="poly" id="edge42_Node000008_Node000043" title=" " alt="" coords="309,783,329,797,344,817,354,838,363,877,361,916,354,955,346,993,344,1031,353,1070,363,1089,377,1108,393,1123,388,1122,373,1112,358,1092,348,1071,339,1032,341,993,348,954,356,916,358,878,349,839,339,820,325,801,310,788"/>
+<area shape="rect" id="Node000044" href="$classtoast_1_1Volume.html" title=" " alt="" coords="409,1175,520,1202"/>
+<area shape="poly" id="edge43_Node000008_Node000044" title=" " alt="" coords="310,783,329,797,346,821,357,844,364,868,367,891,363,936,354,981,344,1026,341,1070,343,1092,350,1115,361,1137,377,1160,392,1172,411,1183,406,1182,389,1177,373,1164,356,1140,345,1117,338,1094,335,1070,339,1025,348,980,358,935,361,891,359,869,352,846,341,824,325,801,310,788"/>
+<area shape="rect" id="Node000049" href="$classtoast_1_1Voxel.html" title=" " alt="" coords="416,1227,513,1254"/>
+<area shape="poly" id="edge45_Node000008_Node000049" title=" " alt="" coords="310,783,329,797,348,824,361,851,368,878,371,904,366,956,354,1007,341,1058,337,1109,339,1134,346,1160,358,1186,377,1212,395,1226,418,1237,413,1236,392,1231,373,1216,354,1189,341,1162,334,1135,331,1109,336,1057,348,1006,360,955,365,904,363,879,356,853,344,827,325,801,310,788"/>
 <area shape="rect" id="Node000010" href="$classphysics_1_1BoxCollider.html" title=" " alt="" coords="630,5,784,33"/>
 <area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="541,101,553,94,567,82,576,69,585,56,601,44,632,32,628,35,604,48,589,60,580,72,571,86,556,99,545,105"/>
 <area shape="rect" id="Node000011" href="$classphysics_1_1CapsuleCollider.html" title=" " alt="" coords="617,57,797,85"/>
-<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="542,104,641,84,637,87,545,109"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="542,104,641,84,637,87,545,108"/>
 <area shape="rect" id="Node000012" href="$classphysics_1_1SphereCollider.html" title=" " alt="" coords="620,109,794,137"/>
-<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="543,121,622,122,617,125,545,126"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="543,121,622,122,617,125,545,125"/>
 <area shape="rect" id="Node000014" href="$classphysics_1_1FixedJoint.html" title=" " alt="" coords="636,161,778,189"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="498,255,546,226,601,199,641,188,637,191,603,204,549,231,502,258"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="490,278,539,238,601,199,638,187,634,191,604,204,542,242,494,282"/>
 <area shape="rect" id="Node000015" href="$classphysics_1_1HingeJoint.html" title=" " alt="" coords="634,213,780,241"/>
-<area shape="poly" id="edge14_Node000013_Node000015" title=" " alt="" coords="541,260,641,240,637,243,544,265"/>
-<area shape="rect" id="Node000016" href="$classphysics_1_1PinJoint.html" title=" " alt="" coords="643,265,771,293"/>
-<area shape="poly" id="edge15_Node000013_Node000016" title=" " alt="" coords="542,277,645,278,641,281,544,282"/>
-<area shape="rect" id="Node000017" href="$classphysics_1_1SliderJoint.html" title=" " alt="" coords="635,317,779,345"/>
-<area shape="poly" id="edge16_Node000013_Node000017" title=" " alt="" coords="542,293,642,316,637,318,543,298"/>
-<area shape="rect" id="Node000019" href="$classphysics_1_1DynamicRigidbody.html" title=" " alt="" coords="606,369,808,397"/>
-<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="550,397,608,392,604,395,553,402"/>
-<area shape="rect" id="Node000020" href="$classphysics_1_1KinematicRigidbody.html" title=" " alt="" coords="602,421,812,449"/>
-<area shape="poly" id="edge19_Node000018_Node000020" title=" " alt="" coords="551,416,604,422,599,425,553,421"/>
-<area shape="rect" id="Node000021" href="$classphysics_1_1StaticRigidbody.html" title=" " alt="" coords="617,473,797,501"/>
-<area shape="poly" id="edge20_Node000018_Node000021" title=" " alt="" coords="533,425,555,433,580,446,603,458,643,472,638,474,601,463,577,450,553,438,535,430"/>
-<area shape="rect" id="Node000025" href="$classtoast_1_1AudioBoxEmitter.html" title="Box&#45;shaped audio source." alt="" coords="621,525,793,553"/>
-<area shape="poly" id="edge24_Node000024_Node000025" title=" " alt="" coords="569,551,623,547,618,549,571,556"/>
-<area shape="rect" id="Node000026" href="$classtoast_1_1AudioCapsuleEmitter.html" title="Capsule&#45;shaped audio source." alt="" coords="607,577,807,605"/>
-<area shape="poly" id="edge25_Node000024_Node000026" title=" " alt="" coords="569,574,609,579,604,581,571,579"/>
-<area shape="rect" id="Node000027" href="$classtoast_1_1AudioEmitter3D.html" title="Simple point&#45;source 3D emitter." alt="" coords="624,629,790,657"/>
-<area shape="poly" id="edge26_Node000024_Node000027" title=" " alt="" coords="533,581,555,589,580,602,603,614,643,628,638,629,601,619,577,606,553,594,535,586"/>
-<area shape="rect" id="Node000028" href="$classtoast_1_1AudioSphereEmitter.html" title="Sphere&#45;shaped audio source." alt="" coords="611,681,803,709"/>
-<area shape="poly" id="edge27_Node000024_Node000028" title=" " alt="" coords="546,583,556,589,573,609,581,629,588,648,604,666,627,680,622,681,601,671,583,651,576,631,568,612,553,593,547,588"/>
-<area shape="rect" id="Node000035" href="$classtoast_1_1AmbientLight.html" title=" " alt="" coords="632,785,782,813"/>
-<area shape="poly" id="edge34_Node000034_Node000035" title=" " alt="" coords="526,857,553,847,601,823,643,812,639,815,603,828,555,852,528,862"/>
-<area shape="rect" id="Node000036" href="$classtoast_1_1DirectionalLight.html" title=" " alt="" coords="624,837,790,865"/>
-<area shape="poly" id="edge35_Node000034_Node000036" title=" " alt="" coords="527,867,626,859,621,861,528,873"/>
-<area shape="rect" id="Node000037" href="$classtoast_1_1PointLight.html" title=" " alt="" coords="643,889,771,917"/>
-<area shape="poly" id="edge36_Node000034_Node000037" title=" " alt="" coords="527,881,645,895,640,897,528,886"/>
-<area shape="rect" id="Node000038" href="$classtoast_1_1Spotlight.html" title=" " alt="" coords="647,941,767,969"/>
-<area shape="poly" id="edge37_Node000034_Node000038" title=" " alt="" coords="527,891,555,901,580,914,603,926,649,942,644,943,601,931,577,918,553,906,527,896"/>
-<area shape="rect" id="Node000044" href="$classtoast_1_1AudioVolume.html" title="Base interface for audio&#45;reactive volumes." alt="" coords="633,1096,781,1124"/>
-<area shape="poly" id="edge43_Node000043_Node000044" title=" " alt="" coords="536,1126,635,1118,630,1118,536,1131"/>
-<area shape="rect" id="Node000047" href="$classtoast_1_1PostProcessVolume.html" title="A region of the world that grades the post chain while the camera is inside it." alt="" coords="612,1148,802,1176"/>
-<area shape="poly" id="edge44_Node000043_Node000047" title=" " alt="" coords="536,1141,615,1152,609,1152,536,1147"/>
+<area shape="poly" id="edge14_Node000013_Node000015" title=" " alt="" coords="514,282,602,251,647,240,643,243,603,256,517,287"/>
+<area shape="rect" id="Node000016" href="$classphysics_1_1LevitationJoint.html" title=" " alt="" coords="621,265,793,293"/>
+<area shape="poly" id="edge15_Node000013_Node000016" title=" " alt="" coords="541,294,622,287,618,290,544,299"/>
+<area shape="rect" id="Node000017" href="$classphysics_1_1PinJoint.html" title=" " alt="" coords="643,317,771,345"/>
+<area shape="poly" id="edge16_Node000013_Node000017" title=" " alt="" coords="542,311,645,323,641,325,544,315"/>
+<area shape="rect" id="Node000018" href="$classphysics_1_1SliderJoint.html" title=" " alt="" coords="635,369,779,397"/>
+<area shape="poly" id="edge17_Node000013_Node000018" title=" " alt="" coords="514,322,603,354,648,368,643,370,602,359,515,327"/>
+<area shape="rect" id="Node000020" href="$classphysics_1_1DynamicRigidbody.html" title=" " alt="" coords="606,421,808,449"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="550,449,608,444,604,447,553,454"/>
+<area shape="rect" id="Node000021" href="$classphysics_1_1KinematicRigidbody.html" title=" " alt="" coords="602,473,812,501"/>
+<area shape="poly" id="edge20_Node000019_Node000021" title=" " alt="" coords="551,468,604,474,599,477,553,473"/>
+<area shape="rect" id="Node000022" href="$classphysics_1_1StaticRigidbody.html" title=" " alt="" coords="617,525,797,553"/>
+<area shape="poly" id="edge21_Node000019_Node000022" title=" " alt="" coords="533,477,555,485,580,498,603,510,643,524,638,526,601,515,577,502,553,490,535,482"/>
+<area shape="rect" id="Node000026" href="$classtoast_1_1AudioBoxEmitter.html" title="Box&#45;shaped audio source." alt="" coords="621,577,793,605"/>
+<area shape="poly" id="edge25_Node000025_Node000026" title=" " alt="" coords="569,603,623,599,618,601,571,608"/>
+<area shape="rect" id="Node000027" href="$classtoast_1_1AudioCapsuleEmitter.html" title="Capsule&#45;shaped audio source." alt="" coords="607,629,807,657"/>
+<area shape="poly" id="edge26_Node000025_Node000027" title=" " alt="" coords="569,626,609,631,604,633,571,631"/>
+<area shape="rect" id="Node000028" href="$classtoast_1_1AudioEmitter3D.html" title="Simple point&#45;source 3D emitter." alt="" coords="624,681,790,709"/>
+<area shape="poly" id="edge27_Node000025_Node000028" title=" " alt="" coords="533,633,555,641,580,654,603,666,643,680,638,681,601,671,577,658,553,646,535,638"/>
+<area shape="rect" id="Node000029" href="$classtoast_1_1AudioSphereEmitter.html" title="Sphere&#45;shaped audio source." alt="" coords="611,733,803,761"/>
+<area shape="poly" id="edge28_Node000025_Node000029" title=" " alt="" coords="546,635,556,641,573,661,581,681,588,700,604,718,627,732,622,733,601,723,583,703,576,683,568,664,553,645,547,640"/>
+<area shape="rect" id="Node000036" href="$classtoast_1_1AmbientLight.html" title=" " alt="" coords="632,837,782,865"/>
+<area shape="poly" id="edge35_Node000035_Node000036" title=" " alt="" coords="526,909,553,899,601,875,643,864,639,867,603,880,555,904,528,914"/>
+<area shape="rect" id="Node000037" href="$classtoast_1_1DirectionalLight.html" title=" " alt="" coords="624,889,790,917"/>
+<area shape="poly" id="edge36_Node000035_Node000037" title=" " alt="" coords="527,919,626,911,621,913,528,925"/>
+<area shape="rect" id="Node000038" href="$classtoast_1_1PointLight.html" title=" " alt="" coords="643,941,771,969"/>
+<area shape="poly" id="edge37_Node000035_Node000038" title=" " alt="" coords="527,933,645,947,640,949,528,938"/>
+<area shape="rect" id="Node000039" href="$classtoast_1_1Spotlight.html" title=" " alt="" coords="647,993,767,1021"/>
+<area shape="poly" id="edge38_Node000035_Node000039" title=" " alt="" coords="527,943,555,953,580,966,603,978,649,994,644,995,601,983,577,970,553,958,527,948"/>
+<area shape="rect" id="Node000045" href="$classtoast_1_1AudioVolume.html" title="Base interface for audio&#45;reactive volumes." alt="" coords="633,1175,781,1202"/>
+<area shape="poly" id="edge44_Node000044_Node000045" title=" " alt="" coords="536,1186,635,1188,630,1189,536,1191"/>
 </map>

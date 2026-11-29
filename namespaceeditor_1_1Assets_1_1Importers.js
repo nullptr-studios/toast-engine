@@ -20,6 +20,7 @@ var namespaceeditor_1_1Assets_1_1Importers =
     [ "SettingFieldVM", "classeditor_1_1Assets_1_1Importers_1_1SettingFieldVM.html", null ],
     [ "TextureImporter", "classeditor_1_1Assets_1_1Importers_1_1TextureImporter.html", "classeditor_1_1Assets_1_1Importers_1_1TextureImporter" ],
     [ "UIImageImporter", "classeditor_1_1Assets_1_1Importers_1_1UIImageImporter.html", "classeditor_1_1Assets_1_1Importers_1_1UIImageImporter" ],
+    [ "VideoImporter", "classeditor_1_1Assets_1_1Importers_1_1VideoImporter.html", "classeditor_1_1Assets_1_1Importers_1_1VideoImporter" ],
     [ "VoxImporter", "classeditor_1_1Assets_1_1Importers_1_1VoxImporter.html", "classeditor_1_1Assets_1_1Importers_1_1VoxImporter" ],
     [ "TextureColorSpace", "namespaceeditor_1_1Assets_1_1Importers.html#a71e6d49782ff0e98832446f15f2a0f47", null ]
 ];

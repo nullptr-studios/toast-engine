@@ -147,7 +147,7 @@ Collaboration diagram for input::Axis2DTrigger:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a3e0838b39fb6a09ac8e84f231fe2e57d" id="r_a3e0838b39fb6a09ac8e84f231fe2e57d"><td class="memItemLeft"><a id="a3e0838b39fb6a09ac8e84f231fe2e57d" name="a3e0838b39fb6a09ac8e84f231fe2e57d"></a>
-&#160;</td><td class="memItemRight"><b>Axis2DTrigger</b> (const toml::table &amp;t, <a class="el" href="value_8hpp.html#a8f28be5d81868506148c8ba232cd5f19">ValueType</a>)</td></tr>
+&#160;</td><td class="memItemRight"><b>Axis2DTrigger</b> (const toml::table &amp;t, <a class="el" href="input_2value_8hpp.html#a8f28be5d81868506148c8ba232cd5f19">ValueType</a>)</td></tr>
 <tr class="memitem:ac10ca18873524bca7d52a8302a81ac0f" id="r_ac10ca18873524bca7d52a8302a81ac0f"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ac10ca18873524bca7d52a8302a81ac0f">evaluate</a> (const <a class="el" href="structinput_1_1InputSample.html">InputSample</a> &amp;sample, const <a class="el" href="structinput_1_1EvalContext.html">EvalContext</a> &amp;) -&gt; <a class="el" href="structinput_1_1ITrigger_1_1Result.html">Result</a> override</td></tr>
 <tr class="memdesc:ac10ca18873524bca7d52a8302a81ac0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the trigger against the current input sample.  <br /></td></tr>
 <tr class="memitem:a5e229bc7347fdc89a87e4299c83ff8af" id="r_a5e229bc7347fdc89a87e4299c83ff8af"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a5e229bc7347fdc89a87e4299c83ff8af">name</a> () const -&gt; std::string_view override</td></tr>
@@ -160,7 +160,7 @@ auto&#160;</td><td class="memItemRight"><b>operator=</b> (const ITrigger &amp;) 
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
 <tr class="inherit_header pub_static_methods_classinput_1_1ITrigger"><td colspan="2">Static Public Member Functions inherited from <a class="el" href="classinput_1_1ITrigger.html">input::ITrigger</a></td></tr>
-<tr class="memitem:a40c24837fc1e08e3d04a8725bf96e3aa pub_static_methods_classinput_1_1ITrigger" id="r_a40c24837fc1e08e3d04a8725bf96e3aa"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="classinput_1_1ITrigger.html#a40c24837fc1e08e3d04a8725bf96e3aa">fromToml</a> (const toml::table &amp;table, <a class="el" href="value_8hpp.html#a8f28be5d81868506148c8ba232cd5f19">ValueType</a> vt) -&gt; std::shared_ptr&lt; ITrigger &gt;</td></tr>
+<tr class="memitem:a40c24837fc1e08e3d04a8725bf96e3aa pub_static_methods_classinput_1_1ITrigger" id="r_a40c24837fc1e08e3d04a8725bf96e3aa"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="classinput_1_1ITrigger.html#a40c24837fc1e08e3d04a8725bf96e3aa">fromToml</a> (const toml::table &amp;table, <a class="el" href="input_2value_8hpp.html#a8f28be5d81868506148c8ba232cd5f19">ValueType</a> vt) -&gt; std::shared_ptr&lt; ITrigger &gt;</td></tr>
 <tr class="memdesc:a40c24837fc1e08e3d04a8725bf96e3aa pub_static_methods_classinput_1_1ITrigger"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a trigger from a TOML table keyed by its "name" field.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>

@@ -1,0 +1,28 @@
+<map id="engine/src/toast/physics/debug_visuals.hpp" name="engine/src/toast/physics/debug_visuals.hpp">
+<area shape="rect" id="Node000001" title="How the simulation is drawn for the debug parameters." alt="" coords="67,5,245,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="104,174,208,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,48,159,159,154,157,154,52"/>
+<area shape="rect" id="Node000003" href="$export_8hpp.html" title=" " alt="" coords="5,249,134,277"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,48,122,107,95,175,78,235,73,233,90,173,117,105,144,53"/>
+<area shape="rect" id="Node000004" href="$body_8hpp.html" title="Body identifiers, creation data, and copied runtime state." alt="" coords="300,98,469,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="217,48,336,91,331,94,217,53"/>
+<area shape="poly" id="edge12_Node000004_Node000002" title=" " alt="" coords="341,128,212,171,210,166,346,125"/>
+<area shape="rect" id="Node000005" href="$layers_8hpp.html" title="Collision layers." alt="" coords="232,174,321,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="367,125,309,167,307,162,362,127"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="578,249,644,277"/>
+<area shape="poly" id="edge11_Node000004_Node000006" title=" " alt="" coords="469,114,541,120,614,131,677,148,700,159,717,172,723,183,724,195,711,215,687,233,659,247,657,242,685,228,707,212,719,194,718,185,713,175,698,163,675,153,613,136,540,125,470,119"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="345,174,423,201"/>
+<area shape="poly" id="edge10_Node000004_Node000010" title=" " alt="" coords="386,124,386,159,382,157,383,128"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="447,174,620,201"/>
+<area shape="poly" id="edge13_Node000004_Node000011" title=" " alt="" coords="411,124,496,166,491,167,410,129"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="644,174,703,201"/>
+<area shape="poly" id="edge14_Node000004_Node000012" title=" " alt="" coords="442,124,632,172,626,173,441,129"/>
+<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="241,204,122,246,120,241,237,200"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="322,196,566,250,561,253,321,201"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="247,249,305,277"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="278,200,278,235,274,232,274,204"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="329,249,426,277"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="295,199,350,240,345,240,293,204"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="161,249,223,277"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="264,201,220,241,217,237,259,203"/>
+</map>

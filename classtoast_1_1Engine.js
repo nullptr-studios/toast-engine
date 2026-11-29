@@ -7,6 +7,7 @@ var classtoast_1_1Engine =
     [ "playWorkspace", "classtoast_1_1Engine.html#a901620291573a094ba7b625bc8e975f4", null ],
     [ "popApplication", "classtoast_1_1Engine.html#a3571fc6b86d24721b6ca9b6cae3a2e34", null ],
     [ "refreshNodeInfos", "classtoast_1_1Engine.html#a78593ab9e11d3f7d994538b82654dea9", null ],
+    [ "revealGameWindow", "classtoast_1_1Engine.html#a6abb3ec549168b1168bee2061161c9e8", null ],
     [ "startGame", "classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57", null ],
     [ "viewportTarget", "classtoast_1_1Engine.html#adf6ad6837641effe8705546361eeddbf", null ]
 ];

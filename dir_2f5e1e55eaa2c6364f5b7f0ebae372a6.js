@@ -13,6 +13,8 @@ var dir_2f5e1e55eaa2c6364f5b7f0ebae372a6 =
     [ "control_box.hpp", "control__box_8hpp.html", "control__box_8hpp" ],
     [ "directional_light.hpp", "directional__light_8hpp.html", "directional__light_8hpp" ],
     [ "editor_camera.hpp", "editor__camera_8hpp.html", "editor__camera_8hpp" ],
+    [ "editor_params.hpp", "editor__params_8hpp.html", "editor__params_8hpp" ],
+    [ "fly_camera.hpp", "fly__camera_8hpp.html", "fly__camera_8hpp" ],
     [ "fog_volume.cpp", "fog__volume_8cpp.html", null ],
     [ "fog_volume.hpp", "fog__volume_8hpp.html", "fog__volume_8hpp" ],
     [ "gizmo_layout.hpp", "gizmo__layout_8hpp.html", "gizmo__layout_8hpp" ],
@@ -42,5 +44,6 @@ var dir_2f5e1e55eaa2c6364f5b7f0ebae372a6 =
     [ "workspace_history.hpp", "workspace__history_8hpp_source.html", null ],
     [ "world.hpp", "world_8hpp_source.html", null ],
     [ "world_events.hpp", "world__events_8hpp.html", "world__events_8hpp" ],
+    [ "world_params.hpp", "world__params_8hpp.html", "world__params_8hpp" ],
     [ "world_test_access.hpp", "world__test__access_8hpp_source.html", null ]
 ];

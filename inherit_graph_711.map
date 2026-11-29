@@ -1,3 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classtoast_1_1settings_1_1Settings.html" title="The engine&#45;wide settings registry." alt="" coords="5,5,181,33"/>
+<area shape="rect" id="Node000000" href="$classtoast_1_1params_1_1ConfigSource.html" title=" " alt="" coords="5,48,210,76"/>
+<area shape="rect" id="Node000001" href="$classtoast_1_1params_1_1DirectoryConfigSource.html" title=" " alt="" coords="263,5,442,50"/>
+<area shape="poly" id="edge800_Node000000_Node000001" title=" " alt="" coords="224,43,265,40,260,41,225,48"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1PackConfigSource.html" title=" " alt="" coords="258,75,448,119"/>
+<area shape="poly" id="edge801_Node000000_Node000002" title=" " alt="" coords="225,76,260,83,254,84,225,82"/>
 </map>

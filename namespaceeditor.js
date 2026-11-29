@@ -10,6 +10,7 @@ var namespaceeditor =
     [ "Install", "namespaceeditor_1_1Install.html", null ],
     [ "Logger", "namespaceeditor_1_1Logger.html", "namespaceeditor_1_1Logger" ],
     [ "LuaEditor", "namespaceeditor_1_1LuaEditor.html", "namespaceeditor_1_1LuaEditor" ],
+    [ "Settings", "namespaceeditor_1_1Settings.html", "namespaceeditor_1_1Settings" ],
     [ "StartWindow", "namespaceeditor_1_1StartWindow.html", "namespaceeditor_1_1StartWindow" ],
     [ "VoxelEditor", "namespaceeditor_1_1VoxelEditor.html", "namespaceeditor_1_1VoxelEditor" ],
     [ "Workspace", "namespaceeditor_1_1Workspace.html", "namespaceeditor_1_1Workspace" ],

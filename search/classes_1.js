@@ -24,7 +24,7 @@ var searchData=
   ['bonepose_21',['BonePose',['../structassets_1_1BonePose.html',1,'assets']]],
   ['boolbox_22',['BoolBox',['../classeditor_1_1Components_1_1Elements_1_1BoolBox.html',1,'editor::Components::Elements']]],
   ['boolfillconverter_23',['BoolFillConverter',['../classeditor_1_1Converters_1_1BoolFillConverter.html',1,'editor::Converters']]],
-  ['boolsettingrow_24',['BoolSettingRow',['../classeditor_1_1Workspace_1_1BoolSettingRow.html',1,'editor::Workspace']]],
+  ['boolsettingrow_24',['BoolSettingRow',['../classeditor_1_1Settings_1_1BoolSettingRow.html',1,'editor::Settings']]],
   ['booltoopacityconverter_25',['BoolToOpacityConverter',['../classeditor_1_1Converters_1_1BoolToOpacityConverter.html',1,'editor::Converters']]],
   ['boundview_26',['BoundView',['../structrenderer_1_1MaterialPass_1_1InstanceResources_1_1BoundView.html',1,'renderer::MaterialPass::InstanceResources']]],
   ['box_27',['Box',['../structrenderer_1_1Box.html',1,'renderer::Box'],['../structrenderer_1_1gi__clip_1_1Box.html',1,'renderer::gi_clip::Box'],['../classtoast_1_1Box.html',1,'toast::Box&lt; T &gt;']]],

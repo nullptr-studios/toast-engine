@@ -1,0 +1,5 @@
+<map id="editor.Components.Elements.ColorWheel" name="editor.Components.Elements.ColorWheel">
+<area shape="rect" id="Node000001" title="Grading wheel for a tint stored as white plus a brightness free offset, the way the engine reads lift..." alt="" coords="5,81,219,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="78,5,146,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,47,114,81,110,79,110,51"/>
+</map>

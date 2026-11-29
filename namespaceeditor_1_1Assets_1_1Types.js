@@ -36,6 +36,7 @@ var namespaceeditor_1_1Assets_1_1Types =
     [ "UIImageAsset", "classeditor_1_1Assets_1_1Types_1_1UIImageAsset.html", null ],
     [ "UIStyleAsset", "classeditor_1_1Assets_1_1Types_1_1UIStyleAsset.html", null ],
     [ "VcaAsset", "classeditor_1_1Assets_1_1Types_1_1VcaAsset.html", null ],
+    [ "VideoAsset", "classeditor_1_1Assets_1_1Types_1_1VideoAsset.html", null ],
     [ "VoxelModelAsset", "classeditor_1_1Assets_1_1Types_1_1VoxelModelAsset.html", null ],
     [ "VoxelPaletteAsset", "classeditor_1_1Assets_1_1Types_1_1VoxelPaletteAsset.html", null ]
 ];

@@ -25,7 +25,8 @@ var searchData=
   ['editor_3a_3aluaeditor_3a_3alayout_22',['Layout',['../namespaceeditor_1_1LuaEditor_1_1Layout.html',1,'editor::LuaEditor']]],
   ['editor_3a_3aluaeditor_3a_3asyntax_23',['Syntax',['../namespaceeditor_1_1LuaEditor_1_1Syntax.html',1,'editor::LuaEditor']]],
   ['editor_3a_3aluaeditor_3a_3atypes_24',['Types',['../namespaceeditor_1_1LuaEditor_1_1Types.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3astartwindow_25',['StartWindow',['../namespaceeditor_1_1StartWindow.html',1,'editor']]],
-  ['editor_3a_3avoxeleditor_26',['VoxelEditor',['../namespaceeditor_1_1VoxelEditor.html',1,'editor']]],
-  ['editor_3a_3aworkspace_27',['Workspace',['../namespaceeditor_1_1Workspace.html',1,'editor']]]
+  ['editor_3a_3asettings_25',['Settings',['../namespaceeditor_1_1Settings.html',1,'editor']]],
+  ['editor_3a_3astartwindow_26',['StartWindow',['../namespaceeditor_1_1StartWindow.html',1,'editor']]],
+  ['editor_3a_3avoxeleditor_27',['VoxelEditor',['../namespaceeditor_1_1VoxelEditor.html',1,'editor']]],
+  ['editor_3a_3aworkspace_28',['Workspace',['../namespaceeditor_1_1Workspace.html',1,'editor']]]
 ];

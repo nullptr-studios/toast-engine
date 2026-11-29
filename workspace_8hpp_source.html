@@ -404,40 +404,45 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('workspace_8hpp
 <div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>  }</div>
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span> </div>
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>  <span class="keyword">auto</span> isValid() const -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keywordflow">return</span> m_root_node.<a class="code hl_function" href="classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb">exists</a>();</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>  <span class="keyword">auto</span> rootBox() const -&gt; Box&lt;Node&gt; {</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keywordflow">return</span> m_root_node;</div>
 <div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>  }</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>  <span class="keyword">auto</span> findPrefabInstance(UID prefab, UID instance) -&gt; Box&lt;Node&gt;;</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span> </div>
-<div class="foldopen" id="foldopen00341" data-start="{" data-end="};">
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno"><a class="line" href="structtoast_1_1Workspace_1_1GizmoRenderState.html">  341</a></span>  <span class="keyword">struct </span><a class="code hl_struct" href="structtoast_1_1Workspace_1_1GizmoRenderState.html">GizmoRenderState</a> {</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="keywordtype">bool</span> visible = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <a class="code hl_enumeration" href="gizmo__layout_8hpp.html#a26ba0ceff8dbf69c21a2df47c1941d16">GizmoTool</a> tool = GizmoTool::select;</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    glm::vec3 origin {0.0f};</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    glm::quat orientation {1.0f, 0.0f, 0.0f, 0.0f};</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <a class="code hl_enumeration" href="gizmo__layout_8hpp.html#a97503304f8d31e85c7550dbe2d54ef47">GizmoHandle</a> hover = GizmoHandle::none;</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <a class="code hl_enumeration" href="gizmo__layout_8hpp.html#a97503304f8d31e85c7550dbe2d54ef47">GizmoHandle</a> active = GizmoHandle::none;</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno"><a class="line" href="structtoast_1_1Workspace_1_1GizmoRenderState.html#a4b5753f8c37c79574276711c44129fbc">  348</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structtoast_1_1Workspace_1_1GizmoRenderState.html#a4b5753f8c37c79574276711c44129fbc">drag_scale_factor</a> = 1.0f;    </div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    std::array&lt;SizeHandlePoint, k_max_size_handles&gt; size_handles {};</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    uint32_t size_handle_count = 0;</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    <span class="keywordtype">float</span> size_handle_scale = 1.0f;</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>  };</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>  <span class="keyword">auto</span> isValid() const -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">return</span> m_root_node.<a class="code hl_function" href="classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb">exists</a>();</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>  }</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>  <span class="keyword">auto</span> findPrefabInstance(UID prefab, UID instance) -&gt; Box&lt;Node&gt;;</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
+<div class="foldopen" id="foldopen00346" data-start="{" data-end="};">
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno"><a class="line" href="structtoast_1_1Workspace_1_1GizmoRenderState.html">  346</a></span>  <span class="keyword">struct </span><a class="code hl_struct" href="structtoast_1_1Workspace_1_1GizmoRenderState.html">GizmoRenderState</a> {</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keywordtype">bool</span> visible = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <a class="code hl_enumeration" href="gizmo__layout_8hpp.html#a26ba0ceff8dbf69c21a2df47c1941d16">GizmoTool</a> tool = GizmoTool::select;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    glm::vec3 origin {0.0f};</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    glm::quat orientation {1.0f, 0.0f, 0.0f, 0.0f};</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    <a class="code hl_enumeration" href="gizmo__layout_8hpp.html#a97503304f8d31e85c7550dbe2d54ef47">GizmoHandle</a> hover = GizmoHandle::none;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    <a class="code hl_enumeration" href="gizmo__layout_8hpp.html#a97503304f8d31e85c7550dbe2d54ef47">GizmoHandle</a> active = GizmoHandle::none;</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno"><a class="line" href="structtoast_1_1Workspace_1_1GizmoRenderState.html#a4b5753f8c37c79574276711c44129fbc">  353</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structtoast_1_1Workspace_1_1GizmoRenderState.html#a4b5753f8c37c79574276711c44129fbc">drag_scale_factor</a> = 1.0f;    </div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    std::array&lt;SizeHandlePoint, k_max_size_handles&gt; size_handles {};</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    uint32_t size_handle_count = 0;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keywordtype">float</span> size_handle_scale = 1.0f;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>  };</div>
 </div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span></div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>  <span class="keyword">auto</span> gizmoRenderState() const -&gt; GizmoRenderState;</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span></div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>  <span class="keywordtype">void</span> collectOutlinedRids(std::vector&lt;uint64_t&gt;&amp; rids) const;</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>};</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span></div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>  <span class="keyword">auto</span> gizmoRenderState() const -&gt; GizmoRenderState;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span></div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>  <span class="keywordtype">void</span> collectOutlinedRids(std::vector&lt;uint64_t&gt;&amp; rids) const;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>};</div>
 </div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>}</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>}</div>
 <div class="ttc" id="aclassevent_1_1Listener_html"><div class="ttname"><a href="classevent_1_1Listener.html">event::Listener</a></div><div class="ttdoc">manages the lifetime, subscription, and unsubscription of callbacks</div><div class="ttdef"><b>Definition</b> listener.hpp:39</div></div>
 <div class="ttc" id="aclasstoast_1_1Box_html"><div class="ttname"><a href="classtoast_1_1Box.html">toast::Box</a></div><div class="ttdoc">Intrusive reference-counted handle to a Node.</div><div class="ttdef"><b>Definition</b> box.hpp:35</div></div>
 <div class="ttc" id="aclasstoast_1_1Box_html_af359d9d88225675aac24ab83d4809eeb"><div class="ttname"><a href="classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb">toast::Box::exists</a></div><div class="ttdeci">auto exists() const noexcept -&gt; bool</div><div class="ttdoc">Whether this box holds a live node.</div><div class="ttdef"><b>Definition</b> box.inl:135</div></div>
-<div class="ttc" id="aclasstoast_1_1EditorCameraController_html"><div class="ttname"><a href="classtoast_1_1EditorCameraController.html">toast::EditorCameraController</a></div><div class="ttdef"><b>Definition</b> editor_camera.hpp:15</div></div>
+<div class="ttc" id="aclasstoast_1_1EditorCameraController_html"><div class="ttname"><a href="classtoast_1_1EditorCameraController.html">toast::EditorCameraController</a></div><div class="ttdef"><b>Definition</b> editor_camera.hpp:16</div></div>
 <div class="ttc" id="aclasstoast_1_1Node_html"><div class="ttname"><a href="classtoast_1_1Node.html">toast::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:81</div></div>
 <div class="ttc" id="aclasstoast_1_1ProceduralVoxel_html"><div class="ttname"><a href="classtoast_1_1ProceduralVoxel.html">toast::ProceduralVoxel</a></div><div class="ttdef"><b>Definition</b> procedural_voxel.hpp:45</div></div>
 <div class="ttc" id="aclasstoast_1_1Ruler_html"><div class="ttname"><a href="classtoast_1_1Ruler.html">toast::Ruler</a></div><div class="ttdoc">Measurements the editor ruler tool holds in a workspace, drawn as debug lines.</div><div class="ttdef"><b>Definition</b> ruler.hpp:20</div></div>
@@ -463,8 +468,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('workspace_8hpp
 <div class="ttc" id="aruler_8hpp_html"><div class="ttname"><a href="ruler_8hpp.html">ruler.hpp</a></div></div>
 <div class="ttc" id="astructtoast_1_1UID_html"><div class="ttname"><a href="structtoast_1_1UID.html">toast::UID</a></div><div class="ttdef"><b>Definition</b> uid.hpp:20</div></div>
 <div class="ttc" id="astructtoast_1_1Workspace_1_1EmptyTag_html"><div class="ttname"><a href="structtoast_1_1Workspace_1_1EmptyTag.html">toast::Workspace::EmptyTag</a></div><div class="ttdoc">disambiguates the protected ctor from Workspace(UID)</div><div class="ttdef"><b>Definition</b> workspace.hpp:120</div></div>
-<div class="ttc" id="astructtoast_1_1Workspace_1_1GizmoRenderState_html"><div class="ttname"><a href="structtoast_1_1Workspace_1_1GizmoRenderState.html">toast::Workspace::GizmoRenderState</a></div><div class="ttdef"><b>Definition</b> workspace.hpp:341</div></div>
-<div class="ttc" id="astructtoast_1_1Workspace_1_1GizmoRenderState_html_a4b5753f8c37c79574276711c44129fbc"><div class="ttname"><a href="structtoast_1_1Workspace_1_1GizmoRenderState.html#a4b5753f8c37c79574276711c44129fbc">toast::Workspace::GizmoRenderState::drag_scale_factor</a></div><div class="ttdeci">float drag_scale_factor</div><div class="ttdoc">scale tool only: live multiplicative factor for the active handle</div><div class="ttdef"><b>Definition</b> workspace.hpp:348</div></div>
+<div class="ttc" id="astructtoast_1_1Workspace_1_1GizmoRenderState_html"><div class="ttname"><a href="structtoast_1_1Workspace_1_1GizmoRenderState.html">toast::Workspace::GizmoRenderState</a></div><div class="ttdef"><b>Definition</b> workspace.hpp:346</div></div>
+<div class="ttc" id="astructtoast_1_1Workspace_1_1GizmoRenderState_html_a4b5753f8c37c79574276711c44129fbc"><div class="ttname"><a href="structtoast_1_1Workspace_1_1GizmoRenderState.html#a4b5753f8c37c79574276711c44129fbc">toast::Workspace::GizmoRenderState::drag_scale_factor</a></div><div class="ttdeci">float drag_scale_factor</div><div class="ttdoc">scale tool only: live multiplicative factor for the active handle</div><div class="ttdef"><b>Definition</b> workspace.hpp:353</div></div>
 <div class="ttc" id="astructtoast_1_1Workspace_1_1SceneHit_html"><div class="ttname"><a href="structtoast_1_1Workspace_1_1SceneHit.html">toast::Workspace::SceneHit</a></div><div class="ttdef"><b>Definition</b> workspace.hpp:261</div></div>
 <div class="ttc" id="astructtoast_1_1Workspace_1_1SizeHandlePoint_html"><div class="ttname"><a href="structtoast_1_1Workspace_1_1SizeHandlePoint.html">toast::Workspace::SizeHandlePoint</a></div><div class="ttdef"><b>Definition</b> workspace.hpp:42</div></div>
 <div class="ttc" id="astructtoast_1_1Workspace_1_1SnapSetting_html"><div class="ttname"><a href="structtoast_1_1Workspace_1_1SnapSetting.html">toast::Workspace::SnapSetting</a></div><div class="ttdef"><b>Definition</b> workspace.hpp:134</div></div>

@@ -199,9 +199,9 @@ auto&#160;</td><td class="memItemRight"><b>debugInfo</b> () const -&gt; const <a
 <tr class="memitem:a98cfe326f9399b7e43ddfb78d5accd5d" id="r_a98cfe326f9399b7e43ddfb78d5accd5d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a98cfe326f9399b7e43ddfb78d5accd5d">setChangeHistory</a> (<a class="el" href="classrenderer_1_1VoxelChangeHistory.html">VoxelChangeHistory</a> history)</td></tr>
 <tr class="memitem:a16d33f688b7019f14c68235e62c4547d" id="r_a16d33f688b7019f14c68235e62c4547d"><td class="memItemLeft"><a id="a16d33f688b7019f14c68235e62c4547d" name="a16d33f688b7019f14c68235e62c4547d"></a>
 auto&#160;</td><td class="memItemRight"><b>changeHistory</b> () const -&gt; const <a class="el" href="classrenderer_1_1VoxelChangeHistory.html">VoxelChangeHistory</a> &amp;</td></tr>
-<tr class="memitem:a7b39c85b419d9b7b9e723994b6a27956" id="r_a7b39c85b419d9b7b9e723994b6a27956"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7b39c85b419d9b7b9e723994b6a27956">setGlassBricks</a> (std::vector&lt; std::vector&lt; uint32_t &gt; &gt; bricks)</td></tr>
 <tr class="memitem:abe66f33fda6613e618b1196ac86006e3" id="r_abe66f33fda6613e618b1196ac86006e3"><td class="memItemLeft"><a id="abe66f33fda6613e618b1196ac86006e3" name="abe66f33fda6613e618b1196ac86006e3"></a>
 auto&#160;</td><td class="memItemRight"><b>glassBricks</b> (uint32_t record) const -&gt; std::span&lt; const uint32_t &gt;</td></tr>
+<tr class="memdesc:abe66f33fda6613e618b1196ac86006e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per record grid indices of its glass bricks. <br /></td></tr>
 <tr class="memitem:a24304e9455d66251951245d14145cfda" id="r_a24304e9455d66251951245d14145cfda"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a24304e9455d66251951245d14145cfda">setBrickLists</a> (std::vector&lt; std::shared_ptr&lt; const <a class="el" href="structrenderer_1_1VoxelBrickList.html">VoxelBrickList</a> &gt; &gt; lists)</td></tr>
 <tr class="memitem:a92256cf2917e22ac60160c3299f71c3c" id="r_a92256cf2917e22ac60160c3299f71c3c"><td class="memItemLeft"><a id="a92256cf2917e22ac60160c3299f71c3c" name="a92256cf2917e22ac60160c3299f71c3c"></a>
 auto&#160;</td><td class="memItemRight"><b>brickList</b> (uint32_t record) const -&gt; const std::shared_ptr&lt; const <a class="el" href="structrenderer_1_1VoxelBrickList.html">VoxelBrickList</a> &gt; &amp;</td></tr>
@@ -307,32 +307,6 @@ class&#160;</td><td class="memItemRight"><b>VoxelSceneUpload</b></td></tr>
 </table>
 </div><div class="memdoc">
 <dl class="section note"><dt>Note</dt><dd>Main thread only and before the upload is queued </dd></dl>
-
-</div>
-</div>
-<a id="a7b39c85b419d9b7b9e723994b6a27956" name="a7b39c85b419d9b7b9e723994b6a27956"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7b39c85b419d9b7b9e723994b6a27956">&#9670;&#160;</a></span>setGlassBricks()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void renderer::VoxelGpuStorage::setGlassBricks </td>
-          <td>(</td>
-          <td class="paramtype">std::vector&lt; std::vector&lt; uint32_t &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>bricks</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Per record grid indices of its glass bricks </p><dl class="section note"><dt>Note</dt><dd>Main thread only and before the upload is queued </dd></dl>
 
 </div>
 </div>

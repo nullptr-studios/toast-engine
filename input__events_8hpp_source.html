@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('input__events_
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span>input {</div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">class </span><a class="code hl_class" href="classinput_1_1Action.html">Action</a>;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="value_8hpp.html#ac5785785e54554eac750134f65f12b3c">ActionEvent</a> : uint8_t;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="input_2value_8hpp.html#ac5785785e54554eac750134f65f12b3c">ActionEvent</a> : uint8_t;</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="keycodes_8hpp.html#ad495ea0070fcea929e5e4c493eeb5342">Device</a> : uint8_t;</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>}</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
@@ -140,14 +140,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('input__events_
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
 <div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structevent_1_1InputEvent.html">   28</a></span><span class="keyword">struct </span>InputEvent : Event&lt;InputEvent&gt; {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  InputEvent(<a class="code hl_struct" href="structtoast_1_1UID.html">toast::UID</a> action_id, <a class="code hl_class" href="classinput_1_1Action.html">input::Action</a>&amp; action, <a class="code hl_enumeration" href="value_8hpp.html#ac5785785e54554eac750134f65f12b3c">input::ActionEvent</a> type)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  InputEvent(<a class="code hl_struct" href="structtoast_1_1UID.html">toast::UID</a> action_id, <a class="code hl_class" href="classinput_1_1Action.html">input::Action</a>&amp; action, <a class="code hl_enumeration" href="input_2value_8hpp.html#ac5785785e54554eac750134f65f12b3c">input::ActionEvent</a> type)</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>      : action_id(action_id),</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        action(action),</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        type(type) { }</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <a class="code hl_struct" href="structtoast_1_1UID.html">toast::UID</a> action_id;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <a class="code hl_class" href="classinput_1_1Action.html">input::Action</a>&amp; action;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <a class="code hl_enumeration" href="value_8hpp.html#ac5785785e54554eac750134f65f12b3c">input::ActionEvent</a> type;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <a class="code hl_enumeration" href="input_2value_8hpp.html#ac5785785e54554eac750134f65f12b3c">input::ActionEvent</a> type;</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
 </div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
@@ -215,13 +215,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('input__events_
 <div class="ttc" id="aclassassets_1_1Haptic_html"><div class="ttname"><a href="classassets_1_1Haptic.html">assets::Haptic</a></div><div class="ttdoc">Asset representing a single haptic effect loaded from a .thaptic file.</div><div class="ttdef"><b>Definition</b> haptic.hpp:33</div></div>
 <div class="ttc" id="aclassinput_1_1Action_html"><div class="ttname"><a href="classinput_1_1Action.html">input::Action</a></div><div class="ttdef"><b>Definition</b> action.hpp:21</div></div>
 <div class="ttc" id="acore__types_8hpp_html"><div class="ttname"><a href="core__types_8hpp.html">core_types.hpp</a></div><div class="ttdoc">Base types for the asset system.</div></div>
+<div class="ttc" id="ainput_2value_8hpp_html_ac5785785e54554eac750134f65f12b3c"><div class="ttname"><a href="input_2value_8hpp.html#ac5785785e54554eac750134f65f12b3c">input::ActionEvent</a></div><div class="ttdeci">ActionEvent</div><div class="ttdoc">Discrete event an action can emit, carried alongside the action in an InputEvent.</div><div class="ttdef"><b>Definition</b> value.hpp:76</div></div>
 <div class="ttc" id="akeycodes_8hpp_html_ad495ea0070fcea929e5e4c493eeb5342"><div class="ttname"><a href="keycodes_8hpp.html#ad495ea0070fcea929e5e4c493eeb5342">input::Device</a></div><div class="ttdeci">Device</div><div class="ttdoc">Physical device a keycode belongs to.</div><div class="ttdef"><b>Definition</b> keycodes.hpp:18</div></div>
 <div class="ttc" id="astructevent_1_1PlayHapticDirect_html_a4e6a8a1bceee3c4ea135db23bd285bbf"><div class="ttname"><a href="structevent_1_1PlayHapticDirect.html#a4e6a8a1bceee3c4ea135db23bd285bbf">event::PlayHapticDirect::PlayHapticDirect</a></div><div class="ttdeci">PlayHapticDirect(uint32_t controller, assets::Handle&lt; assets::Haptic &gt; haptic)</div><div class="ttdef"><b>Definition</b> input_events.hpp:92</div></div>
 <div class="ttc" id="astructevent_1_1PlayHaptic_html_aaa658fb8233c6fea36c12c383236708e"><div class="ttname"><a href="structevent_1_1PlayHaptic.html#aaa658fb8233c6fea36c12c383236708e">event::PlayHaptic::PlayHaptic</a></div><div class="ttdeci">PlayHaptic(std::string target, assets::Handle&lt; assets::Haptic &gt; haptic)</div><div class="ttdef"><b>Definition</b> input_events.hpp:79</div></div>
 <div class="ttc" id="astructevent_1_1ReloadInputActions_html"><div class="ttname"><a href="structevent_1_1ReloadInputActions.html">event::ReloadInputActions</a></div><div class="ttdoc">Requests that the input system rebuild its actions from the asset manifest.</div><div class="ttdef"><b>Definition</b> input_events.hpp:72</div></div>
 <div class="ttc" id="astructtoast_1_1UID_html"><div class="ttname"><a href="structtoast_1_1UID.html">toast::UID</a></div><div class="ttdef"><b>Definition</b> uid.hpp:20</div></div>
 <div class="ttc" id="auid_8hpp_html"><div class="ttname"><a href="uid_8hpp.html">uid.hpp</a></div><div class="ttdoc">Unique identifier for everything that exists in our engine.</div></div>
-<div class="ttc" id="avalue_8hpp_html_ac5785785e54554eac750134f65f12b3c"><div class="ttname"><a href="value_8hpp.html#ac5785785e54554eac750134f65f12b3c">input::ActionEvent</a></div><div class="ttdeci">ActionEvent</div><div class="ttdoc">Discrete event an action can emit, carried alongside the action in an InputEvent.</div><div class="ttdef"><b>Definition</b> value.hpp:76</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

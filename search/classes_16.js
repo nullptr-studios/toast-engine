@@ -55,10 +55,11 @@ var searchData=
   ['worldbox_52',['WorldBox',['../structphysics_1_1__detail_1_1WorldBox.html',1,'physics::_detail']]],
   ['worldcapsule_53',['WorldCapsule',['../structphysics_1_1__detail_1_1WorldCapsule.html',1,'physics::_detail']]],
   ['worlddeleter_54',['WorldDeleter',['../structtoast_1_1__detail_1_1WorldTestAccess_1_1WorldDeleter.html',1,'toast::_detail::WorldTestAccess']]],
-  ['worldsphere_55',['WorldSphere',['../structphysics_1_1__detail_1_1WorldSphere.html',1,'physics::_detail']]],
-  ['worldtestaccess_56',['WorldTestAccess',['../structtoast_1_1__detail_1_1WorldTestAccess.html',1,'toast::_detail']]],
-  ['worlduipass_57',['WorldUIPass',['../classui_1_1WorldUIPass.html',1,'ui']]],
-  ['writablebrick_58',['WritableBrick',['../structassets_1_1Volume_1_1WritableBrick.html',1,'assets::Volume::WritableBrick'],['../structvoxel_1_1Volume_1_1WritableBrick.html',1,'voxel::Volume::WritableBrick']]],
-  ['writebrush_59',['WriteBrush',['../structvoxel_1_1WriteBrush.html',1,'voxel']]],
-  ['writer_60',['Writer',['../classassets_1_1__detail_1_1Writer.html',1,'assets::_detail::Writer'],['../classassets_1_1Writer.html',1,'assets::Writer']]]
+  ['worldparams_55',['WorldParams',['../structtoast_1_1WorldParams.html',1,'toast']]],
+  ['worldsphere_56',['WorldSphere',['../structphysics_1_1__detail_1_1WorldSphere.html',1,'physics::_detail']]],
+  ['worldtestaccess_57',['WorldTestAccess',['../structtoast_1_1__detail_1_1WorldTestAccess.html',1,'toast::_detail']]],
+  ['worlduipass_58',['WorldUIPass',['../classui_1_1WorldUIPass.html',1,'ui']]],
+  ['writablebrick_59',['WritableBrick',['../structassets_1_1Volume_1_1WritableBrick.html',1,'assets::Volume::WritableBrick'],['../structvoxel_1_1Volume_1_1WritableBrick.html',1,'voxel::Volume::WritableBrick']]],
+  ['writebrush_60',['WriteBrush',['../structvoxel_1_1WriteBrush.html',1,'voxel']]],
+  ['writer_61',['Writer',['../classassets_1_1__detail_1_1Writer.html',1,'assets::_detail::Writer'],['../classassets_1_1Writer.html',1,'assets::Writer']]]
 ];

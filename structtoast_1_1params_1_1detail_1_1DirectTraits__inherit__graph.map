@@ -1,0 +1,27 @@
+<map id="toast::params::detail::DirectTraits&lt; T, kType &gt;" name="toast::params::detail::DirectTraits&lt; T, kType &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,231,193,276"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="418,6,598,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,215,127,180,149,141,179,103,215,72,264,49,316,35,369,29,420,29,415,31,369,34,317,41,266,54,218,77,183,107,154,144,132,182,116,217"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="430,92,586,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="133,219,171,190,216,165,270,147,326,135,432,123,427,126,327,140,271,152,218,170,174,194,137,222"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="430,177,586,239"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="207,239,216,237,431,214,428,218,217,243,209,243"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="430,262,586,324"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="181,277,217,285,328,294,432,296,427,298,328,300,216,290,182,283"/>
+<area shape="rect" id="Node000010" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="430,348,586,409"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="131,284,171,319,218,347,271,365,326,375,380,379,432,383,426,383,380,385,325,380,269,370,216,352,168,324,130,290"/>
+<area shape="rect" id="Node000012" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="430,433,586,495"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="113,287,130,325,153,365,182,403,218,433,269,456,324,468,379,472,432,474,427,474,379,478,323,473,267,461,215,437,178,406,148,368,126,327,112,292"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1params_1_1Traits_3_01AssetRef_01_4.html" title=" " alt="" coords="647,15,802,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="613,35,649,36,644,38,614,40"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1params_1_1Traits_3_01glm_1_1quat_01_4.html" title=" " alt="" coords="647,100,802,145"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="601,120,649,122,644,123,602,125"/>
+<area shape="rect" id="Node000007" href="$structtoast_1_1params_1_1Traits_3_01glm_1_1vec2_01_4.html" title=" " alt="" coords="647,186,802,230"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="601,205,649,207,644,209,602,211"/>
+<area shape="rect" id="Node000009" href="$structtoast_1_1params_1_1Traits_3_01glm_1_1vec3_01_4.html" title=" " alt="" coords="647,271,802,316"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="601,291,649,293,644,294,602,296"/>
+<area shape="rect" id="Node000011" href="$structtoast_1_1params_1_1Traits_3_01glm_1_1vec4_01_4.html" title=" " alt="" coords="647,356,802,401"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="601,376,649,378,644,379,602,381"/>
+<area shape="rect" id="Node000013" href="$structtoast_1_1params_1_1Traits_3_01std_1_1string_01_4.html" title=" " alt="" coords="647,442,802,486"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="601,461,649,464,644,464,601,467"/>
+</map>

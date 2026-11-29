@@ -1,0 +1,7 @@
+<map id="engine/src/toast/params/document.hpp" name="engine/src/toast/params/document.hpp">
+<area shape="rect" id="Node000001" title="The common shape a config file has in memory." alt="" coords="5,5,184,50"/>
+<area shape="rect" id="Node000002" href="$files_8hpp.html" title="Reads and writes a group&#39;s layers." alt="" coords="5,98,184,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,63,97,98,92,97,94,68"/>
+<area shape="rect" id="Node000003" href="$pack__source_8hpp.html" title="The committed config layer of a shipped game." alt="" coords="5,191,184,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,156,97,191,92,190,93,160"/>
+</map>

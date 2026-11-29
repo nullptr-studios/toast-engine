@@ -57,6 +57,7 @@ var hierarchy =
       [ "assets::UIElement", "classassets_1_1UIElement.html", null ],
       [ "assets::UIImage", "classassets_1_1UIImage.html", null ],
       [ "assets::UIStyle", "classassets_1_1UIStyle.html", null ],
+      [ "assets::Video", "classassets_1_1Video.html", null ],
       [ "assets::VoxelModel", "classassets_1_1VoxelModel.html", null ],
       [ "assets::VoxelPalette", "classassets_1_1VoxelPalette.html", null ]
     ] ],
@@ -65,6 +66,7 @@ var hierarchy =
     [ "assets::AssetInfo", "structassets_1_1AssetInfo.html", null ],
     [ "assets::AssetManager", "classassets_1_1AssetManager.html", null ],
     [ "scripting::AssetProxy", "classscripting_1_1AssetProxy.html", null ],
+    [ "toast::params::AssetRef", "structtoast_1_1params_1_1AssetRef.html", null ],
     [ "assets::AssetRegistry", "classassets_1_1AssetRegistry.html", null ],
     [ "editor.LuaEditor.Graph.AssignTarget", "classeditor_1_1LuaEditor_1_1Graph_1_1AssignTarget.html", null ],
     [ "renderer::AsyncCompute", "classrenderer_1_1AsyncCompute.html", null ],
@@ -113,6 +115,7 @@ var hierarchy =
       [ "editor.Assets.Types.UIImageAsset", "classeditor_1_1Assets_1_1Types_1_1UIImageAsset.html", null ],
       [ "editor.Assets.Types.UIStyleAsset", "classeditor_1_1Assets_1_1Types_1_1UIStyleAsset.html", null ],
       [ "editor.Assets.Types.VcaAsset", "classeditor_1_1Assets_1_1Types_1_1VcaAsset.html", null ],
+      [ "editor.Assets.Types.VideoAsset", "classeditor_1_1Assets_1_1Types_1_1VideoAsset.html", null ],
       [ "editor.Assets.Types.VoxelModelAsset", "classeditor_1_1Assets_1_1Types_1_1VoxelModelAsset.html", null ],
       [ "editor.Assets.Types.VoxelPaletteAsset", "classeditor_1_1Assets_1_1Types_1_1VoxelPaletteAsset.html", null ]
     ] ],
@@ -175,19 +178,27 @@ var hierarchy =
     [ "toast::ClipPlayback", "structtoast_1_1ClipPlayback.html", null ],
     [ "physics::CollisionElement", "structphysics_1_1CollisionElement.html", null ],
     [ "physics::CollisionWorldView", "structphysics_1_1CollisionWorldView.html", null ],
+    [ "toast::console::palette::Color", "structtoast_1_1console_1_1palette_1_1Color.html", null ],
     [ "scripting::Color3", "structscripting_1_1Color3.html", null ],
     [ "scripting::Color4", "structscripting_1_1Color4.html", null ],
+    [ "renderer::PostProcessSettings::ColorGrading", "structrenderer_1_1PostProcessSettings_1_1ColorGrading.html", null ],
     [ "editor.LuaEditor.Types.CompatResult", "structeditor_1_1LuaEditor_1_1Types_1_1CompatResult.html", null ],
     [ "renderer::CompiledShaderCode", "structrenderer_1_1CompiledShaderCode.html", null ],
+    [ "toast::console::Completion", "structtoast_1_1console_1_1Completion.html", null ],
     [ "toast::ProceduralVoxel::Composed", "structtoast_1_1ProceduralVoxel_1_1Composed.html", null ],
     [ "toast::ProceduralVoxel::ComposeInput", "structtoast_1_1ProceduralVoxel_1_1ComposeInput.html", null ],
     [ "toast::ProceduralVoxel::ComposeOutput", "structtoast_1_1ProceduralVoxel_1_1ComposeOutput.html", null ],
     [ "renderer::AsyncComputeTask::Config", "structrenderer_1_1AsyncComputeTask_1_1Config.html", null ],
     [ "renderer::VulkanPipeline::Config", "structrenderer_1_1VulkanPipeline_1_1Config.html", null ],
+    [ "toast::params::ConfigSource", "classtoast_1_1params_1_1ConfigSource.html", [
+      [ "toast::params::DirectoryConfigSource", "classtoast_1_1params_1_1DirectoryConfigSource.html", null ],
+      [ "toast::params::PackConfigSource", "classtoast_1_1params_1_1PackConfigSource.html", null ]
+    ] ],
     [ "signals::ConnectionInfo", "structsignals_1_1ConnectionInfo.html", null ],
     [ "voxel::Connectivity", "structvoxel_1_1Connectivity.html", null ],
     [ "voxel::ConnectivityCache", "structvoxel_1_1ConnectivityCache.html", null ],
     [ "physics::Simulator::ConnectivityResult", "structphysics_1_1Simulator_1_1ConnectivityResult.html", null ],
+    [ "toast::console::Console", "classtoast_1_1console_1_1Console.html", null ],
     [ "physics::Constraint", "structphysics_1_1Constraint.html", null ],
     [ "physics::_detail::ContactCandidate", "structphysics_1_1__detail_1_1ContactCandidate.html", null ],
     [ "event::ContactEventData", "structevent_1_1ContactEventData.html", null ],
@@ -197,6 +208,7 @@ var hierarchy =
     [ "toast::WorkspaceHistory::Context", "structtoast_1_1WorkspaceHistory_1_1Context.html", null ],
     [ "Control", null, [
       [ "editor.Components.CurveCanvas.CurveCanvas", "classeditor_1_1Components_1_1CurveCanvas_1_1CurveCanvas.html", null ],
+      [ "editor.Components.Elements.ColorWheel", "classeditor_1_1Components_1_1Elements_1_1ColorWheel.html", null ],
       [ "editor.Logger.ScrollMarkerOverlay", "classeditor_1_1Logger_1_1ScrollMarkerOverlay.html", null ],
       [ "editor.LuaEditor.Canvas.GraphCanvas", "classeditor_1_1LuaEditor_1_1Canvas_1_1GraphCanvas.html", null ],
       [ "editor.LuaEditor.Controls.PinShapeIcon", "classeditor_1_1LuaEditor_1_1Controls_1_1PinShapeIcon.html", null ],
@@ -241,6 +253,26 @@ var hierarchy =
     [ "editor.Assets.DetailTextureFile", "classeditor_1_1Assets_1_1DetailTextureFile.html", null ],
     [ "renderer::DeviceScore", "structrenderer_1_1DeviceScore.html", null ],
     [ "renderer::DirectionalLightData", "structrenderer_1_1DirectionalLightData.html", null ],
+    [ "toast::params::detail::DirectTraits&lt; T, kType &gt;", "structtoast_1_1params_1_1detail_1_1DirectTraits.html", null ],
+    [ "toast::params::detail::DirectTraits&lt; AssetRef, Type::asset &gt;", "structtoast_1_1params_1_1detail_1_1DirectTraits.html", [
+      [ "toast::params::Traits< AssetRef >", "structtoast_1_1params_1_1Traits_3_01AssetRef_01_4.html", null ]
+    ] ],
+    [ "toast::params::detail::DirectTraits&lt; glm::quat, Type::quat &gt;", "structtoast_1_1params_1_1detail_1_1DirectTraits.html", [
+      [ "toast::params::Traits< glm::quat >", "structtoast_1_1params_1_1Traits_3_01glm_1_1quat_01_4.html", null ]
+    ] ],
+    [ "toast::params::detail::DirectTraits&lt; glm::vec2, Type::vec2 &gt;", "structtoast_1_1params_1_1detail_1_1DirectTraits.html", [
+      [ "toast::params::Traits< glm::vec2 >", "structtoast_1_1params_1_1Traits_3_01glm_1_1vec2_01_4.html", null ]
+    ] ],
+    [ "toast::params::detail::DirectTraits&lt; glm::vec3, Type::vec3 &gt;", "structtoast_1_1params_1_1detail_1_1DirectTraits.html", [
+      [ "toast::params::Traits< glm::vec3 >", "structtoast_1_1params_1_1Traits_3_01glm_1_1vec3_01_4.html", null ]
+    ] ],
+    [ "toast::params::detail::DirectTraits&lt; glm::vec4, Type::vec4 &gt;", "structtoast_1_1params_1_1detail_1_1DirectTraits.html", [
+      [ "toast::params::Traits< glm::vec4 >", "structtoast_1_1params_1_1Traits_3_01glm_1_1vec4_01_4.html", null ]
+    ] ],
+    [ "toast::params::detail::DirectTraits&lt; std::string, Type::string &gt;", "structtoast_1_1params_1_1detail_1_1DirectTraits.html", [
+      [ "toast::params::Traits< std::string >", "structtoast_1_1params_1_1Traits_3_01std_1_1string_01_4.html", null ]
+    ] ],
+    [ "toast::params::DirtyEntry", "structtoast_1_1params_1_1DirtyEntry.html", null ],
     [ "toast::SDLWindow::DisplayHdr", "structtoast_1_1SDLWindow_1_1DisplayHdr.html", null ],
     [ "renderer::DlssInputs", "structrenderer_1_1DlssInputs.html", null ],
     [ "renderer::DlssUpscaler", "classrenderer_1_1DlssUpscaler.html", null ],
@@ -262,7 +294,7 @@ var hierarchy =
     [ "event::HierarchyNodesEnabled::Entry", "structevent_1_1HierarchyNodesEnabled_1_1Entry.html", null ],
     [ "renderer::ShaderCache::Entry", "structrenderer_1_1ShaderCache_1_1Entry.html", null ],
     [ "renderer::VoxelChangeHistory::Entry", "structrenderer_1_1VoxelChangeHistory_1_1Entry.html", null ],
-    [ "toast::settings::Entry", "structtoast_1_1settings_1_1Entry.html", null ],
+    [ "toast::console::Entry", "structtoast_1_1console_1_1Entry.html", null ],
     [ "toast::EnumFieldAccess&lt; Class, FieldType, Tag &gt;", "structtoast_1_1EnumFieldAccess.html", null ],
     [ "input::EvalContext", "structinput_1_1EvalContext.html", null ],
     [ "event::EventSystem::EventInfo", "structevent_1_1EventSystem_1_1EventInfo.html", null ],
@@ -289,8 +321,11 @@ var hierarchy =
     [ "Rml::FileInterface", null, [
       [ "ui::UIFileInterface", "classui_1_1UIFileInterface.html", null ]
     ] ],
+    [ "toast::params::Files", "classtoast_1_1params_1_1Files.html", null ],
     [ "physics::_detail::FixedBuffer&lt; T, Capacity &gt;", "classphysics_1_1__detail_1_1FixedBuffer.html", null ],
     [ "physics::FixedParams", "structphysics_1_1FixedParams.html", null ],
+    [ "toast::params::FixedString&lt; N &gt;", "structtoast_1_1params_1_1FixedString.html", null ],
+    [ "toast::FlyCamera", "classtoast_1_1FlyCamera.html", null ],
     [ "editor.Assets.Importers.FMODMetadata", "classeditor_1_1Assets_1_1Importers_1_1FMODMetadata.html", null ],
     [ "renderer::PostProcessSettings::Fog", "structrenderer_1_1PostProcessSettings_1_1Fog.html", null ],
     [ "renderer::FogVolumeGpu", "structrenderer_1_1FogVolumeGpu.html", null ],
@@ -373,6 +408,48 @@ var hierarchy =
     [ "toast::VoxelPiece::Grid", "structtoast_1_1VoxelPiece_1_1Grid.html", null ],
     [ "renderer::ClusterLightingPass::GridStats", "structrenderer_1_1ClusterLightingPass_1_1GridStats.html", null ],
     [ "assets::Prefab::Group", "structassets_1_1Prefab_1_1Group.html", null ],
+    [ "toast::params::GroupBase", "classtoast_1_1params_1_1GroupBase.html", [
+      [ "toast::params::Group<\"assets\">", "classtoast_1_1params_1_1Group.html", [
+        [ "assets::AssetParams", "structassets_1_1AssetParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"events\">", "classtoast_1_1params_1_1Group.html", [
+        [ "event::EventParams", "structevent_1_1EventParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"input\">", "classtoast_1_1params_1_1Group.html", [
+        [ "input::InputParams", "structinput_1_1InputParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"physics\">", "classtoast_1_1params_1_1Group.html", [
+        [ "physics::PhysicsParams", "structphysics_1_1PhysicsParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"renderer\">", "classtoast_1_1params_1_1Group.html", [
+        [ "renderer::RendererParams", "structrenderer_1_1RendererParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"scripting\">", "classtoast_1_1params_1_1Group.html", [
+        [ "scripting::ScriptingParams", "structscripting_1_1ScriptingParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"editor\">", "classtoast_1_1params_1_1Group.html", [
+        [ "toast::EditorParams", "structtoast_1_1EditorParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"time\">", "classtoast_1_1params_1_1Group.html", [
+        [ "toast::TimeParams", "structtoast_1_1TimeParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"world\">", "classtoast_1_1params_1_1Group.html", [
+        [ "toast::WorldParams", "structtoast_1_1WorldParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"gameplay\">", "classtoast_1_1params_1_1Group.html", [
+        [ "toast::params::GameplayParams", "structtoast_1_1params_1_1GameplayParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"project\">", "classtoast_1_1params_1_1Group.html", [
+        [ "toast::params::ProjectParams", "structtoast_1_1params_1_1ProjectParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"ui\">", "classtoast_1_1params_1_1Group.html", [
+        [ "toast::params::UIParams", "structtoast_1_1params_1_1UIParams.html", null ]
+      ] ],
+      [ "toast::params::Group<\"voxel\">", "classtoast_1_1params_1_1Group.html", [
+        [ "voxel::VoxelParams", "structvoxel_1_1VoxelParams.html", null ]
+      ] ],
+      [ "toast::params::Group< Name >", "classtoast_1_1params_1_1Group.html", null ]
+    ] ],
     [ "toast::GroupInfo", "structtoast_1_1GroupInfo.html", null ],
     [ "toast::light_gizmo::Handle", "structtoast_1_1light__gizmo_1_1Handle.html", null ],
     [ "assets::HandleBase", "classassets_1_1HandleBase.html", [
@@ -383,6 +460,7 @@ var hierarchy =
       [ "assets::Handle< assets::Haptic >", "classassets_1_1Handle.html", null ],
       [ "assets::Handle< assets::Action >", "classassets_1_1Handle.html", null ],
       [ "assets::Handle< assets::PhysicsMaterial >", "classassets_1_1Handle.html", null ],
+      [ "assets::Handle< assets::Video >", "classassets_1_1Handle.html", null ],
       [ "assets::Handle< assets::DetailTexture >", "classassets_1_1Handle.html", null ],
       [ "assets::Handle< assets::EnvironmentMap >", "classassets_1_1Handle.html", null ],
       [ "assets::Handle< assets::AudioEvent >", "classassets_1_1Handle.html", null ],
@@ -426,6 +504,7 @@ var hierarchy =
       [ "editor.Assets.Importers.PsdImporter", "classeditor_1_1Assets_1_1Importers_1_1PsdImporter.html", null ],
       [ "editor.Assets.Importers.TextureImporter", "classeditor_1_1Assets_1_1Importers_1_1TextureImporter.html", null ],
       [ "editor.Assets.Importers.UIImageImporter", "classeditor_1_1Assets_1_1Importers_1_1UIImageImporter.html", null ],
+      [ "editor.Assets.Importers.VideoImporter", "classeditor_1_1Assets_1_1Importers_1_1VideoImporter.html", null ],
       [ "editor.Assets.Importers.VoxImporter", "classeditor_1_1Assets_1_1Importers_1_1VoxImporter.html", null ]
     ] ],
     [ "editor.Workspace.IAutosavable", "interfaceeditor_1_1Workspace_1_1IAutosavable.html", [
@@ -450,6 +529,7 @@ var hierarchy =
     [ "IComputePass", "classIComputePass.html", [
       [ "renderer::ClusterLightingPass", "classrenderer_1_1ClusterLightingPass.html", null ]
     ] ],
+    [ "toast::params::Id", "structtoast_1_1params_1_1Id.html", null ],
     [ "IDataTemplate", null, [
       [ "editor.ViewLocator", "classeditor_1_1ViewLocator.html", null ]
     ] ],
@@ -919,6 +999,7 @@ var hierarchy =
       [ "editor.Converters.DockContentCornerRadiusConverter", "classeditor_1_1Converters_1_1DockContentCornerRadiusConverter.html", null ],
       [ "editor.Converters.SeverityFillConverter", "classeditor_1_1Converters_1_1SeverityFillConverter.html", null ]
     ] ],
+    [ "toast::params::ParamBase::Info", "structtoast_1_1params_1_1ParamBase_1_1Info.html", null ],
     [ "editor.LuaEditor.Layout.INodeMeasure", "interfaceeditor_1_1LuaEditor_1_1Layout_1_1INodeMeasure.html", [
       [ "editor.LuaEditor.Layout.DefaultMeasure", "classeditor_1_1LuaEditor_1_1Layout_1_1DefaultMeasure.html", null ]
     ] ],
@@ -983,6 +1064,7 @@ var hierarchy =
       [ "editor.LuaEditor.Types.EquatableArray< T >", "structeditor_1_1LuaEditor_1_1Types_1_1EquatableArray-1-g.html", null ]
     ] ],
     [ "IRenderPass", "classIRenderPass.html", [
+      [ "renderer::ConsolePass", "classrenderer_1_1ConsolePass.html", null ],
       [ "renderer::DebrisPass", "classrenderer_1_1DebrisPass.html", null ],
       [ "renderer::DebugPass", "classrenderer_1_1DebugPass.html", null ],
       [ "renderer::EnvironmentPass", "classrenderer_1_1EnvironmentPass.html", null ],
@@ -1085,14 +1167,17 @@ var hierarchy =
     [ "voxel::LatticePlacement", "structvoxel_1_1LatticePlacement.html", null ],
     [ "physics::LayerFilter", "structphysics_1_1LayerFilter.html", null ],
     [ "renderer::PostProcessParams::Layout", "structrenderer_1_1PostProcessParams_1_1Layout.html", null ],
+    [ "toast::console::Layout", "structtoast_1_1console_1_1Layout.html", null ],
     [ "editor.Workspace.LayoutFile", "classeditor_1_1Workspace_1_1LayoutFile.html", null ],
     [ "editor.LuaEditor.Layout.LayoutGroup", "classeditor_1_1LuaEditor_1_1Layout_1_1LayoutGroup.html", null ],
     [ "editor.Workspace.LayoutNode", "classeditor_1_1Workspace_1_1LayoutNode.html", null ],
     [ "rmlui_vk_sync::LayoutScope", "structrmlui__vk__sync_1_1LayoutScope.html", null ],
     [ "editor.Workspace.LayoutWindowNode", "classeditor_1_1Workspace_1_1LayoutWindowNode.html", null ],
     [ "renderer::PostProcessSettings::LensFlare", "structrenderer_1_1PostProcessSettings_1_1LensFlare.html", null ],
+    [ "physics::LevitationParams", "structphysics_1_1LevitationParams.html", null ],
     [ "renderer::LightStats", "structrenderer_1_1LightStats.html", null ],
     [ "physics::LimitHandle", "structphysics_1_1LimitHandle.html", null ],
+    [ "toast::console::LineEditor", "classtoast_1_1console_1_1LineEditor.html", null ],
     [ "event::Listener", "classevent_1_1Listener.html", null ],
     [ "scripting::ListenerProxy", "classscripting_1_1ListenerProxy.html", null ],
     [ "ui::UISystem::LocalizationScope", "structui_1_1UISystem_1_1LocalizationScope.html", null ],
@@ -1101,6 +1186,7 @@ var hierarchy =
     [ "editor.Logger.LogEntry", "classeditor_1_1Logger_1_1LogEntry.html", null ],
     [ "editor.Logger.LogFilterState", "classeditor_1_1Logger_1_1LogFilterState.html", null ],
     [ "logging::Logger", "classlogging_1_1Logger.html", null ],
+    [ "toast::console::LogLayout", "structtoast_1_1console_1_1LogLayout.html", null ],
     [ "renderer::VoxelBlasCache::Lookup", "structrenderer_1_1VoxelBlasCache_1_1Lookup.html", null ],
     [ "scripting::LuaCallback", "classscripting_1_1LuaCallback.html", null ],
     [ "editor.LuaEditor.Syntax.LuaDocument", "classeditor_1_1LuaEditor_1_1Syntax_1_1LuaDocument.html", null ],
@@ -1133,11 +1219,10 @@ var hierarchy =
     [ "debug::Mesh", "structdebug_1_1Mesh.html", null ],
     [ "assets::_detail::MeshFileHeader", "structassets_1_1__detail_1_1MeshFileHeader.html", null ],
     [ "renderer::MeshInstanceProxy", "structrenderer_1_1MeshInstanceProxy.html", null ],
-    [ "physics::Meta", "structphysics_1_1Meta.html", null ],
-    [ "renderer::Meta", "structrenderer_1_1Meta.html", null ],
-    [ "toast::settings::Meta", "structtoast_1_1settings_1_1Meta.html", null ],
+    [ "toast::params::Meta&lt; T &gt;", "structtoast_1_1params_1_1Meta.html", null ],
     [ "editor.Assets.MetaFileDto", "classeditor_1_1Assets_1_1MetaFileDto.html", null ],
     [ "renderer::voxel_debug::MissProbe", "structrenderer_1_1voxel__debug_1_1MissProbe.html", null ],
+    [ "toast::console::Model", "classtoast_1_1console_1_1Model.html", null ],
     [ "renderer::voxel_debug::Monitor", "classrenderer_1_1voxel__debug_1_1Monitor.html", null ],
     [ "renderer::MotionFill", "classrenderer_1_1MotionFill.html", null ],
     [ "assets::NamedSchemaEntry", "structassets_1_1NamedSchemaEntry.html", null ],
@@ -1159,6 +1244,7 @@ var hierarchy =
         [ "physics::Joint3D", "classphysics_1_1Joint3D.html", [
           [ "physics::FixedJoint", "classphysics_1_1FixedJoint.html", null ],
           [ "physics::HingeJoint", "classphysics_1_1HingeJoint.html", null ],
+          [ "physics::LevitationJoint", "classphysics_1_1LevitationJoint.html", null ],
           [ "physics::PinJoint", "classphysics_1_1PinJoint.html", null ],
           [ "physics::SliderJoint", "classphysics_1_1SliderJoint.html", null ]
         ] ],
@@ -1273,6 +1359,18 @@ var hierarchy =
       [ "editor.LuaEditor.TableEntryRow", "classeditor_1_1LuaEditor_1_1TableEntryRow.html", null ],
       [ "editor.LuaEditor.TagRow", "classeditor_1_1LuaEditor_1_1TagRow.html", null ],
       [ "editor.LuaEditor.VariableRow", "classeditor_1_1LuaEditor_1_1VariableRow.html", null ],
+      [ "editor.Settings.ArrayItem", "classeditor_1_1Settings_1_1ArrayItem.html", null ],
+      [ "editor.Settings.ProjectInfoViewModel", "classeditor_1_1Settings_1_1ProjectInfoViewModel.html", null ],
+      [ "editor.Settings.SettingRow", "classeditor_1_1Settings_1_1SettingRow.html", [
+        [ "editor.Settings.ArraySettingRow", "classeditor_1_1Settings_1_1ArraySettingRow.html", null ],
+        [ "editor.Settings.AssetSettingRow", "classeditor_1_1Settings_1_1AssetSettingRow.html", null ],
+        [ "editor.Settings.BoolSettingRow", "classeditor_1_1Settings_1_1BoolSettingRow.html", null ],
+        [ "editor.Settings.ChoiceSettingRow", "classeditor_1_1Settings_1_1ChoiceSettingRow.html", null ],
+        [ "editor.Settings.FloatSettingRow", "classeditor_1_1Settings_1_1FloatSettingRow.html", null ],
+        [ "editor.Settings.IntSettingRow", "classeditor_1_1Settings_1_1IntSettingRow.html", null ],
+        [ "editor.Settings.TextSettingRow", "classeditor_1_1Settings_1_1TextSettingRow.html", null ],
+        [ "editor.Settings.VectorSettingRow", "classeditor_1_1Settings_1_1VectorSettingRow.html", null ]
+      ] ],
       [ "editor.ViewModelBase", "classeditor_1_1ViewModelBase.html", [
         [ "editor.Assets.Importers.CompactImportWindowViewModel", "classeditor_1_1Assets_1_1Importers_1_1CompactImportWindowViewModel.html", null ],
         [ "editor.Assets.Importers.ImportNodeViewModel", "classeditor_1_1Assets_1_1Importers_1_1ImportNodeViewModel.html", [
@@ -1295,15 +1393,8 @@ var hierarchy =
       [ "editor.Workspace.HistoryRowViewModel", "classeditor_1_1Workspace_1_1HistoryRowViewModel.html", null ],
       [ "editor.Workspace.PhysicsLayerRow", "classeditor_1_1Workspace_1_1PhysicsLayerRow.html", null ],
       [ "editor.Workspace.RenderPassVM", "classeditor_1_1Workspace_1_1RenderPassVM.html", null ],
-      [ "editor.Workspace.SettingRow", "classeditor_1_1Workspace_1_1SettingRow.html", [
-        [ "editor.Workspace.AssetSettingRow", "classeditor_1_1Workspace_1_1AssetSettingRow.html", null ],
-        [ "editor.Workspace.BoolSettingRow", "classeditor_1_1Workspace_1_1BoolSettingRow.html", null ],
-        [ "editor.Workspace.EnumSettingRow", "classeditor_1_1Workspace_1_1EnumSettingRow.html", null ],
-        [ "editor.Workspace.FloatSettingRow", "classeditor_1_1Workspace_1_1FloatSettingRow.html", null ],
-        [ "editor.Workspace.IntSettingRow", "classeditor_1_1Workspace_1_1IntSettingRow.html", null ],
-        [ "editor.Workspace.StringSettingRow", "classeditor_1_1Workspace_1_1StringSettingRow.html", null ],
-        [ "editor.Workspace.Vec3SettingRow", "classeditor_1_1Workspace_1_1Vec3SettingRow.html", null ]
-      ] ],
+      [ "editor.Workspace.SettingsCardViewModel", "classeditor_1_1Workspace_1_1SettingsCardViewModel.html", null ],
+      [ "editor.Workspace.SettingsNavItem", "classeditor_1_1Workspace_1_1SettingsNavItem.html", null ],
       [ "editor.Workspace.SignalCardViewModel", "classeditor_1_1Workspace_1_1SignalCardViewModel.html", null ],
       [ "editor.Workspace.SignalConnectionDialogViewModel", "classeditor_1_1Workspace_1_1SignalConnectionDialogViewModel.html", null ],
       [ "editor.Workspace.SignalConnectionViewModel", "classeditor_1_1Workspace_1_1SignalConnectionViewModel.html", null ],
@@ -1328,6 +1419,9 @@ var hierarchy =
       [ "editor.Components.Elements.SpanPanel", "classeditor_1_1Components_1_1Elements_1_1SpanPanel.html", null ],
       [ "editor.Components.Elements.TagStrip", "classeditor_1_1Components_1_1Elements_1_1TagStrip.html", null ],
       [ "editor.VoxelEditor.VoxelViewPanel", "classeditor_1_1VoxelEditor_1_1VoxelViewPanel.html", null ]
+    ] ],
+    [ "toast::params::ParamBase", "classtoast_1_1params_1_1ParamBase.html", [
+      [ "toast::params::Param< T >", "classtoast_1_1params_1_1Param.html", null ]
     ] ],
     [ "signals::ParamBinding", "structsignals_1_1ParamBinding.html", null ],
     [ "toast::ParameterInfo", "structtoast_1_1ParameterInfo.html", null ],
@@ -1369,6 +1463,7 @@ var hierarchy =
     [ "editor.LuaEditor.Controls.PickRow", "classeditor_1_1LuaEditor_1_1Controls_1_1PickRow.html", null ],
     [ "toast::ProceduralVoxel::PieceLayout", "structtoast_1_1ProceduralVoxel_1_1PieceLayout.html", null ],
     [ "physics::PinParams", "structphysics_1_1PinParams.html", null ],
+    [ "renderer::PipelineBuildActivity", "structrenderer_1_1PipelineBuildActivity.html", null ],
     [ "renderer::PostProcessParams", "classrenderer_1_1PostProcessParams.html", null ],
     [ "renderer::PostProcessSettings", "structrenderer_1_1PostProcessSettings.html", null ],
     [ "renderer::PostProcessTarget", "classrenderer_1_1PostProcessTarget.html", null ],
@@ -1376,6 +1471,7 @@ var hierarchy =
     [ "renderer::voxel_debug::Probe", "structrenderer_1_1voxel__debug_1_1Probe.html", null ],
     [ "renderer::voxel_debug::ProbeResult", "structrenderer_1_1voxel__debug_1_1ProbeResult.html", null ],
     [ "toast::ProfilerSections", "classtoast_1_1ProfilerSections.html", null ],
+    [ "toast::detail::ProjectGroups", "structtoast_1_1detail_1_1ProjectGroups.html", null ],
     [ "editor.StartWindow.ProjectList", "classeditor_1_1StartWindow_1_1ProjectList.html", null ],
     [ "editor.StartWindow.ProjectListItem", "structeditor_1_1StartWindow_1_1ProjectListItem.html", null ],
     [ "toast::ProjectSettings", "classtoast_1_1ProjectSettings.html", null ],
@@ -1501,13 +1597,16 @@ var hierarchy =
     [ "renderer::RayTracingScene", "classrenderer_1_1RayTracingScene.html", null ],
     [ "assets::_detail::Reader", "classassets_1_1__detail_1_1Reader.html", null ],
     [ "assets::Reader", "classassets_1_1Reader.html", null ],
+    [ "toast::params::ReadResult", "structtoast_1_1params_1_1ReadResult.html", null ],
     [ "renderer::SlangVfs::Recorder", "classrenderer_1_1SlangVfs_1_1Recorder.html", null ],
     [ "editor.LuaEditor.Layout.Rect", "structeditor_1_1LuaEditor_1_1Layout_1_1Rect.html", null ],
+    [ "toast::console::Rect", "structtoast_1_1console_1_1Rect.html", null ],
     [ "toast::Reflect&lt; T &gt;", "classtoast_1_1Reflect.html", null ],
     [ "toast::Reflect&lt; event::_detail::IEvent &gt;", "structtoast_1_1Reflect_3_01event_1_1__detail_1_1IEvent_01_4.html", null ],
     [ "renderer::ReflectionProbeData", "structrenderer_1_1ReflectionProbeData.html", null ],
     [ "voxel::Region", "structvoxel_1_1Region.html", null ],
     [ "editor.LuaEditor.Layout.RegionInfo", "classeditor_1_1LuaEditor_1_1Layout_1_1RegionInfo.html", null ],
+    [ "toast::params::Registry", "classtoast_1_1params_1_1Registry.html", null ],
     [ "assets::AssetManager::ReloadedAsset", "structassets_1_1AssetManager_1_1ReloadedAsset.html", null ],
     [ "physics::RemovedVoxels", "structphysics_1_1RemovedVoxels.html", null ],
     [ "renderer::RenderFrame", "structrenderer_1_1RenderFrame.html", null ],
@@ -1518,10 +1617,12 @@ var hierarchy =
     [ "signals::ResolvedBinding", "structsignals_1_1ResolvedBinding.html", null ],
     [ "input::Bind::Result", "structinput_1_1Bind_1_1Result.html", null ],
     [ "input::ITrigger::Result", "structinput_1_1ITrigger_1_1Result.html", null ],
+    [ "toast::console::Result", "structtoast_1_1console_1_1Result.html", null ],
     [ "toast::procedural::Result", "structtoast_1_1procedural_1_1Result.html", null ],
     [ "renderer::voxel_debug::Rgb", "structrenderer_1_1voxel__debug_1_1Rgb.html", null ],
     [ "physics::Rng", "structphysics_1_1Rng.html", null ],
     [ "toast::_detail::Robber&lt; Tag, Ptr &gt;", "structtoast_1_1__detail_1_1Robber.html", null ],
+    [ "toast::console::RowLayout", "structtoast_1_1console_1_1RowLayout.html", null ],
     [ "toast::Ruler", "classtoast_1_1Ruler.html", null ],
     [ "event::RulerSegment", "structevent_1_1RulerSegment.html", null ],
     [ "scripting::RuntimeToken", "structscripting_1_1RuntimeToken.html", null ],
@@ -1534,6 +1635,7 @@ var hierarchy =
     [ "assets::SchemaField", "structassets_1_1SchemaField.html", null ],
     [ "renderer::GpuTimer::ScopeName", "structrenderer_1_1GpuTimer_1_1ScopeName.html", null ],
     [ "renderer::GpuTimer::ScopeTiming", "structrenderer_1_1GpuTimer_1_1ScopeTiming.html", null ],
+    [ "toast::console::Scored", "structtoast_1_1console_1_1Scored.html", null ],
     [ "scripting::ScriptBinding", "structscripting_1_1ScriptBinding.html", null ],
     [ "scripting::ScriptContext", "structscripting_1_1ScriptContext.html", null ],
     [ "scripting::ScriptDepthGuard", "classscripting_1_1ScriptDepthGuard.html", null ],
@@ -1550,10 +1652,10 @@ var hierarchy =
     [ "renderer::SelectionOutline", "classrenderer_1_1SelectionOutline.html", null ],
     [ "renderer::sync::SemaphoreSignal", "structrenderer_1_1sync_1_1SemaphoreSignal.html", null ],
     [ "renderer::sync::SemaphoreWait", "structrenderer_1_1sync_1_1SemaphoreWait.html", null ],
-    [ "toast::settings::Setting&lt; T &gt;", "classtoast_1_1settings_1_1Setting.html", null ],
-    [ "editor.Workspace.SettingCategory", "classeditor_1_1Workspace_1_1SettingCategory.html", null ],
     [ "editor.Engine.SettingDescriptor", "classeditor_1_1Engine_1_1SettingDescriptor.html", null ],
-    [ "toast::settings::Settings", "classtoast_1_1settings_1_1Settings.html", null ],
+    [ "editor.Settings.SettingsCard", "classeditor_1_1Settings_1_1SettingsCard.html", null ],
+    [ "editor.Settings.SettingsPageModel", "classeditor_1_1Settings_1_1SettingsPageModel.html", null ],
+    [ "editor.Settings.SettingsPanelState", "classeditor_1_1Settings_1_1SettingsPanelState.html", null ],
     [ "editor.Workspace.SettingsSection", "classeditor_1_1Workspace_1_1SettingsSection.html", null ],
     [ "renderer::ShaderBinding", "structrenderer_1_1ShaderBinding.html", null ],
     [ "renderer::ShaderBlockMember", "structrenderer_1_1ShaderBlockMember.html", null ],
@@ -1618,6 +1720,7 @@ var hierarchy =
     [ "std::streambuf", null, [
       [ "toast::VectorStreamBuf", "structtoast_1_1VectorStreamBuf.html", null ]
     ] ],
+    [ "toast::params::Sub&lt; Prefix, Derived &gt;", "classtoast_1_1params_1_1Sub.html", null ],
     [ "assets::Prefab::Subgroup", "structassets_1_1Prefab_1_1Subgroup.html", null ],
     [ "toast::SubgroupInfo", "structtoast_1_1SubgroupInfo.html", null ],
     [ "renderer::sync::SubmitDesc", "structrenderer_1_1sync_1_1SubmitDesc.html", null ],
@@ -1680,19 +1783,21 @@ var hierarchy =
       [ "editor.Workspace.HistoryViewModel", "classeditor_1_1Workspace_1_1HistoryViewModel.html", null ],
       [ "editor.Workspace.InspectorViewModel", "classeditor_1_1Workspace_1_1InspectorViewModel.html", null ],
       [ "editor.Workspace.ProjectSettingsViewModel", "classeditor_1_1Workspace_1_1ProjectSettingsViewModel.html", null ],
-      [ "editor.Workspace.RendererSettingsViewModel", "classeditor_1_1Workspace_1_1RendererSettingsViewModel.html", null ],
       [ "editor.Workspace.SignalsViewModel", "classeditor_1_1Workspace_1_1SignalsViewModel.html", null ]
     ] ],
     [ "renderer::TrackedVolume", "structrenderer_1_1TrackedVolume.html", null ],
     [ "toast::input::TrackpadDelta", "structtoast_1_1input_1_1TrackpadDelta.html", null ],
     [ "toast::input::TrackpadGesture", "classtoast_1_1input_1_1TrackpadGesture.html", null ],
     [ "toast::input::TrackpadTransform", "structtoast_1_1input_1_1TrackpadTransform.html", null ],
+    [ "toast::params::Traits&lt; T &gt;", "structtoast_1_1params_1_1Traits.html", null ],
+    [ "toast::params::Traits&lt; bool &gt;", "structtoast_1_1params_1_1Traits_3_01bool_01_4.html", null ],
+    [ "toast::params::Traits&lt; std::vector&lt; E &gt; &gt;", "structtoast_1_1params_1_1Traits_3_01std_1_1vector_3_01E_01_4_01_4.html", null ],
+    [ "toast::params::Traits&lt; T &gt;", "structtoast_1_1params_1_1Traits_3_01T_01_4.html", null ],
     [ "renderer::TransformGizmoDraw", "structrenderer_1_1TransformGizmoDraw.html", null ],
     [ "toast::Transition", "structtoast_1_1Transition.html", null ],
     [ "physics::TreeNode", "structphysics_1_1TreeNode.html", null ],
     [ "toast::TreeReadLock", "classtoast_1_1TreeReadLock.html", null ],
     [ "toast::TreeWriteLock", "classtoast_1_1TreeWriteLock.html", null ],
-    [ "physics::Tunables", "structphysics_1_1Tunables.html", null ],
     [ "editor.LuaEditor.Types.TypeChecker", "classeditor_1_1LuaEditor_1_1Types_1_1TypeChecker.html", null ],
     [ "scripting::TypeMarker", "structscripting_1_1TypeMarker.html", null ],
     [ "assets::TypeSwitch", "structassets_1_1TypeSwitch.html", null ],
@@ -1716,6 +1821,7 @@ var hierarchy =
     [ "UserControl", null, [
       [ "editor.Assets.AssetBrowserView", "classeditor_1_1Assets_1_1AssetBrowserView.html", null ],
       [ "editor.DetailTextureEditor.DetailTextureEditorView", "classeditor_1_1DetailTextureEditor_1_1DetailTextureEditorView.html", null ],
+      [ "editor.Editors.ColorWheelsPanel", "classeditor_1_1Editors_1_1ColorWheelsPanel.html", null ],
       [ "editor.Editors.CurveView", "classeditor_1_1Editors_1_1CurveView.html", null ],
       [ "editor.Editors.GenericView", "classeditor_1_1Editors_1_1GenericView.html", null ],
       [ "editor.Editors.HapticsView", "classeditor_1_1Editors_1_1HapticsView.html", null ],
@@ -1731,11 +1837,11 @@ var hierarchy =
       [ "editor.LuaEditor.LuaGraphEditorView", "classeditor_1_1LuaEditor_1_1LuaGraphEditorView.html", null ],
       [ "editor.VoxelEditor.VoxelEditorView", "classeditor_1_1VoxelEditor_1_1VoxelEditorView.html", null ],
       [ "editor.VoxelEditor.VoxelPalettePicker", "classeditor_1_1VoxelEditor_1_1VoxelPalettePicker.html", null ],
+      [ "editor.Workspace.AssetBrowserSettingsView", "classeditor_1_1Workspace_1_1AssetBrowserSettingsView.html", null ],
       [ "editor.Workspace.HierarchyView", "classeditor_1_1Workspace_1_1HierarchyView.html", null ],
       [ "editor.Workspace.HistoryView", "classeditor_1_1Workspace_1_1HistoryView.html", null ],
       [ "editor.Workspace.InspectorView", "classeditor_1_1Workspace_1_1InspectorView.html", null ],
       [ "editor.Workspace.ProjectSettingsView", "classeditor_1_1Workspace_1_1ProjectSettingsView.html", null ],
-      [ "editor.Workspace.RendererSettingsView", "classeditor_1_1Workspace_1_1RendererSettingsView.html", null ],
       [ "editor.Workspace.RulerOverlay", "classeditor_1_1Workspace_1_1RulerOverlay.html", null ],
       [ "editor.Workspace.SignalsView", "classeditor_1_1Workspace_1_1SignalsView.html", null ],
       [ "editor.Workspace.ViewportControl", "classeditor_1_1Workspace_1_1ViewportControl.html", null ],
@@ -1748,6 +1854,9 @@ var hierarchy =
     ] ],
     [ "debug::Vertex", "structdebug_1_1Vertex.html", null ],
     [ "renderer::Vertex", "structrenderer_1_1Vertex.html", null ],
+    [ "renderer::VideoDecoder", "classrenderer_1_1VideoDecoder.html", null ],
+    [ "renderer::VideoTextures", "classrenderer_1_1VideoTextures.html", null ],
+    [ "toast::console::View", "structtoast_1_1console_1_1View.html", null ],
     [ "renderer::ViewportFrameDesc", "structrenderer_1_1ViewportFrameDesc.html", null ],
     [ "renderer::ViewportSharedFrameDesc", "structrenderer_1_1ViewportSharedFrameDesc.html", null ],
     [ "renderer::ViewportSharedHandles", "structrenderer_1_1ViewportSharedHandles.html", null ],
@@ -1765,6 +1874,8 @@ var hierarchy =
     [ "event::VoxelBakePiece", "structevent_1_1VoxelBakePiece.html", null ],
     [ "renderer::VoxelBlasCache", "classrenderer_1_1VoxelBlasCache.html", null ],
     [ "renderer::VoxelBrickList", "structrenderer_1_1VoxelBrickList.html", null ],
+    [ "renderer::VoxelBufferAddresses", "structrenderer_1_1VoxelBufferAddresses.html", null ],
+    [ "renderer::VoxelBufferTable", "classrenderer_1_1VoxelBufferTable.html", null ],
     [ "physics::VoxelCandidate", "structphysics_1_1VoxelCandidate.html", null ],
     [ "renderer::VoxelCaster", "structrenderer_1_1VoxelCaster.html", null ],
     [ "renderer::VoxelChangeHistory", "classrenderer_1_1VoxelChangeHistory.html", null ],

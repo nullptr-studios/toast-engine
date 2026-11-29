@@ -9,7 +9,7 @@ var dir_729089437374de6c0070cf9528807bff =
     [ "destruction_event.hpp", "destruction__event_8hpp.html", "destruction__event_8hpp" ],
     [ "gpu_layout.hpp", "gpu__layout_8hpp.html", "gpu__layout_8hpp" ],
     [ "mass_accumulator.hpp", "mass__accumulator_8hpp.html", "mass__accumulator_8hpp" ],
-    [ "palette.hpp", "palette_8hpp.html", "palette_8hpp" ],
+    [ "palette.hpp", "voxel_2palette_8hpp.html", "voxel_2palette_8hpp" ],
     [ "procedural_pool.hpp", "procedural__pool_8hpp.html", null ],
     [ "ray_march.hpp", "ray__march_8hpp.html", "ray__march_8hpp" ],
     [ "runtime_pool.hpp", "runtime__pool_8hpp.html", null ],
@@ -18,5 +18,6 @@ var dir_729089437374de6c0070cf9528807bff =
     [ "volume_bounds.hpp", "volume__bounds_8hpp.html", "volume__bounds_8hpp" ],
     [ "voxel_constants.hpp", "voxel__constants_8hpp.html", "voxel__constants_8hpp" ],
     [ "voxel_edit.hpp", "voxel__edit_8hpp.html", "voxel__edit_8hpp" ],
+    [ "voxel_params.hpp", "voxel__params_8hpp.html", "voxel__params_8hpp" ],
     [ "voxel_volume.hpp", "voxel__volume_8hpp.html", "voxel__volume_8hpp" ]
 ];

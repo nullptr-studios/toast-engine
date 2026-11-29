@@ -16,7 +16,7 @@
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1217,28,1369,38,1566,61,1673,80,1782,104,1890,134,1994,171,2039,188,2074,204,2103,227,2129,265,2137,296,2136,329,2132,325,2132,297,2124,267,2099,231,2071,209,2037,193,1992,176,1889,139,1781,109,1672,85,1565,67,1369,44,1218,34"/>
 <area shape="rect" id="Node000009" href="$aabb_8hpp.html" title="Axis&#45;aligned bounds node." alt="" coords="801,266,972,294"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1106,49,1055,100,974,185,910,256,907,252,970,181,1051,96,1101,52"/>
-<area shape="rect" id="Node000013" href="$palette_8hpp.html" title=" " alt="" coords="466,98,638,126"/>
+<area shape="rect" id="Node000013" href="$voxel_2palette_8hpp.html" title=" " alt="" coords="466,98,638,126"/>
 <area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1036,43,654,99,653,94,1041,40"/>
 <area shape="rect" id="Node000022" href="$surface_8hpp.html" title=" " alt="" coords="1276,98,1449,126"/>
 <area shape="poly" id="edge38_Node000001_Node000022" title=" " alt="" coords="1190,48,1313,92,1308,93,1190,53"/>

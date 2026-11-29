@@ -1,0 +1,112 @@
+<map id="engine/src/toast/params/param.hpp" name="engine/src/toast/params/param.hpp">
+<area shape="rect" id="Node000001" title="One parameter." alt="" coords="2919,5,3098,50"/>
+<area shape="rect" id="Node000002" href="$group_8hpp.html" title="A named set of parameters declared as the members." alt="" coords="2408,98,2587,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2902,48,2588,106,2587,101,2907,47"/>
+<area shape="rect" id="Node000010" href="$registry_8hpp.html" title="Finds groups by name and moves writes from any." alt="" coords="2371,654,2550,699"/>
+<area shape="poly" id="edge60_Node000001_Node000010" title=" " alt="" coords="3113,38,3256,60,3334,76,3409,95,3476,118,3531,145,3552,160,3568,176,3578,193,3582,211,3582,493,3579,503,3572,513,3547,531,3508,548,3456,564,3324,592,3164,616,2993,636,2823,652,2550,672,2550,667,2823,647,2992,631,3164,611,3323,587,3455,559,3506,543,3544,527,3568,509,3574,501,3576,492,3576,212,3573,195,3564,179,3548,164,3528,149,3474,123,3407,101,3332,81,3255,66,3113,43"/>
+<area shape="rect" id="Node000003" href="$asset__params_8hpp.html" title="When assets reload." alt="" coords="2784,191,2955,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2602,144,2787,191,2781,191,2601,149"/>
+<area shape="rect" id="Node000004" href="$event__params_8hpp.html" title="What the event system reports about itself." alt="" coords="2979,191,3152,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="2602,132,2774,157,2967,188,2981,193,2976,193,2967,193,2773,162,2602,138"/>
+<area shape="rect" id="Node000005" href="$input__params_8hpp.html" title="How the game reads the mouse." alt="" coords="3176,191,3339,235"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="2602,126,2859,149,3012,166,3165,188,3179,193,3174,193,3164,193,3011,171,2858,154,2602,131"/>
+<area shape="rect" id="Node000007" href="$files_8hpp.html" title="Reads and writes a group&#39;s layers." alt="" coords="3363,191,3542,235"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="2602,123,2937,144,3144,163,3351,188,3366,192,3360,193,3351,193,3143,168,2936,149,2602,129"/>
+<area shape="rect" id="Node000009" href="$project__params_8hpp.html" title="The project level settings that used to live in." alt="" coords="1040,191,1219,235"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="2390,123,2180,128,1891,139,1563,159,1395,174,1231,193,1220,195,1218,190,1231,188,1395,169,1563,154,1891,134,2180,123,2396,122"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="2518,154,2535,190,2554,246,2559,271,2560,304,2560,492,2557,552,2549,577,2535,607,2515,634,2491,656,2489,651,2511,630,2530,605,2545,576,2552,551,2555,492,2555,304,2554,272,2549,247,2530,192,2516,158"/>
+<area shape="rect" id="Node000013" href="$physics__settings_8hpp.html" title=" " alt="" coords="1243,191,1422,235"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="2390,128,2008,155,1518,193,1422,203,1421,198,1517,188,2007,149,2395,127"/>
+<area shape="rect" id="Node000115" href="$renderer__params_8hpp.html" title="Every renderer setting." alt="" coords="1720,191,1940,235"/>
+<area shape="poly" id="edge51_Node000002_Node000115" title=" " alt="" coords="2390,134,2189,161,1951,193,1941,195,1939,190,1951,188,2188,156,2396,133"/>
+<area shape="rect" id="Node000116" href="$scripting__params_8hpp.html" title="Limits and thresholds of the Lua runtime." alt="" coords="1964,191,2149,235"/>
+<area shape="poly" id="edge52_Node000002_Node000116" title=" " alt="" coords="2391,144,2150,195,2149,190,2396,142"/>
+<area shape="rect" id="Node000117" href="$time__params_8hpp.html" title="How fast game time runs and the longest step." alt="" coords="2173,191,2332,235"/>
+<area shape="poly" id="edge53_Node000002_Node000117" title=" " alt="" coords="2427,148,2312,193,2310,188,2422,149"/>
+<area shape="rect" id="Node000118" href="$voxel__params_8hpp.html" title="How much memory voxels may take and how big." alt="" coords="2356,191,2520,235"/>
+<area shape="poly" id="edge54_Node000002_Node000118" title=" " alt="" coords="2477,154,2453,193,2450,188,2473,157"/>
+<area shape="rect" id="Node000119" href="$editor__params_8hpp.html" title="How someone likes the editor to behave." alt="" coords="1530,191,1695,235"/>
+<area shape="poly" id="edge55_Node000002_Node000119" title=" " alt="" coords="2391,127,2085,150,1896,169,1707,193,1696,195,1695,190,1707,188,1896,163,2085,145,2396,126"/>
+<area shape="rect" id="Node000120" href="$world__params_8hpp.html" title="How the world ticks its nodes across threads." alt="" coords="2595,191,2760,235"/>
+<area shape="poly" id="edge59_Node000002_Node000120" title=" " alt="" coords="2555,147,2638,191,2632,190,2554,153"/>
+<area shape="rect" id="Node000006" href="$input__system_8cpp.html" title="Implementation of the input system singleton." alt="" coords="3176,283,3339,328"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="3259,249,3260,285,3256,281,3256,253"/>
+<area shape="rect" id="Node000008" href="$pack__source_8hpp.html" title="The committed config layer of a shipped game." alt="" coords="3363,283,3542,328"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="3454,249,3454,285,3450,281,3451,253"/>
+<area shape="rect" id="Node000011" href="$vulkan__renderer_8cpp.html" title=" " alt="" coords="1683,747,1867,791"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="2358,691,1868,758,1867,753,2353,692"/>
+<area shape="rect" id="Node000012" href="$vulkan__renderer__scene_8cpp.html" title=" " alt="" coords="2262,747,2464,791"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="2429,708,2387,749,2385,744,2424,710"/>
+<area shape="rect" id="Node000014" href="$accumulator_8hpp_source.html" title=" " alt="" coords="1363,283,1542,328"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="1373,242,1426,283,1421,283,1373,247"/>
+<area shape="rect" id="Node000102" href="$component__classification_8hpp.html" title="TODO: Brief description of the file&#39;s purpose." alt="" coords="248,283,467,328"/>
+<area shape="poly" id="edge29_Node000013_Node000102" title=" " alt="" coords="1226,237,882,268,468,299,467,294,882,263,1230,234"/>
+<area shape="rect" id="Node000112" href="$damage__command_8hpp.html" title="The kinds of damage that break voxels." alt="" coords="678,283,856,328"/>
+<area shape="poly" id="edge46_Node000013_Node000112" title=" " alt="" coords="1225,237,1025,271,857,295,856,290,1024,266,1230,235"/>
+<area shape="rect" id="Node000113" href="$fracture_8hpp.html" title="How much of a voxel volume a hit breaks." alt="" coords="1160,283,1339,328"/>
+<area shape="poly" id="edge49_Node000013_Node000113" title=" " alt="" coords="1305,245,1271,285,1268,281,1300,248"/>
+<area shape="rect" id="Node000015" href="$node__owner_8hpp_source.html" title=" " alt="" coords="1372,376,1538,421"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="1455,341,1457,377,1452,374,1452,346"/>
+<area shape="rect" id="Node000016" href="$node_8hpp.html" title="Base object type for the scene graph." alt="" coords="1374,469,1539,513"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="1457,434,1458,470,1454,467,1454,438"/>
+<area shape="rect" id="Node000097" href="$world_8hpp_source.html" title=" " alt="" coords="576,561,742,606"/>
+<area shape="poly" id="edge28_Node000015_Node000097" title=" " alt="" coords="1354,423,743,566,742,561,1359,421"/>
+<area shape="rect" id="Node000076" href="$workspace_8hpp_source.html" title=" " alt="" coords="1564,469,1730,513"/>
+<area shape="poly" id="edge26_Node000015_Node000076" title=" " alt="" coords="1515,425,1604,469,1599,468,1514,430"/>
+<area shape="rect" id="Node000017" href="$audio__context_8hpp.html" title="Handles loading and unloading of Audio Banks." alt="" coords="1150,561,1338,606"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="1394,519,1296,563,1294,558,1389,520"/>
+<area shape="rect" id="Node000019" href="$audio__emitter_8hpp_source.html" title=" " alt="" coords="1363,561,1550,606"/>
+<area shape="poly" id="edge17_Node000016_Node000019" title=" " alt="" coords="1458,527,1458,563,1454,559,1455,531"/>
+<area shape="rect" id="Node000020" href="$music__player_8hpp.html" title="Multi&#45;track FMOD music player with crossfade and beat callbacks." alt="" coords="1573,561,1756,606"/>
+<area shape="poly" id="edge18_Node000016_Node000020" title=" " alt="" coords="1521,517,1617,561,1612,561,1520,523"/>
+<area shape="rect" id="Node000021" href="$signals_8inl_source.html" title=" " alt="" coords="1779,561,1952,606"/>
+<area shape="poly" id="edge19_Node000016_Node000021" title=" " alt="" coords="1554,513,1781,565,1776,565,1554,518"/>
+<area shape="rect" id="Node000022" href="$panel_8hpp.html" title="Viewport&#45;space UI panel." alt="" coords="1976,561,2118,606"/>
+<area shape="poly" id="edge21_Node000016_Node000022" title=" " alt="" coords="1555,511,1671,526,1762,534,1852,542,1965,559,1979,564,1973,564,1964,564,1851,547,1761,539,1670,531,1555,516"/>
+<area shape="rect" id="Node000024" href="$panel__context_8hpp.html" title="Holds long&#45;lived global UI assets." alt="" coords="2142,561,2330,606"/>
+<area shape="poly" id="edge22_Node000016_Node000024" title=" " alt="" coords="1555,511,1717,529,1844,536,1970,542,2130,559,2144,563,2139,563,2129,564,1970,547,1844,541,1717,534,1555,516"/>
+<area shape="rect" id="Node000025" href="$camera__controller_8hpp_source.html" title=" " alt="" coords="766,561,936,606"/>
+<area shape="poly" id="edge23_Node000016_Node000025" title=" " alt="" coords="1356,504,1169,530,949,564,937,566,936,561,948,559,1168,525,1361,503"/>
+<area shape="rect" id="Node000026" href="$icontroller_8hpp.html" title="Hidden base node for every input controller." alt="" coords="960,561,1126,606"/>
+<area shape="poly" id="edge24_Node000016_Node000026" title=" " alt="" coords="1361,513,1138,564,1127,566,1126,561,1137,559,1356,514"/>
+<area shape="poly" id="edge25_Node000016_Node000097" title=" " alt="" coords="1355,499,1085,523,920,541,754,564,743,566,741,561,753,559,919,536,1085,518,1361,498"/>
+<area shape="poly" id="edge20_Node000021_Node000016" title=" " alt="" coords="1761,558,1539,512,1540,506,1766,558"/>
+<area shape="rect" id="Node000077" href="$play__workspace_8hpp.html" title="Ticking clone of a Workspace used by the editor&#39;s play mode." alt="" coords="2355,561,2520,606"/>
+<area shape="poly" id="edge27_Node000076_Node000077" title=" " alt="" coords="1745,496,2016,518,2180,536,2343,559,2357,563,2352,563,2343,564,2179,541,2015,523,1745,501"/>
+<area shape="rect" id="Node000103" href="$fragment__extraction_8hpp.html" title=" " alt="" coords="36,469,223,513"/>
+<area shape="poly" id="edge30_Node000102_Node000103" title=" " alt="" coords="232,329,193,349,157,378,144,399,136,423,131,469,126,467,131,422,139,396,153,374,190,345,235,325"/>
+<area shape="rect" id="Node000104" href="$voxel__shape__data_8hpp.html" title="Voxel data structures for physics system." alt="" coords="370,376,548,421"/>
+<area shape="poly" id="edge38_Node000102_Node000104" title=" " alt="" coords="393,336,437,375,432,376,393,341"/>
+<area shape="rect" id="Node000111" href="$voxel__smash_8hpp.html" title=" " alt="" coords="167,376,346,421"/>
+<area shape="poly" id="edge45_Node000102_Node000111" title=" " alt="" coords="321,340,282,377,279,374,324,336"/>
+<area shape="rect" id="Node000057" href="$simulator_8hpp.html" title="This class simulates all of the physics of the project." alt="" coords="386,654,564,699"/>
+<area shape="poly" id="edge31_Node000103_Node000057" title=" " alt="" coords="155,523,195,566,243,604,277,622,314,636,388,659,383,660,312,641,275,626,240,608,191,570,154,528"/>
+<area shape="poly" id="edge32_Node000057_Node000011" title=" " alt="" coords="580,682,1683,759,1682,764,579,688"/>
+<area shape="poly" id="edge36_Node000057_Node000012" title=" " alt="" coords="580,680,2262,760,2261,765,580,685"/>
+<area shape="rect" id="Node000058" href="$vulkan__renderer__lights_8cpp.html" title=" " alt="" coords="488,747,688,791"/>
+<area shape="poly" id="edge33_Node000057_Node000058" title=" " alt="" coords="515,706,564,747,559,746,513,711"/>
+<area shape="rect" id="Node000059" href="$vulkan__renderer__record_8cpp.html" title=" " alt="" coords="712,747,918,791"/>
+<area shape="poly" id="edge34_Node000057_Node000059" title=" " alt="" coords="572,701,736,746,731,746,571,706"/>
+<area shape="rect" id="Node000060" href="$vulkan__renderer__resources_8cpp.html" title=" " alt="" coords="5,747,233,791"/>
+<area shape="poly" id="edge35_Node000057_Node000060" title=" " alt="" coords="378,703,205,749,204,744,372,703"/>
+<area shape="rect" id="Node000061" href="$vulkan__renderer__thread_8cpp.html" title=" " alt="" coords="257,747,464,791"/>
+<area shape="poly" id="edge37_Node000057_Node000061" title=" " alt="" coords="439,707,389,749,387,744,434,709"/>
+<area shape="poly" id="edge44_Node000104_Node000057" title=" " alt="" coords="372,429,348,448,326,470,305,505,294,537,296,569,313,605,328,622,345,636,388,658,383,658,343,640,324,625,309,607,291,571,289,537,300,503,322,467,345,443,376,426"/>
+<area shape="rect" id="Node000105" href="$collision__world_8hpp.html" title="Read&#45;only access to physics data used by collision detection." alt="" coords="348,469,527,513"/>
+<area shape="poly" id="edge39_Node000104_Node000105" title=" " alt="" coords="452,434,445,470,440,467,449,438"/>
+<area shape="rect" id="Node000107" href="$manifold_8hpp.html" title="TODO: Brief description of the file&#39;s purpose." alt="" coords="323,561,502,606"/>
+<area shape="poly" id="edge42_Node000104_Node000107" title=" " alt="" coords="378,430,357,448,339,470,332,491,339,512,356,538,380,561,375,561,352,542,334,514,327,491,334,467,353,444,382,427"/>
+<area shape="rect" id="Node000110" href="$query__snapshot_8hpp_source.html" title=" " alt="" coords="551,469,730,513"/>
+<area shape="poly" id="edge43_Node000104_Node000110" title=" " alt="" coords="516,425,600,468,595,469,516,431"/>
+<area shape="poly" id="edge40_Node000105_Node000107" title=" " alt="" coords="429,526,420,563,416,560,426,530"/>
+<area shape="poly" id="edge41_Node000107_Node000057" title=" " alt="" coords="437,616,463,654,458,653,435,621"/>
+<area shape="poly" id="edge47_Node000112_Node000057" title=" " alt="" coords="775,341,780,382,778,428,767,474,757,496,744,515,723,533,702,543,680,546,658,546,614,546,590,551,566,564,541,584,519,608,488,656,484,652,515,605,537,580,563,559,588,546,613,541,658,541,680,541,700,538,720,529,740,512,753,493,762,472,773,427,774,382,772,346"/>
+<area shape="poly" id="edge48_Node000112_Node000104" title=" " alt="" coords="676,334,534,378,532,373,681,331"/>
+<area shape="rect" id="Node000114" href="$shatter_8hpp.html" title="Voronoi cracks." alt="" coords="1160,376,1339,421"/>
+<area shape="poly" id="edge50_Node000113_Node000114" title=" " alt="" coords="1251,341,1252,377,1247,374,1248,346"/>
+<area shape="rect" id="Node000074" href="$editor__camera_8hpp.html" title=" " alt="" coords="1566,283,1731,328"/>
+<area shape="poly" id="edge56_Node000119_Node000074" title=" " alt="" coords="1628,247,1642,284,1637,282,1625,252"/>
+<area shape="poly" id="edge58_Node000074_Node000076" title=" " alt="" coords="1650,342,1649,470,1645,467,1646,345"/>
+<area shape="rect" id="Node000075" href="$fly__camera_8hpp.html" title="The editor&#39;s fly camera." alt="" coords="1684,376,1850,421"/>
+<area shape="poly" id="edge57_Node000074_Node000075" title=" " alt="" coords="1689,335,1741,376,1736,375,1688,340"/>
+</map>

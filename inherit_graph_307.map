@@ -1,33 +1,29 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,499,131,527"/>
-<area shape="rect" id="Node000001" href="$classeditor_1_1Components_1_1Converters_1_1ResourceBrushConverter.html" title=" " alt="" coords="189,5,412,50"/>
-<area shape="poly" id="edge629_Node000000_Node000001" title=" " alt="" coords="70,483,83,388,105,262,119,198,136,141,155,93,177,61,195,48,192,53,181,64,160,96,141,142,124,200,110,263,88,389,75,484"/>
-<area shape="rect" id="Node000002" href="$classeditor_1_1Converters_1_1BoolFillConverter.html" title=" " alt="" coords="208,75,394,119"/>
-<area shape="poly" id="edge630_Node000000_Node000002" title=" " alt="" coords="66,483,69,412,84,318,98,267,117,217,143,171,177,130,210,110,207,114,180,134,148,174,122,220,103,269,89,319,75,413,71,484"/>
-<area shape="rect" id="Node000003" href="$classeditor_1_1Converters_1_1BoolToOpacityConverter.html" title=" " alt="" coords="211,144,391,189"/>
-<area shape="poly" id="edge631_Node000000_Node000003" title=" " alt="" coords="68,483,76,424,93,348,107,307,125,268,148,231,177,199,212,179,209,183,180,203,153,235,130,271,112,309,98,349,81,425,74,484"/>
-<area shape="rect" id="Node000004" href="$classeditor_1_1Converters_1_1DockFocusBrushConverter.html" title=" " alt="" coords="197,213,404,258"/>
-<area shape="poly" id="edge632_Node000000_Node000004" title=" " alt="" coords="72,484,83,436,103,379,134,319,154,292,177,268,198,256,195,260,180,272,158,296,138,322,108,381,88,438,77,485"/>
-<area shape="rect" id="Node000005" href="$classeditor_1_1Converters_1_1EnabledToColorConverter.html" title=" " alt="" coords="206,283,396,327"/>
-<area shape="poly" id="edge633_Node000000_Node000005" title=" " alt="" coords="77,484,92,450,114,411,142,371,177,338,207,322,204,326,180,342,146,375,118,413,97,452,82,486"/>
-<area shape="rect" id="Node000006" href="$classeditor_1_1Converters_1_1EnumEqualsConverter.html" title=" " alt="" coords="192,352,410,397"/>
-<area shape="poly" id="edge634_Node000000_Node000006" title=" " alt="" coords="88,486,127,445,177,407,205,395,202,399,180,411,130,449,92,489"/>
-<area shape="rect" id="Node000007" href="$classeditor_1_1Converters_1_1NegateThicknessConverter.html" title=" " alt="" coords="209,421,393,466"/>
-<area shape="poly" id="edge635_Node000000_Node000007" title=" " alt="" coords="127,492,178,476,221,465,217,468,179,481,130,496"/>
-<area shape="rect" id="Node000008" href="$classeditor_1_1Converters_1_1PathToBitmapConverter.html" title=" " alt="" coords="211,491,390,535"/>
-<area shape="poly" id="edge636_Node000000_Node000008" title=" " alt="" coords="144,511,213,511,209,515,147,515"/>
-<area shape="rect" id="Node000009" href="$classeditor_1_1Converters_1_1ScaleConverter.html" title=" " alt="" coords="183,559,419,587"/>
-<area shape="poly" id="edge637_Node000000_Node000009" title=" " alt="" coords="125,530,179,545,227,557,223,560,178,550,127,535"/>
-<area shape="rect" id="Node000010" href="$classeditor_1_1Converters_1_1SeverityBarColorConverter.html" title=" " alt="" coords="205,611,396,655"/>
-<area shape="poly" id="edge638_Node000000_Node000010" title=" " alt="" coords="94,535,135,567,180,596,208,609,203,611,177,601,131,571,96,540"/>
-<area shape="rect" id="Node000011" href="$classeditor_1_1Converters_1_1SeverityRowGradientConverter.html" title=" " alt="" coords="205,680,396,725"/>
-<area shape="poly" id="edge639_Node000000_Node000011" title=" " alt="" coords="82,538,121,604,148,637,180,665,207,681,202,683,177,670,144,641,117,607,82,544"/>
-<area shape="rect" id="Node000012" href="$classeditor_1_1Converters_1_1SeverityToColorConverter.html" title=" " alt="" coords="205,749,396,794"/>
-<area shape="poly" id="edge640_Node000000_Node000012" title=" " alt="" coords="75,539,90,584,111,637,140,690,159,714,180,735,208,753,203,754,177,739,155,717,136,693,106,639,85,586,75,544"/>
-<area shape="rect" id="Node000013" href="$classeditor_1_1Converters_1_1SnapValueConverter.html" title=" " alt="" coords="198,819,404,863"/>
-<area shape="poly" id="edge641_Node000000_Node000013" title=" " alt="" coords="72,539,83,598,101,668,115,705,132,742,154,775,180,804,201,820,195,820,177,808,150,778,128,744,110,708,96,670,77,599,72,545"/>
-<area shape="rect" id="Node000014" href="$classeditor_1_1Converters_1_1ToggleForegroundConverter.html" title=" " alt="" coords="211,888,390,933"/>
-<area shape="poly" id="edge642_Node000000_Node000014" title=" " alt="" coords="69,540,76,610,92,699,105,746,124,793,149,836,180,874,213,896,208,896,177,878,145,839,120,795,100,748,86,700,71,610,69,545"/>
-<area shape="rect" id="Node000015" href="$classeditor_1_1Converters_1_1TraceForegroundConverter.html" title=" " alt="" coords="179,957,423,1002"/>
-<area shape="poly" id="edge643_Node000000_Node000015" title=" " alt="" coords="73,540,89,634,111,754,142,869,161,913,181,943,196,957,191,957,177,947,156,916,137,870,106,755,84,634,73,545"/>
+<area shape="rect" id="Node000000" href="$classIRenderPass.html" title=" " alt="" coords="5,317,106,345"/>
+<area shape="rect" id="Node000001" href="$classrenderer_1_1ConsolePass.html" title=" " alt="" coords="179,5,344,33"/>
+<area shape="poly" id="edge625_Node000000_Node000001" title=" " alt="" coords="55,301,61,246,77,177,89,141,105,105,126,73,152,44,180,28,177,33,155,48,130,76,110,108,94,143,82,178,67,247,61,302"/>
+<area shape="rect" id="Node000002" href="$classrenderer_1_1DebrisPass.html" title=" " alt="" coords="184,57,339,85"/>
+<area shape="poly" id="edge626_Node000000_Node000002" title=" " alt="" coords="58,302,67,257,84,201,111,144,130,118,152,96,185,79,182,83,155,100,134,122,116,147,89,203,72,258,63,303"/>
+<area shape="rect" id="Node000003" href="$classrenderer_1_1DebugPass.html" title=" " alt="" coords="184,109,339,137"/>
+<area shape="poly" id="edge627_Node000000_Node000003" title=" " alt="" coords="62,301,74,266,92,224,118,183,152,148,185,132,182,136,155,152,122,186,97,227,79,268,67,303"/>
+<area shape="rect" id="Node000004" href="$classrenderer_1_1EnvironmentPass.html" title=" " alt="" coords="163,161,360,189"/>
+<area shape="poly" id="edge628_Node000000_Node000004" title=" " alt="" coords="68,302,101,250,125,222,152,200,180,188,176,192,155,204,128,226,106,253,73,305"/>
+<area shape="rect" id="Node000005" href="$classrenderer_1_1GamePass.html" title=" " alt="" coords="185,213,338,241"/>
+<area shape="poly" id="edge629_Node000000_Node000005" title=" " alt="" coords="79,305,113,277,152,251,187,240,184,244,155,256,116,281,84,308"/>
+<area shape="rect" id="Node000006" href="$classrenderer_1_1GameView.html" title=" " alt="" coords="184,265,339,293"/>
+<area shape="poly" id="edge630_Node000000_Node000006" title=" " alt="" coords="119,312,153,303,204,292,200,295,154,308,122,316"/>
+<area shape="rect" id="Node000007" href="$classrenderer_1_1GridPass.html" title=" " alt="" coords="191,317,332,345"/>
+<area shape="poly" id="edge631_Node000000_Node000007" title=" " alt="" coords="120,329,193,329,189,333,122,334"/>
+<area shape="rect" id="Node000008" href="$classrenderer_1_1MaterialPass.html" title=" " alt="" coords="178,369,345,397"/>
+<area shape="poly" id="edge632_Node000000_Node000008" title=" " alt="" coords="120,346,154,354,204,367,200,370,153,359,122,350"/>
+<area shape="rect" id="Node000009" href="$classrenderer_1_1ReflectionProbePass.html" title=" " alt="" coords="154,421,369,449"/>
+<area shape="poly" id="edge633_Node000000_Node000009" title=" " alt="" coords="81,353,116,381,155,406,188,420,183,422,152,411,113,386,82,358"/>
+<area shape="rect" id="Node000010" href="$classrenderer_1_1ShadowPass.html" title=" " alt="" coords="179,473,344,501"/>
+<area shape="poly" id="edge634_Node000000_Node000010" title=" " alt="" coords="70,356,106,410,128,436,155,458,181,472,176,474,152,463,125,440,101,413,70,361"/>
+<area shape="rect" id="Node000011" href="$classrenderer_1_1VoxelPass.html" title="Deferred so lighting runs once per visible voxel pixel not once per march." alt="" coords="187,525,336,553"/>
+<area shape="poly" id="edge635_Node000000_Node000011" title=" " alt="" coords="64,358,79,395,97,436,122,476,155,510,190,529,184,530,152,515,118,480,92,438,74,397,64,363"/>
+<area shape="rect" id="Node000012" href="$classui_1_1UIPass.html" title=" " alt="" coords="219,577,304,605"/>
+<area shape="poly" id="edge636_Node000000_Node000012" title=" " alt="" coords="61,357,72,404,89,459,116,515,134,541,155,562,186,579,221,589,216,590,184,584,152,567,130,544,111,518,84,461,67,406,60,363"/>
+<area shape="rect" id="Node000013" href="$classui_1_1WorldUIPass.html" title=" " alt="" coords="201,629,322,657"/>
+<area shape="poly" id="edge637_Node000000_Node000013" title=" " alt="" coords="58,358,67,415,82,484,94,520,110,554,130,587,155,614,177,628,203,639,198,639,174,633,152,619,126,590,105,557,89,522,77,485,61,416,58,363"/>
 </map>

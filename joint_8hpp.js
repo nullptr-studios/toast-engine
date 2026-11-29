@@ -5,6 +5,7 @@ var joint_8hpp =
     [ "physics::HingeParams", "structphysics_1_1HingeParams.html", null ],
     [ "physics::SliderParams", "structphysics_1_1SliderParams.html", null ],
     [ "physics::FixedParams", "structphysics_1_1FixedParams.html", null ],
+    [ "physics::LevitationParams", "structphysics_1_1LevitationParams.html", null ],
     [ "physics::JointFrame", "structphysics_1_1JointFrame.html", null ],
     [ "physics::VoxelAnchorSettings", "structphysics_1_1VoxelAnchorSettings.html", null ],
     [ "physics::JointDescriptor", "structphysics_1_1JointDescriptor.html", null ],

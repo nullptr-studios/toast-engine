@@ -12,12 +12,13 @@ var searchData=
   ['anamorphic_5ftint_9',['anamorphic_tint',['../structrenderer_1_1PostProcessSettings_1_1LensFlare.html#ad5b293e91e48adbd8c412d62c0d4754c',1,'renderer::PostProcessSettings::LensFlare']]],
   ['anchor_5fmin_5fremaining_10',['anchor_min_remaining',['../classphysics_1_1Joint3D.html#aea3cd9746096f9c987337fd4fb19e81a',1,'physics::Joint3D']]],
   ['anchor_5fradius_5fvoxels_11',['anchor_radius_voxels',['../classphysics_1_1Joint3D.html#af4fec63f55fdf52fc5468503fac7bb85',1,'physics::Joint3D']]],
-  ['animation_5fformat_5fversion_12',['animation_format_version',['../animation_8hpp.html#a67acbe8b4ce6b2071311f04c0efd5a7e',1,'assets::_detail']]],
-  ['anisotropy_13',['anisotropy',['../structrenderer_1_1PostProcessSettings_1_1Fog.html#a48bcb831721948aeb77aca0fa4da5649',1,'renderer::PostProcessSettings::Fog']]],
-  ['asset_14',['asset',['../structtoast_1_1ClipPlayback.html#a0222de67b11599a59f91606b357cde80',1,'toast::ClipPlayback']]],
-  ['asset_5fchain_15',['asset_chain',['../structtoast_1_1INodeOwner_1_1InstantiateContext.html#a25c5204235f852cd42fe4f6012034fb3',1,'toast::INodeOwner::InstantiateContext']]],
-  ['asset_5ftype_16',['asset_type',['../structassets_1_1SchemaField.html#a0816420124801bc4e0e440e062880273',1,'assets::SchemaField::asset_type'],['../structtoast_1_1settings_1_1Meta.html#ae9607fb6c5bd52e064801c1468986206',1,'toast::settings::Meta::asset_type'],['../structphysics_1_1Meta.html#ae9607fb6c5bd52e064801c1468986206',1,'physics::Meta::asset_type'],['../structrenderer_1_1Meta.html#ae9607fb6c5bd52e064801c1468986206',1,'renderer::Meta::asset_type']]],
-  ['auto_5fexposure_5fmin_17',['auto_exposure_min',['../structrenderer_1_1PostProcessSettings_1_1Tonemap.html#a32efef1a7798928c84d28f61a248b409',1,'renderer::PostProcessSettings::Tonemap']]],
-  ['auto_5fmass_5fcenter_18',['auto_mass_center',['../classtoast_1_1VoxelNode.html#a6fe12fcf1a96d558e971e05080cd29e4',1,'toast::VoxelNode']]],
-  ['axis_19',['axis',['../structvoxel_1_1RayHit.html#a789991f715f4cbcce0486c4d0931f853',1,'voxel::RayHit::axis'],['../structtoast_1_1Workspace_1_1VoxelToolState.html#a4abdda7d8791cd16a1e06b70559365ff',1,'toast::Workspace::VoxelToolState::axis']]]
+  ['angular_5fdamping_12',['angular_damping',['../classphysics_1_1LevitationJoint.html#a957e51dc6c65d26c96a0ea7d4c7324aa',1,'physics::LevitationJoint']]],
+  ['animation_5fformat_5fversion_13',['animation_format_version',['../animation_8hpp.html#a67acbe8b4ce6b2071311f04c0efd5a7e',1,'assets::_detail']]],
+  ['anisotropy_14',['anisotropy',['../structrenderer_1_1PostProcessSettings_1_1Fog.html#a48bcb831721948aeb77aca0fa4da5649',1,'renderer::PostProcessSettings::Fog']]],
+  ['asset_15',['asset',['../structtoast_1_1ClipPlayback.html#a0222de67b11599a59f91606b357cde80',1,'toast::ClipPlayback']]],
+  ['asset_5fchain_16',['asset_chain',['../structtoast_1_1INodeOwner_1_1InstantiateContext.html#a25c5204235f852cd42fe4f6012034fb3',1,'toast::INodeOwner::InstantiateContext']]],
+  ['asset_5ftype_17',['asset_type',['../structassets_1_1SchemaField.html#a0816420124801bc4e0e440e062880273',1,'assets::SchemaField']]],
+  ['auto_5fexposure_5fmin_18',['auto_exposure_min',['../structrenderer_1_1PostProcessSettings_1_1Tonemap.html#a32efef1a7798928c84d28f61a248b409',1,'renderer::PostProcessSettings::Tonemap']]],
+  ['auto_5fmass_5fcenter_19',['auto_mass_center',['../classtoast_1_1VoxelNode.html#a6fe12fcf1a96d558e971e05080cd29e4',1,'toast::VoxelNode']]],
+  ['axis_20',['axis',['../structvoxel_1_1RayHit.html#a789991f715f4cbcce0486c4d0931f853',1,'voxel::RayHit::axis'],['../structtoast_1_1Workspace_1_1VoxelToolState.html#a4abdda7d8791cd16a1e06b70559365ff',1,'toast::Workspace::VoxelToolState::axis']]]
 ];

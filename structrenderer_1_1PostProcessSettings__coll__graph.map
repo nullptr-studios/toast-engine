@@ -1,28 +1,31 @@
 <map id="renderer::PostProcessSettings" name="renderer::PostProcessSettings">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1433,222,1649,250"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1458,256,1674,284"/>
 <area shape="rect" id="Node000002" href="$structrenderer_1_1PostProcessSettings_1_1Bloom.html" title=" " alt="" coords="1084,5,1299,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1294,52,1315,60,1365,79,1411,105,1447,134,1481,166,1531,222,1525,221,1477,170,1444,138,1408,110,1363,84,1313,65,1294,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1314,44,1377,64,1436,95,1480,134,1516,179,1543,222,1560,257,1556,255,1538,225,1511,182,1476,137,1433,99,1375,69,1314,49"/>
 <area shape="rect" id="Node000003" href="$structrenderer_1_1PostProcessSettings_1_1LensFlare.html" title=" " alt="" coords="1084,75,1299,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1289,121,1315,129,1363,143,1410,160,1470,190,1520,222,1515,221,1467,195,1408,165,1362,148,1314,134,1289,127"/>
-<area shape="rect" id="Node000004" href="$classassets_1_1Handle.html" title=" " alt="" coords="762,75,936,119"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="951,94,1086,96,1080,98,952,100"/>
-<area shape="rect" id="Node000005" href="$classassets_1_1HandleBase.html" title="Base class for type&#45;erased asset handles." alt="" coords="224,83,373,111"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="388,88,397,88,567,84,738,88,764,91,759,92,738,93,567,89,397,93,390,93"/>
-<area shape="rect" id="Node000008" href="$classassets_1_1Handle.html" title="Type&#45;safe smart pointer for assets." alt="" coords="422,108,578,136"/>
-<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="388,106,424,112,419,113,389,111"/>
-<area shape="rect" id="Node000006" href="$classassets_1_1Asset.html" title="Base class for all engine assets." alt="" coords="5,55,113,83"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="127,74,225,87,221,90,129,79"/>
-<area shape="rect" id="Node000007" href="$structtoast_1_1UID.html" title=" " alt="" coords="16,111,102,139"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="116,120,199,113,228,110,223,113,200,118,119,125"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="593,120,737,113,764,112,759,113,738,118,594,125"/>
-<area shape="rect" id="Node000009" href="$structrenderer_1_1PostProcessSettings_1_1Tonemap.html" title=" " alt="" coords="1084,144,1299,189"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="1314,184,1410,202,1484,221,1479,221,1409,208,1314,189"/>
-<area shape="rect" id="Node000010" href="$structrenderer_1_1PostProcessSettings_1_1Fxaa.html" title=" " alt="" coords="1084,213,1299,258"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="1314,233,1436,235,1430,236,1315,238"/>
-<area shape="rect" id="Node000011" href="$structrenderer_1_1PostProcessSettings_1_1Ssr.html" title=" " alt="" coords="1070,282,1313,310"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="1328,276,1409,263,1480,251,1485,250,1410,269,1328,282"/>
-<area shape="rect" id="Node000012" href="$structrenderer_1_1PostProcessSettings_1_1Ssao.html" title=" " alt="" coords="1084,333,1299,378"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="1313,332,1408,305,1468,277,1515,251,1521,249,1471,281,1410,310,1314,338"/>
-<area shape="rect" id="Node000013" href="$structrenderer_1_1PostProcessSettings_1_1Fog.html" title=" " alt="" coords="1068,402,1314,430"/>
-<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="1310,395,1360,380,1408,357,1445,331,1478,301,1526,251,1531,249,1482,305,1448,335,1411,362,1362,385,1311,400"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1314,118,1376,137,1436,163,1471,184,1504,209,1553,257,1548,255,1500,213,1468,189,1433,167,1374,142,1313,123"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Handle.html" title=" " alt="" coords="762,109,936,154"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="951,119,1086,107,1081,109,952,124"/>
+<area shape="rect" id="Node000010" href="$structrenderer_1_1PostProcessSettings_1_1ColorGrading.html" title="Every default is neutral so a profile without grading renders as before." alt="" coords="1084,144,1299,189"/>
+<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="951,148,960,149,1086,161,1081,162,960,154,952,153"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1HandleBase.html" title="Base class for type&#45;erased asset handles." alt="" coords="224,118,373,146"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="388,123,397,122,567,119,738,122,764,125,759,127,738,128,567,124,397,128,390,128"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Handle.html" title="Type&#45;safe smart pointer for assets." alt="" coords="422,143,578,171"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="388,140,424,146,419,148,389,146"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Asset.html" title="Base class for all engine assets." alt="" coords="5,90,113,118"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="127,109,225,121,221,125,129,114"/>
+<area shape="rect" id="Node000007" href="$structtoast_1_1UID.html" title=" " alt="" coords="16,146,102,174"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="116,155,199,147,228,145,223,148,200,153,119,160"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="593,155,737,147,764,146,759,148,738,153,594,160"/>
+<area shape="rect" id="Node000009" href="$structrenderer_1_1PostProcessSettings_1_1Tonemap.html" title=" " alt="" coords="1084,213,1299,258"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="1314,244,1461,260,1455,261,1314,250"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="1314,187,1435,217,1535,256,1529,256,1434,222,1314,192"/>
+<area shape="rect" id="Node000011" href="$structrenderer_1_1PostProcessSettings_1_1Fxaa.html" title=" " alt="" coords="1084,283,1299,327"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="1314,296,1434,286,1470,284,1465,285,1435,291,1315,301"/>
+<area shape="rect" id="Node000012" href="$structrenderer_1_1PostProcessSettings_1_1Ssr.html" title=" " alt="" coords="1070,351,1313,379"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="1328,348,1434,325,1489,304,1535,285,1540,284,1491,309,1435,330,1328,353"/>
+<area shape="rect" id="Node000013" href="$structrenderer_1_1PostProcessSettings_1_1Ssao.html" title=" " alt="" coords="1084,403,1299,447"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="1314,411,1374,397,1433,376,1469,355,1502,329,1550,286,1555,283,1506,333,1472,359,1435,380,1376,402,1314,416"/>
+<area shape="rect" id="Node000014" href="$structrenderer_1_1PostProcessSettings_1_1Fog.html" title=" " alt="" coords="1068,471,1314,499"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="1329,474,1383,460,1433,437,1476,401,1512,358,1539,316,1556,286,1560,283,1543,318,1516,361,1480,405,1436,442,1385,465,1330,479"/>
 </map>

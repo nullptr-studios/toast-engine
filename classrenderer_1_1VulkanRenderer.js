@@ -7,6 +7,7 @@ var classrenderer_1_1VulkanRenderer =
     [ "debugOverlayHidden", "classrenderer_1_1VulkanRenderer.html#a89efe9e6447bcaf50dfc3175133eed3a", null ],
     [ "dlssActive", "classrenderer_1_1VulkanRenderer.html#add6ade99ef07f0f0ed954a498fb41496", null ],
     [ "dlssFailureReason", "classrenderer_1_1VulkanRenderer.html#a0f499bf496567789c44c540b6906cb1d", null ],
+    [ "flushSubmissions", "classrenderer_1_1VulkanRenderer.html#ad4242b49e702897c660bdb6efba7a42e", null ],
     [ "getBlueNoiseBuffer", "classrenderer_1_1VulkanRenderer.html#afe1ced5582e34b983df7eda399261c5a", null ],
     [ "getDepthState", "classrenderer_1_1VulkanRenderer.html#a5b9aa86c9adabb22268c6b53593961e7", null ],
     [ "getDepthView", "classrenderer_1_1VulkanRenderer.html#a1b77b7999b5d36c2198343748f1a47bd", null ],
@@ -28,10 +29,11 @@ var classrenderer_1_1VulkanRenderer =
     [ "gpuTimer", "classrenderer_1_1VulkanRenderer.html#a5a208b8749d343cef7f65a0b0db58b65", null ],
     [ "hdrPaperWhiteScale", "classrenderer_1_1VulkanRenderer.html#ae5a2c0ee1227130d9821ab47fcf81302", null ],
     [ "materialMipBias", "classrenderer_1_1VulkanRenderer.html#afea407079d4af63d2e38da474fe8e0d0", null ],
+    [ "pipelinesSettled", "classrenderer_1_1VulkanRenderer.html#a1aba08c8d1187ef5804e6edb56103a2b", null ],
     [ "previousResolvedColour", "classrenderer_1_1VulkanRenderer.html#aaf4666c23f8558bd13789f052edbaf3b", null ],
     [ "queueDebugLine", "classrenderer_1_1VulkanRenderer.html#a64451eb0105c628add467b121e7527fe", null ],
     [ "removeRenderPass", "classrenderer_1_1VulkanRenderer.html#ae73a48b883974c945a749cf9ce03b67f", null ],
-    [ "requestSettingValue", "classrenderer_1_1VulkanRenderer.html#ac84c5668ac2d80f1b8cc0d5656567218", null ],
+    [ "requestSettingValue", "classrenderer_1_1VulkanRenderer.html#a5d13e863f58b51925175fb21fa7628f5", null ],
     [ "retire", "classrenderer_1_1VulkanRenderer.html#abc729851d3ef66cc2bc15686d6dfc1a0", null ],
     [ "setClampToSimulation", "classrenderer_1_1VulkanRenderer.html#a2145059581fd6f688e3c2b0a8fb8f047", null ],
     [ "setDisplayHdr", "classrenderer_1_1VulkanRenderer.html#ac15ace584b9ba24d4f9c8d91003cfec3", null ],
@@ -79,5 +81,6 @@ var classrenderer_1_1VulkanRenderer =
     [ "voxelDetailView", "classrenderer_1_1VulkanRenderer.html#a120cf6370a11c4437602c00f05b5679b", null ],
     [ "voxelReservoirHistory", "classrenderer_1_1VulkanRenderer.html#a74519c2d77ad01e06245680fa9991388", null ],
     [ "voxelSpecularHitLights", "classrenderer_1_1VulkanRenderer.html#a8eb0f4a7c78d7e9e6302afa10b154478", null ],
-    [ "waitForFrameSlot", "classrenderer_1_1VulkanRenderer.html#a121139fc596c480941a235425f596218", null ]
+    [ "waitForFrameSlot", "classrenderer_1_1VulkanRenderer.html#a121139fc596c480941a235425f596218", null ],
+    [ "waitGpuIdle", "classrenderer_1_1VulkanRenderer.html#a59f8f16ff2a7765a6fb16f6af3256e62", null ]
 ];

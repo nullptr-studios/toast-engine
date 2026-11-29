@@ -172,15 +172,19 @@ Static Public Member Functions</h2></td></tr>
 static auto&#160;</td><td class="memItemRight"><b>get</b> () noexcept -&gt; AssetManager &amp;</td></tr>
 <tr class="memitem:a8764ea4e9d7d1350b24d2301d959aa87" id="r_a8764ea4e9d7d1350b24d2301d959aa87"><td class="memItemLeft"><a id="a8764ea4e9d7d1350b24d2301d959aa87" name="a8764ea4e9d7d1350b24d2301d959aa87"></a>
 static auto&#160;</td><td class="memItemRight"><b>isInitialized</b> () noexcept -&gt; bool</td></tr>
-<tr class="memitem:acde6c14665443b8bec3a3a58e5619ba7" id="r_acde6c14665443b8bec3a3a58e5619ba7"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#acde6c14665443b8bec3a3a58e5619ba7">setPaths</a> (<a class="el" href="structassets_1_1Paths.html">Paths</a> &amp;&amp;paths)</td></tr>
+<tr class="memitem:acde6c14665443b8bec3a3a58e5619ba7" id="r_acde6c14665443b8bec3a3a58e5619ba7"><td class="memItemLeft">static TOAST_API void&#160;</td><td class="memItemRight"><a class="el" href="#acde6c14665443b8bec3a3a58e5619ba7">setPaths</a> (<a class="el" href="structassets_1_1Paths.html">Paths</a> &amp;&amp;paths)</td></tr>
 <tr class="memdesc:acde6c14665443b8bec3a3a58e5619ba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the five fixed special URI roots; must be called before Engine::init().  <br /></td></tr>
-<tr class="memitem:a7e57e78b70e4a015b227f3fd75bb7211" id="r_a7e57e78b70e4a015b227f3fd75bb7211"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a7e57e78b70e4a015b227f3fd75bb7211">registerDatabase</a> (std::string_view name, std::filesystem::path root)</td></tr>
+<tr class="memitem:a7e57e78b70e4a015b227f3fd75bb7211" id="r_a7e57e78b70e4a015b227f3fd75bb7211"><td class="memItemLeft">static TOAST_API void&#160;</td><td class="memItemRight"><a class="el" href="#a7e57e78b70e4a015b227f3fd75bb7211">registerDatabase</a> (std::string_view name, std::filesystem::path root)</td></tr>
 <tr class="memdesc:a7e57e78b70e4a015b227f3fd75bb7211"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a content database scheme.  <br /></td></tr>
-<tr class="memitem:a4ad9f6dabfcc5b71a0d7b51bcf1d9b35" id="r_a4ad9f6dabfcc5b71a0d7b51bcf1d9b35"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4ad9f6dabfcc5b71a0d7b51bcf1d9b35">clearDatabases</a> ()</td></tr>
+<tr class="memitem:a4ad9f6dabfcc5b71a0d7b51bcf1d9b35" id="r_a4ad9f6dabfcc5b71a0d7b51bcf1d9b35"><td class="memItemLeft">static TOAST_API void&#160;</td><td class="memItemRight"><a class="el" href="#a4ad9f6dabfcc5b71a0d7b51bcf1d9b35">clearDatabases</a> ()</td></tr>
 <tr class="memdesc:a4ad9f6dabfcc5b71a0d7b51bcf1d9b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes all content database schemes (non-fixed), leaving only special roots intact.  <br /></td></tr>
 <tr class="memitem:a3cb1484819c93ddb448a11a703fda0a5" id="r_a3cb1484819c93ddb448a11a703fda0a5"><td class="memItemLeft"><a id="a3cb1484819c93ddb448a11a703fda0a5" name="a3cb1484819c93ddb448a11a703fda0a5"></a>
 static auto&#160;</td><td class="memItemRight"><b>projectRoot</b> () -&gt; const std::filesystem::path &amp;</td></tr>
 <tr class="memdesc:a3cb1484819c93ddb448a11a703fda0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the project root path (project:// root). <br /></td></tr>
+<tr class="memitem:a52180ecd7a8c888acbabca20730c8104" id="r_a52180ecd7a8c888acbabca20730c8104"><td class="memItemLeft"><a id="a52180ecd7a8c888acbabca20730c8104" name="a52180ecd7a8c888acbabca20730c8104"></a>
+static TOAST_API auto&#160;</td><td class="memItemRight"><b>configRoot</b> () -&gt; const std::filesystem::path &amp;</td></tr>
+<tr class="memitem:a45ef9e2d7e13245edcf4d4a54700ed49" id="r_a45ef9e2d7e13245edcf4d4a54700ed49"><td class="memItemLeft"><a id="a45ef9e2d7e13245edcf4d4a54700ed49" name="a45ef9e2d7e13245edcf4d4a54700ed49"></a>
+static TOAST_API auto&#160;</td><td class="memItemRight"><b>savedRoot</b> () -&gt; const std::filesystem::path &amp;</td></tr>
 <tr class="memitem:a8597a361135d8f4c4d430ed1cc165dd3" id="r_a8597a361135d8f4c4d430ed1cc165dd3"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a8597a361135d8f4c4d430ed1cc165dd3">resolveURI</a> (std::string_view uri) -&gt; std::optional&lt; <a class="el" href="structtoast_1_1UID.html">toast::UID</a> &gt;</td></tr>
 <tr class="memdesc:a8597a361135d8f4c4d430ed1cc165dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a virtual URI to its manifest UID.  <br /></td></tr>
 <tr class="memitem:a352f8eab5e30bac2eab41b1e73516353" id="r_a352f8eab5e30bac2eab41b1e73516353"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a352f8eab5e30bac2eab41b1e73516353">getURI</a> (<a class="el" href="structtoast_1_1UID.html">toast::UID</a> uid) -&gt; std::string</td></tr>
@@ -203,6 +207,7 @@ static auto&#160;</td><td class="memItemRight"><b>openDatabase</b> (const std::f
 <li>cache:// generated or baked files that can be rebuilt</li>
 <li>core:// engine built-in assets (default shaders, primitives)</li>
 <li>saved:// user save data and preferences</li>
+<li>config:// committed parameter files, <span class="tt">&lt;project&gt;/config</span> unless the host says otherwise</li>
 </ul>
 <p>Content database schemes (registered via registerDatabase after ProjectSettings loads):</p><ul>
 <li>assets:// default content database (always present for a new project)</li>

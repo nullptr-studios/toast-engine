@@ -26,6 +26,7 @@ var namespaces_dup =
       [ "ClipPlayback", "structtoast_1_1ClipPlayback.html", "structtoast_1_1ClipPlayback" ],
       [ "DirectionalLight", "classtoast_1_1DirectionalLight.html", null ],
       [ "EditorCameraController", "classtoast_1_1EditorCameraController.html", "classtoast_1_1EditorCameraController" ],
+      [ "EditorParams", "structtoast_1_1EditorParams.html", null ],
       [ "Engine", "classtoast_1_1Engine.html", "classtoast_1_1Engine" ],
       [ "EnginePimpl", "structtoast_1_1EnginePimpl.html", "structtoast_1_1EnginePimpl" ],
       [ "EnumFieldAccess", "structtoast_1_1EnumFieldAccess.html", null ],
@@ -35,6 +36,7 @@ var namespaces_dup =
       [ "FieldAccess&lt; Class, Box&lt; T &gt;, Tag &gt;", "structtoast_1_1FieldAccess_3_01Class_00_01Box_3_01T_01_4_00_01Tag_01_4.html", null ],
       [ "FieldInfo", "structtoast_1_1FieldInfo.html", "structtoast_1_1FieldInfo" ],
       [ "FillVolume", "classtoast_1_1FillVolume.html", null ],
+      [ "FlyCamera", "classtoast_1_1FlyCamera.html", null ],
       [ "FogVolume", "classtoast_1_1FogVolume.html", "classtoast_1_1FogVolume" ],
       [ "FunctionInfo", "structtoast_1_1FunctionInfo.html", "structtoast_1_1FunctionInfo" ],
       [ "GameplaySettings", "classtoast_1_1GameplaySettings.html", null ],
@@ -83,6 +85,7 @@ var namespaces_dup =
       [ "ThreadPool", "classtoast_1_1ThreadPool.html", "classtoast_1_1ThreadPool" ],
       [ "TickFunctions", "structtoast_1_1TickFunctions.html", "structtoast_1_1TickFunctions" ],
       [ "TickScheduler", "classtoast_1_1TickScheduler.html", "classtoast_1_1TickScheduler" ],
+      [ "TimeParams", "structtoast_1_1TimeParams.html", null ],
       [ "Transition", "structtoast_1_1Transition.html", null ],
       [ "TreeReadLock", "classtoast_1_1TreeReadLock.html", null ],
       [ "TreeWriteLock", "classtoast_1_1TreeWriteLock.html", null ],
@@ -105,6 +108,7 @@ var namespaces_dup =
       [ "Workspace", "classtoast_1_1Workspace.html", "classtoast_1_1Workspace" ],
       [ "WorkspaceHistory", "classtoast_1_1WorkspaceHistory.html", "classtoast_1_1WorkspaceHistory" ],
       [ "World", "classtoast_1_1World.html", "classtoast_1_1World" ],
+      [ "WorldParams", "structtoast_1_1WorldParams.html", null ],
       [ "BreakAnchor", "voxel__node_8hpp.html#a998003016e4533d106a7ea1bdcfdce54", [
         [ "bottom_face", "voxel__node_8hpp.html#a998003016e4533d106a7ea1bdcfdce54a8d5693cf4596506d659fc2bd40a5e16f", null ],
         [ "largest_piece", "voxel__node_8hpp.html#a998003016e4533d106a7ea1bdcfdce54a20533e47026e50848fe01cffc0cb14ba", null ]

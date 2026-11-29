@@ -207,30 +207,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('hiz__pyramid_8
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    uint32_t level_count = 0;</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    uint32_t group_count = 0;</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    uint32_t closest = 0;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  };</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  ShaderLayout m_layout;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  VulkanPipeline m_pipeline;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  vk::raii::Sampler m_sampler = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  std::optional&lt;vma::raii::Image&gt; m_image;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  std::optional&lt;vk::raii::ImageView&gt; m_view;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  std::vector&lt;vk::raii::ImageView&gt; m_level_views;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  std::optional&lt;vk::raii::DescriptorSet&gt; m_set;</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  std::optional&lt;vma::raii::Buffer&gt; m_counter;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="keywordtype">bool</span> m_counter_cleared = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  sync::ImageState m_state;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>  uint32_t m_levels = 0;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  <a class="code hl_enumeration" href="classrenderer_1_1HiZPyramid.html#a6e2db7acc999d57e1939bae164c3144b">Reduction</a> m_reduction = Reduction::farthest;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  vk::ImageView m_source = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  vk::Extent2D m_built_extent {0, 0};</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  uint32_t m_built_levels = 0;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  glm::mat4 m_built_view_projection {1.0f};</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>};</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    uint32_t padding = 0;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  };</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  ShaderLayout m_layout;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  VulkanPipeline m_pipeline;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  vk::raii::Sampler m_sampler = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  std::optional&lt;vma::raii::Image&gt; m_image;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  std::optional&lt;vk::raii::ImageView&gt; m_view;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  std::vector&lt;vk::raii::ImageView&gt; m_level_views;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  std::optional&lt;vk::raii::DescriptorSet&gt; m_set;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  std::optional&lt;vma::raii::Buffer&gt; m_counter;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>  <span class="keywordtype">bool</span> m_counter_cleared = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  sync::ImageState m_state;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  uint32_t m_levels = 0;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <a class="code hl_enumeration" href="classrenderer_1_1HiZPyramid.html#a6e2db7acc999d57e1939bae164c3144b">Reduction</a> m_reduction = Reduction::farthest;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  vk::ImageView m_source = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  vk::Extent2D m_built_extent {0, 0};</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  uint32_t m_built_levels = 0;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  glm::mat4 m_built_view_projection {1.0f};</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>};</div>
 </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>}</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>}</div>
 <div class="ttc" id="aclassrenderer_1_1HiZPyramid_html"><div class="ttname"><a href="classrenderer_1_1HiZPyramid.html">renderer::HiZPyramid</a></div><div class="ttdoc">Farthest or closest depth pyramid where level k texel t covers pixels t &lt;&lt; (k + 1) to ((t + 1) &lt;&lt; (k ...</div><div class="ttdef"><b>Definition</b> hiz_pyramid.hpp:19</div></div>
 <div class="ttc" id="aclassrenderer_1_1HiZPyramid_html_a0fe14495388e119ccda9f29673cb405b"><div class="ttname"><a href="classrenderer_1_1HiZPyramid.html#a0fe14495388e119ccda9f29673cb405b">renderer::HiZPyramid::builtExtent</a></div><div class="ttdeci">auto builtExtent() const -&gt; vk::Extent2D</div><div class="ttdoc">What the last record() covered and saw with zero levels before the first one.</div><div class="ttdef"><b>Definition</b> hiz_pyramid.hpp:66</div></div>
 <div class="ttc" id="aclassrenderer_1_1HiZPyramid_html_a19bd288801e6525af935a93d8139a90a"><div class="ttname"><a href="classrenderer_1_1HiZPyramid.html#a19bd288801e6525af935a93d8139a90a">renderer::HiZPyramid::beforeRead</a></div><div class="ttdeci">void beforeRead(sync::BarrierBatch &amp;barriers)</div><div class="ttdoc">Earlier writes land before a compute shader samples view().</div><div class="ttdef"><b>Definition</b> hiz_pyramid.cpp:157</div></div>
