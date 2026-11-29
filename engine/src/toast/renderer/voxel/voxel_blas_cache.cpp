@@ -42,7 +42,9 @@ auto brickBox(uint32_t brick) -> vk::AabbPositionsKHR {
 VoxelBlasCache::VoxelBlasCache(const VulkanCore& core, uint32_t frames_in_flight) : m_core(&core), m_frames(frames_in_flight) {
 	vk::BufferCreateInfo pool_ci {};
 	pool_ci.size = sizeof(uint32_t) * k_pool_bricks;
-	pool_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eTransferDst;
+	// Read through VoxelBufferTable addresses as gTraceBricks
+	pool_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eTransferDst |
+	                vk::BufferUsageFlagBits::eShaderDeviceAddress;
 	vma::AllocationCreateInfo pool_alloc {};
 	pool_alloc.usage = vma::MemoryUsage::eAutoPreferDevice;
 	m_pool = core.getAllocator().createBuffer(pool_ci, pool_alloc);

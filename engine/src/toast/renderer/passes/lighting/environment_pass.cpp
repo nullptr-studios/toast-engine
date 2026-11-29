@@ -130,7 +130,7 @@ auto EnvironmentPass::uploadEquirect(const assets::HdrImage& image) -> bool {
 		return false;
 	}
 
-	m_core->getDevice().waitIdle();
+	VulkanRenderer::instance->waitGpuIdle();
 
 	m_equirect_view.reset();
 	m_equirect_image.reset();

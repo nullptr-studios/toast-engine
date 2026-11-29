@@ -5,6 +5,7 @@
 #include "toast/renderer/voxel/voxel_change_history.hpp"
 
 #include <toast/voxel/volume_bounds.hpp>
+#include <unordered_map>
 
 namespace renderer {
 
@@ -97,6 +98,8 @@ void VoxelChangeTracker::observe(
 ) {
 	std::vector<Seen> now;
 	now.reserve(volumes.size());
+	std::unordered_map<uint64_t, size_t> seen_index;
+	std::ptrdiff_t seen_shift = 0;
 	if (deltas != nullptr) {
 		deltas->assign(volumes.size(), VolumeDelta {});
 	}
@@ -118,7 +121,34 @@ void VoxelChangeTracker::observe(
 		now.push_back(current);
 
 		// New volumes are covered by the caster set of each group
-		const auto previous = std::ranges::find(m_seen, tracked.node_rid, &Seen::node_rid);
+		// The order is mostly stable, so the index shifted by the last insert or removal is tried first
+		auto previous = m_seen.end();
+		const auto shifted = static_cast<std::ptrdiff_t>(index) + seen_shift;
+		if (shifted >= 0 && shifted < static_cast<std::ptrdiff_t>(m_seen.size()) && m_seen[shifted].node_rid == tracked.node_rid) {
+			previous = m_seen.begin() + shifted;
+		} else {
+			constexpr std::ptrdiff_t k_window = 8;
+			const auto low = std::max<std::ptrdiff_t>(shifted - k_window, 0);
+			const auto high = std::min<std::ptrdiff_t>(shifted + k_window, static_cast<std::ptrdiff_t>(m_seen.size()) - 1);
+			for (std::ptrdiff_t i = low; i <= high && previous == m_seen.end(); ++i) {
+				if (m_seen[i].node_rid == tracked.node_rid) {
+					previous = m_seen.begin() + i;
+					seen_shift = i - static_cast<std::ptrdiff_t>(index);
+				}
+			}
+		}
+		if (previous == m_seen.end()) {
+			if (seen_index.empty() && !m_seen.empty()) {
+				seen_index.reserve(m_seen.size());
+				for (size_t i = 0; i < m_seen.size(); ++i) {
+					seen_index.try_emplace(m_seen[i].node_rid, i);
+				}
+			}
+			if (const auto found = seen_index.find(tracked.node_rid); found != seen_index.end()) {
+				previous = m_seen.begin() + static_cast<std::ptrdiff_t>(found->second);
+				seen_shift = static_cast<std::ptrdiff_t>(found->second) - static_cast<std::ptrdiff_t>(index);
+			}
+		}
 		delta.unknown = previous == m_seen.end();
 		if (previous != m_seen.end()) {
 			const bool content_changed = previous->content != current.content;

@@ -28,10 +28,6 @@ constexpr uint32_t k_fill_material_binding = 1;
 constexpr uint32_t k_fill_emission_binding = 2;
 constexpr uint32_t k_fill_opacity_binding = 3;
 constexpr uint32_t k_fill_ambient_binding = 4;
-/// Mirrors scene_trace.slang
-constexpr uint32_t k_trace_volumes_binding = 10;
-constexpr uint32_t k_trace_bounds_binding = 11;
-constexpr uint32_t k_trace_grid_binding = 12;
 
 constexpr uint32_t k_debug_source_binding = 0;
 constexpr uint32_t k_debug_frame_binding = 1;
@@ -164,6 +160,23 @@ GiClipmapPass::GiClipmapPass(const VulkanCore& core, vk::Format scene_format, vk
 		alloc_ci.flags = vma::AllocationCreateFlagBits::eMapped | vma::AllocationCreateFlagBits::eHostAccessSequentialWrite;
 		m_frame_data.push_back(core.getAllocator().createBuffer(buffer_ci, alloc_ci));
 		setDebugName(core, *m_frame_data.back(), std::format("GiClipmapPass Frame[{}]", i));
+	}
+	{
+		const auto& physical_device = core.getPhysicalDevice();
+		const auto families = physical_device.getQueueFamilyProperties();
+		const uint32_t family = core.getGraphicsQueueFamilyIndex();
+		const uint32_t bits = family < families.size() ? families[family].timestampValidBits : 0;
+		const float period = physical_device.getProperties().limits.timestampPeriod;
+		// Without timestamps the fill keeps its fixed cell budgets
+		if (bits != 0 && period > 0.0f) {
+			vk::QueryPoolCreateInfo query_ci {};
+			query_ci.queryType = vk::QueryType::eTimestamp;
+			query_ci.queryCount = 2 * VulkanRenderer::k_frames_in_flight;
+			m_fill_queries = vk::raii::QueryPool(core.getDevice(), query_ci);
+			m_ns_per_tick = period;
+			m_tick_mask = bits >= 64 ? ~uint64_t {0} : (uint64_t {1} << bits) - 1;
+			m_fill_query_cells.assign(VulkanRenderer::k_frames_in_flight, 0);
+		}
 	}
 	m_point_sampler = vk::raii::Sampler(core.getDevice(), nearestClampSamplerInfo());
 	setDebugName(core, *m_point_sampler, "GiClipmapPass PointSampler");
@@ -337,6 +350,7 @@ auto GiClipmapPass::createPipelines(const VulkanCore& core) -> bool {
 	const vk::DescriptorSetLayout down_set_layout = *down_layouts[0];
 	m_bounce_scene_sets.create(core, bounce_shader->reflection, *bounce_layouts[k_bounce_scene_set], "GiClipmapPass Bounce");
 	constexpr auto storage = vk::DescriptorType::eStorageBuffer;
+	m_voxel_buffers.create(core, VulkanRenderer::k_frames_in_flight, "GiClipmapPass");
 	DescriptorWriter writer;
 	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
 		for (uint32_t level = 0; level < k_max_levels; ++level) {
@@ -366,6 +380,9 @@ auto GiClipmapPass::createPipelines(const VulkanCore& core) -> bool {
 		auto storage_set = core.getDevice().allocateDescriptorSets(vk::DescriptorSetAllocateInfo(pool, 1, &storage_set_layout));
 		m_storage_sets.push_back(std::move(storage_set[0]));
 		setDebugName(core, *m_storage_sets.back(), std::format("GiClipmapPass StorageSet[{}]", i));
+		m_voxel_buffers.setTrace(i, i);
+		m_voxel_buffers.flush(i);
+		m_voxel_buffers.bind(writer, *m_storage_sets.back(), i);
 		auto debug = core.getDevice().allocateDescriptorSets(vk::DescriptorSetAllocateInfo(pool, 1, &debug_set_layout));
 		m_debug_sets.push_back(std::move(debug[0]));
 		setDebugName(core, *m_debug_sets.back(), std::format("GiClipmapPass DebugSet[{}]", i));
@@ -381,6 +398,8 @@ void GiClipmapPass::createLevels(uint32_t resolution, uint32_t levels) {
 	ZoneScoped;
 	const VulkanCore& core = *m_core;
 	if (m_level_count != 0) {
+		// Before the lock, which the submit thread takes to drain
+		VulkanRenderer::instance->flushSubmissions();
 		const std::lock_guard lock(core.graphicsSubmitMutex());
 		core.getDevice().waitIdle();
 	}
@@ -799,6 +818,32 @@ auto GiClipmapPass::stats() const -> Stats {
 }
 #endif
 
+void GiClipmapPass::updateFillBudget(uint32_t frame_index) {
+	if (!*m_fill_queries || frame_index >= m_fill_query_cells.size()) {
+		return;
+	}
+	const int64_t cells = std::exchange(m_fill_query_cells[frame_index], 0);
+	// A small fill is mostly launch cost and would read as a huge per cell cost
+	if (cells < k_fill_sample_cells) {
+		return;
+	}
+	// The fence of this slot was waited on so the pair is final
+	std::array<uint64_t, 2> ticks {};
+	const vk::Result result =
+	    (*m_core->getDevice())
+	        .getQueryPoolResults(
+	            *m_fill_queries, 2 * frame_index, 2, sizeof(ticks), ticks.data(), sizeof(uint64_t), vk::QueryResultFlagBits::e64
+	        );
+	if (result != vk::Result::eSuccess) {
+		return;
+	}
+	const double ns_per_cell =
+	    static_cast<double>((ticks[1] - ticks[0]) & m_tick_mask) * m_ns_per_tick / static_cast<double>(cells);
+	m_fill_ns_per_cell = ns_per_cell > m_fill_ns_per_cell ? ns_per_cell : (m_fill_ns_per_cell * 0.9) + (ns_per_cell * 0.1);
+	const double full = static_cast<double>(k_fill_budget_cells + k_sweep_budget_cells) * std::max(m_level_count, 1u);
+	m_fill_scale = std::clamp(k_fill_target_ns / (m_fill_ns_per_cell * full), 0.0, 1.0);
+}
+
 void GiClipmapPass::markFull() {
 	for (Level& level : m_levels) {
 		level.needs_full = true;
@@ -864,16 +909,12 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 		markFull();
 	}
 
+	updateFillBudget(frame_index);
+
 	// Safe since the fence of this slot was waited on
 	if (m_storage_bound.update(frame_index, frame->voxel_storage)) {
-		const vk::DescriptorSet set = *m_storage_sets[frame_index];
-		writeVoxelStorageDescriptors(m_core->getDevice(), set, *frame->voxel_storage);
-		constexpr auto storage = vk::DescriptorType::eStorageBuffer;
-		DescriptorWriter writer;
-		writer.buffer(set, k_trace_volumes_binding, storage, trace->volumeBuffer(frame_index));
-		writer.buffer(set, k_trace_bounds_binding, storage, trace->boundsBuffer(frame_index));
-		writer.buffer(set, k_trace_grid_binding, storage, trace->gridBuffer(frame_index));
-		writer.flush(m_core->getDevice());
+		m_voxel_buffers.setStorage(frame_index, *frame->voxel_storage);
+		m_voxel_buffers.flush(frame_index);
 	}
 
 	// Before the fill so the clipmap is still the one lighting read last frame and its published frame addresses it
@@ -996,8 +1037,9 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 				level.sweep.push_back({.min = origin, .max = origin + side});
 				level.resweep = false;
 			}
-			takeBudget(level.pending, k_fill_budget_cells, boxes[i]);
-			takeBudget(level.sweep, k_sweep_budget_cells, boxes[i]);
+			// A floor so even a dense pile keeps converging
+			takeBudget(level.pending, std::max<int64_t>(static_cast<int64_t>(k_fill_budget_cells * m_fill_scale), 64), boxes[i]);
+			takeBudget(level.sweep, std::max<int64_t>(static_cast<int64_t>(k_sweep_budget_cells * m_fill_scale), 256), boxes[i]);
 		}
 		level.origin = origin;
 		level.needs_full = false;
@@ -1017,6 +1059,12 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 #endif
 	}
 	m_dirty_boxes.clear();
+	int64_t fill_cells = 0;
+	for (uint32_t i = 0; i < level_count; ++i) {
+		for (const gi_clip::Box& box : boxes[i]) {
+			fill_cells += cellCount(box);
+		}
+	}
 #if defined(TOAST_DEV_TOOLS)
 	{
 		std::scoped_lock lock(m_stats_mutex);
@@ -1043,6 +1091,11 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 		}
 		barriers.flush(cmd);
 
+		if (*m_fill_queries) {
+			cmd.resetQueryPool(*m_fill_queries, 2 * frame_index, 2);
+			cmd.writeTimestamp2(vk::PipelineStageFlagBits2::eComputeShader, *m_fill_queries, 2 * frame_index);
+			m_fill_query_cells[frame_index] = fill_cells;
+		}
 		const vk::PipelineLayout layout = *m_fill_layout.getPipelineLayout();
 		cmd.bindPipeline(vk::PipelineBindPoint::eCompute, m_fill_pipeline.getPipeline());
 		cmd.bindDescriptorSets(
@@ -1074,6 +1127,9 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 				const glm::ivec3 groups = (size + (k_group - 1)) / k_group;
 				cmd.dispatch(static_cast<uint32_t>(groups.x), static_cast<uint32_t>(groups.y), static_cast<uint32_t>(groups.z));
 			}
+		}
+		if (*m_fill_queries) {
+			cmd.writeTimestamp2(vk::PipelineStageFlagBits2::eComputeShader, *m_fill_queries, (2 * frame_index) + 1);
 		}
 	}
 

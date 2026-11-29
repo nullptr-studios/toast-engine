@@ -117,6 +117,8 @@ public:
 		vk::raii::Semaphore image_available = nullptr;
 		vk::raii::Fence in_flight = nullptr;
 		uint32_t last_image_index = 0;
+		/// Its fence is the submit thread's until m_submits_done reaches this
+		uint64_t submit_sequence = 0;
 		bool has_submitted = false;
 		bool was_probe_capture = false;
 
@@ -1167,6 +1169,19 @@ public:
 		return isOutlined(node_rid);
 	}
 
+	/// Returns once every frame handed to the submit thread reached the queue and was presented
+	/// @note Never while holding graphicsSubmitMutex, the submit thread takes it
+	void flushSubmissions();
+
+	/// flushSubmissions then a device wait, for code about to free what recorded frames reference
+	void waitGpuIdle();
+
+	/// True once a frame was drawn without building any pipeline, the game window stays hidden until then
+	[[nodiscard]]
+	auto pipelinesSettled() const noexcept -> bool {
+		return m_pipelines_settled.load(std::memory_order_acquire);
+	}
+
 	void setDebugDrawEnabled(bool enabled) noexcept { m_debug_draw_enabled.store(enabled, std::memory_order_relaxed); }
 
 	[[nodiscard]]
@@ -1369,9 +1384,41 @@ private:
 
 	void mainRenderThread();
 
+	/// Everything one frame's vkQueueSubmit2 and vkQueuePresentKHR need, owned so the render thread can move on
+	struct PendingSubmit {
+		vk::CommandBuffer command_buffer;
+		std::array<sync::SemaphoreWait, 3> waits {};
+		uint32_t wait_count = 0;
+		std::array<sync::SemaphoreSignal, 2> signals {};
+		uint32_t signal_count = 0;
+		vk::Fence fence;
+		std::optional<vk::FrameBoundaryEXT> frame_boundary;
+		/// Chained after the frame boundary, only on the synchronous path since it points at output target state
+		const void* chain = nullptr;
+		uint32_t image_index = 0;
+		vk::Semaphore present_wait;
+	};
+
+	/// Submits, flushes deferred async compute and presents, returning the present result
+	auto executeSubmit(const PendingSubmit& submit) -> vk::Result;
+	void submitThreadMain();
+
 	std::atomic_bool m_running {false};
 
 	std::thread m_render_thread;
+
+	/// Submit and present run here so recording the next frame overlaps the driver time
+	std::thread m_submit_thread;
+	std::mutex m_submit_mutex;
+	std::condition_variable m_submit_cv;
+	std::condition_variable m_submit_idle_cv;
+	std::deque<PendingSubmit> m_submit_queue;
+	bool m_submit_busy = false;
+	bool m_submit_stop = false;
+	uint64_t m_submits_queued = 0;
+	/// Acquire (render thread) and present (submit thread) both need external sync on the swapchain
+	std::mutex m_swapchain_mutex;
+	std::atomic<uint64_t> m_submits_done {0};
 
 	std::array<RenderFrame, k_render_frames> m_render_frames;
 	/// Main thread only
@@ -1777,6 +1824,7 @@ private:
 	TaaHistory m_taa_history;
 
 	std::atomic_bool m_debug_draw_enabled {false};
+	std::atomic_bool m_pipelines_settled {false};
 	std::mutex m_debug_line_mutex;    // what in the actual fuck is this vro
 	std::vector<debug::Vertex> m_pending_debug_line_vertices;
 	bool m_collecting_debug_lines = false;
@@ -1845,16 +1893,9 @@ private:
 	/// Describes the newest storage whether published or pending so a patch starts from it
 	VoxelScenePatcher m_voxel_patcher;
 
-	/// Stamped with the proxy frame so entries are rewritten in place instead of reallocated every frame
-	struct VoxelDrawnModel {
-		glm::mat4 model {1.0f};
-		uint64_t frame = 0;
-	};
-
-	std::unordered_map<uint64_t, VoxelDrawnModel> m_voxel_previous_models;
-
-	/// Swaps into m_voxel_previous_models unless this frame is a probe capture
-	std::unordered_map<uint64_t, VoxelDrawnModel> m_voxel_drawn_models;
+	/// Advanced once per committed frame (not a probe capture), the voxel proxy math compares it to promote the model
+	/// drawn last into the previous one for motion vectors
+	uint64_t m_voxel_motion_epoch = 1;
 
 	/// Per volume math reused while its model and dims hold
 	struct VoxelProxyMath {
@@ -1866,6 +1907,13 @@ private:
 		bool mirrored = false;
 		uint64_t frame = 0;
 		VoxelCollisionWorld::Volume collision;
+		/// Storage the record and dims were looked up in, 0 forces a lookup
+		uint64_t storage_generation = 0;
+		/// Motion vectors: drawn this frame, and the one drawn in the last committed frame
+		glm::mat4 drawn_model {1.0f};
+		glm::mat4 previous_model {1.0f};
+		uint64_t drawn_epoch = 0;
+		bool has_previous = false;
 	};
 
 	std::unordered_map<uint64_t, VoxelProxyMath> m_voxel_proxy_math;

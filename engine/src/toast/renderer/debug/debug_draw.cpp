@@ -13,7 +13,15 @@
 namespace debug {
 
 namespace {
+auto enabled() -> bool {
+	return renderer::VulkanRenderer::instance->debugDrawEnabled();
+}
+
 void triangle(glm::vec3 a, glm::vec3 b, glm::vec3 c, glm::vec4 color) {
+	// Like drawLine, otherwise every collider queues its filled shape in builds with debug drawing off
+	if (!enabled()) {
+		return;
+	}
 	auto& vertices = renderer::VulkanRenderer::instance->getCurrentFrameBuild().debug_triangle_vertices;
 	vertices.insert(
 	    vertices.end(),
@@ -26,6 +34,9 @@ void triangle(glm::vec3 a, glm::vec3 b, glm::vec3 c, glm::vec4 color) {
 }
 
 void roundedShape(const glm::mat4& transform, float radius, float shaft, glm::vec4 color, bool fill, bool wire) {
+	if (!enabled()) {
+		return;
+	}
 	constexpr int segments = 24;
 	constexpr int rings = 17;
 	auto point = [&](int ring, int segment) -> glm::vec3 {
@@ -99,6 +110,9 @@ void drawCapsule(const glm::mat4& transform, float radius, float height, glm::ve
 
 void drawShapeBox(const glm::mat4& transform, glm::vec4 color, bool fill) {
 	ZoneScoped;
+	if (!enabled()) {
+		return;
+	}
 	std::array<glm::vec3, 8> corners;
 	for (int i = 0; i < 8; ++i) {
 		corners[i] = transform * glm::vec4((i & 1) ? 0.5f : -0.5f, (i & 2) ? 0.5f : -0.5f, (i & 4) ? 0.5f : -0.5f, 1.0f);

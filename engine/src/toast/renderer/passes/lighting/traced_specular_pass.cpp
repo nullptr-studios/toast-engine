@@ -26,12 +26,6 @@ constexpr uint32_t k_specular_storage_set = 1;
 constexpr uint32_t k_specular_image_set = 2;
 
 /// voxel_dda.slang gVoxelInstances and scene_trace.slang bindings in the storage set
-constexpr uint32_t k_specular_instances_binding = 6;
-constexpr uint32_t k_specular_trace_volumes_binding = 10;
-constexpr uint32_t k_specular_trace_bounds_binding = 11;
-constexpr uint32_t k_specular_trace_grid_binding = 12;
-constexpr uint32_t k_specular_trace_brick_bases_binding = 14;
-constexpr uint32_t k_specular_trace_bricks_binding = 15;
 
 /// voxel_specular.slang gDepth
 constexpr uint32_t k_specular_depth_binding = 1;
@@ -102,9 +96,6 @@ TracedSpecularPass::TracedSpecularPass(const VulkanCore& core, vk::Format scene_
 	build_pipeline(m_filter_pipeline, k_trace_format, half, "filterMain", "TracedSpecular Filter");
 
 	m_scene_sets.create(core, shader->reflection, *layouts[k_specular_scene_set], "TracedSpecular");
-	m_instances_bound = std::ranges::any_of(shader->reflection.bindings, [](const ShaderBinding& binding) {
-		return binding.set == k_specular_storage_set && binding.binding == k_specular_instances_binding;
-	});
 	createSets(core);
 	createTargets(core, extent);
 
@@ -135,28 +126,19 @@ void TracedSpecularPass::createSets(const VulkanCore& core) {
 
 	const vk::DescriptorSetLayout storage_layout = *layouts[k_specular_storage_set];
 	const vk::DescriptorSetLayout image_layout = *layouts[k_specular_image_set];
-	constexpr auto storage = vk::DescriptorType::eStorageBuffer;
 	m_storage_sets.clear();
 	m_image_sets.clear();
+	m_voxel_buffers.create(core, VulkanRenderer::k_frames_in_flight, "TracedSpecular");
 	DescriptorWriter writer;
 	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
 		auto storage_set = device.allocateDescriptorSets(vk::DescriptorSetAllocateInfo(pool, 1, &storage_layout));
 		m_storage_sets.push_back(std::move(storage_set[0]));
 		setDebugName(core, *m_storage_sets.back(), std::format("TracedSpecular StorageSet[{}]", i));
-		const vk::DescriptorSet set = *m_storage_sets.back();
-		writer.buffer(set, k_specular_trace_volumes_binding, storage, trace->volumeBuffer(i));
-		writer.buffer(set, k_specular_trace_bounds_binding, storage, trace->boundsBuffer(i));
-		writer.buffer(set, k_specular_trace_grid_binding, storage, trace->gridBuffer(i));
-		if (m_instances_bound) {
-			writer.buffer(set, k_specular_instances_binding, storage, trace->volumeBuffer(i));
-		}
-		if (ShaderCompiler::isRayQueryAvailable()) {
-			const VoxelBlasCache* bricks = VulkanRenderer::instance->voxelBlasCache();
-			writer.buffer(set, k_specular_trace_brick_bases_binding, storage, trace->brickBaseBuffer(i));
-			writer.buffer(
-			    set, k_specular_trace_bricks_binding, storage, bricks != nullptr ? bricks->poolBuffer() : trace->brickBaseBuffer(i)
-			);
-		}
+		// Instances are the trace volumes since every specular ray starts from the trace scene
+		m_voxel_buffers.set(i, VoxelBufferTable::Field::instances, trace->volumeBuffer(i));
+		m_voxel_buffers.setTrace(i, i);
+		m_voxel_buffers.flush(i);
+		m_voxel_buffers.bind(writer, *m_storage_sets.back(), i);
 
 		for (uint32_t parity = 0; parity < 2; ++parity) {
 			auto image_set = device.allocateDescriptorSets(vk::DescriptorSetAllocateInfo(pool, 1, &image_layout));
@@ -282,6 +264,12 @@ void TracedSpecularPass::onResize(vk::Extent2D extent) {
 	if (m_core != nullptr && m_ready) {
 		createTargets(*m_core, extent);
 	}
+	// Inside the resize wait for idle, and a recreated depth view can reuse the old handle
+	if (m_core != nullptr) {
+		for (HiZPyramid& hiz : m_hiz) {
+			hiz.create(*m_core, nullptr, {});
+		}
+	}
 }
 
 auto TracedSpecularPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::ImageView source_view) -> vk::ImageView {
@@ -300,16 +288,18 @@ auto TracedSpecularPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk:
 
 	// Safe since the fence of this slot was waited on
 	if (m_storage_bound.update(frame_index, frame->voxel_storage)) {
-		writeVoxelStorageDescriptors(m_core->getDevice(), *m_storage_sets[frame_index], *frame->voxel_storage);
+		m_voxel_buffers.setStorage(frame_index, *frame->voxel_storage);
+		m_voxel_buffers.flush(frame_index);
 	}
 
-	// Views only change on a resize after a wait for idle so recreating here never frees a pyramid in flight
+	// Each depth view only changes on a resize after a wait for idle so recreating here never frees a pyramid in flight
 	const vk::ImageView depth_view = renderer->getOpaqueDepthView();
 	const vk::Extent2D depth_extent = renderer->renderExtent();
-	if (depth_view && m_hiz.source() != depth_view) {
-		m_hiz.create(*m_core, depth_view, depth_extent, HiZPyramid::Reduction::closest);
+	HiZPyramid& hiz = m_hiz[depth_view == renderer->getDepthView() ? 0 : 1];
+	if (depth_view && hiz.source() != depth_view) {
+		hiz.create(*m_core, depth_view, depth_extent, HiZPyramid::Reduction::closest);
 	}
-	if (!m_hiz.isReady()) {
+	if (!hiz.isReady()) {
 		return source_view;
 	}
 
@@ -333,7 +323,7 @@ auto TracedSpecularPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk:
 	  m_resolved.view(),
 	  m_surface.view(),
 	  m_pyramid_view.has_value() ? **m_pyramid_view : vk::ImageView {},
-	  m_hiz.view(),
+	  hiz.view(),
 	  m_filtered.view(),
 	  m_hit.view(),
 	};
@@ -374,14 +364,14 @@ auto TracedSpecularPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk:
 
 	{
 		const GpuScope scope(renderer->gpuTimer(), frame_index, cmd, "TracedSpecular depth pyramid");
-		m_hiz.record(cmd, depth_extent, frame->frame_data.jittered_view_projection);
+		hiz.record(cmd, depth_extent, frame->frame_data.jittered_view_projection);
 		sync::BarrierBatch barriers;
-		m_hiz.beforeFragmentRead(barriers);
+		hiz.beforeFragmentRead(barriers);
 		barriers.flush(cmd);
 	}
 	const auto ssr = renderer->ssrSettings();
 	params.march = glm::vec4(
-	    static_cast<float>(m_hiz.builtLevels()),
+	    static_cast<float>(hiz.builtLevels()),
 	    static_cast<float>(ssr.max_steps),
 	    ssr.thickness,
 	    renderer->voxelSpecularHitLights() ? 1.0f : 0.0f

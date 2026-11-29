@@ -13,6 +13,7 @@
 #include "toast/renderer/resources/scene_descriptor_set.hpp"
 #include "toast/renderer/shaders/shader_layout.hpp"
 #include "toast/renderer/shaders/vulkan_pipeline.hpp"
+#include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
 #include <array>
 #include <chrono>
@@ -336,6 +337,8 @@ private:
 	std::vector<vk::raii::DescriptorSet> m_storage_sets;
 
 	std::vector<vma::raii::Buffer> m_instance_buffers;
+	/// voxel_dda.slang VoxelBuffers of every set of this pass
+	VoxelBufferTable m_voxel_buffers;
 
 	DescriptorCache<std::shared_ptr<const VoxelGpuStorage>> m_bound_storage;
 
@@ -392,6 +395,12 @@ private:
 	std::vector<vma::raii::Buffer> m_ambient_grids;
 	std::vector<std::pair<uint32_t, uint32_t>> m_grid_pairs;
 	std::vector<uint32_t> m_grid_global;
+	/// Counting sort scratch: pairs per bucket then their start, the last instance that entered each bucket, the indices
+	std::vector<uint32_t> m_grid_starts;
+	std::vector<uint32_t> m_grid_last;
+	std::vector<uint32_t> m_grid_indices;
+	/// Inputs each slot's grid was last built from, an unchanged frame keeps the buffer as it is
+	std::vector<uint64_t> m_grid_signatures;
 	/// Prepare scratch copied into the mapped instance and bounds buffers
 	std::vector<VoxelInstanceGpu> m_instance_scratch;
 	std::vector<glm::vec4> m_bounds_scratch;

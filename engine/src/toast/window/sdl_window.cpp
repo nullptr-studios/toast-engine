@@ -55,11 +55,18 @@ namespace toast {
 
 auto SDLWindow::queryDisplayHdr(SDL_Window* window) -> DisplayHdr {
 	const SDL_PropertiesID props = SDL_GetWindowProperties(window);
-	return {
+	DisplayHdr hdr {
 	  .enabled = SDL_GetBooleanProperty(props, SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN, false),
 	  .sdr_white = SDL_GetFloatProperty(props, SDL_PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT, 1.0f),
 	  .headroom = SDL_GetFloatProperty(props, SDL_PROP_WINDOW_HDR_HEADROOM_FLOAT, 1.0f),
 	};
+	// A hidden window reports no HDR until shown, its display already knows; the levels are read again once it shows
+	if ((SDL_GetWindowFlags(window) & SDL_WINDOW_HIDDEN) != 0) {
+		if (const SDL_DisplayID display = SDL_GetDisplayForWindow(window); display != 0) {
+			hdr.enabled = SDL_GetBooleanProperty(SDL_GetDisplayProperties(display), SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN, false);
+		}
+	}
+	return hdr;
 }
 
 SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, uint64_t flags) {

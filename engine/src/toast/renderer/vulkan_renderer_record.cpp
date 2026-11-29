@@ -241,7 +241,9 @@ void VulkanRenderer::publishCompletedFrames() {
 			continue;
 		}
 
-		if (pending.in_flight.getStatus() != vk::Result::eSuccess) {
+		// vkQueueSubmit2 may still hold the fence on the submit thread
+		if (pending.submit_sequence > m_submits_done.load(std::memory_order_acquire) ||
+		    pending.in_flight.getStatus() != vk::Result::eSuccess) {
 			break;
 		}
 
@@ -539,6 +541,10 @@ auto VulkanRenderer::recordVoxelScopes(
 	// Read here since glass records under m_pass_mutex
 	m_ssr_frame = specular_frame != nullptr && specular_frame->render_mode == 0 && specular_frame->probe_capture_index < 0 &&
 	              specular_frame->irradiance_capture_index < 0 && isPostProcessPassEnabled("SSR") && !m_traced_specular_frame;
+	// SSR is the only reader of the ambient specular and SSAO of the denoised indirect, so a frame without them skips the writes
+	const bool skip_unread = m_core->isUnusedAttachmentsSupported();
+	const bool write_ambient_specular = !skip_unread || m_ssr_frame;
+	const bool write_denoised_indirect = !skip_unread || isPostProcessPassEnabled("SSAO");
 
 	const vk::CommandBuffer cmd = *frame.command_buffer;
 	{
@@ -560,6 +566,9 @@ auto VulkanRenderer::recordVoxelScopes(
 		info.clearValue = clear;
 		return info;
 	};
+
+	// A null view discards the pipeline's writes to that slot
+	const auto discarded = [] { return vk::RenderingAttachmentInfo {}; };
 
 	const vk::ClearValue clear_zero(vk::ClearColorValue(std::array {0.0f, 0.0f, 0.0f, 0.0f}));
 	const vk::ClearValue clear_scene(vk::ClearColorValue(std::array {0.0f, 0.0f, 0.0f, 1.0f}));
@@ -743,7 +752,7 @@ auto VulkanRenderer::recordVoxelScopes(
 	  attachment(m_scene_indirect, vk::AttachmentLoadOp::eClear, clear_zero),
 	  attachment(m_scene_normal, vk::AttachmentLoadOp::eClear, clear_zero),
 	  attachment(m_voxel_noisy_diffuse, vk::AttachmentLoadOp::eClear, clear_zero),
-	  attachment(m_scene_ambient_specular, vk::AttachmentLoadOp::eClear, clear_zero),
+	  write_ambient_specular ? attachment(m_scene_ambient_specular, vk::AttachmentLoadOp::eClear, clear_zero) : discarded(),
 	};
 
 	vk::RenderingInfo lighting_info {};
@@ -895,7 +904,7 @@ auto VulkanRenderer::recordVoxelScopes(
 		// Cleared so SSAO keeps the scene indirect wherever no lit voxel wrote the denoised one
 		const std::array composite_attachments {
 		  attachment(m_scene_color, vk::AttachmentLoadOp::eLoad, clear_scene),
-		  attachment(m_voxel_denoised_indirect, vk::AttachmentLoadOp::eClear, clear_zero),
+		  write_denoised_indirect ? attachment(m_voxel_denoised_indirect, vk::AttachmentLoadOp::eClear, clear_zero) : discarded(),
 		};
 		vk::RenderingInfo composite_info {};
 		composite_info.renderArea = scissor;
@@ -914,7 +923,7 @@ auto VulkanRenderer::recordVoxelScopes(
 		cmd.endRendering();
 		barriers.image(m_voxel_denoised_indirect.state, sync::Usage::fragment_sampled);
 		barriers.flush(cmd);
-		m_voxel_denoised_indirect_frame = true;
+		m_voxel_denoised_indirect_frame = write_denoised_indirect;
 	} else if (m_voxel_pass->marchedCompositeActive()) {
 		barriers.image(m_voxel_noisy_diffuse.state, sync::Usage::fragment_sampled);
 		barriers.image(m_voxel_noisy_specular.state, sync::Usage::fragment_sampled);
@@ -1728,7 +1737,17 @@ auto VulkanRenderer::drawFrame(RenderFrame& frame_data) -> bool {
 #endif
 
 	TOAST_PHASE(phases, "Draw: acquire image");
-	auto acquired = m_output_target->acquireNextImage(std::numeric_limits<uint64_t>::max(), *frame.image_available, VK_NULL_HANDLE);
+	// Acquire and present need external sync on the swapchain, so only a non-blocking try overlaps a queued present;
+	// an unbounded acquire under the lock could wait on the very present it blocks
+	vk::ResultValue<uint32_t> acquired {vk::Result::eNotReady, 0};
+	{
+		const std::lock_guard lock(m_swapchain_mutex);
+		acquired = m_output_target->acquireNextImage(0, *frame.image_available, VK_NULL_HANDLE);
+	}
+	if (acquired.result == vk::Result::eNotReady || acquired.result == vk::Result::eTimeout) {
+		flushSubmissions();
+		acquired = m_output_target->acquireNextImage(std::numeric_limits<uint64_t>::max(), *frame.image_available, VK_NULL_HANDLE);
+	}
 	// A dropped snapshot breaks every temporal history so a busy compositor is waited on and only a stalled one drops it
 	for (uint32_t attempt = 0; acquired.result == vk::Result::eNotReady && attempt < k_output_acquire_attempts &&
 	                           m_running.load(std::memory_order_acquire);
@@ -1750,8 +1769,11 @@ auto VulkanRenderer::drawFrame(RenderFrame& frame_data) -> bool {
 		TOAST_WARN("Render", "Output image wait timed out so the snapshot was dropped");
 		return false;
 	}
+	if (acquired.result == vk::Result::eErrorDeviceLost) {
+		m_core->reportDeviceLost("vkAcquireNextImageKHR");
+	}
 	if (acquired.result != vk::Result::eSuccess && acquired.result != vk::Result::eSuboptimalKHR) {
-		TOAST_CRITICAL("Render", "Failed to acquire the next output image!");
+		TOAST_CRITICAL("Render", "Failed to acquire the next output image: {}", vk::to_string(acquired.result));
 	}
 
 	const uint32_t image_index = acquired.value;
@@ -1847,52 +1869,41 @@ auto VulkanRenderer::drawFrame(RenderFrame& frame_data) -> bool {
 		signals[signal_count++] = {output_sync.signal};
 	}
 
-	sync::SubmitDesc submit {};
-	submit.commands = {&command_buffer, 1};
-	submit.waits = std::span(waits).first(wait_count);
-	submit.signals = std::span(signals).first(signal_count);
-	submit.next = output_sync.chain;
-	submit.fence = *frame.in_flight;
-
-	vk::FrameBoundaryEXT frame_boundary {};
+	PendingSubmit submit {
+	  .command_buffer = command_buffer,
+	  .waits = waits,
+	  .wait_count = wait_count,
+	  .signals = signals,
+	  .signal_count = signal_count,
+	  .fence = *frame.in_flight,
+	  .chain = output_sync.chain,
+	  .image_index = image_index,
+	  .present_wait = present_sync ? signal_semaphore : vk::Semaphore {},
+	};
 	if (m_core->isFrameBoundarySupported()) {
+		vk::FrameBoundaryEXT frame_boundary {};
 		frame_boundary.flags = vk::FrameBoundaryFlagBitsEXT::eFrameEnd;
 		frame_boundary.frameID = m_frame_boundary_counter++;
-		frame_boundary.pNext = output_sync.chain;
-		submit.next = &frame_boundary;
+		submit.frame_boundary = frame_boundary;
 	}
 
+	// Capture tools end the frame on this thread right after this returns, and the shared texture chain points at
+	// output target state, so those submit here; everything else overlaps the driver time with the next recording
+	const bool async_submit = present_sync && output_sync.chain == nullptr && m_core->getRenderDocAPI() == nullptr &&
+	                          m_core->getNsightMode() == NsightMode::none;
+	std::optional<vk::Result> present_result;
 	TOAST_PHASE(phases, "Draw: submit");
-	{
-		std::scoped_lock submit_lock(m_core->graphicsSubmitMutex());
-		sync::submit(m_core->getGraphicsQueue(), submit);
+	if (async_submit) {
+		{
+			const std::lock_guard lock(m_submit_mutex);
+			m_submit_queue.push_back(submit);
+		}
+		m_submit_cv.notify_one();
+	} else {
+		present_result = executeSubmit(submit);
 	}
-	// Steps the tick queued run on the compute queue while this frame renders
-	m_core->asyncCompute().flushDeferred();
-#if defined(TOAST_DEV_TOOLS)
-	end_phase(m_perf_submit_ns);
-#endif
-
-#if defined(_WIN32) && defined(TOAST_DEV_TOOLS)
-	if (m_core->getNsightMode() == NsightMode::graphics_capture) {
-		NGFX_ResourceDescription_Vulkan output_resource {NGFX_ResourceDescription_Vulkan_VER};
-		output_resource.type = NGFX_ResourceType_Vulkan_VkImage;
-		output_resource.image = static_cast<VkImage>(m_output_target->getColorImage(image_index));
-
-		NGFX_FrameBoundary_Vulkan_Params boundary_params {NGFX_FrameBoundary_Vulkan_Params_VER};
-		boundary_params.queue = static_cast<VkQueue>(m_core->getGraphicsQueue());
-		boundary_params.outputResources = &output_resource;
-		boundary_params.numOutputResources = 1;
-		NGFX_FrameBoundary_Vulkan(&boundary_params);
-	}
-#endif
-
-	TOAST_PHASE(phases, "Draw: present");
-	const auto present_result = m_output_target->present(image_index, present_sync ? signal_semaphore : vk::Semaphore {});
-#if defined(TOAST_DEV_TOOLS)
-	end_phase(m_perf_present_ns);
-#endif
 	frame.last_image_index = image_index;
+	frame.submit_sequence = ++m_submits_queued;
 	frame.has_submitted = true;
 	m_pending_publish.push_back(m_current_frame);
 
@@ -1910,18 +1921,83 @@ auto VulkanRenderer::drawFrame(RenderFrame& frame_data) -> bool {
 
 	m_current_frame = (m_current_frame + 1) % static_cast<uint32_t>(m_frames.size());
 
+	// The submit thread handles its own present result
 	if (present_result == vk::Result::eErrorOutOfDateKHR || present_result == vk::Result::eSuboptimalKHR) {
 		TOAST_WARN("Render", "Swapchain out of date or suboptimal on present; recreating");
 		m_rendering_frame = nullptr;
 		applyResize(m_output_target->getExtent());
 		return true;
 	}
-	if (present_result != vk::Result::eSuccess) {
-		TOAST_CRITICAL("Render", "Toast Engine Error: Failed to present the current output image!");
+	if (present_result == vk::Result::eErrorDeviceLost) {
+		m_core->reportDeviceLost("vkQueuePresentKHR");
+	}
+	if (present_result.has_value() && *present_result != vk::Result::eSuccess) {
+		TOAST_CRITICAL("Render", "Failed to present the current output image: {}", vk::to_string(*present_result));
 	}
 
 	m_rendering_frame = nullptr;
 	return true;
+}
+
+auto VulkanRenderer::executeSubmit(const PendingSubmit& submit) -> vk::Result {
+	ZoneScoped;
+#if defined(TOAST_DEV_TOOLS)
+	using clock = std::chrono::steady_clock;
+	auto phase_start = clock::now();
+	auto end_phase = [&phase_start](std::atomic<uint64_t>& counter) {
+		const auto now = clock::now();
+		detail::addSingleWriter(
+		    counter, static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(now - phase_start).count())
+		);
+		phase_start = now;
+	};
+#endif
+
+	sync::SubmitDesc desc {};
+	desc.commands = {&submit.command_buffer, 1};
+	desc.waits = std::span(submit.waits).first(submit.wait_count);
+	desc.signals = std::span(submit.signals).first(submit.signal_count);
+	desc.fence = submit.fence;
+	desc.next = submit.chain;
+	std::optional<vk::FrameBoundaryEXT> frame_boundary = submit.frame_boundary;
+	if (frame_boundary.has_value()) {
+		frame_boundary->pNext = submit.chain;
+		desc.next = &*frame_boundary;
+	}
+	{
+		std::scoped_lock submit_lock(m_core->graphicsSubmitMutex());
+		sync::submit(m_core->getGraphicsQueue(), desc);
+	}
+	m_submits_done.fetch_add(1, std::memory_order_release);
+	// Steps the tick queued run on the compute queue while this frame renders
+	m_core->asyncCompute().flushDeferred();
+#if defined(TOAST_DEV_TOOLS)
+	end_phase(m_perf_submit_ns);
+#endif
+
+#if defined(_WIN32) && defined(TOAST_DEV_TOOLS)
+	if (m_core->getNsightMode() == NsightMode::graphics_capture) {
+		NGFX_ResourceDescription_Vulkan output_resource {NGFX_ResourceDescription_Vulkan_VER};
+		output_resource.type = NGFX_ResourceType_Vulkan_VkImage;
+		output_resource.image = static_cast<VkImage>(m_output_target->getColorImage(submit.image_index));
+
+		NGFX_FrameBoundary_Vulkan_Params boundary_params {NGFX_FrameBoundary_Vulkan_Params_VER};
+		boundary_params.queue = static_cast<VkQueue>(m_core->getGraphicsQueue());
+		boundary_params.outputResources = &output_resource;
+		boundary_params.numOutputResources = 1;
+		NGFX_FrameBoundary_Vulkan(&boundary_params);
+	}
+#endif
+
+	vk::Result result = vk::Result::eSuccess;
+	{
+		const std::lock_guard lock(m_swapchain_mutex);
+		result = m_output_target->present(submit.image_index, submit.present_wait);
+	}
+#if defined(TOAST_DEV_TOOLS)
+	end_phase(m_perf_present_ns);
+#endif
+	return result;
 }
 
 }

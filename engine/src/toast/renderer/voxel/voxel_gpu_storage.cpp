@@ -1,5 +1,11 @@
 #include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
+#include "toast/renderer/core/descriptor_writer.hpp"
+#include "toast/renderer/shaders/shader_compiler.hpp"
+#include "toast/renderer/voxel/voxel_blas_cache.hpp"
+#include "toast/renderer/voxel/voxel_trace_scene.hpp"
+#include "toast/renderer/vulkan_renderer.hpp"
+
 #include <deque>
 #include <toast/voxel/voxel_constants.hpp>
 
@@ -16,11 +22,12 @@ constexpr std::array<std::string_view, VoxelGpuStorage::k_section_count> k_secti
 /// Storage buffers cannot be empty
 constexpr vk::DeviceSize k_min_section_bytes = sizeof(uint32_t);
 
-constexpr uint32_t k_slot_headroom_divisor = 4;
-constexpr uint32_t k_min_slot_headroom = 256;
+/// Spare room of half the packed size so blasts patch in place instead of uploading everything again
+constexpr uint32_t k_slot_headroom_divisor = 2;
+constexpr uint32_t k_min_slot_headroom = 512;
 
 /// Spare bytes past the packed grids coarse palettes and records for volumes that spawn later
-constexpr std::array<vk::DeviceSize, 4> k_min_append_headroom {64 * 1024, 4 * 1024, 64 * 1024, 16 * 1024};
+constexpr std::array<vk::DeviceSize, 4> k_min_append_headroom {128 * 1024, 8 * 1024, 128 * 1024, 32 * 1024};
 
 auto createSectionBuffer(const VulkanCore& core, vk::DeviceSize size, std::string_view name) -> vma::raii::Buffer {
 	// The async compute family reads them for debris collision :3
@@ -37,7 +44,9 @@ auto createSectionBuffer(const VulkanCore& core, vk::DeviceSize size, std::strin
 
 	vk::BufferCreateInfo buffer_ci {};
 	buffer_ci.size = size;
-	buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eTransferDst;
+	// Shaders reach the sections through VoxelBufferTable addresses and debris collision through storage descriptors
+	buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eTransferDst |
+	                  vk::BufferUsageFlagBits::eShaderDeviceAddress;
 	if (concurrent) {
 		buffer_ci.sharingMode = vk::SharingMode::eConcurrent;
 		buffer_ci.queueFamilyIndexCount = family_count;
@@ -187,12 +196,13 @@ void VoxelGpuSections::recordPending(vk::CommandBuffer cmd, uint64_t up_to, std:
 
 namespace {
 
-auto firstRecordOf(const std::vector<uint64_t>& node_rids) -> std::unordered_map<uint64_t, uint32_t> {
-	std::unordered_map<uint64_t, uint32_t> records;
+auto firstRecordOf(const std::vector<uint64_t>& node_rids) -> std::vector<std::pair<uint64_t, uint32_t>> {
+	std::vector<std::pair<uint64_t, uint32_t>> records;
 	records.reserve(node_rids.size());
 	for (uint32_t record = 0; record < node_rids.size(); ++record) {
-		records.try_emplace(node_rids[record], record);
+		records.emplace_back(node_rids[record], record);
 	}
+	std::ranges::sort(records);
 	return records;
 }
 
@@ -241,26 +251,79 @@ auto makeVoxelInstance(
 	};
 }
 
-void writeVoxelStorageDescriptors(const vk::raii::Device& device, vk::DescriptorSet set, const VoxelGpuStorage& storage) {
-	ZoneScoped;
-	using Section = VoxelGpuStorage::Section;
-	constexpr std::array k_sections {
-	  Section::materials, Section::occupancy, Section::grids, Section::coarse, Section::palettes, Section::records
-	};
+void VoxelBufferTable::create(const VulkanCore& core, uint32_t slots, std::string_view debug_name) {
+	m_core = &core;
+	const vk::DeviceSize alignment = core.getPhysicalDevice().getProperties().limits.minUniformBufferOffsetAlignment;
+	m_stride = (sizeof(VoxelBufferAddresses) + alignment - 1) / alignment * alignment;
 
-	std::array<vk::DescriptorBufferInfo, VoxelGpuStorage::k_section_count> infos {};
-	std::array<vk::WriteDescriptorSet, VoxelGpuStorage::k_section_count> writes {};
-	for (size_t i = 0; i < k_sections.size(); ++i) {
-		infos[i] = vk::DescriptorBufferInfo(storage.buffer(k_sections[i]), 0, storage.size(k_sections[i]));
-		writes[i] =
-		    vk::WriteDescriptorSet(set, static_cast<uint32_t>(i), 0, 1, vk::DescriptorType::eStorageBuffer, nullptr, &infos[i]);
+	vk::BufferCreateInfo buffer_ci {};
+	buffer_ci.size = m_stride * std::max(slots, 1u);
+	buffer_ci.usage = vk::BufferUsageFlagBits::eUniformBuffer;
+	vma::AllocationCreateInfo alloc_ci {};
+	alloc_ci.usage = vma::MemoryUsage::eAutoPreferDevice;
+	alloc_ci.flags = vma::AllocationCreateFlagBits::eMapped | vma::AllocationCreateFlagBits::eHostAccessSequentialWrite;
+	m_buffer.emplace(core.getAllocator().createBuffer(buffer_ci, alloc_ci));
+	setDebugName(core, **m_buffer, std::format("{} VoxelBuffers", debug_name));
+	m_mapped = static_cast<std::byte*>(m_buffer->getAllocation().getInfo().pMappedData);
+
+	m_written.assign(slots, {});
+	m_dirty.assign(slots, true);
+	for (uint32_t slot = 0; slot < slots; ++slot) {
+		*reinterpret_cast<VoxelBufferAddresses*>(m_mapped + (m_stride * slot)) = {};
 	}
-	device.updateDescriptorSets(writes, {});
+}
+
+void VoxelBufferTable::bind(DescriptorWriter& writer, vk::DescriptorSet set, uint32_t slot) const {
+	writer.buffer(set, 0, vk::DescriptorType::eUniformBuffer, **m_buffer, sizeof(VoxelBufferAddresses), m_stride * slot);
+}
+
+void VoxelBufferTable::set(uint32_t slot, Field field, vk::Buffer buffer) {
+	const auto index = static_cast<size_t>(field);
+	const vk::DeviceAddress address = buffer ? m_core->getBufferAddress(buffer) : 0;
+	if (m_written[slot][index] == address) {
+		return;
+	}
+	m_written[slot][index] = address;
+	reinterpret_cast<vk::DeviceAddress*>(m_mapped + (m_stride * slot))[index] = address;
+	m_dirty[slot] = true;
+}
+
+void VoxelBufferTable::setStorage(uint32_t slot, const VoxelGpuStorage& storage) {
+	using Section = VoxelGpuStorage::Section;
+	set(slot, Field::materials, storage.buffer(Section::materials));
+	set(slot, Field::occupancy, storage.buffer(Section::occupancy));
+	set(slot, Field::grids, storage.buffer(Section::grids));
+	set(slot, Field::coarse, storage.buffer(Section::coarse));
+	set(slot, Field::palettes, storage.buffer(Section::palettes));
+	set(slot, Field::records, storage.buffer(Section::records));
+}
+
+void VoxelBufferTable::setTrace(uint32_t slot, uint32_t frame_index) {
+	const VoxelTraceScene* trace = VulkanRenderer::instance->voxelTraceScene();
+	if (trace == nullptr) {
+		return;
+	}
+	set(slot, Field::trace_volumes, trace->volumeBuffer(frame_index));
+	set(slot, Field::trace_bounds, trace->boundsBuffer(frame_index));
+	set(slot, Field::trace_grid, trace->gridBuffer(frame_index));
+	if (ShaderCompiler::isRayQueryAvailable()) {
+		const VoxelBlasCache* bricks = VulkanRenderer::instance->voxelBlasCache();
+		set(slot, Field::trace_brick_bases, trace->brickBaseBuffer(frame_index));
+		set(slot, Field::trace_bricks, bricks != nullptr ? bricks->poolBuffer() : trace->brickBaseBuffer(frame_index));
+	}
+}
+
+void VoxelBufferTable::flush(uint32_t slot) {
+	if (!m_dirty[slot]) {
+		return;
+	}
+	m_dirty[slot] = false;
+	m_buffer->getAllocation().flush(m_stride * slot, sizeof(VoxelBufferAddresses));
 }
 
 auto VoxelGpuStorage::recordIndexOf(uint64_t node_rid) const -> std::optional<uint32_t> {
-	const auto found = m_record_of.find(node_rid);
-	if (found == m_record_of.end()) {
+	const auto found = std::ranges::lower_bound(m_record_of, std::pair {node_rid, uint32_t {0}});
+	if (found == m_record_of.end() || found->first != node_rid) {
 		return std::nullopt;
 	}
 	return found->second;

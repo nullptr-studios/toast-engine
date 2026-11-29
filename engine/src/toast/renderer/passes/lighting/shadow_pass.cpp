@@ -441,11 +441,12 @@ void ShadowPass::createVoxelResources(const VulkanCore& core) {
 	m_voxel_storage_sets.clear();
 	m_voxel_instance_buffers.clear();
 	m_voxel_bound_storage.resize(VulkanRenderer::k_frames_in_flight);
+	m_voxel_buffers.create(core, VulkanRenderer::k_frames_in_flight, "ShadowPass");
 
 	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
 		vk::BufferCreateInfo buffer_ci {};
 		buffer_ci.size = sizeof(VoxelInstanceGpu) * k_max_voxel_casters;
-		buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer;
+		buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eShaderDeviceAddress;
 
 		vma::AllocationCreateInfo alloc_ci {};
 		alloc_ci.usage = vma::MemoryUsage::eAutoPreferHost;
@@ -472,14 +473,10 @@ void ShadowPass::createVoxelResources(const VulkanCore& core) {
 				    **m_targets[i].ubo.gpu_buffer,
 				    sizeof(ShadowUBO)
 				);
-			} else if (binding.set == 1 && binding.name == "gVoxelInstances") {
-				writer.buffer(
-				    *m_voxel_storage_sets[i],
-				    binding.binding,
-				    vk::DescriptorType::eStorageBuffer,
-				    *m_voxel_instance_buffers[i],
-				    sizeof(VoxelInstanceGpu) * k_max_voxel_casters
-				);
+			} else if (binding.set == 1 && binding.name == "gVoxelBuffers") {
+				m_voxel_buffers.set(i, VoxelBufferTable::Field::instances, *m_voxel_instance_buffers[i]);
+				m_voxel_buffers.flush(i);
+				m_voxel_buffers.bind(writer, *m_voxel_storage_sets[i], i);
 			}
 		}
 		writer.flush(device);
@@ -631,7 +628,8 @@ auto ShadowPass::prepareVoxels(uint32_t frame_index) -> uint32_t {
 
 	if (m_voxel_bound_storage.update(frame_index, storage)) {
 		// Safe since the fence of this slot was waited on
-		writeVoxelStorageDescriptors(m_core->getDevice(), *m_voxel_storage_sets[frame_index], *storage);
+		m_voxel_buffers.setStorage(frame_index, *storage);
+		m_voxel_buffers.flush(frame_index);
 	}
 
 	const auto& allocation = m_voxel_instance_buffers[frame_index].getAllocation();

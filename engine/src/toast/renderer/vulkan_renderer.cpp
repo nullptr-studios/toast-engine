@@ -236,6 +236,15 @@ void VulkanRenderer::stop() {
 	if (m_render_thread.joinable()) {
 		m_render_thread.join();
 	}
+	// After the render thread so nothing queues behind the stop, and before the device wait so the last frame is in it
+	if (m_submit_thread.joinable()) {
+		{
+			const std::lock_guard lock(m_submit_mutex);
+			m_submit_stop = true;
+		}
+		m_submit_cv.notify_all();
+		m_submit_thread.join();
+	}
 
 	while (m_pending_upload_builds.load(std::memory_order_acquire) > 0) {
 		std::this_thread::sleep_for(std::chrono::milliseconds(1));
@@ -454,7 +463,19 @@ void VulkanRenderer::start() noexcept {
 
 	m_running.store(true, std::memory_order_release);
 
+	m_submit_stop = false;
+	m_submit_thread = std::thread([this] { submitThreadMain(); });
 	m_render_thread = std::thread([this] { mainRenderThread(); });
+}
+
+void VulkanRenderer::flushSubmissions() {
+	std::unique_lock lock(m_submit_mutex);
+	m_submit_idle_cv.wait(lock, [this] { return m_submit_queue.empty() && !m_submit_busy; });
+}
+
+void VulkanRenderer::waitGpuIdle() {
+	flushSubmissions();
+	m_core->getDevice().waitIdle();
 }
 
 void VulkanRenderer::setRenderingPaused(bool paused) noexcept {
@@ -649,7 +670,8 @@ auto VulkanRenderer::applyResizeInternal(vk::Extent2D extent) -> void {
 		return;
 	}
 
-	m_core->getDevice().waitIdle();
+	// Frames still queued on the submit thread would present into the swapchain being replaced
+	waitGpuIdle();
 	publishCompletedFrames();
 	m_pending_publish.clear();
 	m_applied_render_scale.store(m_render_scale.load(std::memory_order_relaxed), std::memory_order_relaxed);

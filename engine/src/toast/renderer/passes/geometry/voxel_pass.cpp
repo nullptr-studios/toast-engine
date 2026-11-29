@@ -22,7 +22,6 @@ static_assert(sizeof(glm::mat4) == 64);
 
 constexpr uint32_t k_scene_set = 0;
 constexpr uint32_t k_storage_set = 1;
-constexpr uint32_t k_instance_binding = 6;
 constexpr uint32_t k_cells_binding = 7;
 constexpr uint32_t k_cell_args_binding = 8;
 constexpr uint32_t k_quads_binding = 9;
@@ -60,39 +59,12 @@ constexpr uint32_t k_instance_bounds_binding = 7;
 
 /// voxel_lighting.slang gAmbientGrid
 constexpr uint32_t k_ambient_grid_binding = 8;
-/// scene_trace.slang volumes bounds and cell grid
-constexpr uint32_t k_trace_volumes_binding = 10;
-constexpr uint32_t k_trace_bounds_binding = 11;
-constexpr uint32_t k_trace_grid_binding = 12;
-constexpr uint32_t k_trace_brick_bases_binding = 14;
-constexpr uint32_t k_trace_bricks_binding = 15;
 /// Mirrored by voxel_lighting.slang
 constexpr uint32_t k_ambient_grid_buckets = 4096;
 constexpr uint32_t k_ambient_grid_header = 4;
 constexpr uint32_t k_ambient_grid_capacity = 65536;
 /// More cells than this goes to the global list
 constexpr uint64_t k_ambient_grid_max_cells = 125;
-
-/// scene_trace.slang buffers of frame @p frame_index
-void writeTraceSceneBuffers(DescriptorWriter& writer, vk::DescriptorSet set, uint32_t frame_index) {
-	const VoxelTraceScene* trace = VulkanRenderer::instance->voxelTraceScene();
-	if (trace == nullptr) {
-		return;
-	}
-	writer.buffer(set, k_trace_volumes_binding, vk::DescriptorType::eStorageBuffer, trace->volumeBuffer(frame_index));
-	writer.buffer(set, k_trace_bounds_binding, vk::DescriptorType::eStorageBuffer, trace->boundsBuffer(frame_index));
-	writer.buffer(set, k_trace_grid_binding, vk::DescriptorType::eStorageBuffer, trace->gridBuffer(frame_index));
-	if (ShaderCompiler::isRayQueryAvailable()) {
-		const VoxelBlasCache* bricks = VulkanRenderer::instance->voxelBlasCache();
-		writer.buffer(set, k_trace_brick_bases_binding, vk::DescriptorType::eStorageBuffer, trace->brickBaseBuffer(frame_index));
-		writer.buffer(
-		    set,
-		    k_trace_bricks_binding,
-		    vk::DescriptorType::eStorageBuffer,
-		    bricks != nullptr ? bricks->poolBuffer() : trace->brickBaseBuffer(frame_index)
-		);
-	}
-}
 
 auto ambientGridHash(const glm::ivec3& cell) -> uint32_t {
 	const glm::uvec3 u(cell);
@@ -283,7 +255,7 @@ void VoxelPass::createCells(const VulkanCore& core) {
 				setDebugName(core, *m_cell_sets.back(), std::format("VoxelCells StorageSet[{}]", i));
 
 				DescriptorWriter writer;
-				writer.buffer(*m_cell_sets.back(), k_instance_binding, vk::DescriptorType::eStorageBuffer, *m_instance_buffers[i]);
+				m_voxel_buffers.bind(writer, *m_cell_sets.back(), i);
 				writer.flush(core.getDevice());
 			}
 		}
@@ -579,16 +551,13 @@ void VoxelPass::createLighting(const VulkanCore& core, vk::Format scene_format, 
 		setDebugName(core, *m_lighting_storage_sets.back(), std::format("VoxelLighting StorageSet[{}]", i));
 
 		DescriptorWriter writer;
-		writer.buffer(
-		    *m_lighting_storage_sets.back(), k_instance_binding, vk::DescriptorType::eStorageBuffer, *m_instance_buffers[i]
-		);
+		m_voxel_buffers.bind(writer, *m_lighting_storage_sets.back(), i);
 		writer.buffer(
 		    *m_lighting_storage_sets.back(), k_instance_bounds_binding, vk::DescriptorType::eStorageBuffer, *m_instance_bounds.back()
 		);
 		writer.buffer(
 		    *m_lighting_storage_sets.back(), k_ambient_grid_binding, vk::DescriptorType::eStorageBuffer, *m_ambient_grids.back()
 		);
-		writeTraceSceneBuffers(writer, *m_lighting_storage_sets.back(), i);
 		writer.flush(core.getDevice());
 	}
 
@@ -725,10 +694,8 @@ void VoxelPass::createGlass(const VulkanCore& core, vk::Format scene_format, vk:
 		setDebugName(core, *m_glass_sets.back(), std::format("VoxelGlass StorageSet[{}]", i));
 
 		DescriptorWriter writer;
-		writer.buffer(*m_glass_sets.back(), k_instance_binding, vk::DescriptorType::eStorageBuffer, *m_instance_buffers[i]);
+		m_voxel_buffers.bind(writer, *m_glass_sets.back(), i);
 		writer.buffer(*m_glass_sets.back(), k_glass_bricks_binding, vk::DescriptorType::eStorageBuffer, *m_glass_buffers.back());
-		// Glass traces its own reflections
-		writeTraceSceneBuffers(writer, *m_glass_sets.back(), i);
 		writer.flush(core.getDevice());
 	}
 }
@@ -741,7 +708,7 @@ void VoxelPass::createInstanceBuffers(const VulkanCore& core) {
 	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
 		vk::BufferCreateInfo buffer_ci {};
 		buffer_ci.size = sizeof(VoxelInstanceGpu) * k_max_instances;
-		buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer;
+		buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eShaderDeviceAddress;
 
 		// Read by every voxel draw and shadow ray so device local host visible when the device has it
 		vma::AllocationCreateInfo alloc_ci {};
@@ -750,6 +717,14 @@ void VoxelPass::createInstanceBuffers(const VulkanCore& core) {
 
 		m_instance_buffers.push_back(core.getAllocator().createBuffer(buffer_ci, alloc_ci));
 		setDebugName(core, *m_instance_buffers.back(), std::format("VoxelPass Instances[{}]", i));
+	}
+
+	// Every set of this pass binds the same slot per frame, glass and lighting trace their own reflections
+	m_voxel_buffers.create(core, VulkanRenderer::k_frames_in_flight, "VoxelPass");
+	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
+		m_voxel_buffers.set(i, VoxelBufferTable::Field::instances, *m_instance_buffers[i]);
+		m_voxel_buffers.setTrace(i, i);
+		m_voxel_buffers.flush(i);
 	}
 }
 
@@ -780,12 +755,6 @@ void VoxelPass::createDescriptors(const VulkanCore& core, const ShaderReflection
 		m_storage_sets.push_back(std::move(storage[0]));
 		setDebugName(core, *m_storage_sets.back(), std::format("VoxelPass StorageSet[{}]", i));
 
-		const vk::DescriptorBufferInfo instance_info(*m_instance_buffers[i], 0, sizeof(VoxelInstanceGpu) * k_max_instances);
-		const vk::WriteDescriptorSet write(
-		    *m_storage_sets[i], k_instance_binding, 0, 1, vk::DescriptorType::eStorageBuffer, nullptr, &instance_info
-		);
-		device.updateDescriptorSets(write, {});
-
 		vk::BufferCreateInfo regions_ci {};
 		regions_ci.size = sizeof(glm::vec4) * (1 + (2 * k_max_fresh_regions));
 		regions_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer;
@@ -801,6 +770,7 @@ void VoxelPass::createDescriptors(const VulkanCore& core, const ShaderReflection
 		}
 
 		DescriptorWriter regions_writer;
+		m_voxel_buffers.bind(regions_writer, *m_storage_sets[i], i);
 		regions_writer.buffer(
 		    *m_storage_sets[i], k_fresh_regions_binding, vk::DescriptorType::eStorageBuffer, *m_fresh_regions.back()
 		);
@@ -810,17 +780,9 @@ void VoxelPass::createDescriptors(const VulkanCore& core, const ShaderReflection
 
 void VoxelPass::bindStorage(uint32_t frame_index, const std::shared_ptr<const VoxelGpuStorage>& storage) {
 	ZoneScoped;
-	// Safe since the fence of this slot was waited on
-	writeVoxelStorageDescriptors(m_core->getDevice(), *m_storage_sets[frame_index], *storage);
-	if (frame_index < m_cell_sets.size()) {
-		writeVoxelStorageDescriptors(m_core->getDevice(), *m_cell_sets[frame_index], *storage);
-	}
-	if (frame_index < m_glass_sets.size()) {
-		writeVoxelStorageDescriptors(m_core->getDevice(), *m_glass_sets[frame_index], *storage);
-	}
-	if (frame_index < m_lighting_storage_sets.size()) {
-		writeVoxelStorageDescriptors(m_core->getDevice(), *m_lighting_storage_sets[frame_index], *storage);
-	}
+	// Safe since the fence of this slot was waited on, and every set of the slot reads this one table
+	m_voxel_buffers.setStorage(frame_index, *storage);
+	m_voxel_buffers.flush(frame_index);
 }
 
 void VoxelPass::writeAmbientGrid(uint32_t frame_index, std::span<const glm::vec4> bounds) {
@@ -838,6 +800,26 @@ void VoxelPass::writeAmbientGrid(uint32_t frame_index, std::span<const glm::vec4
 	const float reach = static_cast<float>(std::lround(VulkanRenderer::instance->voxelAmbientReach() * 100.0f)) * 0.01f;
 	const float cell_size = std::max(reach, 0.5f);
 
+	// Static scenes and paused frames hand in the same bounds every frame
+	uint64_t signature = 0xCBF29CE484222325ull;
+	const auto mix = [&signature](uint32_t word) { signature = (signature ^ word) * 0x100000001B3ull; };
+	mix(std::bit_cast<uint32_t>(cell_size));
+	mix(std::bit_cast<uint32_t>(reach));
+	mix(static_cast<uint32_t>(bounds.size()));
+	for (const glm::vec4& bound : bounds) {
+		for (int c = 0; c < 4; ++c) {
+			mix(std::bit_cast<uint32_t>(bound[c]));
+		}
+	}
+	m_grid_signatures.resize(m_ambient_grids.size(), 0);
+	if (m_grid_signatures[frame_index] == signature) {
+		return;
+	}
+	m_grid_signatures[frame_index] = signature;
+
+	// Index order keeps each bucket ascending, the stamp drops an instance hashed to one bucket twice
+	m_grid_starts.assign(k_ambient_grid_buckets + 1, 0u);
+	m_grid_last.assign(k_ambient_grid_buckets, std::numeric_limits<uint32_t>::max());
 	m_grid_pairs.clear();
 	m_grid_global.clear();
 	for (uint32_t index = 0; index < bounds.size(); ++index) {
@@ -853,38 +835,41 @@ void VoxelPass::writeAmbientGrid(uint32_t frame_index, std::span<const glm::vec4
 		for (int32_t z = low.z; z <= high.z; ++z) {
 			for (int32_t y = low.y; y <= high.y; ++y) {
 				for (int32_t x = low.x; x <= high.x; ++x) {
-					m_grid_pairs.emplace_back(ambientGridHash({x, y, z}), index);
+					const uint32_t bucket = ambientGridHash({x, y, z});
+					if (m_grid_last[bucket] != index) {
+						m_grid_last[bucket] = index;
+						++m_grid_starts[bucket + 1];
+						m_grid_pairs.emplace_back(bucket, index);
+					}
 				}
 			}
 		}
 	}
-	std::ranges::sort(m_grid_pairs);
-	const auto duplicates = std::ranges::unique(m_grid_pairs);
-	m_grid_pairs.erase(duplicates.begin(), duplicates.end());
 
 	if (m_grid_pairs.size() + m_grid_global.size() > k_ambient_grid_capacity) {
 		m_grid_pairs.clear();
+		m_grid_starts.assign(k_ambient_grid_buckets + 1, 0u);
 		m_grid_global.resize(bounds.size());
 		std::iota(m_grid_global.begin(), m_grid_global.end(), 0u);
 	}
 
 	uint32_t* buckets = words + k_ambient_grid_header;
+	for (uint32_t bucket = 0; bucket < k_ambient_grid_buckets; ++bucket) {
+		const uint32_t count = m_grid_starts[bucket + 1];
+		m_grid_starts[bucket + 1] = m_grid_starts[bucket] + count;
+		buckets[2 * bucket] = count == 0 ? 0u : m_grid_starts[bucket];
+		buckets[(2 * bucket) + 1] = count;
+	}
+	// Scattered here since the mapped buffer may be write combined, then copied in one run
+	m_grid_indices.resize(m_grid_pairs.size() + m_grid_global.size());
+	for (const auto& [bucket, index] : m_grid_pairs) {
+		m_grid_indices[m_grid_starts[bucket]++] = index;
+	}
+	const auto global_offset = static_cast<uint32_t>(m_grid_pairs.size());
+	std::ranges::copy(m_grid_global, m_grid_indices.begin() + global_offset);
 	uint32_t* indices = buckets + (2 * k_ambient_grid_buckets);
-	std::fill_n(buckets, 2 * k_ambient_grid_buckets, 0u);
-	uint32_t cursor = 0;
-	for (size_t i = 0; i < m_grid_pairs.size();) {
-		const uint32_t bucket = m_grid_pairs[i].first;
-		const uint32_t first = cursor;
-		for (; i < m_grid_pairs.size() && m_grid_pairs[i].first == bucket; ++i) {
-			indices[cursor++] = m_grid_pairs[i].second;
-		}
-		buckets[2 * bucket] = first;
-		buckets[(2 * bucket) + 1] = cursor - first;
-	}
-	const uint32_t global_offset = cursor;
-	for (const uint32_t index : m_grid_global) {
-		indices[cursor++] = index;
-	}
+	std::memcpy(indices, m_grid_indices.data(), sizeof(uint32_t) * m_grid_indices.size());
+	const auto cursor = static_cast<uint32_t>(m_grid_indices.size());
 
 	words[0] = std::bit_cast<uint32_t>(cell_size);
 	words[1] = global_offset;
@@ -1615,11 +1600,11 @@ void VoxelPass::prepareGlass(uint32_t frame_index, const VoxelGpuStorage& storag
 	};
 	mix_bytes(frame->frame_data.view_projection);
 	mix_bytes(frame->near_plane);
+	// Glass brick lists are fixed once a storage is published, so its generation stands for their contents
+	mix_bytes(storage.generation());
 	for (const VoxelInstanceGpu& instance : instances) {
-		const std::span<const uint32_t> bricks = storage.glassBricks(instance.record_index);
 		mix_bytes(instance.voxel_to_world);
-		mix(std::array {instance.record_index, static_cast<uint32_t>(bricks.size())});
-		mix(bricks);
+		mix(std::array {instance.record_index});
 	}
 
 	if (key != m_glass_key) {
@@ -1648,10 +1633,20 @@ void VoxelPass::prepareGlass(uint32_t frame_index, const VoxelGpuStorage& storag
 				continue;
 			}
 			const glm::uvec3 dims = storage.recordBrickDims(instance.record_index);
-			const float radius = half_brick * std::numbers::sqrt3_v<float> * largest_axis(instance.voxel_to_world);
+			const float scale = largest_axis(instance.voxel_to_world);
+			const float radius = half_brick * std::numbers::sqrt3_v<float> * scale;
 			// Near plane in voxels as voxel::containsPoint pads it so a front face the near plane clips counts as inside
 			const glm::vec3 voxel_camera = glm::vec3(instance.world_to_voxel * glm::vec4(camera, 1.0f));
 			const float guard = frame->near_plane * largest_axis(instance.world_to_voxel);
+			// Every brick lies inside the volume box, so a box sphere outside the frustum with the camera outside the box
+			// rejects all of them without the per brick tests
+			const glm::vec3 extent = glm::vec3(dims) * static_cast<float>(voxel::k_brick_dim);
+			const bool camera_in_box = glm::all(glm::greaterThanEqual(voxel_camera, glm::vec3(-guard))) &&
+			                           glm::all(glm::lessThanEqual(voxel_camera, extent + guard));
+			const glm::vec3 box_centre = glm::vec3(instance.voxel_to_world * glm::vec4(0.5f * extent, 1.0f));
+			if (!camera_in_box && !sphereInFrustum(planes, box_centre, (0.5f * glm::length(extent) * scale) + radius)) {
+				continue;
+			}
 			for (const uint32_t brick : bricks) {
 				const glm::uvec3 coord(brick % dims.x, (brick / dims.x) % dims.y, brick / (dims.x * dims.y));
 				const glm::vec3 low = glm::vec3(coord) * static_cast<float>(voxel::k_brick_dim);

@@ -86,7 +86,7 @@ Sampler2D gFiltered;
 
 /// x asuint(t) y kHitShade where traceMain left a voxel hit for shadeMain
 [[vk::binding(16, 2)]]
-Sampler2D<uint4> gHit;
+Sampler2D<uint2> gHit;
 
 static const uint kHitShade = 1u;
 /// Meters either side of the stored hit shadeMain traces again to find its voxel
