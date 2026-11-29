@@ -243,7 +243,7 @@ struct EnginePimpl {
 	/// Up from the shader compile until the renderer drew a frame without building a pipeline
 	std::unique_ptr<StartupSplash> splash = nullptr;
 	uint64_t splash_built = 0;
-	std::chrono::steady_clock::time_point splash_last_build {};
+	std::chrono::steady_clock::time_point splash_last_build;
 };
 
 Engine::Engine() noexcept {

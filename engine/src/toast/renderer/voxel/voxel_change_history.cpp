@@ -6,6 +6,7 @@
 
 #include <toast/voxel/volume_bounds.hpp>
 #include <unordered_map>
+#include <utility>
 
 namespace renderer {
 
@@ -124,7 +125,7 @@ void VoxelChangeTracker::observe(
 		// The order is mostly stable, so the index shifted by the last insert or removal is tried first
 		auto previous = m_seen.end();
 		const auto shifted = static_cast<std::ptrdiff_t>(index) + seen_shift;
-		if (shifted >= 0 && shifted < static_cast<std::ptrdiff_t>(m_seen.size()) && m_seen[shifted].node_rid == tracked.node_rid) {
+		if (shifted >= 0 && std::cmp_less(shifted, m_seen.size()) && m_seen[shifted].node_rid == tracked.node_rid) {
 			previous = m_seen.begin() + shifted;
 		} else {
 			constexpr std::ptrdiff_t k_window = 8;

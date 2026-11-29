@@ -359,7 +359,9 @@ void VulkanRenderer::mainRenderThread() try {
 }
 
 void VulkanRenderer::submitThreadMain() try {
+#ifdef TRACY_ENABLE
 	tracy::SetThreadName("Render Submit Thread");
+#endif
 	std::unique_lock lock(m_submit_mutex);
 	while (true) {
 		m_submit_cv.wait(lock, [this] { return m_submit_stop || !m_submit_queue.empty(); });
