@@ -1,6 +1,7 @@
 #include "sdl_window.hpp"
 
 #include <SDL3/SDL_vulkan.h>
+#include <toast/console/console.hpp>
 
 namespace {
 
@@ -55,11 +56,18 @@ namespace toast {
 
 auto SDLWindow::queryDisplayHdr(SDL_Window* window) -> DisplayHdr {
 	const SDL_PropertiesID props = SDL_GetWindowProperties(window);
-	return {
+	DisplayHdr hdr {
 	  .enabled = SDL_GetBooleanProperty(props, SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN, false),
 	  .sdr_white = SDL_GetFloatProperty(props, SDL_PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT, 1.0f),
 	  .headroom = SDL_GetFloatProperty(props, SDL_PROP_WINDOW_HDR_HEADROOM_FLOAT, 1.0f),
 	};
+	// A hidden window reports no HDR until shown, its display already knows; the levels are read again once it shows
+	if ((SDL_GetWindowFlags(window) & SDL_WINDOW_HIDDEN) != 0) {
+		if (const SDL_DisplayID display = SDL_GetDisplayForWindow(window); display != 0) {
+			hdr.enabled = SDL_GetBooleanProperty(SDL_GetDisplayProperties(display), SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN, false);
+		}
+	}
+	return hdr;
 }
 
 SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, uint64_t flags) {
@@ -129,6 +137,17 @@ void SDLWindow::pollEvents() {
 			pending_mouse.reset();
 		}
 	};
+
+	{
+		const bool console_open = toast::console::Console::get().isOpen();
+		SDL_Window* window = m.sdl_window.get();
+		if (console_open && !m.console_text_input) {
+			m.console_text_input = !SDL_TextInputActive(window) && SDL_StartTextInput(window);
+		} else if (!console_open && m.console_text_input) {
+			m.console_text_input = false;
+			SDL_StopTextInput(window);
+		}
+	}
 
 	const SDL_WindowID window_id = SDL_GetWindowID(m.sdl_window.get());
 	for (SDL_Event event; SDL_PollEvent(&event);) {

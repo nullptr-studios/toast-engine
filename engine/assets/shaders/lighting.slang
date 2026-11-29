@@ -1,5 +1,6 @@
 // Set 0 belongs to the engine and importing shaders own set 1
-import gi_sample;
+// gi_frame, not gi_sample, which would add its clipmap samplers to every layout importing this
+import gi_frame;
 
 struct DirectionalLightGpu
 {
@@ -731,6 +732,9 @@ AreaEmitter evaluateAreaEmitter(GpuLight light, float3 position, float3 N)
     return emitter;
 }
 
+/// The equal-area sphere draws a rect's highlight as a round blob, and traced specular already reflects emissive fixtures
+static const float kAreaSpecularScale = 0.2;
+
 /// Whole surface diffuse, Karis 2013 representative point specular with disc and rect as the sphere of equal area
 float3 shadeAnalyticLight(GpuLight light, float3 position, float3 N, float3 V, float3 L, float3 radiance, float3 albedo, float metallic,
                           float roughness, float reflectivity, out float3 specularPart)
@@ -794,7 +798,7 @@ float3 shadeAnalyticLight(GpuLight light, float3 position, float3 N, float3 V, f
     const LightTerms diffuse =
         shadeLightTerms(N, V, emitter.direction, diffuseRadiance, albedo, metallic, roughness, reflectivity);
     const LightTerms specular = shadeLightTerms(N, V, direction, radiance, albedo, metallic, roughness, reflectivity);
-    specularPart = specular.specular * normalization;
+    specularPart = specular.specular * normalization * kAreaSpecularScale;
     return diffuse.diffuse * albedo + specularPart;
 }
 

@@ -6,7 +6,10 @@
 
 #include "toast/renderer/shaders/spirv_entry_points.hpp"
 
+#include <algorithm>
+#include <atomic>
 #include <format>
+#include <mutex>
 
 namespace renderer {
 
@@ -15,7 +18,8 @@ auto statisticsFlags(const VulkanCore& core) -> vk::PipelineCreateFlags {
 	return core.isPipelineStatsEnabled() ? vk::PipelineCreateFlagBits::eCaptureStatisticsKHR : vk::PipelineCreateFlags {};
 }
 
-/// One line per stage the driver compiled, with whatever it reports such as register count, see TOAST_PIPELINE_STATS
+/// One line per stage the driver compiled, with whatever it reports such as register count, see
+/// VulkanCore::isPipelineStatsEnabled
 void logPipelineStatistics(const VulkanCore& core, vk::Pipeline pipeline, const std::string& name) {
 	if (!core.isPipelineStatsEnabled()) {
 		return;
@@ -349,6 +353,48 @@ VulkanPipeline::VulkanPipeline(const VulkanCore& core, const Config& config) {
 	rebuild(core, config);
 }
 
+namespace {
+
+std::mutex g_build_mutex;
+std::vector<std::string> g_building;
+std::atomic<uint64_t> g_built {0};
+
+/// Lists the pipeline as building for the startup splash while the driver compiles it
+class BuildActivityScope {
+public:
+	explicit BuildActivityScope(std::string name) : m_name(std::move(name)) {
+		const std::lock_guard lock(g_build_mutex);
+		g_building.push_back(m_name);
+	}
+
+	~BuildActivityScope() {
+		{
+			const std::lock_guard lock(g_build_mutex);
+			if (const auto it = std::ranges::find(g_building, m_name); it != g_building.end()) {
+				g_building.erase(it);
+			}
+		}
+		g_built.fetch_add(1, std::memory_order_release);
+	}
+
+	BuildActivityScope(const BuildActivityScope&) = delete;
+	auto operator=(const BuildActivityScope&) -> BuildActivityScope& = delete;
+
+private:
+	std::string m_name;
+};
+
+}
+
+auto pipelineBuildActivity() -> PipelineBuildActivity {
+	const std::lock_guard lock(g_build_mutex);
+	return {.built = g_built.load(std::memory_order_acquire), .building = g_building};
+}
+
+auto pipelinesBuilt() noexcept -> uint64_t {
+	return g_built.load(std::memory_order_acquire);
+}
+
 auto VulkanPipeline::rebuild(const VulkanCore& core, const Config& config) -> void {
 	ZoneScoped;
 	reset();
@@ -372,6 +418,7 @@ auto VulkanPipeline::rebuild(const VulkanCore& core, const Config& config) -> vo
 		}
 	}
 
+	const BuildActivityScope activity(config.debug_name.empty() ? std::string("Pipeline") : config.debug_name);
 	const auto& device = core.getDevice();
 	m_shader_module.emplace(createShaderModule(device, config.shader_spirv));
 	if (!config.task_spirv.empty()) {

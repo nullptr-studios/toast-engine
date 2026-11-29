@@ -22,6 +22,14 @@ void VoxelScenePatcher::adopt(const voxel::gpu::PackedScene& scene, uint32_t poo
 	m_scene = scene;
 	m_pool_slots = pool_slots;
 	m_node_rids = std::move(node_rids);
+	m_live_record.clear();
+	m_live_record.reserve(m_node_rids.size());
+	for (uint32_t record = 0; record < m_node_rids.size(); ++record) {
+		if (m_node_rids[record] != 0) {
+			m_live_record.try_emplace(m_node_rids[record], record);
+		}
+	}
+	m_record_palettes.assign(m_scene.records.size(), {nullptr, 0});
 	m_dead_grid_words = 0;
 	m_valid = true;
 }
@@ -56,12 +64,7 @@ auto VoxelScenePatcher::tryPatch(
 		return std::nullopt;
 	}
 
-	std::unordered_map<uint64_t, uint32_t> live_record;
-	for (uint32_t record = 0; record < m_node_rids.size(); ++record) {
-		if (m_node_rids[record] != 0) {
-			live_record.emplace(m_node_rids[record], record);
-		}
-	}
+	const std::unordered_map<uint64_t, uint32_t>& live_record = m_live_record;
 
 	// Decide before touching the retained copy so a bail out leaves it as the GPU holds it
 	std::vector<std::optional<uint32_t>> kept_record(volumes.size());
@@ -74,7 +77,11 @@ auto VoxelScenePatcher::tryPatch(
 		const auto found = live_record.find(node_rids[i]);
 		if (found != live_record.end()) {
 			const VolumeRecord& record = m_scene.records[found->second];
-			if (voxelPatchRecordDims(record) == dims && paletteMatches(record, *volumes[i].palette)) {
+			const voxel::Palette* palette = volumes[i].palette;
+			const std::pair<const voxel::Palette*, uint32_t> matched {palette, palette->revision};
+			if (voxelPatchRecordDims(record) == dims &&
+			    (m_record_palettes[found->second] == matched || paletteMatches(record, *palette))) {
+				m_record_palettes[found->second] = matched;
 				kept_record[i] = found->second;
 				record_kept[found->second] = true;
 				dirty_bricks += deltas[i].unknown ? bricks : deltas[i].bricks.size();
@@ -106,7 +113,10 @@ auto VoxelScenePatcher::tryPatch(
 	}
 
 	for (uint32_t record = 0; record < m_node_rids.size(); ++record) {
-		if (!record_kept[record]) {
+		if (!record_kept[record] && m_node_rids[record] != 0) {
+			if (const auto live = m_live_record.find(m_node_rids[record]); live != m_live_record.end() && live->second == record) {
+				m_live_record.erase(live);
+			}
 			m_node_rids[record] = 0;
 		}
 	}
@@ -158,8 +168,10 @@ auto VoxelScenePatcher::tryPatch(
 			m_scene.coarse.resize(m_scene.coarse.size() + glassWords(dims), 0u);
 		}
 		appended.push_back(static_cast<uint32_t>(m_scene.records.size()));
+		m_live_record.try_emplace(node_rids[i], static_cast<uint32_t>(m_scene.records.size()));
 		m_scene.records.push_back(record);
 		m_node_rids.push_back(node_rids[i]);
+		m_record_palettes.emplace_back(volumes[i].palette, volumes[i].palette->revision);
 		by_record.push_back(volumes[i]);
 	}
 
@@ -178,6 +190,8 @@ void VoxelScenePatcher::reset() {
 	m_scene = {};
 	m_pool_slots = 0;
 	m_node_rids.clear();
+	m_live_record.clear();
+	m_record_palettes.clear();
 	m_dead_grid_words = 0;
 	m_valid = false;
 }

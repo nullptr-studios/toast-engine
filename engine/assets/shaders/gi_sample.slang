@@ -1,10 +1,7 @@
 // Set 0 written by SceneDescriptorSets from GiClipmapPass
 import gi_common;
 import gi_clip_common;
-
-/// Published by GiClipmapPass after its inject and size.z 0 means no clipmap GI
-[[vk::binding(24, 0)]]
-StructuredBuffer<GiClipFrame> gGiClipFrame;
+__exported import gi_frame;
 
 /// Face radiance at level * kGiClipFaces + face
 [[vk::binding(25, 0)]]
@@ -23,8 +20,6 @@ static const float kGiClipConeSpread = 1.1547;
 static const uint kGiClipConeSteps = 10u;
 /// 0 since finer levels leave blind rings between cones that show as halos
 static const float kGiClipConeBias = 0.0;
-/// Cells of level 0 the cones start off the surface so its own cells do not shade it
-static const float kGiClipConeLift = 1.5;
 static const float kGiClipFaceWeight = 1e-4;
 /// Highest level the cones read through the B-spline filter
 static const uint kGiClipSmoothLevels = 1u;
@@ -175,11 +170,6 @@ float4 giClipCone<let Smooth : int>(GiClipFrame frame, float3 origin, float3 dir
         t += max(diameter, cell * exp2(wanted));
     }
     return sum;
-}
-
-float giClipCellAt(GiClipFrame frame, float3 worldPosition)
-{
-    return frame.levels[0].w * exp2(min(giClipLevelSoft(frame, worldPosition), float(frame.size.y - 1u)));
 }
 
 /// xyz irradiance over pi and w the share of the hemisphere the cones left open
@@ -349,23 +339,6 @@ bool giHitIrradianceNearest(float3 worldPosition, float3 normal, out float3 irra
 }
 
 /// Bounce intensity for lit surfaces only since gi_clip_bounce feeds sampleGiClipmap back into itself
-float giIntensity()
-{
-    return gGiClipFrame[0].camera.w;
-}
-
-bool giClipCovers(float3 worldPosition)
-{
-    const GiClipFrame frame = gGiClipFrame[0];
-    return frame.size.z != 0u && giClipLevelSoft(frame, worldPosition) < float(kGiClipMaxLevels);
-}
-
-/// Meters of contact a short ray adds below the cell the clipmap blurs at the point, valid where giClipCovers
-float giContactReach(float3 worldPosition)
-{
-    return kGiClipConeLift * giClipCellAt(gGiClipFrame[0], worldPosition);
-}
-
 /// Each shader calls the one it needs so it compiles only that path
 
 float4 giFull(float3 worldPosition, float3 normal)

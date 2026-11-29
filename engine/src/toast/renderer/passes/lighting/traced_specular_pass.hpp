@@ -14,6 +14,7 @@
 #include "toast/renderer/resources/scene_descriptor_set.hpp"
 #include "toast/renderer/shaders/shader_layout.hpp"
 #include "toast/renderer/shaders/vulkan_pipeline.hpp"
+#include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
 #include <array>
 #include <glm/glm.hpp>
@@ -94,7 +95,6 @@ private:
 	VulkanPipeline m_pyramid_pipeline;
 	VulkanPipeline m_filter_pipeline;
 	SceneDescriptorSets m_scene_sets;
-	bool m_instances_bound = false;
 
 	vk::raii::Sampler m_point_sampler = nullptr;
 	/// Trilinear across the pyramid levels
@@ -102,6 +102,7 @@ private:
 
 	/// Per frame in flight
 	std::vector<vk::raii::DescriptorSet> m_storage_sets;
+	VoxelBufferTable m_voxel_buffers;
 	DescriptorCache<std::shared_ptr<const VoxelGpuStorage>> m_storage_bound;
 	/// Per frame in flight then per history parity
 	std::vector<vk::raii::DescriptorSet> m_image_sets;
@@ -116,8 +117,9 @@ private:
 	/// Footprint filtered history at half resolution so the full resolution composite only upsamples it
 	PostProcessTarget m_filtered;
 	PostProcessTarget m_target;
-	/// Closest depth so a ray the screen shows skips the voxel trace
-	HiZPyramid m_hiz;
+	/// Closest depth so a ray the screen shows skips the voxel trace, one each for the scene and glass backdrop depth since
+	/// frames switch between them and rebuilding one would free it while earlier frames still read it
+	std::array<HiZPyramid, 2> m_hiz;
 
 	std::optional<vma::raii::Image> m_pyramid;
 	/// Every level for sampling and level 0 alone for drawing

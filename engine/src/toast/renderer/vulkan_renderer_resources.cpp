@@ -37,7 +37,6 @@
 #include <toast/assets/material.hpp>
 #include <toast/physics/simulator.hpp>
 #include <toast/profiler_phases.hpp>
-#include <toast/settings/settings.hpp>
 #include <toast/voxel/nodes/voxel_node.hpp>
 #include <toast/voxel/runtime_pool.hpp>
 #include <toast/voxel/volume_bounds.hpp>
@@ -374,7 +373,8 @@ void VulkanRenderer::createDescriptorPool() {
 
 	  vk::DescriptorPoolSize(vk::DescriptorType::eStorageBuffer, 8192),
 
-	  vk::DescriptorPoolSize(vk::DescriptorType::eStorageImage, 256)
+	  // Drivers other than NVIDIA return VK_ERROR_OUT_OF_POOL_MEMORY past the count, which aborts the render thread
+	  vk::DescriptorPoolSize(vk::DescriptorType::eStorageImage, 2048)
 	};
 
 	if (m_core->isRayTracingSupported()) {

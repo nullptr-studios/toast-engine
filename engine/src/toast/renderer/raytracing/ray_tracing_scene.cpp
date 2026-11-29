@@ -172,12 +172,13 @@ void RayTracingScene::build(vk::CommandBuffer cmd, uint32_t frame_index, bool tr
 			setDebugName(*m_core, **frame.tlas_buffer, std::format("RayTracingScene TLAS[{}]", frame_index));
 		}
 
-		if (needs_storage || *frame.tlas == VK_NULL_HANDLE) {
+		if (needs_storage || *frame.tlas == VK_NULL_HANDLE || frame.tlas_size < sizes.accelerationStructureSize) {
 			vk::AccelerationStructureCreateInfoKHR as_ci {};
 			as_ci.buffer = **frame.tlas_buffer;
 			as_ci.size = sizes.accelerationStructureSize;
 			as_ci.type = vk::AccelerationStructureTypeKHR::eTopLevel;
 			frame.tlas = vk::raii::AccelerationStructureKHR(device, as_ci);
+			frame.tlas_size = as_ci.size;
 			++frame.tlas_generation;
 		}
 	}

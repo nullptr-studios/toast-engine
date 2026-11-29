@@ -12,6 +12,7 @@
 #include "toast/renderer/resources/post_process_target.hpp"
 #include "toast/renderer/shaders/shader_layout.hpp"
 #include "toast/renderer/shaders/vulkan_pipeline.hpp"
+#include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
 #include <array>
 #include <cstdint>
@@ -83,6 +84,7 @@ private:
 	std::vector<vk::raii::DescriptorSet> m_mask_sets;
 	std::vector<vk::raii::DescriptorSet> m_voxel_sets;
 	std::vector<vma::raii::Buffer> m_volume_buffers;
+	VoxelBufferTable m_voxel_buffers;
 	DescriptorCache<vk::ImageView> m_bound_depth;
 	DescriptorCache<std::shared_ptr<const VoxelGpuStorage>> m_bound_storage;
 

@@ -12,6 +12,8 @@
 #include <span>
 #include <toast/voxel/brick_pool.hpp>
 #include <toast/voxel/gpu_layout.hpp>
+#include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace renderer {
@@ -63,6 +65,10 @@ private:
 	voxel::gpu::PackedScene m_scene;
 	uint32_t m_pool_slots = 0;
 	std::vector<uint64_t> m_node_rids;
+	/// First live record of each node
+	std::unordered_map<uint64_t, uint32_t> m_live_record;
+	/// Palette and revision each record last matched, the same pair skips comparing the palette contents
+	std::vector<std::pair<const voxel::Palette*, uint32_t>> m_record_palettes;
 	/// Grid words of dead records so enough of them makes a full pack compact the sections
 	uint64_t m_dead_grid_words = 0;
 	bool m_valid = false;

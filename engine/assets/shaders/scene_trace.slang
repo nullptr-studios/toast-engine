@@ -2,21 +2,7 @@
 import voxel_dda;
 import lighting;
 
-/// Mirrors renderer::VoxelTraceScene in the order of the TLAS custom indices
-[[vk::binding(10, 1)]]
-StructuredBuffer<VoxelInstance> gTraceVolumes;
-/// xyz centre w radius
-[[vk::binding(11, 1)]]
-StructuredBuffer<float4> gTraceBounds;
-/// Mirrors renderer::VoxelTraceScene::writeGrid
-[[vk::binding(12, 1)]]
-StructuredBuffer<uint> gTraceGrid;
-/// x opaque y glass first brick of each volume in gTraceBricks z record
-[[vk::binding(14, 1)]]
-StructuredBuffer<uint4> gTraceBrickBases;
-/// Brick of each brick BLAS primitive as x | y << 10 | z << 20
-[[vk::binding(15, 1)]]
-StructuredBuffer<uint> gTraceBricks;
+// gTraceVolumes gTraceBounds gTraceGrid gTraceBrickBases and gTraceBricks live in voxel_dda.slang VoxelBuffers
 
 /// Mirrors VoxelTraceScene::k_mask_volume and k_mask_glass
 static const uint kTraceMaskVolume = 2u;

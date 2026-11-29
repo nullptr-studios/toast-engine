@@ -43,22 +43,57 @@ struct VoxelInstance
 static const uint kInstanceNoMotion = 1u;
 static const uint kInstanceMirrored = 2u;
 
-[[vk::binding(0, 1)]]
-StructuredBuffer<uint> gBrickMaterials;
-[[vk::binding(1, 1)]]
-StructuredBuffer<uint> gBrickOccupancy;
-[[vk::binding(2, 1)]]
-StructuredBuffer<uint> gVolumeGrids;
-[[vk::binding(3, 1)]]
-StructuredBuffer<uint> gVolumeCoarse;
-static const uint kPaletteEntryWords = 8u;
+/// Mirrors renderer::VoxelBufferAddresses, reads through these are not bounds checked
+struct VoxelBuffers
+{
+    uint* brickMaterials;
+    uint* brickOccupancy;
+    uint* volumeGrids;
+    uint* volumeCoarse;
+    uint* palettes;
+    VolumeRecord* volumeRecords;
+    VoxelInstance* voxelInstances;
+    /// Mirrors renderer::VoxelTraceScene in the order of the TLAS custom indices
+    VoxelInstance* traceVolumes;
+    /// xyz centre w radius
+    float4* traceBounds;
+    /// Mirrors renderer::VoxelTraceScene::writeGrid
+    uint* traceGrid;
+    /// x opaque y glass first brick of each volume in gTraceBricks z record
+    uint4* traceBrickBases;
+    /// Brick of each brick BLAS primitive as x | y << 10 | z << 20
+    uint* traceBricks;
+};
 
-[[vk::binding(4, 1)]]
-StructuredBuffer<uint> gPalettes;
-[[vk::binding(5, 1)]]
-StructuredBuffer<VolumeRecord> gVolumeRecords;
-[[vk::binding(6, 1)]]
-StructuredBuffer<VoxelInstance> gVoxelInstances;
+[[vk::binding(0, 1)]]
+ConstantBuffer<VoxelBuffers> gVoxelBuffers;
+
+struct BrickMaterialsView { __subscript(uint i) -> uint { get { return gVoxelBuffers.brickMaterials[i]; } } };
+struct BrickOccupancyView { __subscript(uint i) -> uint { get { return gVoxelBuffers.brickOccupancy[i]; } } };
+struct VolumeGridsView { __subscript(uint i) -> uint { get { return gVoxelBuffers.volumeGrids[i]; } } };
+struct VolumeCoarseView { __subscript(uint i) -> uint { get { return gVoxelBuffers.volumeCoarse[i]; } } };
+struct PalettesView { __subscript(uint i) -> uint { get { return gVoxelBuffers.palettes[i]; } } };
+struct VolumeRecordsView { __subscript(uint i) -> VolumeRecord { get { return gVoxelBuffers.volumeRecords[i]; } } };
+struct VoxelInstancesView { __subscript(uint i) -> VoxelInstance { get { return gVoxelBuffers.voxelInstances[i]; } } };
+struct TraceVolumesView { __subscript(uint i) -> VoxelInstance { get { return gVoxelBuffers.traceVolumes[i]; } } };
+struct TraceBoundsView { __subscript(uint i) -> float4 { get { return gVoxelBuffers.traceBounds[i]; } } };
+struct TraceGridView { __subscript(uint i) -> uint { get { return gVoxelBuffers.traceGrid[i]; } } };
+struct TraceBrickBasesView { __subscript(uint i) -> uint4 { get { return gVoxelBuffers.traceBrickBases[i]; } } };
+struct TraceBricksView { __subscript(uint i) -> uint { get { return gVoxelBuffers.traceBricks[i]; } } };
+
+static const BrickMaterialsView gBrickMaterials = {};
+static const BrickOccupancyView gBrickOccupancy = {};
+static const VolumeGridsView gVolumeGrids = {};
+static const VolumeCoarseView gVolumeCoarse = {};
+static const uint kPaletteEntryWords = 8u;
+static const PalettesView gPalettes = {};
+static const VolumeRecordsView gVolumeRecords = {};
+static const VoxelInstancesView gVoxelInstances = {};
+static const TraceVolumesView gTraceVolumes = {};
+static const TraceBoundsView gTraceBounds = {};
+static const TraceGridView gTraceGrid = {};
+static const TraceBrickBasesView gTraceBrickBases = {};
+static const TraceBricksView gTraceBricks = {};
 
 static const uint kBrickDim = 8;
 static const int kCoarseVoxels = 32;    // gpu::k_coarse_bricks * k_brick_dim

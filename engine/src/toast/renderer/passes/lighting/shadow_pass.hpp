@@ -13,6 +13,7 @@
 #include "toast/renderer/shaders/shader_layout.hpp"
 #include "toast/renderer/shaders/vulkan_pipeline.hpp"
 #include "toast/renderer/voxel/voxel_change_history.hpp"
+#include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
 #include <array>
 #include <chrono>
@@ -238,6 +239,7 @@ private:
 	std::vector<vk::raii::DescriptorSet> m_voxel_shadow_sets;
 	std::vector<vk::raii::DescriptorSet> m_voxel_storage_sets;
 	std::vector<vma::raii::Buffer> m_voxel_instance_buffers;
+	VoxelBufferTable m_voxel_buffers;
 	DescriptorCache<std::shared_ptr<const VoxelGpuStorage>> m_voxel_bound_storage;
 	bool m_voxels_ready = false;
 

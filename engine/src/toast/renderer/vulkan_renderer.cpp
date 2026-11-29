@@ -25,6 +25,7 @@
 #include "toast/renderer/raytracing/ray_tracing_scene.hpp"
 #include "toast/renderer/raytracing/skinned_blas_pool.hpp"
 #include "toast/renderer/resources/blue_noise.hpp"
+#include "toast/renderer/resources/video_textures.hpp"
 #include "toast/renderer/settings/renderer_settings.hpp"
 #include "toast/renderer/shaders/shader_compiler.hpp"
 #include "toast/renderer/vulkan_renderer_detail.hpp"
@@ -35,9 +36,9 @@
 #include <toast/assets/animation.hpp>
 #include <toast/assets/asset_manager.hpp>
 #include <toast/assets/material.hpp>
+#include <toast/params/registry.hpp>
 #include <toast/physics/simulator.hpp>
 #include <toast/profiler_phases.hpp>
-#include <toast/settings/settings.hpp>
 #include <toast/voxel/nodes/voxel_node.hpp>
 #include <toast/voxel/runtime_pool.hpp>
 #include <toast/voxel/volume_bounds.hpp>
@@ -144,12 +145,24 @@ void VulkanRenderer::queueDebugLine(glm::vec3 a, glm::vec3 b, glm::vec4 color) {
 }
 
 void VulkanRenderer::setActiveCamera(toast::Camera* camera) {
-	m_camera = camera;
+	m_requested_camera = camera;
+	m_camera = m_camera_override != nullptr ? m_camera_override : camera;
+}
+
+void VulkanRenderer::setCameraOverride(toast::Camera* camera) {
+	m_camera_override = camera;
+	m_camera = camera != nullptr ? camera : m_requested_camera;
 }
 
 void VulkanRenderer::forgetCamera(const toast::Camera* camera) {
 	if (m_camera == camera) {
 		m_camera = nullptr;
+	}
+	if (m_requested_camera == camera) {
+		m_requested_camera = nullptr;
+	}
+	if (m_camera_override == camera) {
+		m_camera_override = nullptr;
 	}
 }
 
@@ -205,9 +218,9 @@ void VulkanRenderer::setRenderScale(float scale) {
 	}
 }
 
-void VulkanRenderer::requestSettingValue(std::string key, toast::settings::Value value) {
+void VulkanRenderer::requestSettingValue(std::string path, toast::params::Value value) {
 	const std::lock_guard lock(m_setting_request_mutex);
-	m_setting_requests.emplace_back(std::move(key), std::move(value));
+	m_setting_requests.emplace_back(std::move(path), std::move(value));
 }
 
 auto VulkanRenderer::renderExtent() const -> vk::Extent2D {
@@ -235,6 +248,15 @@ void VulkanRenderer::stop() {
 	if (m_render_thread.joinable()) {
 		m_render_thread.join();
 	}
+	// After the render thread so nothing queues behind the stop, and before the device wait so the last frame is in it
+	if (m_submit_thread.joinable()) {
+		{
+			const std::lock_guard lock(m_submit_mutex);
+			m_submit_stop = true;
+		}
+		m_submit_cv.notify_all();
+		m_submit_thread.join();
+	}
 
 	while (m_pending_upload_builds.load(std::memory_order_acquire) > 0) {
 		std::this_thread::sleep_for(std::chrono::milliseconds(1));
@@ -249,6 +271,7 @@ void VulkanRenderer::stop() {
 		for (auto& frame : m_frames) {
 			frame.retired.clear();
 		}
+		VideoTextures::shutdown();
 		m_core->savePipelineCache();
 	}
 
@@ -357,7 +380,9 @@ VulkanRenderer::VulkanRenderer(const VulkanCore& core, std::unique_ptr<IOutputTa
 	m_imgui_input_listener.subscribe<event::WindowKey>([this](const auto& e) {
 		m_imgui_key_events_accum.push_back({e.key, e.action != 0});
 		if (e.key == SDLK_F3 && e.action == event::window_input_pressed && m_game_view.load(std::memory_order_relaxed)) {
-			toast::settings::Settings::get().setValue(k_debug_overlay_in_game, toast::settings::Value {!debugOverlayInGame()});
+			toast::params::Registry::get().request(
+			    std::string {k_debug_overlay_in_game}, toast::params::Value {toast::params::Scalar {!debugOverlayInGame()}}
+			);
 		}
 		return false;
 	});
@@ -452,7 +477,19 @@ void VulkanRenderer::start() noexcept {
 
 	m_running.store(true, std::memory_order_release);
 
+	m_submit_stop = false;
+	m_submit_thread = std::thread([this] { submitThreadMain(); });
 	m_render_thread = std::thread([this] { mainRenderThread(); });
+}
+
+void VulkanRenderer::flushSubmissions() {
+	std::unique_lock lock(m_submit_mutex);
+	m_submit_idle_cv.wait(lock, [this] { return m_submit_queue.empty() && !m_submit_busy; });
+}
+
+void VulkanRenderer::waitGpuIdle() {
+	flushSubmissions();
+	m_core->getDevice().waitIdle();
 }
 
 void VulkanRenderer::setRenderingPaused(bool paused) noexcept {
@@ -647,7 +684,8 @@ auto VulkanRenderer::applyResizeInternal(vk::Extent2D extent) -> void {
 		return;
 	}
 
-	m_core->getDevice().waitIdle();
+	// Frames still queued on the submit thread would present into the swapchain being replaced
+	waitGpuIdle();
 	publishCompletedFrames();
 	m_pending_publish.clear();
 	m_applied_render_scale.store(m_render_scale.load(std::memory_order_relaxed), std::memory_order_relaxed);

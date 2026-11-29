@@ -93,6 +93,8 @@ private:
 		uint32_t level_count = 0;
 		uint32_t group_count = 0;
 		uint32_t closest = 0;
+		/// Slang pads the block to the uint2 alignment, unread but validation wants the whole range pushed
+		uint32_t padding = 0;
 	};
 
 	ShaderLayout m_layout;

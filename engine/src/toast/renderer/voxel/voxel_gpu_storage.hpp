@@ -15,11 +15,14 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <toast/voxel/gpu_layout.hpp>
 #include <unordered_map>
 #include <vector>
 
 namespace renderer {
+
+class DescriptorWriter;
 
 struct VoxelPackedScene {
 	voxel::gpu::PackedPool pool;
@@ -59,6 +62,8 @@ inline constexpr uint32_t k_brick_coord_bits = 10;
 struct VoxelBrickList {
 	std::vector<uint32_t> occupied;
 	std::vector<uint32_t> glass;
+	/// Grid indices of the glass bricks, the same bricks as glass
+	std::vector<uint32_t> glass_indices;
 	/// A BLAS built for other dims may hold boxes outside the volume
 	glm::uvec3 dims {0};
 	uint64_t hash = 0;
@@ -142,12 +147,10 @@ public:
 	}
 
 	/// Per record grid indices of its glass bricks
-	/// @note Main thread only and before the upload is queued
-	void setGlassBricks(std::vector<std::vector<uint32_t>> bricks) { m_glass_bricks = std::move(bricks); }
-
 	[[nodiscard]]
 	auto glassBricks(uint32_t record) const -> std::span<const uint32_t> {
-		return record < m_glass_bricks.size() ? std::span<const uint32_t>(m_glass_bricks[record]) : std::span<const uint32_t> {};
+		const auto& list = brickList(record);
+		return list ? std::span<const uint32_t>(list->glass_indices) : std::span<const uint32_t> {};
 	}
 
 	/// @note Main thread only and before the upload is queued
@@ -163,8 +166,8 @@ private:
 	friend class VoxelSceneUpload;
 
 	std::vector<uint64_t> m_node_rids;
-	/// First record of each rid so recordIndexOf is not a scan per call
-	std::unordered_map<uint64_t, uint32_t> m_record_of;
+	/// Sorted by rid then record so a binary search finds the first record of a rid
+	std::vector<std::pair<uint64_t, uint32_t>> m_record_of;
 	std::vector<glm::uvec3> m_brick_dims;
 
 	std::shared_ptr<VoxelGpuSections> m_sections;
@@ -178,7 +181,6 @@ private:
 
 	VoxelChangeHistory m_history;
 
-	std::vector<std::vector<uint32_t>> m_glass_bricks;
 	std::vector<std::shared_ptr<const VoxelBrickList>> m_brick_lists;
 };
 
@@ -223,9 +225,71 @@ auto makeVoxelInstance(
     uint32_t record_index
 ) -> VoxelInstanceGpu;
 
-/// Bindings 0 to 5 of set 1 in voxel_dda.slang order
-/// @note The set must not be in use by a frame still in flight
-void writeVoxelStorageDescriptors(const vk::raii::Device& device, vk::DescriptorSet set, const VoxelGpuStorage& storage);
+/// Mirrors voxel_dda.slang VoxelBuffers, zero for a buffer the pass never reads
+struct VoxelBufferAddresses {
+	vk::DeviceAddress materials = 0;
+	vk::DeviceAddress occupancy = 0;
+	vk::DeviceAddress grids = 0;
+	vk::DeviceAddress coarse = 0;
+	vk::DeviceAddress palettes = 0;
+	vk::DeviceAddress records = 0;
+	vk::DeviceAddress instances = 0;
+	vk::DeviceAddress trace_volumes = 0;
+	vk::DeviceAddress trace_bounds = 0;
+	vk::DeviceAddress trace_grid = 0;
+	vk::DeviceAddress trace_brick_bases = 0;
+	vk::DeviceAddress trace_bricks = 0;
+};
+
+static_assert(sizeof(VoxelBufferAddresses) == 96, "VoxelBufferAddresses is mirrored by voxel_dda.slang VoxelBuffers");
+
+/// Set 1 binding 0 of every shader importing voxel_dda.slang, one VoxelBufferAddresses per slot
+/// @note A slot must not be written while a frame in flight reads it
+class VoxelBufferTable {
+public:
+	enum class Field : uint8_t {
+		materials,
+		occupancy,
+		grids,
+		coarse,
+		palettes,
+		records,
+		instances,
+		trace_volumes,
+		trace_bounds,
+		trace_grid,
+		trace_brick_bases,
+		trace_bricks,
+		count
+	};
+
+	void create(const VulkanCore& core, uint32_t slots, std::string_view debug_name);
+
+	/// Points binding 0 of @p set at slot @p slot
+	void bind(DescriptorWriter& writer, vk::DescriptorSet set, uint32_t slot) const;
+
+	/// Compared by address since a recreated buffer can reuse a destroyed handle value
+	void set(uint32_t slot, Field field, vk::Buffer buffer);
+
+	void setStorage(uint32_t slot, const VoxelGpuStorage& storage);
+
+	/// scene_trace.slang buffers of frame @p frame_index, left zero without a trace scene
+	void setTrace(uint32_t slot, uint32_t frame_index);
+
+	/// Makes the writes since the last flush visible to the GPU
+	void flush(uint32_t slot);
+
+private:
+	static constexpr auto k_field_count = static_cast<size_t>(Field::count);
+
+	const VulkanCore* m_core = nullptr;
+	std::optional<vma::raii::Buffer> m_buffer;
+	vk::DeviceSize m_stride = 0;
+	std::byte* m_mapped = nullptr;
+	/// What each slot holds, so a compare never reads the write combined mapping
+	std::vector<std::array<vk::DeviceAddress, k_field_count>> m_written;
+	std::vector<bool> m_dirty;
+};
 
 class VoxelSceneUpload : public PendingResourceUpload {
 public:

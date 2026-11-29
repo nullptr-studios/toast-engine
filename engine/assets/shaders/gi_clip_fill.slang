@@ -24,14 +24,7 @@ RWTexture3D<float4> gOpacity;
 [[vk::image_format("r32ui")]]
 RWTexture3D<uint> gAmbient[kGiClipFaces];
 
-// Mirrors scene_trace.slang which is not imported since it pulls in lighting
-[[vk::binding(10, 1)]]
-StructuredBuffer<VoxelInstance> gTraceVolumes;
-/// xyz centre w radius
-[[vk::binding(11, 1)]]
-StructuredBuffer<float4> gTraceBounds;
-[[vk::binding(12, 1)]]
-StructuredBuffer<uint> gTraceGrid;
+// gTraceVolumes, gTraceBounds and gTraceGrid come from voxel_dda; scene_trace would pull in lighting
 
 static const uint kTraceFarCount = 6u;
 static const uint kTraceFarOffset = 8u;
@@ -66,14 +59,12 @@ bool clipSolidBit(ClipCell cell, uint index)
     return (((index < 32u ? cell.solid.x : cell.solid.y) >> (index & 31u)) & 1u) != 0u;
 }
 
-void clipSample(uint v, float3 world, float gap, uint index, inout ClipCell cell)
+void clipSample(VoxelInstance volume, VolumeRecord record, float3 world, float gap, uint index, inout ClipCell cell)
 {
     if (clipSolidBit(cell, index))
     {
         return;
     }
-    const VoxelInstance volume = gTraceVolumes[v];
-    const VolumeRecord record = gVolumeRecords[volume.recordIndex];
     // Pyramid block at least as wide as the sample gap in voxels so nothing thinner slips between samples
     const float gapVoxels = gap * length(volume.worldToVoxel[0].xyz);
     const uint pyramid = uint(clamp(ceil(log2(max(gapVoxels, 1.0)) - 0.01), 0.0, float(kLevelCoarse)));
@@ -184,6 +175,32 @@ float3 clipSamplePoint(float3 low, float cellSize, uint index)
     return low + (float3(index & 3u, (index >> 2) & 3u, index >> 4) + 0.5) * (cellSize / float(kClipSide));
 }
 
+bool clipFull(ClipCell cell)
+{
+    return all(cell.solid == uint2(0xFFFFFFFFu, 0xFFFFFFFFu));
+}
+
+/// Only the samples inside the bounds of volume v can hit it
+void clipVolume(uint v, float4 bounds, float3 low, float cellSize, float gap, inout ClipCell cell)
+{
+    const VoxelInstance volume = gTraceVolumes[v];
+    const VolumeRecord record = gVolumeRecords[volume.recordIndex];
+    const float3 rel = (bounds.xyz - low) / gap - 0.5;
+    const int3 first = clamp(int3(ceil(rel - bounds.w / gap)), int3(0, 0, 0), int3(3, 3, 3));
+    const int3 last = clamp(int3(floor(rel + bounds.w / gap)), int3(0, 0, 0), int3(3, 3, 3));
+    for (int z = first.z; z <= last.z; ++z)
+    {
+        for (int y = first.y; y <= last.y; ++y)
+        {
+            for (int x = first.x; x <= last.x; ++x)
+            {
+                const uint s = uint(x + 4 * y + 16 * z);
+                clipSample(volume, record, clipSamplePoint(low, cellSize, s), gap, s, cell);
+            }
+        }
+    }
+}
+
 [shader("compute")]
 [numthreads(4, 4, 4)]
 void fillMain(uint3 id : SV_DispatchThreadID)
@@ -216,36 +233,47 @@ void fillMain(uint3 id : SV_DispatchThreadID)
         {
             continue;
         }
-        for (uint s = 0u; s < kClipSamples; ++s)
-        {
-            clipSample(v, clipSamplePoint(low, cellSize, s), gap, s, cell);
-        }
+        clipVolume(v, bounds, low, cellSize, gap, cell);
     }
 
     const float3 gridOrigin = float3(asfloat(gTraceGrid[0]), asfloat(gTraceGrid[1]), asfloat(gTraceGrid[2]));
     const float gridCell = asfloat(gTraceGrid[3]);
     const int gridDim = int(gTraceGrid[4]);
     const uint entriesBase = gTraceGrid[kTraceEntriesOffset];
-    for (uint s = 0u; s < kClipSamples; ++s)
+    const float3 high = low + cellSize;
+    const int3 gridLo = max(int3(floor((low - gridOrigin) / gridCell)), int3(0, 0, 0));
+    const int3 gridHi = min(int3(floor((high - gridOrigin) / gridCell)), int3(gridDim - 1, gridDim - 1, gridDim - 1));
+    // A fully solid cell cannot change any more
+    bool full = clipFull(cell);
+    for (int gz = gridLo.z; gz <= gridHi.z && !full; ++gz)
     {
-        const float3 point = clipSamplePoint(low, cellSize, s);
-        const int3 g = int3(floor((point - gridOrigin) / gridCell));
-        if (any(g < 0) || any(g >= gridDim))
+        for (int gy = gridLo.y; gy <= gridHi.y && !full; ++gy)
         {
-            continue;
-        }
-        const uint index = uint(g.x + g.y * gridDim + g.z * gridDim * gridDim);
-        const uint first = gTraceGrid[kTraceHeaderWords + 2u * index];
-        const uint count = gTraceGrid[kTraceHeaderWords + 2u * index + 1u];
-        for (uint e = 0u; e < count; ++e)
-        {
-            const uint v = gTraceGrid[entriesBase + first + e];
-            const float4 bounds = gTraceBounds[v];
-            if (distance(point, bounds.xyz) > bounds.w)
+            for (int gx = gridLo.x; gx <= gridHi.x && !full; ++gx)
             {
-                continue;
+                const int3 g = int3(gx, gy, gz);
+                const uint index = uint(g.x + g.y * gridDim + g.z * gridDim * gridDim);
+                const uint first = gTraceGrid[kTraceHeaderWords + 2u * index];
+                const uint count = gTraceGrid[kTraceHeaderWords + 2u * index + 1u];
+                for (uint e = 0u; e < count && !full; ++e)
+                {
+                    const uint v = gTraceGrid[entriesBase + first + e];
+                    const float4 bounds = gTraceBounds[v];
+                    const float3 nearest = clamp(bounds.xyz, low, high);
+                    if (dot(nearest - bounds.xyz, nearest - bounds.xyz) > bounds.w * bounds.w)
+                    {
+                        continue;
+                    }
+                    // A volume listed in several of these grid cells runs once, in the first
+                    const int3 volumeLo = int3(floor((bounds.xyz - bounds.w - gridOrigin) / gridCell));
+                    if (any(max(volumeLo, gridLo) != g) || !clipCellReaches(v, low, cellSize))
+                    {
+                        continue;
+                    }
+                    clipVolume(v, bounds, low, cellSize, gap, cell);
+                    full = clipFull(cell);
+                }
             }
-            clipSample(v, point, gap, s, cell);
         }
     }
 

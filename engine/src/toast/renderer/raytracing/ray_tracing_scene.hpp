@@ -59,6 +59,8 @@ private:
 		std::optional<vma::raii::Buffer> scratch;
 		vk::raii::AccelerationStructureKHR tlas = nullptr;
 		uint64_t tlas_generation = 0;
+		/// The size tlas was created with, VMA rounds tlas_buffer up so the buffer outgrows it
+		vk::DeviceSize tlas_size = 0;
 		uint32_t built_instances = 0;
 
 		std::vector<Instance> built;

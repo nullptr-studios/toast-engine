@@ -341,8 +341,9 @@ auto AssetManager::tryLoadBytes(std::string_view uri) -> std::optional<std::vect
 		return std::nullopt;
 	}
 
-	if (mounts.contains(std::string(uri.substr(0, sep)))) {
-		return readVirtualPath(uri);
+	// A miss is expected here since Slang probes for X.slang-module before X.slang, so no error log
+	if (const auto mount_it = mounts.find(std::string(uri.substr(0, sep))); mount_it != mounts.end()) {
+		return mount_it->second->read(uri.substr(sep + 3));
 	}
 
 	const auto real_path = resolveVirtualPath(uri);
@@ -540,6 +541,8 @@ void AssetManager::clearUnusedAssets() {
 }
 
 void AssetManager::setPaths(Paths&& paths) {
+	// worked out before project is moved from
+	roots["config"] = paths.config.empty() ? paths.project / "config" : std::move(paths.config);
 	roots["project"] = std::move(paths.project);
 	roots["artwork"] = std::move(paths.artworks);
 	roots["cache"] = std::move(paths.cache);
@@ -555,13 +558,25 @@ void AssetManager::clearDatabases() {
 	// Keep only the five fixed special schemes; erase everything else
 	std::erase_if(roots, [](const auto& kv) {
 		const auto& k = kv.first;
-		return k != "project" && k != "artwork" && k != "cache" && k != "saved" && k != "core";
+		return k != "project" && k != "artwork" && k != "cache" && k != "saved" && k != "core" && k != "config";
 	});
 }
 
 auto AssetManager::projectRoot() -> const std::filesystem::path& {
 	static const std::filesystem::path empty;
 	auto it = roots.find("project");
+	return it != roots.end() ? it->second : empty;
+}
+
+auto AssetManager::configRoot() -> const std::filesystem::path& {
+	static const std::filesystem::path empty;
+	auto it = roots.find("config");
+	return it != roots.end() ? it->second : empty;
+}
+
+auto AssetManager::savedRoot() -> const std::filesystem::path& {
+	static const std::filesystem::path empty;
+	auto it = roots.find("saved");
 	return it != roots.end() ? it->second : empty;
 }
 
