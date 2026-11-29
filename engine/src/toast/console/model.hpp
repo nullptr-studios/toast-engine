@@ -52,6 +52,11 @@ struct Result {
 	std::string message;
 };
 
+struct PassControl {
+	std::function<std::vector<std::pair<std::string, bool>>()> list;
+	std::function<void(std::string_view name, bool enabled)> set;
+};
+
 class TOAST_API Model {
 public:
 	[[nodiscard]]
@@ -68,7 +73,11 @@ public:
 
 	void setAssetCheck(std::function<bool(std::string_view)> check);
 
+	void setPassControl(PassControl control);
+
 private:
+	auto executePass(std::string_view path, std::string_view value_text) -> Result;
+
 	struct Pin {
 		std::string spec;
 		bool parameter = false;
@@ -83,6 +92,7 @@ private:
 
 	std::function<bool(std::string_view)> m_asset_check;
 	std::function<Box<Node>()> m_node_root;
+	PassControl m_passes;
 	std::vector<Pin> m_pins;
 };
 

@@ -337,6 +337,17 @@ void Engine::init() {
 	console::Console::get().setAssetCheck([](std::string_view uri) {
 		return !assets::AssetManager::isInitialized() || assets::AssetManager::resolveURI(uri).has_value();
 	});
+	console::Console::get().setPassControl({
+	  .list =
+	      [] {
+		      std::vector<std::pair<std::string, bool>> passes;
+		      for (const auto& pass : renderer::listRenderPasses()) {
+			      passes.emplace_back(pass.name, pass.enabled);
+		      }
+		      return passes;
+	      },
+	  .set = [](std::string_view name, bool enabled) { renderer::setRenderPassEnabled(name, enabled); },
+	});
 	console::Console::get().setNodeRoot([this]() -> Box<Node> {
 		{
 			std::scoped_lock lock(m->owners_mutex);
