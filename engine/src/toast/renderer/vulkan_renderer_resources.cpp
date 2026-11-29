@@ -373,7 +373,8 @@ void VulkanRenderer::createDescriptorPool() {
 
 	  vk::DescriptorPoolSize(vk::DescriptorType::eStorageBuffer, 8192),
 
-	  vk::DescriptorPoolSize(vk::DescriptorType::eStorageImage, 256)
+	  // Drivers other than NVIDIA return VK_ERROR_OUT_OF_POOL_MEMORY past the count, which aborts the render thread
+	  vk::DescriptorPoolSize(vk::DescriptorType::eStorageImage, 2048)
 	};
 
 	if (m_core->isRayTracingSupported()) {

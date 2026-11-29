@@ -11,6 +11,7 @@
 #include <glm/glm.hpp>
 #include <optional>
 #include <span>
+#include <utility>
 #include <vector>
 
 namespace renderer {
@@ -100,6 +101,9 @@ private:
 	/// writeGrid scratch kept for its capacity
 	std::vector<uint32_t> m_far;
 	std::vector<uint32_t> m_glass;
+	/// Cell spans per volume and the entry list, filled here since the mapped grid may sit in write combined memory
+	std::vector<std::pair<glm::ivec3, glm::ivec3>> m_spans;
+	std::vector<uint32_t> m_entries;
 
 	std::optional<vma::raii::Buffer> m_box_aabb;
 	std::optional<vma::raii::Buffer> m_box_storage;

@@ -1581,7 +1581,7 @@ void VulkanRenderer::updateTemporalAA(RenderFrame& frame, vk::Extent2D render_ex
 		m_taa_history.camera = m_camera;
 		m_taa_history.has_previous = true;
 		m_taa_history.was_active = taa;
-		m_voxel_previous_models.swap(m_voxel_drawn_models);
+		++m_voxel_motion_epoch;
 	}
 }
 

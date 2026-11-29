@@ -262,8 +262,13 @@ void VulkanRenderer::mainRenderThread() try {
 #if defined(TOAST_DEV_TOOLS)
 		const auto draw_start = clock::now();
 #endif
+		// Material passes build their pipelines inside the first frames that use them
+		const uint64_t pipelines_before = pipelinesBuilt();
 		// A pass with no free output image rendered nothing
 		if (drawFrame(frame_to_draw)) {
+			if (!m_pipelines_settled.load(std::memory_order_relaxed) && pipelinesBuilt() == pipelines_before) {
+				m_pipelines_settled.store(true, std::memory_order_release);
+			}
 #if defined(TOAST_DEV_TOOLS)
 			detail::addSingleWriter(
 			    m_perf_draw_work_ns,
@@ -345,12 +350,49 @@ void VulkanRenderer::mainRenderThread() try {
 		FrameMarkNamed("RenderFrame");
 	}
 } catch (const vk::DeviceLostError& error) {
+	m_core->reportDeviceLost(error.what());
 	// Nothing recovers a lost device and the abort would otherwise drop the queued logs
 	TOAST_CRITICAL("Render", "GPU device lost on the render thread, shutting down: {}", error.what());
 } catch (const std::exception& error) {
 	// Escaping the thread would terminate without the reason in the log
 	TOAST_CRITICAL("Render", "Unhandled exception on the render thread: {}", error.what());
 }
+
+void VulkanRenderer::submitThreadMain() try {
+#ifdef TRACY_ENABLE
+	tracy::SetThreadName("Render Submit Thread");
+#endif
+	std::unique_lock lock(m_submit_mutex);
+	while (true) {
+		m_submit_cv.wait(lock, [this] { return m_submit_stop || !m_submit_queue.empty(); });
+		// Drained before stopping so the last recorded frame still reaches the queue
+		if (m_submit_queue.empty()) {
+			return;
+		}
+		const PendingSubmit submit = m_submit_queue.front();
+		m_submit_queue.pop_front();
+		m_submit_busy = true;
+		lock.unlock();
+
+		const vk::Result result = executeSubmit(submit);
+		if (result == vk::Result::eErrorOutOfDateKHR || result == vk::Result::eSuboptimalKHR) {
+			TOAST_WARN("Render", "Swapchain out of date or suboptimal on present; recreating");
+			applyResize(m_output_target->getExtent());
+		} else if (result == vk::Result::eErrorDeviceLost) {
+			m_core->reportDeviceLost("vkQueuePresentKHR");
+			TOAST_CRITICAL("Render", "GPU device lost on present, shutting down");
+		} else if (result != vk::Result::eSuccess) {
+			TOAST_CRITICAL("Render", "Failed to present the current output image: {}", vk::to_string(result));
+		}
+
+		lock.lock();
+		m_submit_busy = false;
+		m_submit_idle_cv.notify_all();
+	}
+} catch (const vk::DeviceLostError& error) {
+	m_core->reportDeviceLost(error.what());
+	TOAST_CRITICAL("Render", "GPU device lost on the submit thread, shutting down: {}", error.what());
+} catch (const std::exception& error) { TOAST_CRITICAL("Render", "Unhandled exception on the submit thread: {}", error.what()); }
 
 void VulkanRenderer::acquireFrameSlot() noexcept {
 	using namespace std::chrono_literals;

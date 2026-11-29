@@ -15,6 +15,7 @@
 #include "toast/renderer/resources/scene_descriptor_set.hpp"
 #include "toast/renderer/shaders/shader_layout.hpp"
 #include "toast/renderer/shaders/vulkan_pipeline.hpp"
+#include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
 #include <array>
 #include <glm/glm.hpp>
@@ -139,11 +140,17 @@ private:
 	static constexpr int64_t k_fill_budget_cells = 16384;
 	/// A 128 cell level in about 32 frames instead of all at once, which spiked fill and inject to 15 ms a frame
 	static constexpr int64_t k_sweep_budget_cells = 65536;
+	/// GPU time per frame the budgeted refill aims for
+	static constexpr double k_fill_target_ns = 2.0e6;
+	/// Fewest filled cells a timing is learned from
+	static constexpr int64_t k_fill_sample_cells = 4096;
 
 	auto createPipelines(const VulkanCore& core) -> bool;
 	/// Waits for the device so no frame in flight still reads the old images
 	void createLevels(uint32_t resolution, uint32_t levels);
 	void markFull();
+	/// Reads the fill time of @p frame_index from its last use and rescales the cell budgets to k_fill_target_ns
+	void updateFillBudget(uint32_t frame_index);
 	void unpublish(vk::CommandBuffer cmd);
 	void gatherBodies(const RenderFrame& frame);
 	/// Range boxes of local lights that changed as low then high into @p boxes
@@ -161,6 +168,7 @@ private:
 	VulkanPipeline m_fill_pipeline;
 	std::vector<vk::raii::DescriptorSet> m_fill_sets;
 	std::vector<vk::raii::DescriptorSet> m_storage_sets;
+	VoxelBufferTable m_voxel_buffers;
 	DescriptorCache<std::shared_ptr<const VoxelGpuStorage>> m_storage_bound;
 
 	/// gi_clip_inject with the engine scene in set 0 and the clipmap in set 1
@@ -199,6 +207,16 @@ private:
 	std::optional<vma::raii::Image> m_dummy;
 	std::optional<vk::raii::ImageView> m_dummy_view;
 	std::vector<vma::raii::Buffer> m_frame_data;
+
+	/// Two timestamps per frame slot around the fill dispatches, read back once the slot's fence passed
+	vk::raii::QueryPool m_fill_queries = nullptr;
+	double m_ns_per_tick = 0.0;
+	uint64_t m_tick_mask = 0;
+	std::vector<int64_t> m_fill_query_cells;
+	/// Smoothed GPU cost of one filled cell, rises at once and decays slowly
+	double m_fill_ns_per_cell = 0.0;
+	/// Fraction of the fill and sweep budgets this frame may spend
+	double m_fill_scale = 1.0;
 
 	std::array<Level, k_max_levels> m_levels;
 	uint32_t m_resolution = 0;

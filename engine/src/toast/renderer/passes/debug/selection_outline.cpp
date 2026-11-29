@@ -246,11 +246,12 @@ void SelectionOutline::createMaskPipelines(vk::Extent2D extent) {
 	m_bound_depth.resize(VulkanRenderer::k_frames_in_flight);
 	m_bound_storage.resize(VulkanRenderer::k_frames_in_flight);
 
+	m_voxel_buffers.create(*m_core, VulkanRenderer::k_frames_in_flight, "SelectionMask");
 	DescriptorWriter writer;
 	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
 		vk::BufferCreateInfo buffer_ci {};
 		buffer_ci.size = sizeof(VoxelInstanceGpu) * k_max_volumes;
-		buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer;
+		buffer_ci.usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eShaderDeviceAddress;
 
 		vma::AllocationCreateInfo alloc_ci {};
 		alloc_ci.usage = vma::MemoryUsage::eAutoPreferHost;
@@ -278,9 +279,9 @@ void SelectionOutline::createMaskPipelines(vk::Extent2D extent) {
 		    VulkanRenderer::instance->getInstanceBuffer(i),
 		    sizeof(InstanceData) * k_max_instances
 		);
-		writer.buffer(
-		    *m_voxel_sets[i], 6, vk::DescriptorType::eStorageBuffer, *m_volume_buffers[i], sizeof(VoxelInstanceGpu) * k_max_volumes
-		);
+		m_voxel_buffers.set(i, VoxelBufferTable::Field::instances, *m_volume_buffers[i]);
+		m_voxel_buffers.flush(i);
+		m_voxel_buffers.bind(writer, *m_voxel_sets[i], i);
 	}
 	writer.flush(device);
 
@@ -375,7 +376,8 @@ auto SelectionOutline::prepareVolumes(uint32_t frame_index) -> uint32_t {
 
 	if (m_bound_storage.update(frame_index, storage)) {
 		// Safe since the fence of this slot was waited on
-		writeVoxelStorageDescriptors(m_core->getDevice(), *m_voxel_sets[frame_index], *storage);
+		m_voxel_buffers.setStorage(frame_index, *storage);
+		m_voxel_buffers.flush(frame_index);
 	}
 	return count;
 }

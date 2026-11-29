@@ -761,7 +761,7 @@ void ReflectionProbePass::recordPre(vk::CommandBuffer cmd, uint32_t frame_index,
 		return;
 	}
 
-	m_core->getDevice().waitIdle();
+	VulkanRenderer::instance->waitGpuIdle();
 
 	for (const auto& [probe, uri] : m_pending_saves) {
 		if (probe >= m_probes.size() || !m_probes[probe].baked) {
@@ -891,7 +891,7 @@ auto ReflectionProbePass::loadProbe(uint32_t probe, std::string_view uri) -> boo
 	}
 
 	if (m_probes[probe].cube.size() != header.face_size) {
-		m_core->getDevice().waitIdle();
+		VulkanRenderer::instance->waitGpuIdle();
 		m_probes[probe].cube.create(
 		    *m_core, m_format, header.face_size, m_mip_levels, std::format("ReflectionProbe[{}]", probe), k_probe_transfer_usage
 		);
@@ -924,7 +924,7 @@ void ReflectionProbePass::setProbeResolution(uint32_t probe, uint32_t face_size)
 		return;
 	}
 
-	m_core->getDevice().waitIdle();
+	VulkanRenderer::instance->waitGpuIdle();
 
 	m_probes[probe].cube.create(
 	    *m_core, m_format, clamped, m_mip_levels, std::format("ReflectionProbe[{}]", probe), k_probe_transfer_usage

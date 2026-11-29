@@ -59,6 +59,8 @@ private:
 		uint32_t width = 0;
 		uint32_t height = 0;
 		uint32_t ignore_written = 0;
+		/// Slang pads the block to the float4x4 alignment, unread but validation wants the whole range pushed
+		uint32_t padding = 0;
 	};
 
 	struct Target {

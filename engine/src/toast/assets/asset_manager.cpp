@@ -341,8 +341,9 @@ auto AssetManager::tryLoadBytes(std::string_view uri) -> std::optional<std::vect
 		return std::nullopt;
 	}
 
-	if (mounts.contains(std::string(uri.substr(0, sep)))) {
-		return readVirtualPath(uri);
+	// A miss is expected here since Slang probes for X.slang-module before X.slang, so no error log
+	if (const auto mount_it = mounts.find(std::string(uri.substr(0, sep))); mount_it != mounts.end()) {
+		return mount_it->second->read(uri.substr(sep + 3));
 	}
 
 	const auto real_path = resolveVirtualPath(uri);

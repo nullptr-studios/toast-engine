@@ -24,14 +24,6 @@ constexpr uint32_t k_volumetric_scene_set = 0;
 constexpr uint32_t k_volumetric_storage_set = 1;
 constexpr uint32_t k_volumetric_image_set = 2;
 
-/// voxel_dda.slang gVoxelInstances and scene_trace.slang bindings in the storage set
-constexpr uint32_t k_volumetric_instances_binding = 6;
-constexpr uint32_t k_volumetric_trace_volumes_binding = 10;
-constexpr uint32_t k_volumetric_trace_bounds_binding = 11;
-constexpr uint32_t k_volumetric_trace_grid_binding = 12;
-constexpr uint32_t k_volumetric_trace_brick_bases_binding = 14;
-constexpr uint32_t k_volumetric_trace_bricks_binding = 15;
-
 /// volumetrics.slang gDepth gHistory and gFogAmbient
 constexpr uint32_t k_volumetric_depth_binding = 1;
 constexpr uint32_t k_volumetric_history_binding = 4;
@@ -118,9 +110,6 @@ VolumetricPass::VolumetricPass(const VulkanCore& core, vk::Format scene_format, 
 	build_pipeline(m_composite_pipeline, scene_format, extent, "compositeMain", "Volumetrics Composite");
 
 	m_scene_sets.create(core, shader->reflection, *layouts[k_volumetric_scene_set], "Volumetrics");
-	const bool instances_bound = std::ranges::any_of(shader->reflection.bindings, [](const ShaderBinding& binding) {
-		return binding.set == k_volumetric_storage_set && binding.binding == k_volumetric_instances_binding;
-	});
 
 	const auto& device = core.getDevice();
 	// Nearest since interpolated depth invents surfaces
@@ -143,25 +132,17 @@ VolumetricPass::VolumetricPass(const VulkanCore& core, vk::Format scene_format, 
 		setDebugName(core, *m_ambient.back(), std::format("Volumetrics Ambient[{}]", i));
 	}
 
+	m_voxel_buffers.create(core, VulkanRenderer::k_frames_in_flight, "Volumetrics");
 	DescriptorWriter writer;
 	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
 		auto storage_set = device.allocateDescriptorSets(vk::DescriptorSetAllocateInfo(pool, 1, &storage_layout));
 		m_storage_sets.push_back(std::move(storage_set[0]));
 		setDebugName(core, *m_storage_sets.back(), std::format("Volumetrics StorageSet[{}]", i));
-		const vk::DescriptorSet set = *m_storage_sets.back();
-		writer.buffer(set, k_volumetric_trace_volumes_binding, storage, trace->volumeBuffer(i));
-		writer.buffer(set, k_volumetric_trace_bounds_binding, storage, trace->boundsBuffer(i));
-		writer.buffer(set, k_volumetric_trace_grid_binding, storage, trace->gridBuffer(i));
-		if (instances_bound) {
-			writer.buffer(set, k_volumetric_instances_binding, storage, trace->volumeBuffer(i));
-		}
-		if (ShaderCompiler::isRayQueryAvailable()) {
-			const VoxelBlasCache* bricks = VulkanRenderer::instance->voxelBlasCache();
-			writer.buffer(set, k_volumetric_trace_brick_bases_binding, storage, trace->brickBaseBuffer(i));
-			writer.buffer(
-			    set, k_volumetric_trace_bricks_binding, storage, bricks != nullptr ? bricks->poolBuffer() : trace->brickBaseBuffer(i)
-			);
-		}
+		// Instances are the trace volumes since fog rays start from the trace scene
+		m_voxel_buffers.set(i, VoxelBufferTable::Field::instances, trace->volumeBuffer(i));
+		m_voxel_buffers.setTrace(i, i);
+		m_voxel_buffers.flush(i);
+		m_voxel_buffers.bind(writer, *m_storage_sets.back(), i);
 
 		const uint32_t previous = (i + VulkanRenderer::k_frames_in_flight - 1) % VulkanRenderer::k_frames_in_flight;
 		for (uint32_t parity = 0; parity < 2; ++parity) {
@@ -236,13 +217,14 @@ auto VolumetricPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Ima
 	// Frames in flight still sample the old targets
 	const Quality quality = resolveQuality();
 	if (quality.divisor != m_divisor) {
-		m_core->getDevice().waitIdle();
+		VulkanRenderer::instance->waitGpuIdle();
 		createTargets(*m_core, m_extent, quality.divisor);
 	}
 
 	// Safe since the fence of this slot was waited on
 	if (m_storage_bound.update(frame_index, frame->voxel_storage)) {
-		writeVoxelStorageDescriptors(m_core->getDevice(), *m_storage_sets[frame_index], *frame->voxel_storage);
+		m_voxel_buffers.setStorage(frame_index, *frame->voxel_storage);
+		m_voxel_buffers.flush(frame_index);
 	}
 
 	const PostProcessTarget& history_write = m_history[m_parity];

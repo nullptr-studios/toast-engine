@@ -873,6 +873,51 @@ void VulkanCore::createLogicalDeviceAndAllocator(std::span<const char* const> re
 			device_extensions.push_back(VK_EXT_MEMORY_BUDGET_EXTENSION_NAME);
 		}
 
+		if (std::ranges::any_of(available, [](const vk::ExtensionProperties& ext) {
+			    return std::string_view(ext.extensionName.data()) == VK_EXT_DEVICE_FAULT_EXTENSION_NAME;
+		    })) {
+			vk::PhysicalDeviceFeatures2 probe {};
+			vk::PhysicalDeviceFaultFeaturesEXT fault_probe {};
+			probe.pNext = &fault_probe;
+			(*m_physical_device).getFeatures2(&probe);
+			m_device_fault_supported = fault_probe.deviceFault == VK_TRUE;
+		}
+		if (m_device_fault_supported) {
+			device_extensions.push_back(VK_EXT_DEVICE_FAULT_EXTENSION_NAME);
+		}
+
+		// Lets the driver page device local memory out under VRAM pressure instead of failing allocations
+		const auto has_extension = [&available](std::string_view name) {
+			return std::ranges::any_of(available, [name](const vk::ExtensionProperties& ext) {
+				return std::string_view(ext.extensionName.data()) == name;
+			});
+		};
+		if (has_extension(VK_EXT_MEMORY_PRIORITY_EXTENSION_NAME) &&
+		    has_extension(VK_EXT_PAGEABLE_DEVICE_LOCAL_MEMORY_EXTENSION_NAME)) {
+			vk::PhysicalDeviceFeatures2 probe {};
+			vk::PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT pageable_probe {};
+			probe.pNext = &pageable_probe;
+			(*m_physical_device).getFeatures2(&probe);
+			m_pageable_memory_supported = pageable_probe.pageableDeviceLocalMemory == VK_TRUE;
+		}
+		if (m_pageable_memory_supported) {
+			// Required by pageable memory; without VMA's priority flag every allocation keeps the default 0.5
+			device_extensions.push_back(VK_EXT_MEMORY_PRIORITY_EXTENSION_NAME);
+			device_extensions.push_back(VK_EXT_PAGEABLE_DEVICE_LOCAL_MEMORY_EXTENSION_NAME);
+		}
+
+		// Lets a frame skip a G-buffer target no pass will read without a second pipeline
+		if (has_extension(VK_EXT_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_EXTENSION_NAME)) {
+			vk::PhysicalDeviceFeatures2 probe {};
+			vk::PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT unused_probe {};
+			probe.pNext = &unused_probe;
+			(*m_physical_device).getFeatures2(&probe);
+			m_unused_attachments_supported = unused_probe.dynamicRenderingUnusedAttachments == VK_TRUE;
+		}
+		if (m_unused_attachments_supported) {
+			device_extensions.push_back(VK_EXT_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_EXTENSION_NAME);
+		}
+
 		if (m_frame_boundary_supported) {
 			device_extensions.push_back(VK_EXT_FRAME_BOUNDARY_EXTENSION_NAME);
 			TOAST_INFO("Render", "VK_EXT_frame_boundary available; frame delimiters will be emitted for graphics debuggers");
@@ -1004,8 +1049,8 @@ void VulkanCore::createLogicalDeviceAndAllocator(std::span<const char* const> re
 		}
 	}
 
-	// Opt in since capturing statistics slows every pipeline compile
-	if (/*const char* stats = std::getenv("TOAST_PIPELINE_STATS"); stats != nullptr && stats[0] == '1'*/ true) {
+	// Opt in on validation builds, it slows every pipeline compile and logs per pipeline
+	if (const char* stats = std::getenv("TOAST_PIPELINE_STATS"); m_validation_enabled && stats != nullptr && stats[0] == '1') {
 		const auto available = m_physical_device.enumerateDeviceExtensionProperties();
 		const bool extension_present = std::ranges::any_of(available, [](const vk::ExtensionProperties& ext) {
 			return std::string_view(ext.extensionName.data()) == VK_KHR_PIPELINE_EXECUTABLE_PROPERTIES_EXTENSION_NAME;
@@ -1068,6 +1113,12 @@ void VulkanCore::createLogicalDeviceAndAllocator(std::span<const char* const> re
 	frame_boundary_features.frameBoundary = VK_TRUE;
 	vk::PhysicalDevicePipelineExecutablePropertiesFeaturesKHR pipeline_stats_features {};
 	pipeline_stats_features.pipelineExecutableInfo = VK_TRUE;
+	vk::PhysicalDeviceFaultFeaturesEXT fault_features {};
+	fault_features.deviceFault = VK_TRUE;
+	vk::PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT pageable_features {};
+	pageable_features.pageableDeviceLocalMemory = VK_TRUE;
+	vk::PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT unused_attachments_features {};
+	unused_attachments_features.dynamicRenderingUnusedAttachments = VK_TRUE;
 	vk::PhysicalDeviceVulkan12Features vulkan12_features {};
 	vk::PhysicalDeviceVulkan13Features vulkan13_features {};
 	vk::PhysicalDeviceVulkan11Features vulkan11_features {};
@@ -1105,6 +1156,18 @@ void VulkanCore::createLogicalDeviceAndAllocator(std::span<const char* const> re
 	if (m_pipeline_stats_enabled) {
 		*chain_tail = &pipeline_stats_features;
 		chain_tail = &pipeline_stats_features.pNext;
+	}
+	if (m_device_fault_supported) {
+		*chain_tail = &fault_features;
+		chain_tail = &fault_features.pNext;
+	}
+	if (m_pageable_memory_supported) {
+		*chain_tail = &pageable_features;
+		chain_tail = &pageable_features.pNext;
+	}
+	if (m_unused_attachments_supported) {
+		*chain_tail = &unused_attachments_features;
+		chain_tail = &unused_attachments_features.pNext;
 	}
 	if (m_ray_tracing_supported) {
 		*chain_tail = &acceleration_structure_features;
@@ -1430,6 +1493,59 @@ auto VulkanCore::checkInstanceExtensionSupport(std::string_view extension) -> bo
 	return std::ranges::any_of(available, [extension](const VkExtensionProperties& e) {
 		return extension == static_cast<const char*>(e.extensionName);
 	});
+}
+
+void VulkanCore::reportDeviceLost(std::string_view where) const noexcept {
+	static std::atomic_flag reported;
+	if (reported.test_and_set()) {
+		return;
+	}
+	TOAST_ERROR("Render", "Vulkan device lost at {}", where);
+	const auto get_fault_info = m_device.getDispatcher()->vkGetDeviceFaultInfoEXT;
+	if (!m_device_fault_supported || get_fault_info == nullptr) {
+		TOAST_WARN("Render", "No VK_EXT_device_fault on this device; tools/vk_scan.ps1 -Mode gpuav or crashdiag can find the cause");
+		return;
+	}
+
+	VkDeviceFaultCountsEXT counts {VK_STRUCTURE_TYPE_DEVICE_FAULT_COUNTS_EXT};
+	if (get_fault_info(*m_device, &counts, nullptr) != VK_SUCCESS) {
+		TOAST_WARN("Render", "vkGetDeviceFaultInfoEXT returned nothing for this loss");
+		return;
+	}
+	std::vector<VkDeviceFaultAddressInfoEXT> addresses(counts.addressInfoCount);
+	std::vector<VkDeviceFaultVendorInfoEXT> vendors(counts.vendorInfoCount);
+	VkDeviceFaultInfoEXT info {VK_STRUCTURE_TYPE_DEVICE_FAULT_INFO_EXT};
+	info.pAddressInfos = addresses.data();
+	info.pVendorInfos = vendors.data();
+	// The vendor binary is an opaque dump only the vendor's tools read
+	counts.vendorBinarySize = 0;
+	const VkResult result = get_fault_info(*m_device, &counts, &info);
+	if (result != VK_SUCCESS && result != VK_INCOMPLETE) {
+		TOAST_WARN("Render", "vkGetDeviceFaultInfoEXT failed: {}", vk::to_string(static_cast<vk::Result>(result)));
+		return;
+	}
+
+	std::string details;
+	for (uint32_t i = 0; i < counts.addressInfoCount; ++i) {
+		const auto& address = addresses[i];
+		// The faulting address is only known to within this power of two
+		const VkDeviceSize precision = std::max<VkDeviceSize>(address.addressPrecision, 1);
+		const VkDeviceSize base = address.reportedAddress & ~(precision - 1);
+		details += std::format(
+		    "{} at 0x{:x} (range 0x{:x}-0x{:x})\n",
+		    vk::to_string(static_cast<vk::DeviceFaultAddressTypeEXT>(address.addressType)),
+		    address.reportedAddress,
+		    base,
+		    base + precision
+		);
+	}
+	for (uint32_t i = 0; i < counts.vendorInfoCount; ++i) {
+		const auto& vendor = vendors[i];
+		details += std::format(
+		    "vendor: {} (code 0x{:x}, data 0x{:x})\n", vendor.description, vendor.vendorFaultCode, vendor.vendorFaultData
+		);
+	}
+	TOAST_MESSAGE(logging::Severity::error, "Render", std::format("Device fault: {}", info.description), details);
 }
 
 auto VulkanCore::checkValidationLayerSupport() -> bool {

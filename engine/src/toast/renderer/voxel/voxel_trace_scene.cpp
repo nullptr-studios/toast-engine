@@ -51,26 +51,16 @@ auto boxGeometry(vk::DeviceAddress aabb) -> vk::AccelerationStructureGeometryKHR
 VoxelTraceScene::VoxelTraceScene(const VulkanCore& core, uint32_t frames_in_flight) : m_core(&core) {
 	ZoneScoped;
 	m_frames.resize(frames_in_flight);
+	// VoxelBufferTable hands shaders their addresses
+	constexpr auto k_trace_usage = vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eShaderDeviceAddress;
 	for (uint32_t i = 0; i < frames_in_flight; ++i) {
 		FrameResources& frame = m_frames[i];
-		frame.volumes = mappedBuffer(
-		    core,
-		    sizeof(VoxelInstanceGpu) * k_max_volumes,
-		    vk::BufferUsageFlagBits::eStorageBuffer,
-		    std::format("VoxelTrace Volumes[{}]", i)
-		);
-		frame.bounds = mappedBuffer(
-		    core, sizeof(glm::vec4) * k_max_volumes, vk::BufferUsageFlagBits::eStorageBuffer, std::format("VoxelTrace Bounds[{}]", i)
-		);
-		frame.grid = mappedBuffer(
-		    core, sizeof(uint32_t) * k_grid_words, vk::BufferUsageFlagBits::eStorageBuffer, std::format("VoxelTrace Grid[{}]", i)
-		);
-		frame.brick_bases = mappedBuffer(
-		    core,
-		    sizeof(glm::uvec4) * k_max_volumes,
-		    vk::BufferUsageFlagBits::eStorageBuffer,
-		    std::format("VoxelTrace BrickBases[{}]", i)
-		);
+		frame.volumes =
+		    mappedBuffer(core, sizeof(VoxelInstanceGpu) * k_max_volumes, k_trace_usage, std::format("VoxelTrace Volumes[{}]", i));
+		frame.bounds = mappedBuffer(core, sizeof(glm::vec4) * k_max_volumes, k_trace_usage, std::format("VoxelTrace Bounds[{}]", i));
+		frame.grid = mappedBuffer(core, sizeof(uint32_t) * k_grid_words, k_trace_usage, std::format("VoxelTrace Grid[{}]", i));
+		frame.brick_bases =
+		    mappedBuffer(core, sizeof(glm::uvec4) * k_max_volumes, k_trace_usage, std::format("VoxelTrace BrickBases[{}]", i));
 		if (auto* words = mapped<uint32_t>(frame.grid)) {
 			std::fill_n(words, k_header_words, 0u);
 			frame.grid.getAllocation().flush(0, sizeof(uint32_t) * k_header_words);
@@ -139,12 +129,8 @@ void VoxelTraceScene::writeGrid(FrameResources& frame, glm::vec3 camera_position
 	}
 	frame.grid_signature = signature;
 
-	struct Span {
-		glm::ivec3 lo;
-		glm::ivec3 hi;
-	};
-
-	std::vector<Span> spans(m_volumes.size());
+	auto& spans = m_spans;
+	spans.resize(m_volumes.size());
 	std::vector<uint32_t>& far = m_far;
 	std::vector<uint32_t>& glass = m_glass;
 	far.clear();
@@ -169,10 +155,10 @@ void VoxelTraceScene::writeGrid(FrameResources& frame, glm::vec3 camera_position
 		}
 		if (!inside || cells > k_max_cells_per_volume || entries + cells > k_max_entries) {
 			far.push_back(static_cast<uint32_t>(i));
-			spans[i] = {.lo = glm::ivec3(0), .hi = glm::ivec3(-1)};
+			spans[i] = {glm::ivec3(0), glm::ivec3(-1)};
 			continue;
 		}
-		spans[i] = {.lo = lo, .hi = hi};
+		spans[i] = {lo, hi};
 		entries += cells;
 		for (int32_t z = lo.z; z <= hi.z; ++z) {
 			for (int32_t y = lo.y; y <= hi.y; ++y) {
@@ -192,16 +178,18 @@ void VoxelTraceScene::writeGrid(FrameResources& frame, glm::vec3 camera_position
 		m_cell_cursor[c] = running;
 		running += m_cell_counts[c];
 	}
+	m_entries.resize(running);
 	for (size_t i = 0; i < spans.size(); ++i) {
-		const Span& s = spans[i];
-		for (int32_t z = s.lo.z; z <= s.hi.z; ++z) {
-			for (int32_t y = s.lo.y; y <= s.hi.y; ++y) {
-				for (int32_t x = s.lo.x; x <= s.hi.x; ++x) {
-					words[entries_offset + m_cell_cursor[cell_index(x, y, z)]++] = static_cast<uint32_t>(i);
+		const auto& [lo, hi] = spans[i];
+		for (int32_t z = lo.z; z <= hi.z; ++z) {
+			for (int32_t y = lo.y; y <= hi.y; ++y) {
+				for (int32_t x = lo.x; x <= hi.x; ++x) {
+					m_entries[m_cell_cursor[cell_index(x, y, z)]++] = static_cast<uint32_t>(i);
 				}
 			}
 		}
 	}
+	std::memcpy(words + entries_offset, m_entries.data(), sizeof(uint32_t) * m_entries.size());
 
 	const uint32_t far_offset = entries_offset + running;
 	const auto glass_offset = static_cast<uint32_t>(far_offset + far.size());

@@ -8,12 +8,14 @@
 
 #include <SDL3/SDL.h>
 #include <cstddef>
+#include <cstdint>
 #include <span>
 #include <string>
+#include <string_view>
 
 namespace toast {
 
-/// Software drawn window shown during the first shader compile
+/// Software drawn window shown while shaders and pipelines compile, before the game window
 class StartupSplash {
 public:
 	StartupSplash() = default;
@@ -22,8 +24,9 @@ public:
 	StartupSplash(const StartupSplash&) = delete;
 	auto operator=(const StartupSplash&) -> StartupSplash& = delete;
 
-	/// Opens on the first call with something compiling
-	void update(size_t finished, size_t total, std::span<const std::string> compiling);
+	/// Opens once @p active has stayed non empty for a moment so warm caches never flash it
+	/// @param total 0 draws an indeterminate bar with @p finished as a count
+	void update(std::string_view title, size_t finished, size_t total, std::span<const std::string> active);
 
 	[[nodiscard]]
 	auto closeRequested() const -> bool {
@@ -31,10 +34,12 @@ public:
 	}
 
 private:
-	void draw(size_t finished, size_t total, std::span<const std::string> compiling) const;
+	void draw(std::string_view title, size_t finished, size_t total, std::span<const std::string> active) const;
 
 	SDL_Window* m_window = nullptr;
 	SDL_Renderer* m_renderer = nullptr;
+	/// SDL ticks when work was first seen, 0 before
+	uint64_t m_first_active = 0;
 	bool m_close_requested = false;
 	bool m_video_ref = false;
 };

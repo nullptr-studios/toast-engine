@@ -140,8 +140,8 @@ public:
 		return m_fragment_shading_rate_supported;
 	}
 
-	/// TOAST_PIPELINE_STATS=1 and VK_KHR_pipeline_executable_properties: every pipeline logs its driver statistics such as
-	/// registers
+	/// TOAST_PIPELINE_STATS=1 on a validation build with VK_KHR_pipeline_executable_properties: every pipeline logs its
+	/// driver statistics such as registers
 	[[nodiscard]]
 	auto isPipelineStatsEnabled() const noexcept -> bool {
 		return m_pipeline_stats_enabled;
@@ -197,6 +197,12 @@ public:
 	[[nodiscard]]
 	auto isMemoryBudgetSupported() const noexcept -> bool {
 		return m_memory_budget_supported;
+	}
+
+	/// VK_EXT_dynamic_rendering_unused_attachments, a null colour view then discards the writes of a pipeline declaring it
+	[[nodiscard]]
+	auto isUnusedAttachmentsSupported() const noexcept -> bool {
+		return m_unused_attachments_supported;
 	}
 
 	[[nodiscard]]
@@ -265,6 +271,9 @@ public:
 		return m_transfer_submit_mutex;
 	}
 
+	/// Logs what VK_EXT_device_fault knows about the loss, once per process
+	void reportDeviceLost(std::string_view where) const noexcept;
+
 	// TODO UI system should submit on the render thread
 	[[nodiscard]]
 	auto graphicsSubmitMutex() const noexcept -> std::mutex& {
@@ -329,6 +338,9 @@ private:
 
 	bool m_frame_boundary_supported = false;
 	bool m_memory_budget_supported = false;
+	bool m_device_fault_supported = false;
+	bool m_pageable_memory_supported = false;
+	bool m_unused_attachments_supported = false;
 
 	bool m_texture_sharing_supported = false;
 

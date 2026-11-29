@@ -8,11 +8,25 @@
 #include "toast/renderer/core/vulkan_common.hpp"
 
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
 
 namespace renderer {
+
+/// Pipelines built since startup and the debug names of those building now, from any thread
+struct PipelineBuildActivity {
+	uint64_t built = 0;
+	std::vector<std::string> building;
+};
+
+[[nodiscard]]
+auto pipelineBuildActivity() -> PipelineBuildActivity;
+
+/// The built count alone without the lock
+[[nodiscard]]
+auto pipelinesBuilt() noexcept -> uint64_t;
 
 class VulkanCore;
 

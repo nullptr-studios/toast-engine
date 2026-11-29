@@ -85,6 +85,7 @@
 #include <cassert>
 #include <cstdlib>
 #include <fstream>
+#include <future>
 #include <iostream>
 #include <new>
 #include <sstream>
@@ -106,6 +107,15 @@ void addDebrisPass(
 	    std::make_unique<renderer::DebrisPass>(core, renderer.getSceneColorFormat(), depth_format, extent, std::move(debris));
 	renderer.setDebrisPass(debris_pass.get());
 	renderer.addRenderPass(std::move(debris_pass));
+}
+
+/// Lists the pipelines the driver is compiling and pumps the splash window
+void updatePipelineSplash(StartupSplash& splash) {
+	const auto activity = renderer::pipelineBuildActivity();
+	splash.update("Compiling pipelines", static_cast<size_t>(activity.built), 0, activity.building);
+	if (splash.closeRequested()) {
+		event::send<event::ExitApplication>();
+	}
 }
 
 /// Everything up to the display space overlays which differ between the game window and the editor viewport
@@ -229,6 +239,11 @@ struct EnginePimpl {
 	ProfilerSections profiler_sections;
 	event::SetShowOthers show_others;
 	bool show_others_warned = false;
+
+	/// Up from the shader compile until the renderer drew a frame without building a pipeline
+	std::unique_ptr<StartupSplash> splash = nullptr;
+	uint64_t splash_built = 0;
+	std::chrono::steady_clock::time_point splash_last_build;
 };
 
 Engine::Engine() noexcept {
@@ -627,6 +642,11 @@ void Engine::tick() {
 	}
 	m->time.tick();
 
+	// Before the window polls so the splash sees its own close button
+	if (m->splash && m->renderer && m->window) {
+		revealGameWindow();
+	}
+
 	params::Registry::get().applyPending();
 
 	console::Model::applyQueued();
@@ -837,19 +857,16 @@ void Engine::createSDLWindow(const char* w_name) {
 	// Compile every stale shader up front
 	renderer::ShaderCompiler::setFullOptimization(true);
 	renderer::ShaderCompiler::setMaxParallelCompiles(std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 16));
-	{
-		StartupSplash splash;
-		renderer::ShaderCache::get().compileAllAtStartup([&splash](const renderer::ShaderCache::StartupProgress& progress) {
-			splash.update(progress.finished, progress.total, progress.compiling);
-		});
-		if (splash.closeRequested()) {
-			event::send<event::ExitApplication>();
-		}
+	// The game window stays hidden behind the splash until shaders and pipelines are done, see revealGameWindow
+	m->splash = std::make_unique<StartupSplash>();
+	renderer::ShaderCache::get().compileAllAtStartup([this](const renderer::ShaderCache::StartupProgress& progress) {
+		m->splash->update("Compiling shaders", progress.finished, progress.total, progress.compiling);
+	});
+	if (m->splash->closeRequested()) {
+		event::send<event::ExitApplication>();
 	}
-	SDL_ShowWindow(sdl_window);
-	SDL_RaiseWindow(sdl_window);
 
-	// Reads true only once the window is shown
+	// From the display while hidden, the white levels are read again when it shows
 	const SDLWindow::DisplayHdr display_hdr = SDLWindow::queryDisplayHdr(sdl_window);
 	const bool prefer_hdr = display_hdr.enabled && renderer::rendererParams().display_hdr;
 	TOAST_INFO(
@@ -872,8 +889,15 @@ void Engine::createSDLWindow(const char* w_name) {
 	m->renderer = std::make_unique<renderer::VulkanRenderer>(*m->vulkan_core, std::move(output_target));
 	m->renderer->setDisplayHdr(display_hdr.sdr_white, display_hdr.headroom);
 
+	// Off this thread so the splash keeps drawing while pipelines compile
+	auto scene_passes = std::async(std::launch::async, [&] {
+		return &addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
+	});
+	while (scene_passes.wait_for(std::chrono::milliseconds(30)) != std::future_status::ready) {
+		updatePipelineSplash(*m->splash);
+	}
 	[[maybe_unused]]
-	const auto& cluster_lighting_pass_ref = addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
+	const auto& cluster_lighting_pass_ref = *scene_passes.get();
 
 	// always_on_top world panels, after the tonemap and under the screen-space UI
 	m->renderer->addRenderPass(
@@ -901,6 +925,31 @@ void Engine::createSDLWindow(const char* w_name) {
 	renderer::registerRendererSettings(*m->renderer);
 
 	m->renderer->start();
+	m->splash_built = renderer::pipelinesBuilt();
+	m->splash_last_build = std::chrono::steady_clock::now();
+}
+
+void Engine::revealGameWindow() {
+	// Shown anyway once nothing built for this long, so a scene that never draws cannot keep the window hidden
+	constexpr auto k_quiet_reveal = std::chrono::seconds(10);
+	const auto now = std::chrono::steady_clock::now();
+	const auto activity = renderer::pipelineBuildActivity();
+	if (activity.built != m->splash_built || !activity.building.empty()) {
+		m->splash_built = activity.built;
+		m->splash_last_build = now;
+	}
+	const bool quiet = activity.building.empty() && now - m->splash_last_build > k_quiet_reveal;
+	if (!m->renderer->pipelinesSettled() && !quiet) {
+		updatePipelineSplash(*m->splash);
+		return;
+	}
+
+	m->splash.reset();
+	auto* sdl_window = static_cast<SDL_Window*>(m->window->nativeHandle());
+	SDL_ShowWindow(sdl_window);
+	SDL_RaiseWindow(sdl_window);
+	const SDLWindow::DisplayHdr display_hdr = SDLWindow::queryDisplayHdr(sdl_window);
+	m->renderer->setDisplayHdr(display_hdr.sdr_white, display_hdr.headroom);
 }
 
 void Engine::createAvaloniaWindow() {
@@ -915,7 +964,7 @@ void Engine::createAvaloniaWindow() {
 	{
 		StartupSplash splash;
 		renderer::ShaderCache::get().compileAllAtStartup([&splash](const renderer::ShaderCache::StartupProgress& progress) {
-			splash.update(progress.finished, progress.total, progress.compiling);
+			splash.update("Compiling shaders", progress.finished, progress.total, progress.compiling);
 		});
 		if (splash.closeRequested()) {
 			event::send<event::ExitApplication>();

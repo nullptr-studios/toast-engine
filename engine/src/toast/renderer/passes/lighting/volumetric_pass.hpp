@@ -13,6 +13,7 @@
 #include "toast/renderer/resources/scene_descriptor_set.hpp"
 #include "toast/renderer/shaders/shader_layout.hpp"
 #include "toast/renderer/shaders/vulkan_pipeline.hpp"
+#include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
 #include <array>
 #include <glm/glm.hpp>
@@ -85,6 +86,7 @@ private:
 
 	/// Per frame in flight
 	std::vector<vk::raii::DescriptorSet> m_storage_sets;
+	VoxelBufferTable m_voxel_buffers;
 	/// volumetrics.slang gFogAmbient per frame in flight
 	std::vector<vma::raii::Buffer> m_ambient;
 	DescriptorCache<std::shared_ptr<const VoxelGpuStorage>> m_storage_bound;

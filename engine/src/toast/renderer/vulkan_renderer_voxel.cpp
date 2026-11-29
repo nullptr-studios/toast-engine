@@ -56,13 +56,6 @@ auto voxelFragmentRenderId(physics::ShapeID shape) -> uint64_t {
 }
 
 [[nodiscard]]
-auto packedGlassBricks(const voxel::gpu::PackedScene& scene) -> std::vector<std::vector<uint32_t>> {
-	std::vector<std::vector<uint32_t>> out(scene.records.size());
-	for (uint32_t record = 0; record < scene.records.size(); ++record) {
-		out[record] = voxel::gpu::glassBricks(scene, record);
-	}
-	return out;
-}
 
 /// What the debris pass collides against for one drawn volume, it culls by the box of the volume
 [[nodiscard]]
@@ -113,11 +106,11 @@ auto hashBricks(const VoxelBrickList& list) -> uint64_t {
 	return hash;
 }
 
-/// Records no delta touched share the list of @p previous
+/// Records no delta touched keep their list from @p previous, dead records get none
 [[nodiscard]]
 auto packedBrickLists(
-    const voxel::gpu::PackedScene& scene, const std::vector<std::vector<uint32_t>>& glass, const VoxelGpuStorage& storage,
-    const VoxelGpuStorage* previous, std::span<const VolumeDelta> deltas
+    const voxel::gpu::PackedScene& scene, const VoxelGpuStorage& storage, const VoxelGpuStorage* previous,
+    std::span<const VolumeDelta> deltas
 ) -> std::vector<std::shared_ptr<const VoxelBrickList>> {
 	std::unordered_set<uint64_t> dirty;
 	for (const VolumeDelta& delta : deltas) {
@@ -128,32 +121,33 @@ auto packedBrickLists(
 
 	std::vector<std::shared_ptr<const VoxelBrickList>> out(scene.records.size());
 	for (uint32_t r = 0; r < scene.records.size(); ++r) {
+		const uint64_t rid = storage.nodeRid(r);
+		if (rid == 0) {
+			continue;
+		}
 		const voxel::gpu::VolumeRecord& record = scene.records[r];
 		const glm::uvec3 dims(record.brick_dims_x, record.brick_dims_y, record.brick_dims_z);
-		const auto glass_coords = glass[r] | std::views::transform([&](uint32_t index) { return brickCoord(record, index); });
 
-		const uint64_t rid = storage.nodeRid(r);
-		const auto kept = previous != nullptr && rid != 0 && !dirty.contains(rid) ? previous->recordIndexOf(rid) : std::nullopt;
-		const VoxelBrickList* old = kept.has_value() ? previous->brickList(*kept).get() : nullptr;
-		if (old != nullptr && old->dims != dims) {
-			old = nullptr;
-		}
-		if (old != nullptr && std::ranges::equal(old->glass, glass_coords)) {
-			out[r] = previous->brickList(*kept);
-			continue;
+		// The same record index, a palette change appends a new record for the same rid
+		if (previous != nullptr && !dirty.contains(rid) && previous->recordIndexOf(rid) == r) {
+			const auto& old = previous->brickList(r);
+			if (old != nullptr && old->dims == dims) {
+				out[r] = old;
+				continue;
+			}
 		}
 
 		auto list = std::make_shared<VoxelBrickList>();
 		list->dims = dims;
-		list->glass.assign(glass_coords.begin(), glass_coords.end());
-		if (old != nullptr) {
-			list->occupied = old->occupied;
-		} else {
-			const uint32_t count = record.brick_dims_x * record.brick_dims_y * record.brick_dims_z;
-			for (uint32_t i = 0; i < count; ++i) {
-				if (voxel::BrickEntry {scene.grids[record.grid_offset + i]}.tag() != voxel::BrickTag::empty) {
-					list->occupied.push_back(brickCoord(record, i));
-				}
+		list->glass_indices = voxel::gpu::glassBricks(scene, r);
+		list->glass.reserve(list->glass_indices.size());
+		for (const uint32_t index : list->glass_indices) {
+			list->glass.push_back(brickCoord(record, index));
+		}
+		const uint32_t count = record.brick_dims_x * record.brick_dims_y * record.brick_dims_z;
+		for (uint32_t i = 0; i < count; ++i) {
+			if (voxel::BrickEntry {scene.grids[record.grid_offset + i]}.tag() != voxel::BrickTag::empty) {
+				list->occupied.push_back(brickCoord(record, i));
 			}
 		}
 		list->hash = hashBricks(*list);
@@ -425,17 +419,22 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			scene_volumes.reserve(gathered.size());
 			node_rids.reserve(gathered.size());
 			brick_dims.reserve(gathered.size());
-			debug.node_names.reserve(gathered.size());
 			for (const Gathered& entry : gathered) {
 				scene_volumes.push_back({.volume = entry.volume, .palette = entry.palette});
 				node_rids.push_back(entry.id);
 				brick_dims.push_back(entry.volume->brickDims());
-				std::string name {entry.debug_name};
-				name += entry.debug_suffix;
-				if (entry.fragment_slot != ~0u) {
-					name += std::to_string(entry.fragment_slot);
+			}
+			// Only the voxel debug view reads names, and it always takes the full pack
+			if (keep_mirror) {
+				debug.node_names.reserve(gathered.size());
+				for (const Gathered& entry : gathered) {
+					std::string name {entry.debug_name};
+					name += entry.debug_suffix;
+					if (entry.fragment_slot != ~0u) {
+						name += std::to_string(entry.fragment_slot);
+					}
+					debug.node_names.push_back(std::move(name));
 				}
-				debug.node_names.push_back(std::move(name));
 			}
 
 			const auto pack_start = std::chrono::steady_clock::now();
@@ -464,17 +463,6 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				debug.packed_slots = patch.pool_slots;
 				debug.packed_palettes = patch.palette_words / voxel::gpu::k_palette_words;
 
-				// Debug rows follow records and a dead record keeps an empty name
-				std::unordered_map<uint64_t, std::string> names;
-				for (size_t i = 0; i < node_rids.size(); ++i) {
-					names.emplace(node_rids[i], std::move(debug.node_names[i]));
-				}
-				debug.node_names.assign(patched->record_rids.size(), std::string {});
-				for (size_t i = 0; i < patched->record_rids.size(); ++i) {
-					if (const auto name = names.find(patched->record_rids[i]); name != names.end()) {
-						debug.node_names[i] = std::move(name->second);
-					}
-				}
 				debug.bricks = previous.bricks;
 				debug.bricks.resize(patched->record_rids.size());
 				for (size_t i = 0; i < debug.bricks.size() && i < patch.tags.size(); ++i) {
@@ -495,9 +483,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				auto storage = std::make_shared<VoxelGpuStorage>(
 				    std::move(patched->record_rids), std::move(patched->record_dims), *m_voxel_storage, *patch_sequence
 				);
-				auto glass = packedGlassBricks(m_voxel_patcher.scene());
-				storage->setBrickLists(packedBrickLists(m_voxel_patcher.scene(), glass, *storage, m_voxel_storage.get(), deltas));
-				storage->setGlassBricks(std::move(glass));
+				storage->setBrickLists(packedBrickLists(m_voxel_patcher.scene(), *storage, m_voxel_storage.get(), deltas));
 				storage->setDebugInfo(std::move(debug));
 				storage->setChangeHistory(m_voxel_change_tracker.packed(storage->generation()));
 				m_voxel_storage = std::move(storage);
@@ -547,9 +533,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				m_voxel_patcher.adopt(packed->scene, debug.packed_slots, node_rids);
 
 				auto storage = std::make_shared<VoxelGpuStorage>(std::move(node_rids), std::move(brick_dims));
-				auto glass = packedGlassBricks(packed->scene);
-				storage->setBrickLists(packedBrickLists(packed->scene, glass, *storage, nullptr, {}));
-				storage->setGlassBricks(std::move(glass));
+				storage->setBrickLists(packedBrickLists(packed->scene, *storage, nullptr, {}));
 				storage->setDebugInfo(std::move(debug));
 				storage->setChangeHistory(m_voxel_change_tracker.packed(storage->generation()));
 				queueResourceUpload(std::make_unique<VoxelSceneUpload>(storage, std::move(packed)));
@@ -564,8 +548,6 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 
 	frame.voxel_storage = m_voxel_storage;
 	if (!m_voxel_storage) {
-		m_voxel_previous_models.clear();
-		m_voxel_drawn_models.clear();
 		m_voxel_proxy_math.clear();
 		m_voxel_collision_storage = nullptr;
 		m_voxel_collision_count = 0;
@@ -577,6 +559,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 	// Existing keys are rewritten in place so a steady scene allocates nothing here
 	const uint64_t proxy_frame = ++m_voxel_proxy_frame;
 	frame.voxel_instances.reserve(gathered.size());
+	const uint64_t storage_generation = m_voxel_storage->generation();
 	m_voxel_collision_volumes.clear();
 	bool collision_changed = m_voxel_collision_storage != m_voxel_storage.get();
 
@@ -606,39 +589,59 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		if (entry.data_only) {
 			continue;
 		}
-		const std::optional<uint32_t> record = m_voxel_storage->recordIndexOf(node_rid);
-		if (!record.has_value()) {
-			continue;
-		}
-
-		const glm::uvec3 dims = m_voxel_storage->recordBrickDims(*record);
-		const glm::mat4& model = entry.model;
+		// Record and dims are looked up again only when the storage changed
 		auto [math_it, inserted] = m_voxel_proxy_math.try_emplace(node_rid);
 		VoxelProxyMath& math = math_it->second;
-		if (inserted || math.model != model || math.dims != dims || math.record != *record) {
+		bool geometry_changed = inserted;
+		if (inserted || math.storage_generation != storage_generation) {
+			const std::optional<uint32_t> record = m_voxel_storage->recordIndexOf(node_rid);
+			if (!record.has_value()) {
+				if (inserted) {
+					m_voxel_proxy_math.erase(math_it);
+				} else {
+					math.storage_generation = 0;
+				}
+				continue;
+			}
+			const glm::uvec3 dims = m_voxel_storage->recordBrickDims(*record);
+			geometry_changed = geometry_changed || math.dims != dims || math.record != *record;
+			math.dims = dims;
+			math.record = *record;
+			math.storage_generation = storage_generation;
+		}
+		const glm::uvec3 dims = math.dims;
+		const uint32_t record = math.record;
+		const glm::mat4& model = entry.model;
+		if (geometry_changed || math.model != model) {
 			math.model = model;
 			math.inverse = glm::inverse(model);
 			math.sphere = voxel::worldBoundingSphere(model, dims);
-			math.dims = dims;
-			math.record = *record;
 			math.mirrored = glm::determinant(model) < 0.0f;
-			math.collision = collisionVolume(model, math.inverse, math.sphere, dims, *record);
+			math.collision = collisionVolume(model, math.inverse, math.sphere, dims, record);
 			collision_changed = true;
 		}
 		math.frame = proxy_frame;
 		m_voxel_collision_volumes.push_back(math.collision);
 
-		const auto previous = m_voxel_previous_models.find(node_rid);
-		const bool has_previous = previous != m_voxel_previous_models.end();
+		// The model drawn in a frame that was committed since becomes the previous one, a probe capture commits nothing
+		if (inserted) {
+			math.has_previous = false;
+		} else if (math.drawn_epoch < m_voxel_motion_epoch) {
+			math.has_previous = math.drawn_epoch + 1 == m_voxel_motion_epoch;
+			math.previous_model = math.drawn_model;
+		}
+		math.drawn_model = model;
+		math.drawn_epoch = m_voxel_motion_epoch;
+		const bool has_previous = math.has_previous;
 
 		frame.voxel_instances.push_back(
 		    VoxelVolumeProxy {
 		      .model = model,
 		      .inverse_model = math.inverse,
-		      .previous_model = has_previous ? previous->second.model : model,
+		      .previous_model = has_previous ? math.previous_model : model,
 		      .node_rid = node_rid,
 		      .brick_dims = dims,
-		      .record_index = *record,
+		      .record_index = record,
 		      .bounds_center = glm::vec3(math.sphere),
 		      .bounds_radius = math.sphere.w,
 		      .has_previous = has_previous,
@@ -646,14 +649,10 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		      .outlined = entry.piece_outlined || isOutlined(entry.outline_id != 0 ? entry.outline_id : node_rid),
 		    }
 		);
-		m_voxel_drawn_models.insert_or_assign(node_rid, VoxelDrawnModel {.model = model, .frame = proxy_frame});
 	}
 
 	// Only sweeps when something left since a full walk costs as much as the frame saved
 	const size_t drawn = frame.voxel_instances.size();
-	if (m_voxel_drawn_models.size() > drawn) {
-		std::erase_if(m_voxel_drawn_models, [&](const auto& item) { return item.second.frame != proxy_frame; });
-	}
 	if (m_voxel_proxy_math.size() > drawn) {
 		std::erase_if(m_voxel_proxy_math, [&](const auto& item) { return item.second.frame != proxy_frame; });
 	}
