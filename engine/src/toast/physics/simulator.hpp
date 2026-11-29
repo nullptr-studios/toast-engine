@@ -88,6 +88,8 @@ public:
 	void tick();
 	void integrate(float dt);
 
+	void drawDebugVisuals() const;
+
 	[[nodiscard]]
 	auto createBody(const BodyDescriptor& descriptor) -> BodyID;
 	void destroyBody(BodyID body);
@@ -573,6 +575,7 @@ private:
 	void syncJointNodes();
 	void checkJointAnchors();
 	void breakOverloadedJoints(float dt);
+	void syncLevitationExclusions();
 	void breakJoint(JointID joint, JointBreakReason reason);
 	void publishJoints();
 	[[nodiscard]]
