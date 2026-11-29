@@ -98,7 +98,7 @@ private:
 	std::array<std::string, k_layer_count> m_layer_paths;
 	std::atomic<uint64_t> m_passes_started {0};
 	std::atomic<uint64_t> m_passes_finished {0};
-	std::atomic<std::thread::id> m_apply_thread {};
+	std::atomic<std::thread::id> m_apply_thread;
 };
 
 }

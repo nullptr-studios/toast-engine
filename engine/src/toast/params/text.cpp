@@ -140,7 +140,12 @@ auto parseScalar(std::string_view raw, Type type, std::span<const std::string_vi
 		case Type::vec3:
 		case Type::vec4:
 		case Type::quat: {
-			const size_t count = type == Type::vec2 ? 2 : (type == Type::vec3 ? 3 : 4);
+			size_t count = 4;
+			if (type == Type::vec2) {
+				count = 2;
+			} else if (type == Type::vec3) {
+				count = 3;
+			}
 			auto c = parseComponents(token, count);
 			if (!c) {
 				return std::unexpected(c.error());
@@ -165,7 +170,7 @@ auto parseScalar(std::string_view raw, Type type, std::span<const std::string_vi
 			}
 		}
 		case Type::asset:
-			if (!token.empty() && (token.find("://") == std::string_view::npos || token.find(' ') != std::string_view::npos)) {
+			if (!token.empty() && (!token.contains("://") || token.contains(' '))) {
 				return std::unexpected(std::format("expected a URI like asset://name, got '{}'", token));
 			}
 			return Scalar {AssetRef {std::string {token}}};

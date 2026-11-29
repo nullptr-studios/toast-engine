@@ -57,7 +57,7 @@ public:
 	[[nodiscard]]
 	auto complete(std::string_view line, size_t cursor) const -> Completion;
 
-	auto execute(std::string_view line) -> Result;
+	auto execute(std::string_view raw) -> Result;
 
 	void setNodeRoot(std::function<Box<Node>()> root);
 
@@ -76,6 +76,7 @@ private:
 
 	auto pin(std::string_view spec) -> Result;
 	auto hide(std::string_view spec) -> Result;
+	[[nodiscard]]
 	auto completeHide(std::string_view line, size_t cursor, size_t base) const -> Completion;
 	[[nodiscard]]
 	auto describe(const Pin& pin) const -> std::pair<std::string, std::string>;

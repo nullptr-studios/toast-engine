@@ -11,6 +11,7 @@
 #include <toast/scripting/script_dispatch.hpp>
 #include <toast/scripting/script_runtime.hpp>
 #include <toast/scripting/scripting_params.hpp>
+#include <utility>
 
 namespace toast {
 
@@ -440,7 +441,7 @@ void TickScheduler::runLifecycle(Node& root, TickFunctionList stage) const {
 		};
 		count(root);
 	}
-	if (scripted < static_cast<size_t>(scripting::scriptingParams().parallel_lifecycle) || interpreters.size() < 2) {
+	if (std::cmp_less(scripted, scripting::scriptingParams().parallel_lifecycle) || interpreters.size() < 2) {
 		one_node_at_a_time();
 		return;
 	}

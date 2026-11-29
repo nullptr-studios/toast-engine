@@ -951,7 +951,11 @@ auto executeNode(const NodeRoot& root_of, std::string_view arguments) -> Result 
 		std::ranges::sort(close, [](const auto& a, const auto& b) { return a.first > b.first; });
 		std::string message = std::format("{} ({}) has no variable or function '{}'", path, typeName(node), member_name);
 		for (size_t i = 0; i < close.size() && i < 3; ++i) {
-			message += i == 0 ? ", did you mean " : (i + 1 == close.size() || i == 2 ? " or " : ", ");
+			if (i == 0) {
+				message += ", did you mean ";
+			} else {
+				message += i + 1 == close.size() || i == 2 ? " or " : ", ";
+			}
 			message += close[i].second;
 		}
 		message += close.empty() ? "" : "?";
@@ -1046,7 +1050,7 @@ auto executeNode(const NodeRoot& root_of, std::string_view arguments) -> Result 
 				}
 				text = std::move(*worked_out);
 			}
-			if (member->variable->kind == scripting::LuaVarKind::asset_ref && text.find("://") != std::string::npos) {
+			if (member->variable->kind == scripting::LuaVarKind::asset_ref && text.contains("://")) {
 				const auto uid = assetByPath(text, member->variable->ref_type);
 				if (!uid) {
 					return {false, std::format("{}: {}", label, uid.error())};
@@ -1281,7 +1285,7 @@ auto completeNode(const NodeRoot& root_of, std::string_view line, size_t cursor,
 		if (!found_member) {
 			return completion;
 		}
-		const auto member = &*found_member;
+		auto* const member = &*found_member;
 
 		completion.hint = member->detail;
 		if (member->kind == MemberKind::lua_variable) {

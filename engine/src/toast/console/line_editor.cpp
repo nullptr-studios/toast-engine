@@ -48,7 +48,14 @@ void LineEditor::insert(uint32_t codepoint) {
 void LineEditor::insert(std::string_view utf8) {
 	for (size_t i = 0; i < utf8.size();) {
 		const auto lead = static_cast<unsigned char>(utf8[i]);
-		const size_t length = lead < 0x80U ? 1 : (lead >= 0xF0U ? 4 : (lead >= 0xE0U ? 3 : (lead >= 0xC0U ? 2 : 1)));
+		size_t length = 1;
+		if (lead >= 0xF0U) {
+			length = 4;
+		} else if (lead >= 0xE0U) {
+			length = 3;
+		} else if (lead >= 0xC0U) {
+			length = 2;
+		}
 		if (lead < 0x80U) {
 			insert(static_cast<uint32_t>(lead));
 		} else if (lead >= 0xC0U && i + length <= utf8.size()) {

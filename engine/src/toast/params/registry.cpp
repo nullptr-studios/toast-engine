@@ -1,5 +1,6 @@
 #include "registry.hpp"
 
+#include <ranges>
 #include <toast/log.hpp>
 
 namespace toast::params {
@@ -71,9 +72,9 @@ void Registry::requestClear(std::string path, Layer layer) {
 
 auto Registry::pendingValue(std::string_view path) const -> std::optional<Value> {
 	const std::lock_guard lock(m_mutex);
-	for (auto it = m_pending.rbegin(); it != m_pending.rend(); ++it) {
-		if (it->path == path) {
-			return it->value;
+	for (const auto& entry : std::views::reverse(m_pending)) {
+		if (entry.path == path) {
+			return entry.value;
 		}
 	}
 	return std::nullopt;

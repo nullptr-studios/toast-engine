@@ -183,11 +183,10 @@ auto migrateProjectToast(const std::filesystem::path& toast_file, const std::fil
 	Document kept = Document::object();
 	std::map<std::string, Document> groups;
 	for (const auto& [key, value] : parsed->items()) {
-		if (key == "name" || key == "version") {
-			kept[key] = value;
-		} else if (key == "databases" || key == "max_tick_rate") {
+		const bool top_level = key == "name" || key == "version";
+		if (!top_level && (key == "databases" || key == "max_tick_rate")) {
 			groups.try_emplace("project", Document::object()).first->second[key] = value;
-		} else if (value.is_object()) {
+		} else if (!top_level && value.is_object()) {
 			groups[key] = value;
 		} else {
 			kept[key] = value;

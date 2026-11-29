@@ -153,7 +153,7 @@ auto parseLayerKey(std::string_view key) -> std::optional<LayerKey> {
 		if (c < '0' || c > '9') {
 			return std::nullopt;
 		}
-		index = index * 10 + static_cast<size_t>(c - '0');
+		index = (index * 10) + static_cast<size_t>(c - '0');
 	}
 	const std::string_view field = key.substr(dot + 1);
 	if (field == "name") {

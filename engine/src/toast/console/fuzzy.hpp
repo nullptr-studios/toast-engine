@@ -43,7 +43,11 @@ inline auto fuzzyScore(std::string_view pattern, std::string_view text) -> std::
 
 		score += 10;
 		if (first) {
-			score += position == 0 ? 40 : (word_start(position) ? 20 : 0);
+			if (position == 0) {
+				score += 40;
+			} else if (word_start(position)) {
+				score += 20;
+			}
 			score -= static_cast<int>(std::min<size_t>(position, 10));
 		} else if (position == last + 1) {
 			score += 15;

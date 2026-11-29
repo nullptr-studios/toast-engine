@@ -66,7 +66,7 @@ auto part(std::string_view token, std::string_view current, bool whole) -> Resul
 	if (!token.starts_with('~')) {
 		return std::string {token};
 	}
-	if (token.size() < 2 || std::string_view {"+-*/"}.find(token[1]) == std::string_view::npos) {
+	if (token.size() < 2 || !std::string_view {"+-*/"}.contains(token[1])) {
 		return std::unexpected(std::format("'{}': after ~ comes +, -, * or /", token));
 	}
 	const char op = token[1];

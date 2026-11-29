@@ -88,7 +88,7 @@ protected:
 
 	/// Declares a plain field of the derived group as a parameter; see toast::params::declare
 	template<typename T>
-	static auto param(T* self, Id id, std::type_identity_t<T> default_value, Meta<std::type_identity_t<T>> meta = {}) -> T {
+	static auto param(T* self, Id id, std::type_identity_t<T> default_value, const Meta<std::type_identity_t<T>>& meta = {}) -> T {
 		return declare(self, id, std::move(default_value), meta);
 	}
 

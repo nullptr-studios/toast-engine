@@ -273,7 +273,7 @@ class Param final : public ParamBase {
 public:
 	using Element = typename Traits<T>::Element;
 
-	Param(T* target, Id id, T default_value, Meta<T> meta = {})
+	Param(T* target, Id id, T default_value, const Meta<T>& meta = {})
 	    : ParamBase(
 	          Info {
 	            id, meta.name, meta.description, meta.kind, meta.options, meta.requires_restart, meta.asset_type, meta.unit, target
@@ -378,7 +378,7 @@ TOAST_API auto paramAt(const void* anchor) -> ParamBase*;
 /// Registers `*self` (a plain field of a Group) as a parameter and returns its default so it can
 /// initialise the field: `float gravity = param(&gravity, "world.gravity", -9.8f, {...});`
 template<typename T>
-auto declare(T* self, Id id, std::type_identity_t<T> default_value, Meta<std::type_identity_t<T>> meta = {}) -> T {
+auto declare(T* self, Id id, std::type_identity_t<T> default_value, const Meta<std::type_identity_t<T>>& meta = {}) -> T {
 	T initial = default_value;
 	detail::adopt(self, std::make_unique<Param<T>>(self, id, std::move(default_value), meta));
 	return initial;

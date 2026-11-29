@@ -84,7 +84,9 @@ auto closeMatches(std::string_view typed) -> std::vector<std::string> {
 auto joinWithOr(const std::vector<std::string>& items) -> std::string {
 	std::string out;
 	for (size_t i = 0; i < items.size(); ++i) {
-		out += i == 0 ? "" : (i + 1 == items.size() ? " or " : ", ");
+		if (i > 0) {
+			out += i + 1 == items.size() ? " or " : ", ";
+		}
 		out += items[i];
 	}
 	return out;
@@ -300,7 +302,7 @@ auto Model::execute(std::string_view raw) -> Result {
 		std::string message = std::format("no parameter '{}'", path);
 		if (const auto close = closeMatches(path); !close.empty()) {
 			message += std::format(", did you mean {}?", joinWithOr(close));
-		} else if (path.find('.') == std::string_view::npos) {
+		} else if (!path.contains('.')) {
 			message = std::format("no group '{}'", path);
 		}
 		return {false, std::move(message)};
@@ -407,7 +409,7 @@ auto Model::pin(std::string_view spec) -> Result {
 		m_pins.push_back({std::string {spec}, true});
 		return {true, std::format("showing {}", spec)};
 	}
-	const Result described = describeNode(m_node_root, spec);
+	Result described = describeNode(m_node_root, spec);
 	if (!described.ok) {
 		return described;
 	}

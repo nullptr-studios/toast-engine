@@ -347,7 +347,7 @@ void Engine::init() {
 				}
 			}
 		}
-		const auto config_dir = assets::AssetManager::configRoot();
+		const auto& config_dir = assets::AssetManager::configRoot();
 		const auto config_pak = proj_root / "configs.pak";
 		const bool packaged = std::filesystem::is_regular_file(config_pak);
 

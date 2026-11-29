@@ -27,8 +27,9 @@ struct Id {
 	uint64_t hash;
 
 	template<size_t N>
+	// NOLINTNEXTLINE(google-explicit-constructor, modernize-avoid-c-arrays)
 	consteval Id(const char (&literal)[N]) : text(literal, N - 1),
-	                                         hash(fnv1a(text)) { }    // NOLINT(google-explicit-constructor)
+	                                         hash(fnv1a(text)) { }
 };
 
 }
