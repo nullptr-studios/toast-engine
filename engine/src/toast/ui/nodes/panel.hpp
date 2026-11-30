@@ -7,7 +7,9 @@
  */
 
 #pragma once
+#include <glm/vec2.hpp>
 #include <memory>
+#include <string>
 #include <toast/ui/assets.hpp>
 #include <toast/world/node.hpp>
 
@@ -45,6 +47,9 @@ public:
 	}
 
 	void reloadDocument();
+
+	[[nodiscard]]
+	auto elementClientSize(const std::string& id) -> glm::vec2;
 
 private:
 	void onReflectedFieldChanged(std::string_view field_name) override;
