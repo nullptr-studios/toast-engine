@@ -1,10 +1,5 @@
 #include "brush_composer.hpp"
 
-#include "../scripting/lua_state.hpp"
-
-#include <condition_variable>
-#include <mutex>
-#include <thread>
 #include <toast/assets/prefab.hpp>
 #include <toast/reflect/reflect.hpp>
 #include <toast/voxel/assets/voxel_model.hpp>
@@ -56,12 +51,9 @@ protected:
 struct Entry {
 	uint64_t generation = 0;
 	std::unique_ptr<assets::VoxelModel> model;
-	bool building = false; /// A thread is composing this brush right now
-	std::thread::id builder;
 };
 
-std::mutex g_mutex;
-std::condition_variable g_built;
+std::recursive_mutex g_mutex;
 std::unordered_map<const assets::Prefab*, Entry> g_cache;
 std::vector<std::unique_ptr<assets::VoxelModel>> g_retired;
 std::atomic<uint64_t> g_generation {1};
@@ -91,9 +83,23 @@ auto composeBrushTree(toast::ProceduralVoxel& brush) -> std::unique_ptr<assets::
 	return model->solidVoxelCount() > 0 ? std::move(model) : nullptr;
 }
 
-namespace {
+auto brushModel(const assets::Prefab& prefab, toast::UID uid) -> const assets::VoxelModel* {
+	if (!isBrushPrefab(prefab)) {
+		return nullptr;
+	}
 
-auto composeBrush(const assets::Prefab& prefab, toast::UID uid) -> std::unique_ptr<assets::VoxelModel> {
+	std::scoped_lock lock(g_mutex);
+	Entry& entry = g_cache[&prefab];
+	const uint64_t now = g_generation.load();
+	if (entry.generation == now) {
+		return entry.model.get();
+	}
+	// a brush that uses itself finds nothing
+	entry.generation = now;
+	if (entry.model != nullptr) {
+		g_retired.push_back(std::move(entry.model));
+	}
+
 	try {
 		BrushOwner owner;
 		const assets::Handle<assets::Prefab> handle(const_cast<assets::Prefab*>(&prefab), uid, "");
@@ -104,57 +110,9 @@ auto composeBrush(const assets::Prefab& prefab, toast::UID uid) -> std::unique_p
 		}
 		enableTree(*root);
 		if (auto* shape = reflect_cast<toast::ProceduralVoxel>(&*root)) {
-			return composeBrushTree(*shape);
+			entry.model = composeBrushTree(*shape);
 		}
 	} catch (const std::exception& err) { TOAST_ERROR("VoxelBrush", "Could not compose brush {}: {}", uid.data(), err.what()); }
-	return nullptr;
-}
-
-}
-
-auto brushModel(const assets::Prefab& prefab, toast::UID uid) -> const assets::VoxelModel* {
-	if (!isBrushPrefab(prefab)) {
-		return nullptr;
-	}
-
-	std::unique_lock lock(g_mutex);
-	Entry& entry = g_cache[&prefab];
-	while (true) {
-		if (entry.building) {
-			if (entry.builder == std::this_thread::get_id()) {
-				return nullptr;
-			}
-			// The builder may be waiting for the interpreter this thread owns
-			if (scripting::LuaState::exists() && scripting::LuaState::ownsAnyState()) {
-				TOAST_WARN(
-				    "VoxelBrush", "Brush {} is being composed by another thread, a script that needs it now gets nothing", uid.data()
-				);
-				return nullptr;
-			}
-			g_built.wait(lock, [&entry] { return !entry.building; });
-			continue;
-		}
-		if (entry.generation == g_generation.load()) {
-			return entry.model.get();
-		}
-		break;
-	}
-
-	entry.generation = g_generation.load();
-	if (entry.model != nullptr) {
-		g_retired.push_back(std::move(entry.model));
-	}
-	entry.building = true;
-	entry.builder = std::this_thread::get_id();
-	lock.unlock();
-
-	std::unique_ptr<assets::VoxelModel> composed = composeBrush(prefab, uid);
-
-	lock.lock();
-	entry.model = std::move(composed);
-	entry.building = false;
-	entry.builder = {};
-	g_built.notify_all();
 	return entry.model.get();
 }
 
