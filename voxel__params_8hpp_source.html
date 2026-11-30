@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('voxel__params_
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keyword">using </span>Kind = toast::params::Kind;</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  int32_t runtime_bricks = <a class="code hl_function" href="classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65">param</a>(</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>      &amp;runtime_bricks, <span class="stringliteral">&quot;pools.runtime_bricks&quot;</span>, 1 &lt;&lt; 20,</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>      &amp;runtime_bricks, <span class="stringliteral">&quot;pools.runtime_bricks&quot;</span>, 1 &lt;&lt; 24,</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>      {.name = <span class="stringliteral">&quot;Runtime bricks&quot;</span>,</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>       .min = 1 &lt;&lt; 12,</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>       .max = 1 &lt;&lt; 24,</div>
@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('voxel__params_
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>       .requires_restart = <span class="keyword">true</span>}</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  );</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  int32_t procedural_bricks = <a class="code hl_function" href="classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65">param</a>(</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>      &amp;procedural_bricks, <span class="stringliteral">&quot;pools.procedural_bricks&quot;</span>, 1 &lt;&lt; 18,</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>      &amp;procedural_bricks, <span class="stringliteral">&quot;pools.procedural_bricks&quot;</span>, 1 &lt;&lt; 24,</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>      {.name = <span class="stringliteral">&quot;Procedural bricks&quot;</span>,</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>       .min = 1 &lt;&lt; 10,</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>       .max = 1 &lt;&lt; 24,</div>
@@ -150,11 +150,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('voxel__params_
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>       .requires_restart = <span class="keyword">true</span>}</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  );</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  int32_t max_bricks_per_axis = <a class="code hl_function" href="classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65">param</a>(</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>      &amp;max_bricks_per_axis, <span class="stringliteral">&quot;limits.max_bricks_per_axis&quot;</span>, 512,</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>      &amp;max_bricks_per_axis, <span class="stringliteral">&quot;limits.max_bricks_per_axis&quot;</span>, 1024,</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>      {.name = <span class="stringliteral">&quot;Longest side&quot;</span>, .min = 8, .max = 4096, .unit = <span class="stringliteral">&quot;bricks&quot;</span>, .description = <span class="stringliteral">&quot;Larger volumes are refused&quot;</span>}</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  );</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  int64_t max_bricks = <a class="code hl_function" href="classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65">param</a>(</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>      &amp;max_bricks, <span class="stringliteral">&quot;limits.max_bricks&quot;</span>, int64_t {1} &lt;&lt; 21,</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>      &amp;max_bricks, <span class="stringliteral">&quot;limits.max_bricks&quot;</span>, int64_t {1} &lt;&lt; 22,</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>      {.name = <span class="stringliteral">&quot;Volume size&quot;</span>,</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>       .min = int64_t {1} &lt;&lt; 10,</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>       .max = int64_t {1} &lt;&lt; 28,</div>
