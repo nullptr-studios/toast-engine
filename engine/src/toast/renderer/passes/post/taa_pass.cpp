@@ -237,11 +237,9 @@ auto TaaPass::recordDlss(
 
 	// NGX samples the inputs from compute in shader read layouts and writes the output as a storage image
 	sync::BarrierBatch barriers;
-	barriers.image(target.state(), sync::Usage::compute_storage_write);
+	// On a reset it also clears the output with a transfer, so both sides of the output need more than the compute stage
+	barriers.image(target.state(), sync::Usage::general);
 	barriers.image(depth.image, depth.range, depth.usage, sync::Usage::shader_sampled);
-	barriers.flush(cmd);
-	// NGX clears the output on a reset before it writes it, and only a later dependency orders after the layout transition
-	barriers.memory(sync::Usage::compute_storage_write, sync::Usage::transfer_dst);
 	barriers.flush(cmd);
 
 	DlssInputs inputs {};
