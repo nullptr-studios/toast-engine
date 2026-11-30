@@ -118,6 +118,11 @@ void Console::setPassControl(PassControl control) {
 	m_model.setPassControl(std::move(control));
 }
 
+void Console::setRestart(std::function<Result()> restart) {
+	const std::lock_guard lock(m_mutex);
+	m_model.setRestart(std::move(restart));
+}
+
 void Console::setAssetCheck(std::function<bool(std::string_view)> check) {
 	const std::lock_guard lock(m_mutex);
 	m_model.setAssetCheck(std::move(check));

@@ -319,10 +319,11 @@ auto Model::complete(std::string_view line, size_t cursor) const -> Completion {
 		completion.replace_begin = first;
 		completion.replace_end = first_end;
 		std::vector<Scored> commands;
-		for (const std::string_view name : {"set", "node", "show", "hide", "restore"}) {
+		for (const std::string_view name : {"set", "node", "show", "hide", "restore", "reload"}) {
 			if (const auto score = fuzzyScore(typed, name)) {
+				const bool bare = name == "restore" || name == "reload";
 				commands.push_back({
-				  {std::string {name}, name == "restore" ? std::string {name} : std::string {name} + " ", {}, EntryKind::command},
+				  {std::string {name}, bare ? std::string {name} : std::string {name} + " ", {}, EntryKind::command},
           *score
 				});
 			}
@@ -361,6 +362,12 @@ auto Model::execute(std::string_view raw) -> Result {
 		registry.requestRestore();
 		return {true, "restoring everything from disk"};
 	}
+	if (command == "reload" && arguments.empty()) {
+		if (!m_restart) {
+			return {false, "reload is not available yet"};
+		}
+		return m_restart();
+	}
 	if (command == "node") {
 		return executeNode(m_node_root, arguments);
 	}
@@ -374,7 +381,7 @@ auto Model::execute(std::string_view raw) -> Result {
 		if (registry.find(command) != nullptr) {
 			return {false, std::format("did you mean 'set {}'?", line)};
 		}
-		return {false, std::format("no command '{}'; there are set, node, show, hide and restore", command)};
+		return {false, std::format("no command '{}'; there are set, node, show, hide, restore and reload", command)};
 	}
 	if (arguments.empty()) {
 		return {false, "usage: set <path> [value]"};
@@ -494,6 +501,10 @@ auto Model::executePass(std::string_view path, std::string_view value_text) -> R
 
 void Model::setPassControl(PassControl control) {
 	m_passes = std::move(control);
+}
+
+void Model::setRestart(std::function<Result()> restart) {
+	m_restart = std::move(restart);
 }
 
 auto Model::describe(const Pin& pin) const -> std::pair<std::string, std::string> {

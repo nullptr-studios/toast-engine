@@ -75,6 +75,8 @@ public:
 
 	void setPassControl(PassControl control);
 
+	void setRestart(std::function<Result()> restart);
+
 private:
 	auto executePass(std::string_view path, std::string_view value_text) -> Result;
 
@@ -93,6 +95,7 @@ private:
 	std::function<bool(std::string_view)> m_asset_check;
 	std::function<Box<Node>()> m_node_root;
 	PassControl m_passes;
+	std::function<Result()> m_restart;
 	std::vector<Pin> m_pins;
 };
 
