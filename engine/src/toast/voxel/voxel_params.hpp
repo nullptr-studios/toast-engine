@@ -35,7 +35,7 @@ struct VoxelParams : toast::params::Group<"voxel"> {
 			 .requires_restart = true}
 	);
 	int32_t max_bricks_per_axis = param(
-	    &max_bricks_per_axis, "limits.max_bricks_per_axis", 512,
+	    &max_bricks_per_axis, "limits.max_bricks_per_axis", 1024,
 	    {.name = "Longest side", .min = 8, .max = 4096, .unit = "bricks", .description = "Larger volumes are refused"}
 	);
 	int64_t max_bricks = param(
