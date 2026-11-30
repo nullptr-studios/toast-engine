@@ -17,7 +17,7 @@ struct VoxelParams : toast::params::Group<"voxel"> {
 	using Kind = toast::params::Kind;
 
 	int32_t runtime_bricks = param(
-	    &runtime_bricks, "pools.runtime_bricks", 1 << 20,
+	    &runtime_bricks, "pools.runtime_bricks", 1 << 24,
 	    {.name = "Runtime bricks",
 			 .min = 1 << 12,
 			 .max = 1 << 24,
@@ -26,7 +26,7 @@ struct VoxelParams : toast::params::Group<"voxel"> {
 			 .requires_restart = true}
 	);
 	int32_t procedural_bricks = param(
-	    &procedural_bricks, "pools.procedural_bricks", 1 << 18,
+	    &procedural_bricks, "pools.procedural_bricks", 1 << 24,
 	    {.name = "Procedural bricks",
 			 .min = 1 << 10,
 			 .max = 1 << 24,
@@ -35,11 +35,11 @@ struct VoxelParams : toast::params::Group<"voxel"> {
 			 .requires_restart = true}
 	);
 	int32_t max_bricks_per_axis = param(
-	    &max_bricks_per_axis, "limits.max_bricks_per_axis", 512,
+	    &max_bricks_per_axis, "limits.max_bricks_per_axis", 1024,
 	    {.name = "Longest side", .min = 8, .max = 4096, .unit = "bricks", .description = "Larger volumes are refused"}
 	);
 	int64_t max_bricks = param(
-	    &max_bricks, "limits.max_bricks", int64_t {1} << 21,
+	    &max_bricks, "limits.max_bricks", int64_t {1} << 22,
 	    {.name = "Volume size",
 			 .min = int64_t {1} << 10,
 			 .max = int64_t {1} << 28,
