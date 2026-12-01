@@ -379,7 +379,7 @@ VulkanRenderer::VulkanRenderer(const VulkanCore& core, std::unique_ptr<IOutputTa
 	});
 	m_imgui_input_listener.subscribe<event::WindowKey>([this](const auto& e) {
 		m_imgui_key_events_accum.push_back({e.key, e.action != 0});
-		if (e.key == SDLK_F3 && e.action == event::window_input_pressed && m_game_view.load(std::memory_order_relaxed)) {
+		if (e.key == SDLK_F4 && e.action == event::window_input_pressed && m_game_view.load(std::memory_order_relaxed)) {
 			toast::params::Registry::get().request(
 			    std::string {k_debug_overlay_in_game}, toast::params::Value {toast::params::Scalar {!debugOverlayInGame()}}
 			);

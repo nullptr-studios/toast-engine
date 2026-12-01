@@ -951,7 +951,7 @@ void Engine::createSDLWindow(const char* w_name) {
 	}
 
 #if defined(TOAST_DEV_TOOLS)
-	// Overlay above the game UI and hidden until F3
+	// Overlay above the game UI and hidden until F4
 	auto debug_pass =
 	    std::make_unique<renderer::DebugPass>(*m->vulkan_core, color_format, depth_format, extent, &cluster_lighting_pass_ref);
 	debug_pass->setEditorPanelsEnabled(false);

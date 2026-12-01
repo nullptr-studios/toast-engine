@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using editor.Assets;
 using editor.Assets.Types;
 using editor.Engine;
+using editor.Git;
 using editor.Workspace;
 using Proto.Events;
 using HierarchyElement = editor.Workspace.HierarchyElement;
@@ -31,6 +32,8 @@ public static class VoxelEditorActions {
 			if (completed.Unused.Count > 0) {
 				foreach (var unused in completed.Unused) {
 					var unusedPath = ProjectContext.Resolve(unused);
+					// A failed bake must not take the prefab it was going to overwrite
+					if (File.Exists(unusedPath) && new FileInfo(unusedPath).Length > 0) continue;
 					AssetDatabase.TryDelete(unusedPath);
 					AssetDatabase.TryDelete(unusedPath + ".meta");
 				}
@@ -66,6 +69,17 @@ public static class VoxelEditorActions {
 			: chosen;
 		var name = folder[(folder.LastIndexOf('/') + 1)..];
 		var prefabPath = $"{folder}/{name}{PrefabExtension}";
+		var prefabReal = ProjectContext.Resolve(prefabPath);
+
+		// Levels point at the prefab by its uid so baking over one keeps it
+		var rebake = File.Exists(prefabReal) && MetaFile.ReadHeader(prefabReal) is not null;
+		if (rebake) {
+			if (await GitLockGuard.CheckSaveAsync(prefabReal) != LockedSaveChoice.Proceed) return;
+			if (new FileInfo(prefabReal).IsReadOnly) {
+				await App.Modals.ShowError("Bake Voxel", $"{prefabPath} is read only, lock it first");
+				return;
+			}
+		}
 
 		var bake = new VoxelBake { Target = node.Uid, Path = prefabPath, Replace = true };
 		var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { name, "Model" };
@@ -90,10 +104,13 @@ public static class VoxelEditorActions {
 
 		Walk(node);
 
-		var prefabReal = ProjectContext.Resolve(prefabPath);
-		Directory.CreateDirectory(Path.GetDirectoryName(prefabReal)!);
-		File.WriteAllBytes(prefabReal, Array.Empty<byte>());
-		MetaFile.Write(prefabReal, new MetaHeader { Uid = UidGenerator.Generate(), Type = "node" });
+		if (rebake) {
+			MetaFile.Touch(prefabPath);
+		} else {
+			Directory.CreateDirectory(Path.GetDirectoryName(prefabReal)!);
+			File.WriteAllBytes(prefabReal, Array.Empty<byte>());
+			MetaFile.Write(prefabReal, new MetaHeader { Uid = UidGenerator.Generate(), Type = "node" });
+		}
 
 		AssetDatabase.RebuildAssetDatabase();
 		Events.Send(new ReloadAssetsManifest());

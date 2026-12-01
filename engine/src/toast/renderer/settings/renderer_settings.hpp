@@ -17,7 +17,7 @@ class VulkanRenderer;
 
 inline constexpr std::string_view k_hdr_output = "renderer.display.hdr";
 
-/// F3 in game view flips it
+/// F4 in game view flips it
 inline constexpr std::string_view k_debug_overlay_in_game = "renderer.display.debug_overlay";
 
 TOAST_API void registerRendererStartupSettings();

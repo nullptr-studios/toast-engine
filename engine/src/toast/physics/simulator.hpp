@@ -596,6 +596,8 @@ private:
 	[[nodiscard]]
 	auto isStill(const Body& body, float scale) const -> bool;
 	[[nodiscard]]
+	auto isStill(const Body& body, float scale, const glm::vec3& linear_velocity, const glm::vec3& angular_velocity) const -> bool;
+	[[nodiscard]]
 	auto sleepScale(size_t slot) const -> float;
 	[[nodiscard]]
 	auto sleeperIsHeldUp(BodyID id) const -> bool;
@@ -750,6 +752,8 @@ private:
 	std::vector<uint8_t> m_joint_active;
 	std::vector<uint32_t> m_joint_next_free_batch;
 	std::vector<uint32_t> m_joint_wave;
+	std::vector<uint8_t> m_joint_substepped;
+	std::vector<uint8_t> m_joint_hovering;
 	std::vector<uint64_t> m_excluded_pairs;
 	Body m_world_body {.type = BodyType::static_body, .inverse_mass = 0.0f};
 

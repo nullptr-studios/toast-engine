@@ -1361,57 +1361,27 @@ void Workspace::subscribeVoxelEditing() {
 
 				// groups stay groups
 				// every other piece becomes a VoxelNode
-				const auto mirror =
-				    [&](this auto&& self, Node& source, Box<Node> into, const glm::mat4& into_to_shape, bool merged) -> void {
-					std::vector<Box<Node>> others;
-					for (const Box<Node>& child_box : source.children()) {
-						if (!child_box.exists()) {
-							continue;
-						}
-						Node& child = const_cast<Node&>(*child_box);
-						if (auto* group = reflect_cast<VoxelGroup>(&child)) {
-							if (!child.enabled()) {
-								continue;
-							}
-							Box<Node> made = requestRuntimeCreate(into, "toast::Node3D");
-							auto* made_3d = made.exists() ? reflect_cast<Node3D>(&*made) : nullptr;
-							if (made_3d == nullptr) {
-								continue;
-							}
-							group->syncTransform();
-							made->name(group->name());
-							made_3d->position = group->position;
-							made_3d->rotation = group->rotation;
-							made_3d->scale = group->scale;
-							made_3d->syncTransform();
-							const glm::mat4 group_to_shape = into_to_shape * group->getTransform();
-							bool inside = merged;
-							if (!merged && group->mergesVolumes()) {
-								inside = true;
-								if (const auto found = written.find(ProceduralVoxel::partKeyOf(*group)); found != written.end()) {
-									make_model(made, group_to_shape, group->name(), found->second);
-								}
-							}
-							self(child, made, group_to_shape, inside);
-						} else if (auto* piece = reflect_cast<VoxelPiece>(&child)) {
-							if (!child.enabled()) {
-								continue;
-							}
-							if (!merged && piece->kind() == PieceKind::fill) {
-								if (const auto found = written.find(ProceduralVoxel::partKeyOf(*piece)); found != written.end()) {
-									make_model(into, into_to_shape, piece->name(), found->second);
-								}
-							}
-							self(child, into, into_to_shape, merged);
-						} else if (reflect_cast<VoxelBucket>(&child) == nullptr) {
-							others.push_back(child_box);
-						}
-					}
-					for (Box<Node>& other : others) {
-						voxelReparent(other, into, into->m_children.size());
-					}
-				};
-				mirror(*shape, root, glm::mat4(1.0f), false);
+				mirrorBaked(
+				    *shape,
+				    root,
+				    {
+				      .add_group =
+				          [&](Box<Node> into, std::string_view name) {
+					          Box<Node> made = requestRuntimeCreate(into, "toast::Node3D");
+					          if (made.exists()) {
+						          made->name(name);
+					          }
+					          return made;
+				          },
+				      .add_model =
+				          [&](Box<Node> into, const glm::mat4& into_to_shape, std::string_view name, uint64_t key) {
+					          if (const auto found = written.find(key); found != written.end()) {
+						          make_model(into, into_to_shape, name, found->second);
+					          }
+				          },
+				      .move = [&](Box<Node> node, Box<Node> into) { voxelReparent(node, into, into->children().size()); },
+				    }
+				);
 
 				std::erase(parent->m_children, target);
 				destroyOwnedTree(target);

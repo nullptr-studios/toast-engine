@@ -32,7 +32,7 @@
 namespace physics {
 
 namespace {
-constexpr float unit_scale_tolerance = 1.0e-4f;
+constexpr float unit_scale_tolerance = 1.0e-3f;
 constexpr float k_voxel_half_diagonal = 0.8660254f * voxel::k_voxel_size;
 
 struct CachedManifoldKey {
@@ -2105,9 +2105,14 @@ void Simulator::releaseSleeper(BodyID sleeper, BodyID other, const glm::vec3& no
 		return;
 	}
 
+	// A spring that loses its load has to move again
+	const bool hovering = sleeper.slot < m_joint_hovering.size() && m_joint_hovering[sleeper.slot] != 0;
 	const Body* neighbor = tryGetBody(other);
 	if (neighbor == nullptr) {
 		body->asleep_seconds = k_support_check_now;
+		if (hovering) {
+			wakeBody(sleeper);
+		}
 		return;
 	}
 	if (neighbor->type == BodyType::dynamic_body && neighbor->awake &&
@@ -2117,7 +2122,7 @@ void Simulator::releaseSleeper(BodyID sleeper, BodyID other, const glm::vec3& no
 
 	const glm::vec3 gravity = tunables().gravity;
 	const float gravity_length = glm::length(gravity);
-	if (gravity_length > 1.0e-6f && glm::dot(normal_to_other, -gravity / gravity_length) > k_resting_on_normal) {
+	if (not hovering && gravity_length > 1.0e-6f && glm::dot(normal_to_other, -gravity / gravity_length) > k_resting_on_normal) {
 		return;
 	}
 
@@ -2251,11 +2256,16 @@ auto Simulator::sleepScale(size_t slot) const -> float {
 }
 
 auto Simulator::isStill(const Body& body, float scale) const -> bool {
+	return isStill(body, scale, body.linear_velocity, body.angular_velocity);
+}
+
+auto Simulator::isStill(const Body& body, float scale, const glm::vec3& linear_velocity, const glm::vec3& angular_velocity) const
+    -> bool {
 	const float linear_limit = tunables().sleep_linear_threshold * scale;
 	const float angular_limit =
 	    effectiveAngularLimit(body, tunables().sleep_angular_threshold * scale, tunables().sleep_linear_threshold * scale);
-	const float linear_speed_squared = glm::dot(body.linear_velocity, body.linear_velocity);
-	const float angular_speed_squared = glm::dot(body.angular_velocity, body.angular_velocity);
+	const float linear_speed_squared = glm::dot(linear_velocity, linear_velocity);
+	const float angular_speed_squared = glm::dot(angular_velocity, angular_velocity);
 	return std::isfinite(linear_speed_squared) && std::isfinite(angular_speed_squared) &&
 	       linear_speed_squared <= linear_limit * linear_limit && angular_speed_squared <= angular_limit * angular_limit;
 }
@@ -3284,7 +3294,20 @@ void Simulator::updateSleeping(float dt) {
 			continue;
 		}
 
-		bool still = isStill(body, sleepScale(index));
+		bool still = false;
+		if (index < m_joint_substepped.size() && m_joint_substepped[index] != 0) {
+			// Gravity lands on the first substep so a body held up by a spring ends every step with leftover speed at rest
+			const glm::vec3 previous_center = body.previous_position + (body.previous_rotation * body.local_center_of_mass);
+			const glm::quat turn = body.rotation * glm::conjugate(body.previous_rotation);
+			still = isStill(
+			    body,
+			    sleepScale(index),
+			    (body.worldCenterOfMass() - previous_center) / dt,
+			    glm::vec3(turn.x, turn.y, turn.z) * (2.0f / dt)
+			);
+		} else {
+			still = isStill(body, sleepScale(index));
+		}
 		if (still && body.sleep_timer > 0.0f &&
 		    driftSince(body, body.sleep_anchor_center, body.sleep_anchor_rotation) > tunables().sleep_drift) {
 			body.sleep_timer = 0.0f;
@@ -4033,6 +4056,7 @@ void Simulator::jointBodies(const Joint& joint, Body*& body_a, Body*& body_b) {
 void Simulator::prepareJoints(float dt) {
 	m_joint_rows.resize(m_joints.size());
 	m_joint_active.assign(m_joints.size(), 0);
+	m_joint_hovering.assign(m_bodies.size(), 0);
 	if (m_joint_count == 0) {
 		return;
 	}
@@ -4045,6 +4069,13 @@ void Simulator::prepareJoints(float dt) {
 		JointSlot& slot = m_joints[index];
 		if (not slot.occupied) {
 			continue;
+		}
+		if (slot.joint.levitating && std::holds_alternative<LevitationParams>(slot.joint.descriptor.params)) {
+			for (const BodyID id : {slot.joint.descriptor.body_a, slot.joint.descriptor.body_b}) {
+				if (valid(id)) {
+					m_joint_hovering[id.slot] = 1;
+				}
+			}
 		}
 
 		Body* body_a = nullptr;
@@ -6883,6 +6914,7 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 	ZoneScopedN("physics::SolveIslands");
 	ZoneValue(static_cast<uint64_t>(islands.size()));
 
+	m_joint_substepped.assign(m_bodies.size(), 0);
 	if (islands.empty()) {
 		return;
 	}
@@ -6904,15 +6936,15 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 	m_profile.max_constraint_batches = max_batches;
 
 	// Runs the function on every joint wave by wave
-	size_t max_joint_batches = 0;
-	for (const SimulationIsland& island : islands) {
-		max_joint_batches =
-		    std::max(max_joint_batches, island.joint_batch_offsets.empty() ? size_t {0} : island.joint_batch_offsets.size() - 1);
-	}
-	const auto run_joint_waves = [&](const auto& per_joint) {
+	const auto run_joint_waves = [&](std::span<const size_t> island_set, const auto& per_joint) {
+		size_t max_joint_batches = 0;
+		for (const size_t island_index : island_set) {
+			max_joint_batches = std::max(max_joint_batches, islands[island_index].joint_batch_offsets.size() - 1);
+		}
 		for (size_t wave = 0; wave < max_joint_batches; ++wave) {
 			m_joint_wave.clear();
-			for (const SimulationIsland& island : islands) {
+			for (const size_t island_index : island_set) {
+				const SimulationIsland& island = islands[island_index];
 				if (wave + 1 < island.joint_batch_offsets.size()) {
 					m_joint_wave.insert(
 					    m_joint_wave.end(),
@@ -6952,10 +6984,24 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 		}
 	};
 
+	// Only an island with wide waves is worth splitting, the rest run whole on one thread
 	std::vector<size_t> plain_islands;
-	std::vector<size_t> jointed_islands;
+	std::vector<size_t> wide_islands;
+	std::vector<size_t> narrow_islands;
+	size_t narrow_joint_count = 0;
 	for (size_t island_index = 0; island_index < islands.size(); ++island_index) {
-		(islands[island_index].joint_indices.empty() ? plain_islands : jointed_islands).push_back(island_index);
+		const SimulationIsland& island = islands[island_index];
+		if (island.joint_indices.empty()) {
+			plain_islands.push_back(island_index);
+		} else if (
+		    island.joint_indices.size() >= tunables().min_wave_joints_for_dispatch * (island.joint_batch_offsets.size() - 1) ||
+		    island.constraints.size() >= tunables().min_wave_constraints_for_dispatch
+		) {
+			wide_islands.push_back(island_index);
+		} else {
+			narrow_islands.push_back(island_index);
+			narrow_joint_count += island.joint_indices.size();
+		}
 	}
 
 	size_t invalid_constraint_count = 0;
@@ -7033,12 +7079,15 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 		solve_contact_waves(plain_islands);
 	}
 
-	std::vector<glm::vec3> predicted_centers;
-	if (not jointed_islands.empty()) {
+	if (not wide_islands.empty() || not narrow_islands.empty()) {
 		ZoneScopedN("physics::JointSubsteps");
 		const uint32_t substeps = std::max(tunables().joint_substeps, 1u);
 		const float substep_dt = static_cast<float>(Accumulator::fixedDelta()) / static_cast<float>(substeps);
 		const uint32_t substep_iterations = std::max((solver_iterations + substeps - 1) / substeps, 1u);
+		const uint32_t position_iterations = tunables().position_iterations;
+		if (m_position_shift.size() < m_bodies.size()) {
+			m_position_shift.resize(m_bodies.size(), glm::vec3(0.0f));
+		}
 
 		const auto settle_inertia = [](Body& body) {
 			const glm::mat3 rotation = glm::mat3_cast(body.rotation);
@@ -7063,93 +7112,156 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 			body.position = center - (body.rotation * body.local_center_of_mass);
 			settle_inertia(body);
 		};
-		const auto for_each_jointed_body = [&](const auto& per_body) {
-			for (const size_t island_index : jointed_islands) {
-				for (const BodyID id : islands[island_index].dynamic_bodies) {
-					if (Body* body = tryGetBody(id); body != nullptr) {
-						per_body(id, *body);
+
+		const auto solve_substeps = [&](std::span<const size_t> island_set, const auto& run_joints, const auto& run_contacts) {
+			const auto for_each_jointed_body = [&](const auto& per_body) {
+				for (const size_t island_index : island_set) {
+					for (const BodyID id : islands[island_index].dynamic_bodies) {
+						if (Body* body = tryGetBody(id); body != nullptr) {
+							per_body(id, *body);
+						}
 					}
 				}
-			}
-		};
+			};
 
-		for_each_jointed_body([&](BodyID, Body& body) {
-			predicted_centers.push_back(body.worldCenterOfMass());
-			body.position = body.previous_position;
-			body.rotation = body.previous_rotation;
-			settle_inertia(body);
-		});
-
-		if (m_position_shift.size() < m_bodies.size()) {
-			m_position_shift.resize(m_bodies.size(), glm::vec3(0.0f));
-		}
-		const auto measure_shift = [&] {
-			size_t body_index = 0;
+			std::vector<glm::vec3> predicted_centers;
 			for_each_jointed_body([&](BodyID id, Body& body) {
-				m_position_shift[id.slot] = body.worldCenterOfMass() - predicted_centers[body_index++];
-			});
-		};
-		const auto open_contacts = [&](bool first) {
-			for (const size_t island_index : jointed_islands) {
-				for (Constraint& constraint : islands[island_index].constraints) {
-					const float separation =
-					    -constraint.penetration +
-					    glm::dot(m_position_shift[constraint.body_b.slot] - m_position_shift[constraint.body_a.slot], constraint.normal);
-					const float closing = std::max(separation, 0.0f) / substep_dt;
-					constraint.closing_speed = first ? closing : std::min(constraint.closing_speed, closing);
-				}
-			}
-		};
-		measure_shift();
-
-		for (uint32_t substep = 0; substep < substeps; ++substep) {
-			run_joint_waves([this, substep, substep_dt](uint32_t joint_index) {
-				JointSlot& slot = m_joints[joint_index];
-				Body* body_a = nullptr;
-				Body* body_b = nullptr;
-				jointBodies(slot.joint, body_a, body_b);
-				const _detail::JointRow previous = m_joint_rows[joint_index];
-				m_joint_rows[joint_index] = _detail::prepareJoint(slot.joint, *body_a, *body_b, substep_dt);
-				if (substep == 0) {
-					_detail::warmStartJoint(m_joint_rows[joint_index], slot.joint, *body_a, *body_b);
-				} else {
-					m_joint_rows[joint_index].bounce_lower = std::min(m_joint_rows[joint_index].bounce_lower, previous.bounce_lower);
-					m_joint_rows[joint_index].bounce_upper = std::min(m_joint_rows[joint_index].bounce_upper, previous.bounce_upper);
-				}
+				predicted_centers.push_back(body.worldCenterOfMass());
+				body.position = body.previous_position;
+				body.rotation = body.previous_rotation;
+				settle_inertia(body);
+				m_joint_substepped[id.slot] = 1;
 			});
 
-			open_contacts(substep == 0);
-			for (uint32_t iteration = 0; iteration < substep_iterations; ++iteration) {
-				run_joint_waves([this](uint32_t joint_index) {
-					JointSlot& slot = m_joints[joint_index];
-					Body* body_a = nullptr;
-					Body* body_b = nullptr;
-					jointBodies(slot.joint, body_a, body_b);
-					_detail::solveJoint(m_joint_rows[joint_index], slot.joint, *body_a, *body_b);
+			const auto measure_shift = [&] {
+				size_t body_index = 0;
+				for_each_jointed_body([&](BodyID id, Body& body) {
+					m_position_shift[id.slot] = body.worldCenterOfMass() - predicted_centers[body_index++];
 				});
-				solve_contact_waves(jointed_islands);
-			}
-
-			for_each_jointed_body([&](BodyID, Body& body) { advance(body); });
-
-			const uint32_t passes = substep + 1 == substeps ? tunables().position_iterations : 1u;
-			for (uint32_t pass = 0; pass < passes; ++pass) {
-				run_joint_waves([this](uint32_t joint_index) {
-					JointSlot& slot = m_joints[joint_index];
-					Body* body_a = nullptr;
-					Body* body_b = nullptr;
-					jointBodies(slot.joint, body_a, body_b);
-					_detail::correctJointPositions(slot.joint, *body_a, *body_b);
-				});
-			}
+			};
+			const auto open_contacts = [&](bool first) {
+				for (const size_t island_index : island_set) {
+					for (Constraint& constraint : islands[island_index].constraints) {
+						const float separation =
+						    -constraint.penetration +
+						    glm::dot(m_position_shift[constraint.body_b.slot] - m_position_shift[constraint.body_a.slot], constraint.normal);
+						const float closing = std::max(separation, 0.0f) / substep_dt;
+						constraint.closing_speed = first ? closing : std::min(constraint.closing_speed, closing);
+					}
+				}
+			};
 			measure_shift();
+
+			for (uint32_t substep = 0; substep < substeps; ++substep) {
+				run_joints(island_set, [this, substep, substep_dt](uint32_t joint_index) {
+					JointSlot& slot = m_joints[joint_index];
+					Body* body_a = nullptr;
+					Body* body_b = nullptr;
+					jointBodies(slot.joint, body_a, body_b);
+					const _detail::JointRow previous = m_joint_rows[joint_index];
+					m_joint_rows[joint_index] = _detail::prepareJoint(slot.joint, *body_a, *body_b, substep_dt);
+					if (substep == 0) {
+						_detail::warmStartJoint(m_joint_rows[joint_index], slot.joint, *body_a, *body_b);
+					} else {
+						m_joint_rows[joint_index].bounce_lower = std::min(m_joint_rows[joint_index].bounce_lower, previous.bounce_lower);
+						m_joint_rows[joint_index].bounce_upper = std::min(m_joint_rows[joint_index].bounce_upper, previous.bounce_upper);
+					}
+				});
+
+				open_contacts(substep == 0);
+				for (uint32_t iteration = 0; iteration < substep_iterations; ++iteration) {
+					run_joints(island_set, [this](uint32_t joint_index) {
+						JointSlot& slot = m_joints[joint_index];
+						Body* body_a = nullptr;
+						Body* body_b = nullptr;
+						jointBodies(slot.joint, body_a, body_b);
+						_detail::solveJoint(m_joint_rows[joint_index], slot.joint, *body_a, *body_b);
+					});
+					run_contacts(island_set);
+				}
+
+				for_each_jointed_body([&](BodyID, Body& body) { advance(body); });
+
+				const uint32_t passes = substep + 1 == substeps ? position_iterations : 1u;
+				for (uint32_t pass = 0; pass < passes; ++pass) {
+					run_joints(island_set, [this](uint32_t joint_index) {
+						JointSlot& slot = m_joints[joint_index];
+						Body* body_a = nullptr;
+						Body* body_b = nullptr;
+						jointBodies(slot.joint, body_a, body_b);
+						_detail::correctJointPositions(slot.joint, *body_a, *body_b);
+					});
+				}
+				measure_shift();
+			}
+
+			for (const size_t island_index : island_set) {
+				for (Constraint& constraint : islands[island_index].constraints) {
+					constraint.closing_speed = 0.0f;
+				}
+			}
+		};
+
+		if (not wide_islands.empty()) {
+			solve_substeps(wide_islands, run_joint_waves, solve_contact_waves);
 		}
 
-		for (const size_t island_index : jointed_islands) {
-			for (Constraint& constraint : islands[island_index].constraints) {
-				constraint.closing_speed = 0.0f;
+		// Islands share no dynamic body so each goes through all of its substeps without waiting for the rest
+		std::atomic<size_t> narrow_invalid_count = 0;
+		const auto solve_narrow = [&](std::span<const size_t> island_set) {
+			ZoneScopedN("physics::JointIslandChunk");    // NOLINT
+			size_t invalid = 0;
+			solve_substeps(
+			    island_set,
+			    [&islands](std::span<const size_t> set, const auto& per_joint) {
+				    for (const size_t island_index : set) {
+					    for (const uint32_t joint_index : islands[island_index].joint_indices) {
+						    per_joint(joint_index);
+					    }
+				    }
+			    },
+			    [&](std::span<const size_t> set) {
+				    for (const size_t island_index : set) {
+					    invalid += solveConstraintBatch(islands[island_index].constraints);
+				    }
+			    }
+			);
+			narrow_invalid_count.fetch_add(invalid, std::memory_order_relaxed);
+		};
+
+		constexpr size_t k_islands_per_chunk = 4;
+		constexpr size_t k_joints_per_helper = 16;
+		const size_t chunk_count = (narrow_islands.size() + k_islands_per_chunk - 1) / k_islands_per_chunk;
+		if (chunk_count <= 1 || narrow_joint_count < tunables().min_wave_joints_for_dispatch) {
+			if (not narrow_islands.empty()) {
+				solve_narrow(narrow_islands);
+			}
+		} else {
+			// A helper the pool only gets to after everything is done finds no chunk left and never touches this frame
+			struct ChunkProgress {
+				std::atomic<size_t> next = 0;
+				std::atomic<size_t> done = 0;
+			};
+
+			const auto progress = std::make_shared<ChunkProgress>();
+			const auto run_chunks = [&, chunk_count, progress] {
+				for (size_t chunk = progress->next.fetch_add(1); chunk < chunk_count; chunk = progress->next.fetch_add(1)) {
+					const size_t begin = chunk * k_islands_per_chunk;
+					const size_t count = std::min(k_islands_per_chunk, narrow_islands.size() - begin);
+					solve_narrow(std::span<const size_t> {narrow_islands}.subspan(begin, count));
+					progress->done.fetch_add(1, std::memory_order_release);
+				}
+			};
+			const size_t helper_count = std::min({worker_count - 1, chunk_count - 1, narrow_joint_count / k_joints_per_helper});
+			for (size_t helper = 0; helper < helper_count; ++helper) {
+				toast::ThreadPool::pushRaw(run_chunks);
+			}
+			run_chunks();
+			while (progress->done.load(std::memory_order_acquire) != chunk_count) {
+				std::this_thread::yield();
 			}
 		}
+		invalid_constraint_count += narrow_invalid_count.load(std::memory_order_relaxed);
 	}
 
 	m_profile.invalid_constraints = invalid_constraint_count;
@@ -7159,8 +7271,8 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 	for (SimulationIsland& island : islands) {
 		position_correction_count += correctPositions(island.manifold_indices);
 	}
-	if (not predicted_centers.empty()) {
-		for (const size_t island_index : jointed_islands) {
+	for (const std::vector<size_t>* jointed : {&wide_islands, &narrow_islands}) {
+		for (const size_t island_index : *jointed) {
 			for (const BodyID id : islands[island_index].dynamic_bodies) {
 				m_position_shift[id.slot] = glm::vec3(0.0f);
 			}

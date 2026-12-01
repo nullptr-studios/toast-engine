@@ -882,8 +882,8 @@ public partial class ViewportControl : UserControl {
 		SendKey(e, e.RoutedEvent == KeyDownEvent ? ActionPressed : ActionReleased);
 	}
 
-	// F3 still reaches the engine after the backtick freed the mouse
-	private bool IsOverlayKey(Key key) => key == Key.F12 || (PlayMode && key == Key.F3) || ToastEngine.ConsoleOpen;
+	// F4 still reaches the engine after the backtick freed the mouse
+	private bool IsOverlayKey(Key key) => key == Key.F12 || (PlayMode && key == Key.F4) || ToastEngine.ConsoleOpen;
 
 	private bool SendKey(KeyEventArgs e, int action) {
 		var wasHeld = action == ActionReleased && m_heldKeys.Remove(e.Key);
