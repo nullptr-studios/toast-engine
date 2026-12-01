@@ -48,7 +48,7 @@ void StartupSplash::update(std::string_view title, size_t finished, size_t total
 			return;
 		}
 		m_video_ref = true;
-		m_window = SDL_CreateWindow("Toast Engine", k_width, k_height, 0);
+		m_window = SDL_CreateWindow("Toast Engine", k_width, k_height, m_flags);
 		if (m_window == nullptr) {
 			TOAST_WARN("SDLWindow", "Startup splash window failed: {}", SDL_GetError());
 			return;
