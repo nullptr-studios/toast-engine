@@ -128,12 +128,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('migrate_8hpp_s
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>TOAST_API <span class="keyword">auto</span> migrateProjectToast(<span class="keyword">const</span> std::filesystem::path&amp; toast_file, <span class="keyword">const</span> std::filesystem::path&amp; config_dir) -&gt; bool;</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>TOAST_API <span class="keyword">auto</span> upgradeLegacyConfig(<span class="keyword">const</span> std::filesystem::path&amp; config_dir) -&gt; bool;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>TOAST_API <span class="keyword">auto</span> migrateLegacyUserSettings(<span class="keyword">const</span> std::filesystem::path&amp; old_file, <span class="keyword">const</span> std::filesystem::path&amp; saved_config_dir)</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    -&gt; bool;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>TOAST_API <span class="keyword">auto</span> migrateEditorConfig(<span class="keyword">const</span> std::filesystem::path&amp; config_dir, <span class="keyword">const</span> std::filesystem::path&amp; saved_config_dir)</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    -&gt; bool;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>TOAST_API <span class="keyword">auto</span> upgradeLegacyConfig(<span class="keyword">const</span> std::filesystem::path&amp; config_dir) -&gt; bool;</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>TOAST_API <span class="keyword">auto</span> migrateLegacyUserSettings(<span class="keyword">const</span> std::filesystem::path&amp; old_file, <span class="keyword">const</span> std::filesystem::path&amp; saved_config_dir)</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    -&gt; bool;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
 <div class="ttc" id="aexport_8hpp_html"><div class="ttname"><a href="export_8hpp.html">export.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
