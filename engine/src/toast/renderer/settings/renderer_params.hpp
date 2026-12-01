@@ -238,7 +238,7 @@ struct RendererParams : toast::params::Group<"renderer"> {
 	    &shadows_spot_slots, "shadows.spot_slots", shadows::k_default_spot_shadows,
 	    {.name = "Spot shadow slots",
 			 .min = 0,
-			 .max = static_cast<double>(shadows::k_max_spot_shadows),
+			 .max = static_cast<int64_t>(shadows::k_max_spot_shadows),
 			 .description = "Spot lights that can hold a shadow, about 3 MB each at 512",
 			 .requires_restart = true}
 	);
@@ -246,7 +246,7 @@ struct RendererParams : toast::params::Group<"renderer"> {
 	    &shadows_point_slots, "shadows.point_slots", shadows::k_default_point_shadows,
 	    {.name = "Point shadow slots",
 			 .min = 0,
-			 .max = static_cast<double>(shadows::k_max_point_shadows),
+			 .max = static_cast<int64_t>(shadows::k_max_point_shadows),
 			 .description = "Point lights that can hold a shadow, about 18 MB each at 512",
 			 .requires_restart = true}
 	);
@@ -254,14 +254,14 @@ struct RendererParams : toast::params::Group<"renderer"> {
 	    &shadows_spot_budget, "shadows.spot_budget", shadows::k_max_spot_shadows,
 	    {.name = "Spot lights casting",
 			 .min = 0,
-			 .max = static_cast<double>(shadows::k_max_spot_shadows),
+			 .max = static_cast<int64_t>(shadows::k_max_spot_shadows),
 			 .description = "Spot shadows used at once, nearest first"}
 	);
 	int64_t shadows_point_budget = param(
 	    &shadows_point_budget, "shadows.point_budget", shadows::k_max_point_shadows,
 	    {.name = "Point lights casting",
 			 .min = 0,
-			 .max = static_cast<double>(shadows::k_max_point_shadows),
+			 .max = static_cast<int64_t>(shadows::k_max_point_shadows),
 			 .description = "Point shadows used at once, nearest first"}
 	);
 	double shadows_full_resolution_ranges = param(

@@ -62,10 +62,10 @@ public:
 		return m_directory;
 	}
 
-private:
 	[[nodiscard]]
 	auto pathFor(std::string_view group) const -> std::filesystem::path;
 
+private:
 	std::filesystem::path m_directory;
 	ConfigFormat m_format;
 };
@@ -79,6 +79,8 @@ public:
 	auto save(GroupBase& group, Layer layer) -> bool;
 
 	auto saveDirty() -> size_t;
+
+	auto saveDirtyGroup(std::string_view name) -> size_t;
 
 	void reload();
 

@@ -85,6 +85,7 @@ TOAST_C_API void toast_settings_reset_all(void) NOEXCEPT;
 
 /// @return 1 on success
 TOAST_C_API int32_t toast_settings_save(void) NOEXCEPT;
+TOAST_C_API int32_t toast_settings_save_group(const char* group) NOEXCEPT;
 TOAST_C_API int32_t toast_settings_is_dirty(void) NOEXCEPT;
 
 TOAST_C_API const char* toast_settings_active_path(void) NOEXCEPT;

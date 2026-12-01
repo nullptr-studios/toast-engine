@@ -376,6 +376,16 @@ auto Files::saveDirty() -> size_t {
 	return written;
 }
 
+auto Files::saveDirtyGroup(std::string_view name) -> size_t {
+	size_t written = 0;
+	for (const auto& entry : Registry::get().dirtyGroups()) {
+		if (entry.group->name() == name && save(*entry.group, entry.layer)) {
+			++written;
+		}
+	}
+	return written;
+}
+
 void Files::reload() {
 	Registry::get().clearRuntime();
 	for (GroupBase* group : Registry::get().groups()) {

@@ -406,6 +406,7 @@ void Engine::init() {
 		}
 		if (!packaged) {
 			params::upgradeLegacyConfig(config_dir);
+			params::migrateEditorConfig(config_dir, saved_config_dir);
 		}
 		if (const auto old_user_file = legacyUserSettingsFile(toast_path); !old_user_file.empty() && !saved_config_dir.empty()) {
 			params::migrateLegacyUserSettings(old_user_file, saved_config_dir);
@@ -421,6 +422,11 @@ void Engine::init() {
 		registry.setSaveHandler([this] {
 			if (m && m->params_files) {
 				m->params_files->saveDirty();
+			}
+		});
+		registry.setSaveGroupHandler([this](const std::string& group) {
+			if (m && m->params_files) {
+				m->params_files->saveDirtyGroup(group);
 			}
 		});
 		registry.setRestoreHandler([this] {

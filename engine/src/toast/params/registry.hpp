@@ -55,6 +55,10 @@ public:
 
 	void requestSave();
 
+	void setSaveGroupHandler(std::function<void(const std::string&)> handler);
+
+	void requestSaveGroup(std::string name);
+
 	void setRestoreHandler(std::function<void()> handler);
 
 	void requestRestore();
@@ -93,6 +97,8 @@ private:
 	Layer m_authoring = Layer::saved;
 	std::function<void()> m_save_handler;
 	std::atomic<bool> m_save_requested {false};
+	std::function<void(const std::string&)> m_save_group_handler;
+	std::vector<std::string> m_save_groups;
 	std::function<void()> m_restore_handler;
 	std::atomic<bool> m_restore_requested {false};
 	std::array<std::string, k_layer_count> m_layer_paths;
