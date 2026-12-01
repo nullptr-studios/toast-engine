@@ -353,7 +353,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('renderer__para
 <div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>      &amp;shadows_spot_slots, <span class="stringliteral">&quot;shadows.spot_slots&quot;</span>, shadows::k_default_spot_shadows,</div>
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>      {.name = <span class="stringliteral">&quot;Spot shadow slots&quot;</span>,</div>
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>       .min = 0,</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>       .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>       .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>       .description = <span class="stringliteral">&quot;Spot lights that can hold a shadow, about 3 MB each at 512&quot;</span>,</div>
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>       .requires_restart = <span class="keyword">true</span>}</div>
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>  );</div>
@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('renderer__para
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>      &amp;shadows_point_slots, <span class="stringliteral">&quot;shadows.point_slots&quot;</span>, shadows::k_default_point_shadows,</div>
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>      {.name = <span class="stringliteral">&quot;Point shadow slots&quot;</span>,</div>
 <div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>       .min = 0,</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>       .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>       .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
 <div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>       .description = <span class="stringliteral">&quot;Point lights that can hold a shadow, about 18 MB each at 512&quot;</span>,</div>
 <div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>       .requires_restart = <span class="keyword">true</span>}</div>
 <div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>  );</div>
@@ -369,14 +369,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('renderer__para
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>      &amp;shadows_spot_budget, <span class="stringliteral">&quot;shadows.spot_budget&quot;</span>, <a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>,</div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>      {.name = <span class="stringliteral">&quot;Spot lights casting&quot;</span>,</div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>       .min = 0,</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>       .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>       .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
 <div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>       .description = <span class="stringliteral">&quot;Spot shadows used at once, nearest first&quot;</span>}</div>
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>  );</div>
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>  int64_t shadows_point_budget = <a class="code hl_function" href="classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65">param</a>(</div>
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>      &amp;shadows_point_budget, <span class="stringliteral">&quot;shadows.point_budget&quot;</span>, shadows::k_max_point_shadows,</div>
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>      {.name = <span class="stringliteral">&quot;Point lights casting&quot;</span>,</div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>       .min = 0,</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>       .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>       .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>       .description = <span class="stringliteral">&quot;Point shadows used at once, nearest first&quot;</span>}</div>
 <div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>  );</div>
 <div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>  <span class="keywordtype">double</span> shadows_full_resolution_ranges = <a class="code hl_function" href="classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65">param</a>(</div>

@@ -1177,7 +1177,7 @@ template&lt;typename T&gt; </td></tr>
 <div class="line">    &amp;shadows_point_budget, <span class="stringliteral">&quot;shadows.point_budget&quot;</span>, shadows::k_max_point_shadows,</div>
 <div class="line">    {.name = <span class="stringliteral">&quot;Point lights casting&quot;</span>,</div>
 <div class="line">     .min = 0,</div>
-<div class="line">     .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
+<div class="line">     .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
 <div class="line">     .description = <span class="stringliteral">&quot;Point shadows used at once, nearest first&quot;</span>}</div>
 <div class="line">)</div>
 </div><!-- fragment -->
@@ -1198,7 +1198,7 @@ template&lt;typename T&gt; </td></tr>
 <div class="line">    &amp;shadows_point_slots, <span class="stringliteral">&quot;shadows.point_slots&quot;</span>, shadows::k_default_point_shadows,</div>
 <div class="line">    {.name = <span class="stringliteral">&quot;Point shadow slots&quot;</span>,</div>
 <div class="line">     .min = 0,</div>
-<div class="line">     .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
+<div class="line">     .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(shadows::k_max_point_shadows),</div>
 <div class="line">     .description = <span class="stringliteral">&quot;Point lights that can hold a shadow, about 18 MB each at 512&quot;</span>,</div>
 <div class="line">     .requires_restart = <span class="keyword">true</span>}</div>
 <div class="line">)</div>
@@ -1289,7 +1289,7 @@ template&lt;typename T&gt; </td></tr>
 <div class="line">    &amp;shadows_spot_budget, <span class="stringliteral">&quot;shadows.spot_budget&quot;</span>, <a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>,</div>
 <div class="line">    {.name = <span class="stringliteral">&quot;Spot lights casting&quot;</span>,</div>
 <div class="line">     .min = 0,</div>
-<div class="line">     .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
+<div class="line">     .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
 <div class="line">     .description = <span class="stringliteral">&quot;Spot shadows used at once, nearest first&quot;</span>}</div>
 <div class="line">)</div>
 <div class="ttc" id="ashadow__constants_8hpp_html_a6d6d7be6eb24f0f4c9ab50215465f5d3"><div class="ttname"><a href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">renderer::shadows::k_max_spot_shadows</a></div><div class="ttdeci">constexpr uint32_t k_max_spot_shadows</div><div class="ttdoc">Ceilings of the slot settings which size the shader matrix arrays.</div><div class="ttdef"><b>Definition</b> shadow_constants.hpp:27</div></div>
@@ -1311,7 +1311,7 @@ template&lt;typename T&gt; </td></tr>
 <div class="line">    &amp;shadows_spot_slots, <span class="stringliteral">&quot;shadows.spot_slots&quot;</span>, shadows::k_default_spot_shadows,</div>
 <div class="line">    {.name = <span class="stringliteral">&quot;Spot shadow slots&quot;</span>,</div>
 <div class="line">     .min = 0,</div>
-<div class="line">     .max = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
+<div class="line">     .max = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="shadow__constants_8hpp.html#a6d6d7be6eb24f0f4c9ab50215465f5d3">shadows::k_max_spot_shadows</a>),</div>
 <div class="line">     .description = <span class="stringliteral">&quot;Spot lights that can hold a shadow, about 3 MB each at 512&quot;</span>,</div>
 <div class="line">     .requires_restart = <span class="keyword">true</span>}</div>
 <div class="line">)</div>
