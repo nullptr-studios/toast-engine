@@ -357,7 +357,7 @@ void Engine::init() {
 				}
 			}
 		}
-		const Box<Node> root = World::root();
+		Box<Node> root = World::root();
 		if (!root.exists()) {
 			return {false, "there is no root node to restart"};
 		}
