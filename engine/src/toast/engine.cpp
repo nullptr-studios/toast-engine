@@ -337,6 +337,40 @@ void Engine::init() {
 	console::Console::get().setAssetCheck([](std::string_view uri) {
 		return !assets::AssetManager::isInitialized() || assets::AssetManager::resolveURI(uri).has_value();
 	});
+	console::Console::get().setPassControl({
+	  .list =
+	      [] {
+		      std::vector<std::pair<std::string, bool>> passes;
+		      for (const auto& pass : renderer::listRenderPasses()) {
+			      passes.emplace_back(pass.name, pass.enabled);
+		      }
+		      return passes;
+	      },
+	  .set = [](std::string_view name, bool enabled) { renderer::setRenderPassEnabled(name, enabled); },
+	});
+	console::Console::get().setRestart([this]() -> console::Result {
+		{
+			std::scoped_lock lock(m->owners_mutex);
+			if (const auto it = m->owners.find(m->active_workspace); it != m->owners.end()) {
+				if (Workspace* workspace = it->second->asWorkspace(); workspace != nullptr && workspace->isValid()) {
+					return {false, "reload not available on Editor"};
+				}
+			}
+		}
+		Box<Node> root = World::root();
+		if (!root.exists()) {
+			return {false, "there is no root node to restart"};
+		}
+		const UID prefab = root->sourcePrefab().uid();
+		if (prefab.data() == 0) {
+			return {false, std::format("'{}' was not loaded from a prefab, so it cannot be reloaded", root->name())};
+		}
+		const std::string name {root->name()};    // the box dies with the node
+		World::cacheNode(*root);
+		World::destroyNode(*root);
+		World::loadNode(prefab);
+		return {true, std::format("reloading '{}'", name)};
+	});
 	console::Console::get().setNodeRoot([this]() -> Box<Node> {
 		{
 			std::scoped_lock lock(m->owners_mutex);
