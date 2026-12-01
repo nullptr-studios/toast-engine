@@ -7,9 +7,12 @@
 #include <cctype>
 #include <fstream>
 #include <map>
+#include <span>
 #include <sstream>
+#include <string_view>
 #include <toast/log.hpp>
 #include <toast/physics/physics_settings.hpp>
+#include <toast/world/editor_params.hpp>
 #include <vector>
 
 namespace toast::params {
@@ -149,6 +152,22 @@ auto upgradeRenderer(Document& doc) -> bool {
 	return changed;
 }
 
+void toChoiceIndex(Document& section, std::string_view key, std::span<const std::string_view> options) {
+	const auto it = section.find(key);
+	if (it == section.end() || !it->is_string()) {
+		return;
+	}
+	const auto text = it->get<std::string>();
+	const auto match = std::ranges::find_if(options, [&](std::string_view option) {
+		return std::ranges::equal(option, text, [](unsigned char a, unsigned char b) { return std::tolower(a) == std::tolower(b); });
+	});
+	if (match == options.end()) {
+		section.erase(std::string {key});
+	} else {
+		*it = static_cast<int64_t>(match - options.begin());
+	}
+}
+
 }
 
 auto upgradeLegacyConfig(const std::filesystem::path& config_dir) -> bool {
@@ -167,6 +186,60 @@ auto upgradeLegacyConfig(const std::filesystem::path& config_dir) -> bool {
 	upgrade("physics", upgradePhysics);
 	upgrade("renderer", upgradeRenderer);
 	return any;
+}
+
+auto migrateEditorConfig(const std::filesystem::path& config_dir, const std::filesystem::path& saved_config_dir) -> bool {
+	if (saved_config_dir.empty()) {
+		return false;
+	}
+	DirectoryConfigSource project_config {config_dir};
+	auto read = project_config.read("editor");
+	if (read.status != ReadStatus::ok || !read.document.is_object()) {
+		return false;
+	}
+
+	Document editor = std::move(read.document);
+	Document tags = Document::array();
+	if (const auto browser = editor.find("asset_browser"); browser != editor.end() && browser->is_object()) {
+		if (const auto it = browser->find("tags"); it != browser->end()) {
+			if (it->is_array()) {
+				tags = *it;
+			}
+			browser->erase("tags");
+		}
+		toChoiceIndex(*browser, "card_size", editor_options::asset_card_size);
+		toChoiceIndex(*browser, "sort_by", editor_options::asset_sort_by);
+		toChoiceIndex(*browser, "search_scope", editor_options::asset_search_scope);
+		if (browser->empty()) {
+			editor.erase("asset_browser");
+		}
+	}
+	if (editor.empty()) {
+		return false;
+	}
+
+	std::map<std::string, Document> user_groups;
+	user_groups.emplace("editor", std::move(editor));
+	if (!writeGroups(saved_config_dir, user_groups)) {
+		TOAST_ERROR(
+		    "Params", "Could not write the user settings in {}; the editor config was left as it was", saved_config_dir.string()
+		);
+		return false;
+	}
+
+	std::error_code ec;
+	if (tags.empty()) {
+		std::filesystem::remove(project_config.pathFor("editor"), ec);
+	} else {
+		Document remaining = Document::object();
+		remaining["asset_browser"]["tags"] = std::move(tags);
+		if (!project_config.write("editor", remaining)) {
+			TOAST_ERROR("Params", "Could not rewrite the editor config in {}", config_dir.string());
+			return false;
+		}
+	}
+	TOAST_INFO("Params", "Moved the editor preferences in {} to {}", config_dir.string(), saved_config_dir.string());
+	return true;
 }
 
 auto migrateProjectToast(const std::filesystem::path& toast_file, const std::filesystem::path& config_dir) -> bool {

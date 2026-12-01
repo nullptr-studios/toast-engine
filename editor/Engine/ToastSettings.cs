@@ -175,6 +175,8 @@ public static partial class ToastSettings {
 
 	public static bool Save() => toast_settings_save() != 0;
 
+	public static bool SaveGroup(string group) => toast_settings_save_group(group) != 0;
+
 	public static void Restore() => toast_settings_restore();
 
 	public static bool Cook(string configDir, string toastFile, string stageDir) =>
@@ -252,6 +254,9 @@ public static partial class ToastSettings {
 
 	[LibraryImport(EngineLib)]
 	private static partial int toast_settings_save();
+
+	[LibraryImport(EngineLib, StringMarshalling = StringMarshalling.Utf8)]
+	private static partial int toast_settings_save_group(string group);
 
 	[LibraryImport(EngineLib)]
 	private static partial void toast_settings_restore();

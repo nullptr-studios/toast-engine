@@ -494,6 +494,14 @@ auto toast_settings_save() noexcept -> int32_t {
 	return Registry::get().waitForApply(std::chrono::milliseconds(2000)) ? 1 : 0;
 }
 
+auto toast_settings_save_group(const char* group) noexcept -> int32_t {
+	if (group == nullptr) {
+		return 0;
+	}
+	Registry::get().requestSaveGroup(group);
+	return Registry::get().waitForApply(std::chrono::milliseconds(2000)) ? 1 : 0;
+}
+
 auto toast_settings_is_dirty() noexcept -> int32_t {
 	return Registry::get().dirtyGroups().empty() ? 0 : 1;
 }

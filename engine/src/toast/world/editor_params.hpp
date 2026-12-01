@@ -8,10 +8,20 @@
 
 #pragma once
 #include <algorithm>
+#include <array>
+#include <string>
+#include <string_view>
 #include <toast/export.hpp>
 #include <toast/params/group.hpp>
+#include <vector>
 
 namespace toast {
+
+namespace editor_options {
+inline constexpr std::array<std::string_view, 3> asset_card_size {"Small", "Medium", "Large"};
+inline constexpr std::array<std::string_view, 3> asset_sort_by {"Name", "Type", "Modified"};
+inline constexpr std::array<std::string_view, 2> asset_search_scope {"Everywhere", "CurrentFolder"};
+}
 
 struct EditorParams : params::Group<"editor"> {
 	using Kind = params::Kind;
@@ -148,6 +158,33 @@ struct EditorParams : params::Group<"editor"> {
 	float camera_orbit_max_radius = param(
 	    &camera_orbit_max_radius, "camera.orbit_max_radius", 5000.0F,
 	    {.name = "Farthest orbit", .min = 10.0F, .max = 100000.0F, .unit = "m", .kind = Kind::user}
+	);
+
+	bool asset_show_tags = param(&asset_show_tags, "asset_browser.show_tags", true, {.name = "Show tags", .kind = Kind::user});
+	bool asset_show_type_badge =
+	    param(&asset_show_type_badge, "asset_browser.show_type_badge", true, {.name = "Show type badge", .kind = Kind::user});
+	int64_t asset_card_size = param(
+	    &asset_card_size, "asset_browser.card_size", 1,
+	    {.name = "Card size", .kind = Kind::user, .options = editor_options::asset_card_size}
+	);
+	bool asset_show_core =
+	    param(&asset_show_core, "asset_browser.show_core", true, {.name = "Show core assets", .kind = Kind::user});
+	bool asset_show_cache = param(&asset_show_cache, "asset_browser.show_cache", false, {.name = "Show cache", .kind = Kind::user});
+	int64_t asset_sort_by = param(
+	    &asset_sort_by, "asset_browser.sort_by", 0,
+	    {.name = "Sort by", .kind = Kind::user, .options = editor_options::asset_sort_by}
+	);
+	bool asset_folders_first =
+	    param(&asset_folders_first, "asset_browser.folders_first", true, {.name = "Folders first", .kind = Kind::user});
+	int64_t asset_search_scope = param(
+	    &asset_search_scope, "asset_browser.search_scope", 0,
+	    {.name = "Search in", .kind = Kind::user, .options = editor_options::asset_search_scope}
+	);
+	bool asset_confirm_delete =
+	    param(&asset_confirm_delete, "asset_browser.confirm_delete", true, {.name = "Confirm delete", .kind = Kind::user});
+	std::vector<std::string> asset_hidden_patterns = param(
+	    &asset_hidden_patterns, "asset_browser.hidden_patterns", std::vector<std::string> {},
+	    {.name = "Hidden patterns", .kind = Kind::user, .description = "Names matching these wildcards are left out of the browser"}
 	);
 };
 
