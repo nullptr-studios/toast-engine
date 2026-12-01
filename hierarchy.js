@@ -1429,6 +1429,7 @@ var hierarchy =
     [ "renderer::VulkanTexture::Params", "structrenderer_1_1VulkanTexture_1_1Params.html", null ],
     [ "renderer::PostProcessParams::ParamValue", "structrenderer_1_1PostProcessParams_1_1ParamValue.html", null ],
     [ "toast::procedural::Part", "structtoast_1_1procedural_1_1Part.html", null ],
+    [ "toast::console::PassControl", "structtoast_1_1console_1_1PassControl.html", null ],
     [ "event::RenderPassList::PassInfo", "structevent_1_1RenderPassList_1_1PassInfo.html", null ],
     [ "renderer::VulkanRenderer::PassInfo", "structrenderer_1_1VulkanRenderer_1_1PassInfo.html", null ],
     [ "renderer::VoxelScenePatcher::Patched", "structrenderer_1_1VoxelScenePatcher_1_1Patched.html", null ],

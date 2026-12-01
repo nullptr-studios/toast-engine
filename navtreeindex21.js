@@ -52,11 +52,12 @@ var NAVTREEINDEX21 =
 "structtoast_1_1console_1_1Entry.html":[13,0,14,1,3],
 "structtoast_1_1console_1_1Layout.html":[13,0,14,1,4],
 "structtoast_1_1console_1_1LogLayout.html":[13,0,14,1,6],
-"structtoast_1_1console_1_1Rect.html":[13,0,14,1,8],
-"structtoast_1_1console_1_1Result.html":[13,0,14,1,9],
-"structtoast_1_1console_1_1RowLayout.html":[13,0,14,1,10],
-"structtoast_1_1console_1_1Scored.html":[13,0,14,1,11],
-"structtoast_1_1console_1_1View.html":[13,0,14,1,12],
+"structtoast_1_1console_1_1PassControl.html":[13,0,14,1,8],
+"structtoast_1_1console_1_1Rect.html":[13,0,14,1,9],
+"structtoast_1_1console_1_1Result.html":[13,0,14,1,10],
+"structtoast_1_1console_1_1RowLayout.html":[13,0,14,1,11],
+"structtoast_1_1console_1_1Scored.html":[13,0,14,1,12],
+"structtoast_1_1console_1_1View.html":[13,0,14,1,13],
 "structtoast_1_1console_1_1palette_1_1Color.html":[13,0,14,1,0,0],
 "structtoast_1_1detail_1_1ProjectGroups.html":[13,0,14,2,0],
 "structtoast_1_1input_1_1TrackpadDelta.html":[13,0,14,3,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX21 =
 "ui__system__interface_8hpp.html":[14,0,2,0,0,10,17],
 "ui__system__interface_8hpp_source.html":[14,0,2,0,0,10,17],
 "uid_8hpp.html":[14,0,2,0,0,31],
-"uid_8hpp_source.html":[14,0,2,0,0,31],
-"uri__handler_8hpp.html":[14,0,2,0,0,32]
+"uid_8hpp_source.html":[14,0,2,0,0,31]
 };

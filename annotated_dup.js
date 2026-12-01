@@ -1228,6 +1228,7 @@ var annotated_dup =
         [ "LineEditor", "classtoast_1_1console_1_1LineEditor.html", null ],
         [ "LogLayout", "structtoast_1_1console_1_1LogLayout.html", null ],
         [ "Model", "classtoast_1_1console_1_1Model.html", null ],
+        [ "PassControl", "structtoast_1_1console_1_1PassControl.html", null ],
         [ "Rect", "structtoast_1_1console_1_1Rect.html", null ],
         [ "Result", "structtoast_1_1console_1_1Result.html", null ],
         [ "RowLayout", "structtoast_1_1console_1_1RowLayout.html", null ],

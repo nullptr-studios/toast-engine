@@ -1,5 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="5,5,186,67"/>
-<area shape="rect" id="Node000001" href="$structtoast_1_1params_1_1Traits_3_01AssetRef_01_4.html" title=" " alt="" coords="234,14,388,58"/>
-<area shape="poly" id="edge802_Node000000_Node000001" title=" " alt="" coords="201,34,236,36,230,36,201,39"/>
+<area shape="rect" id="Node000000" href="$classtoast_1_1params_1_1ConfigSource.html" title=" " alt="" coords="5,48,210,76"/>
+<area shape="rect" id="Node000001" href="$classtoast_1_1params_1_1DirectoryConfigSource.html" title=" " alt="" coords="263,5,442,50"/>
+<area shape="poly" id="edge800_Node000000_Node000001" title=" " alt="" coords="224,43,265,40,260,41,225,48"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1PackConfigSource.html" title=" " alt="" coords="258,75,448,119"/>
+<area shape="poly" id="edge801_Node000000_Node000002" title=" " alt="" coords="225,76,260,83,254,84,225,82"/>
 </map>

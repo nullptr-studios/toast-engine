@@ -188,49 +188,55 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('console_8hpp_s
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keywordtype">void</span> setNodeRoot(std::function&lt;<a class="code hl_class" href="classtoast_1_1Box.html">Box&lt;Node&gt;</a>()&gt; <a class="code hl_enumvalue" href="node_8hpp.html#a98d11435d9b92e9901a40a71793fd680a63a9f0ea7bb98050796b649e85481845">root</a>);</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keywordtype">void</span> handleKey(<span class="keywordtype">int</span> key, <span class="keywordtype">int</span> mods);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="keywordtype">void</span> execute();</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  <span class="keywordtype">void</span> accept(<span class="keywordtype">bool</span> backwards);</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="keywordtype">void</span> applyEntry(<span class="keyword">const</span> <a class="code hl_struct" href="structtoast_1_1console_1_1Completion.html">Completion</a>&amp; completion, <span class="keywordtype">size_t</span> index, <span class="keyword">const</span> std::string&amp; text);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="keywordtype">void</span> moveSelection(<span class="keywordtype">int</span> step);</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keywordtype">void</span> navigateHistory(<span class="keywordtype">bool</span> older);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keywordtype">void</span> refresh();</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keyword">mutable</span> std::mutex m_mutex;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  std::atomic&lt;bool&gt; m_open {<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <a class="code hl_class" href="classtoast_1_1console_1_1LineEditor.html">LineEditor</a> m_editor;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  <a class="code hl_class" href="classtoast_1_1console_1_1Model.html">Model</a> m_model;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  <a class="code hl_struct" href="structtoast_1_1console_1_1Completion.html">Completion</a> m_completion;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keywordtype">size_t</span> m_selected = 0;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  std::vector&lt;std::string&gt; m_history;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <span class="keywordtype">int</span> m_history_position = -1;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  std::string m_draft;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  std::vector&lt;std::pair&lt;bool, std::string&gt;&gt; m_log;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  std::vector&lt;std::string&gt; m_pin_lines;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  std::chrono::steady_clock::time_point m_last_pin_update;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="keywordtype">bool</span> m_cycling = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <a class="code hl_struct" href="structtoast_1_1console_1_1Completion.html">Completion</a> m_cycle;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  std::string m_cycle_text;</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="keywordtype">size_t</span> m_cycle_index = 0;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  std::chrono::steady_clock::time_point m_last_message;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  <span class="keywordtype">bool</span> m_has_message = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  std::set&lt;int&gt; m_held;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <a class="code hl_class" href="classevent_1_1Listener.html">event::Listener</a> m_listener;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  <span class="keywordtype">bool</span> m_attached = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>};</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keywordtype">void</span> setPassControl(<a class="code hl_struct" href="structtoast_1_1console_1_1PassControl.html">PassControl</a> control);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="keywordtype">void</span> setRestart(std::function&lt;<a class="code hl_struct" href="structtoast_1_1console_1_1Result.html">Result</a>()&gt; restart);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="keywordtype">void</span> handleKey(<span class="keywordtype">int</span> key, <span class="keywordtype">int</span> mods);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keywordtype">void</span> execute();</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keywordtype">void</span> accept(<span class="keywordtype">bool</span> backwards);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keywordtype">void</span> applyEntry(<span class="keyword">const</span> <a class="code hl_struct" href="structtoast_1_1console_1_1Completion.html">Completion</a>&amp; completion, <span class="keywordtype">size_t</span> index, <span class="keyword">const</span> std::string&amp; text);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keywordtype">void</span> moveSelection(<span class="keywordtype">int</span> step);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="keywordtype">void</span> navigateHistory(<span class="keywordtype">bool</span> older);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keywordtype">void</span> refresh();</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  <span class="keyword">mutable</span> std::mutex m_mutex;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  std::atomic&lt;bool&gt; m_open {<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <a class="code hl_class" href="classtoast_1_1console_1_1LineEditor.html">LineEditor</a> m_editor;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <a class="code hl_class" href="classtoast_1_1console_1_1Model.html">Model</a> m_model;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <a class="code hl_struct" href="structtoast_1_1console_1_1Completion.html">Completion</a> m_completion;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="keywordtype">size_t</span> m_selected = 0;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  std::vector&lt;std::string&gt; m_history;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="keywordtype">int</span> m_history_position = -1;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  std::string m_draft;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  std::vector&lt;std::pair&lt;bool, std::string&gt;&gt; m_log;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  std::vector&lt;std::string&gt; m_pin_lines;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  std::chrono::steady_clock::time_point m_last_pin_update;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keywordtype">bool</span> m_cycling = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  <a class="code hl_struct" href="structtoast_1_1console_1_1Completion.html">Completion</a> m_cycle;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  std::string m_cycle_text;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <span class="keywordtype">size_t</span> m_cycle_index = 0;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  std::chrono::steady_clock::time_point m_last_message;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  <span class="keywordtype">bool</span> m_has_message = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  std::set&lt;int&gt; m_held;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  <a class="code hl_class" href="classevent_1_1Listener.html">event::Listener</a> m_listener;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  <span class="keywordtype">bool</span> m_attached = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>};</div>
 </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
 <div class="ttc" id="aclassevent_1_1Listener_html"><div class="ttname"><a href="classevent_1_1Listener.html">event::Listener</a></div><div class="ttdoc">manages the lifetime, subscription, and unsubscription of callbacks</div><div class="ttdef"><b>Definition</b> listener.hpp:39</div></div>
 <div class="ttc" id="aclasstoast_1_1Box_html"><div class="ttname"><a href="classtoast_1_1Box.html">toast::Box</a></div><div class="ttdoc">Intrusive reference-counted handle to a Node.</div><div class="ttdef"><b>Definition</b> box.hpp:35</div></div>
 <div class="ttc" id="aclasstoast_1_1console_1_1LineEditor_html"><div class="ttname"><a href="classtoast_1_1console_1_1LineEditor.html">toast::console::LineEditor</a></div><div class="ttdef"><b>Definition</b> line_editor.hpp:17</div></div>
-<div class="ttc" id="aclasstoast_1_1console_1_1Model_html"><div class="ttname"><a href="classtoast_1_1console_1_1Model.html">toast::console::Model</a></div><div class="ttdef"><b>Definition</b> model.hpp:55</div></div>
+<div class="ttc" id="aclasstoast_1_1console_1_1Model_html"><div class="ttname"><a href="classtoast_1_1console_1_1Model.html">toast::console::Model</a></div><div class="ttdef"><b>Definition</b> model.hpp:60</div></div>
 <div class="ttc" id="aexport_8hpp_html"><div class="ttname"><a href="export_8hpp.html">export.hpp</a></div></div>
 <div class="ttc" id="aline__editor_8hpp_html"><div class="ttname"><a href="line__editor_8hpp.html">line_editor.hpp</a></div><div class="ttdoc">The text of the console&#39;s one line and the.</div></div>
 <div class="ttc" id="amodel_8hpp_html"><div class="ttname"><a href="model_8hpp.html">model.hpp</a></div><div class="ttdoc">What the console knows about a line.</div></div>
 <div class="ttc" id="anode_8hpp_html_a98d11435d9b92e9901a40a71793fd680a63a9f0ea7bb98050796b649e85481845"><div class="ttname"><a href="node_8hpp.html#a98d11435d9b92e9901a40a71793fd680a63a9f0ea7bb98050796b649e85481845">toast::NodeState::root</a></div><div class="ttdeci">@ root</div><div class="ttdoc">The node is currently in use within world::root_node.</div><div class="ttdef"><b>Definition</b> node.hpp:55</div></div>
 <div class="ttc" id="astructtoast_1_1console_1_1Completion_html"><div class="ttname"><a href="structtoast_1_1console_1_1Completion.html">toast::console::Completion</a></div><div class="ttdef"><b>Definition</b> model.hpp:42</div></div>
+<div class="ttc" id="astructtoast_1_1console_1_1PassControl_html"><div class="ttname"><a href="structtoast_1_1console_1_1PassControl.html">toast::console::PassControl</a></div><div class="ttdef"><b>Definition</b> model.hpp:55</div></div>
+<div class="ttc" id="astructtoast_1_1console_1_1Result_html"><div class="ttname"><a href="structtoast_1_1console_1_1Result.html">toast::console::Result</a></div><div class="ttdef"><b>Definition</b> model.hpp:50</div></div>
 <div class="ttc" id="astructtoast_1_1console_1_1View_html"><div class="ttname"><a href="structtoast_1_1console_1_1View.html">toast::console::View</a></div><div class="ttdef"><b>Definition</b> console.hpp:27</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

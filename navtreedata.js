@@ -210,7 +210,7 @@ var NAVTREEINDEX =
 "structrenderer_1_1PostProcessSettings_1_1Fog.html#a48bcb831721948aeb77aca0fa4da5649",
 "structrenderer_1_1voxel__debug_1_1Rgb.html",
 "structtoast_1_1Workspace_1_1VoxelToolState.html#aa35278e72cdb44c13f202e23404793a4",
-"uri__handler_8hpp.html#ac00ab098ca7137e5151e4e8974fcad3e"
+"uri__handler_8hpp.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
