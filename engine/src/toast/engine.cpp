@@ -240,7 +240,6 @@ struct EnginePimpl {
 	event::SetShowOthers show_others;
 	bool show_others_warned = false;
 
-
 	std::unique_ptr<StartupSplash> splash = nullptr;
 	uint64_t splash_built = 0;
 	std::chrono::steady_clock::time_point splash_last_build;

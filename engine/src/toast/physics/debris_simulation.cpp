@@ -56,6 +56,8 @@ DebrisSimulation::DebrisSimulation(uint32_t max_particles)
 	m_retires = addHostBuffer(sizeof(uint32_t) * k_max_spawns_per_step);
 	m_grid = addPersistentBuffer(sizeof(uint32_t) * k_grid_cells * k_grid_stride);
 	m_shadow_bounds = addRingBuffer(sizeof(ShadowBounds), true);
+	m_cell_starts = addHostBuffer(sizeof(uint32_t) * (DebrisVolumeGrid::k_buckets + 1));
+	m_cell_volumes = addHostBuffer(sizeof(uint32_t) * DebrisVolumeGrid::k_max_entries);
 	setAcquireUsage(m_draw_args, renderer::sync::Usage::indirect_read);
 
 	bind(0, m_particles, Copy::previous);
@@ -68,6 +70,8 @@ DebrisSimulation::DebrisSimulation(uint32_t max_particles)
 	bind(7, m_retires);
 	bind(8, m_grid);
 	bind(9, m_shadow_bounds);
+	bind(10, m_cell_starts);
+	bind(11, m_cell_volumes);
 
 	const auto section = [this](renderer::VoxelGpuStorage::Section which) {
 		return [this, which]() -> vk::Buffer {
@@ -138,7 +142,8 @@ void DebrisSimulation::step(uint32_t steps, double fixed_delta, std::shared_ptr<
 	}
 
 	const auto spawn_count = static_cast<uint32_t>(std::min<size_t>(m_pending.size(), k_max_spawns_per_step));
-	const auto volume_count = world != nullptr ? static_cast<uint32_t>(std::min<size_t>(world->volumes.size(), k_max_volumes)) : 0u;
+	gatherVolumes(world.get());
+	const auto volume_count = static_cast<uint32_t>(m_volume_boxes.size());
 	const double total = static_cast<double>(steps) * fixed_delta;
 	const uint32_t substeps = std::min(steps, k_debris_max_substeps);
 
@@ -157,6 +162,7 @@ void DebrisSimulation::step(uint32_t steps, double fixed_delta, std::shared_ptr<
 	  .fade_out = k_fade_out_seconds,
 	  .max_speed = k_max_debris_speed,
 	  .max_spin = settings.debris_max_spin,
+	  .inverse_cell = m_volume_grid.inverseCell(),
 	};
 
 	m_world = world;
@@ -171,7 +177,7 @@ void DebrisSimulation::step(uint32_t steps, double fixed_delta, std::shared_ptr<
 
 		    const std::span<GpuVolume> volumes = ctx.hostData<GpuVolume>(m_volumes);
 		    for (uint32_t i = 0; i < volume_count && i < volumes.size(); ++i) {
-			    const renderer::VoxelCollisionWorld::Volume& volume = world->volumes[i];
+			    const renderer::VoxelCollisionWorld::Volume& volume = world->volumes[m_volume_sources[i]];
 			    volumes[i] = GpuVolume {
 			      .world_to_voxel = volume.world_to_voxel,
 			      .bounds = glm::vec4(volume.bounds_center, volume.bounds_radius),
@@ -180,6 +186,12 @@ void DebrisSimulation::step(uint32_t steps, double fixed_delta, std::shared_ptr<
 			      .record_index = volume.record_index,
 			    };
 		    }
+		    const auto copy_grid = [&ctx](BufferId id, std::span<const uint32_t> words) {
+			    const std::span<uint32_t> target = ctx.hostData<uint32_t>(id);
+			    std::copy_n(words.begin(), std::min(words.size(), target.size()), target.begin());
+		    };
+		    copy_grid(m_cell_starts, m_volume_grid.starts());
+		    copy_grid(m_cell_volumes, m_volume_grid.entries());
 
 		    ctx.dispatch(1, params, k_debris_reset_entry);
 		    if (params.retire_count > 0) {
@@ -292,6 +304,29 @@ auto DebrisSimulation::planSlots(double now, std::span<GpuSpawn> spawns, std::sp
 		m_spawn_order.emplace_back(*slot, m_next_sequence);
 	}
 	return retire_count;
+}
+
+void DebrisSimulation::gatherVolumes(const renderer::VoxelCollisionWorld* world) {
+	ZoneScopedN("physics::DebrisVolumes");
+	m_volume_boxes.clear();
+	m_volume_sources.clear();
+	const size_t count = world != nullptr ? world->volumes.size() : 0;
+	for (size_t i = 0; i < count; ++i) {
+		const renderer::VoxelCollisionWorld::Volume& volume = world->volumes[i];
+		const DebrisVolumeGrid::Box box {.min = volume.box_min, .max = volume.box_max};
+		if (!DebrisVolumeGrid::accepts(box)) {
+			continue;
+		}
+		if (m_volume_boxes.size() == k_max_volumes) {
+			if (!std::exchange(m_volume_cap_warned, true)) {
+				TOAST_WARN("Physics", "Debris collides with {} of {} voxel volumes, the rest are ignored", k_max_volumes, count);
+			}
+			break;
+		}
+		m_volume_boxes.push_back(box);
+		m_volume_sources.push_back(static_cast<uint32_t>(i));
+	}
+	m_volume_grid.build(m_volume_boxes);
 }
 
 auto DebrisSimulation::findFreeSlot(double now) -> std::optional<uint32_t> {
