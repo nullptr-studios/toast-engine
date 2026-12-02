@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <charconv>
+#include <cmath>
 #include <future>
 #include <toast/assets/asset_manager.hpp>
 #include <toast/scripting/lua_state.hpp>
@@ -570,6 +571,18 @@ void INodeOwner::applyFieldValues(Node& node, const assets::Prefab::BasicNode& d
 			f.set(&node, f_data->value);
 		}
 	});
+
+	// Editing leaves scales like 1.00013 behind and voxels only take a unit scale
+	if (auto* node_3d = reflect_cast<Node3D>(&node)) {
+		for (int axis = 0; axis < 3; ++axis) {
+			const float value = node_3d->scale[axis];
+			const float whole = std::round(value);
+			const float rounded = std::abs(value - whole) < 1.0e-3f ? whole : std::round(value * 1000.0f) / 1000.0f;
+			if (rounded != 0.0f) {
+				node_3d->scale[axis] = rounded;
+			}
+		}
+	}
 }
 
 void INodeOwner::applyLuaOverrides(Node& node, const assets::Prefab::BasicNode& data, const scripting::NodeResolver& find_node) {

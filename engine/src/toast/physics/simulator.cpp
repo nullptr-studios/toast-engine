@@ -39,7 +39,7 @@ struct Simulator::ContactNoticeBatch : event::Event<ContactNoticeBatch> {
 };
 
 namespace {
-constexpr float unit_scale_tolerance = 1.0e-4f;
+constexpr float unit_scale_tolerance = 1.0e-3f;
 constexpr float k_voxel_half_diagonal = 0.8660254f * voxel::k_voxel_size;
 
 struct CachedManifoldKey {
@@ -2126,9 +2126,14 @@ void Simulator::releaseSleeper(BodyID sleeper, BodyID other, const glm::vec3& no
 		return;
 	}
 
+	// A spring that loses its load has to move again
+	const bool hovering = sleeper.slot < m_joint_hovering.size() && m_joint_hovering[sleeper.slot] != 0;
 	const Body* neighbor = tryGetBody(other);
 	if (neighbor == nullptr) {
 		body->asleep_seconds = k_support_check_now;
+		if (hovering) {
+			wakeBody(sleeper);
+		}
 		return;
 	}
 	if (neighbor->type == BodyType::dynamic_body && neighbor->awake &&
@@ -2138,7 +2143,7 @@ void Simulator::releaseSleeper(BodyID sleeper, BodyID other, const glm::vec3& no
 
 	const glm::vec3 gravity = tunables().gravity;
 	const float gravity_length = glm::length(gravity);
-	if (gravity_length > 1.0e-6f && glm::dot(normal_to_other, -gravity / gravity_length) > k_resting_on_normal) {
+	if (not hovering && gravity_length > 1.0e-6f && glm::dot(normal_to_other, -gravity / gravity_length) > k_resting_on_normal) {
 		return;
 	}
 
@@ -2272,11 +2277,16 @@ auto Simulator::sleepScale(size_t slot) const -> float {
 }
 
 auto Simulator::isStill(const Body& body, float scale) const -> bool {
+	return isStill(body, scale, body.linear_velocity, body.angular_velocity);
+}
+
+auto Simulator::isStill(const Body& body, float scale, const glm::vec3& linear_velocity, const glm::vec3& angular_velocity) const
+    -> bool {
 	const float linear_limit = tunables().sleep_linear_threshold * scale;
 	const float angular_limit =
 	    effectiveAngularLimit(body, tunables().sleep_angular_threshold * scale, tunables().sleep_linear_threshold * scale);
-	const float linear_speed_squared = glm::dot(body.linear_velocity, body.linear_velocity);
-	const float angular_speed_squared = glm::dot(body.angular_velocity, body.angular_velocity);
+	const float linear_speed_squared = glm::dot(linear_velocity, linear_velocity);
+	const float angular_speed_squared = glm::dot(angular_velocity, angular_velocity);
 	return std::isfinite(linear_speed_squared) && std::isfinite(angular_speed_squared) &&
 	       linear_speed_squared <= linear_limit * linear_limit && angular_speed_squared <= angular_limit * angular_limit;
 }
@@ -3331,7 +3341,20 @@ void Simulator::updateSleeping(float dt) {
 			continue;
 		}
 
-		bool still = isStill(body, sleepScale(index));
+		bool still = false;
+		if (index < m_joint_substepped.size() && m_joint_substepped[index] != 0) {
+			// Gravity lands on the first substep so a body held up by a spring ends every step with leftover speed at rest
+			const glm::vec3 previous_center = body.previous_position + (body.previous_rotation * body.local_center_of_mass);
+			const glm::quat turn = body.rotation * glm::conjugate(body.previous_rotation);
+			still = isStill(
+			    body,
+			    sleepScale(index),
+			    (body.worldCenterOfMass() - previous_center) / dt,
+			    glm::vec3(turn.x, turn.y, turn.z) * (2.0f / dt)
+			);
+		} else {
+			still = isStill(body, sleepScale(index));
+		}
 		if (still && body.sleep_timer > 0.0f &&
 		    driftSince(body, body.sleep_anchor_center, body.sleep_anchor_rotation) > tunables().sleep_drift) {
 			body.sleep_timer = 0.0f;
@@ -4203,6 +4226,7 @@ void Simulator::jointBodies(const Joint& joint, Body*& body_a, Body*& body_b) {
 void Simulator::prepareJoints(float dt) {
 	m_joint_rows.resize(m_joints.size());
 	m_joint_active.assign(m_joints.size(), 0);
+	m_joint_hovering.assign(m_bodies.size(), 0);
 	if (m_joint_count == 0) {
 		return;
 	}
@@ -4215,6 +4239,13 @@ void Simulator::prepareJoints(float dt) {
 		JointSlot& slot = m_joints[index];
 		if (not slot.occupied) {
 			continue;
+		}
+		if (slot.joint.levitating && std::holds_alternative<LevitationParams>(slot.joint.descriptor.params)) {
+			for (const BodyID id : {slot.joint.descriptor.body_a, slot.joint.descriptor.body_b}) {
+				if (valid(id)) {
+					m_joint_hovering[id.slot] = 1;
+				}
+			}
 		}
 
 		Body* body_a = nullptr;
@@ -7053,6 +7084,7 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 	ZoneScopedN("physics::SolveIslands");
 	ZoneValue(static_cast<uint64_t>(islands.size()));
 
+	m_joint_substepped.assign(m_bodies.size(), 0);
 	if (islands.empty()) {
 		return;
 	}
@@ -7315,6 +7347,7 @@ void Simulator::solveJointedIsland(
 
 	for_each_body([&](BodyID id, Body& body) {
 		m_joint_predicted_center[id.slot] = body.worldCenterOfMass();
+		m_joint_substepped[id.slot] = 1;
 		body.position = body.previous_position;
 		body.rotation = body.previous_rotation;
 		settle_inertia(body);

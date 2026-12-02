@@ -3,6 +3,8 @@
 #include "toast/physics/simulator.hpp"
 #include "world.hpp"
 
+#include <cmath>
+
 namespace toast {
 
 namespace {
@@ -182,7 +184,14 @@ void Node3D::syncTransform() const {
 
 		// Convert the combined world edit back to local TRS so the next sync starts from the result we just applied.
 		const glm::mat4 desired_local = glm::inverse(parent_mat) * desired_world;
+		const glm::vec3 scale_before = scale;
 		decomposeTransform(desired_local, position, rotation, scale);
+		for (int axis = 0; axis < 3; ++axis) {
+			// The round trip through a matrix is off by a hair each time and it adds up over a drag
+			if (std::abs(scale[axis] - scale_before[axis]) <= 1.0e-5f * std::abs(scale_before[axis])) {
+				scale[axis] = scale_before[axis];
+			}
+		}
 		composeTransform(m_transform, position, rotation, scale);
 
 		m_previous_position = position;

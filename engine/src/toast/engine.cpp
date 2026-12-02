@@ -240,7 +240,6 @@ struct EnginePimpl {
 	event::SetShowOthers show_others;
 	bool show_others_warned = false;
 
-	/// Up from the shader compile until the renderer drew a frame without building a pipeline
 	std::unique_ptr<StartupSplash> splash = nullptr;
 	uint64_t splash_built = 0;
 	std::chrono::steady_clock::time_point splash_last_build;
@@ -685,6 +684,8 @@ void Engine::tick() {
 	// Before the window polls so the splash sees its own close button
 	if (m->splash && m->renderer && m->window) {
 		revealGameWindow();
+	} else if (m->shared_target != nullptr) {
+		updateEditorSplash();
 	}
 
 	params::Registry::get().applyPending();
@@ -950,7 +951,7 @@ void Engine::createSDLWindow(const char* w_name) {
 	}
 
 #if defined(TOAST_DEV_TOOLS)
-	// Overlay above the game UI and hidden until F3
+	// Overlay above the game UI and hidden until F4
 	auto debug_pass =
 	    std::make_unique<renderer::DebugPass>(*m->vulkan_core, color_format, depth_format, extent, &cluster_lighting_pass_ref);
 	debug_pass->setEditorPanelsEnabled(false);
@@ -992,6 +993,26 @@ void Engine::revealGameWindow() {
 	m->renderer->setDisplayHdr(display_hdr.sdr_white, display_hdr.headroom);
 }
 
+void Engine::updateEditorSplash() {
+	constexpr auto k_quiet_close = std::chrono::milliseconds(500);
+	const auto now = std::chrono::steady_clock::now();
+	const auto activity = renderer::pipelineBuildActivity();
+	if (!activity.building.empty()) {
+		m->splash_last_build = now;
+		if (!m->splash) {
+			m->splash = std::make_unique<StartupSplash>(SDL_WINDOW_ALWAYS_ON_TOP | SDL_WINDOW_NOT_FOCUSABLE);
+		}
+	}
+	if (!m->splash) {
+		return;
+	}
+	if (now - m->splash_last_build > k_quiet_close) {
+		m->splash.reset();
+		return;
+	}
+	m->splash->update("Compiling pipelines", static_cast<size_t>(activity.built), 0, activity.building);
+}
+
 void Engine::createAvaloniaWindow() {
 	ZoneScoped;
 	params::Registry::get().setAuthoringLayer(params::Layer::project);
@@ -1001,14 +1022,12 @@ void Engine::createAvaloniaWindow() {
 	// Compile every stale shader up front
 	renderer::ShaderCompiler::setFullOptimization(false);
 	renderer::ShaderCompiler::setMaxParallelCompiles(std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 16));
-	{
-		StartupSplash splash;
-		renderer::ShaderCache::get().compileAllAtStartup([&splash](const renderer::ShaderCache::StartupProgress& progress) {
-			splash.update("Compiling shaders", progress.finished, progress.total, progress.compiling);
-		});
-		if (splash.closeRequested()) {
-			event::send<event::ExitApplication>();
-		}
+	auto splash = std::make_unique<StartupSplash>();
+	renderer::ShaderCache::get().compileAllAtStartup([&splash](const renderer::ShaderCache::StartupProgress& progress) {
+		splash->update("Compiling shaders", progress.finished, progress.total, progress.compiling);
+	});
+	if (splash->closeRequested()) {
+		event::send<event::ExitApplication>();
 	}
 
 	auto output_target = std::make_unique<renderer::SharedTextureOutputTarget>(*m->vulkan_core, vk::Extent2D(1080, 720));
@@ -1020,8 +1039,15 @@ void Engine::createAvaloniaWindow() {
 
 	m->renderer = std::make_unique<renderer::VulkanRenderer>(*m->vulkan_core, std::move(output_target));
 
+	auto scene_passes = std::async(std::launch::async, [&] {
+		return &addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
+	});
+	while (scene_passes.wait_for(std::chrono::milliseconds(30)) != std::future_status::ready) {
+		updatePipelineSplash(*splash);
+	}
 	[[maybe_unused]]
-	const auto& cluster_lighting_pass_ref = addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
+	const auto& cluster_lighting_pass_ref = *scene_passes.get();
+	splash.reset();
 
 	// Editor overlays, drawn after the tonemap in display space (see DebugPass::stage() / GridPass::stage())
 	m->renderer->addRenderPass(std::make_unique<renderer::GridPass>(*m->vulkan_core, color_format, depth_format, extent));

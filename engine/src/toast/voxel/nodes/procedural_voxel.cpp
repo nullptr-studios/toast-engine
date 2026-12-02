@@ -163,6 +163,70 @@ auto planeToPiece(glm::vec4 plane, const voxel::LatticePlacement& placement) noe
 	return {normal, plane.w + glm::dot(glm::vec3(plane), glm::vec3(placement.offset))};
 }
 
+void mirrorBaked(
+    Node& source, const Box<Node>& into, const BakeTarget& target, const glm::mat4& source_to_shape,
+    const glm::mat4& into_to_shape, bool merged
+) {
+	std::vector<Box<Node>> others;
+	for (const Box<Node>& child_box : source.children()) {
+		if (!child_box.exists()) {
+			continue;
+		}
+		Node& child = const_cast<Node&>(*child_box);
+		if (auto* group = reflect_cast<VoxelGroup>(&child)) {
+			if (!child.enabled()) {
+				continue;
+			}
+			Box<Node> made = target.add_group(into, group->name());
+			auto* made_3d = made.exists() ? reflect_cast<Node3D>(&*made) : nullptr;
+			if (made_3d == nullptr) {
+				continue;
+			}
+			group->syncTransform();
+			made_3d->position = group->position;
+			made_3d->rotation = group->rotation;
+			made_3d->scale = group->scale;
+			made_3d->syncTransform();
+			const glm::mat4 group_to_shape = into_to_shape * group->getTransform();
+			if (!merged && group->mergesVolumes()) {
+				target.add_model(made, group_to_shape, group->name(), ProceduralVoxel::partKeyOf(*group));
+			}
+			mirrorBaked(child, made, target, source_to_shape * group->getTransform(), group_to_shape, merged || group->mergesVolumes());
+		} else if (auto* piece = reflect_cast<VoxelPiece>(&child)) {
+			if (!child.enabled()) {
+				continue;
+			}
+			if (!merged && piece->kind() == PieceKind::fill) {
+				target.add_model(into, into_to_shape, piece->name(), ProceduralVoxel::partKeyOf(*piece));
+			}
+			piece->syncTransform();
+			mirrorBaked(child, into, target, source_to_shape * piece->getTransform(), into_to_shape, merged);
+		} else if (reflect_cast<VoxelBucket>(&child) == nullptr) {
+			others.push_back(child_box);
+		}
+	}
+
+	for (const Box<Node>& other : others) {
+		// The pieces above are gone after the bake so their transform goes into the node
+		auto* other_3d = reflect_cast<Node3D>(&const_cast<Node&>(*other));
+		if (other_3d != nullptr && source_to_shape != into_to_shape) {
+			other_3d->syncTransform();
+			glm::vec3 skew;
+			glm::vec4 perspective;
+			glm::decompose(
+			    glm::inverse(into_to_shape) * source_to_shape * other_3d->getTransform(),
+			    other_3d->scale,
+			    other_3d->rotation,
+			    other_3d->position,
+			    skew,
+			    perspective
+			);
+			other_3d->syncTransform();
+		}
+		target.move(other, into);
+	}
+}
+
 auto insideProceduralVoxel(Node& node) -> bool {
 	return owningProceduralVoxel(node) != nullptr;
 }

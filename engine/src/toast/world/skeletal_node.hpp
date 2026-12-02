@@ -33,6 +33,18 @@ public:
 	[[Reflect]]
 	void stop();
 
+	/// Plays a clip over the base one on @p bone_name and every bone below it, at normal speed
+	/// Repeating the same looping layer keeps it running
+	[[Reflect]]
+	auto playLayer(std::string_view clip_name, std::string_view bone_name, bool loop, float fade_seconds) -> bool;
+
+	[[Reflect]]
+	void stopLayer(float fade_seconds);
+
+	/// Rotates a bone around its own pivot in skeleton space on top of the clips, kept until set again
+	[[Reflect]]
+	auto setBoneRotation(std::string_view bone_name, const glm::quat& rotation) -> bool;
+
 	[[Reflect]]
 	void pause(bool value) {
 		m_playback.paused = value;
@@ -129,6 +141,9 @@ private:
 	auto bindSkeleton() -> const assets::Skeleton*;
 	void bindTracks(const assets::Skeleton& skeleton);
 	void computeModel(const assets::Skeleton& skeleton);
+	/// @returns true while the layer changes the pose
+	auto advanceLayer(float delta) -> bool;
+	void composePose(const assets::Skeleton& skeleton);
 	void applyNodeTracks();
 	void applyAttachments(const assets::Skeleton& skeleton);
 	auto resolveNode(const std::string& name) -> Node3D*;
@@ -154,16 +169,32 @@ private:
 	[[Reflect, Name("Draw Bones"), Group("Debug")]]
 	bool m_draw_bones = false;
 
+	struct Layer {
+		ClipPlayback playback;
+		/// -1 for tracks outside the layer
+		std::vector<int32_t> track_to_bone;
+		int32_t bone = -1;
+		bool loop = false;
+		float weight = 0.0f;
+		float target_weight = 0.0f;
+		float fade_rate = 0.0f;
+	};
+
 	ClipPlayback m_playback;
+	Layer m_layer;
 
 	/// Held so a cleared or swapped Skeleton field cannot free m_bound or reuse its address
 	assets::Handle<assets::Skeleton> m_bound_asset;
 	const assets::Skeleton* m_bound = nullptr;
 	std::vector<assets::BonePose> m_local;
+	/// m_local with the layer on top
+	std::vector<assets::BonePose> m_pose;
 	std::vector<assets::BonePose> m_fade_from;
 	float m_fade_time = 0.0f;
 	float m_fade_duration = 0.0f;
 	std::vector<glm::mat4> m_model;
+	std::vector<glm::quat> m_bone_rotations;
+	bool m_pose_dirty = false;
 	std::vector<int32_t> m_parents;
 
 	/// Per track of m_track_clip, -1 for tracks that target nodes

@@ -11,10 +11,20 @@ namespace toast {
 namespace {
 
 const glm::mat4 k_identity {1.0f};
+const glm::quat k_no_rotation {1.0f, 0.0f, 0.0f, 0.0f};
+constexpr float k_min_fade = 1.0e-4f;
 
 auto poseMatrix(const assets::BonePose& pose) -> glm::mat4 {
 	return glm::translate(glm::mat4(1.0f), pose.translation) * glm::mat4_cast(pose.rotation) *
 	       glm::scale(glm::mat4(1.0f), pose.scale);
+}
+
+auto blendPose(const assets::BonePose& from, const assets::BonePose& to, float t) -> assets::BonePose {
+	return {
+	  .rotation = glm::slerp(from.rotation, to.rotation, t),
+	  .translation = glm::mix(from.translation, to.translation, t),
+	  .scale = glm::mix(from.scale, to.scale, t),
+	};
 }
 
 }
@@ -51,12 +61,70 @@ void SkeletalNode::onReflectedFieldChanged(std::string_view field_name) {
 	Node3D::onReflectedFieldChanged(field_name);
 	if (field_name == "m_clips") {
 		m_playback.dropIfRemoved(m_clips);
+		m_layer.playback.dropIfRemoved(m_clips);
+		m_pose_dirty = true;
 		m_track_clip = nullptr;
 	}
 }
 
 void SkeletalNode::stop() {
 	m_playback.stop();
+}
+
+auto SkeletalNode::playLayer(std::string_view clip_name, std::string_view bone_name, bool loop, float fade_seconds) -> bool {
+	const assets::Skeleton* skeleton = bindSkeleton();
+	if (skeleton == nullptr) {
+		return false;
+	}
+	const int32_t bone = skeleton->find(bone_name);
+	if (bone < 0) {
+		TOAST_WARN("Animation", "'{}' has no bone '{}' to layer a clip on", name(), bone_name);
+		return false;
+	}
+	const auto* clip = resolveClip(m_clips, clip_name, name());
+	if (clip == nullptr) {
+		return false;
+	}
+
+	m_layer.target_weight = 1.0f;
+	m_layer.fade_rate = 1.0f / std::max(fade_seconds, k_min_fade);
+	const bool running = m_layer.playback.playing && m_layer.playback.clip == &(*clip)->clip() && m_layer.bone == bone;
+	if (running && loop && m_layer.loop) {
+		return true;
+	}
+
+	m_layer.bone = bone;
+	m_layer.loop = loop;
+	m_layer.playback.start(*clip);
+
+	std::vector<bool> inside(skeleton->bones().size());
+	for (size_t i = 0; i < inside.size(); ++i) {
+		const int32_t parent = skeleton->bones()[i].parent;
+		inside[i] = std::cmp_equal(i, bone) || (parent >= 0 && inside[parent]);
+	}
+	m_layer.track_to_bone.clear();
+	for (const auto& track : m_layer.playback.clip->tracks) {
+		const int32_t target = skeleton->find(track.target_node);
+		m_layer.track_to_bone.push_back(target >= 0 && inside[target] ? target : -1);
+	}
+	return true;
+}
+
+void SkeletalNode::stopLayer(float fade_seconds) {
+	m_layer.target_weight = 0.0f;
+	m_layer.fade_rate = 1.0f / std::max(fade_seconds, k_min_fade);
+}
+
+auto SkeletalNode::setBoneRotation(std::string_view bone_name, const glm::quat& rotation) -> bool {
+	const int32_t bone = boneIndex(bone_name);
+	if (bone < 0) {
+		return false;
+	}
+	if (m_bone_rotations[bone] != rotation) {
+		m_bone_rotations[bone] = rotation;
+		m_pose_dirty = true;
+	}
+	return true;
 }
 
 void SkeletalNode::init() {
@@ -131,15 +199,18 @@ auto SkeletalNode::bindSkeleton() -> const assets::Skeleton* {
 	m_skin_bones.clear();
 	m_track_clip = nullptr;
 	m_track_to_bone.clear();
+	m_layer = {};
 
 	const size_t count = found != nullptr ? found->bones().size() : 0;
 	m_local.resize(count);
 	m_model.assign(count, glm::mat4(1.0f));
+	m_bone_rotations.assign(count, k_no_rotation);
 	m_parents.resize(count);
 	for (size_t i = 0; i < count; ++i) {
 		m_local[i] = found->bones()[i].rest;
 		m_parents[i] = found->bones()[i].parent;
 	}
+	m_pose = m_local;
 	if (found != nullptr) {
 		computeModel(*found);
 	}
@@ -163,11 +234,44 @@ void SkeletalNode::bindTracks(const assets::Skeleton& skeleton) {
 }
 
 void SkeletalNode::computeModel(const assets::Skeleton& skeleton) {
-	for (size_t i = 0; i < m_local.size(); ++i) {
-		const glm::mat4 local = poseMatrix(m_local[i]);
+	for (size_t i = 0; i < m_pose.size(); ++i) {
+		const glm::mat4 local = poseMatrix(m_pose[i]);
 		const int32_t parent = skeleton.bones()[i].parent;
 		m_model[i] = parent >= 0 ? m_model[parent] * local : local;
+		if (m_bone_rotations[i] != k_no_rotation) {
+			const glm::vec4 pivot = m_model[i][3];
+			m_model[i] = glm::mat4_cast(m_bone_rotations[i]) * m_model[i];
+			m_model[i][3] = pivot;
+		}
 	}
+}
+
+auto SkeletalNode::advanceLayer(float delta) -> bool {
+	if (m_layer.playback.clip == nullptr) {
+		return false;
+	}
+	m_layer.playback.advance(delta, 1.0f, m_layer.loop);
+	if (!m_layer.playback.playing) {
+		m_layer.target_weight = 0.0f;
+	}
+	const float step = m_layer.fade_rate * delta;
+	m_layer.weight += std::clamp(m_layer.target_weight - m_layer.weight, -step, step);
+	if (m_layer.weight <= 0.0f && m_layer.target_weight <= 0.0f) {
+		m_layer = {};
+	}
+	return true;
+}
+
+void SkeletalNode::composePose(const assets::Skeleton& skeleton) {
+	m_pose = m_local;
+	if (m_layer.playback.clip != nullptr) {
+		m_layer.playback.clip->sampleInto(m_layer.playback.time, m_layer.track_to_bone, m_pose);
+		for (size_t i = 0; i < m_pose.size(); ++i) {
+			m_pose[i] = blendPose(m_local[i], m_pose[i], m_layer.weight);
+		}
+	}
+	computeModel(skeleton);
+	m_pose_dirty = false;
 }
 
 void SkeletalNode::applyNodeTracks() {
@@ -263,25 +367,31 @@ void SkeletalNode::tick() {
 	}
 
 	// Holds the last pose when paused or stopped so attachments still follow a moved skeleton asset
-	if (m_playback.advance(static_cast<float>(Time::delta()), m_speed, m_loop)) {
+	const auto delta = static_cast<float>(Time::delta());
+	const bool base_moved = m_playback.advance(delta, m_speed, m_loop);
+	if (base_moved) {
 		bindTracks(*skeleton);
 		for (size_t i = 0; i < m_local.size(); ++i) {
 			m_local[i] = skeleton->bones()[i].rest;
 		}
 		m_playback.clip->sampleInto(m_playback.time, m_track_to_bone, m_local);
 		if (m_fade_duration > 0.0f && m_fade_from.size() == m_local.size()) {
-			m_fade_time += static_cast<float>(Time::delta());
+			m_fade_time += delta;
 			const float t = std::min(m_fade_time / m_fade_duration, 1.0f);
 			for (size_t i = 0; i < m_local.size(); ++i) {
-				m_local[i].translation = glm::mix(m_fade_from[i].translation, m_local[i].translation, t);
-				m_local[i].rotation = glm::slerp(m_fade_from[i].rotation, m_local[i].rotation, t);
-				m_local[i].scale = glm::mix(m_fade_from[i].scale, m_local[i].scale, t);
+				m_local[i] = blendPose(m_fade_from[i], m_local[i], t);
 			}
 			if (t >= 1.0f) {
 				m_fade_duration = 0.0f;
 			}
 		}
-		computeModel(*skeleton);
+	}
+
+	const bool layer_moved = advanceLayer(delta);
+	if (base_moved || layer_moved || m_pose_dirty) {
+		composePose(*skeleton);
+	}
+	if (base_moved) {
 		applyNodeTracks();
 		if (!m_playback.playing) {
 			clip_finished.fire(m_playback.clip->name);

@@ -878,6 +878,8 @@ auto Workspace::promoteNode(Box<Node>& target, std::string_view path) -> Box<Nod
 	// Spawn the saved file as a prefab child of the same parent
 	auto uid = assets::resolveURI(path);
 	if (uid.has_value()) {
+		// Written over a prefab that is already loaded
+		assets::AssetManager::get().replacePrefab(*uid, prefab);
 		Box<Node> spawned = requestRuntimeSpawn(parent, *uid);
 		if (auto* spawned_3d = spawned.exists() ? reflect_cast<Node3D>(&*spawned) : nullptr; spawned_3d && placement) {
 			std::tie(spawned_3d->position, spawned_3d->rotation, spawned_3d->scale) = *placement;
