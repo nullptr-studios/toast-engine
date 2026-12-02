@@ -22,6 +22,7 @@
 
 #include <bit>
 #include <deque>
+#include <numeric>
 #include <thread>
 #include <toast/voxel/assets/voxel_model.hpp>
 #include <toast/voxel/mass_accumulator.hpp>
@@ -30,6 +31,12 @@
 #include <toast/world/world_events.hpp>
 
 namespace physics {
+
+struct Simulator::ContactNoticeBatch : event::Event<ContactNoticeBatch> {
+	explicit ContactNoticeBatch(std::vector<ContactNotice>&& batch) : notices(std::move(batch)) { }
+
+	std::vector<ContactNotice> notices;
+};
 
 namespace {
 constexpr float unit_scale_tolerance = 1.0e-4f;
@@ -199,6 +206,7 @@ Simulator::Simulator() {
 	});
 	// A new level starts with the settings wind
 	m_listener.subscribe<event::SetWorldRoot>([](event::SetWorldRoot&) { resetWind(); }, 10);
+	m_listener.subscribe<ContactNoticeBatch>([](ContactNoticeBatch& batch) { deliverContactNotices(batch.notices); });
 }
 
 void Simulator::setWind(const glm::vec3& wind) {
@@ -368,7 +376,7 @@ void Simulator::registerRigidbody(Rigidbody& node) {
 	node.assignBody(body);
 	if (instance->valid(body)) {
 		setBodyEnabled(body, node.enabled());
-		NodeBinding binding {.body = body, .node = node.box().as<Rigidbody>()};
+		NodeBinding binding {.body = body, .node = node.box().as<Rigidbody>(), .dynamic = node.box().as<DynamicRigidbody>()};
 
 		size_t registered_shape_count = 0;
 		for (const auto& child : node.children()) {
@@ -412,6 +420,7 @@ void Simulator::registerRigidbody(Rigidbody& node) {
 		}
 
 		instance->m_node_bindings.emplace_back(std::move(binding));
+		instance->invalidateBodyOwners();
 
 		if (registered_shape_count == 0) {
 			TOAST_WARN("Physics", "Rigidbody '{}' registered without an enabled valid collider", node.name());
@@ -459,6 +468,7 @@ void Simulator::unregisterRigidbody(Rigidbody& node) {
 	}
 	instance->destroyBody(body);
 	std::erase_if(instance->m_node_bindings, [body](const NodeBinding& binding) { return binding.body == body; });
+	instance->invalidateBodyOwners();
 	node.assignBody({});
 }
 
@@ -561,6 +571,7 @@ void Simulator::registerVoxelNode(toast::VoxelNode& node) {
 		  .source_model = node.getModel().uid().data(),
 		  .source_palette = node.paletteUid(),
 		});
+		instance->invalidateBodyOwners();
 
 		if (dynamic_body) {
 			instance->rebuildMassProperties(body);
@@ -609,6 +620,7 @@ void Simulator::unregisterVoxelNode(toast::VoxelNode& node) {
 	std::erase_if(instance->m_voxel_bindings, [&node](const VoxelNodeBinding& binding) {
 		return binding.node.exists() && &*binding.node == &node;
 	});
+	instance->invalidateBodyOwners();
 	node.assignBody({});
 	node.assignShape({});
 
@@ -670,6 +682,14 @@ void Simulator::unregisterTrigger(Trigger& node) {
 auto Simulator::nodeFor(BodyID body) -> toast::Box<toast::Node> {
 	if (not instance) {
 		return {};
+	}
+
+	if (onSimulatorThread() && instance->m_phase.load(std::memory_order_relaxed) != SimulationPhase::worker_execution) {
+		const BodyOwner* owner = instance->ownerOf(body);
+		if (owner == nullptr) {
+			return {};
+		}
+		return owner->rigidbody.exists() ? toast::Box<toast::Node>(owner->rigidbody) : toast::Box<toast::Node>(owner->voxel);
 	}
 
 	const auto rigidbody_binding =
@@ -836,6 +856,7 @@ void Simulator::tick() {
 	// push poses after simulation settles
 	publishTransforms();
 	publishJoints();
+	flushContactNotices();
 	publishVoxelRenderRecords();
 	m_query_snapshot_dirty.store(true, std::memory_order_release);
 	m_profile.tick_ms = elapsed_ms(tick_start, std::chrono::steady_clock::now());
@@ -2434,18 +2455,29 @@ void Simulator::publishTransforms() {
 		if (not publishTransform(*binding)) {
 			destroyBody(binding->body);
 			binding = m_node_bindings.erase(binding);
+			invalidateBodyOwners();
 			continue;
 		}
 		++binding;
 	}
 
+	m_mass_dirty_nodes.clear();
 	for (auto binding = m_voxel_bindings.begin(); binding != m_voxel_bindings.end();) {
 		if (not publishVoxelTransform(*binding)) {
 			destroyBody(binding->body);
 			binding = m_voxel_bindings.erase(binding);
+			invalidateBodyOwners();
 			continue;
 		}
 		++binding;
+	}
+
+	for (toast::VoxelNode* node : m_mass_dirty_nodes) {
+		float total = 0.0f;
+		for (const toast::VoxelPart& part : node->m_parts) {
+			total += part.mass;
+		}
+		node->mass = total;
 	}
 }
 
@@ -2456,11 +2488,20 @@ auto Simulator::publishTransform(NodeBinding& binding) -> bool {
 	}
 
 	const bool moved = body->type == BodyType::dynamic_body || (body->type == BodyType::kinematic_body && isMovingKinematic(*body));
-	if (body->enabled && moved) {
+	const Rigidbody& node = *binding.node;
+	const bool pose_changed = body->position != binding.published_position || body->rotation != binding.published_rotation ||
+	                          node.world_position != binding.published_position ||
+	                          node.world_rotation != binding.published_rotation;
+	if (body->enabled && moved && pose_changed) {
 		binding.node->applyPhysicsTransform(body->position, body->rotation);
+		binding.published_position = body->position;
+		binding.published_rotation = body->rotation;
 	}
-	if (auto dynamic_node = binding.node.as<DynamicRigidbody>(); dynamic_node.exists()) {
-		dynamic_node->publishPhysicsState(body->awake, body->linear_velocity, body->angular_velocity);
+	if (binding.dynamic.exists()) {
+		DynamicRigidbody& dynamic_node = *binding.dynamic;
+		if (body->awake || dynamic_node.awake) {
+			dynamic_node.publishPhysicsState(body->awake, body->linear_velocity, body->angular_velocity);
+		}
 	}
 	return true;
 }
@@ -2474,6 +2515,9 @@ auto Simulator::publishVoxelTransform(VoxelNodeBinding& binding) -> bool {
 	toast::VoxelPart* part = partOf(binding);
 	if (binding.is_part && part == nullptr) {
 		return true;
+	}
+	if (part != nullptr) {
+		binding.part_hint = static_cast<uint32_t>(part - binding.node->m_parts.data());
 	}
 
 	if (body->type == BodyType::dynamic_body) {
@@ -2505,11 +2549,11 @@ auto Simulator::publishVoxelTransform(VoxelNodeBinding& binding) -> bool {
 				binding.node->mass = mass;
 			} else {
 				part->mass = mass;
-				float total = 0.0f;
-				for (const toast::VoxelPart& other : binding.node->m_parts) {
-					total += other.mass;
+				// publishTransforms sums the parts once per node after every binding is published
+				toast::VoxelNode* node = &*binding.node;
+				if (m_mass_dirty_nodes.empty() || m_mass_dirty_nodes.back() != node) {
+					m_mass_dirty_nodes.push_back(node);
 				}
-				binding.node->mass = total;
 			}
 		}
 	}
@@ -2521,6 +2565,9 @@ auto Simulator::partOf(const VoxelNodeBinding& binding) -> toast::VoxelPart* {
 		return nullptr;
 	}
 	auto& parts = const_cast<toast::VoxelNode&>(*binding.node).m_parts;
+	if (binding.part_hint < parts.size() && parts[binding.part_hint].key == binding.part_key) {
+		return &parts[binding.part_hint];
+	}
 	const auto found = std::ranges::find(parts, binding.part_key, &toast::VoxelPart::key);
 	return found != parts.end() ? &*found : nullptr;
 }
@@ -3379,6 +3426,17 @@ void Simulator::updateCache(std::span<const Manifold> manifolds) {
 	next_cache.clear();
 	next_cache.reserve(manifolds.size());
 
+	const bool send_begin = event::hasSubscribers<event::ContactBegin>();
+	const bool send_persist = event::hasSubscribers<event::ContactPersist>();
+	const bool send_end = event::hasSubscribers<event::ContactEnd>();
+	const auto contact_end = [&](const BroadPhasePair& pair) {
+		++m_profile.contact_ends;
+		queueContactNotice(pair, false);
+		if (send_end) {
+			event::send<event::ContactEnd>(pair);
+		}
+	};
+
 	for (const Manifold& manifold : manifolds) {
 		const uint32_t revision_a = shapeRevision(manifold.pair.a.shape);
 		const uint32_t revision_b = shapeRevision(manifold.pair.b.shape);
@@ -3394,14 +3452,18 @@ void Simulator::updateCache(std::span<const Manifold> manifolds) {
 
 		if (revisions_match) {
 			++m_profile.contact_persists;
-			event::send<event::ContactPersist>(manifold);
+			if (send_persist) {
+				event::send<event::ContactPersist>(manifold);
+			}
 		} else {
 			if (found_old) {
-				++m_profile.contact_ends;
-				event::send<event::ContactEnd>(old_manifold->pair);
+				contact_end(old_manifold->pair);
 			}
 			++m_profile.contact_begins;
-			event::send<event::ContactBegin>(manifold);
+			queueContactNotice(manifold.pair, true);
+			if (send_begin) {
+				event::send<event::ContactBegin>(manifold);
+			}
 		}
 
 		CachedManifold next_manifold {
@@ -3464,8 +3526,7 @@ void Simulator::updateCache(std::span<const Manifold> manifolds) {
 
 		releaseSleeper(cached.pair.a.body, cached.pair.b.body, cached.normal);
 		releaseSleeper(cached.pair.b.body, cached.pair.a.body, -cached.normal);
-		++m_profile.contact_ends;
-		event::send<event::ContactEnd>(cached.pair);
+		contact_end(cached.pair);
 	}
 
 	std::ranges::sort(next_cache, [](const CachedManifold& lhs, const CachedManifold& rhs) {
@@ -3473,6 +3534,113 @@ void Simulator::updateCache(std::span<const Manifold> manifolds) {
 	});
 	m_cached_manifolds.swap(next_cache);
 	ZoneValue(static_cast<uint64_t>(m_cached_manifolds.size()));
+}
+
+void Simulator::invalidateBodyOwners() {
+	m_body_owners.clear();
+	m_body_owners_dirty = true;
+}
+
+auto Simulator::ownerOf(BodyID body) -> const BodyOwner* {
+	if (m_body_owners_dirty) {
+		ZoneScopedN("physics::RebuildBodyOwners");
+		m_body_owners_dirty = false;
+		m_body_owners.assign(m_bodies.size(), BodyOwner {});
+		// Voxel first so a rigidbody binding wins like nodeFor
+		for (const VoxelNodeBinding& binding : m_voxel_bindings) {
+			if (binding.body.slot < m_body_owners.size()) {
+				m_body_owners[binding.body.slot] = BodyOwner {.body = binding.body, .voxel = binding.node};
+			}
+		}
+		for (const NodeBinding& binding : m_node_bindings) {
+			if (binding.body.slot < m_body_owners.size()) {
+				m_body_owners[binding.body.slot] = BodyOwner {.body = binding.body, .rigidbody = binding.node};
+			}
+		}
+	}
+	if (body.slot >= m_body_owners.size() || m_body_owners[body.slot].body != body) {
+		return nullptr;
+	}
+	return &m_body_owners[body.slot];
+}
+
+void Simulator::queueContactNotice(const BroadPhasePair& pair, bool begin) {
+	const auto node_of = [](const BodyOwner* owner) -> toast::Box<toast::Node> {
+		if (owner == nullptr) {
+			return {};
+		}
+		return owner->rigidbody.exists() ? toast::Box<toast::Node>(owner->rigidbody) : toast::Box<toast::Node>(owner->voxel);
+	};
+	const BodyOwner* owner_a = ownerOf(pair.a.body);
+	const BodyOwner* owner_b = ownerOf(pair.b.body);
+	toast::Box<toast::Node> node_a = node_of(owner_a);
+	toast::Box<toast::Node> node_b = node_of(owner_b);
+	if (node_a.exists() && node_a == node_b) {
+		return;
+	}
+
+	if (node_a.exists()) {
+		m_contact_notices.push_back(
+		    ContactNotice {
+		      .rigidbody = owner_a->rigidbody,
+		      .voxel = owner_a->voxel,
+		      .other_body = pair.b.body,
+		      .other_node = node_b,
+		      .begin = begin,
+		    }
+		);
+	}
+	if (node_b.exists()) {
+		m_contact_notices.push_back(
+		    ContactNotice {
+		      .rigidbody = owner_b->rigidbody,
+		      .voxel = owner_b->voxel,
+		      .other_body = pair.a.body,
+		      .other_node = std::move(node_a),
+		      .begin = begin,
+		    }
+		);
+	}
+}
+
+void Simulator::flushContactNotices() {
+	if (m_contact_notices.empty()) {
+		return;
+	}
+	ZoneScopedN("physics::FlushContactNotices");
+	ZoneValue(static_cast<uint64_t>(m_contact_notices.size()));
+	event::send<ContactNoticeBatch>(std::exchange(m_contact_notices, {}));
+}
+
+void Simulator::deliverContactNotices(std::span<ContactNotice> notices) {
+	ZoneScopedN("physics::DeliverContactNotices");
+	ZoneValue(static_cast<uint64_t>(notices.size()));
+	const auto listening = [](const toast::Node& node, bool registered) {
+		return registered && (node.owner() == nullptr || node.owner()->receivesEvents());
+	};
+	for (ContactNotice& notice : notices) {
+		if (notice.rigidbody.exists()) {
+			Rigidbody& node = *notice.rigidbody;
+			if (not listening(node, node.m_registration_requested)) {
+				continue;
+			}
+			if (notice.begin) {
+				node.handleContactBegin(notice.other_body, notice.other_node);
+			} else {
+				node.handleContactEnd(notice.other_body);
+			}
+		} else if (notice.voxel.exists()) {
+			toast::VoxelNode& node = *notice.voxel;
+			if (not listening(node, node.m_registration_requested)) {
+				continue;
+			}
+			if (notice.begin) {
+				node.handleContactBegin(notice.other_body, notice.other_node);
+			} else {
+				node.handleContactEnd(notice.other_body);
+			}
+		}
+	}
 }
 
 void Simulator::integrate(float dt) {
@@ -3723,6 +3891,7 @@ void Simulator::dropRigidbodyBinding(const toast::Box<Rigidbody>& node) {
 		destroyBody(binding.body);
 	}
 	std::erase_if(m_node_bindings, [&node](const NodeBinding& binding) { return binding.node == node; });
+	invalidateBodyOwners();
 }
 
 void Simulator::dropVoxelBinding(const toast::Box<toast::VoxelNode>& node) {
@@ -3733,6 +3902,7 @@ void Simulator::dropVoxelBinding(const toast::Box<toast::VoxelNode>& node) {
 		}
 	}
 	std::erase_if(m_voxel_bindings, [&node](const VoxelNodeBinding& binding) { return binding.node == node; });
+	invalidateBodyOwners();
 }
 
 auto Simulator::createBody(const BodyDescriptor& descriptor) -> BodyID {
@@ -6903,55 +7073,6 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 	}
 	m_profile.max_constraint_batches = max_batches;
 
-	// Runs the function on every joint wave by wave
-	size_t max_joint_batches = 0;
-	for (const SimulationIsland& island : islands) {
-		max_joint_batches =
-		    std::max(max_joint_batches, island.joint_batch_offsets.empty() ? size_t {0} : island.joint_batch_offsets.size() - 1);
-	}
-	const auto run_joint_waves = [&](const auto& per_joint) {
-		for (size_t wave = 0; wave < max_joint_batches; ++wave) {
-			m_joint_wave.clear();
-			for (const SimulationIsland& island : islands) {
-				if (wave + 1 < island.joint_batch_offsets.size()) {
-					m_joint_wave.insert(
-					    m_joint_wave.end(),
-					    island.joint_indices.begin() + static_cast<std::ptrdiff_t>(island.joint_batch_offsets[wave]),
-					    island.joint_indices.begin() + static_cast<std::ptrdiff_t>(island.joint_batch_offsets[wave + 1])
-					);
-				}
-			}
-			if (m_joint_wave.empty()) {
-				continue;
-			}
-
-			const size_t chunk_count = std::min(worker_count, m_joint_wave.size());
-			if (m_joint_wave.size() < tunables().min_wave_joints_for_dispatch || chunk_count <= 1) {
-				for (const uint32_t joint_index : m_joint_wave) {
-					per_joint(joint_index);
-				}
-				continue;
-			}
-
-			const size_t per_chunk = (m_joint_wave.size() + chunk_count - 1) / chunk_count;
-			std::atomic<size_t> chunks_remaining {chunk_count};
-			for (size_t chunk = 0; chunk < chunk_count; ++chunk) {
-				const size_t begin = chunk * per_chunk;
-				const size_t end = std::min(m_joint_wave.size(), begin + per_chunk);
-				toast::ThreadPool::pushRaw([this, begin, end, &per_joint, &chunks_remaining] {
-					ZoneScopedN("physics::JointWaveChunk");    // NOLINT
-					for (size_t position = begin; position < end; ++position) {
-						per_joint(m_joint_wave[position]);
-					}
-					chunks_remaining.fetch_sub(1, std::memory_order_acq_rel);
-				});
-			}
-			while (chunks_remaining.load(std::memory_order_acquire) != 0) {
-				std::this_thread::yield();
-			}
-		}
-	};
-
 	std::vector<size_t> plain_islands;
 	std::vector<size_t> jointed_islands;
 	for (size_t island_index = 0; island_index < islands.size(); ++island_index) {
@@ -7033,122 +7154,81 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 		solve_contact_waves(plain_islands);
 	}
 
-	std::vector<glm::vec3> predicted_centers;
 	if (not jointed_islands.empty()) {
 		ZoneScopedN("physics::JointSubsteps");
+		ZoneValue(static_cast<uint64_t>(jointed_islands.size()));
 		const uint32_t substeps = std::max(tunables().joint_substeps, 1u);
 		const float substep_dt = static_cast<float>(Accumulator::fixedDelta()) / static_cast<float>(substeps);
 		const uint32_t substep_iterations = std::max((solver_iterations + substeps - 1) / substeps, 1u);
-
-		const auto settle_inertia = [](Body& body) {
-			const glm::mat3 rotation = glm::mat3_cast(body.rotation);
-			body.inverse_inertia_world = rotation * body.inverse_inertia_local * glm::transpose(rotation);
-		};
-		const auto advance = [&settle_inertia, substep_dt](Body& body) {
-			for (int axis = 0; axis < 3; ++axis) {
-				if (body.lock_position[axis]) {
-					body.linear_velocity[axis] = 0.0f;
-				}
-				if (body.lock_rotation[axis]) {
-					body.angular_velocity[axis] = 0.0f;
-				}
-			}
-			const glm::vec3 center = body.worldCenterOfMass() + (body.linear_velocity * substep_dt);
-			const glm::quat spin {0.0f, body.angular_velocity.x, body.angular_velocity.y, body.angular_velocity.z};
-			const glm::quat next = body.rotation + ((0.5f * substep_dt) * (spin * body.rotation));
-			const float length_squared = glm::dot(next, next);
-			if (std::isfinite(length_squared) && length_squared > 1.0e-10f) {
-				body.rotation = glm::normalize(next);
-			}
-			body.position = center - (body.rotation * body.local_center_of_mass);
-			settle_inertia(body);
-		};
-		const auto for_each_jointed_body = [&](const auto& per_body) {
-			for (const size_t island_index : jointed_islands) {
-				for (const BodyID id : islands[island_index].dynamic_bodies) {
-					if (Body* body = tryGetBody(id); body != nullptr) {
-						per_body(id, *body);
-					}
-				}
-			}
-		};
-
-		for_each_jointed_body([&](BodyID, Body& body) {
-			predicted_centers.push_back(body.worldCenterOfMass());
-			body.position = body.previous_position;
-			body.rotation = body.previous_rotation;
-			settle_inertia(body);
-		});
+		const uint32_t position_iterations = tunables().position_iterations;
 
 		if (m_position_shift.size() < m_bodies.size()) {
 			m_position_shift.resize(m_bodies.size(), glm::vec3(0.0f));
 		}
-		const auto measure_shift = [&] {
-			size_t body_index = 0;
-			for_each_jointed_body([&](BodyID id, Body& body) {
-				m_position_shift[id.slot] = body.worldCenterOfMass() - predicted_centers[body_index++];
-			});
-		};
-		const auto open_contacts = [&](bool first) {
-			for (const size_t island_index : jointed_islands) {
-				for (Constraint& constraint : islands[island_index].constraints) {
-					const float separation =
-					    -constraint.penetration +
-					    glm::dot(m_position_shift[constraint.body_b.slot] - m_position_shift[constraint.body_a.slot], constraint.normal);
-					const float closing = std::max(separation, 0.0f) / substep_dt;
-					constraint.closing_speed = first ? closing : std::min(constraint.closing_speed, closing);
-				}
-			}
-		};
-		measure_shift();
-
-		for (uint32_t substep = 0; substep < substeps; ++substep) {
-			run_joint_waves([this, substep, substep_dt](uint32_t joint_index) {
-				JointSlot& slot = m_joints[joint_index];
-				Body* body_a = nullptr;
-				Body* body_b = nullptr;
-				jointBodies(slot.joint, body_a, body_b);
-				const _detail::JointRow previous = m_joint_rows[joint_index];
-				m_joint_rows[joint_index] = _detail::prepareJoint(slot.joint, *body_a, *body_b, substep_dt);
-				if (substep == 0) {
-					_detail::warmStartJoint(m_joint_rows[joint_index], slot.joint, *body_a, *body_b);
-				} else {
-					m_joint_rows[joint_index].bounce_lower = std::min(m_joint_rows[joint_index].bounce_lower, previous.bounce_lower);
-					m_joint_rows[joint_index].bounce_upper = std::min(m_joint_rows[joint_index].bounce_upper, previous.bounce_upper);
-				}
-			});
-
-			open_contacts(substep == 0);
-			for (uint32_t iteration = 0; iteration < substep_iterations; ++iteration) {
-				run_joint_waves([this](uint32_t joint_index) {
-					JointSlot& slot = m_joints[joint_index];
-					Body* body_a = nullptr;
-					Body* body_b = nullptr;
-					jointBodies(slot.joint, body_a, body_b);
-					_detail::solveJoint(m_joint_rows[joint_index], slot.joint, *body_a, *body_b);
-				});
-				solve_contact_waves(jointed_islands);
-			}
-
-			for_each_jointed_body([&](BodyID, Body& body) { advance(body); });
-
-			const uint32_t passes = substep + 1 == substeps ? tunables().position_iterations : 1u;
-			for (uint32_t pass = 0; pass < passes; ++pass) {
-				run_joint_waves([this](uint32_t joint_index) {
-					JointSlot& slot = m_joints[joint_index];
-					Body* body_a = nullptr;
-					Body* body_b = nullptr;
-					jointBodies(slot.joint, body_a, body_b);
-					_detail::correctJointPositions(slot.joint, *body_a, *body_b);
-				});
-			}
-			measure_shift();
+		if (m_joint_predicted_center.size() < m_bodies.size()) {
+			m_joint_predicted_center.resize(m_bodies.size(), glm::vec3(0.0f));
 		}
 
+		m_jointed_invalid_counts.assign(jointed_islands.size(), 0);
+		const auto solve_island = [&](size_t jointed_index) {
+			ZoneScopedN("physics::JointedIsland");    // NOLINT
+			SimulationIsland& island = islands[jointed_islands[jointed_index]];
+			ZoneValue(static_cast<uint64_t>(island.joint_indices.size()));
+			solveJointedIsland(
+			    island, substeps, substep_dt, substep_iterations, position_iterations, m_jointed_invalid_counts[jointed_index]
+			);
+		};
+
+		size_t total_joints = 0;
 		for (const size_t island_index : jointed_islands) {
-			for (Constraint& constraint : islands[island_index].constraints) {
-				constraint.closing_speed = 0.0f;
+			total_joints += islands[island_index].joint_indices.size();
+		}
+		const size_t job_count = std::min(worker_count, jointed_islands.size());
+		if (job_count <= 1 || total_joints < tunables().min_wave_joints_for_dispatch) {
+			for (size_t jointed_index = 0; jointed_index < jointed_islands.size(); ++jointed_index) {
+				solve_island(jointed_index);
 			}
+		} else {
+			m_jointed_order.resize(jointed_islands.size());
+			std::iota(m_jointed_order.begin(), m_jointed_order.end(), size_t {0});
+			const auto cost = [&](size_t jointed_index) {
+				const SimulationIsland& island = islands[jointed_islands[jointed_index]];
+				return island.joint_indices.size() + island.constraints.size();
+			};
+			std::ranges::sort(m_jointed_order, [&](size_t lhs, size_t rhs) { return cost(lhs) > cost(rhs); });
+			m_jointed_jobs.resize(job_count);
+			std::vector<size_t> load(job_count, 0);
+			for (std::vector<size_t>& job : m_jointed_jobs) {
+				job.clear();
+			}
+			for (const size_t jointed_index : m_jointed_order) {
+				const size_t lightest = static_cast<size_t>(std::ranges::min_element(load) - load.begin());
+				m_jointed_jobs[lightest].push_back(jointed_index);
+				load[lightest] += cost(jointed_index);
+			}
+
+			std::atomic<size_t> jobs_remaining {job_count - 1};
+			for (size_t job = 1; job < job_count; ++job) {
+				toast::ThreadPool::pushRaw([&solve_island, &jobs_remaining, &work = m_jointed_jobs[job]] {
+					for (const size_t jointed_index : work) {
+						solve_island(jointed_index);
+					}
+					jobs_remaining.fetch_sub(1, std::memory_order_acq_rel);
+				});
+			}
+			// The simulator thread takes a share instead of only waiting
+			for (const size_t jointed_index : m_jointed_jobs[0]) {
+				solve_island(jointed_index);
+			}
+			{
+				ZoneScopedNC("physics::JointedIslandAwait", 0x202020);
+				while (jobs_remaining.load(std::memory_order_acquire) != 0) {
+					std::this_thread::yield();
+				}
+			}
+		}
+		for (const size_t invalid : m_jointed_invalid_counts) {
+			invalid_constraint_count += invalid;
 		}
 	}
 
@@ -7159,7 +7239,7 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 	for (SimulationIsland& island : islands) {
 		position_correction_count += correctPositions(island.manifold_indices);
 	}
-	if (not predicted_centers.empty()) {
+	if (not jointed_islands.empty()) {
 		for (const size_t island_index : jointed_islands) {
 			for (const BodyID id : islands[island_index].dynamic_bodies) {
 				m_position_shift[id.slot] = glm::vec3(0.0f);
@@ -7172,6 +7252,109 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 
 	for (const SimulationIsland& island : islands) {
 		storeConstraintImpulses(island.constraints);
+	}
+}
+
+void Simulator::solveJointedIsland(
+    SimulationIsland& island, uint32_t substeps, float substep_dt, uint32_t substep_iterations, uint32_t position_iterations,
+    size_t& invalid_constraint_count
+) {
+	const auto settle_inertia = [](Body& body) {
+		const glm::mat3 rotation = glm::mat3_cast(body.rotation);
+		body.inverse_inertia_world = rotation * body.inverse_inertia_local * glm::transpose(rotation);
+	};
+	const auto advance = [&settle_inertia, substep_dt](Body& body) {
+		for (int axis = 0; axis < 3; ++axis) {
+			if (body.lock_position[axis]) {
+				body.linear_velocity[axis] = 0.0f;
+			}
+			if (body.lock_rotation[axis]) {
+				body.angular_velocity[axis] = 0.0f;
+			}
+		}
+		const glm::vec3 center = body.worldCenterOfMass() + (body.linear_velocity * substep_dt);
+		const glm::quat spin {0.0f, body.angular_velocity.x, body.angular_velocity.y, body.angular_velocity.z};
+		const glm::quat next = body.rotation + ((0.5f * substep_dt) * (spin * body.rotation));
+		const float length_squared = glm::dot(next, next);
+		if (std::isfinite(length_squared) && length_squared > 1.0e-10f) {
+			body.rotation = glm::normalize(next);
+		}
+		body.position = center - (body.rotation * body.local_center_of_mass);
+		settle_inertia(body);
+	};
+	const auto for_each_body = [&](const auto& per_body) {
+		for (const BodyID id : island.dynamic_bodies) {
+			if (Body* body = tryGetBody(id); body != nullptr) {
+				per_body(id, *body);
+			}
+		}
+	};
+	const auto for_each_joint = [&](const auto& per_joint) {
+		for (const uint32_t joint_index : island.joint_indices) {
+			JointSlot& slot = m_joints[joint_index];
+			Body* body_a = nullptr;
+			Body* body_b = nullptr;
+			jointBodies(slot.joint, body_a, body_b);
+			per_joint(joint_index, slot.joint, *body_a, *body_b);
+		}
+	};
+	const auto measure_shift = [&] {
+		for_each_body([&](BodyID id, Body& body) {
+			m_position_shift[id.slot] = body.worldCenterOfMass() - m_joint_predicted_center[id.slot];
+		});
+	};
+	const auto open_contacts = [&](bool first) {
+		for (Constraint& constraint : island.constraints) {
+			const float separation =
+			    -constraint.penetration +
+			    glm::dot(m_position_shift[constraint.body_b.slot] - m_position_shift[constraint.body_a.slot], constraint.normal);
+			const float closing = std::max(separation, 0.0f) / substep_dt;
+			constraint.closing_speed = first ? closing : std::min(constraint.closing_speed, closing);
+		}
+	};
+
+	for_each_body([&](BodyID id, Body& body) {
+		m_joint_predicted_center[id.slot] = body.worldCenterOfMass();
+		body.position = body.previous_position;
+		body.rotation = body.previous_rotation;
+		settle_inertia(body);
+	});
+	measure_shift();
+
+	for (uint32_t substep = 0; substep < substeps; ++substep) {
+		for_each_joint([&](uint32_t joint_index, Joint& joint, Body& body_a, Body& body_b) {
+			_detail::JointRow& row = m_joint_rows[joint_index];
+			const _detail::JointRow previous = row;
+			row = _detail::prepareJoint(joint, body_a, body_b, substep_dt);
+			if (substep == 0) {
+				_detail::warmStartJoint(row, joint, body_a, body_b);
+			} else {
+				row.bounce_lower = std::min(row.bounce_lower, previous.bounce_lower);
+				row.bounce_upper = std::min(row.bounce_upper, previous.bounce_upper);
+			}
+		});
+
+		open_contacts(substep == 0);
+		for (uint32_t iteration = 0; iteration < substep_iterations; ++iteration) {
+			for_each_joint([&](uint32_t joint_index, Joint& joint, Body& body_a, Body& body_b) {
+				_detail::solveJoint(m_joint_rows[joint_index], joint, body_a, body_b);
+			});
+			invalid_constraint_count += solveConstraintBatch(island.constraints);
+		}
+
+		for_each_body([&](BodyID, Body& body) { advance(body); });
+
+		const uint32_t passes = substep + 1 == substeps ? position_iterations : 1u;
+		for (uint32_t pass = 0; pass < passes; ++pass) {
+			for_each_joint([](uint32_t, Joint& joint, Body& body_a, Body& body_b) {
+				_detail::correctJointPositions(joint, body_a, body_b);
+			});
+		}
+		measure_shift();
+	}
+
+	for (Constraint& constraint : island.constraints) {
+		constraint.closing_speed = 0.0f;
 	}
 }
 

@@ -805,9 +805,7 @@ void VoxelNode::publishPhysicsState(
 }
 
 void VoxelNode::applyPhysicsTransform(const glm::vec3& position, const glm::quat& rotation) {
-	world_position = position;
-	world_rotation = rotation;
-	syncTransform();
+	applyWorldPose(position, rotation);
 }
 
 void VoxelNode::onEditorTransformChanged() {
@@ -824,43 +822,18 @@ void VoxelNode::onEditorTransformChanged() {
 	forEachBody([&](physics::BodyID body) { physics::Simulator::setBodyTransform(body, world_position, world_rotation); });
 }
 
-void VoxelNode::handleContactBegin(const physics::BroadPhasePair& pair) {
-	physics::BodyID other_body;
-	if (ownsBody(pair.a.body)) {
-		other_body = pair.b.body;
-	} else if (ownsBody(pair.b.body)) {
-		other_body = pair.a.body;
-	} else {
-		return;
-	}
-	if (ownsBody(other_body)) {
-		return;
-	}
-
+void VoxelNode::handleContactBegin(physics::BodyID other_body, const toast::Box<toast::Node>& other_node) {
 	const auto active = std::ranges::find(m_active_contacts, other_body, &ActiveContact::other_body);
 	if (active != m_active_contacts.end()) {
 		++active->shape_pair_count;
 		return;
 	}
 
-	const toast::Box<toast::Node> other_node = physics::Simulator::nodeFor(other_body);
 	m_active_contacts.emplace_back(ActiveContact {.other_body = other_body, .other_node = other_node, .shape_pair_count = 1});
 	contact_begin.fire(other_node);
 }
 
-void VoxelNode::handleContactEnd(const physics::BroadPhasePair& pair) {
-	physics::BodyID other_body;
-	if (ownsBody(pair.a.body)) {
-		other_body = pair.b.body;
-	} else if (ownsBody(pair.b.body)) {
-		other_body = pair.a.body;
-	} else {
-		return;
-	}
-	if (ownsBody(other_body)) {
-		return;
-	}
-
+void VoxelNode::handleContactEnd(physics::BodyID other_body) {
 	const auto active = std::ranges::find(m_active_contacts, other_body, &ActiveContact::other_body);
 	if (active == m_active_contacts.end()) {
 		return;
@@ -974,20 +947,12 @@ void VoxelNode::begin() {
 	if (not render_only && not m_registration_requested && participatesIn(NodeOwnerParticipation::gameplay_tick)) {
 		m_registration_requested = true;
 		physics::Simulator::registerVoxelNode(*this);
-		listener().subscribe<event::ContactBegin>("voxel_contact_begin", [this](const event::ContactBegin& contact) {
-			handleContactBegin(contact.contact.pair);
-		});
-		listener().subscribe<event::ContactEnd>("voxel_contact_end", [this](const event::ContactEnd& contact) {
-			handleContactEnd(contact.pair);
-		});
 	}
 }
 
 void VoxelNode::end() {
 	if (m_registration_requested) {
 		m_registration_requested = false;
-		listener().unsubscribe<event::ContactBegin>("voxel_contact_begin");
-		listener().unsubscribe<event::ContactEnd>("voxel_contact_end");
 		m_active_contacts.clear();
 		physics::Simulator::unregisterVoxelNode(*this);
 	}

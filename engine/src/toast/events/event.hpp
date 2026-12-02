@@ -57,6 +57,10 @@ template<typename T, typename... Args>
   requires std::is_base_of_v<_detail::IEvent, T>
 void send(Args&&... args) noexcept;
 
+template<typename T>
+  requires std::is_base_of_v<_detail::IEvent, T>
+auto hasSubscribers() noexcept -> bool;
+
 /// @class Event
 /// @brief Base class for all events. Derive your event type as `struct Derived : Event<Derived>`.
 ///

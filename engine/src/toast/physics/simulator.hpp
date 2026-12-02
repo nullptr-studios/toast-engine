@@ -28,6 +28,7 @@
 #include <deque>
 #include <functional>
 #include <glm/glm.hpp>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -402,12 +403,16 @@ private:
 		BodyID body;
 		toast::Box<Rigidbody> node;
 		std::vector<ColliderBinding> colliders;
+		toast::Box<DynamicRigidbody> dynamic;
+		glm::vec3 published_position = glm::vec3(std::numeric_limits<float>::quiet_NaN());
+		glm::quat published_rotation = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
 	};
 
 	struct VoxelNodeBinding {
 		BodyID body;
 		ShapeID shape;
 		toast::Box<toast::VoxelNode> node;
+		uint32_t part_hint = 0;
 		bool is_part = false;
 		uint32_t source_revision = 0;
 		uint64_t part_key = 0;
@@ -618,6 +623,29 @@ private:
 	auto buildIslands(std::span<const Manifold> manifolds, const std::vector<Constraint>& constraints)
 	    -> std::vector<SimulationIsland>&;
 	void updateCache(std::span<const Manifold> manifolds);
+
+	struct BodyOwner {
+		BodyID body;
+		toast::Box<Rigidbody> rigidbody;
+		toast::Box<toast::VoxelNode> voxel;
+	};
+
+	struct ContactNotice {
+		toast::Box<Rigidbody> rigidbody;
+		toast::Box<toast::VoxelNode> voxel;
+		BodyID other_body;
+		toast::Box<toast::Node> other_node;
+		bool begin = false;
+	};
+	struct ContactNoticeBatch;
+
+	[[nodiscard]]
+	auto ownerOf(BodyID body) -> const BodyOwner*;
+	void invalidateBodyOwners();
+	void queueContactNotice(const BroadPhasePair& pair, bool begin);
+	void flushContactNotices();
+	static void deliverContactNotices(std::span<ContactNotice> notices);
+
 	[[nodiscard]]
 	auto findCachedContact(const BroadPhasePair& pair, uint8_t normal_index, ContactFeatureID feature_a, ContactFeatureID feature_b)
 	    -> CachedContact*;
@@ -631,6 +659,10 @@ private:
 	auto shapeRevision(ShapeID shape) const -> uint32_t;
 	void incrementShapeRevision(ShapeID shape);
 	void solveIslands(std::vector<SimulationIsland>& islands);
+	void solveJointedIsland(
+	    SimulationIsland& island, uint32_t substeps, float substep_dt, uint32_t substep_iterations, uint32_t position_iterations,
+	    size_t& invalid_constraint_count
+	);
 	[[nodiscard]]
 	auto solveConstraintBatch(std::span<Constraint> batch) -> size_t;
 	[[nodiscard]]
@@ -768,6 +800,10 @@ private:
 	std::vector<BrokenJoint> m_broken_joints;
 	std::vector<NodeBinding> m_node_bindings;
 	std::vector<VoxelNodeBinding> m_voxel_bindings;
+	bool m_body_owners_dirty = true;
+	std::vector<BodyOwner> m_body_owners;
+	std::vector<ContactNotice> m_contact_notices;
+	std::vector<toast::VoxelNode*> m_mass_dirty_nodes;
 
 	/// Persistent wake/sleep scratch sized to m_bodies each tick instead of reallocated
 	std::vector<uint8_t> m_body_supported;
@@ -799,6 +835,10 @@ private:
 
 	/// Reused across waves instead of a fresh vector every iteration x wave x tick
 	std::vector<size_t> m_wave_chunk_invalid_counts;
+	std::vector<glm::vec3> m_joint_predicted_center;
+	std::vector<size_t> m_jointed_invalid_counts;
+	std::vector<size_t> m_jointed_order;
+	std::vector<std::vector<size_t>> m_jointed_jobs;
 
 	std::vector<ShapeSlot> m_shapes;
 	std::deque<uint32_t> m_free_shape_slots;

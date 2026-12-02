@@ -571,8 +571,8 @@ protected:
 		return m_shape;
 	}
 
-	void handleContactBegin(const physics::BroadPhasePair& pair);
-	void handleContactEnd(const physics::BroadPhasePair& pair);
+	void handleContactBegin(physics::BodyID other_body, const toast::Box<toast::Node>& other_node);
+	void handleContactEnd(physics::BodyID other_body);
 
 	void applyPhysicsTransform(const glm::vec3& position, const glm::quat& rotation);
 	void publishPhysicsState(bool is_awake, const glm::vec3& current_linear_velocity, const glm::vec3& current_angular_velocity);
