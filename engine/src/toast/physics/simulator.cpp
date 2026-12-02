@@ -566,6 +566,7 @@ void Simulator::registerVoxelNode(toast::VoxelNode& node) {
 		  .shape = shape,
 		  .node = node.box().as<toast::VoxelNode>(),
 		  .is_part = part != nullptr,
+		  .fixed_body = body_type == BodyType::static_body,
 		  .source_revision = part != nullptr ? part->revision : node.revision(),
 		  .part_key = part != nullptr ? part->key : 0,
 		  .source_model = node.getModel().uid().data(),
@@ -748,6 +749,22 @@ auto Simulator::mainThreadMutationAllowed() const -> bool {
 	return is_owner_thread && workers_are_idle;
 }
 
+auto Simulator::isQuiet() const -> bool {
+	if (not m_damage_commands.empty() || not m_pending_fragments.empty()) {
+		return false;
+	}
+	for (const BodySlot& slot : m_bodies) {
+		if (not slot.occupied || not slot.body.enabled) {
+			continue;
+		}
+		if ((slot.body.type == BodyType::dynamic_body && slot.body.awake) ||
+		    (slot.body.type == BodyType::kinematic_body && isMovingKinematic(slot.body))) {
+			return false;
+		}
+	}
+	return true;
+}
+
 void Simulator::tick() {
 	ZoneScopedN("physics::Step");
 	if (not mainThreadMutationAllowed()) {
@@ -782,22 +799,28 @@ void Simulator::tick() {
 	despawnSettledFragments(dt);
 	destroyFallenBodies();
 	checkJointAnchors();
-	integrate(dt);
+
+	const bool quiet = isQuiet();
+	if (not quiet) {
+		integrate(dt);
+	}
 	checkTriggers();
 
-	{
+	if (not quiet) {
 		PhaseScope worker_phase {*this, SimulationPhase::mutation, SimulationPhase::worker_execution};
 		const CollisionWorldView world {
 		  .bodies = m_bodies, .shapes = m_shapes, .voxel_shapes = m_voxel_shapes, .excluded_pairs = m_excluded_pairs
 		};
 		const auto candidates = m_broad_phase.findPairs(world);
 		m_manifolds = generateManifoldsAsync(world, candidates);
+		adjustJointContacts(m_manifolds);
 	}
-	adjustJointContacts(m_manifolds);
 	const auto after_narrow = std::chrono::steady_clock::now();
 	m_profile.narrow_phase_ms = elapsed_ms(after_connectivity, after_narrow);
 
-	updateCache(m_manifolds);
+	if (not quiet) {
+		updateCache(m_manifolds);
+	}
 	const auto after_cache = std::chrono::steady_clock::now();
 	m_profile.cache_update_ms = elapsed_ms(after_narrow, after_cache);
 
@@ -808,22 +831,30 @@ void Simulator::tick() {
 	m_profile.wake_groups_ms = elapsed_ms(after_cache, after_wake);
 
 	// resolve
-	auto& constraints = prepareConstraints(m_manifolds);
-	prepareJoints(dt);
-	const auto after_prepare = std::chrono::steady_clock::now();
-	m_profile.prepare_constraints_ms = elapsed_ms(after_wake, after_prepare);
+	m_islands.clear();
+	std::vector<SimulationIsland>* islands = &m_islands;
+	auto after_prepare = after_wake;
+	auto after_islands = after_wake;
+	if (not quiet) {
+		auto& constraints = prepareConstraints(m_manifolds);
+		prepareJoints(dt);
+		after_prepare = std::chrono::steady_clock::now();
+		m_profile.prepare_constraints_ms = elapsed_ms(after_wake, after_prepare);
 
-	auto& islands = buildIslands(m_manifolds, constraints);
-	const auto after_islands = std::chrono::steady_clock::now();
-	m_profile.build_islands_ms = elapsed_ms(after_prepare, after_islands);
+		islands = &buildIslands(m_manifolds, constraints);
+		after_islands = std::chrono::steady_clock::now();
+		m_profile.build_islands_ms = elapsed_ms(after_prepare, after_islands);
 
-	solveIslands(islands);
-	breakOverloadedJoints(dt);
+		solveIslands(*islands);
+		breakOverloadedJoints(dt);
+	}
 	syncLevitationExclusions();
 	const auto after_solve = std::chrono::steady_clock::now();
 	m_profile.island_solve_ms = elapsed_ms(after_islands, after_solve);
 
-	convertImpulsesToDamage(islands);
+	if (not quiet) {
+		convertImpulsesToDamage(*islands);
+	}
 	const auto after_damage_conversion = std::chrono::steady_clock::now();
 
 	updateSleeping(dt);
@@ -860,7 +891,7 @@ void Simulator::tick() {
 	publishVoxelRenderRecords();
 	m_query_snapshot_dirty.store(true, std::memory_order_release);
 	m_profile.tick_ms = elapsed_ms(tick_start, std::chrono::steady_clock::now());
-	publishProfile(islands);
+	publishProfile(*islands);
 	FrameMarkNamed("PhysicsStep");
 }
 
@@ -1960,6 +1991,14 @@ void Simulator::destroyFallenBodies() {
 	}
 }
 
+auto Simulator::sleepingAndPublished(const VoxelNodeBinding& binding) const -> bool {
+	if (not binding.published_asleep) {
+		return false;
+	}
+	const Body* body = tryGetBody(binding.body);
+	return body != nullptr && body->enabled && not body->awake && body->type == BodyType::dynamic_body;
+}
+
 void Simulator::syncEnabledState() {
 	ZoneScopedN("physics::SyncEnabledState");
 
@@ -2009,7 +2048,11 @@ void Simulator::syncEnabledState() {
 
 	std::vector<toast::Box<toast::VoxelNode>> voxel_nodes_to_reregister;
 
-	for (VoxelNodeBinding& binding : m_voxel_bindings) {
+	for (size_t binding_index = 0; binding_index < m_voxel_bindings.size(); ++binding_index) {
+		VoxelNodeBinding& binding = m_voxel_bindings[binding_index];
+		if ((m_tick_index + binding_index) % k_static_revisit != 0 && (binding.fixed_body || sleepingAndPublished(binding))) {
+			continue;
+		}
 		Body* body = tryGetBody(binding.body);
 		if (body == nullptr || not binding.node.exists()) {
 			continue;
@@ -2054,7 +2097,10 @@ void Simulator::syncEnabledState() {
 		}
 		const uint32_t current_revision = part != nullptr ? part->revision : binding.node->revision();
 		const uint64_t model = binding.node->getModel().uid().data();
-		const uint64_t palette = binding.node->paletteUid();
+		const bool own_palette = binding.node->m_palette.uid().data() != 0;
+		const uint64_t palette = own_palette || model != binding.source_model || current_revision != binding.source_revision
+		                             ? binding.node->paletteUid()
+		                             : binding.source_palette;
 		if (binding.source_revision != current_revision || binding.source_model != model || binding.source_palette != palette) {
 			destroyShape(binding.shape);
 			binding.shape = createVoxelShape(binding.body, *binding.node, part);
@@ -2461,33 +2507,49 @@ void Simulator::publishTransforms() {
 	ZoneScopedN("physics::PublishTransforms");
 	ZoneValue(static_cast<uint64_t>(m_node_bindings.size()));
 
-	for (auto binding = m_node_bindings.begin(); binding != m_node_bindings.end();) {
-		if (not publishTransform(*binding)) {
-			destroyBody(binding->body);
-			binding = m_node_bindings.erase(binding);
-			invalidateBodyOwners();
-			continue;
+	{
+		ZoneScopedN("physics::PublishRigidbodies");
+		for (auto binding = m_node_bindings.begin(); binding != m_node_bindings.end();) {
+			if (not publishTransform(*binding)) {
+				destroyBody(binding->body);
+				binding = m_node_bindings.erase(binding);
+				invalidateBodyOwners();
+				continue;
+			}
+			++binding;
 		}
-		++binding;
 	}
 
 	m_mass_dirty_nodes.clear();
-	for (auto binding = m_voxel_bindings.begin(); binding != m_voxel_bindings.end();) {
-		if (not publishVoxelTransform(*binding)) {
-			destroyBody(binding->body);
-			binding = m_voxel_bindings.erase(binding);
-			invalidateBodyOwners();
-			continue;
+	{
+		ZoneScopedN("physics::PublishVoxelBindings");
+		ZoneValue(static_cast<uint64_t>(m_voxel_bindings.size()));
+		for (auto binding = m_voxel_bindings.begin(); binding != m_voxel_bindings.end();) {
+			const bool revisit_later = (m_tick_index + static_cast<size_t>(binding - m_voxel_bindings.begin())) % k_static_revisit != 0;
+			if (revisit_later && (binding->fixed_body || sleepingAndPublished(*binding))) {
+				++binding;
+				continue;
+			}
+			if (not publishVoxelTransform(*binding)) {
+				destroyBody(binding->body);
+				binding = m_voxel_bindings.erase(binding);
+				invalidateBodyOwners();
+				continue;
+			}
+			++binding;
 		}
-		++binding;
 	}
 
-	for (toast::VoxelNode* node : m_mass_dirty_nodes) {
-		float total = 0.0f;
-		for (const toast::VoxelPart& part : node->m_parts) {
-			total += part.mass;
+	{
+		ZoneScopedN("physics::SumVoxelMass");
+		ZoneValue(static_cast<uint64_t>(m_mass_dirty_nodes.size()));
+		for (toast::VoxelNode* node : m_mass_dirty_nodes) {
+			float total = 0.0f;
+			for (const toast::VoxelPart& part : node->m_parts) {
+				total += part.mass;
+			}
+			node->mass = total;
 		}
-		node->mass = total;
 	}
 }
 
@@ -2567,6 +2629,7 @@ auto Simulator::publishVoxelTransform(VoxelNodeBinding& binding) -> bool {
 			}
 		}
 	}
+	binding.published_asleep = body->type == BodyType::dynamic_body && body->enabled && not body->awake;
 	return true;
 }
 
@@ -3106,25 +3169,22 @@ auto Simulator::generateManifoldsAsync(CollisionWorldView world, std::span<const
 
 	const size_t minimum_candidates_per_job = tunables().min_candidates_per_job;
 	const size_t worker_count = std::max(toast::ThreadPool::workerCount(), static_cast<size_t>(1));
-	const size_t maximum_job_count = worker_count * 3;
+	// Every job pulls chunks off one shared cursor so the jobs finish together however uneven the pairs are
 	const size_t job_count =
 	    active_candidates.empty()
 	        ? 0
-	        : std::min(maximum_job_count, std::max(active_candidates.size() / minimum_candidates_per_job, size_t {1}));
+	        : std::min(worker_count, std::max(active_candidates.size() / minimum_candidates_per_job, size_t {1}));
+	constexpr size_t k_pairs_per_chunk = 2;
 
 	const bool time_pairs = tunables().time_narrow_pairs;
+	std::atomic<size_t> pair_cursor {0};
 	std::vector<std::future<ManifoldQueue>> futures;
 	futures.reserve(job_count);
 
 	for (size_t job_index = 0; job_index < job_count; ++job_index) {
-		const size_t begin = job_index * active_candidates.size() / job_count;
-		const size_t end = (job_index + 1) * active_candidates.size() / job_count;
-		auto batch = std::span<const BroadPhasePair> {active_candidates}.subspan(begin, end - begin);
-
-		futures.emplace_back(toast::ThreadPool::push([this, world, batch, time_pairs] {
+		futures.emplace_back(toast::ThreadPool::push([this, world, &active_candidates, &pair_cursor, time_pairs] {
 			ZoneScopedN("physics::NarrowPhaseBatch");    // NOLINT
-			ZoneValue(static_cast<uint64_t>(batch.size()));
-			return m_narrow_phase.generateManifolds(world, batch, time_pairs);
+			return m_narrow_phase.generateManifoldsShared(world, active_candidates, time_pairs, pair_cursor, k_pairs_per_chunk);
 		}));
 	}
 
@@ -3176,18 +3236,26 @@ auto Simulator::generateManifoldsAsync(CollisionWorldView world, std::span<const
 	std::vector<Manifold> merged;
 	merged.reserve(active_candidates.size() + split_pairs.size() + split_pairs_vv.size());
 
+	const auto fold_queue = [&](ManifoldQueue&& queue) {
+		m_profile.narrow_collisions += queue.collision_count;
+		m_profile.rejected_manifolds += queue.rejected_manifold_count;
+		m_profile.contact_points += queue.contact_count;
+		for (size_t type = 0; type < queue.pair_candidates.size(); ++type) {
+			m_profile.narrow_pair_candidates[type] += queue.pair_candidates[type];
+			m_profile.narrow_pair_time_ms[type] += queue.pair_time_ms[type];
+		}
+		merged.insert_range(merged.end(), std::move(queue.manifolds));
+	};
+
+	if (not active_candidates.empty()) {
+		ZoneScopedN("physics::NarrowPhaseHelp");
+		fold_queue(m_narrow_phase.generateManifoldsShared(world, active_candidates, time_pairs, pair_cursor, k_pairs_per_chunk));
+	}
+
 	{
 		ZoneScopedNC("physics::NarrowPhaseAwait", 0x202020);
 		for (auto& future : futures) {
-			ManifoldQueue queue = future.get();
-			m_profile.narrow_collisions += queue.collision_count;
-			m_profile.rejected_manifolds += queue.rejected_manifold_count;
-			m_profile.contact_points += queue.contact_count;
-			for (size_t type = 0; type < queue.pair_candidates.size(); ++type) {
-				m_profile.narrow_pair_candidates[type] += queue.pair_candidates[type];
-				m_profile.narrow_pair_time_ms[type] += queue.pair_time_ms[type];
-			}
-			merged.insert_range(merged.end(), std::move(queue.manifolds));
+			fold_queue(future.get());
 		}
 	}
 
@@ -4623,6 +4691,7 @@ auto Simulator::createVoxelShape(BodyID owner, toast::VoxelNode& node, toast::Vo
 			bool& split_pending = part != nullptr ? part->split_pending : node.m_split_pending;
 			if (split_pending) {
 				data->connectivity_dirty = true;
+				m_connectivity_scan_needed = true;
 				split_pending = false;
 			}
 		}
@@ -5342,6 +5411,7 @@ void Simulator::applyDamageCommand(const DamageCommand& c) {
 			data->moments.remove(v.x, v.y, v.z, density);
 			data->solid_voxel_count -= data->solid_voxel_count > 0 ? 1u : 0u;
 			data->connectivity_dirty = true;
+			m_connectivity_scan_needed = true;
 			++removed;
 			removed_sum += glm::vec3(v);
 			const glm::ivec3 brick = voxel::brickOf(v);
@@ -6119,6 +6189,7 @@ auto Simulator::explodeShape(ShapeID shape_id, const ExplosionDamage& explosion)
 		return solid_before;
 	}
 	data->connectivity_dirty = true;
+	m_connectivity_scan_needed = true;
 	if (not debris_voxels.empty()) {
 		recordVoxelDamage(shape_id, static_cast<uint32_t>(debris_voxels.size()), debris_index_sum);
 	}
@@ -6226,6 +6297,7 @@ auto Simulator::breakPieces(
 	}
 
 	data->connectivity_dirty = true;
+	m_connectivity_scan_needed = true;
 
 	const uint32_t moved = solid_before - std::min(solid_before, data->solid_voxel_count);
 	if (moved > 0) {
@@ -6238,6 +6310,12 @@ auto Simulator::breakPieces(
 }
 
 auto Simulator::runConnectivityAnalysis() -> std::vector<ConnectivityResult> {
+	if (not m_connectivity_scan_needed) {
+		m_profile.connectivity_jobs = 0;
+		m_profile.connectivity_jobs_dispatched = 0;
+		m_profile.connectivity_shapes_waiting = 0;
+		return {};
+	}
 	ZoneScopedN("physics::ConnectivityAnalysis");
 
 	struct PendingJob {
@@ -6292,6 +6370,7 @@ auto Simulator::runConnectivityAnalysis() -> std::vector<ConnectivityResult> {
 
 		m_connectivity_cursor = (index + 1) % shape_count;
 	}
+	m_connectivity_scan_needed = pending.size() >= tunables().max_connectivity_jobs_per_tick;
 	m_profile.connectivity_jobs_dispatched = pending.size();
 
 	ZoneValue(static_cast<uint64_t>(pending.size()));
@@ -6309,6 +6388,7 @@ auto Simulator::runConnectivityAnalysis() -> std::vector<ConnectivityResult> {
 				// The volume changed mid compute so this result no longer matches it
 				if (data != nullptr) {
 					data->connectivity_dirty = true;
+					m_connectivity_scan_needed = true;
 				}
 				++m_profile.connectivity_jobs_stale;
 				continue;
@@ -6317,13 +6397,14 @@ auto Simulator::runConnectivityAnalysis() -> std::vector<ConnectivityResult> {
 		}
 	}
 
-	m_profile.connectivity_shapes_waiting = static_cast<size_t>(std::ranges::count_if(m_shapes, [](const ShapeSlot& s) {
-		if (not s.occupied || s.shape.type != ShapeType::voxel) {
-			return false;
-		}
-		const auto* data = tryGetVoxelData(s.shape.voxel.data);
-		return data != nullptr && data->connectivity_dirty;
-	}));
+	m_profile.connectivity_shapes_waiting =
+	    not m_connectivity_scan_needed ? 0 : static_cast<size_t>(std::ranges::count_if(m_shapes, [](const ShapeSlot& s) {
+		    if (not s.occupied || s.shape.type != ShapeType::voxel) {
+			    return false;
+		    }
+		    const auto* data = tryGetVoxelData(s.shape.voxel.data);
+		    return data != nullptr && data->connectivity_dirty;
+	    }));
 
 	return results;
 }
@@ -6628,34 +6709,38 @@ auto Simulator::buildIslands(std::span<const Manifold> manifolds, const std::vec
 		return body && body->type == BodyType::dynamic_body && body->enabled && body->awake;
 	};
 
-	for (const Manifold& manifold : manifolds) {
-		if (not shouldSolve(manifold)) {
-			continue;
-		}
+	size_t union_find_solved = 0;
+	{
+		ZoneScopedN("physics::IslandUnion");
+		for (const Manifold& manifold : manifolds) {
+			if (not shouldSolve(manifold)) {
+				continue;
+			}
 
-		const Body* body_a = tryGetBody(manifold.pair.a.body);
-		const Body* body_b = tryGetBody(manifold.pair.b.body);
-		const bool a_is_dynamic = is_active_dynamic(body_a);
-		const bool b_is_dynamic = is_active_dynamic(body_b);
+			const Body* body_a = tryGetBody(manifold.pair.a.body);
+			const Body* body_b = tryGetBody(manifold.pair.b.body);
+			const bool a_is_dynamic = is_active_dynamic(body_a);
+			const bool b_is_dynamic = is_active_dynamic(body_b);
 
-		if (a_is_dynamic) {
-			m_island_participates[manifold.pair.a.body.slot] = true;
-		}
-		if (b_is_dynamic) {
-			m_island_participates[manifold.pair.b.body.slot] = true;
-		}
+			if (a_is_dynamic) {
+				m_island_participates[manifold.pair.a.body.slot] = true;
+			}
+			if (b_is_dynamic) {
+				m_island_participates[manifold.pair.b.body.slot] = true;
+			}
 
-		if (a_is_dynamic && b_is_dynamic) {
-			const size_t root_a = find_root(manifold.pair.a.body.slot);
-			const size_t root_b = find_root(manifold.pair.b.body.slot);
-			if (root_a < root_b) {
-				m_island_parents[root_b] = root_a;
-			} else if (root_b < root_a) {
-				m_island_parents[root_a] = root_b;
+			if (a_is_dynamic && b_is_dynamic) {
+				const size_t root_a = find_root(manifold.pair.a.body.slot);
+				const size_t root_b = find_root(manifold.pair.b.body.slot);
+				if (root_a < root_b) {
+					m_island_parents[root_b] = root_a;
+				} else if (root_b < root_a) {
+					m_island_parents[root_a] = root_b;
+				}
 			}
 		}
 	}
-
+	(void)union_find_solved;
 	// Force all objects in a joint in one island
 	for (size_t joint_index = 0; joint_index < m_joints.size(); ++joint_index) {
 		if (m_joint_active[joint_index] == 0) {
@@ -6747,10 +6832,14 @@ auto Simulator::buildIslands(std::span<const Manifold> manifolds, const std::vec
 		}
 	}
 
-	for (const Constraint& constraint : constraints) {
-		const size_t island_index = island_for_pair(constraint.pair);
-		if (island_index != no_island) {
-			islands[island_index].constraints.emplace_back(constraint);
+	{
+		ZoneScopedN("physics::IslandDistribute");
+		ZoneValue(static_cast<uint64_t>(constraints.size()));
+		for (const Constraint& constraint : constraints) {
+			const size_t island_index = island_for_pair(constraint.pair);
+			if (island_index != no_island) {
+				islands[island_index].constraints.emplace_back(constraint);
+			}
 		}
 	}
 
@@ -6774,99 +6863,102 @@ auto Simulator::buildIslands(std::span<const Manifold> manifolds, const std::vec
 	m_island_color_mask.assign(m_bodies.size(), 0);
 	m_island_next_free_batch.assign(m_bodies.size(), k_mask_colors);
 
-	for (SimulationIsland& island : islands) {
-		// Load bearing: makes the greedy coloring below deterministic, not just the final storage order
-		// Body pair first so every shape pair between the same two bodies lands in one run
-		// Honextly I thought this was going to help a lot but it barely does anything ngl
-		std::ranges::sort(island.constraints, [](const Constraint& lhs, const Constraint& rhs) {
-			if (lhs.body_a != rhs.body_a) {
-				return lhs.body_a < rhs.body_a;
-			}
-			if (lhs.body_b != rhs.body_b) {
-				return lhs.body_b < rhs.body_b;
-			}
-			if (lhs.pair != rhs.pair) {
-				return lhs.pair < rhs.pair;
-			}
-			if (lhs.feature_a != rhs.feature_a) {
-				return lhs.feature_a < rhs.feature_a;
-			}
-			return lhs.feature_b < rhs.feature_b;
-		});
+	{
+		ZoneScopedN("physics::IslandColor");
+		for (SimulationIsland& island : islands) {
+			// Load bearing: makes the greedy coloring below deterministic, not just the final storage order
+			// Body pair first so every shape pair between the same two bodies lands in one run
+			// Honextly I thought this was going to help a lot but it barely does anything ngl
+			std::ranges::sort(island.constraints, [](const Constraint& lhs, const Constraint& rhs) {
+				if (lhs.body_a != rhs.body_a) {
+					return lhs.body_a < rhs.body_a;
+				}
+				if (lhs.body_b != rhs.body_b) {
+					return lhs.body_b < rhs.body_b;
+				}
+				if (lhs.pair != rhs.pair) {
+					return lhs.pair < rhs.pair;
+				}
+				if (lhs.feature_a != rhs.feature_a) {
+					return lhs.feature_a < rhs.feature_a;
+				}
+				return lhs.feature_b < rhs.feature_b;
+			});
 
-		m_island_constraint_batch.resize(island.constraints.size());
-		uint32_t batch_count = island.constraints.empty() ? 0 : 1;
-		size_t group_begin = 0;
-		while (group_begin < island.constraints.size()) {
-			const Constraint& constraint = island.constraints[group_begin];
-			size_t group_end = group_begin + 1;
-			while (group_end < island.constraints.size() && sameBodyPair(constraint, island.constraints[group_end])) {
-				++group_end;
-			}
+			m_island_constraint_batch.resize(island.constraints.size());
+			uint32_t batch_count = island.constraints.empty() ? 0 : 1;
+			size_t group_begin = 0;
+			while (group_begin < island.constraints.size()) {
+				const Constraint& constraint = island.constraints[group_begin];
+				size_t group_end = group_begin + 1;
+				while (group_end < island.constraints.size() && sameBodyPair(constraint, island.constraints[group_end])) {
+					++group_end;
+				}
 
-			const Body* body_a = tryGetBody(constraint.body_a);
-			const Body* body_b = tryGetBody(constraint.body_b);
-			const bool a_dynamic = body_a != nullptr && movable(*body_a);
-			const bool b_dynamic = body_b != nullptr && movable(*body_b);
+				const Body* body_a = tryGetBody(constraint.body_a);
+				const Body* body_b = tryGetBody(constraint.body_b);
+				const bool a_dynamic = body_a != nullptr && movable(*body_a);
+				const bool b_dynamic = body_b != nullptr && movable(*body_b);
 
-			uint64_t used = 0;
-			if (a_dynamic) {
-				used |= m_island_color_mask[constraint.body_a.slot];
-			}
-			if (b_dynamic) {
-				used |= m_island_color_mask[constraint.body_b.slot];
-			}
-
-			uint32_t batch = 0;
-			if (used != ~uint64_t {0}) {
-				batch = static_cast<uint32_t>(std::countr_one(used));
-				const uint64_t bit = uint64_t {1} << batch;
+				uint64_t used = 0;
 				if (a_dynamic) {
-					m_island_color_mask[constraint.body_a.slot] |= bit;
+					used |= m_island_color_mask[constraint.body_a.slot];
 				}
 				if (b_dynamic) {
-					m_island_color_mask[constraint.body_b.slot] |= bit;
+					used |= m_island_color_mask[constraint.body_b.slot];
 				}
-			} else {
-				batch = k_mask_colors;
-				if (a_dynamic) {
-					batch = std::max(batch, m_island_next_free_batch[constraint.body_a.slot]);
+
+				uint32_t batch = 0;
+				if (used != ~uint64_t {0}) {
+					batch = static_cast<uint32_t>(std::countr_one(used));
+					const uint64_t bit = uint64_t {1} << batch;
+					if (a_dynamic) {
+						m_island_color_mask[constraint.body_a.slot] |= bit;
+					}
+					if (b_dynamic) {
+						m_island_color_mask[constraint.body_b.slot] |= bit;
+					}
+				} else {
+					batch = k_mask_colors;
+					if (a_dynamic) {
+						batch = std::max(batch, m_island_next_free_batch[constraint.body_a.slot]);
+					}
+					if (b_dynamic) {
+						batch = std::max(batch, m_island_next_free_batch[constraint.body_b.slot]);
+					}
+					if (a_dynamic) {
+						m_island_next_free_batch[constraint.body_a.slot] = batch + 1;
+					}
+					if (b_dynamic) {
+						m_island_next_free_batch[constraint.body_b.slot] = batch + 1;
+					}
 				}
-				if (b_dynamic) {
-					batch = std::max(batch, m_island_next_free_batch[constraint.body_b.slot]);
-				}
-				if (a_dynamic) {
-					m_island_next_free_batch[constraint.body_a.slot] = batch + 1;
-				}
-				if (b_dynamic) {
-					m_island_next_free_batch[constraint.body_b.slot] = batch + 1;
-				}
+
+				std::fill(
+				    m_island_constraint_batch.begin() + static_cast<std::ptrdiff_t>(group_begin),
+				    m_island_constraint_batch.begin() + static_cast<std::ptrdiff_t>(group_end),
+				    batch
+				);
+				batch_count = std::max(batch_count, batch + 1);
+				group_begin = group_end;
 			}
 
-			std::fill(
-			    m_island_constraint_batch.begin() + static_cast<std::ptrdiff_t>(group_begin),
-			    m_island_constraint_batch.begin() + static_cast<std::ptrdiff_t>(group_end),
-			    batch
-			);
-			batch_count = std::max(batch_count, batch + 1);
-			group_begin = group_end;
+			// Counting sort into batch contiguous storage stable within a batch since i is scanned in order
+			island.batch_offsets.assign(batch_count + 1, 0);
+			for (uint32_t batch : m_island_constraint_batch) {
+				++island.batch_offsets[batch + 1];
+			}
+			for (size_t i = 1; i < island.batch_offsets.size(); ++i) {
+				island.batch_offsets[i] += island.batch_offsets[i - 1];
+			}
+			// Reused scratch grows to the largest island seen instead of a fresh allocation every island every tick
+			m_island_reordered_scratch.resize(island.constraints.size());
+			m_island_batch_cursor.assign(island.batch_offsets.begin(), island.batch_offsets.end() - 1);
+			for (size_t i = 0; i < island.constraints.size(); ++i) {
+				m_island_reordered_scratch[m_island_batch_cursor[m_island_constraint_batch[i]]++] = island.constraints[i];
+			}
+			island.constraints.swap(m_island_reordered_scratch);
 		}
-
-		// Counting sort into batch contiguous storage stable within a batch since i is scanned in order
-		island.batch_offsets.assign(batch_count + 1, 0);
-		for (uint32_t batch : m_island_constraint_batch) {
-			++island.batch_offsets[batch + 1];
-		}
-		for (size_t i = 1; i < island.batch_offsets.size(); ++i) {
-			island.batch_offsets[i] += island.batch_offsets[i - 1];
-		}
-		// Reused scratch grows to the largest island seen instead of a fresh allocation every island every tick
-		m_island_reordered_scratch.resize(island.constraints.size());
-		m_island_batch_cursor.assign(island.batch_offsets.begin(), island.batch_offsets.end() - 1);
-		for (size_t i = 0; i < island.constraints.size(); ++i) {
-			m_island_reordered_scratch[m_island_batch_cursor[m_island_constraint_batch[i]]++] = island.constraints[i];
-		}
-		island.constraints.swap(m_island_reordered_scratch);
 	}
 
 	// one joint at a time

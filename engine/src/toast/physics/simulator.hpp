@@ -408,12 +408,16 @@ private:
 		glm::quat published_rotation = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
 	};
 
+	static constexpr uint64_t k_static_revisit = 8;
+
 	struct VoxelNodeBinding {
 		BodyID body;
 		ShapeID shape;
 		toast::Box<toast::VoxelNode> node;
 		uint32_t part_hint = 0;
 		bool is_part = false;
+		bool fixed_body = false;
+		bool published_asleep = false;
 		uint32_t source_revision = 0;
 		uint64_t part_key = 0;
 		uint64_t source_model = 0;
@@ -674,6 +678,11 @@ private:
 	auto publishTransform(NodeBinding& binding) -> bool;
 	[[nodiscard]]
 	auto publishVoxelTransform(VoxelNodeBinding& binding) -> bool;
+	[[nodiscard]]
+	auto sleepingAndPublished(const VoxelNodeBinding& binding) const -> bool;
+
+	[[nodiscard]]
+	auto isQuiet() const -> bool;
 	void publishVoxelRenderRecords();
 	void rebuildRenderPoseLookup();
 
@@ -862,6 +871,7 @@ private:
 
 	TOAST_LOCKABLE(std::mutex, m_damage_mutex, "Physics damage");
 	std::vector<DamageCommand> m_damage_commands;
+	bool m_connectivity_scan_needed = true;
 	std::vector<DebugDirtyBrick> m_debug_dirty_bricks;
 
 	uint64_t m_next_fragment_sequence = 1;

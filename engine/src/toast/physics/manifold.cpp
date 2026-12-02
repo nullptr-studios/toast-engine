@@ -1787,6 +1787,29 @@ auto classifyVoxelVoxelSplit(const VoxelVoxelPairView& view) -> std::optional<Vo
 	};
 }
 
+namespace {
+
+struct ProbeBrickFilter {
+	const VoxelQueryContext& ref_context;
+	glm::vec3 probe_origin;
+	glm::mat3 probe_basis;
+	glm::mat3 ref_basis_inv;
+	glm::vec3 ref_origin;
+
+	auto operator()(glm::ivec3 brick) const -> bool {
+		constexpr float brick_size = static_cast<float>(voxel::k_brick_dim) * voxel::k_voxel_size;
+		const glm::vec3 low = glm::vec3(brick) * brick_size;
+		const glm::vec3 half {brick_size * 0.5f};
+		const glm::vec3 center_world = probe_origin + probe_basis * (low + half);
+		const glm::mat3 rotation = ref_basis_inv * probe_basis;
+		const glm::vec3 center = ref_basis_inv * (center_world - ref_origin);
+		const glm::vec3 extents = glm::abs(rotation[0]) * half.x + glm::abs(rotation[1]) * half.y + glm::abs(rotation[2]) * half.z;
+		return anySurfaceInAABB(ref_context, AABB {.min = center - extents, .max = center + extents});
+	}
+};
+
+}
+
 auto collideVoxelVoxelRegion(const VoxelVoxelPairView& view, const AABB& probe_region) -> VoxelPairPartial {
 	VoxelPairPartial partial;
 	const auto setup = voxelVoxelSetup(view);
@@ -1800,89 +1823,95 @@ auto collideVoxelVoxelRegion(const VoxelVoxelPairView& view, const AABB& probe_r
 	const glm::vec3 ref_origin = setup->ref_origin;
 	size_t remaining_budget = k_voxel_pair_test_budget;
 
-	queryVoxelSurface(setup->probe_context, probe_region, [&](const VoxelCandidate& probe_c) -> bool {
-		if (remaining_budget == 0) {
-			return false;
-		}
+	queryVoxelSurface(
+	    setup->probe_context,
+	    probe_region,
+	    [&](const VoxelCandidate& probe_c) -> bool {
+		    if (remaining_budget == 0) {
+			    return false;
+		    }
 
-		const glm::vec3 probe_center_world = probe_origin + probe_basis * ((probe_c.min + probe_c.max) * 0.5f);
-		const glm::vec3 half_extent = (probe_c.max - probe_c.min) * 0.5f;
+		    const glm::vec3 probe_center_world = probe_origin + probe_basis * ((probe_c.min + probe_c.max) * 0.5f);
+		    const glm::vec3 half_extent = (probe_c.max - probe_c.min) * 0.5f;
 
-		const _detail::WorldBox probe_box_reference_local {
-		  .center = ref_basis_inv * (probe_center_world - ref_origin),
-		  .rotation = ref_basis_inv * probe_basis,
-		  .half_extents = half_extent,
-		};
+		    const _detail::WorldBox probe_box_reference_local {
+		      .center = ref_basis_inv * (probe_center_world - ref_origin),
+		      .rotation = ref_basis_inv * probe_basis,
+		      .half_extents = half_extent,
+		    };
 
-		const glm::vec3 extents = glm::abs(probe_box_reference_local.rotation[0]) * half_extent.x +
-		                          glm::abs(probe_box_reference_local.rotation[1]) * half_extent.y +
-		                          glm::abs(probe_box_reference_local.rotation[2]) * half_extent.z;
-		const AABB probe_bounds_reference_local {
-		  .min = probe_box_reference_local.center - extents,
-		  .max = probe_box_reference_local.center + extents,
-		};
+		    const glm::vec3 extents = glm::abs(probe_box_reference_local.rotation[0]) * half_extent.x +
+				                          glm::abs(probe_box_reference_local.rotation[1]) * half_extent.y +
+				                          glm::abs(probe_box_reference_local.rotation[2]) * half_extent.z;
+		    const AABB probe_bounds_reference_local {
+		      .min = probe_box_reference_local.center - extents,
+		      .max = probe_box_reference_local.center + extents,
+		    };
 
-		const FeatureType probe_f_type =
-		    probe_c.classification == voxel::VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
-		const ContactFeatureID probe_feature =
-		    voxelFeature(probe_f_type, probe_c.brick_slot, probe_c.local_index, probe_c.normal_index);
+		    const FeatureType probe_f_type =
+		        probe_c.classification == voxel::VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
+		    const ContactFeatureID probe_feature =
+		        voxelFeature(probe_f_type, probe_c.brick_slot, probe_c.local_index, probe_c.normal_index);
 
-		queryVoxelSurface(setup->ref_context, probe_bounds_reference_local, [&](const VoxelCandidate& ref_c) -> bool {
-			if (remaining_budget == 0) {
-				return false;
-			}
-			if (ref_c.normal_index >= partial.candidates_per_normal.size()) {
-				return true;
-			}
-			--remaining_budget;
+		    queryVoxelSurface(setup->ref_context, probe_bounds_reference_local, [&](const VoxelCandidate& ref_c) -> bool {
+			    if (remaining_budget == 0) {
+				    return false;
+			    }
+			    if (ref_c.normal_index >= partial.candidates_per_normal.size()) {
+				    return true;
+			    }
+			    --remaining_budget;
 
-			const _detail::WorldBox ref_voxel_box {
-			  .center = (ref_c.min + ref_c.max) * 0.5f,
-			  .rotation = glm::mat3(1.0f),
-			  .half_extents = (ref_c.max - ref_c.min) * 0.5f,
-			};
-			// ref_voxel_box is always axis aligned so this skips the generic cross products
-			auto sat =
-			    _detail::collideBoxAgainstAxisAlignedBox(probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure);
-			if (not sat.has_value()) {
-				return true;
-			}
+			    const _detail::WorldBox ref_voxel_box {
+			      .center = (ref_c.min + ref_c.max) * 0.5f,
+			      .rotation = glm::mat3(1.0f),
+			      .half_extents = (ref_c.max - ref_c.min) * 0.5f,
+			    };
+			    // ref_voxel_box is always axis aligned so this skips the generic cross products
+			    auto sat = _detail::collideBoxAgainstAxisAlignedBox(
+			        probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure
+			    );
+			    if (not sat.has_value()) {
+				    return true;
+			    }
 
-			const uint8_t group = contactGroup(sat->normal);
-			const FeatureType ref_f_type =
-			    ref_c.classification == voxel::VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
-			const ContactFeatureID ref_feature = voxelFeature(ref_f_type, ref_c.brick_slot, ref_c.local_index, ref_c.normal_index);
+			    const uint8_t group = contactGroup(sat->normal);
+			    const FeatureType ref_f_type =
+			        ref_c.classification == voxel::VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
+			    const ContactFeatureID ref_feature = voxelFeature(ref_f_type, ref_c.brick_slot, ref_c.local_index, ref_c.normal_index);
 
-			std::vector<_detail::ContactCandidate>& bucket = partial.candidates_per_normal[group];
-			if (bucket.capacity() == 0) {
-				bucket.reserve(_detail::k_contact_bucket_reserve);
-			}
-			for (_detail::ContactCandidate& raw : sat->candidates) {
-				raw.feature_a = probe_feature;
-				raw.feature_b = ref_feature;
-				bucket.push_back(raw);
-			}
+			    std::vector<_detail::ContactCandidate>& bucket = partial.candidates_per_normal[group];
+			    if (bucket.capacity() == 0) {
+				    bucket.reserve(_detail::k_contact_bucket_reserve);
+			    }
+			    for (_detail::ContactCandidate& raw : sat->candidates) {
+				    raw.feature_a = probe_feature;
+				    raw.feature_b = ref_feature;
+				    bucket.push_back(raw);
+			    }
 
-			partial.normal_sum_per_group[group] += sat->normal * _detail::groupNormalWeight(*sat);
-			if (not partial.group_started[group]) {
-				partial.group_started[group] = true;
-				partial.normal_per_group[group] = sat->normal;
-				partial.material_per_group[group] =
-				    _detail::combineMaterials(_detail::surfaceMaterial(*probe_c.material), _detail::surfaceMaterial(*ref_c.material));
-			}
+			    partial.normal_sum_per_group[group] += sat->normal * _detail::groupNormalWeight(*sat);
+			    if (not partial.group_started[group]) {
+				    partial.group_started[group] = true;
+				    partial.normal_per_group[group] = sat->normal;
+				    partial.material_per_group[group] =
+				        _detail::combineMaterials(_detail::surfaceMaterial(*probe_c.material), _detail::surfaceMaterial(*ref_c.material));
+			    }
 
-			// Same reasoning as collideBoxVoxel bounds one region bucket to a batch at a time
-			if (bucket.size() >= _detail::k_contact_reduce_batch_size) {
-				_detail::reduceContactsInPlace(
-				    bucket, _detail::blendedGroupNormal(partial.normal_sum_per_group[group], partial.normal_per_group[group])
-				);
-			}
+			    // Same reasoning as collideBoxVoxel bounds one region bucket to a batch at a time
+			    if (bucket.size() >= _detail::k_contact_reduce_batch_size) {
+				    _detail::reduceContactsInPlace(
+				        bucket, _detail::blendedGroupNormal(partial.normal_sum_per_group[group], partial.normal_per_group[group])
+				    );
+			    }
 
-			return true;
-		});
+			    return true;
+		    });
 
-		return remaining_budget > 0;
-	});
+		    return remaining_budget > 0;
+	    },
+	    ProbeBrickFilter {setup->ref_context, probe_origin, probe_basis, ref_basis_inv, ref_origin}
+	);
 
 	return partial;
 }
@@ -1953,6 +1982,7 @@ void collideVoxelVoxel(
     BroadPhasePair pair, CollisionElement a, const VoxelShapeData& data_a, CollisionElement b, const VoxelShapeData& data_b,
     std::vector<Manifold>& output
 ) {
+	ZoneScopedN("physics::PairVoxelVoxel");
 	bool a_is_probe = data_a.solid_voxel_count <= data_b.solid_voxel_count;
 	auto probe = a_is_probe ? a : b;
 	const VoxelShapeData& probe_data = a_is_probe ? data_a : data_b;
@@ -2013,70 +2043,75 @@ void collideVoxelVoxel(
 	size_t remaining_budget = k_voxel_pair_test_budget;
 
 	{
-		queryVoxelSurface(probe_context, probe_search_bounds, [&](const VoxelCandidate& probe_c) -> bool {
-			if (remaining_budget == 0) {
-				return false;
-			}
+		queryVoxelSurface(
+		    probe_context,
+		    probe_search_bounds,
+		    [&](const VoxelCandidate& probe_c) -> bool {
+			    if (remaining_budget == 0) {
+				    return false;
+			    }
 
-			glm::vec3 probe_center_world = probe_origin + probe_basis * ((probe_c.min + probe_c.max) * 0.5f);
-			glm::vec3 half_extent = (probe_c.max - probe_c.min) * 0.5f;
+			    glm::vec3 probe_center_world = probe_origin + probe_basis * ((probe_c.min + probe_c.max) * 0.5f);
+			    glm::vec3 half_extent = (probe_c.max - probe_c.min) * 0.5f;
 
-			// clang-format off
+			    // clang-format off
 		_detail::WorldBox probe_box_reference_local {
 		  .center = ref_basis_inv * (probe_center_world - ref_origin),
 		  .rotation = ref_basis_inv * probe_basis,
 		  .half_extents = half_extent,
 		};
-			// clang-format on
+			    // clang-format on
 
-			glm::vec3 extents = glm::abs(probe_box_reference_local.rotation[0]) * half_extent.x +
-			                    glm::abs(probe_box_reference_local.rotation[1]) * half_extent.y +
-			                    glm::abs(probe_box_reference_local.rotation[2]) * half_extent.z;
-			AABB probe_bounds_reference_local {
-			  .min = probe_box_reference_local.center - extents,
-			  .max = probe_box_reference_local.center + extents,
-			};
+			    glm::vec3 extents = glm::abs(probe_box_reference_local.rotation[0]) * half_extent.x +
+					                    glm::abs(probe_box_reference_local.rotation[1]) * half_extent.y +
+					                    glm::abs(probe_box_reference_local.rotation[2]) * half_extent.z;
+			    AABB probe_bounds_reference_local {
+			      .min = probe_box_reference_local.center - extents,
+			      .max = probe_box_reference_local.center + extents,
+			    };
 
-			FeatureType probe_f_type;
-			{
-				using voxel::VoxelClass;
-				probe_f_type = probe_c.classification == VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
-			}
-			ContactFeatureID probe_feature = voxelFeature(probe_f_type, probe_c.brick_slot, probe_c.local_index, probe_c.normal_index);
-			queryVoxelSurface(ref_context, probe_bounds_reference_local, [&](const VoxelCandidate& ref_c) -> bool {
-				if (remaining_budget == 0) {
-					return false;
-				}
-				if (ref_c.normal_index >= candidates_per_normal.size()) {
-					return true;
-				}
-				--remaining_budget;
+			    FeatureType probe_f_type;
+			    {
+				    using voxel::VoxelClass;
+				    probe_f_type = probe_c.classification == VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
+			    }
+			    ContactFeatureID probe_feature =
+			        voxelFeature(probe_f_type, probe_c.brick_slot, probe_c.local_index, probe_c.normal_index);
+			    queryVoxelSurface(ref_context, probe_bounds_reference_local, [&](const VoxelCandidate& ref_c) -> bool {
+				    if (remaining_budget == 0) {
+					    return false;
+				    }
+				    if (ref_c.normal_index >= candidates_per_normal.size()) {
+					    return true;
+				    }
+				    --remaining_budget;
 
-				_detail::WorldBox ref_voxel_box {
-				  .center = (ref_c.min + ref_c.max) * 0.5f,
-				  .rotation = glm::mat3(1.0f),
-				  .half_extents = (ref_c.max - ref_c.min) * 0.5f,
-				};
-				// ref_voxel_box is always axis aligned so this skips the generic cross products
-				auto sat =
-				    _detail::collideBoxAgainstAxisAlignedBox(probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure);
-				if (not sat.has_value()) {
-					return true;
-				}
+				    _detail::WorldBox ref_voxel_box {
+				      .center = (ref_c.min + ref_c.max) * 0.5f,
+				      .rotation = glm::mat3(1.0f),
+				      .half_extents = (ref_c.max - ref_c.min) * 0.5f,
+				    };
+				    // ref_voxel_box is always axis aligned so this skips the generic cross products
+				    auto sat = _detail::collideBoxAgainstAxisAlignedBox(
+				        probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure
+				    );
+				    if (not sat.has_value()) {
+					    return true;
+				    }
 
-				const uint8_t group = contactGroup(sat->normal);
-				auto ref_f_type = ref_c.classification == voxel::VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
-				auto ref_feature = voxelFeature(ref_f_type, ref_c.brick_slot, ref_c.local_index, ref_c.normal_index);
+				    const uint8_t group = contactGroup(sat->normal);
+				    auto ref_f_type = ref_c.classification == voxel::VoxelClass::edge ? FeatureType::voxel_edge : FeatureType::voxel_face;
+				    auto ref_feature = voxelFeature(ref_f_type, ref_c.brick_slot, ref_c.local_index, ref_c.normal_index);
 
-				std::vector<_detail::ContactCandidate>& bucket = candidates_per_normal[group];
-				for (_detail::ContactCandidate& raw : sat->candidates) {
-					raw.feature_a = probe_feature;
-					raw.feature_b = ref_feature;
-					bucket.push_back(raw);
-				}
+				    std::vector<_detail::ContactCandidate>& bucket = candidates_per_normal[group];
+				    for (_detail::ContactCandidate& raw : sat->candidates) {
+					    raw.feature_a = probe_feature;
+					    raw.feature_b = ref_feature;
+					    bucket.push_back(raw);
+				    }
 
-				normal_sum_per_group[group] += sat->normal * _detail::groupNormalWeight(*sat);
-				// clang-format off
+				    normal_sum_per_group[group] += sat->normal * _detail::groupNormalWeight(*sat);
+				    // clang-format off
 			if (not group_started[group]) {
 				group_started[group] = true;
 				normal_per_group[group] = sat->normal;
@@ -2084,22 +2119,25 @@ void collideVoxelVoxel(
 					_detail::surfaceMaterial(*probe_c.material), _detail::surfaceMaterial(*ref_c.material)
 				);
 			}
-				// clang-format on
+				    // clang-format on
 
-				// Same reasoning as collideBoxVoxel bounds a bucket to a batch at a time
-				if (bucket.size() >= _detail::k_contact_reduce_batch_size) {
-					_detail::reduceContactsInPlace(
-					    bucket, _detail::blendedGroupNormal(normal_sum_per_group[group], normal_per_group[group])
-					);
-				}
+				    // Same reasoning as collideBoxVoxel bounds a bucket to a batch at a time
+				    if (bucket.size() >= _detail::k_contact_reduce_batch_size) {
+					    _detail::reduceContactsInPlace(
+					        bucket, _detail::blendedGroupNormal(normal_sum_per_group[group], normal_per_group[group])
+					    );
+				    }
 
-				return true;
-			});
+				    return true;
+			    });
 
-			return remaining_budget > 0;
-		});
+			    return remaining_budget > 0;
+		    },
+		    ProbeBrickFilter {ref_context, probe_origin, probe_basis, ref_basis_inv, ref_origin}
+		);
 	}
 
+	ZoneValue(static_cast<uint64_t>(k_voxel_pair_test_budget - remaining_budget));
 	{
 		for (size_t i = 0; i < candidates_per_normal.size(); ++i) {
 			std::vector<_detail::ContactCandidate>& bucket = candidates_per_normal[i];

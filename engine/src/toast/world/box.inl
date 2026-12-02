@@ -6,7 +6,7 @@ namespace toast {
 
 struct NodeInfo;
 template<class T>
-auto nodeTypeInfo() noexcept -> const NodeInfo*;
+class Reflect;
 
 template<typename T>
 Box<T>::~Box() noexcept {
@@ -202,8 +202,10 @@ auto Box<T>::as() const noexcept -> Box<U> {
 		return Box<U>();
 	}
 	const T* base = static_cast<const T*>(control->node);
-	if (const auto* info = base->info(); info != nullptr) {
-		return info->isA(nodeTypeInfo<U>()) ? Box<U>(control) : Box<U>();
+	if constexpr (requires { &Reflect<U>::type_info; }) {
+		if (const auto* info = base->info(); info != nullptr) {
+			return info->isA(&Reflect<U>::type_info) ? Box<U>(control) : Box<U>();
+		}
 	}
 	return dynamic_cast<const U*>(base) != nullptr ? Box<U>(control) : Box<U>();
 }
