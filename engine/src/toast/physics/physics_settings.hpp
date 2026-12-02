@@ -118,6 +118,10 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 	    &sleep_delay, "sleep.delay", 0.5f,
 	    {.name = "Delay", .min = 0.0f, .max = 10.0f, .unit = "s", .description = "Seconds a body stays still before it sleeps"}
 	);
+	bool sleep_on_start = param(
+	    &sleep_on_start, "sleep.on_start", true,
+	    {.name = "Start asleep",
+		 });
 	float sleep_drift = param(
 	    &sleep_drift, "sleep.drift", 0.05f,
 	    {.name = "Drift", .min = 0.005f, .max = 0.5f, .unit = "m", .description = "How far a body may wander in that time"}
@@ -446,7 +450,7 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .description = "Box against voxel pairs this big are split across jobs"}
 	);
 	uint32_t voxel_voxel_split_min_voxels = param(
-	    &voxel_voxel_split_min_voxels, "jobs.voxel_voxel_split_min_voxels", 250000,
+	    &voxel_voxel_split_min_voxels, "jobs.voxel_voxel_split_min_voxels", 16000,
 	    {.name = "Voxel-voxel split threshold",
 			 .min = 1,
 			 .max = 1000000,
@@ -454,7 +458,7 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .description = "Voxel against voxel pairs this big are split across jobs"}
 	);
 	uint32_t voxel_pair_split_regions = param(
-	    &voxel_pair_split_regions, "jobs.voxel_pair_split_regions", 8,
+	    &voxel_pair_split_regions, "jobs.voxel_pair_split_regions", 16,
 	    {.name = "Voxel pair split regions",
 			 .min = 1,
 			 .max = 64,

@@ -372,7 +372,9 @@ void Simulator::registerRigidbody(Rigidbody& node) {
 		material.spin_friction = node.material->spinFriction();
 	}
 
-	const BodyID body = instance->createBody(node.descriptor());
+	BodyDescriptor body_descriptor = node.descriptor();
+	body_descriptor.start_asleep = true;
+	const BodyID body = instance->createBody(body_descriptor);
 	node.assignBody(body);
 	if (instance->valid(body)) {
 		setBodyEnabled(body, node.enabled());
@@ -526,6 +528,7 @@ void Simulator::registerVoxelNode(toast::VoxelNode& node) {
 		    BodyDescriptor {
 		      .type = body_type,
 		      .allow_sleep = node.allow_sleep,
+		      .start_asleep = true,
 		      .position = node.world_position,
 		      .rotation = node.world_rotation,
 		      .linear_velocity = body_type == BodyType::kinematic_body && part == nullptr ? node.linear_velocity : glm::vec3 {0.0f},
@@ -3247,11 +3250,6 @@ auto Simulator::generateManifoldsAsync(CollisionWorldView world, std::span<const
 		merged.insert_range(merged.end(), std::move(queue.manifolds));
 	};
 
-	if (not active_candidates.empty()) {
-		ZoneScopedN("physics::NarrowPhaseHelp");
-		fold_queue(m_narrow_phase.generateManifoldsShared(world, active_candidates, time_pairs, pair_cursor, k_pairs_per_chunk));
-	}
-
 	{
 		ZoneScopedNC("physics::NarrowPhaseAwait", 0x202020);
 		for (auto& future : futures) {
@@ -3407,6 +3405,14 @@ void Simulator::updateSleeping(float dt) {
 				}
 			}
 			continue;
+		}
+
+		if (body.start_asleep) {
+			body.start_asleep = false;
+			if (sleeperIsHeldUp(id)) {
+				sleepBody(id);
+				continue;
+			}
 		}
 
 		bool still = false;
@@ -4027,6 +4033,8 @@ auto Simulator::createBody(const BodyDescriptor& descriptor) -> BodyID {
 	Body body {
 	  .type = descriptor.type,
 	  .allow_sleep = descriptor.type == BodyType::dynamic_body && descriptor.allow_sleep,
+	  .start_asleep = descriptor.type == BodyType::dynamic_body && descriptor.allow_sleep && descriptor.start_asleep &&
+		                tunables().sleep_on_start,
 	  .position = descriptor.position,
 	  .rotation = rotation,
 	  .previous_position = descriptor.position,
