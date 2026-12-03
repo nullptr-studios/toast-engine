@@ -383,6 +383,9 @@ public:
 	[[nodiscard]]
 	auto takeDebrisSpawns() -> std::vector<DebrisSpawn>;
 
+	[[nodiscard]]
+	auto takeDebrisPushes() -> std::vector<DebrisPush>;
+
 	/// Simulator running the current step, null outside a play session
 	[[nodiscard]]
 	static auto current() -> Simulator*;
@@ -939,6 +942,7 @@ private:
 	std::deque<uint32_t> m_free_voxel_shape_slots;
 	std::vector<VoxelRenderRecord> m_voxel_render_records;
 	std::vector<DebrisSpawn> m_debris_spawns;
+	std::vector<DebrisPush> m_debris_pushes;
 
 	TOAST_LOCKABLE(std::mutex, m_damage_mutex, "Physics damage");
 	std::vector<DamageCommand> m_damage_commands;

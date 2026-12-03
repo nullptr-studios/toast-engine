@@ -16,7 +16,7 @@ struct Params {
     float maxSpeed;
     float maxSpin;
     float inverseCell;
-    uint pad1;
+    uint pushCount;
     uint pad2;
     uint pad3;
 };
@@ -45,7 +45,8 @@ struct DebrisMotion {
     uint restSteps;
     float lifetime;
     float baseScale;
-    uint pad0;
+    /// kg for pushes
+    float mass;
 };
 
 struct DebrisSpawn {
@@ -60,6 +61,22 @@ struct DebrisSpawn {
     float scale;
     uint glass;
     float emissive;
+    float mass;
+    uint pad0;
+    uint pad1;
+    uint pad2;
+};
+
+/// Radial blast shoving pieces already flying, mirrors the explosion push on bodies
+struct DebrisPush {
+    float3 point;
+    float radius;
+    /// Explosion force in J
+    float pressure;
+    float falloff;
+    float maxSpeed;
+    /// Seconds the pressure acts for
+    float duration;
 };
 
 struct DebrisVolume {
@@ -99,6 +116,8 @@ RWStructuredBuffer<uint> gShadowBounds;
 StructuredBuffer<uint> gCellStarts;
 [[vk::binding(11, 0)]]
 StructuredBuffer<uint> gCellVolumes;
+[[vk::binding(12, 0)]]
+StructuredBuffer<DebrisPush> gPushes;
 
 struct VolumeRecord {
     uint brickDimsX;
@@ -597,6 +616,29 @@ void integrateMain(uint3 id : SV_DispatchThreadID) {
             }
         }
     }
+    // Same pressure on the side facing the blast as Simulator::explode puts on bodies
+    float3 pushVelocity = float3(0.0, 0.0, 0.0);
+    if (gParams.pushCount > 0u && motion.mass > 0.0) {
+        const float area = pow(float(countbits(mask)), 2.0 / 3.0) * unit * unit;
+        for (uint p = 0u; p < gParams.pushCount; ++p) {
+            DebrisPush push = gPushes[p];
+            float3 offset = particle.position - push.point;
+            float distance = length(offset);
+            if (distance > push.radius) {
+                continue;
+            }
+            float3 away = distance > 1e-4 ? offset / distance : float3(0.0, 0.0, 1.0);
+            float pressure = push.pressure / pow(max(distance, max(0.5, gParams.voxelSize)), push.falloff);
+            float missing = push.maxSpeed - dot(particle.velocity + crowdVelocity + pushVelocity, away);
+            float gain = min(missing, pressure * area * push.duration / motion.mass);
+            if (gain > 0.0) {
+                pushVelocity += away * gain;
+                struck = true;
+            }
+        }
+    }
+    crowdVelocity += pushVelocity;
+
     const bool heldUp = dot(supportSum, supportSum) > 1e-6;
     const float3 supportNormal = heldUp ? normalize(supportSum) : float3(0.0, 0.0, 1.0);
 
@@ -814,7 +856,7 @@ void spawnMain(uint3 id : SV_DispatchThreadID) {
     motion.restSteps = 0u;
     motion.lifetime = spawn.lifetime;
     motion.baseScale = spawn.scale;
-    motion.pad0 = 0u;
+    motion.mass = spawn.mass;
     gMotion[spawn.slot] = motion;
 
     particle.scale = displayScale(motion);

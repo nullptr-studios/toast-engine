@@ -54,6 +54,20 @@ struct DebrisSpawn {
 	uint8_t ior = 0;
 	float emissive = 0.0f;
 	float scale = 1.0f;
+	/// kg, how hard later pushes move it
+	float mass = 0.0f;
+};
+
+/// Radial blast that also shoves debris already flying, mirrors the explosion push on bodies
+struct DebrisPush {
+	glm::vec3 point {};
+	float radius = 0.0f;
+	/// Explosion force in J, falls off with distance like explosionDensityAt
+	float pressure = 0.0f;
+	float falloff = 0.0f;
+	float max_speed = 0.0f;
+	/// Seconds the pressure acts for
+	float duration = 0.0f;
 };
 
 struct DebrisBlast {

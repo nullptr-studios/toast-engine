@@ -1216,6 +1216,7 @@ void Simulator::emitDebris(
 		      .ior = look.ior,
 		      .emissive = voxel::emissiveIntensity(data->palette, cluster.material),
 		      .scale = scale,
+		      .mass = mass,
 		    }
 		);
 	}
@@ -1252,6 +1253,10 @@ void Simulator::emitComponentDebris(ShapeID shape_id, const DetachedComponent& c
 
 auto Simulator::takeDebrisSpawns() -> std::vector<DebrisSpawn> {
 	return std::exchange(m_debris_spawns, {});
+}
+
+auto Simulator::takeDebrisPushes() -> std::vector<DebrisPush> {
+	return std::exchange(m_debris_pushes, {});
 }
 
 auto Simulator::voxelNodeFor(ShapeID shape) -> toast::VoxelNode* {
@@ -6047,6 +6052,18 @@ auto Simulator::explode(const ExplosionDamage& explosion) -> uint32_t {
 
 	const float max_radius = explosion.max_radius;
 	const AABB bounds {.min = explosion.point - glm::vec3(max_radius), .max = explosion.point + glm::vec3(max_radius)};
+
+	// debris already in the air, same pressure as the bodies below get
+	m_debris_pushes.push_back(
+	    DebrisPush {
+	      .point = explosion.point,
+	      .radius = max_radius,
+	      .pressure = k_joules_per_kilojoule * explosion.force,
+	      .falloff = explosion.falloff,
+	      .max_speed = tunables().explosion_max_speed,
+	      .duration = static_cast<float>(Accumulator::fixedDelta()),
+	    }
+	);
 
 	uint32_t moved = 0;
 	std::vector<BodyID> pushed;

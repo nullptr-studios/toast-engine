@@ -49,7 +49,11 @@ void AsyncComputeTask::StepContext::dispatchRaw(
 	if (push != nullptr && push_size > 0) {
 		m_cmd.pushConstants(layout, vk::ShaderStageFlagBits::eAll, 0, push_size, push);
 	}
+	const std::string& task_name = m_task.m_config.debug_name;
+	const std::string& entry_name = m_task.m_config.entries[entry];
+	VulkanCore::checkpoint(m_cmd, VulkanCore::checkpointMarker('>', task_name, entry_name));
 	m_cmd.dispatch(groups[0], groups[1], groups[2]);
+	VulkanCore::checkpoint(m_cmd, VulkanCore::checkpointMarker('<', task_name, entry_name));
 }
 
 auto AsyncComputeTask::StepContext::hostData(BufferId id) const -> std::span<std::byte> {

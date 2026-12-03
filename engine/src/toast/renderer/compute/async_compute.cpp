@@ -4,6 +4,8 @@
 
 #include "toast/renderer/compute/async_compute.hpp"
 
+#include "toast/renderer/core/vulkan_core.hpp"
+
 namespace renderer {
 
 AsyncCompute::AsyncCompute(const vk::raii::Device& device, uint32_t queue_family_index, vk::Queue queue, std::mutex* queue_mutex)
@@ -85,7 +87,10 @@ auto AsyncCompute::submit(const std::function<void(vk::CommandBuffer)>& record, 
 
 	try {
 		cmd.begin(vk::CommandBufferBeginInfo(vk::CommandBufferUsageFlagBits::eOneTimeSubmit));
+		const std::string_view checkpoint_name = debug_name.empty() ? "async compute" : debug_name;
+		VulkanCore::checkpoint(cmd, VulkanCore::checkpointMarker('>', checkpoint_name));
 		record(cmd);
+		VulkanCore::checkpoint(cmd, VulkanCore::checkpointMarker('<', checkpoint_name));
 		cmd.end();
 	} catch (...) {
 		std::scoped_lock lock(m_mutex);

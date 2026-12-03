@@ -7,10 +7,12 @@
 #include "toast/renderer/shaders/shader_compiler.hpp"
 #include "toast/renderer/upscale/dlss_upscaler.hpp"
 
+#include <atomic>
 #include <cctype>
 #include <cstdlib>
 #include <toast/assets/asset_manager.hpp>
 #include <toast/logger.hpp>
+#include <unordered_set>
 
 #if defined(_WIN32) && defined(TOAST_DEV_TOOLS)
 #include <external/inc/nsight/NGFX_GPUTrace_Vulkan.h>
@@ -20,6 +22,12 @@
 namespace renderer {
 
 namespace {
+
+/// Set while VK_NV_device_diagnostic_checkpoints is on, static so AsyncCompute and GpuTimer need no core
+std::atomic<PFN_vkCmdSetCheckpointNV> g_set_checkpoint = nullptr;
+std::mutex g_checkpoint_marker_mutex;
+/// Node based so the strings the driver hands back on a loss never move
+std::unordered_set<std::string> g_checkpoint_markers;
 
 /// One file per GPU model
 auto vulkanCorePipelineCacheUri(const vk::PhysicalDeviceProperties& props) -> std::string {
@@ -417,8 +425,16 @@ VulkanCore::VulkanCore(
 
 	createInstance(required_instance_extensions, false);
 	pickPhysicalDevice(required_device_extensions);
+	// GPU-AV instruments every shader, and the instrumented -O0 glass entry points ran past the 2 s TDR, so it is opt in
+	const char* gpuav_env = std::getenv("TOAST_GPUAV");
+	const bool gpuav_requested = gpuav_env != nullptr && gpuav_env[0] == '1';
+	if (m_validation_enabled) {
+		TOAST_INFO(
+		    "Render", "GPU-assisted validation: {}", gpuav_requested ? "enabled (TOAST_GPUAV)" : "off, TOAST_GPUAV=1 turns it on"
+		);
+	}
 	// Layer settings are fixed at instance creation but ray query use is only known once a device is picked
-	if (m_validation_enabled && probeRayQuery(m_physical_device).used()) {
+	if (m_validation_enabled && gpuav_requested && probeRayQuery(m_physical_device).used()) {
 		m_physical_device = nullptr;
 #ifndef NDEBUG
 		// before the instance since destroying it after leaves the new messenger dead
@@ -510,7 +526,7 @@ void VulkanCore::createInstance(std::span<const char* const> required_instance_e
 	TOAST_INFO("Render", "Synchronization validation: {}", m_validation_enabled ? "enabled" : "disabled");
 #endif
 
-	// GPU assisted validation with only the ray query checks on since the rest instruments every shader
+	// GPU assisted validation; even these "light" checks instrument every shader, so it only runs on request
 	constexpr VkBool32 k_on = VK_TRUE;
 	constexpr VkBool32 k_off = VK_FALSE;
 	// TOAST_GPUAV_FULL=1 turns on the out-of-bounds checks behind most device lost crashes, at a large shader cost
@@ -886,6 +902,29 @@ void VulkanCore::createLogicalDeviceAndAllocator(std::span<const char* const> re
 			device_extensions.push_back(VK_EXT_DEVICE_FAULT_EXTENSION_NAME);
 		}
 
+		// device_fault only gives instruction pointers, these name the pass that hung
+#ifdef DEBUG
+		bool want_checkpoints = true;
+#else
+		const char* checkpoints_env = std::getenv("TOAST_GPU_CHECKPOINTS");
+		bool want_checkpoints = checkpoints_env != nullptr && checkpoints_env[0] == '1';
+#endif
+		m_checkpoints_enabled =
+		    want_checkpoints && std::ranges::any_of(available, [](const vk::ExtensionProperties& ext) {
+			    return std::string_view(ext.extensionName.data()) == VK_NV_DEVICE_DIAGNOSTIC_CHECKPOINTS_EXTENSION_NAME;
+		    });
+		if (m_checkpoints_enabled) {
+			device_extensions.push_back(VK_NV_DEVICE_DIAGNOSTIC_CHECKPOINTS_EXTENSION_NAME);
+		}
+		// Makes the device_fault vendor dump name SPIR-V hashes, so an Aftermath decoder can tell which of our shaders hung
+		m_diagnostics_config_enabled =
+		    want_checkpoints && std::ranges::any_of(available, [](const vk::ExtensionProperties& ext) {
+			    return std::string_view(ext.extensionName.data()) == VK_NV_DEVICE_DIAGNOSTICS_CONFIG_EXTENSION_NAME;
+		    });
+		if (m_diagnostics_config_enabled) {
+			device_extensions.push_back(VK_NV_DEVICE_DIAGNOSTICS_CONFIG_EXTENSION_NAME);
+		}
+
 		// Lets the driver page device local memory out under VRAM pressure instead of failing allocations
 		const auto has_extension = [&available](std::string_view name) {
 			return std::ranges::any_of(available, [name](const vk::ExtensionProperties& ext) {
@@ -1169,14 +1208,37 @@ void VulkanCore::createLogicalDeviceAndAllocator(std::span<const char* const> re
 		*chain_tail = &unused_attachments_features;
 		chain_tail = &unused_attachments_features.pNext;
 	}
+	vk::PhysicalDeviceDiagnosticsConfigFeaturesNV diagnostics_features {};
+	diagnostics_features.diagnosticsConfig = VK_TRUE;
+	vk::DeviceDiagnosticsConfigCreateInfoNV diagnostics_config {};
+	diagnostics_config.flags = vk::DeviceDiagnosticsConfigFlagBitsNV::eEnableShaderDebugInfo |
+	                           vk::DeviceDiagnosticsConfigFlagBitsNV::eEnableResourceTracking |
+	                           vk::DeviceDiagnosticsConfigFlagBitsNV::eEnableShaderErrorReporting;
+	if (m_diagnostics_config_enabled) {
+		*chain_tail = &diagnostics_features;
+		chain_tail = &diagnostics_features.pNext;
+	}
 	if (m_ray_tracing_supported) {
 		*chain_tail = &acceleration_structure_features;
 		acceleration_structure_features.pNext = &ray_query_features;
 	}
 
 	device_ci.pNext = &vulkan13_features;
+	// Its pNext is const so it heads the chain instead of joining the features
+	if (m_diagnostics_config_enabled) {
+		diagnostics_config.pNext = &vulkan13_features;
+		device_ci.pNext = &diagnostics_config;
+	}
 
 	m_device = vk::raii::Device(m_physical_device, device_ci);
+	g_set_checkpoint = m_checkpoints_enabled ? m_device.getDispatcher()->vkCmdSetCheckpointNV : nullptr;
+	if (g_set_checkpoint != nullptr) {
+		TOAST_INFO(
+		    "Render",
+		    "GPU checkpoints on: a device lost logs the last pass each queue reached (NV diagnostics config {})",
+		    m_diagnostics_config_enabled ? "on" : "off"
+		);
+	}
 
 	m_graphics_queue = m_device.getQueue(m_graphics_queue_family_index, 0);
 	m_compute_queue = m_device.getQueue(m_compute_queue_family_index, 0);
@@ -1501,6 +1563,40 @@ void VulkanCore::reportDeviceLost(std::string_view where) const noexcept {
 		return;
 	}
 	TOAST_ERROR("Render", "Vulkan device lost at {}", where);
+
+	if (const auto get_checkpoints = m_device.getDispatcher()->vkGetQueueCheckpointDataNV;
+	    g_set_checkpoint != nullptr && get_checkpoints != nullptr) {
+		// The hung work sits after the last end that reached the bottom of the pipe and before the last begin seen at the top
+		std::string trail;
+		const std::pair<const char*, vk::Queue> queues[] {
+		  {"graphics", m_graphics_queue},
+		  { "compute",  m_compute_queue},
+		  {"transfer", m_transfer_queue},
+		};
+		for (size_t q = 0; q < std::size(queues); ++q) {
+			const auto& [queue_name, queue] = queues[q];
+			const bool repeat =
+			    std::ranges::any_of(std::span(queues).first(q), [&](const auto& earlier) { return earlier.second == queue; });
+			if (!queue || repeat) {
+				continue;
+			}
+			uint32_t count = 0;
+			get_checkpoints(queue, &count, nullptr);
+			std::vector<VkCheckpointDataNV> data(count, VkCheckpointDataNV {VK_STRUCTURE_TYPE_CHECKPOINT_DATA_NV});
+			get_checkpoints(queue, &count, data.data());
+			for (uint32_t i = 0; i < count; ++i) {
+				const auto* marker = static_cast<const char*>(data[i].pCheckpointMarker);
+				trail += std::format(
+				    "{} {}: {}\n",
+				    queue_name,
+				    vk::to_string(static_cast<vk::PipelineStageFlagBits>(data[i].stage)),
+				    marker != nullptr ? marker : "(none)"
+				);
+			}
+		}
+		TOAST_MESSAGE(logging::Severity::error, "Render", "Last GPU checkpoints (> begin, < end)", trail);
+	}
+
 	const auto get_fault_info = m_device.getDispatcher()->vkGetDeviceFaultInfoEXT;
 	if (!m_device_fault_supported || get_fault_info == nullptr) {
 		TOAST_WARN("Render", "No VK_EXT_device_fault on this device; tools/vk_scan.ps1 -Mode gpuav or crashdiag can find the cause");
@@ -1546,6 +1642,22 @@ void VulkanCore::reportDeviceLost(std::string_view where) const noexcept {
 		);
 	}
 	TOAST_MESSAGE(logging::Severity::error, "Render", std::format("Device fault: {}", info.description), details);
+}
+
+auto VulkanCore::checkpointMarker(char kind, std::string_view name, std::string_view detail) -> const char* {
+	if (g_set_checkpoint == nullptr) {
+		return nullptr;
+	}
+	std::string marker = detail.empty() ? std::format("{} {}", kind, name) : std::format("{} {} {}", kind, name, detail);
+	std::scoped_lock lock(g_checkpoint_marker_mutex);
+	// shortcut: never shrinks, fine for fixed pass names, cap it if names ever carry per-frame data
+	return g_checkpoint_markers.insert(std::move(marker)).first->c_str();
+}
+
+void VulkanCore::checkpoint(vk::CommandBuffer cmd, const char* marker) noexcept {
+	if (const PFN_vkCmdSetCheckpointNV set = g_set_checkpoint; set != nullptr && marker != nullptr) {
+		set(cmd, marker);
+	}
 }
 
 auto VulkanCore::checkValidationLayerSupport() -> bool {

@@ -51,7 +51,8 @@ public:
 		uint32_t rest_steps = 0;
 		float lifetime = 0.0f;
 		float base_scale = 1.0f;
-		uint32_t pad = 0;
+		/// kg for pushes
+		float mass = 0.0f;
 	};
 
 	struct GpuSpawn {
@@ -66,6 +67,17 @@ public:
 		float scale = 1.0f;
 		uint32_t glass = 0;
 		float emissive = 0.0f;
+		float mass = 0.0f;
+		std::array<uint32_t, 3> pad {};
+	};
+
+	struct GpuPush {
+		glm::vec3 point {0.0f};
+		float radius = 0.0f;
+		float pressure = 0.0f;
+		float falloff = 0.0f;
+		float max_speed = 0.0f;
+		float duration = 0.0f;
 	};
 
 	struct GpuVolume {
@@ -80,7 +92,8 @@ public:
 	// just in case somebody touches this
 	static_assert(sizeof(GpuParticle) == 64, "GpuParticle is mirrored by debris.slang and debris_draw.slang");
 	static_assert(sizeof(GpuMotion) == 32, "GpuMotion is mirrored by debris.slang");
-	static_assert(sizeof(GpuSpawn) == 80, "GpuSpawn is mirrored by debris.slang");
+	static_assert(sizeof(GpuSpawn) == 96, "GpuSpawn is mirrored by debris.slang");
+	static_assert(sizeof(GpuPush) == 32, "GpuPush is mirrored by debris.slang");
 	static_assert(sizeof(GpuVolume) == 128, "GpuVolume is mirrored by debris.slang");
 
 	/// Mirrors gShadowBounds in debris.slang, the box is in ordered uints and empty while min is above max
@@ -96,6 +109,7 @@ public:
 	static_assert(sizeof(ShadowBounds) == 32, "ShadowBounds is mirrored by debris.slang");
 
 	static constexpr uint32_t k_max_spawns_per_step = 4096;
+	static constexpr uint32_t k_max_pushes_per_step = 64;
 	static constexpr uint32_t k_max_volumes = DebrisVolumeGrid::k_max_volumes;
 	static constexpr uint32_t k_voxels_per_particle = 8;
 	/// Mirrors debris.slang where bits 0 to 7 are the voxel mask
@@ -117,6 +131,7 @@ public:
 	[[nodiscard]]
 	static auto get() -> DebrisSimulation*;
 	void spawn(std::span<const DebrisSpawn> spawns);
+	void push(std::span<const DebrisPush> pushes);
 	void step(uint32_t steps, double fixed_delta, std::shared_ptr<const renderer::VoxelCollisionWorld> world);
 	void setDisplayAlpha(float alpha, double fixed_delta);
 	void clear();
@@ -172,7 +187,8 @@ private:
 		float max_speed = 0.0f;
 		float max_spin = 0.0f;
 		float inverse_cell = 0.0f;
-		std::array<uint32_t, 3> pad {};
+		uint32_t push_count = 0;
+		std::array<uint32_t, 2> pad {};
 	};
 
 	static_assert(sizeof(Params) == 80, "Params is mirrored by debris.slang");
@@ -210,8 +226,10 @@ private:
 	BufferId m_shadow_bounds = 0;
 	BufferId m_cell_starts = 0;
 	BufferId m_cell_volumes = 0;
+	BufferId m_pushes = 0;
 
 	std::deque<GpuSpawn> m_pending;
+	std::vector<GpuPush> m_pending_pushes;
 	bool m_clear_pending = false;
 
 	std::shared_ptr<const renderer::VoxelCollisionWorld> m_world;
