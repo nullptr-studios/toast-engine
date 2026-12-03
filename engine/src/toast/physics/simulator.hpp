@@ -254,6 +254,8 @@ public:
 		size_t fragments_active = 0;
 		size_t fragments_sleep_locked = 0;
 		size_t fragments_despawned = 0;
+		size_t tunneling_limited = 0;
+		size_t reused_contact_pairs = 0;
 		size_t fragments_evicted = 0;
 		size_t static_splits_spawned = 0;
 
@@ -480,6 +482,9 @@ private:
 	[[nodiscard]]
 	auto windBlocked(const glm::vec3& position, const glm::vec3& toward, float distance, BodyID ignored) const -> bool;
 
+	void limitTunneling(BodyID id, Body& body, const Shape& shape);
+	void limitTunnelingOfFastBodies(std::span<const uint32_t> moved);
+
 	[[nodiscard]]
 	static auto makeRayQuery(glm::vec3 origin, glm::vec3 direction, float max_distance, BodyID ignored, uint32_t layers)
 	    -> std::optional<RayQuery>;
@@ -597,7 +602,7 @@ private:
 	void addExclusion(BodyID a, BodyID b);
 	void removeExclusion(BodyID a, BodyID b);
 	void adjustJointContacts(std::vector<Manifold>& manifolds);
-	void wakeBodiesInBounds(const AABB& bounds);
+	void wakeBodiesInBounds(const AABB& bounds, bool exact = false);
 	void convertImpulsesToDamage(std::span<const SimulationIsland> islands);
 	void wakeDisturbedSleepers(float dt);
 	void unlockDisturbedFragments();
@@ -618,6 +623,28 @@ private:
 
 	[[nodiscard]]
 	auto generateManifoldsAsync(CollisionWorldView world, std::span<const BroadPhasePair> candidates) -> std::vector<Manifold>;
+
+	struct PersistentContacts {
+		BroadPhasePair pair;
+		uint32_t revision_a = 0;
+		uint32_t revision_b = 0;
+		uint64_t content_a = 0;
+		uint64_t content_b = 0;
+		glm::vec3 relative_position = {};
+		glm::quat relative_rotation = {1.0f, 0.0f, 0.0f, 0.0f};
+		float lever = 0.0f;
+		std::vector<Manifold> manifolds;
+		std::vector<std::array<glm::vec3, 4>> points_b;
+		uint64_t found_tick = 0;
+		uint64_t used_tick = 0;
+	};
+
+	auto reusePersistentContacts(CollisionWorldView world, const BroadPhasePair& pair, std::vector<Manifold>& out) -> bool;
+	void storePersistentContacts(
+	    CollisionWorldView world, std::span<const BroadPhasePair> searched, std::span<const Manifold> found
+	);
+	[[nodiscard]]
+	auto persistentContactKey(CollisionWorldView world, const BroadPhasePair& pair) const -> std::optional<PersistentContacts>;
 
 	[[nodiscard]]
 	/// Returns m_constraints, valid until the next call
@@ -684,7 +711,10 @@ private:
 	[[nodiscard]]
 	auto isQuiet() const -> bool;
 	void publishVoxelRenderRecords();
+	auto ownedVoxelShapes() -> std::span<const uint32_t>;
 	void rebuildRenderPoseLookup();
+	[[nodiscard]]
+	auto renderDriverBody(const toast::Node& node) const -> BodyID;
 
 	static auto velocityAtPoint(const Body& body, const glm::vec3& r) -> glm::vec3;
 	static auto effectiveMassAlong(
@@ -861,6 +891,7 @@ private:
 	std::vector<CachedManifold> m_cached_manifolds;
 	/// Swapped with m_cached_manifolds every updateCache so neither side reallocates
 	std::vector<CachedManifold> m_cached_manifolds_next;
+	std::unordered_map<uint64_t, PersistentContacts> m_persistent_contacts;
 	mutable PhysicsStepProfile m_profile;
 	PhysicsStepProfile m_published_profile;
 
@@ -894,9 +925,11 @@ private:
 
 	float m_interpolation_alpha = 0.0f;
 
-	/// Nearest dynamic body above each node uid rebuilt by syncRenderPoses
-	std::unordered_map<uint64_t, BodyID> m_render_body_of_node;
-
+	std::vector<std::pair<const toast::Node*, BodyID>> m_render_pose_drivers;
+	std::vector<uint32_t> m_integrate_work;
+	std::vector<uint32_t> m_tunneling_shape_of_body;
+	std::vector<ShapeID> m_split_shapes;
+	std::vector<uint32_t> m_owned_shape_slots;
 	event::Listener m_listener;
 
 	// triggers stuff

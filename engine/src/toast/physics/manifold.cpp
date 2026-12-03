@@ -1070,6 +1070,79 @@ auto collideBoxAgainstAxisAlignedBox(
 	return boxSatContactsFromAxis(box_a, box_b, pickExposedAxis(best_axis, exposed_axis), center_delta);
 }
 
+auto collideVoxelBoxes(const WorldBox& probe, const WorldBox& ref, uint8_t probe_exposure, uint8_t ref_exposure)
+    -> std::optional<BoxSatContacts> {
+	constexpr float k_aligned = 0.99939f;
+	glm::vec3 probe_half {0.0f};
+	for (int column = 0; column < 3; ++column) {
+		const glm::vec3 axis = glm::abs(probe.rotation[column]);
+		const int along = axis.x >= axis.y ? (axis.x >= axis.z ? 0 : 2) : (axis.y >= axis.z ? 1 : 2);
+		if (axis[along] < k_aligned) {
+			return collideBoxAgainstAxisAlignedBox(probe, ref, probe_exposure, ref_exposure);
+		}
+		probe_half[along] += probe.half_extents[column];
+	}
+
+	const glm::vec3 center_delta = ref.center - probe.center;
+	BoxSatResult best_axis;
+	BoxSatResult exposed_axis;
+	for (int axis = 0; axis < 3; ++axis) {
+		const float overlap = probe_half[axis] + ref.half_extents[axis] - std::abs(center_delta[axis]);
+		if (overlap < -contact_tolerance) {
+			return std::nullopt;
+		}
+		glm::vec3 unit {0.0f};
+		unit[axis] = 1.0f;
+		const float penetration = std::max(overlap, 0.0f);
+		const BoxSatResult candidate {
+		  .axis = unit, .penetration = penetration, .type = BoxAxisType::face_b, .axis_a = 0, .axis_b = axis
+		};
+		if (penetration < best_axis.penetration - contact_tolerance) {
+			best_axis = candidate;
+		}
+		if (penetration < exposed_axis.penetration - contact_tolerance &&
+		    normalUsesOnlyExposedFaces(
+		        orientedAxis(unit, center_delta), probe.rotation, probe_exposure, glm::mat3(1.0f), ref_exposure
+		    )) {
+			exposed_axis = candidate;
+		}
+	}
+	const BoxSatResult& chosen = pickExposedAxis(best_axis, exposed_axis);
+	const int axis = chosen.axis_b;
+	const glm::vec3 normal = orientedAxis(chosen.axis, center_delta);
+
+	const float probe_face = probe.center[axis] + (probe_half[axis] * normal[axis]);
+	const float ref_face = ref.center[axis] - (ref.half_extents[axis] * normal[axis]);
+	const float plane = (probe_face + ref_face) * 0.5f;
+	const int tangent_a = (axis + 1) % 3;
+	const int tangent_b = (axis + 2) % 3;
+	const float a_min =
+	    std::max(probe.center[tangent_a] - probe_half[tangent_a], ref.center[tangent_a] - ref.half_extents[tangent_a]);
+	const float a_max =
+	    std::min(probe.center[tangent_a] + probe_half[tangent_a], ref.center[tangent_a] + ref.half_extents[tangent_a]);
+	const float b_min =
+	    std::max(probe.center[tangent_b] - probe_half[tangent_b], ref.center[tangent_b] - ref.half_extents[tangent_b]);
+	const float b_max =
+	    std::min(probe.center[tangent_b] + probe_half[tangent_b], ref.center[tangent_b] + ref.half_extents[tangent_b]);
+
+	BoxSatContacts contacts {.normal = normal, .candidates = {}};
+	for (int corner = 0; corner < 4; ++corner) {
+		glm::vec3 position;
+		position[axis] = plane;
+		position[tangent_a] = (corner & 1) != 0 ? a_max : a_min;
+		position[tangent_b] = (corner & 2) != 0 ? b_max : b_min;
+		bool duplicate = false;
+		for (const ContactCandidate& existing : contacts.candidates) {
+			const glm::vec3 difference = existing.position - position;
+			duplicate = duplicate || glm::dot(difference, difference) <= duplicate_point_epsilon_sq;
+		}
+		if (not duplicate) {
+			contacts.candidates.emplaceBack(ContactCandidate {.position = position, .penetration = chosen.penetration});
+		}
+	}
+	return contacts;
+}
+
 }
 
 namespace {
@@ -1868,9 +1941,7 @@ auto collideVoxelVoxelRegion(const VoxelVoxelPairView& view, const AABB& probe_r
 			      .half_extents = (ref_c.max - ref_c.min) * 0.5f,
 			    };
 			    // ref_voxel_box is always axis aligned so this skips the generic cross products
-			    auto sat = _detail::collideBoxAgainstAxisAlignedBox(
-			        probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure
-			    );
+			    auto sat = _detail::collideVoxelBoxes(probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure);
 			    if (not sat.has_value()) {
 				    return true;
 			    }
@@ -2092,9 +2163,7 @@ void collideVoxelVoxel(
 				      .half_extents = (ref_c.max - ref_c.min) * 0.5f,
 				    };
 				    // ref_voxel_box is always axis aligned so this skips the generic cross products
-				    auto sat = _detail::collideBoxAgainstAxisAlignedBox(
-				        probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure
-				    );
+				    auto sat = _detail::collideVoxelBoxes(probe_box_reference_local, ref_voxel_box, probe_c.exposure, ref_c.exposure);
 				    if (not sat.has_value()) {
 					    return true;
 				    }

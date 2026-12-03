@@ -142,7 +142,7 @@ void DebrisSimulation::step(uint32_t steps, double fixed_delta, std::shared_ptr<
 	}
 
 	const auto spawn_count = static_cast<uint32_t>(std::min<size_t>(m_pending.size(), k_max_spawns_per_step));
-	gatherVolumes(world.get());
+	gatherVolumes(world);
 	const auto volume_count = static_cast<uint32_t>(m_volume_boxes.size());
 	const double total = static_cast<double>(steps) * fixed_delta;
 	const uint32_t substeps = std::min(steps, k_debris_max_substeps);
@@ -306,7 +306,12 @@ auto DebrisSimulation::planSlots(double now, std::span<GpuSpawn> spawns, std::sp
 	return retire_count;
 }
 
-void DebrisSimulation::gatherVolumes(const renderer::VoxelCollisionWorld* world) {
+void DebrisSimulation::gatherVolumes(const std::shared_ptr<const renderer::VoxelCollisionWorld>& shared_world) {
+	if (shared_world != nullptr && shared_world == m_gathered_world) {
+		return;
+	}
+	m_gathered_world = shared_world;
+	const renderer::VoxelCollisionWorld* world = shared_world.get();
 	ZoneScopedN("physics::DebrisVolumes");
 	m_volume_boxes.clear();
 	m_volume_sources.clear();

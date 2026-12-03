@@ -120,8 +120,10 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 	);
 	bool sleep_on_start = param(
 	    &sleep_on_start, "sleep.on_start", true,
-	    {.name = "Start asleep",
-		 });
+	    {
+	      .name = "Start asleep",
+	    }
+	);
 	float sleep_drift = param(
 	    &sleep_drift, "sleep.drift", 0.05f,
 	    {.name = "Drift", .min = 0.005f, .max = 0.5f, .unit = "m", .description = "How far a body may wander in that time"}
@@ -131,11 +133,11 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 	    {.name = "Frequency", .min = 15.0, .max = 240.0, .unit = "Hz", .description = "Physics steps per second"}
 	);
 	uint32_t max_substeps = param(
-	    &max_substeps, "step.max_substeps", 8,
+	    &max_substeps, "step.max_substeps", 3,
 	    {.name = "Max substeps", .min = 1, .max = 32, .description = "Most steps one frame may catch up with"}
 	);
 	double max_burst_seconds = param(
-	    &max_burst_seconds, "step.max_burst_seconds", 0.1,
+	    &max_burst_seconds, "step.max_burst_seconds", 0.016,
 	    {.name = "Max burst seconds",
 			 .min = 0.0,
 			 .max = 1.0,
@@ -464,6 +466,12 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .max = 64,
 			 .kind = Kind::advanced,
 			 .description = "Jobs a split pair is divided into"}
+	);
+	bool reuse_contacts = param(
+	    &reuse_contacts, "contacts.reuse", true,
+	    {.name = "Reuse resting contacts",
+			 .description = "A voxel pair whose bodies moved under a millimetre relative to each other keeps its contacts instead of "
+			                "searching both surfaces again"}
 	);
 	bool time_narrow_pairs = param(
 	    &time_narrow_pairs, "step.time_narrow_pairs", false,

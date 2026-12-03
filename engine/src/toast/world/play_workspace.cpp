@@ -5,6 +5,8 @@
 #include "toast/thread_pool.hpp"
 #include "workspace_events.hpp"
 
+#include <toast/voxel/nodes/voxel_node.hpp>
+
 namespace toast {
 
 PlayWorkspace::PlayWorkspace(UID handle, assets::Prefab& prefab) : Workspace(handle, EmptyTag {}) {
@@ -101,6 +103,7 @@ void PlayWorkspace::tick() {
 			}
 
 			m_scheduler.runPhase(m_scheduler.schedule.early_tick, TickFunctionList::early_tick, "early_tick");
+			VoxelNode::refreshQueuedVolumes();
 
 			INodeOwner::updateTransforms(*m_root_node);
 
@@ -114,6 +117,7 @@ void PlayWorkspace::tick() {
 			physics::Simulator::recordInterpolationAlpha(step_result.alpha);
 			physics::Simulator::syncRenderPoses();
 			physics::stepDebris(step_result.steps);
+			VoxelNode::deliverQueuedEvents();
 			m_scheduler.runPhase(m_scheduler.schedule.post_physics, TickFunctionList::post_physics, "post_physics");
 
 			m_scheduler.runPhase(m_scheduler.schedule.late_tick, TickFunctionList::late_tick, "late_tick");

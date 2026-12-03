@@ -76,33 +76,29 @@ auto worldShapeBounds(const Body& body, const Shape& shape) -> AABB {
 	return {};
 }
 
-auto BroadPhase::calculateBounds(CollisionWorldView world, size_t begin, size_t end) const -> std::vector<ShapeBoundsUpdate> {
+void BroadPhase::calculateBounds(
+    CollisionWorldView world, std::span<const uint32_t> shape_indices, std::span<ShapeBoundsUpdate> out
+) const {
 	ZoneScopedN("physics::CalculateBounds");
-
-	std::vector<ShapeBoundsUpdate> updates;
-	updates.reserve(end - begin);
 
 	const float lookahead = static_cast<float>(tunables().fixedDelta()) * tunables().broadphase_velocity_multiplier;
 
-	for (size_t shape_index = begin; shape_index < end; ++shape_index) {
+	for (const uint32_t shape_index : shape_indices) {
 		const ShapeSlot& slot = world.shapes[shape_index];
-		const ShapeID shape_id {.slot = static_cast<uint32_t>(shape_index), .generation = slot.generation};
+		const ShapeID shape_id {.slot = shape_index, .generation = slot.generation};
 		const Body* body = slot.occupied ? world.body(slot.shape.owner) : nullptr;
 		const bool active = body && body->enabled && slot.shape.enabled;
 		const bool moves = active && body->type != BodyType::static_body;
 
-		updates.emplace_back(
-		    ShapeBoundsUpdate {
-		      .shape = shape_id,
-		      .bounds = active ? worldShapeBounds(*body, slot.shape) : AABB {},
-		      .displacement = moves ? body->linear_velocity * lookahead : glm::vec3 {},
-		      .active = active,
-		    }
-		);
+		out[shape_index] = ShapeBoundsUpdate {
+		  .shape = shape_id,
+		  .bounds = active ? worldShapeBounds(*body, slot.shape) : AABB {},
+		  .displacement = moves ? body->linear_velocity * lookahead : glm::vec3 {},
+		  .active = active,
+		};
 	}
 
-	ZoneValue(static_cast<uint64_t>(updates.size()));
-	return updates;
+	ZoneValue(static_cast<uint64_t>(shape_indices.size()));
 }
 
 auto BroadPhase::findPairs(CollisionWorldView world) -> std::vector<BroadPhasePair> {
@@ -110,35 +106,52 @@ auto BroadPhase::findPairs(CollisionWorldView world) -> std::vector<BroadPhasePa
 	ZoneValue(static_cast<uint64_t>(world.shapes.size()));
 	m_stats = {.input_shapes = world.shapes.size()};
 
-	const size_t minimum_bounds_per_job = tunables().min_bounds_per_job;
+	std::vector<ShapeBoundsUpdate>& bounds = m_bounds;
+	bounds.resize(world.shapes.size());
+	m_bounds_work.clear();
+	for (size_t shape_index = 0; shape_index < world.shapes.size(); ++shape_index) {
+		const ShapeSlot& slot = world.shapes[shape_index];
+		const ShapeID shape_id {.slot = static_cast<uint32_t>(shape_index), .generation = slot.generation};
+		const Body* body = slot.occupied ? world.body(slot.shape.owner) : nullptr;
+		const bool sleeping =
+		    body != nullptr && body->enabled && slot.shape.enabled && body->type == BodyType::dynamic_body && not body->awake;
+		if (sleeping && shape_index < m_shape_leaves.size() && m_shape_leaves[shape_index].node != null_node &&
+		    m_shape_leaves[shape_index].generation == slot.generation) {
+			bounds[shape_index] = ShapeBoundsUpdate {
+			  .shape = shape_id,
+			  .bounds = m_tree.leafBounds(m_shape_leaves[shape_index].node),
+			  .displacement = {},
+			  .active = true,
+			};
+			continue;
+		}
+		m_bounds_work.push_back(static_cast<uint32_t>(shape_index));
+	}
+
+	const size_t work_count = m_bounds_work.size();
+	const size_t minimum_bounds_per_job = std::max<size_t>(tunables().min_bounds_per_job, 1);
 	const size_t worker_count = std::max(toast::ThreadPool::workerCount(), static_cast<size_t>(1));
 	const size_t maximum_job_count = worker_count * 3;
 	const size_t job_count =
-	    world.shapes.empty() ? 0 : std::min(maximum_job_count, std::max(world.shapes.size() / minimum_bounds_per_job, size_t {1}));
+	    work_count == 0 ? 0 : std::min(maximum_job_count, std::max(work_count / minimum_bounds_per_job, size_t {1}));
+	m_stats.bounds_jobs = job_count;
 
-	std::vector<std::future<std::vector<ShapeBoundsUpdate>>> futures;
-	futures.reserve(job_count);
-
-	for (size_t job_index = 0; job_index < job_count; ++job_index) {
-		const size_t begin = job_index * world.shapes.size() / job_count;
-		const size_t end = (job_index + 1) * world.shapes.size() / job_count;
-
-		futures.emplace_back(toast::ThreadPool::push([this, world, begin, end] {
-			// ZoneScopedN("physics::AABBBatch");
-			// ZoneValue(static_cast<uint64_t>(end - begin));
-			return calculateBounds(world, begin, end);
-		}));
-	}
-	m_stats.bounds_jobs = futures.size();
-
-	std::vector<ShapeBoundsUpdate> bounds;
-	bounds.reserve(world.shapes.size());
-
-	{
-		// ZoneScopedNC("physics::AABBAwait", 0x202020);
+	if (job_count <= 1) {
+		calculateBounds(world, m_bounds_work, bounds);
+	} else {
+		std::vector<std::future<void>> futures;
+		futures.reserve(job_count);
+		const std::span<const uint32_t> work {m_bounds_work};
+		const std::span<ShapeBoundsUpdate> out {bounds};
+		for (size_t job_index = 0; job_index < job_count; ++job_index) {
+			const size_t begin = job_index * work_count / job_count;
+			const size_t end = (job_index + 1) * work_count / job_count;
+			futures.emplace_back(toast::ThreadPool::push([this, world, work, out, begin, end] {
+				calculateBounds(world, work.subspan(begin, end - begin), out);
+			}));
+		}
 		for (auto& future : futures) {
-			std::vector<ShapeBoundsUpdate> local = future.get();
-			bounds.insert_range(bounds.end(), std::move(local));
+			future.get();
 		}
 	}
 

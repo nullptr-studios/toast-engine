@@ -56,8 +56,7 @@ auto worldShapeBounds(const Body& body, const Shape& shape) -> AABB;
 
 class BroadPhase {
 public:
-	[[nodiscard]]
-	auto calculateBounds(CollisionWorldView world, size_t begin, size_t end) const -> std::vector<ShapeBoundsUpdate>;
+	void calculateBounds(CollisionWorldView world, std::span<const uint32_t> shape_indices, std::span<ShapeBoundsUpdate> out) const;
 
 	[[nodiscard]]
 	auto findPairs(CollisionWorldView world) -> std::vector<BroadPhasePair>;
@@ -97,6 +96,8 @@ private:
 	std::vector<ShapeLeaf> m_shape_leaves;
 	BroadPhaseStats m_stats;
 
+	std::vector<ShapeBoundsUpdate> m_bounds;
+	std::vector<uint32_t> m_bounds_work;
 	std::vector<uint32_t> m_pending_leaves;
 	std::vector<uint32_t> m_queriers;
 	std::vector<uint8_t> m_is_querier;

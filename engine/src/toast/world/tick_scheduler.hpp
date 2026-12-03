@@ -132,6 +132,7 @@ private:
 	struct CachedPlan {
 		TickFunctionList func = TickFunctionList::none;
 		std::vector<_detail::WaveJob> jobs;
+		uint64_t generation = 0;
 	};
 
 	auto planFor(const _detail::TickSchedule::Wave& wave, TickFunctionList func) const -> const std::vector<_detail::WaveJob>&;

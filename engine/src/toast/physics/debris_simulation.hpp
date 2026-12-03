@@ -182,7 +182,7 @@ private:
 	/// Picks spawn slots and retires the oldest past the cap
 	/// Owner thread inside a step that reached the GPU
 	auto planSlots(double now, std::span<GpuSpawn> spawns, std::span<uint32_t> retires) -> uint32_t;
-	void gatherVolumes(const renderer::VoxelCollisionWorld* world);
+	void gatherVolumes(const std::shared_ptr<const renderer::VoxelCollisionWorld>& shared_world);
 	auto findFreeSlot(double now) -> std::optional<uint32_t>;
 	auto randomUnit() -> float;
 
@@ -215,6 +215,7 @@ private:
 	bool m_clear_pending = false;
 
 	std::shared_ptr<const renderer::VoxelCollisionWorld> m_world;
+	std::shared_ptr<const renderer::VoxelCollisionWorld> m_gathered_world;
 
 	DebrisVolumeGrid m_volume_grid;
 	std::vector<DebrisVolumeGrid::Box> m_volume_boxes;

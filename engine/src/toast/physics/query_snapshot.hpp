@@ -32,6 +32,7 @@ struct QuerySnapshot {
 	std::vector<toast::Box<toast::Node>> body_nodes;
 	float fat_margin = 0.0f;
 	uint64_t tick = 0;
+	uint64_t bindings_fingerprint = 0;
 
 	template<typename Visit>
 	void raycast(glm::vec3 origin, glm::vec3 inv_dir, float max_distance, Visit&& visit) const {

@@ -149,8 +149,6 @@ auto Node3D::forward() const -> glm::vec3 {
 }
 
 void Node3D::syncTransform() const {
-	ZoneScoped;
-
 	const bool local_changed = position != m_previous_position || rotation != m_previous_rotation || scale != m_previous_scale;
 	const bool world_changed_by_user = world_position != m_previous_world_position || world_rotation != m_previous_world_rotation ||
 	                                   world_scale != m_previous_world_scale;

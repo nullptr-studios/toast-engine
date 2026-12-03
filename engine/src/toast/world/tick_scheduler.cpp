@@ -272,6 +272,7 @@ auto TickScheduler::registerInteraction(Node& first, Node& second) -> bool {
 	}
 	partners.emplace_back(second_box);
 	interactions[second_box].emplace_back(first_box);
+	scripting::ScriptRuntime::bumpPlacementGeneration();
 	TOAST_TRACE("World", "{} ({}) and {} ({}) interact", first.name(), first.uid(), second.name(), second.uid());
 	return true;
 }
@@ -336,15 +337,15 @@ void TickScheduler::compute(const std::vector<Box<Node>>& all_nodes) {
 }
 
 void TickScheduler::tickItem(const TickSchedule::Wave::value_type& item, TickFunctionList func) {
-	// A Box only hands out a mutable node to a handle that is not const
 	if (const auto* held = std::get_if<Box<Node>>(&item)) {
-		Box<Node> node = *held;
+		Box<Node>& node = const_cast<Box<Node>&>(*held);    // NOLINT(cppcoreguidelines-pro-type-const-cast)
 		node->callTick(node->info(), func);
 		return;
 	}
 
 	// Clusters tick their nodes synchronously
-	for (auto node : std::get<NodeCluster>(item).nodes) {
+	for (const Box<Node>& held : std::get<NodeCluster>(item).nodes) {
+		Box<Node>& node = const_cast<Box<Node>&>(held);    // NOLINT(cppcoreguidelines-pro-type-const-cast)
 		node->callTick(node->info(), func);
 	}
 }
@@ -353,10 +354,15 @@ auto TickScheduler::planFor(const TickSchedule::Wave& wave, TickFunctionList fun
 	// Scripts declare interactions from init()
 	std::scoped_lock lock(graph_mutex);
 	CachedPlan& plan = m_plans[&wave];
+	const uint64_t generation = scripting::ScriptRuntime::placementGeneration();
+	if (plan.func == func && plan.generation == generation) {
+		return plan.jobs;
+	}
 	if (plan.func != func || !planMatches(wave, func, &interactions, plan.jobs)) {
 		plan.jobs = planWave(wave, func, &interactions);
 		plan.func = func;
 	}
+	plan.generation = generation;
 	return plan.jobs;
 }
 

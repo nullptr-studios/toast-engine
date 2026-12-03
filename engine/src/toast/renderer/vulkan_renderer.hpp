@@ -1363,6 +1363,11 @@ public:
 	}
 
 	[[nodiscard]]
+	auto secondaryOwner() const noexcept -> const toast::INodeOwner* {
+		return m_secondary_owner;
+	}
+
+	[[nodiscard]]
 	auto renderingFrame() const -> const RenderFrame* {
 		return m_rendering_frame;
 	}

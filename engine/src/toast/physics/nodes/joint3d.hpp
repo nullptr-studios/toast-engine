@@ -45,7 +45,7 @@ public:
 	bool broken = false;
 
 	[[Reflect]]
-	bool draw_debug = true;
+	bool draw_debug = false;
 
 	/// 0 never breaks
 	[[Reflect, Group("Breaking"), Unit("N")]]

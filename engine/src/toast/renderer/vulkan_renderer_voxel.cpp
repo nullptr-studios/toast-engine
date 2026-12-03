@@ -269,9 +269,13 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				if (part.volume == nullptr) {
 					continue;
 				}
-				glm::mat4 pose = node->getWorldTransform();
-				if (part.has_pose) {
-					pose = glm::translate(glm::mat4(1.0f), part.pose_position) * glm::mat4_cast(part.pose_rotation);
+				glm::mat4 model {1.0f};
+				if (!hidden) {
+					glm::mat4 pose = node->getWorldTransform();
+					if (part.has_pose) {
+						pose = glm::translate(glm::mat4(1.0f), part.pose_position) * glm::mat4_cast(part.pose_rotation);
+					}
+					model = *owner_transform * physics::Simulator::renderPoseDelta(part) * pose * part.localTransform();
 				}
 				const uint64_t id = part_render_id(node->rid(), part.key);
 				// clang-format off
@@ -279,7 +283,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 					.id = id,
 					.volume = part.volume.get(),
 					.palette = parts_palette,
-					.model = *owner_transform * physics::Simulator::renderPoseDelta(part) * pose * part.localTransform(),
+					.model = model,
 					.debug_name = node->name(),
 					.data_only = hidden,
 					.node = node,
@@ -312,7 +316,8 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			.id = node->rid(),
 			.volume = volume,
 			.palette = palette,
-			.model = *owner_transform * physics::Simulator::renderPoseDelta(*node) * node->getWorldTransform() * node->volumeLocalTransform(),
+			.model = hidden ? glm::mat4(1.0f)
+			                : *owner_transform * physics::Simulator::renderPoseDelta(*node) * node->getWorldTransform() * node->volumeLocalTransform(),
 			.debug_name = node->name(),
 			.data_only = hidden,
 			.node = node

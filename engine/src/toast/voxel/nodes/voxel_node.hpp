@@ -118,6 +118,9 @@ class [[ToastNode, Icon("BoxMesh")]] TOAST_API VoxelNode : public Voxel {
 	friend class physics::Simulator;
 
 public:
+	static void refreshQueuedVolumes();
+	static void deliverQueuedEvents();
+
 	/** Makes an empty shape */
 	VoxelNode() = default;
 
@@ -451,7 +454,10 @@ protected:
 	}
 
 	/** Rebuilds the shape the next time it refreshes */
-	void requestRebuild() noexcept { m_rebuild_requested = true; }
+	void requestRebuild() noexcept {
+		m_rebuild_requested = true;
+		queueVolumeRefresh();
+	}
 
 	/**
 	 * True when the subclass builds its shape on other threads and applies it itself
@@ -473,8 +479,9 @@ protected:
 	void onEnable();
 	void onDisable();
 	void editorTick();
-	void earlyTick();
-	void postPhysics();
+	void deliverPendingEvents();
+	void queueVolumeRefresh();
+	void queueEvents();
 	void onReflectedFieldChanged(std::string_view field_name) override;
 	void onScriptsReloaded() override;
 	void updateInspectorMessages() override;
@@ -682,6 +689,9 @@ protected:
 	std::vector<std::optional<voxel::Region>> m_regions;
 
 	bool m_volume_stale = false;
+	bool m_volume_queued = false;
+	bool m_events_queued = false;
+	bool m_live = false;
 	bool m_rebuild_requested = false;
 	bool m_edit_shape_pending = false;
 	bool m_split_pending = false;

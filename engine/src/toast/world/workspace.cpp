@@ -2790,9 +2790,14 @@ void Workspace::sendEnabledChanges() {
 void Workspace::tick() {
 	ZoneScoped;
 
+	const bool drawn_as_other = renderer::VulkanRenderer::instance != nullptr &&
+	                            renderer::VulkanRenderer::instance->secondaryOwner() == static_cast<const INodeOwner*>(this);
+	const bool walk_tree =
+	    m_root_node.exists() && (isActiveWorkspace() || drawn_as_other || participatesIn(NodeOwnerParticipation::gameplay_tick));
+
 	if (!participatesIn(NodeOwnerParticipation::gameplay_tick)) {
 		tickActiveCameraController();
-		if (m_root_node.exists()) {
+		if (walk_tree) {
 			tickAnimationPreviews(*m_root_node);
 			if (receivesEvents() && isActiveWorkspace()) {
 				m_root_node->propagateCallTick(m_root_node->info(), TickFunctionList::editor_tick);
@@ -2809,7 +2814,7 @@ void Workspace::tick() {
 		m_editor_camera_controller.tick(static_cast<float>(Time::delta()), m_editor_camera.get());
 	}
 
-	if (m_root_node.exists()) {
+	if (walk_tree) {
 		INodeOwner::updateTransforms(*m_root_node);
 	}
 

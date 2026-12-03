@@ -272,8 +272,6 @@ void Simulator::publishQuerySnapshot() {
 	snapshot->shapes = m_shapes;
 	snapshot->fat_margin = tunables().broadphase_fat_margin;
 	snapshot->tick = m_tick_index;
-	snapshot->collider_nodes.assign(m_shapes.size(), {});
-	snapshot->body_nodes.assign(m_bodies.size(), {});
 	{
 		std::scoped_lock voxel_lock {voxelDataMutex()};
 		const std::vector<QueryVoxel>* cached = previous && not m_query_voxels_stale ? &previous->voxels : nullptr;
@@ -318,22 +316,49 @@ void Simulator::publishQuerySnapshot() {
 			snapshot->voxels[index] = std::move(key);
 		}
 	}
+	uint64_t fingerprint = 0xcbf29ce484222325ull ^ (static_cast<uint64_t>(m_bodies.size()) << 32) ^ m_shapes.size();
+	const auto mix = [&fingerprint](uint64_t value) {
+		fingerprint = (fingerprint ^ value) * 0x100000001b3ull;
+		fingerprint ^= fingerprint >> 29;
+	};
+	const auto node_key = [](const auto& node) -> uint64_t {
+		return node.exists() ? reinterpret_cast<uint64_t>(&*node) : 0;    // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
+	};
 	for (const NodeBinding& binding : m_node_bindings) {
-		if (binding.body.slot < snapshot->body_nodes.size()) {
-			snapshot->body_nodes[binding.body.slot] = binding.node;
-		}
+		mix((static_cast<uint64_t>(binding.body.slot) << 32) | binding.body.generation);
+		mix(node_key(binding.node));
 		for (const ColliderBinding& collider : binding.colliders) {
-			if (collider.shape.slot < snapshot->collider_nodes.size()) {
-				snapshot->collider_nodes[collider.shape.slot] = collider.node;
-			}
+			mix((static_cast<uint64_t>(collider.shape.slot) << 32) | collider.shape.generation);
+			mix(node_key(collider.node));
 		}
 	}
 	for (const VoxelNodeBinding& binding : m_voxel_bindings) {
-		if (binding.body.slot < snapshot->body_nodes.size()) {
-			snapshot->body_nodes[binding.body.slot] = binding.node;
+		mix((static_cast<uint64_t>(binding.body.slot) << 32) | binding.body.generation);
+		mix((static_cast<uint64_t>(binding.shape.slot) << 32) | binding.shape.generation);
+		mix(node_key(binding.node));
+	}
+	if (snapshot->bindings_fingerprint != fingerprint || snapshot->body_nodes.size() != m_bodies.size() ||
+	    snapshot->collider_nodes.size() != m_shapes.size()) {
+		snapshot->bindings_fingerprint = fingerprint;
+		snapshot->collider_nodes.assign(m_shapes.size(), {});
+		snapshot->body_nodes.assign(m_bodies.size(), {});
+		for (const NodeBinding& binding : m_node_bindings) {
+			if (binding.body.slot < snapshot->body_nodes.size()) {
+				snapshot->body_nodes[binding.body.slot] = binding.node;
+			}
+			for (const ColliderBinding& collider : binding.colliders) {
+				if (collider.shape.slot < snapshot->collider_nodes.size()) {
+					snapshot->collider_nodes[collider.shape.slot] = collider.node;
+				}
+			}
 		}
-		if (binding.shape.slot < snapshot->collider_nodes.size()) {
-			snapshot->collider_nodes[binding.shape.slot] = binding.node;
+		for (const VoxelNodeBinding& binding : m_voxel_bindings) {
+			if (binding.body.slot < snapshot->body_nodes.size()) {
+				snapshot->body_nodes[binding.body.slot] = binding.node;
+			}
+			if (binding.shape.slot < snapshot->collider_nodes.size()) {
+				snapshot->collider_nodes[binding.shape.slot] = binding.node;
+			}
 		}
 	}
 	published_query_snapshot.store(std::move(snapshot), std::memory_order_release);
@@ -1784,6 +1809,7 @@ auto Simulator::spawnFragmentBody(
 	}
 	if (toast::VoxelNode* node = voxelNodeFor(source_shape_id)) {
 		node->m_pending_events.broken_pieces.push_back(static_cast<int>(component.voxel_count));
+		node->queueEvents();
 	}
 
 	rebuildMassProperties(frag_body);
@@ -1910,6 +1936,7 @@ auto Simulator::spawnStaticSplitBody(ShapeID source_shape_id, const DetachedComp
 			split_data->palette_uid = palette_uid;
 		}
 	}
+	m_split_shapes.push_back(split_shape);
 
 	shape = tryGetShape(source_shape_id);
 	if (shape != nullptr) {
@@ -1923,11 +1950,28 @@ auto Simulator::spawnStaticSplitBody(ShapeID source_shape_id, const DetachedComp
 	return true;
 }
 
+auto Simulator::ownedVoxelShapes() -> std::span<const uint32_t> {
+	std::erase_if(m_split_shapes, [this](ShapeID shape) { return not valid(shape); });
+	m_owned_shape_slots.clear();
+	for (const FragmentRecord& record : m_fragments) {
+		if (valid(record.shape)) {
+			m_owned_shape_slots.push_back(record.shape.slot);
+		}
+	}
+	for (const ShapeID shape : m_split_shapes) {
+		m_owned_shape_slots.push_back(shape.slot);
+	}
+	std::ranges::sort(m_owned_shape_slots);
+	m_owned_shape_slots.erase(std::unique(m_owned_shape_slots.begin(), m_owned_shape_slots.end()), m_owned_shape_slots.end());
+	return m_owned_shape_slots;
+}
+
 void Simulator::despawnSettledFragments(float dt) {
 	ZoneScopedN("physics::DespawnSettledFragments");
 
 	std::vector<BodyID> doomed;
-	for (const auto& slot : m_shapes) {
+	for (const uint32_t shape_slot : ownedVoxelShapes()) {
+		const ShapeSlot& slot = m_shapes[shape_slot];
 		if (not slot.occupied || slot.shape.type != ShapeType::voxel) {
 			continue;
 		}
@@ -2668,6 +2712,7 @@ void Simulator::noteVoxelShapeEmptied(ShapeID shape) {
 		}
 	}
 	node->m_pending_events.emptied = true;
+	node->queueEvents();
 }
 
 namespace {
@@ -2680,7 +2725,8 @@ void Simulator::publishVoxelRenderRecords() {
 	std::scoped_lock voxel_lock {voxelDataMutex()};
 	m_voxel_render_records.clear();
 
-	for (const auto& [index, slot] : m_shapes | std::views::enumerate) {
+	for (const uint32_t index : ownedVoxelShapes()) {
+		const ShapeSlot& slot = m_shapes[index];
 		if (not slot.occupied || slot.shape.type != ShapeType::voxel) {
 			continue;
 		}
@@ -2789,8 +2835,12 @@ auto Simulator::renderPoseDeltaFor(const toast::Node& node) -> glm::mat4 {
 	if (instance == nullptr) {
 		return {1.0f};
 	}
-	const auto follows = instance->m_render_body_of_node.find(node.rid());
-	return follows != instance->m_render_body_of_node.end() ? renderPoseDelta(follows->second) : glm::mat4(1.0f);
+	for (toast::Box<toast::Node> parent = const_cast<toast::Node&>(node).parent(); parent.exists(); parent = parent->parent()) {
+		if (const BodyID id = instance->renderDriverBody(*parent); instance->valid(id)) {
+			return renderPoseDelta(id);
+		}
+	}
+	return glm::mat4(1.0f);
 }
 
 void Simulator::syncRenderPoses() {
@@ -2803,18 +2853,32 @@ void Simulator::syncRenderPoses() {
 	}
 }
 
+auto Simulator::renderDriverBody(const toast::Node& node) const -> BodyID {
+	BodyID id;
+	if (const auto* voxel = reflect_cast<toast::VoxelNode>(const_cast<toast::Node*>(&node)); voxel != nullptr) {
+		if (voxel->usesParts()) {
+			return {};
+		}
+		id = voxel->bodyID();
+	} else if (const auto* rigidbody = reflect_cast<Rigidbody>(const_cast<toast::Node*>(&node)); rigidbody != nullptr) {
+		id = rigidbody->bodyID();
+	} else {
+		return {};
+	}
+	const Body* body = tryGetBody(id);
+	return body != nullptr && body->type == BodyType::dynamic_body ? id : BodyID {};
+}
+
 void Simulator::rebuildRenderPoseLookup() {
 	ZoneScopedN("physics::RebuildRenderPoseLookup");
 
-	m_render_body_of_node.clear();
-
-	std::vector<std::pair<const toast::Node*, BodyID>> drivers;
-	std::unordered_set<uint64_t> driver_rids;
+	std::vector<std::pair<const toast::Node*, BodyID>>& drivers = m_render_pose_drivers;
+	drivers.clear();
 	const auto add_driver = [&](const toast::Node& node, BodyID id) {
 		const Body* body = tryGetBody(id);
-		if (body != nullptr && body->type == BodyType::dynamic_body) {
+		if (body != nullptr && body->type == BodyType::dynamic_body && body->enabled && body->awake &&
+		    (body->position != body->previous_position || body->rotation != body->previous_rotation) && not node.children().empty()) {
 			drivers.emplace_back(&node, id);
-			driver_rids.insert(node.rid());
 		}
 	};
 	for (const NodeBinding& binding : m_node_bindings) {
@@ -2827,22 +2891,22 @@ void Simulator::rebuildRenderPoseLookup() {
 			add_driver(*binding.node, binding.body);
 		}
 	}
+	ZoneValue(static_cast<uint64_t>(drivers.size()));
 
 	// Parents sync before children and a nested driver keeps its own subtree
-	const std::function<void(const toast::Node&, BodyID)> follow = [&](const toast::Node& parent, BodyID id) -> void {
+	const auto follow = [this](this auto&& self, const toast::Node& parent) -> void {
 		for (const toast::Box<toast::Node>& child : parent.children()) {
-			if (not child.exists() || driver_rids.contains(child->rid())) {
+			if (not child.exists() || valid(renderDriverBody(*child))) {
 				continue;
 			}
 			if (const auto child_3d = child.as<toast::Node3D>(); child_3d.exists()) {
 				child_3d->syncTransform();
 			}
-			m_render_body_of_node.insert_or_assign(child->rid(), id);
-			follow(*child, id);
+			self(*child);
 		}
 	};
 	for (const auto& [node, id] : drivers) {
-		follow(*node, id);
+		follow(*node);
 	}
 }
 
@@ -3090,6 +3154,159 @@ auto Simulator::pairNeedsNarrowPhase(CollisionWorldView world, const BroadPhaseP
 	return a_is_active || b_is_active;
 }
 
+namespace {
+
+constexpr float k_persistent_tolerance = 0.01f * voxel::k_voxel_size;
+constexpr uint64_t k_persistent_max_age = 4;
+
+[[nodiscard]]
+auto persistentKey(const BroadPhasePair& pair) -> uint64_t {
+	return (static_cast<uint64_t>(pair.a.shape.slot) << 32) | pair.b.shape.slot;
+}
+
+}
+
+auto Simulator::persistentContactKey(CollisionWorldView world, const BroadPhasePair& pair) const
+    -> std::optional<PersistentContacts> {
+	const Shape* shape_a = world.shape(pair.a.shape);
+	const Shape* shape_b = world.shape(pair.b.shape);
+	const Body* body_a = world.body(pair.a.body);
+	const Body* body_b = world.body(pair.b.body);
+	if (shape_a == nullptr || shape_b == nullptr || body_a == nullptr || body_b == nullptr ||
+	    (shape_a->type != ShapeType::voxel && shape_b->type != ShapeType::voxel)) {
+		return std::nullopt;
+	}
+
+	const auto content = [this](const Shape& shape) -> uint64_t {
+		if (shape.type != ShapeType::voxel) {
+			return 0;
+		}
+		const VoxelShapeData* data = tryGetVoxelDataConst(shape.voxel.data);
+		if (data == nullptr || data->volume == nullptr) {
+			return 0;
+		}
+		// A carve changes the surface without bumping the shape revision
+		return (data->volume->id() * 0x9E3779B97F4A7C15ull) ^ (static_cast<uint64_t>(data->volume->revision()) << 32) ^
+		       data->surface_revision;
+	};
+
+	const glm::quat inverse_a = glm::conjugate(body_a->rotation);
+	return PersistentContacts {
+	  .pair = pair,
+	  .revision_a = shapeRevision(pair.a.shape),
+	  .revision_b = shapeRevision(pair.b.shape),
+	  .content_a = content(*shape_a),
+	  .content_b = content(*shape_b),
+	  .relative_position = inverse_a * (body_b->position - body_a->position),
+	  .relative_rotation = inverse_a * body_b->rotation,
+	  .lever = body_b->extent_radius + glm::length(body_b->local_center_of_mass),
+	};
+}
+
+auto Simulator::reusePersistentContacts(CollisionWorldView world, const BroadPhasePair& pair, std::vector<Manifold>& out)
+    -> bool {
+	const auto found = m_persistent_contacts.find(persistentKey(pair));
+	if (found == m_persistent_contacts.end()) {
+		return false;
+	}
+	PersistentContacts& kept = found->second;
+	if (kept.pair != pair || kept.manifolds.empty() || m_tick_index - kept.found_tick >= k_persistent_max_age) {
+		return false;
+	}
+	const auto substepped = [this](BodyID body) {
+		return body.slot < m_joint_substepped.size() && m_joint_substepped[body.slot] != 0;
+	};
+	if (substepped(pair.a.body) || substepped(pair.b.body)) {
+		return false;
+	}
+	const std::optional<PersistentContacts> now = persistentContactKey(world, pair);
+	if (not now || now->revision_a != kept.revision_a || now->revision_b != kept.revision_b || now->content_a != kept.content_a ||
+	    now->content_b != kept.content_b) {
+		return false;
+	}
+
+	const glm::quat turn = now->relative_rotation * glm::conjugate(kept.relative_rotation);
+	const float angle = 2.0f * glm::length(glm::vec3(turn.x, turn.y, turn.z));
+	const float moved = glm::length(now->relative_position - kept.relative_position) + (angle * kept.lever);
+	if (not(moved <= k_persistent_tolerance)) {
+		return false;
+	}
+
+	const Body& body_a = *world.body(pair.a.body);
+	const Body& body_b = *world.body(pair.b.body);
+	for (size_t index = 0; index < kept.manifolds.size(); ++index) {
+		const Manifold& local = kept.manifolds[index];
+		Manifold manifold = local;
+		manifold.normal = body_a.rotation * local.normal;
+		manifold.contact_count = 0;
+		for (size_t contact = 0; contact < local.contact_count; ++contact) {
+			const glm::vec3 on_a = body_a.position + (body_a.rotation * local.contacts[contact].position);
+			const glm::vec3 on_b = body_b.position + (body_b.rotation * kept.points_b[index][contact]);
+			const float penetration = local.contacts[contact].penetration - glm::dot(on_b - on_a, manifold.normal);
+			if (penetration < 0.0f) {
+				continue;
+			}
+			ContactPoint& point = manifold.contacts[manifold.contact_count++];
+			point = local.contacts[contact];
+			point.position = (on_a + on_b) * 0.5f;
+			point.penetration = penetration;
+		}
+		if (manifold.contact_count > 0) {
+			out.push_back(manifold);
+		}
+	}
+	kept.used_tick = m_tick_index;
+	return true;
+}
+
+void Simulator::storePersistentContacts(
+    CollisionWorldView world, std::span<const BroadPhasePair> searched, std::span<const Manifold> found
+) {
+	ZoneScopedN("physics::StorePersistentContacts");
+	const auto substepped = [this](BodyID body) {
+		return body.slot < m_joint_substepped.size() && m_joint_substepped[body.slot] != 0;
+	};
+	for (const BroadPhasePair& pair : searched) {
+		const auto first = std::ranges::lower_bound(found, pair, {}, &Manifold::pair);
+		if (first == found.end() || first->pair != pair || substepped(pair.a.body) || substepped(pair.b.body)) {
+			continue;
+		}
+		std::optional<PersistentContacts> key = persistentContactKey(world, pair);
+		if (not key) {
+			continue;
+		}
+		const Body& body_a = *world.body(pair.a.body);
+		const Body& body_b = *world.body(pair.b.body);
+		const glm::quat inverse_a = glm::conjugate(body_a.rotation);
+		const glm::quat inverse_b = glm::conjugate(body_b.rotation);
+
+		PersistentContacts& entry = m_persistent_contacts[persistentKey(pair)];
+		std::vector<Manifold> manifolds = std::move(entry.manifolds);
+		std::vector<std::array<glm::vec3, 4>> points_b = std::move(entry.points_b);
+		manifolds.clear();
+		points_b.clear();
+		entry = std::move(*key);
+		for (auto manifold = first; manifold != found.end() && manifold->pair == pair; ++manifold) {
+			Manifold local = *manifold;
+			local.normal = inverse_a * manifold->normal;
+			std::array<glm::vec3, 4> on_b {};
+			for (size_t contact = 0; contact < manifold->contact_count; ++contact) {
+				const glm::vec3 world_point = manifold->contacts[contact].position;
+				local.contacts[contact].position = inverse_a * (world_point - body_a.position);
+				on_b[contact] = inverse_b * (world_point - body_b.position);
+			}
+			manifolds.push_back(local);
+			points_b.push_back(on_b);
+		}
+		entry.manifolds = std::move(manifolds);
+		entry.points_b = std::move(points_b);
+		entry.found_tick = m_tick_index;
+		entry.used_tick = m_tick_index;
+	}
+
+	std::erase_if(m_persistent_contacts, [this](const auto& kept) { return kept.second.used_tick + 1 < m_tick_index; });
+}
+
 auto Simulator::generateManifoldsAsync(CollisionWorldView world, std::span<const BroadPhasePair> candidates)
     -> std::vector<Manifold> {
 	ZoneScopedN("physics::NarrowPhase");
@@ -3103,6 +3320,18 @@ auto Simulator::generateManifoldsAsync(CollisionWorldView world, std::span<const
 			++m_profile.sleeping_pairs_skipped;
 		}
 	}
+
+	std::vector<Manifold> reused;
+	{
+		ZoneScopedN("physics::ReuseContacts");
+		const size_t before = active_candidates.size();
+		if (tunables().reuse_contacts) {
+			std::erase_if(active_candidates, [&](const BroadPhasePair& pair) { return reusePersistentContacts(world, pair, reused); });
+		}
+		m_profile.reused_contact_pairs = before - active_candidates.size();
+		ZoneValue(static_cast<uint64_t>(m_profile.reused_contact_pairs));
+	}
+	std::vector<BroadPhasePair> searched = active_candidates;
 
 	// Pulled out before per-chunk dispatch so one big box-voxel pair never serializes behind a chunk
 	struct SplitPair {
@@ -3323,6 +3552,27 @@ auto Simulator::generateManifoldsAsync(CollisionWorldView world, std::span<const
 		ZoneScopedN("physics::SortManifolds");
 		ZoneValue(static_cast<uint64_t>(merged.size()));
 		std::ranges::sort(merged, [](const Manifold& lhs, const Manifold& rhs) { return lhs < rhs; });
+	}
+
+	for (const SplitPair& split : split_pairs) {
+		searched.push_back(split.pair);
+	}
+	for (const SplitPairVV& split : split_pairs_vv) {
+		searched.push_back(split.pair);
+	}
+	if (tunables().reuse_contacts) {
+		storePersistentContacts(world, searched, merged);
+	} else {
+		m_persistent_contacts.clear();
+	}
+
+	if (not reused.empty()) {
+		const auto fresh_end = static_cast<std::ptrdiff_t>(merged.size());
+		std::ranges::sort(reused, [](const Manifold& lhs, const Manifold& rhs) { return lhs < rhs; });
+		merged.insert_range(merged.end(), std::move(reused));
+		std::inplace_merge(merged.begin(), merged.begin() + fresh_end, merged.end(), [](const Manifold& lhs, const Manifold& rhs) {
+			return lhs < rhs;
+		});
 	}
 
 	return merged;
@@ -3599,6 +3849,7 @@ void Simulator::updateCache(std::span<const Manifold> manifolds) {
 		next_cache.emplace_back(next_manifold);
 	}
 
+	const auto fresh_end = static_cast<std::ptrdiff_t>(next_cache.size());
 	for (const CachedManifold& cached : m_cached_manifolds) {
 		const CachedManifoldKey key {.pair = cached.pair, .normal_index = cached.normal_index};
 		const auto current =
@@ -3626,9 +3877,12 @@ void Simulator::updateCache(std::span<const Manifold> manifolds) {
 		contact_end(cached.pair);
 	}
 
-	std::ranges::sort(next_cache, [](const CachedManifold& lhs, const CachedManifold& rhs) {
-		return cachedManifoldLess(lhs, rhs);
-	});
+	std::inplace_merge(
+	    next_cache.begin(),
+	    next_cache.begin() + fresh_end,
+	    next_cache.end(),
+	    [](const CachedManifold& lhs, const CachedManifold& rhs) { return cachedManifoldLess(lhs, rhs); }
+	);
 	m_cached_manifolds.swap(next_cache);
 	ZoneValue(static_cast<uint64_t>(m_cached_manifolds.size()));
 }
@@ -3757,14 +4011,33 @@ void Simulator::integrate(float dt) {
 	const float shelter_distance = tunables().wind_shelter_distance;
 	const bool shelter_checks = shelter_distance > 0.0f && air_density > 0.0f && glm::dot(wind, wind) > 1.0e-12f;
 	const glm::vec3 upwind = shelter_checks ? -glm::normalize(wind) : glm::vec3 {0.0f};
+	std::vector<uint32_t>& moving = m_integrate_work;
+	moving.clear();
+	for (size_t index = 0; index < m_bodies.size(); ++index) {
+		BodySlot& slot = m_bodies[index];
+		if (not slot.occupied || not slot.body.enabled) {
+			continue;
+		}
+		Body& body = slot.body;
+		if (body.type == BodyType::dynamic_body && not body.awake) {
+			body.linear_velocity = glm::vec3 {0.0f};
+			body.angular_velocity = glm::vec3 {0.0f};
+			continue;
+		}
+		if (body.type == BodyType::static_body) {
+			body.previous_position = body.position;
+			body.previous_rotation = body.rotation;
+			continue;
+		}
+		moving.push_back(static_cast<uint32_t>(index));
+	}
+
 	const auto integrate_range =
-	    [this, gravity, wind, air_density, shelter_checks, shelter_distance, upwind, dt](size_t begin, size_t end) {
-		    for (size_t index = begin; index < end; ++index) {
+	    [this, &moving, gravity, wind, air_density, shelter_checks, shelter_distance, upwind, dt](size_t begin, size_t end) {
+		    for (size_t cursor = begin; cursor < end; ++cursor) {
+			    const uint32_t index = moving[cursor];
 			    BodySlot& slot = m_bodies[index];
-			    if (not slot.occupied) {
-				    continue;
-			    }
-			    auto body_id = BodyID {.slot = static_cast<uint32_t>(index), .generation = slot.generation};
+			    auto body_id = BodyID {.slot = index, .generation = slot.generation};
 			    // Anything with solid geometry nearby stops the wind
 			    const bool sheltered = shelter_checks && slot.body.type == BodyType::dynamic_body && slot.body.awake &&
 					                       slot.body.drag_coefficient > 0.0f &&
@@ -3773,33 +4046,34 @@ void Simulator::integrate(float dt) {
 		    }
 	    };
 
-	const size_t minimum_bodies_per_job = tunables().min_bodies_per_job;
+	const size_t minimum_bodies_per_job = std::max<size_t>(tunables().min_bodies_per_job, 1);
 	const size_t worker_count = std::max(toast::ThreadPool::workerCount(), static_cast<size_t>(1));
 	const size_t maximum_job_count = worker_count * 3;
 	const size_t job_count =
-	    m_bodies.empty() ? 0 : std::min(maximum_job_count, std::max(m_bodies.size() / minimum_bodies_per_job, size_t {1}));
+	    moving.empty() ? 0 : std::min(maximum_job_count, std::max(moving.size() / minimum_bodies_per_job, size_t {1}));
 
 	if (job_count <= 1) {
 		// Not enough bodies this tick to be worth a thread pool round trip
-		integrate_range(0, m_bodies.size());
-		return;
+		integrate_range(0, moving.size());
+	} else {
+		PhaseScope worker_phase {*this, SimulationPhase::mutation, SimulationPhase::worker_execution};
+
+		std::vector<std::future<void>> futures;
+		futures.reserve(job_count);
+		for (size_t job_index = 0; job_index < job_count; ++job_index) {
+			const size_t begin = job_index * moving.size() / job_count;
+			const size_t end = (job_index + 1) * moving.size() / job_count;
+			futures.emplace_back(toast::ThreadPool::push([&integrate_range, begin, end] {
+				ZoneScopedN("physics::IntegrateBodiesBatch");    // NOLINT
+				integrate_range(begin, end);
+			}));
+		}
+		for (auto& future : futures) {
+			future.get();
+		}
 	}
 
-	PhaseScope worker_phase {*this, SimulationPhase::mutation, SimulationPhase::worker_execution};
-
-	std::vector<std::future<void>> futures;
-	futures.reserve(job_count);
-	for (size_t job_index = 0; job_index < job_count; ++job_index) {
-		const size_t begin = job_index * m_bodies.size() / job_count;
-		const size_t end = (job_index + 1) * m_bodies.size() / job_count;
-		futures.emplace_back(toast::ThreadPool::push([&integrate_range, begin, end] {
-			ZoneScopedN("physics::IntegrateBodiesBatch");    // NOLINT
-			integrate_range(begin, end);
-		}));
-	}
-	for (auto& future : futures) {
-		future.get();
-	}
+	limitTunnelingOfFastBodies(moving);
 }
 
 void Simulator::integrateBody(
@@ -5547,7 +5821,7 @@ void Simulator::applyDamageCommand(const DamageCommand& c) {
 	}
 }
 
-void Simulator::wakeBodiesInBounds(const AABB& bounds) {
+void Simulator::wakeBodiesInBounds(const AABB& bounds, bool exact) {
 	ZoneScopedN("physics::WakeBodiesInBounds");
 
 	for (const ShapeID shape_id : m_broad_phase.queryBounds(bounds)) {
@@ -5556,6 +5830,9 @@ void Simulator::wakeBodiesInBounds(const AABB& bounds) {
 			continue;
 		}
 		const Body* body = tryGetBody(shape->owner);
+		if (exact && body != nullptr && not worldShapeBounds(*body, *shape).overlaps(bounds)) {
+			continue;
+		}
 		if (body != nullptr && body->sleep_locked) {
 			unlockSleep(shape->owner);
 		} else {
