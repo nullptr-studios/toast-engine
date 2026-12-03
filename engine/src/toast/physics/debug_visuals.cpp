@@ -251,6 +251,7 @@ void Simulator::captureDebugSnapshot(std::span<const SimulationIsland> islands) 
 			snap.awake.push_back({
 			  .body = {.slot = slot, .generation = body_slot.generation},
 			  .reason = reason,
+			  .position = body.position,
 			  .linear_speed = glm::length(body.linear_velocity),
 			  .angular_speed = glm::length(body.angular_velocity),
 			  .settled = std::min(body.sleep_timer / sleep_delay, 1.0f)

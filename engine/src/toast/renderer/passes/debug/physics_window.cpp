@@ -887,12 +887,13 @@ void PhysicsWindow::drawSleepTab(const Profile& phys) {
 	} else {
 		ImGui::TextDisabled("Click a row to box the body in the world");
 	}
-	if (!ImGui::BeginTable("##phys_awake_bodies", 5, k_phys_list_flags)) {
+	if (!ImGui::BeginTable("##phys_awake_bodies", 6, k_phys_list_flags)) {
 		return;
 	}
 	ImGui::TableSetupScrollFreeze(0, 1);
 	ImGui::TableSetupColumn("Body");
 	ImGui::TableSetupColumn("Why", ImGuiTableColumnFlags_DefaultSort);
+	ImGui::TableSetupColumn("Position", ImGuiTableColumnFlags_NoSort);
 	ImGui::TableSetupColumn("Speed m/s", ImGuiTableColumnFlags_PreferSortDescending);
 	ImGui::TableSetupColumn("Spin rad/s", ImGuiTableColumnFlags_PreferSortDescending);
 	ImGui::TableSetupColumn("Timer", ImGuiTableColumnFlags_PreferSortDescending);
@@ -904,9 +905,9 @@ void PhysicsWindow::drawSleepTab(const Profile& phys) {
 		switch (column) {
 			case 0: return row.body.slot;
 			case 1: return static_cast<double>(row.reason);
-			case 2: return row.linear_speed;
-			case 3: return row.angular_speed;
-			case 4: return row.settled;
+			case 3: return row.linear_speed;
+			case 4: return row.angular_speed;
+			case 5: return row.settled;
 			default: return static_cast<double>(i);
 		}
 	});
@@ -932,6 +933,8 @@ void PhysicsWindow::drawSleepTab(const Profile& phys) {
 			ImGui::TableNextColumn();
 			physSwatch(reason.color);
 			ImGui::TextUnformatted(reason.name);
+			ImGui::TableNextColumn();
+			ImGui::Text("%.2f, %.2f, %.2f", row.position.x, row.position.y, row.position.z);
 			ImGui::TableNextColumn();
 			ImGui::Text("%.3f", row.linear_speed);
 			ImGui::TableNextColumn();
@@ -1152,12 +1155,15 @@ void PhysicsWindow::exportCsv() {
 		);
 	}
 
-	std::string awake_csv = "body,why,speed,spin,timer\n";
+	std::string awake_csv = "body,why,x,y,z,speed,spin,timer\n";
 	for (const physics::DebugAwakeRow& r : m_snapshot.awake) {
 		awake_csv += std::format(
-		    "{},{},{:.4f},{:.4f},{:.3f}\n",
+		    "{},{},{:.3f},{:.3f},{:.3f},{:.4f},{:.4f},{:.3f}\n",
 		    r.body.slot,
 		    k_phys_reasons[static_cast<size_t>(r.reason)].name,
+		    r.position.x,
+		    r.position.y,
+		    r.position.z,
 		    r.linear_speed,
 		    r.angular_speed,
 		    r.settled

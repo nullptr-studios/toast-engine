@@ -101,6 +101,7 @@ enum class AwakeReason : uint8_t {
 struct DebugAwakeRow {
 	BodyID body;
 	AwakeReason reason = AwakeReason::moving;
+	glm::vec3 position {};
 	float linear_speed = 0.0f;
 	float angular_speed = 0.0f;
 	/// sleep_timer / sleep_delay, 1 means the timer is full
