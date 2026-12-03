@@ -70,7 +70,8 @@ public bool marchScreenHiz(ScreenMarch march, Sampler2D depthTexture, Sampler2D 
     const float2 p1 = (end.xy / end.w * 0.5 + 0.5) * size;
     const float z0 = start.z / start.w;
     const float dz = end.z / end.w - z0;
-    const float2 d = p1 - p0;
+    // Snapped to 0 so a near flat axis never exits; a tiny negative one exited behind the ray and threw t to -1e30
+    const float2 d = select(abs(p1 - p0) > 1e-6, p1 - p0, float2(0.0, 0.0));
     const float pixels = length(d);
     if (pixels < 1.0)
     {
@@ -125,7 +126,9 @@ public bool marchScreenHiz(ScreenMarch march, Sampler2D depthTexture, Sampler2D 
             const float tScan = max(min(min(scanExits.x, scanExits.y) + 0.01 * tPixel, tEnd), tCell);
             float previous = t - tPixel;
             // Two pixels a step with both reads issued before either is tested so their latency overlaps
-            for (float x = t; x < tScan; x += 2.0 * tPixel)
+            // Capped since x += 2 * tPixel stops moving once t is huge, and a stuck scan is a GPU timeout
+            float x = t;
+            for (uint scan = 0u; scan < uint(kScanCell) && x < tScan; ++scan, x += 2.0 * tPixel)
             {
                 const float next = x + tPixel;
                 bool behind;

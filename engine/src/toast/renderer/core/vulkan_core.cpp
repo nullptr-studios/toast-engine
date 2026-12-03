@@ -7,9 +7,13 @@
 #include "toast/renderer/shaders/shader_compiler.hpp"
 #include "toast/renderer/upscale/dlss_upscaler.hpp"
 
+#include <SDL3/SDL_filesystem.h>
 #include <atomic>
 #include <cctype>
+#include <chrono>
 #include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <toast/assets/asset_manager.hpp>
 #include <toast/logger.hpp>
 #include <unordered_set>
@@ -1613,9 +1617,27 @@ void VulkanCore::reportDeviceLost(std::string_view where) const noexcept {
 	VkDeviceFaultInfoEXT info {VK_STRUCTURE_TYPE_DEVICE_FAULT_INFO_EXT};
 	info.pAddressInfos = addresses.data();
 	info.pVendorInfos = vendors.data();
-	// The vendor binary is an opaque dump only the vendor's tools read
-	counts.vendorBinarySize = 0;
+	// The vendor binary is an opaque dump only the vendor's tools read (on NVIDIA an Aftermath GPU crash dump), kept when
+	// diagnosing
+	std::vector<uint8_t> vendor_binary(m_checkpoints_enabled ? counts.vendorBinarySize : 0);
+	counts.vendorBinarySize = vendor_binary.size();
+	info.pVendorBinaryData = vendor_binary.empty() ? nullptr : vendor_binary.data();
 	const VkResult result = get_fault_info(*m_device, &counts, &info);
+	if (!vendor_binary.empty() && (result == VK_SUCCESS || result == VK_INCOMPLETE)) {
+		std::error_code ec;
+		std::filesystem::path dir = std::filesystem::temp_directory_path(ec);
+		if (char* pref_path = SDL_GetPrefPath("nullptr-studios", "toast-engine")) {
+			dir = std::filesystem::path(std::u8string_view(reinterpret_cast<const char8_t*>(pref_path))) / "logs";
+			SDL_free(pref_path);
+		}
+		const auto file =
+		    dir / std::format(
+		              "gpu-fault-{:%Y-%m-%d_%H-%M-%S}.bin", std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now())
+		          );
+		std::ofstream out(file, std::ios::binary);
+		out.write(reinterpret_cast<const char*>(vendor_binary.data()), static_cast<std::streamsize>(counts.vendorBinarySize));
+		TOAST_ERROR("Render", "GPU vendor crash dump written to {}", file.string());
+	}
 	if (result != VK_SUCCESS && result != VK_INCOMPLETE) {
 		TOAST_WARN("Render", "vkGetDeviceFaultInfoEXT failed: {}", vk::to_string(static_cast<vk::Result>(result)));
 		return;
