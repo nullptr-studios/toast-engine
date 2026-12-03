@@ -1439,7 +1439,9 @@ void Simulator::queuePendingFragments(std::span<const ConnectivityResult> result
 		const std::optional<FragmentPush> push = std::exchange(data->pending_push, std::nullopt);
 
 		const glm::uvec3 brick_dims = data->volume->brickDims();
-		const std::vector<ComponentClass> classes = classifyComponents(r.connectivity, brick_dims, data->anchor_mask);
+		const std::vector<ComponentClass> classes = classifyComponents(
+		    r.connectivity, brick_dims, data->anchor_mask, data->authored_anchors.empty() ? nullptr : &data->authored_anchors
+		);
 
 		// Extra anchored components of a static body split into their own static bodies
 		// A kinematic body moves, so a static piece would be left behind and these fall as dynamic fragments instead
@@ -1457,6 +1459,8 @@ void Simulator::queuePendingFragments(std::span<const ConnectivityResult> result
 				}
 				if (source_is_kinematic) {
 					orphaned_anchored.push_back(std::move(*it));
+				} else if (it->voxel_count < tunables().min_static_split_voxels) {
+					continue;
 				} else {
 					bool result = spawnStaticSplitBody(r.shape, *it);
 					if (not result) {
@@ -4917,16 +4921,19 @@ auto Simulator::createVoxelShapeInternal(
 		return {};
 	}
 
+	const AnchorMask default_anchor_mask = tryGetBody(owner)->type != BodyType::dynamic_body ? k_anchor_bottom : k_anchor_null;
+
 	voxel::VolumeSurface surface;
 	voxel::MassMoments moments;
+	AuthoredAnchors authored_anchors;
 	{
 		std::scoped_lock voxel_lock {voxelDataMutex()};
 		surface.rebuild(volume);
 		moments = known_moments != nullptr ? *known_moments : accumulateMassMoments(volume, palette, materials);
+		if (hasAnchorFace(default_anchor_mask, AnchorFace::neg_z)) {
+			authored_anchors = computeAuthoredAnchors(voxel::analyseConnectivity(volume), brick_dims);
+		}
 	}
-
-	// Static and kinematic bodies hold their bottom so whatever loses it falls as a dynamic fragment
-	const AnchorMask default_anchor_mask = tryGetBody(owner)->type != BodyType::dynamic_body ? k_anchor_bottom : k_anchor_null;
 
 	VoxelShapeData voxel_data {
 	  .volume = &volume,
@@ -4936,6 +4943,7 @@ auto Simulator::createVoxelShapeInternal(
 	  .materials = materials,
 	  .solid_voxel_count = volume.solidVoxelCount(),
 	  .anchor_mask = default_anchor_mask,
+	  .authored_anchors = std::move(authored_anchors),
 	  .owned_volume = std::move(owned),
 	};
 

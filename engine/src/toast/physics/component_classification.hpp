@@ -20,8 +20,15 @@ enum class ComponentClass : uint8_t {
 	dropped,
 };
 
+using AuthoredAnchors = std::vector<std::pair<uint32_t, voxel::BrickOccupancy>>;
+
 [[nodiscard]]
-auto classifyComponents(const voxel::Connectivity& c, glm::uvec3 brick_size, AnchorMask mask) -> std::vector<ComponentClass>;
+auto computeAuthoredAnchors(const voxel::Connectivity& c, glm::uvec3 brick_size) -> AuthoredAnchors;
+
+[[nodiscard]]
+auto classifyComponents(
+    const voxel::Connectivity& c, glm::uvec3 brick_size, AnchorMask mask, const AuthoredAnchors* anchors = nullptr
+) -> std::vector<ComponentClass>;
 
 struct DetachedComponent {
 	uint32_t component = 0;

@@ -214,6 +214,16 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .unit = "voxels",
 			 .description = "Smaller pieces are discarded instead of becoming debris"}
 	);
+	uint32_t min_static_split_voxels = param(
+	    &min_static_split_voxels, "fracture.min_static_split_voxels", 64,
+	    {
+	      .name = "Min static split voxels",
+	      .min = 1,
+	      .max = 4096,
+	      .unit = "voxels",
+	      .kind = Kind::advanced,
+	    }
+	);
 	uint32_t fragment_despawn_max_voxels = param(
 	    &fragment_despawn_max_voxels, "fracture.despawn_max_voxels", 16,
 	    {.name = "Despawn max voxels",
