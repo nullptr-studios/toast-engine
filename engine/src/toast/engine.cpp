@@ -884,8 +884,13 @@ auto Engine::shootVoxel(
 
 void Engine::createSDLWindow(const char* w_name) {
 	ZoneScoped;
-	// Hidden until the shaders compile
-	m->window = std::make_unique<SDLWindow>(w_name, 1080, 720, SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN);
+	uint64_t window_flags = SDL_WINDOW_VULKAN;
+	const bool video_ready = SDL_Init(SDL_INIT_VIDEO);
+	const char* video_driver = video_ready ? SDL_GetCurrentVideoDriver() : nullptr;
+	if (video_driver == nullptr || std::string_view(video_driver) != "wayland") {
+		window_flags |= SDL_WINDOW_HIDDEN;
+	}
+	m->window = std::make_unique<SDLWindow>(w_name, 1080, 720, window_flags);
 
 	auto* sdl_window = static_cast<SDL_Window*>(m->window->nativeHandle());
 	if (m->ui_system) {

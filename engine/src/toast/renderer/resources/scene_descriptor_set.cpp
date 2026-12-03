@@ -139,7 +139,8 @@ void SceneDescriptorSets::create(
 
 			const bool is_probe_irradiance = binding.name == "gProbeIrradiance";
 			if (binding.name == "gProbeMaps" || is_probe_irradiance) {
-				ProbeBinding& probe_binding = is_probe_irradiance ? m_probe_irradiance_binding.emplace() : m_probe_maps_binding.emplace();
+				ProbeBinding& probe_binding = is_probe_irradiance ? m_probe_irradiance_binding.emplace(ProbeBinding {})
+				                                                  : m_probe_maps_binding.emplace(ProbeBinding {});
 				probe_binding = {binding.binding, std::max(binding.count, 1U), is_probe_irradiance};
 				writeProbes(writer, *m_sets[i], probe_binding);
 				continue;
