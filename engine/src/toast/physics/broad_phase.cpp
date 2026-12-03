@@ -117,13 +117,17 @@ auto BroadPhase::findPairs(CollisionWorldView world) -> std::vector<BroadPhasePa
 		    body != nullptr && body->enabled && slot.shape.enabled && body->type == BodyType::dynamic_body && not body->awake;
 		if (sleeping && shape_index < m_shape_leaves.size() && m_shape_leaves[shape_index].node != null_node &&
 		    m_shape_leaves[shape_index].generation == slot.generation) {
-			bounds[shape_index] = ShapeBoundsUpdate {
-			  .shape = shape_id,
-			  .bounds = m_tree.leafBounds(m_shape_leaves[shape_index].node),
-			  .displacement = {},
-			  .active = true,
-			};
-			continue;
+			const AABB leaf = m_tree.leafBounds(m_shape_leaves[shape_index].node);
+			if (leaf.contains(worldShapeBounds(*body, slot.shape))) {
+				bounds[shape_index] = ShapeBoundsUpdate {
+				  .shape = shape_id,
+				  .bounds = leaf,
+				  .displacement = {},
+				  .active = true,
+				};
+				continue;
+			}
+			++m_stats.stale_sleeping_leaves;
 		}
 		m_bounds_work.push_back(static_cast<uint32_t>(shape_index));
 	}

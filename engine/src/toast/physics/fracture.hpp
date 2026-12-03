@@ -87,6 +87,7 @@ struct Crater {
 	FracturePattern pattern = FracturePattern::brittle;
 	FractureValues profile;
 	float toughness = 0.0f;
+	float broken_volume = 0.0f;
 	float fragment_energy = 0.0f;
 	float shatter_energy = 0.0f;
 	float debris_energy = 0.0f;
@@ -559,6 +560,7 @@ inline auto planCrater(
 	out.debris_energy = split.debris;
 	out.fragment_energy = split.fragment;
 	out.shatter_energy = split.shatter;
+	out.broken_volume = static_cast<float>(paid) * k_voxel_volume;
 	const float toughness = paid > 0 ? paid_cost / (static_cast<float>(paid) * k_voxel_volume) : hit->toughness;
 	out.radius +=
 	    overshootRadius(split.overshoot, toughness, request.radius, glm::length(out.end - out.start), request.max_overshoot);

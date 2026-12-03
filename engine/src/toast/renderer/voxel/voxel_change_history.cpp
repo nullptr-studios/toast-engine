@@ -167,14 +167,20 @@ void VoxelChangeTracker::observe(
 					dims = glm::max(dims, *old_dims);
 				}
 				m_unpublished.push_back({.node_rid = tracked.node_rid, .min = glm::vec3(0.0f), .max = voxel::localExtent(dims)});
-			} else if (previous->palette != current.palette || previous->palette_revision != current.palette_revision) {
-				// No brick changed but every voxel may now light or tint differently, and the patcher repacks the record itself
-				m_unpublished.push_back(
-				    {.node_rid = tracked.node_rid, .min = glm::vec3(0.0f), .max = voxel::localExtent(volume.brickDims())}
-				);
-			} else if (dirty.has_value() && !dirty->empty()) {
-				appendBrickRegions(m_unpublished, tracked.node_rid, volume, *dirty);
-				delta.bricks.assign(dirty->begin(), dirty->end());
+			} else {
+				const bool palette_changed =
+				    previous->palette != current.palette || previous->palette_revision != current.palette_revision;
+				if (palette_changed) {
+					m_unpublished.push_back(
+					    {.node_rid = tracked.node_rid, .min = glm::vec3(0.0f), .max = voxel::localExtent(volume.brickDims())}
+					);
+				}
+				if (dirty.has_value() && !dirty->empty()) {
+					if (!palette_changed) {
+						appendBrickRegions(m_unpublished, tracked.node_rid, volume, *dirty);
+					}
+					delta.bricks.assign(dirty->begin(), dirty->end());
+				}
 			}
 		}
 		volume.discardDirty();

@@ -835,14 +835,16 @@ void Simulator::tick() {
 	}
 	checkTriggers();
 
-	if (not quiet) {
+	{
 		PhaseScope worker_phase {*this, SimulationPhase::mutation, SimulationPhase::worker_execution};
 		const CollisionWorldView world {
 		  .bodies = m_bodies, .shapes = m_shapes, .voxel_shapes = m_voxel_shapes, .excluded_pairs = m_excluded_pairs
 		};
 		const auto candidates = m_broad_phase.findPairs(world);
-		m_manifolds = generateManifoldsAsync(world, candidates);
-		adjustJointContacts(m_manifolds);
+		if (not quiet) {
+			m_manifolds = generateManifoldsAsync(world, candidates);
+			adjustJointContacts(m_manifolds);
+		}
 	}
 	const auto after_narrow = std::chrono::steady_clock::now();
 	m_profile.narrow_phase_ms = elapsed_ms(after_connectivity, after_narrow);
@@ -6310,7 +6312,7 @@ auto Simulator::explodeShape(ShapeID shape_id, const ExplosionDamage& explosion)
 		}
 		const bool cracks_around = hit.has_value() && patternShatters(hit->fracture_pattern);
 		const float band_width = cracks_around ? std::max(tunables().explosion_shatter_width, 0.0f) : 0.0f;
-		const float scan = craterMaxRadius(edge) + band_width;
+		const float scan = craterMaxRadius(edge) * ((reach + band_width) / reach);
 
 		const glm::ivec3 voxel_dims = glm::ivec3(volume.voxelDims());
 		glm::ivec3 first = glm::ivec3(glm::floor((local_point - glm::vec3(scan)) / voxel::k_voxel_size));
@@ -6322,7 +6324,10 @@ auto Simulator::explodeShape(ShapeID shape_id, const ExplosionDamage& explosion)
 		}
 
 		// Voronoi
-		const float cell_size = std::max(tunables().explosion_chunk_size, 2.0f * voxel::k_voxel_size);
+		const float chunk_size = hit.has_value() && cracks_around
+		                             ? std::min(tunables().explosion_chunk_size, profile.shatter_cell_size)
+		                             : tunables().explosion_chunk_size;
+		const float cell_size = std::max(chunk_size, 2.0f * voxel::k_voxel_size);
 		const float crack_gap = crackThickness();
 		const float debris_ratio = std::max(tunables().explosion_debris_ratio, 1.0f);
 		const float release = hit.has_value() ? std::clamp(profile.shatter_release, 0.0f, 1.0f) : 0.0f;
@@ -6467,7 +6472,7 @@ auto Simulator::explodeShape(ShapeID shape_id, const ExplosionDamage& explosion)
 								const float edge_radius = craterRadiusAt(edge, center);
 								const float reached = distance * (reach / std::max(edge_radius, 1.0e-4f));
 								const float density = explosionDensityAt(explosion.force, reached, explosion.falloff);
-								const bool broken = density >= material.toughness;
+								const bool broken = density >= material.toughness && reached <= reach;
 								// cracks just past the hole
 								if (not broken && not(reached <= exploded.crack_reach)) {
 									continue;

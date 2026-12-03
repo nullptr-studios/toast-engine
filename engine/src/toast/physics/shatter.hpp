@@ -70,7 +70,7 @@ inline auto planShatter(
 		return out;
 	}
 
-	const float crater_volume = craterVolume(crater);
+	const float crater_volume = crater.broken_volume > 0.0f ? crater.broken_volume : craterVolume(crater);
 	out.density = crater.shatter_energy / crater_volume;
 	if (out.density < values.shatter_threshold * crater.toughness) {
 		out.stop = "energy density below the threshold of the material";
@@ -82,43 +82,25 @@ inline auto planShatter(
 	const float max_width = std::max(tunables().fracture_max_shatter_distance, min_width);
 
 	const float cell_size = std::max(values.shatter_cell_size, threshold);
-	const float length = glm::length(crater.end - crater.start);
-	const float base_volume = capsuleVolume(crater.radius, length);
 	const float fill = std::min(1.0f, 3.0f * threshold / cell_size);
-	const auto band_volume_of = [&](float w) { return capsuleVolume(crater.radius + w, length) - base_volume; };
-	const auto width_for = [&](float mean_toughness) {
-		// widest band for the shatter the enerby pays for
-		const auto cost_of = [&](float w) { return mean_toughness * values.shatter_crack_cost * fill * band_volume_of(w); };
-		if (cost_of(max_width) <= crater.shatter_energy) {
-			return max_width;
-		}
-		if (not(cost_of(min_width) < crater.shatter_energy)) {
-			return min_width;
-		}
-		float low = min_width;
-		float high = max_width;
-		for (int i = 0; i < 24; ++i) {
-			const float middle = 0.5f * (low + high);
-			(cost_of(middle) <= crater.shatter_energy ? low : high) = middle;
-		}
-		return low;
-	};
+	const float crack_cost = values.shatter_crack_cost * fill * k_voxel_volume;
 
 	// everything that could crack
 	struct BandVoxel {
 		glm::ivec3 voxel;
 		glm::vec3 center;
 		float outside;
+		float cost;
 	};
 
 	std::vector<BandVoxel> band;
-	float toughness_sum = 0.0f;
+	float band_cost = 0.0f;
 	const float edge_min = craterMinRadius(crater);
 	const float edge_max = craterMaxRadius(crater);
 	const auto collect = [&](float limit) {
 		ZoneScopedN("physics::PlanShatter::Band");
 		band.clear();
-		toughness_sum = 0.0f;
+		band_cost = 0.0f;
 		const float reach = edge_max + limit;
 		forEachSolidVoxel(
 		    volume,
@@ -138,26 +120,35 @@ inline auto planShatter(
 			    if (not material.breakableBy(max_hardness) || not damageReaches(crater.reachable, volume, v, axis_point, center)) {
 				    return;
 			    }
-			    band.push_back({.voxel = v, .center = center, .outside = outside});
-			    toughness_sum += material.toughness;
+			    const float cost = material.toughness * crack_cost;
+			    band.push_back({.voxel = v, .center = center, .outside = outside, .cost = cost});
+			    band_cost += cost;
 		    }
 		);
 	};
 
-	// guess the width from what was hit
-	float width = width_for(crater.toughness);
-	collect(width);
+	// the excess energy pushes the cracks out through the material
+	float limit = min_width;
+	collect(limit);
+	while (band_cost < crater.shatter_energy && limit < max_width && not band.empty()) {
+		limit = std::min(2.0f * limit, max_width);
+		collect(limit);
+	}
 	if (band.empty()) {
 		out.stop = "no breakable material around the crater";
 		return out;
 	}
-	const float corrected = width_for(toughness_sum / static_cast<float>(band.size()));
-	if (corrected > width) {
-		collect(corrected);
-	} else {
-		std::erase_if(band, [corrected](const BandVoxel& b) { return b.outside > corrected; });
+	std::ranges::sort(band, {}, &BandVoxel::outside);
+	float width = min_width;
+	float spent = 0.0f;
+	for (const BandVoxel& b : band) {
+		spent += b.cost;
+		if (spent > crater.shatter_energy) {
+			break;
+		}
+		width = std::max(width, b.outside);
 	}
-	width = corrected;
+	std::erase_if(band, [width](const BandVoxel& b) { return b.outside > width; });
 	out.width = width;
 	out.band_outer = edge_max + width;
 	out.band_voxels = band.size();
@@ -166,8 +157,18 @@ inline auto planShatter(
 		return out;
 	}
 
+	glm::ivec3 band_low {std::numeric_limits<int32_t>::max()};
+	glm::ivec3 band_high {std::numeric_limits<int32_t>::min()};
+	for (const BandVoxel& b : band) {
+		band_low = glm::min(band_low, b.voxel);
+		band_high = glm::max(band_high, b.voxel);
+	}
+	const glm::ivec3 band_dims = band_high - band_low + 1;
+
+	const float band_thickness = static_cast<float>(std::min({band_dims.x, band_dims.y, band_dims.z})) * voxel::k_voxel_size;
+	const float cell_volume = cell_size * cell_size * std::min(cell_size, band_thickness);
 	const float cells_wanted = std::clamp(
-	    band_volume_of(width) / (cell_size * cell_size * cell_size),
+	    static_cast<float>(band.size()) * k_voxel_volume / cell_volume,
 	    2.0f,
 	    static_cast<float>(std::max(tunables().fracture_max_shatter_cells, 2u))
 	);
@@ -214,13 +215,6 @@ inline auto planShatter(
 		return glm::dot(lateral, lateral) + (stretched * stretched);
 	};
 
-	glm::ivec3 band_low {std::numeric_limits<int32_t>::max()};
-	glm::ivec3 band_high {std::numeric_limits<int32_t>::min()};
-	for (const BandVoxel& b : band) {
-		band_low = glm::min(band_low, b.voxel);
-		band_high = glm::max(band_high, b.voxel);
-	}
-	const glm::ivec3 band_dims = band_high - band_low + 1;
 	const auto band_index = [&](const glm::ivec3& v) {
 		const glm::ivec3 i = v - band_low;
 		return (((static_cast<size_t>(i.z) * static_cast<size_t>(band_dims.y)) + static_cast<size_t>(i.y)) *

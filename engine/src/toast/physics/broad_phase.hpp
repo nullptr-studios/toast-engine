@@ -27,6 +27,7 @@ struct BroadPhaseStats {
 	size_t input_shapes = 0;
 	size_t active_shapes = 0;
 	size_t bounds_jobs = 0;
+	size_t stale_sleeping_leaves = 0;
 	size_t inserted_leaves = 0;
 	size_t reinserted_leaves = 0;
 	size_t removed_leaves = 0;
