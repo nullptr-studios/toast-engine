@@ -452,7 +452,6 @@ void Node::callTickNative(const NodeInfo* info, TickFunctionList func_type) noex
 		return;
 	}
 
-
 	// Frame-tick functions only run on enabled nodes; lifecycle/enable callbacks always run.
 	if (hasFlag(TickFunctionList::tick_mask, func_type) && not enabled()) {
 		return;
