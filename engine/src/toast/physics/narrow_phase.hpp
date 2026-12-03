@@ -31,6 +31,9 @@ enum class NarrowPhasePairType : uint8_t {
 	count
 };
 
+[[nodiscard]]
+auto pairType(ShapeType a, ShapeType b) -> NarrowPhasePairType;
+
 struct ManifoldQueue {
 	std::vector<Manifold> manifolds;
 	std::array<size_t, static_cast<size_t>(NarrowPhasePairType::count)> pair_candidates = {};

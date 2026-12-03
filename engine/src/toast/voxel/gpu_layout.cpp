@@ -271,7 +271,8 @@ auto layoutMatches(const PackedScene& retained, const SceneLayout& layout) -> bo
 
 auto computePatch(
     PackedScene& retained, uint32_t retained_pool_slots, const BrickPool& pool, std::span<const SceneVolume> volumes,
-    std::span<const VolumeDirty> dirty, std::span<const uint32_t> appended, uint32_t first_new_palette_word
+    std::span<const VolumeDirty> dirty, std::span<const uint32_t> appended, uint32_t first_new_palette_word,
+    std::span<const uint32_t> rewritten
 ) -> ScenePatch {
 	ZoneScoped;
 
@@ -387,6 +388,13 @@ auto computePatch(
 				retained.coarse[word_index] ^= bit;
 				coarse_words.push_back(word_index);
 			}
+		}
+	}
+
+	constexpr uint32_t k_record_words = sizeof(VolumeRecord) / sizeof(uint32_t);
+	for (const uint32_t index : rewritten) {
+		for (uint32_t i = 0; i < k_record_words; ++i) {
+			record_words.push_back((index * k_record_words) + i);
 		}
 	}
 

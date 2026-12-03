@@ -175,7 +175,7 @@ set_source_files_properties(src/toast/assets/hdr_image.cpp PROPERTIES SKIP_PRECO
 set_source_files_properties(src/toast/input/trackpad.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
 # Vulkan synchronization validation
-option(TOAST_SYNC_VALIDATION "Enable Vulkan synchronization validation in Debug builds" ON)
+option(TOAST_SYNC_VALIDATION "Enable Vulkan synchronization validation in Debug builds" OFF)
 
 target_compile_definitions(toast_engine PUBLIC
         $<$<CONFIG:Debug>:DEBUG>

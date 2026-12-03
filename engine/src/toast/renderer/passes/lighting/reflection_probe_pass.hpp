@@ -12,6 +12,7 @@
 #include "toast/renderer/shaders/shader_layout.hpp"
 #include "toast/renderer/shaders/vulkan_pipeline.hpp"
 
+#include <atomic>
 #include <cstdint>
 #include <glm/glm.hpp>
 #include <optional>
@@ -85,6 +86,12 @@ public:
 		return *m_sampler;
 	}
 
+	/// Bumped whenever a probe cube is recreated, so scene sets rewrite views a resize destroyed
+	[[nodiscard]]
+	auto viewGeneration() const noexcept -> uint64_t {
+		return m_view_generation.load(std::memory_order_acquire);
+	}
+
 	[[nodiscard]]
 	auto getMipCount() const noexcept -> uint32_t {
 		return m_mip_levels;
@@ -156,6 +163,7 @@ private:
 	std::vector<ProbeCube> m_probes;
 
 	std::vector<ProbeCube> m_probe_irradiance;
+	std::atomic<uint64_t> m_view_generation = 0;
 
 	ProbeCube m_staging;
 

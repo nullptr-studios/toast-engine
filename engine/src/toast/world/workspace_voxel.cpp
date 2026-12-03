@@ -1374,12 +1374,12 @@ void Workspace::subscribeVoxelEditing() {
 					          return made;
 				          },
 				      .add_model =
-				          [&](Box<Node> into, const glm::mat4& into_to_shape, std::string_view name, uint64_t key) {
+				          [&](const Box<Node>& into, const glm::mat4& into_to_shape, std::string_view name, uint64_t key) {
 					          if (const auto found = written.find(key); found != written.end()) {
 						          make_model(into, into_to_shape, name, found->second);
 					          }
 				          },
-				      .move = [&](Box<Node> node, Box<Node> into) { voxelReparent(node, into, into->children().size()); },
+				      .move = [&](const Box<Node>& node, Box<Node> into) { voxelReparent(node, into, into->children().size()); },
 				    }
 				);
 

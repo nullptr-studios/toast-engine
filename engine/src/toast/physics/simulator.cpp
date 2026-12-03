@@ -824,6 +824,7 @@ void Simulator::tick() {
 	queuePendingFragments(connectivity_results);
 	spawnBudgetedFragments();
 	enforceFragmentBudget(dt);
+	fadeFragmentGlow(dt);
 	despawnSettledFragments(dt);
 	destroyFallenBodies();
 	checkJointAnchors();
@@ -900,12 +901,14 @@ void Simulator::tick() {
 			continue;
 		}
 		++m_profile.body_count;
-		m_profile.awake_body_count += b.body.awake ? 1 : 0;
 		if (b.body.type == BodyType::dynamic_body && b.body.enabled) {
 			++rigidbody_count;
 			awake_rigidbody_count += b.body.awake ? 1 : 0;
 		}
 	}
+	// Static and kinematic bodies never sleep, so only dynamic ones say anything about sleeping
+	m_profile.dynamic_body_count = rigidbody_count;
+	m_profile.awake_body_count = awake_rigidbody_count;
 	TracyPlot("physics::Rigidbodies", static_cast<int64_t>(rigidbody_count));
 	TracyPlot("physics::Awake rigidbodies", static_cast<int64_t>(awake_rigidbody_count));
 	const voxel::BrickPool& pool = voxel::runtimeBrickPool();
@@ -925,8 +928,14 @@ void Simulator::tick() {
 
 void Simulator::publishProfile(std::span<const SimulationIsland> islands) {
 	ZoneScopedN("physics::PublishProfile");
-	(void)islands;
 	m_published_profile = m_profile;
+#if defined(TOAST_DEV_TOOLS)
+	if (tunables().debug_window) {
+		captureDebugSnapshot(islands);
+	}
+#else
+	(void)islands;
+#endif
 }
 
 void Simulator::clearFragmentFromSource(
@@ -1603,6 +1612,31 @@ auto supportCheckPeriod(size_t slot) -> float {
 /// Sleep time lost per second of motion in seconds gained
 constexpr float k_sleep_decay = 2.0f;
 
+/// Mirrors kEmissiveDecay in debris.slang so both kinds of debris cool alike
+constexpr float k_fragment_glow_decay = 0.4f;
+/// Share of the spawn glow where it snaps off so the palette stops changing
+constexpr float k_fragment_glow_floor = 0.01f;
+
+/// Empty voxels hold material 0 whose entry never glows so whole bricks are scanned
+auto holdsEmissive(const voxel::Volume& volume, const voxel::Palette& palette) -> bool {
+	if (palette.max_emissive <= 0.0f ||
+	    std::ranges::none_of(palette.entries, [](const voxel::PaletteEntry& entry) { return entry.emissive != 0; })) {
+		return false;
+	}
+	const auto glows = [&palette](uint8_t material) { return palette.entries[material].emissive != 0; };
+	bool found = false;
+	volume.forEachSolidBrick([&](glm::ivec3 brick, uint32_t) {
+		if (found) {
+			return;
+		}
+		const voxel::BrickEntry entry = volume.entryAt(brick);
+		found = entry.tag() == voxel::BrickTag::uniform
+		            ? glows(static_cast<uint8_t>(entry.payload()))
+		            : std::ranges::any_of(std::as_const(*volume.pool()).material(entry.payload()), glows);
+	});
+	return found;
+}
+
 /// A small body may spin faster than a big one at the same point speed
 auto effectiveAngularLimit(const Body& body, float angular_limit, float linear_reference) -> float {
 	return body.extent_radius > 1.0e-3f ? std::max(angular_limit, linear_reference / body.extent_radius) : angular_limit;
@@ -1790,15 +1824,22 @@ auto Simulator::spawnFragmentBody(
 		restore_to_source(*owned_volume);
 		return true;
 	}
+	float glow_floor = 0.0f;
 	if (const Shape* stored = tryGetShape(frag_shape)) {
 		if (VoxelShapeData* frag_data = tryGetVoxelData(stored->voxel.data)) {
 			frag_data->fragment_origin = origin;
 			frag_data->fragment_sequence = m_next_fragment_sequence;
 			frag_data->palette_uid = palette_uid;
+			std::scoped_lock voxel_lock {voxelDataMutex()};
+			if (frag_data->volume != nullptr && holdsEmissive(*frag_data->volume, frag_data->palette)) {
+				glow_floor = frag_data->palette.max_emissive * k_fragment_glow_floor;
+			}
 		}
 	}
 	m_fragment_index[frag_body.slot] = m_fragments.size();
-	m_fragments.push_back(FragmentRecord {.body = frag_body, .shape = frag_shape, .sequence = m_next_fragment_sequence});
+	m_fragments.push_back(
+	    FragmentRecord {.body = frag_body, .shape = frag_shape, .sequence = m_next_fragment_sequence, .glow_floor = glow_floor}
+	);
 	++m_next_fragment_sequence;
 
 	shape = tryGetShape(source_shape_id);
@@ -1964,6 +2005,34 @@ auto Simulator::ownedVoxelShapes() -> std::span<const uint32_t> {
 	std::ranges::sort(m_owned_shape_slots);
 	m_owned_shape_slots.erase(std::unique(m_owned_shape_slots.begin(), m_owned_shape_slots.end()), m_owned_shape_slots.end());
 	return m_owned_shape_slots;
+}
+
+void Simulator::fadeFragmentGlow(float dt) {
+	if (std::ranges::none_of(m_fragments, [](const FragmentRecord& record) { return record.glow_floor > 0.0f; })) {
+		return;
+	}
+	ZoneScopedN("physics::FadeFragmentGlow");
+
+	const float fade = std::exp(-dt / k_fragment_glow_decay);
+	// The renderer reads fragment palettes under this lock
+	std::scoped_lock voxel_lock {voxelDataMutex()};
+	for (FragmentRecord& record : m_fragments) {
+		if (record.glow_floor <= 0.0f) {
+			continue;
+		}
+		const Shape* shape = tryGetShape(record.shape);
+		VoxelShapeData* data = shape != nullptr ? tryGetVoxelData(shape->voxel.data) : nullptr;
+		if (data == nullptr) {
+			record.glow_floor = 0.0f;
+			continue;
+		}
+		data->palette.max_emissive *= fade;
+		if (data->palette.max_emissive < record.glow_floor) {
+			data->palette.max_emissive = 0.0f;
+			record.glow_floor = 0.0f;
+		}
+		++data->palette.revision;
+	}
 }
 
 void Simulator::despawnSettledFragments(float dt) {
@@ -2786,6 +2855,55 @@ auto Simulator::stepProfile() -> const PhysicsStepProfile& {
 	static const PhysicsStepProfile empty;
 	return instance != nullptr ? instance->m_published_profile : empty;
 }
+
+#if defined(TOAST_DEV_TOOLS)
+auto Simulator::copyDebugSnapshot(PhysicsDebugSnapshot& out) -> bool {
+	if (instance == nullptr) {
+		return false;
+	}
+	std::scoped_lock lock {instance->m_debug_mutex};
+	if (!instance->m_debug_captured) {
+		return false;
+	}
+	out = instance->m_debug_snapshot;
+	return true;
+}
+
+namespace {
+
+auto packDebugBody(std::optional<BodyID> id) -> uint64_t {
+	return id ? (static_cast<uint64_t>(id->slot) << 32) | id->generation : std::numeric_limits<uint64_t>::max();
+}
+
+auto unpackDebugBody(uint64_t packed) -> std::optional<BodyID> {
+	if (packed == std::numeric_limits<uint64_t>::max()) {
+		return std::nullopt;
+	}
+	return BodyID {.slot = static_cast<uint32_t>(packed >> 32), .generation = static_cast<uint32_t>(packed)};
+}
+
+}
+
+void Simulator::setDebugSelectedIsland(std::optional<BodyID> sort_key) {
+	if (instance != nullptr) {
+		instance->m_debug_selected_island.store(packDebugBody(sort_key), std::memory_order_relaxed);
+	}
+}
+
+auto Simulator::debugSelectedIsland() -> std::optional<BodyID> {
+	return instance != nullptr ? unpackDebugBody(instance->m_debug_selected_island.load(std::memory_order_relaxed)) : std::nullopt;
+}
+
+void Simulator::setDebugSelectedBody(std::optional<BodyID> body) {
+	if (instance != nullptr) {
+		instance->m_debug_selected_body.store(packDebugBody(body), std::memory_order_relaxed);
+	}
+}
+
+auto Simulator::debugSelectedBody() -> std::optional<BodyID> {
+	return instance != nullptr ? unpackDebugBody(instance->m_debug_selected_body.load(std::memory_order_relaxed)) : std::nullopt;
+}
+#endif
 
 void Simulator::recordTickBurst(size_t steps, bool time_budget_reached) {
 	if (instance != nullptr) {
@@ -7465,6 +7583,12 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 	if (islands.empty()) {
 		return;
 	}
+#if defined(TOAST_DEV_TOOLS)
+	const bool time_jointed = tunables().debug_window;
+	if (time_jointed) {
+		m_debug_island_ms.assign(islands.size(), 0.0f);
+	}
+#endif
 	PhaseScope worker_phase {*this, SimulationPhase::mutation, SimulationPhase::worker_execution};
 
 	const size_t worker_count = std::max(toast::ThreadPool::workerCount(), static_cast<size_t>(1));
@@ -7583,9 +7707,19 @@ void Simulator::solveIslands(std::vector<SimulationIsland>& islands) {
 			ZoneScopedN("physics::JointedIsland");    // NOLINT
 			SimulationIsland& island = islands[jointed_islands[jointed_index]];
 			ZoneValue(static_cast<uint64_t>(island.joint_indices.size()));
+#if defined(TOAST_DEV_TOOLS)
+			const auto island_start = std::chrono::steady_clock::now();
+#endif
 			solveJointedIsland(
 			    island, substeps, substep_dt, substep_iterations, position_iterations, m_jointed_invalid_counts[jointed_index]
 			);
+#if defined(TOAST_DEV_TOOLS)
+			// One job per island index, so no two writers share a slot
+			if (time_jointed) {
+				m_debug_island_ms[jointed_islands[jointed_index]] =
+				    std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - island_start).count();
+			}
+#endif
 		};
 
 		size_t total_joints = 0;

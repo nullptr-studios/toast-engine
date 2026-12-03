@@ -1176,7 +1176,18 @@ public:
 	void flushSubmissions();
 
 	/// flushSubmissions then a device wait, for code about to free what recorded frames reference
+	/// @note Off the render thread, hold pauseRecording first or the frame being recorded can still bind what is freed
 	void waitGpuIdle();
+
+	/// Waits for the render thread to finish the frame it is recording and keeps it from starting another while held
+	/// A no-op on the render thread itself, which is never recording when its own code reaches this
+	[[nodiscard]]
+	auto pauseRecording() -> std::unique_lock<std::mutex> {
+		if (std::this_thread::get_id() == m_render_thread.get_id()) {
+			return {};
+		}
+		return std::unique_lock(m_record_mutex);
+	}
 
 	/// True once a frame was drawn without building any pipeline, the game window stays hidden until then
 	[[nodiscard]]
@@ -1413,6 +1424,8 @@ private:
 	std::atomic_bool m_running {false};
 
 	std::thread m_render_thread;
+	/// Held by the render thread while it records a frame, see pauseRecording
+	std::mutex m_record_mutex;
 
 	/// Submit and present run here so recording the next frame overlaps the driver time
 	std::thread m_submit_thread;

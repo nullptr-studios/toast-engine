@@ -5,9 +5,11 @@
  */
 
 #pragma once
+#include <array>
 #include <cstdint>
 #include <glm/glm.hpp>
 #include <string>
+#include <string_view>
 #include <toast/export.hpp>
 #include <toast/params/group.hpp>
 #include <vector>
@@ -19,6 +21,13 @@ TOAST_API auto defaultLayerNames() -> std::vector<std::string>;
 
 [[nodiscard]]
 TOAST_API auto defaultLayerAbbreviations() -> std::vector<std::string>;
+
+#if defined(TOAST_DEV_TOOLS)
+namespace options {
+inline constexpr std::array<std::string_view, 2> debug_shape_color {"Body state", "Island"};
+inline constexpr std::array<std::string_view, 2> debug_contact_color {"Plain", "Constraint batch"};
+}
+#endif
 
 struct PhysicsParams : toast::params::Group<"physics"> {
 	using Kind = toast::params::Kind;
@@ -520,6 +529,45 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .kind = Kind::debug,
 			 .description = "Length of a contact normal"}
 	);
+#if defined(TOAST_DEV_TOOLS)
+	bool debug_window = param(
+	    &debug_window, "debug.window", false,
+	    {.name = "Physics debug window",
+			 .kind = Kind::debug,
+			 .description = "Opens the Physics window and records islands, manifolds and tick history while open"}
+	);
+	int64_t debug_shape_color = param(
+	    &debug_shape_color, "debug.shape_color", 0,
+	    {.name = "Shape color",
+			 .kind = Kind::debug,
+			 .description = "What Draw shapes colors by",
+			 .options = options::debug_shape_color}
+	);
+	bool debug_draw_islands = param(
+	    &debug_draw_islands, "debug.draw_islands", false,
+	    {.name = "Draw islands", .kind = Kind::debug, .description = "A box around each island's dynamic bodies"}
+	);
+	int64_t debug_contact_color = param(
+	    &debug_contact_color, "debug.contact_color", 0,
+	    {.name = "Contact color",
+			 .kind = Kind::debug,
+			 .description = "What Draw contacts colors by. Batches are the solver's parallel groups",
+			 .options = options::debug_contact_color}
+	);
+	bool debug_draw_impulses = param(
+	    &debug_draw_impulses, "debug.draw_impulses", false,
+	    {.name = "Draw impulses", .kind = Kind::debug, .description = "An arrow along each contact normal as long as its impulse"}
+	);
+	float debug_impulse_scale = param(
+	    &debug_impulse_scale, "debug.impulse_scale", 0.05f,
+	    {.name = "Impulse arrow scale",
+			 .min = 0.001f,
+			 .max = 5.0f,
+			 .unit = "m/(N·s)",
+			 .kind = Kind::debug,
+			 .description = "Metres of arrow per unit of impulse"}
+	);
+#endif
 	uint32_t sweep_refine_iterations = param(
 	    &sweep_refine_iterations, "character.sweep_refine_iterations", 6,
 	    {.name = "Sweep refine iterations", .min = 1, .max = 32, .description = "Refinement steps after a sweep hits something"}

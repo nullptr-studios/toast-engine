@@ -215,11 +215,12 @@ TOAST_API auto layoutMatches(const PackedScene& retained, const SceneLayout& lay
 
 /// Leaves retained as the GPU holds it afterwards
 /// @p appended records are already in retained with zeroed grid and coarse ranges and palette words from
-/// @p first_new_palette_word on are new
+/// @p first_new_palette_word on are new and @p rewritten records only had their record words changed in retained
 [[nodiscard]]
 TOAST_API auto computePatch(
     PackedScene& retained, uint32_t retained_pool_slots, const BrickPool& pool, std::span<const SceneVolume> volumes,
-    std::span<const VolumeDirty> dirty, std::span<const uint32_t> appended = {}, uint32_t first_new_palette_word = UINT32_MAX
+    std::span<const VolumeDirty> dirty, std::span<const uint32_t> appended = {}, uint32_t first_new_palette_word = UINT32_MAX,
+    std::span<const uint32_t> rewritten = {}
 ) -> ScenePatch;
 
 /// Applies a patch the way the GPU copies do

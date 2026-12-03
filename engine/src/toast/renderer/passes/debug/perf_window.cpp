@@ -10,6 +10,7 @@
 #include "toast/renderer/core/vulkan_core.hpp"
 #include "toast/renderer/lighting/shadow_constants.hpp"
 #include "toast/renderer/passes/lighting/gi_clipmap_pass.hpp"
+#include "toast/renderer/resources/video_textures.hpp"
 #include "toast/renderer/settings/renderer_settings.hpp"
 #include "toast/renderer/shaders/shader_compiler.hpp"
 
@@ -945,6 +946,24 @@ void PerfWindow::drawMemoryTab() {
 	const std::string staging_label =
 	    std::format("staging {:.1f} / {:.0f} MiB", perfMiB(uploads.host_bytes), perfMiB(uploads.host_budget));
 	ImGui::ProgressBar(staging, ImVec2(ImGui::GetFontSize() * 30.0f, 0.0f), staging_label.c_str());
+
+	const VideoTextures::CacheStats video = VideoTextures::cacheStats();
+	const float video_fill =
+	    video.budget_bytes > 0
+	        ? std::clamp(static_cast<float>(video.decoded_bytes) / static_cast<float>(video.budget_bytes), 0.0f, 1.0f)
+	        : 0.0f;
+	const std::string video_label = std::format(
+	    "video cache {:.1f} / {:.0f} MiB ({:.1f} reserved)",
+	    perfMiB(video.decoded_bytes),
+	    perfMiB(video.budget_bytes),
+	    perfMiB(video.reserved_bytes)
+	);
+	ImGui::ProgressBar(video_fill, ImVec2(ImGui::GetFontSize() * 30.0f, 0.0f), video_label.c_str());
+	if (video.streaming_videos > 0) {
+		ImGui::TextDisabled(
+		    "%u video(s) over budget, streaming through %.1f MiB of buffers", video.streaming_videos, perfMiB(video.streaming_bytes)
+		);
+	}
 
 	ImGui::SeparatorText("Async compute");
 	const AsyncCompute& compute = core.asyncCompute();

@@ -77,7 +77,7 @@ public:
 private:
 	[[nodiscard]]
 	auto cellOf(const glm::vec3& position) const -> glm::ivec3 {
-		return glm::ivec3(glm::floor(position * m_inverse_cell));
+		return glm::floor(position * m_inverse_cell);
 	}
 
 	/// Mirrors debris.slang volumeBucket

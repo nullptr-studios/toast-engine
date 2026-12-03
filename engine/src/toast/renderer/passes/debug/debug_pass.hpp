@@ -23,6 +23,7 @@ class VulkanCore;
 class ClusterLightingPass;
 
 class PerfWindow;
+class PhysicsWindow;
 
 namespace voxel_debug {
 class Monitor;
@@ -141,6 +142,7 @@ private:
 	bool m_capture_keyboard = false;
 
 	std::unique_ptr<PerfWindow> m_perf;
+	std::unique_ptr<PhysicsWindow> m_physics;
 
 	std::unique_ptr<voxel_debug::Monitor> m_voxels;
 

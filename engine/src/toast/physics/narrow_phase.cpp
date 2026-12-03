@@ -4,8 +4,6 @@
 
 namespace physics {
 
-namespace {
-
 auto pairType(ShapeType a, ShapeType b) -> NarrowPhasePairType {
 	if (b < a) {
 		std::swap(a, b);
@@ -39,8 +37,6 @@ auto pairType(ShapeType a, ShapeType b) -> NarrowPhasePairType {
 		return NarrowPhasePairType::voxel_voxel;
 	}
 	return NarrowPhasePairType::capsule_capsule;
-}
-
 }
 
 auto NarrowPhase::generateManifolds(CollisionWorldView world, std::span<const BroadPhasePair> candidates, bool time_pairs) const

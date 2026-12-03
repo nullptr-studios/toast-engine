@@ -23,6 +23,10 @@
 #include "voxel_render.hpp"
 #include "voxel_shape_data.hpp"
 
+#if defined(TOAST_DEV_TOOLS)
+#include "debug_snapshot.hpp"
+#endif
+
 #include <atomic>
 #include <cstdint>
 #include <deque>
@@ -235,6 +239,8 @@ public:
 		double sleep_update_ms = 0.0;
 
 		size_t body_count = 0;
+		/// Enabled dynamic bodies, awake_body_count counts only these
+		size_t dynamic_body_count = 0;
 		size_t awake_body_count = 0;
 		size_t voxel_shape_count = 0;
 		size_t manifold_count = 0;
@@ -274,6 +280,19 @@ public:
 	/// The last tick profile is safe to read from another thread between ticks
 	[[nodiscard]]
 	static auto stepProfile() -> const PhysicsStepProfile&;
+
+#if defined(TOAST_DEV_TOOLS)
+	/// Copies the last snapshot taken while physics.debug.window was on, false until there is one
+	static auto copyDebugSnapshot(PhysicsDebugSnapshot& out) -> bool;
+	/// Islands are rebuilt every tick so the selection is the island's sort_key, cleared once no island has it
+	static void setDebugSelectedIsland(std::optional<BodyID> sort_key);
+	[[nodiscard]]
+	static auto debugSelectedIsland() -> std::optional<BodyID>;
+	/// One body boxed in white in the world, cleared once the body is gone
+	static void setDebugSelectedBody(std::optional<BodyID> body);
+	[[nodiscard]]
+	static auto debugSelectedBody() -> std::optional<BodyID>;
+#endif
 
 	/// Stamps how many ticks the accumulator ran once it stops catching up for this frame
 	static void recordTickBurst(size_t steps, bool time_budget_reached);
@@ -446,6 +465,8 @@ private:
 		float rest_seconds = 0.0f;
 		glm::vec3 rest_center = {};
 		glm::quat rest_rotation = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
+		/// Palette max_emissive below which the glow snaps off, 0 once it has or for a piece with no emissive voxel
+		float glow_floor = 0.0f;
 	};
 
 	struct PendingFragments {
@@ -729,6 +750,11 @@ private:
 	[[nodiscard]]
 	auto correctPositions(std::span<const size_t> manifold_indices) -> size_t;
 	void publishProfile(std::span<const SimulationIsland> islands);
+#if defined(TOAST_DEV_TOOLS)
+	void captureDebugSnapshot(std::span<const SimulationIsland> islands);
+	/// Island index per body slot, k_debug_no_island for bodies in none
+	void fillBodyIslands(std::span<const SimulationIsland> islands, std::vector<uint32_t>& out) const;
+#endif
 
 	/// @param deferred_dirty when set only carves and collects the dirty bricks, finishSourceCarve does the rest once
 	void clearFragmentFromSource(
@@ -787,6 +813,7 @@ private:
 	[[nodiscard]]
 	auto reconcileComponent(const voxel::Volume& volume, const DetachedComponent& component) const -> bool;
 	void enforceFragmentBudget(float dt);
+	void fadeFragmentGlow(float dt);
 	void unlockSleep(BodyID id);
 	void recheckNeighborsOf(BodyID id);
 	void rebuildFragmentIndex();
@@ -894,6 +921,19 @@ private:
 	std::unordered_map<uint64_t, PersistentContacts> m_persistent_contacts;
 	mutable PhysicsStepProfile m_profile;
 	PhysicsStepProfile m_published_profile;
+#if defined(TOAST_DEV_TOOLS)
+	std::mutex m_debug_mutex;
+	PhysicsDebugSnapshot m_debug_snapshot;
+	PhysicsDebugSnapshot m_debug_scratch;
+	std::vector<DebugTickSample> m_debug_history;
+	size_t m_debug_history_head = 0;
+	/// Wall time per island index, only jointed islands are timed
+	std::vector<float> m_debug_island_ms;
+	/// slot << 32 | generation, all ones for none
+	std::atomic<uint64_t> m_debug_selected_island {std::numeric_limits<uint64_t>::max()};
+	std::atomic<uint64_t> m_debug_selected_body {std::numeric_limits<uint64_t>::max()};
+	bool m_debug_captured = false;
+#endif
 
 	std::vector<VoxelShapeSlot> m_voxel_shapes;
 	std::deque<uint32_t> m_free_voxel_shape_slots;

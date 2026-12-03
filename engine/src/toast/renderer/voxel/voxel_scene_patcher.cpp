@@ -36,7 +36,8 @@ void VoxelScenePatcher::adopt(const voxel::gpu::PackedScene& scene, uint32_t poo
 
 auto VoxelScenePatcher::paletteMatches(const voxel::gpu::VolumeRecord& record, const voxel::Palette& palette) const -> bool {
 	const size_t base = size_t {record.palette_offset} * voxel::gpu::k_palette_entry_words;
-	return record.max_emissive == palette.max_emissive && base + voxel::gpu::k_palette_words <= m_scene.palettes.size() &&
+	// max_emissive is a record word, a kept record has it rewritten in place
+	return base + voxel::gpu::k_palette_words <= m_scene.palettes.size() &&
 	       std::memcmp(m_scene.palettes.data() + base, palette.entries.data(), voxel::gpu::k_palette_words * sizeof(uint32_t)) == 0;
 }
 
@@ -69,6 +70,8 @@ auto VoxelScenePatcher::tryPatch(
 	// Decide before touching the retained copy so a bail out leaves it as the GPU holds it
 	std::vector<std::optional<uint32_t>> kept_record(volumes.size());
 	std::vector<bool> record_kept(m_node_rids.size(), false);
+	std::vector<uint32_t> rewritten;
+	std::vector<float> rewritten_emissive;
 	uint64_t dirty_bricks = 0;
 	uint64_t appended_grid_words = 0;
 	for (size_t i = 0; i < volumes.size(); ++i) {
@@ -83,6 +86,10 @@ auto VoxelScenePatcher::tryPatch(
 			    (m_record_palettes[found->second] == matched || paletteMatches(record, *palette))) {
 				m_record_palettes[found->second] = matched;
 				kept_record[i] = found->second;
+				if (record.max_emissive != palette->max_emissive) {
+					rewritten.push_back(found->second);
+					rewritten_emissive.push_back(palette->max_emissive);
+				}
 				record_kept[found->second] = true;
 				dirty_bricks += deltas[i].unknown ? bricks : deltas[i].bricks.size();
 				continue;
@@ -121,6 +128,9 @@ auto VoxelScenePatcher::tryPatch(
 		}
 	}
 	m_dead_grid_words = dead_grid_words;
+	for (size_t i = 0; i < rewritten.size(); ++i) {
+		m_scene.records[rewritten[i]].max_emissive = rewritten_emissive[i];
+	}
 
 	const auto first_new_palette_word = static_cast<uint32_t>(m_scene.palettes.size());
 	std::vector<uint32_t> appended;
@@ -176,7 +186,7 @@ auto VoxelScenePatcher::tryPatch(
 	}
 
 	Patched out;
-	out.patch = computePatch(m_scene, m_pool_slots, pool, by_record, dirty, appended, first_new_palette_word);
+	out.patch = computePatch(m_scene, m_pool_slots, pool, by_record, dirty, appended, first_new_palette_word, rewritten);
 	m_pool_slots = out.patch.pool_slots;
 	out.record_rids = m_node_rids;
 	out.record_dims.reserve(m_scene.records.size());
