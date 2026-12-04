@@ -859,6 +859,11 @@ auto World::swapRoot(Node& node) -> Box<Node> {
 			break;
 	}
 
+	// The old scene ended above, but its fragments, splits and debris belong to the simulator and outlive it
+	if (root_node.exists()) {
+		physics::Simulator::clearUnownedBodies();
+	}
+
 	node.m_type = NodeType::world_root;
 	node.changeNodeState(NodeState::root);
 	{

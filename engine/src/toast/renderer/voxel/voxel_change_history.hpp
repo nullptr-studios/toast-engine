@@ -108,6 +108,9 @@ private:
 	};
 
 	std::vector<Seen> m_seen;
+	/// (node rid, index in m_seen) sorted, built only when an observe misses the order guess; a map here allocated a node
+	/// per volume on every frame that spawned a fragment
+	std::vector<std::pair<uint64_t, size_t>> m_seen_index;
 	VoxelChangeHistory m_published;
 	VoxelChangeHistory m_pending;
 	std::vector<VoxelRegion> m_unpublished;

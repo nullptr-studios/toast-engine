@@ -185,6 +185,13 @@ TOAST_API auto glassBricks(const PackedScene& scene, uint32_t record) -> std::ve
 [[nodiscard]]
 TOAST_API auto packPool(const BrickPool& pool) -> PackedPool;
 
+/// Slots packPool covers
+[[nodiscard]]
+TOAST_API auto packedPoolSlots(const BrickPool& pool) -> uint32_t;
+
+/// packPool into caller memory of @p slots times k_material_words_per_brick and k_occupancy_words_per_brick words
+TOAST_API void packPoolInto(const BrickPool& pool, uint32_t slots, uint32_t* materials, uint32_t* occupancy);
+
 /// Eight 4x4x4 sub-bricks x fastest each a low then high word with bit x + 4y + 16z
 /// @note voxel_dda.slang reads this layout and regathers it as z-slices for the meshers
 TOAST_API void packOccupancyWords(const BrickOccupancy& occupancy, uint32_t* out);

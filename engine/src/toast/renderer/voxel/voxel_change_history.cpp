@@ -104,7 +104,7 @@ void VoxelChangeTracker::observe(
 ) {
 	std::vector<Seen> now;
 	now.reserve(volumes.size());
-	std::unordered_map<uint64_t, size_t> seen_index;
+	bool seen_indexed = false;
 	std::ptrdiff_t seen_shift = 0;
 	if (deltas != nullptr) {
 		deltas->assign(volumes.size(), VolumeDelta {});
@@ -144,13 +144,18 @@ void VoxelChangeTracker::observe(
 			}
 		}
 		if (previous == m_seen.end()) {
-			if (seen_index.empty() && !m_seen.empty()) {
-				seen_index.reserve(m_seen.size());
+			if (!seen_indexed) {
+				seen_indexed = true;
+				m_seen_index.clear();
+				m_seen_index.reserve(m_seen.size());
 				for (size_t i = 0; i < m_seen.size(); ++i) {
-					seen_index.try_emplace(m_seen[i].node_rid, i);
+					m_seen_index.emplace_back(m_seen[i].node_rid, i);
 				}
+				// Ties keep the lowest index first, as the first insert won in the map this replaced
+				std::ranges::sort(m_seen_index);
 			}
-			if (const auto found = seen_index.find(tracked.node_rid); found != seen_index.end()) {
+			const auto found = std::ranges::lower_bound(m_seen_index, tracked.node_rid, {}, &std::pair<uint64_t, size_t>::first);
+			if (found != m_seen_index.end() && found->first == tracked.node_rid) {
 				previous = m_seen.begin() + static_cast<std::ptrdiff_t>(found->second);
 				seen_shift = static_cast<std::ptrdiff_t>(found->second) - static_cast<std::ptrdiff_t>(index);
 			}

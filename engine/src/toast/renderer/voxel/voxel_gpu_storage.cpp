@@ -7,6 +7,7 @@
 #include "toast/renderer/vulkan_renderer.hpp"
 
 #include <deque>
+#include <numeric>
 #include <toast/voxel/voxel_constants.hpp>
 
 namespace renderer {
@@ -22,8 +23,8 @@ constexpr std::array<std::string_view, VoxelGpuStorage::k_section_count> k_secti
 /// Storage buffers cannot be empty
 constexpr vk::DeviceSize k_min_section_bytes = sizeof(uint32_t);
 
-/// Spare room of half the packed size so blasts patch in place instead of uploading everything again
-constexpr uint32_t k_slot_headroom_divisor = 2;
+/// Spare room of a quarter of the packed size so blasts patch in place instead of uploading everything again
+constexpr uint32_t k_slot_headroom_divisor = 4;
 constexpr uint32_t k_min_slot_headroom = 512;
 
 /// Spare bytes past the packed grids coarse palettes and records for volumes that spawn later
@@ -338,75 +339,97 @@ auto VoxelGpuStorage::size(Section section) const -> vk::DeviceSize {
 	return m_sections->sizes[static_cast<size_t>(section)];
 }
 
-VoxelSceneUpload::VoxelSceneUpload(std::shared_ptr<VoxelGpuStorage> storage, std::shared_ptr<const VoxelPackedScene> packed)
+auto stageVoxelScene(const VulkanCore& core, const voxel::BrickPool& pool, const voxel::gpu::PackedScene& scene)
+    -> VoxelSceneStaging {
+	ZoneScoped;
+	VoxelSceneStaging out;
+	out.slots = voxel::gpu::packedPoolSlots(pool);
+	out.bytes = {
+	  vk::DeviceSize {out.slots} * voxel::gpu::k_material_words_per_brick * sizeof(uint32_t),
+	  vk::DeviceSize {out.slots} * voxel::gpu::k_occupancy_words_per_brick * sizeof(uint32_t),
+	  scene.grids.size() * sizeof(uint32_t),
+	  scene.coarse.size() * sizeof(uint32_t),
+	  scene.palettes.size() * sizeof(uint32_t),
+	  scene.records.size() * sizeof(voxel::gpu::VolumeRecord),
+	};
+	// The pool sections are packed in place, the rest are copied
+	const std::array<const void*, VoxelGpuStorage::k_section_count> sources {
+	  nullptr, nullptr, scene.grids.data(), scene.coarse.data(), scene.palettes.data(), scene.records.data()
+	};
+
+	vk::DeviceSize total = 0;
+	for (size_t i = 0; i < out.bytes.size(); ++i) {
+		out.offsets[i] = total;
+		total += out.bytes[i];
+	}
+	if (total == 0) {
+		out.ok = true;
+		return out;
+	}
+
+	try {
+		out.buffer = createStagingBuffer(core, total);
+	} catch (const std::exception& e) {
+		TOAST_ERROR("Render", "Voxel scene upload failed to allocate: {}", e.what());
+		return out;
+	}
+	auto* mapped = static_cast<uint8_t*>(out.buffer.getAllocation().getInfo().pMappedData);
+	if (mapped == nullptr) {
+		TOAST_ERROR("Render", "Voxel staging buffer is not mapped; the voxel scene is not uploaded");
+		return out;
+	}
+
+	voxel::gpu::packPoolInto(
+	    pool, out.slots, reinterpret_cast<uint32_t*>(mapped + out.offsets[0]), reinterpret_cast<uint32_t*>(mapped + out.offsets[1])
+	);
+	for (size_t i = 2; i < sources.size(); ++i) {
+		if (out.bytes[i] > 0) {
+			std::memcpy(mapped + out.offsets[i], sources[i], out.bytes[i]);
+		}
+	}
+	out.ok = true;
+	return out;
+}
+
+VoxelSceneUpload::VoxelSceneUpload(std::shared_ptr<VoxelGpuStorage> storage, VoxelSceneStaging staging)
     : m_storage(std::move(storage)),
-      m_packed(std::move(packed)) { }
+      m_staging(std::move(staging)) {
+	host_bytes = m_staging.ok ? std::accumulate(m_staging.bytes.begin(), m_staging.bytes.end(), vk::DeviceSize {0}) : 0;
+}
 
 void VoxelSceneUpload::build(const VulkanCore& core) {
 	ZoneScoped;
 	m_storage->markUploading();
-
-	const voxel::gpu::PackedPool& pool = m_packed->pool;
-	const voxel::gpu::PackedScene& scene = m_packed->scene;
-	const std::array<std::pair<const void*, vk::DeviceSize>, VoxelGpuStorage::k_section_count> sources {
-	  {
-	   {pool.materials.data(), pool.materials.size() * sizeof(uint32_t)},
-	   {pool.occupancy.data(), pool.occupancy.size() * sizeof(uint32_t)},
-	   {scene.grids.data(), scene.grids.size() * sizeof(uint32_t)},
-	   {scene.coarse.data(), scene.coarse.size() * sizeof(uint32_t)},
-	   {scene.palettes.data(), scene.palettes.size() * sizeof(uint32_t)},
-	   {scene.records.data(), scene.records.size() * sizeof(voxel::gpu::VolumeRecord)},
-	   }
-	};
+	if (!m_staging.ok) {
+		m_storage->markFailed(IVulkanResource::UploadState::failed_gpu);
+		return;
+	}
 
 	VoxelGpuSections& sections = *m_storage->m_sections;
+	const std::array<vk::DeviceSize, VoxelGpuStorage::k_section_count>& bytes = m_staging.bytes;
 
 	// Spare room so later carves and spawns patch in place
-	const auto slots = static_cast<uint32_t>(pool.materials.size() / voxel::gpu::k_material_words_per_brick);
+	const uint32_t slots = m_staging.slots;
 	sections.slot_capacity = slots + std::max(slots / k_slot_headroom_divisor, k_min_slot_headroom);
 	const std::array<vk::DeviceSize, VoxelGpuStorage::k_section_count> capacities {
 	  vk::DeviceSize {sections.slot_capacity} * voxel::gpu::k_material_words_per_brick * sizeof(uint32_t),
 	  vk::DeviceSize {sections.slot_capacity} * voxel::gpu::k_occupancy_words_per_brick * sizeof(uint32_t),
-	  sources[2].second + std::max(sources[2].second / k_slot_headroom_divisor, k_min_append_headroom[0]),
-	  sources[3].second + std::max(sources[3].second / k_slot_headroom_divisor, k_min_append_headroom[1]),
-	  sources[4].second + std::max(sources[4].second / k_slot_headroom_divisor, k_min_append_headroom[2]),
-	  sources[5].second + std::max(sources[5].second / k_slot_headroom_divisor, k_min_append_headroom[3]),
+	  bytes[2] + std::max(bytes[2] / k_slot_headroom_divisor, k_min_append_headroom[0]),
+	  bytes[3] + std::max(bytes[3] / k_slot_headroom_divisor, k_min_append_headroom[1]),
+	  bytes[4] + std::max(bytes[4] / k_slot_headroom_divisor, k_min_append_headroom[2]),
+	  bytes[5] + std::max(bytes[5] / k_slot_headroom_divisor, k_min_append_headroom[3]),
 	};
 
 	try {
-		vk::DeviceSize total = 0;
-		for (size_t i = 0; i < sources.size(); ++i) {
-			m_offsets[i] = total;
-			m_bytes[i] = sources[i].second;
-			total += sources[i].second;
+		for (size_t i = 0; i < capacities.size(); ++i) {
 			sections.sizes[i] = std::max(capacities[i], k_min_section_bytes);
 			sections.buffers[i].emplace(createSectionBuffer(core, sections.sizes[i], k_section_names[i]));
-		}
-
-		if (total > 0) {
-			m_staging = createStagingBuffer(core, total);
-			host_bytes = total;
-
-			auto* mapped = static_cast<uint8_t*>(m_staging.getAllocation().getInfo().pMappedData);
-			if (mapped == nullptr) {
-				TOAST_ERROR("Render", "Voxel staging buffer is not mapped; the voxel scene is not uploaded");
-				m_storage->markFailed(IVulkanResource::UploadState::failed_gpu);
-				return;
-			}
-			for (size_t i = 0; i < sources.size(); ++i) {
-				if (m_bytes[i] > 0) {
-					std::memcpy(mapped + m_offsets[i], sources[i].first, m_bytes[i]);
-				}
-			}
 		}
 	} catch (const std::exception& e) {
 		TOAST_ERROR("Render", "Voxel scene upload failed to allocate: {}", e.what());
 		m_storage->markFailed(IVulkanResource::UploadState::failed_gpu);
 		return;
 	}
-
-	// Frees the packed scene unless a debug mirror still holds it
-	m_packed.reset();
 }
 
 namespace {
@@ -444,10 +467,10 @@ void VoxelSceneUpload::record(vk::CommandBuffer cmd) {
 
 	const VoxelGpuSections& sections = *m_storage->m_sections;
 	for (size_t i = 0; i < VoxelGpuStorage::k_section_count; ++i) {
-		if (m_bytes[i] == 0 || !sections.buffers[i].has_value()) {
+		if (m_staging.bytes[i] == 0 || !sections.buffers[i].has_value()) {
 			continue;
 		}
-		cmd.copyBuffer(*m_staging, **sections.buffers[i], vk::BufferCopy(m_offsets[i], 0, m_bytes[i]));
+		cmd.copyBuffer(*m_staging.buffer, **sections.buffers[i], vk::BufferCopy(m_staging.offsets[i], 0, m_staging.bytes[i]));
 	}
 
 	sync::BarrierBatch barriers;

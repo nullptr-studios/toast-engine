@@ -237,6 +237,30 @@ void Simulator::resetWind() {
 	instance->m_level_wind.reset();
 }
 
+void Simulator::clearUnownedBodies() {
+	if (instance != nullptr) {
+		if (not onSimulatorThread()) {
+			request([] { clearUnownedBodies(); });
+			return;
+		}
+		// Node unregistrations queued by the scene teardown go first so their bodies are already gone
+		runPendingRequests();
+		if (not instance->mainThreadMutationAllowed()) {
+			return;
+		}
+		if (not instance->m_fragments.empty() || not instance->m_split_shapes.empty()) {
+			TOAST_INFO(
+			    "Physics",
+			    "Clearing {} fragments and {} static splits for a scene change",
+			    instance->m_fragments.size(),
+			    instance->m_split_shapes.size()
+			);
+		}
+		instance->destroyAllFragments();
+	}
+	clearDebris();
+}
+
 Simulator::~Simulator() {
 	TOAST_INFO("Physics", "Simulator destroyed");
 	published_query_snapshot.store(nullptr, std::memory_order_release);
@@ -1312,8 +1336,48 @@ void Simulator::destroyFragmentsOf(BodyID origin) {
 		destroyFragmentRecord(body);
 	}
 
+	// Static splits are not fragment records, and once the source is gone nothing draws them but they still collide
+	std::vector<BodyID> doomed_splits;
+	for (const ShapeID split : m_split_shapes) {
+		const Shape* shape = tryGetShape(split);
+		const VoxelShapeData* data = shape != nullptr ? tryGetVoxelData(shape->voxel.data) : nullptr;
+		if (data != nullptr && data->fragment_origin == origin) {
+			doomed_splits.push_back(shape->owner);
+		}
+	}
+	for (const BodyID body : doomed_splits) {
+		destroyBody(body);
+	}
+	std::erase_if(m_split_shapes, [this](ShapeID shape) { return not valid(shape); });
+
 	std::erase_if(m_pending_fragments, [this](const PendingFragments& pending) { return not valid(pending.shape); });
 	rebuildFragmentIndex();
+}
+
+void Simulator::destroyAllFragments() {
+	ZoneScopedN("physics::DestroyAllFragments");
+
+	std::vector<BodyID> doomed;
+	doomed.reserve(m_fragments.size() + m_split_shapes.size());
+	for (const FragmentRecord& record : m_fragments) {
+		doomed.push_back(record.body);
+	}
+	for (const ShapeID split : m_split_shapes) {
+		if (const Shape* shape = tryGetShape(split); shape != nullptr) {
+			doomed.push_back(shape->owner);
+		}
+	}
+	for (const BodyID body : doomed) {
+		if (valid(body)) {
+			destroyBody(body);
+		}
+	}
+
+	m_fragments.clear();
+	m_fragment_index.clear();
+	m_split_shapes.clear();
+	m_pending_fragments.clear();
+	m_doomed_fragments.clear();
 }
 
 void Simulator::destroyFragmentRecord(BodyID id) {

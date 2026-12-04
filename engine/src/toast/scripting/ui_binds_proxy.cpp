@@ -5,6 +5,8 @@
 #include <RmlUi/Core/Variant.h>
 #include <lua.hpp>
 #include <luabridge3/LuaBridge/LuaBridge.h>
+#include <toast/ui/nodes/panel.hpp>
+#include <toast/ui/nodes/panel_3d.hpp>
 #include <toast/ui/ui_binds.hpp>
 #include <toast/world/node.hpp>
 
@@ -48,7 +50,9 @@ auto luaRefToVariant(lua_State* l, const luabridge::LuaRef& v) -> Rml::Variant {
 	return {};
 }
 
-auto bindToLuaRef(lua_State* l, ui::UIBinds& binds, std::string_view name) -> luabridge::LuaRef {
+/// Binds is ui::UIBinds or, before the document loads, the panel's ui::UIBindStore
+template<typename Binds>
+auto bindToLuaRef(lua_State* l, Binds& binds, std::string_view name) -> luabridge::LuaRef {
 	const ui::BindValue* tree = binds.getValue(name);
 	if (tree == nullptr) {
 		return {l};
@@ -62,7 +66,8 @@ auto bindToLuaRef(lua_State* l, ui::UIBinds& binds, std::string_view name) -> lu
 	return ref;
 }
 
-auto assignBind(lua_State* l, ui::UIBinds& binds, const std::string& name, const luabridge::LuaRef& value) -> std::string {
+template<typename Binds>
+auto assignBind(lua_State* l, Binds& binds, const std::string& name, const luabridge::LuaRef& value) -> std::string {
 	const ui::BindValue* current = binds.getValue(name);
 	const bool wants_array = current != nullptr && current->isArray();
 	const bool wants_object = current != nullptr && current->isObject();
@@ -90,7 +95,8 @@ auto assignBind(lua_State* l, ui::UIBinds& binds, const std::string& name, const
 	if (wants_object && !converted->isObject()) {
 		return "expects an object (a table with string keys)";
 	}
-	if (!wants_array && !wants_object) {
+	// Unknown before the document loads; reconcile keeps the table only if the document binds it as one
+	if (current != nullptr && current->isScalar()) {
 		return "is a plain value in the document, it cannot hold a table (use data-for or {{name.field}} to make it one)";
 	}
 	binds.setValue(name, std::move(*converted));
@@ -99,6 +105,17 @@ auto assignBind(lua_State* l, ui::UIBinds& binds, const std::string& name, const
 
 auto resolveBinds(const toast::Node* node) -> ui::UIBinds* {
 	return node != nullptr ? ui::UIBinds::forNode(node) : nullptr;
+}
+
+/// Store of a panel whose document has not loaded yet; panels load on begin, after scripts ran init
+auto pendingStore(const toast::Node* node) -> ui::UIBindStore* {
+	if (const auto* panel = dynamic_cast<const toast::Panel*>(node)) {
+		return panel->rmlDocument() == nullptr ? &panel->bindStore() : nullptr;
+	}
+	if (const auto* panel = dynamic_cast<const toast::Panel3D*>(node)) {
+		return panel->rmlDocument() == nullptr ? &panel->bindStore() : nullptr;
+	}
+	return nullptr;
 }
 
 }
@@ -120,7 +137,11 @@ auto uiBindsProxyIndex(UIBindsProxy& proxy, const luabridge::LuaRef& key, lua_St
 
 	const std::string name = key.tostring();
 	ui::UIBinds* binds = resolveBinds(proxy.box().operator->());
-	if (binds == nullptr || !binds->has(name)) {
+	if (binds == nullptr) {
+		ui::UIBindStore* store = pendingStore(proxy.box().operator->());
+		return store != nullptr && store->has(name) ? bindToLuaRef(l, *store, name) : luabridge::LuaRef {l};
+	}
+	if (!binds->has(name)) {
 		return {l};
 	}
 	return bindToLuaRef(l, *binds, name);
@@ -140,7 +161,15 @@ auto uiBindsProxyNewindex(UIBindsProxy& proxy, const luabridge::LuaRef& key, con
 	const std::string name = key.tostring();
 	ui::UIBinds* binds = resolveBinds(proxy.box().operator->());
 	if (binds == nullptr) {
-		luaL_error(l, "ui_binds: panel has no data model");
+		ui::UIBindStore* store = pendingStore(proxy.box().operator->());
+		if (store == nullptr) {
+			luaL_error(l, "ui_binds: panel has no data model");
+			return {l};
+		}
+		// The document keeps the value when it loads, or drops it if it has no such bind
+		if (const std::string error = assignBind(l, *store, name, value); !error.empty()) {
+			luaL_error(l, "ui_binds: '%s' %s", name.c_str(), error.c_str());
+		}
 		return {l};
 	}
 	if (!binds->has(name)) {

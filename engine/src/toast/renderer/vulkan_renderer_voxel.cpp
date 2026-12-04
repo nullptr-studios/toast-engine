@@ -392,6 +392,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 
 	// A pack still uploading is left alone rather than replaced every frame
 	if (m_voxel_storage_pending == nullptr && (key != m_voxel_scene_key || keep_mirror != m_voxel_mirror_kept)) {
+		ZoneScopedN("Voxel proxies: repack");
 		std::vector<TrackedVolume> tracked;
 		tracked.reserve(gathered.size());
 		for (const Gathered& entry : gathered) {
@@ -520,10 +521,15 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 
 					TOAST_INFO("Render", "Voxel scene uploads every brick again: {}", reason);
 				}
-				auto packed = std::make_shared<VoxelPackedScene>(VoxelPackedScene {
-				  .pool = voxel::gpu::packPool(voxel::runtimeBrickPool()), .scene = voxel::gpu::packScene(scene_volumes)
-				});
-				const auto packed_slots = static_cast<uint32_t>(packed->pool.materials.size() / voxel::gpu::k_material_words_per_brick);
+				const voxel::BrickPool& brick_pool = voxel::runtimeBrickPool();
+				auto packed = std::make_shared<VoxelPackedScene>(VoxelPackedScene {.scene = voxel::gpu::packScene(scene_volumes)});
+				// Under the voxel lock so the bricks packed into staging match the scene packed above
+				VoxelSceneStaging staging = stageVoxelScene(*m_core, brick_pool, packed->scene);
+				const uint32_t packed_slots = staging.slots;
+				if (keep_mirror) {
+					// Only the debug mirror needs a CPU copy of every brick
+					packed->pool = voxel::gpu::packPool(brick_pool);
+				}
 #if defined(TOAST_DEV_TOOLS)
 				debug.pack_ms = elapsed_ms();
 #endif
@@ -560,7 +566,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				storage->setDebugInfo(std::move(debug));
 #endif
 				storage->setChangeHistory(m_voxel_change_tracker.packed(storage->generation()));
-				queueResourceUpload(std::make_unique<VoxelSceneUpload>(storage, std::move(packed)));
+				queueResourceUpload(std::make_unique<VoxelSceneUpload>(storage, std::move(staging)));
 				m_voxel_storage_pending = std::move(storage);
 			}
 		}

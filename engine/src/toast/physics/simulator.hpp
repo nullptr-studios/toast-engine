@@ -398,6 +398,10 @@ public:
 	static auto wind() -> glm::vec3;
 	static void resetWind();
 
+	/// Destroys every body no node owns (fragments, static splits, queued pieces) and the GPU debris, for a scene change
+	/// @note Runs as a request when called off the simulator thread
+	static void clearUnownedBodies();
+
 private:
 	enum class SimulationPhase : uint8_t {
 		idle,
@@ -799,6 +803,7 @@ private:
 	void retireVoxelBody(BodyID id);
 	auto debrisIfSmall(ShapeID shape) -> bool;
 	void destroyFragmentsOf(BodyID origin);
+	void destroyAllFragments();
 
 	[[nodiscard]]
 	auto voxelNodeFor(ShapeID shape) -> toast::VoxelNode*;

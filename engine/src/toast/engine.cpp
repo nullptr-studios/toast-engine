@@ -1124,6 +1124,7 @@ auto Engine::openWorkspace(UID uid) -> std::pair<UID, std::string> {
 		return {};
 	}
 
+	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
 	auto [it, _] = m->owners.emplace(uid, std::make_unique<Workspace>(uid));
 
 	auto* ws = static_cast<Workspace*>(it->second.get());
@@ -1146,6 +1147,7 @@ auto Engine::openWorkspace(UID uid, std::string_view source_uri) -> std::pair<UI
 		return {};
 	}
 
+	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
 	auto [it, _] = m->owners.emplace(uid, std::make_unique<Workspace>(uid, source_uri));
 
 	auto* ws = static_cast<Workspace*>(it->second.get());
@@ -1180,6 +1182,7 @@ auto Engine::playWorkspace(UID source_handle) -> std::pair<UID, std::string> {
 
 	UID handle;
 	handle.generate();
+	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
 	auto [it, _] = m->owners.emplace(handle, std::make_unique<PlayWorkspace>(handle, prefab));
 
 	auto* play = static_cast<PlayWorkspace*>(it->second.get());
@@ -1199,6 +1202,7 @@ auto Engine::playWorkspace(UID source_handle) -> std::pair<UID, std::string> {
 void Engine::destroyWorkspace(UID handle) {
 	std::scoped_lock lock(m->owners_mutex);
 	m->owners.erase(handle);
+	physics::Simulator::clearUnownedBodies();    // stop, close and reload all end a scene
 	if (m->active_workspace.data() == handle.data()) {
 		m->active_workspace = UID {0};
 	}
