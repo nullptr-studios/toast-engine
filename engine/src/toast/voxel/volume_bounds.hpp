@@ -21,17 +21,15 @@ inline auto localExtent(glm::uvec3 brick_dims) noexcept -> glm::vec3 {
 /// @returns centre in xyz and radius in w
 [[nodiscard]]
 inline auto worldBoundingSphere(const glm::mat4& model, glm::uvec3 brick_dims) -> glm::vec4 {
-	const glm::vec3 extent = localExtent(brick_dims);
-	const glm::vec3 centre = glm::vec3(model * glm::vec4(extent * 0.5f, 1.0f));
+	const glm::vec3 half = localExtent(brick_dims) * 0.5f;
+	const glm::vec3 centre = glm::vec3(model * glm::vec4(half, 1.0f));
 
-	float radius_squared = 0.0f;
-	for (int corner = 0; corner < 8; ++corner) {
-		const glm::vec3 local(
-		    (corner & 1) != 0 ? extent.x : 0.0f, (corner & 2) != 0 ? extent.y : 0.0f, (corner & 4) != 0 ? extent.z : 0.0f
-		);
-		const glm::vec3 offset = glm::vec3(model * glm::vec4(local, 1.0f)) - centre;
-		radius_squared = std::max(radius_squared, glm::dot(offset, offset));
-	}
+	// Affine models put the corners at centre +-x +-y +-z, and opposite corners are as far, so four sign pairs cover eight
+	const glm::vec3 x = glm::vec3(model[0]) * half.x;
+	const glm::vec3 y = glm::vec3(model[1]) * half.y;
+	const glm::vec3 z = glm::vec3(model[2]) * half.z;
+	const auto squared = [](glm::vec3 v) { return glm::dot(v, v); };
+	const float radius_squared = std::max({squared(x + y + z), squared(x + y - z), squared(x - y + z), squared(x - y - z)});
 	return {centre, std::sqrt(radius_squared)};
 }
 

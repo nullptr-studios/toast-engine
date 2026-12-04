@@ -8,6 +8,7 @@
 #include "toast/renderer/core/descriptor_cache.hpp"
 #include "toast/renderer/core/gpu_sync.hpp"
 #include "toast/renderer/core/gpu_timer.hpp"
+#include "toast/renderer/core/prepare_job.hpp"
 #include "toast/renderer/core/vulkan_core.hpp"
 #include "toast/renderer/debug/debug_draw.hpp"
 #include "toast/renderer/gpu_types.hpp"
@@ -1489,7 +1490,9 @@ private:
 
 	void publishCompletedFrames();
 
-	void updateVoxelTraceScene();
+	void updateVoxelTraceScene(uint32_t frame_index);
+	/// The trace job's second half: decides m_trace_bricks and prepares the brick BLAS builds it records
+	void prepareVoxelBlas(uint32_t frame_index);
 	void recordAccelerationStructureBuilds(FrameContext& frame);
 
 	void createPresentResources();
@@ -1910,6 +1913,29 @@ private:
 
 	std::vector<VoxelSceneKey> m_voxel_scene_key;
 
+	/// One volume buildVoxelProxies found this tick
+	struct VoxelGathered {
+		uint64_t id;
+		const voxel::Volume* volume;
+		const voxel::Palette* palette;
+		glm::mat4 model;
+#if defined(TOAST_DEV_TOOLS)
+		/// Node name and the suffix are only joined when a pack needs the debug rows
+		std::string_view debug_name;
+		std::string_view debug_suffix;
+		uint32_t fragment_slot = ~0u;
+#endif
+		bool data_only = false;
+		const toast::VoxelNode* node = nullptr;
+		uint64_t outline_id = 0;
+		bool piece_outlined = false;
+		bool outline_only = false;
+	};
+
+	/// Tick thread scratch that keeps its capacity, thousands of debris fragments made these regrow every tick
+	std::vector<VoxelGathered> m_voxel_gathered;
+	std::vector<VoxelSceneKey> m_voxel_gathered_key;
+
 	VoxelChangeTracker m_voxel_change_tracker;
 
 	/// Describes the newest storage whether published or pending so a patch starts from it
@@ -1954,7 +1980,9 @@ private:
 
 	/// Toggling re-packs to add or drop the mirror
 	bool m_voxel_mirror_kept = false;
+#if defined(TOAST_DEV_TOOLS)
 	uint64_t m_voxel_upload_sequence = 0;
+#endif
 
 	std::mutex m_light_proxy_mutex;
 	std::vector<toast::Light*> m_light_proxy_nodes;
@@ -2046,6 +2074,10 @@ private:
 	/// Render thread scratch
 	std::vector<VoxelTraceScene::Volume> m_trace_volumes;
 	std::vector<uint32_t> m_trace_records;
+	/// Set by the trace job, read by the AS builds so both agree on whether brick BLASes are traced this frame
+	bool m_trace_bricks = false;
+	/// updateVoxelTraceScene runs here from the pass updates to the AS builds; declared after what it writes so it joins first
+	PrepareJob m_trace_job;
 
 	std::unique_ptr<SkinnedBlasPool> m_skinned_blas_pool;
 

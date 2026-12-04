@@ -30,6 +30,7 @@ struct VoxelPackedScene {
 };
 
 /// Immutable once the storage is published
+#if defined(TOAST_DEV_TOOLS)
 struct VoxelStorageDebugInfo {
 	struct BrickCensus {
 		uint32_t uniform = 0;
@@ -52,6 +53,7 @@ struct VoxelStorageDebugInfo {
 	/// Only kept while a voxel debug view is active
 	std::shared_ptr<const VoxelPackedScene> mirror;
 };
+#endif
 
 class VoxelGpuSections;
 
@@ -130,6 +132,7 @@ public:
 		return index < m_node_rids.size() ? m_node_rids[index] : 0;
 	}
 
+#if defined(TOAST_DEV_TOOLS)
 	/// @note Main thread only and before the upload is queued
 	void setDebugInfo(VoxelStorageDebugInfo info) { m_debug = std::move(info); }
 
@@ -137,6 +140,7 @@ public:
 	auto debugInfo() const -> const VoxelStorageDebugInfo& {
 		return m_debug;
 	}
+#endif
 
 	/// @note Main thread only and before the upload is queued
 	void setChangeHistory(VoxelChangeHistory history) { m_history = std::move(history); }
@@ -177,7 +181,9 @@ private:
 
 	uint64_t m_generation = 0;
 
+#if defined(TOAST_DEV_TOOLS)
 	VoxelStorageDebugInfo m_debug;
+#endif
 
 	VoxelChangeHistory m_history;
 

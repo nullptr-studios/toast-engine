@@ -878,37 +878,13 @@ void VoxelPass::writeAmbientGrid(uint32_t frame_index, std::span<const glm::vec4
 	grid_allocation.flush(0, sizeof(uint32_t) * (k_ambient_grid_header + (2 * k_ambient_grid_buckets) + cursor));
 }
 
-auto VoxelPass::prepare(uint32_t frame_index) -> bool {
+auto VoxelPass::prepareInstances(uint32_t frame_index, bool glass_ready) -> bool {
 	ZoneScoped;
-	m_draws.clear();
-	m_cells_active = false;
-	m_occlusion_active = false;
-	++m_frame_count;
-	m_total_cells = 0;
-	m_near_voxels = 0.0f;
-	m_mesh_shading = false;
-	m_glass_count = 0;
-	m_shadow_instance_count = 0;
-	m_marched_lights = false;
-	m_ambient_rays = false;
-	m_gi_gather = false;
-	m_gi_clipmap = false;
-	m_denoise_active = false;
-	m_spatial_active = false;
-	m_scene_glass = false;
-
-	if (frame_index >= m_storage_sets.size() || frame_index >= m_instance_buffers.size() || !m_scene_sets.get(frame_index) ||
-	    !m_lighting_pipeline.isReady()) {
-		return false;
-	}
-
+	clearInstances();
 	const auto* frame = VulkanRenderer::instance->renderingFrame();
-	if (frame == nullptr || frame->voxel_instances.empty() || !frame->voxel_storage || !frame->voxel_storage->isReady()) {
+	if (frame_index >= m_instance_buffers.size() || frame == nullptr || frame->voxel_instances.empty() || !frame->voxel_storage ||
+	    !frame->voxel_storage->isReady()) {
 		return false;
-	}
-
-	if (m_bound_storage.update(frame_index, frame->voxel_storage)) {
-		bindStorage(frame_index, frame->voxel_storage);
 	}
 
 	const auto& allocation = m_instance_buffers[frame_index].getAllocation();
@@ -962,35 +938,12 @@ auto VoxelPass::prepare(uint32_t frame_index) -> bool {
 		    }
 		);
 	}
+	m_cells_fit = cells_fit;
 	if (m_draws.empty()) {
 		return false;
 	}
 
-	writeFreshRegions(frame_index, *frame->voxel_storage);
-
-	m_marched_lights = std::ranges::any_of(frame->lights, [](const GpuLight& light) { return light.shape.w > 0.5f; });
-	const uint32_t suns = std::min(frame->frame_data.directional_light_count_pad.x, k_max_directional_lights);
-	for (uint32_t i = 0; i < suns; ++i) {
-		m_marched_lights = m_marched_lights || frame->frame_data.directional_lights[i].direction.w > 0.0f;
-	}
 	m_ambient_rays = VulkanRenderer::instance->voxelAmbientRays() && VulkanRenderer::instance->voxelAmbientReach() > 0.0f;
-
-	// Debug views and probe captures skip the denoiser
-	const bool capture = frame->probe_capture_index >= 0 || frame->irradiance_capture_index >= 0;
-	const GiSettings& gi = VulkanRenderer::instance->giSettings();
-	m_gi_clipmap = gi.enabled.load(std::memory_order_relaxed);
-	// The gather target is sized for the main view so captures take the one cone path
-	m_gi_gather = m_gi_clipmap && !capture && m_gi_gather_pipeline.isReady();
-	// Clipmap GI goes through it too since its rotating cones only settle over frames
-	m_denoise_active = (m_marched_lights || m_ambient_rays || m_gi_clipmap) && frame->render_mode == 0 && !capture &&
-	                   m_denoise_temporal_pipeline.isReady() && m_denoise_composite_pipeline.isReady() &&
-	                   (frame_index * 2) + 1 < m_denoise_sets.size() && m_denoise_history[1][1].isReady();
-	if (!m_denoise_active) {
-		m_denoise_valid = false;
-	}
-	// Without the denoiser sampled lights shade in the lighting scope
-	m_spatial_active = m_denoise_active && m_spatial_pipeline.isReady() &&
-	                   std::ranges::any_of(frame->lights, [](const GpuLight& light) { return light.shape.w > 1.5f; });
 
 	// Off screen volumes follow the drawn ones for shadow rays only
 	m_shadow_instance_count = static_cast<uint32_t>(m_draws.size());
@@ -1023,7 +976,94 @@ auto VoxelPass::prepare(uint32_t frame_index) -> bool {
 			);
 		}
 	}
-	prepareGlass(frame_index, *frame->voxel_storage, std::span<const VoxelInstanceGpu>(m_instance_scratch.data(), m_draws.size()));
+	prepareGlass(
+	    frame_index,
+	    *frame->voxel_storage,
+	    std::span<const VoxelInstanceGpu>(m_instance_scratch.data(), m_draws.size()),
+	    glass_ready
+	);
+	return true;
+}
+
+auto VoxelPass::glassReady() const -> bool {
+	return m_glass_pipelines[glass_variant_plain][0].isReady();
+}
+
+void VoxelPass::update(uint32_t frame_index, float dt) {
+	(void)dt;
+	if (!isEnabled() || VulkanRenderer::instance->renderingFrame() == nullptr) {
+		return;
+	}
+	m_instance_job.start([this, frame_index, glass_ready = glassReady()] {
+		m_job_instanced = prepareInstances(frame_index, glass_ready);
+	});
+}
+
+void VoxelPass::finishPrepare() {
+	m_instance_job.join();
+}
+
+void VoxelPass::clearInstances() {
+	m_draws.clear();
+	m_total_cells = 0;
+	m_glass_count = 0;
+	m_shadow_instance_count = 0;
+	m_ambient_rays = false;
+	m_scene_glass = false;
+	m_cells_fit = true;
+}
+
+auto VoxelPass::prepare(uint32_t frame_index) -> bool {
+	ZoneScoped;
+	// Started in update() so it is usually done or running on a worker
+	const bool instanced = m_instance_job.join() ? m_job_instanced : prepareInstances(frame_index, glassReady());
+	m_cells_active = false;
+	m_occlusion_active = false;
+	++m_frame_count;
+	m_near_voxels = 0.0f;
+	m_mesh_shading = false;
+	m_marched_lights = false;
+	m_gi_gather = false;
+	m_gi_clipmap = false;
+	m_denoise_active = false;
+	m_spatial_active = false;
+
+	if (!instanced || frame_index >= m_storage_sets.size() || !m_scene_sets.get(frame_index) || !m_lighting_pipeline.isReady()) {
+		clearInstances();
+		return false;
+	}
+
+	// A true prepareInstances means the snapshot has a ready storage
+	const auto* frame = VulkanRenderer::instance->renderingFrame();
+	if (m_bound_storage.update(frame_index, frame->voxel_storage)) {
+		bindStorage(frame_index, frame->voxel_storage);
+	}
+	// Here rather than in prepareInstances since it consumes the storage's changes, which an undrawn frame would lose
+	writeFreshRegions(frame_index, *frame->voxel_storage);
+	const bool cells_fit = m_cells_fit;
+
+	m_marched_lights = std::ranges::any_of(frame->lights, [](const GpuLight& light) { return light.shape.w > 0.5f; });
+	const uint32_t suns = std::min(frame->frame_data.directional_light_count_pad.x, k_max_directional_lights);
+	for (uint32_t i = 0; i < suns; ++i) {
+		m_marched_lights = m_marched_lights || frame->frame_data.directional_lights[i].direction.w > 0.0f;
+	}
+
+	// Debug views and probe captures skip the denoiser
+	const bool capture = frame->probe_capture_index >= 0 || frame->irradiance_capture_index >= 0;
+	const GiSettings& gi = VulkanRenderer::instance->giSettings();
+	m_gi_clipmap = gi.enabled.load(std::memory_order_relaxed);
+	// The gather target is sized for the main view so captures take the one cone path
+	m_gi_gather = m_gi_clipmap && !capture && m_gi_gather_pipeline.isReady();
+	// Clipmap GI goes through it too since its rotating cones only settle over frames
+	m_denoise_active = (m_marched_lights || m_ambient_rays || m_gi_clipmap) && frame->render_mode == 0 && !capture &&
+	                   m_denoise_temporal_pipeline.isReady() && m_denoise_composite_pipeline.isReady() &&
+	                   (frame_index * 2) + 1 < m_denoise_sets.size() && m_denoise_history[1][1].isReady();
+	if (!m_denoise_active) {
+		m_denoise_valid = false;
+	}
+	// Without the denoiser sampled lights shade in the lighting scope
+	m_spatial_active = m_denoise_active && m_spatial_pipeline.isReady() &&
+	                   std::ranges::any_of(frame->lights, [](const GpuLight& light) { return light.shape.w > 1.5f; });
 
 	// Before any scope of this frame binds the glass set
 	const std::array<vk::ImageView, 6> backdrop {
@@ -1575,10 +1615,12 @@ void VoxelPass::recordLighting(vk::CommandBuffer cmd, uint32_t frame_index, vk::
 	cmd.draw(3, 1, 0, 0);
 }
 
-void VoxelPass::prepareGlass(uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const VoxelInstanceGpu> instances) {
+void VoxelPass::prepareGlass(
+    uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const VoxelInstanceGpu> instances, bool glass_ready
+) {
 	ZoneScoped;
 	const auto* frame = VulkanRenderer::instance->renderingFrame();
-	if (!m_glass_pipelines[glass_variant_plain][0].isReady() || frame_index >= m_glass_buffers.size() || frame == nullptr) {
+	if (!glass_ready || frame_index >= m_glass_buffers.size() || frame == nullptr) {
 		m_glass_draws.clear();
 		m_glass_count = 0;
 		m_glass_key.reset();

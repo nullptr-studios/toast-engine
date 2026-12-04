@@ -1341,14 +1341,31 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 	sync::transition(cmd, map.state, sync::Usage::fragment_sampled);
 }
 
+auto ShadowPass::pipelinesReady() const -> bool {
+	return !m_pipeline_sets.empty() &&
+	       std::ranges::all_of(m_pipeline_sets, [](const PipelineSet& set) { return set.pipeline.isReady(); });
+}
+
+void ShadowPass::update(uint32_t frame_index, float dt) {
+	(void)dt;
+	// The gates recordPre checks, so the job it joins is this frame's
+	if (!isEnabled() || !pipelinesReady() || frame_index >= m_targets.size() ||
+	    VulkanRenderer::instance->renderingFrame() == nullptr) {
+		return;
+	}
+	++m_caster_frame;
+	m_voxel_job.start([this, frame_index] { m_job_voxel_count = prepareVoxels(frame_index); });
+}
+
+void ShadowPass::finishPrepare() {
+	m_voxel_job.join();
+}
+
 void ShadowPass::recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) {
 	ZoneScoped;
 	(void)image_index;
 
-	const bool pipelines_ready = !m_pipeline_sets.empty() && std::ranges::all_of(m_pipeline_sets, [](const PipelineSet& set) {
-		return set.pipeline.isReady();
-	});
-	if (!isEnabled() || !pipelines_ready || frame_index >= m_targets.size()) {
+	if (!isEnabled() || !pipelinesReady() || frame_index >= m_targets.size()) {
 		return;
 	}
 
@@ -1376,10 +1393,13 @@ void ShadowPass::recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t
 		}
 	}
 
-	// Advances even without voxels so meshes settle
-	++m_caster_frame;
+	// Advances even without voxels so meshes settle; update() already did when it started the voxel job
+	if (!m_voxel_job.active()) {
+		++m_caster_frame;
+	}
+	// Meshes and the voxel job write disjoint caster state
 	prepareMeshes(frame_index);
-	m_voxel_instance_count = prepareVoxels(frame_index);
+	m_voxel_instance_count = m_voxel_job.join() ? m_job_voxel_count : prepareVoxels(frame_index);
 	for (uint32_t index = 0; index < m_voxel_instance_count; ++index) {
 		m_stats.moving_volumes += m_caster_moving[index];
 	}

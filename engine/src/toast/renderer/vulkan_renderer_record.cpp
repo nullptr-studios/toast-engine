@@ -16,6 +16,7 @@
 #include "toast/renderer/passes/geometry/skinning_pass.hpp"
 #include "toast/renderer/passes/geometry/voxel_pass.hpp"
 #include "toast/renderer/passes/lighting/environment_pass.hpp"
+#include "toast/renderer/passes/lighting/gi_clipmap_pass.hpp"
 #include "toast/renderer/passes/lighting/reflection_probe_pass.hpp"
 #include "toast/renderer/passes/lighting/shadow_pass.hpp"
 #include "toast/renderer/passes/lighting/traced_specular_pass.hpp"
@@ -253,7 +254,7 @@ void VulkanRenderer::publishCompletedFrames() {
 	}
 }
 
-void VulkanRenderer::updateVoxelTraceScene() {
+void VulkanRenderer::updateVoxelTraceScene(uint32_t frame_index) {
 	ZoneScoped;
 	const auto* render_frame = renderingFrame();
 	if (m_voxel_trace_scene == nullptr || render_frame == nullptr) {
@@ -289,7 +290,27 @@ void VulkanRenderer::updateVoxelTraceScene() {
 		// The index is the TLAS custom index so a camera dependent order would rebuild the TLAS whenever the camera moves
 		std::ranges::sort(m_trace_volumes, {}, [](const VoxelTraceScene::Volume& volume) { return volume.instance.record_index; });
 	}
-	m_voxel_trace_scene->update(m_current_frame, m_trace_volumes, render_frame->frame_data.camera_position, voxelTraceCellSize());
+	m_voxel_trace_scene->update(frame_index, m_trace_volumes, render_frame->frame_data.camera_position, voxelTraceCellSize());
+}
+
+void VulkanRenderer::prepareVoxelBlas(uint32_t frame_index) {
+	m_trace_bricks = false;
+	const auto* render_frame = renderingFrame();
+	if (!m_core->isRayTracingSupported() || render_frame == nullptr || m_ray_tracing_scene == nullptr ||
+	    m_voxel_trace_scene == nullptr || m_voxel_blas_cache == nullptr) {
+		return;
+	}
+	const VoxelGpuStorage* storage = render_frame->voxel_storage.get();
+	m_trace_bricks =
+	    render_frame->frame_data.traced_shadow_params.y >= 0.5f && voxelTraceBricks() && storage != nullptr && storage->isReady();
+	if (!m_trace_bricks) {
+		return;
+	}
+	m_trace_records.clear();
+	for (const VoxelTraceScene::Volume& volume : m_trace_volumes) {
+		m_trace_records.push_back(volume.instance.record_index);
+	}
+	m_voxel_blas_cache->prepare(frame_index, *storage, m_trace_records, voxelBlasBudget());
 }
 
 void VulkanRenderer::recordAccelerationStructureBuilds(FrameContext& frame) {
@@ -381,15 +402,11 @@ void VulkanRenderer::recordAccelerationStructureBuilds(FrameContext& frame) {
 		}
 		const bool queries = render_frame->frame_data.traced_shadow_params.y >= 0.5f && m_voxel_trace_scene != nullptr;
 		const VoxelGpuStorage* storage = render_frame->voxel_storage.get();
-		const bool bricks =
-		    queries && m_voxel_blas_cache != nullptr && voxelTraceBricks() && storage != nullptr && storage->isReady();
+		// Prepared on the trace job, which decided it from the same snapshot
+		const bool bricks = m_trace_bricks;
 		if (bricks) {
 			const GpuScope scope(m_gpu_timer.get(), m_current_frame, *frame.command_buffer, "Voxel BLAS");
-			m_trace_records.clear();
-			for (const VoxelTraceScene::Volume& volume : m_trace_volumes) {
-				m_trace_records.push_back(volume.instance.record_index);
-			}
-			m_voxel_blas_cache->update(*frame.command_buffer, m_current_frame, *storage, m_trace_records, voxelBlasBudget());
+			m_voxel_blas_cache->record(*frame.command_buffer, m_current_frame);
 		}
 		const bool voxel_queries =
 		    queries &&
@@ -999,7 +1016,7 @@ auto VulkanRenderer::recordFrame(FrameContext& frame, uint32_t image_index) noex
 	}
 
 	frame.blas_scratch.clear();
-	updateVoxelTraceScene();
+	m_trace_job.join();
 	{
 		const GpuScope scope(m_gpu_timer.get(), m_current_frame, *frame.command_buffer, "Acceleration structures");
 		recordAccelerationStructureBuilds(frame);
@@ -1794,6 +1811,14 @@ auto VulkanRenderer::drawFrame(RenderFrame& frame_data) -> bool {
 	updateFrameResources(m_current_frame, frame_data);
 
 	m_rendering_frame = &frame_data;
+	// Reads only the snapshot and writes only the trace scene, which nothing touches before the AS builds
+	m_trace_job.start([this, frame_index = m_current_frame] {
+		updateVoxelTraceScene(frame_index);
+		prepareVoxelBlas(frame_index);
+	});
+	if (m_gi_clipmap_pass != nullptr) {
+		m_gi_clipmap_pass->beginPrepare(m_current_frame);
+	}
 	TOAST_PHASE(phases, "Draw: update passes");
 	ensureMaterialPasses(frame_data);
 
@@ -1831,6 +1856,16 @@ auto VulkanRenderer::drawFrame(RenderFrame& frame_data) -> bool {
 
 	TOAST_PHASE(phases, "Draw: record frame");
 	recordFrame(frame, image_index);
+	{
+		// A pass whose gates closed after update() never joined its job, and the snapshot it reads ends with this frame
+		std::lock_guard lock(m_pass_mutex);
+		for (auto& pass : m_render_passes) {
+			pass->finishPrepare();
+		}
+	}
+	if (m_gi_clipmap_pass != nullptr) {
+		m_gi_clipmap_pass->finishPrepare();
+	}
 #if defined(TOAST_DEV_TOOLS)
 	end_phase(m_perf_record_ns);
 #endif

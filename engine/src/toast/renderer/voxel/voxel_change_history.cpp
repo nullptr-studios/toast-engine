@@ -37,46 +37,51 @@ void mergePerVolume(std::vector<VoxelRegion>& regions) {
 void appendBrickRegions(
     std::vector<VoxelRegion>& out, uint64_t node_rid, const voxel::Volume& volume, std::span<const uint32_t> bricks
 ) {
-	struct Item {
-		uint64_t cell = 0;
-		glm::ivec3 brick {0};
+	struct Cell {
+		glm::ivec3 cell {0};
+		glm::ivec3 low {0};
+		glm::ivec3 high {0};
 	};
 
-	std::vector<Item> items(bricks.size());
-	int cell_size = k_cell_bricks;
+	const auto key = [](glm::ivec3 cell) {
+		return (static_cast<uint64_t>(cell.x) << 42) | (static_cast<uint64_t>(cell.y) << 21) | static_cast<uint64_t>(cell.z);
+	};
+	// Sorted by cell and folded so each entry is one cell with the box of its bricks
+	const auto fold = [&key](std::vector<Cell>& cells) {
+		std::ranges::sort(cells, {}, [&key](const Cell& entry) { return key(entry.cell); });
+		size_t folded = 0;
+		for (const Cell& entry : cells) {
+			if (folded > 0 && cells[folded - 1].cell == entry.cell) {
+				cells[folded - 1].low = glm::min(cells[folded - 1].low, entry.low);
+				cells[folded - 1].high = glm::max(cells[folded - 1].high, entry.high);
+			} else {
+				cells[folded++] = entry;
+			}
+		}
+		cells.resize(folded);
+	};
 
-	for (;;) {
-		for (size_t i = 0; i < bricks.size(); ++i) {
-			const glm::ivec3 brick = volume.brickAtIndex(bricks[i]);
-			const glm::ivec3 cell = brick / cell_size;
-			items[i] = {
-			  (static_cast<uint64_t>(cell.x) << 42) | (static_cast<uint64_t>(cell.y) << 21) | static_cast<uint64_t>(cell.z), brick
-			};
+	std::vector<Cell> cells(bricks.size());
+	for (size_t i = 0; i < bricks.size(); ++i) {
+		const glm::ivec3 brick = volume.brickAtIndex(bricks[i]);
+		cells[i] = {.cell = brick / k_cell_bricks, .low = brick, .high = brick};
+	}
+	fold(cells);
+	// Bricks are non negative so a cell twice the size holds whole cells of this one, and coarsening folds their boxes
+	// instead of sorting every brick again
+	while (cells.size() > k_max_regions_per_volume) {
+		for (Cell& entry : cells) {
+			entry.cell /= 2;
 		}
-		std::ranges::sort(items, {}, &Item::cell);
-
-		size_t cells = 0;
-		for (size_t i = 0; i < items.size(); ++i) {
-			cells += i == 0 || items[i].cell != items[i - 1].cell ? 1 : 0;
-		}
-		if (cells <= k_max_regions_per_volume) {
-			break;
-		}
-		cell_size *= 2;
+		fold(cells);
 	}
 
-	for (size_t first = 0; first < items.size();) {
-		glm::ivec3 low = items[first].brick;
-		glm::ivec3 high = low;
-		size_t last = first;
-		for (; last < items.size() && items[last].cell == items[first].cell; ++last) {
-			low = glm::min(low, items[last].brick);
-			high = glm::max(high, items[last].brick);
-		}
+	for (const Cell& entry : cells) {
 		out.push_back(
-		    {.node_rid = node_rid, .min = glm::vec3(low) * voxel::k_brick_size, .max = glm::vec3(high + 1) * voxel::k_brick_size}
+		    {.node_rid = node_rid,
+				 .min = glm::vec3(entry.low) * voxel::k_brick_size,
+				 .max = glm::vec3(entry.high + 1) * voxel::k_brick_size}
 		);
-		first = last;
 	}
 }
 
