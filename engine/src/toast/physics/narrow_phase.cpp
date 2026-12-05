@@ -4,8 +4,6 @@
 
 namespace physics {
 
-namespace {
-
 auto pairType(ShapeType a, ShapeType b) -> NarrowPhasePairType {
 	if (b < a) {
 		std::swap(a, b);
@@ -41,8 +39,6 @@ auto pairType(ShapeType a, ShapeType b) -> NarrowPhasePairType {
 	return NarrowPhasePairType::capsule_capsule;
 }
 
-}
-
 auto NarrowPhase::generateManifolds(CollisionWorldView world, std::span<const BroadPhasePair> candidates, bool time_pairs) const
     -> ManifoldQueue {
 	ZoneScopedN("physics::RecordManifoldQueue");
@@ -53,28 +49,56 @@ auto NarrowPhase::generateManifolds(CollisionWorldView world, std::span<const Br
 
 	std::vector<Manifold> pair_manifolds;
 	for (BroadPhasePair pair : candidates) {
-		const Shape* shape_a = world.shape(pair.a.shape);
-		const Shape* shape_b = world.shape(pair.b.shape);
-		std::optional<size_t> type;
-		if (shape_a && shape_b) {
-			type = static_cast<size_t>(pairType(shape_a->type, shape_b->type));
-			++queue.pair_candidates[*type];
-		}
-
-		pair_manifolds.clear();
-		if (time_pairs && type) {
-			const auto pair_start = std::chrono::steady_clock::now();
-			collide(world, pair, pair_manifolds);
-			queue.pair_time_ms[*type] +=
-			    std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - pair_start).count();
-		} else {
-			collide(world, pair, pair_manifolds);
-		}
-
-		accumulate(pair_manifolds, world, queue);
+		processPair(world, pair, time_pairs, pair_manifolds, queue);
 	}
 
 	return queue;
+}
+
+auto NarrowPhase::generateManifoldsShared(
+    CollisionWorldView world, std::span<const BroadPhasePair> candidates, bool time_pairs, std::atomic<size_t>& cursor,
+    size_t chunk
+) const -> ManifoldQueue {
+	ZoneScopedN("physics::RecordManifoldQueue");
+
+	ManifoldQueue queue;
+	std::vector<Manifold> pair_manifolds;
+	for (;;) {
+		const size_t begin = cursor.fetch_add(chunk, std::memory_order_relaxed);
+		if (begin >= candidates.size()) {
+			break;
+		}
+		const size_t end = std::min(begin + chunk, candidates.size());
+		for (size_t index = begin; index < end; ++index) {
+			processPair(world, candidates[index], time_pairs, pair_manifolds, queue);
+		}
+		queue.candidate_count += end - begin;
+	}
+	ZoneValue(static_cast<uint64_t>(queue.candidate_count));
+	return queue;
+}
+
+void NarrowPhase::processPair(
+    CollisionWorldView world, BroadPhasePair pair, bool time_pairs, std::vector<Manifold>& pair_manifolds, ManifoldQueue& queue
+) const {
+	const Shape* shape_a = world.shape(pair.a.shape);
+	const Shape* shape_b = world.shape(pair.b.shape);
+	std::optional<size_t> type;
+	if (shape_a && shape_b) {
+		type = static_cast<size_t>(pairType(shape_a->type, shape_b->type));
+		++queue.pair_candidates[*type];
+	}
+
+	pair_manifolds.clear();
+	if (time_pairs && type) {
+		const auto pair_start = std::chrono::steady_clock::now();
+		collide(world, pair, pair_manifolds);
+		queue.pair_time_ms[*type] += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - pair_start).count();
+	} else {
+		collide(world, pair, pair_manifolds);
+	}
+
+	accumulate(pair_manifolds, world, queue);
 }
 
 void NarrowPhase::accumulate(std::span<Manifold> manifolds, CollisionWorldView world, ManifoldQueue& queue) const {
@@ -164,9 +188,21 @@ void NarrowPhase::collide(CollisionWorldView world, BroadPhasePair pair, std::ve
 		}
 
 		switch (primitive_element.shape.type) {
-			case ShapeType::sphere: collideSphereVoxel(pair, primitive_element, voxel_element, *voxel_data, output); break;
-			case ShapeType::box: collideBoxVoxel(pair, primitive_element, voxel_element, *voxel_data, output); break;
-			case ShapeType::capsule: collideCapsuleVoxel(pair, primitive_element, voxel_element, *voxel_data, output); break;
+			case ShapeType::sphere: {
+				ZoneScopedN("physics::PairSphereVoxel");
+				collideSphereVoxel(pair, primitive_element, voxel_element, *voxel_data, output);
+				break;
+			}
+			case ShapeType::box: {
+				ZoneScopedN("physics::PairBoxVoxel");
+				collideBoxVoxel(pair, primitive_element, voxel_element, *voxel_data, output);
+				break;
+			}
+			case ShapeType::capsule: {
+				ZoneScopedN("physics::PairCapsuleVoxel");
+				collideCapsuleVoxel(pair, primitive_element, voxel_element, *voxel_data, output);
+				break;
+			}
 			case ShapeType::voxel: break;
 		}
 

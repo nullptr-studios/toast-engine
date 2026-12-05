@@ -274,6 +274,14 @@ public:
 	/// Logs what VK_EXT_device_fault knows about the loss, once per process
 	void reportDeviceLost(std::string_view where) const noexcept;
 
+	/// Stable "<kind> <name> <detail>" string for checkpoint(), null while checkpoints are off
+	[[nodiscard]]
+	static auto checkpointMarker(char kind, std::string_view name, std::string_view detail = {}) -> const char*;
+
+	/// VK_NV_device_diagnostic_checkpoints breadcrumb that reportDeviceLost prints per queue, no-op while off
+	/// @note On in Debug builds, elsewhere with TOAST_GPU_CHECKPOINTS=1
+	static void checkpoint(vk::CommandBuffer cmd, const char* marker) noexcept;
+
 	// TODO UI system should submit on the render thread
 	[[nodiscard]]
 	auto graphicsSubmitMutex() const noexcept -> std::mutex& {
@@ -339,6 +347,8 @@ private:
 	bool m_frame_boundary_supported = false;
 	bool m_memory_budget_supported = false;
 	bool m_device_fault_supported = false;
+	bool m_checkpoints_enabled = false;
+	bool m_diagnostics_config_enabled = false;
 	bool m_pageable_memory_supported = false;
 	bool m_unused_attachments_supported = false;
 

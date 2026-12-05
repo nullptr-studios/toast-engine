@@ -37,46 +37,51 @@ void mergePerVolume(std::vector<VoxelRegion>& regions) {
 void appendBrickRegions(
     std::vector<VoxelRegion>& out, uint64_t node_rid, const voxel::Volume& volume, std::span<const uint32_t> bricks
 ) {
-	struct Item {
-		uint64_t cell = 0;
-		glm::ivec3 brick {0};
+	struct Cell {
+		glm::ivec3 cell {0};
+		glm::ivec3 low {0};
+		glm::ivec3 high {0};
 	};
 
-	std::vector<Item> items(bricks.size());
-	int cell_size = k_cell_bricks;
+	const auto key = [](glm::ivec3 cell) {
+		return (static_cast<uint64_t>(cell.x) << 42) | (static_cast<uint64_t>(cell.y) << 21) | static_cast<uint64_t>(cell.z);
+	};
+	// Sorted by cell and folded so each entry is one cell with the box of its bricks
+	const auto fold = [&key](std::vector<Cell>& cells) {
+		std::ranges::sort(cells, {}, [&key](const Cell& entry) { return key(entry.cell); });
+		size_t folded = 0;
+		for (const Cell& entry : cells) {
+			if (folded > 0 && cells[folded - 1].cell == entry.cell) {
+				cells[folded - 1].low = glm::min(cells[folded - 1].low, entry.low);
+				cells[folded - 1].high = glm::max(cells[folded - 1].high, entry.high);
+			} else {
+				cells[folded++] = entry;
+			}
+		}
+		cells.resize(folded);
+	};
 
-	for (;;) {
-		for (size_t i = 0; i < bricks.size(); ++i) {
-			const glm::ivec3 brick = volume.brickAtIndex(bricks[i]);
-			const glm::ivec3 cell = brick / cell_size;
-			items[i] = {
-			  (static_cast<uint64_t>(cell.x) << 42) | (static_cast<uint64_t>(cell.y) << 21) | static_cast<uint64_t>(cell.z), brick
-			};
+	std::vector<Cell> cells(bricks.size());
+	for (size_t i = 0; i < bricks.size(); ++i) {
+		const glm::ivec3 brick = volume.brickAtIndex(bricks[i]);
+		cells[i] = {.cell = brick / k_cell_bricks, .low = brick, .high = brick};
+	}
+	fold(cells);
+	// Bricks are non negative so a cell twice the size holds whole cells of this one, and coarsening folds their boxes
+	// instead of sorting every brick again
+	while (cells.size() > k_max_regions_per_volume) {
+		for (Cell& entry : cells) {
+			entry.cell /= 2;
 		}
-		std::ranges::sort(items, {}, &Item::cell);
-
-		size_t cells = 0;
-		for (size_t i = 0; i < items.size(); ++i) {
-			cells += i == 0 || items[i].cell != items[i - 1].cell ? 1 : 0;
-		}
-		if (cells <= k_max_regions_per_volume) {
-			break;
-		}
-		cell_size *= 2;
+		fold(cells);
 	}
 
-	for (size_t first = 0; first < items.size();) {
-		glm::ivec3 low = items[first].brick;
-		glm::ivec3 high = low;
-		size_t last = first;
-		for (; last < items.size() && items[last].cell == items[first].cell; ++last) {
-			low = glm::min(low, items[last].brick);
-			high = glm::max(high, items[last].brick);
-		}
+	for (const Cell& entry : cells) {
 		out.push_back(
-		    {.node_rid = node_rid, .min = glm::vec3(low) * voxel::k_brick_size, .max = glm::vec3(high + 1) * voxel::k_brick_size}
+		    {.node_rid = node_rid,
+				 .min = glm::vec3(entry.low) * voxel::k_brick_size,
+				 .max = glm::vec3(entry.high + 1) * voxel::k_brick_size}
 		);
-		first = last;
 	}
 }
 
@@ -99,7 +104,7 @@ void VoxelChangeTracker::observe(
 ) {
 	std::vector<Seen> now;
 	now.reserve(volumes.size());
-	std::unordered_map<uint64_t, size_t> seen_index;
+	bool seen_indexed = false;
 	std::ptrdiff_t seen_shift = 0;
 	if (deltas != nullptr) {
 		deltas->assign(volumes.size(), VolumeDelta {});
@@ -139,13 +144,18 @@ void VoxelChangeTracker::observe(
 			}
 		}
 		if (previous == m_seen.end()) {
-			if (seen_index.empty() && !m_seen.empty()) {
-				seen_index.reserve(m_seen.size());
+			if (!seen_indexed) {
+				seen_indexed = true;
+				m_seen_index.clear();
+				m_seen_index.reserve(m_seen.size());
 				for (size_t i = 0; i < m_seen.size(); ++i) {
-					seen_index.try_emplace(m_seen[i].node_rid, i);
+					m_seen_index.emplace_back(m_seen[i].node_rid, i);
 				}
+				// Ties keep the lowest index first, as the first insert won in the map this replaced
+				std::ranges::sort(m_seen_index);
 			}
-			if (const auto found = seen_index.find(tracked.node_rid); found != seen_index.end()) {
+			const auto found = std::ranges::lower_bound(m_seen_index, tracked.node_rid, {}, &std::pair<uint64_t, size_t>::first);
+			if (found != m_seen_index.end() && found->first == tracked.node_rid) {
 				previous = m_seen.begin() + static_cast<std::ptrdiff_t>(found->second);
 				seen_shift = static_cast<std::ptrdiff_t>(found->second) - static_cast<std::ptrdiff_t>(index);
 			}
@@ -167,14 +177,20 @@ void VoxelChangeTracker::observe(
 					dims = glm::max(dims, *old_dims);
 				}
 				m_unpublished.push_back({.node_rid = tracked.node_rid, .min = glm::vec3(0.0f), .max = voxel::localExtent(dims)});
-			} else if (previous->palette != current.palette || previous->palette_revision != current.palette_revision) {
-				// No brick changed but every voxel may now light or tint differently, and the patcher repacks the record itself
-				m_unpublished.push_back(
-				    {.node_rid = tracked.node_rid, .min = glm::vec3(0.0f), .max = voxel::localExtent(volume.brickDims())}
-				);
-			} else if (dirty.has_value() && !dirty->empty()) {
-				appendBrickRegions(m_unpublished, tracked.node_rid, volume, *dirty);
-				delta.bricks.assign(dirty->begin(), dirty->end());
+			} else {
+				const bool palette_changed =
+				    previous->palette != current.palette || previous->palette_revision != current.palette_revision;
+				if (palette_changed) {
+					m_unpublished.push_back(
+					    {.node_rid = tracked.node_rid, .min = glm::vec3(0.0f), .max = voxel::localExtent(volume.brickDims())}
+					);
+				}
+				if (dirty.has_value() && !dirty->empty()) {
+					if (!palette_changed) {
+						appendBrickRegions(m_unpublished, tracked.node_rid, volume, *dirty);
+					}
+					delta.bricks.assign(dirty->begin(), dirty->end());
+				}
 			}
 		}
 		volume.discardDirty();

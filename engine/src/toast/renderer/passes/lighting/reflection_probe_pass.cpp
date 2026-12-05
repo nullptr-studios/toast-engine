@@ -890,6 +890,8 @@ auto ReflectionProbePass::loadProbe(uint32_t probe, std::string_view uri) -> boo
 		return false;
 	}
 
+	// Called from the tick thread, so the frame being recorded must finish before the cube it binds is replaced or written
+	const auto recording = VulkanRenderer::instance->pauseRecording();
 	if (m_probes[probe].cube.size() != header.face_size) {
 		VulkanRenderer::instance->waitGpuIdle();
 		m_probes[probe].cube.create(
@@ -924,6 +926,7 @@ void ReflectionProbePass::setProbeResolution(uint32_t probe, uint32_t face_size)
 		return;
 	}
 
+	const auto recording = VulkanRenderer::instance->pauseRecording();
 	VulkanRenderer::instance->waitGpuIdle();
 
 	m_probes[probe].cube.create(
@@ -941,6 +944,7 @@ auto ReflectionProbePass::getProbeResolution(uint32_t probe) const -> uint32_t {
 }
 
 void ReflectionProbePass::rebindProbeViews(uint32_t probe) {
+	m_view_generation.fetch_add(1, std::memory_order_release);
 	if (probe >= m_preview_sets.size() || !m_probes[probe].cube.isReady()) {
 		return;
 	}

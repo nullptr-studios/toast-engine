@@ -311,46 +311,50 @@ void solveFixed(const JointRow& row, Joint& joint, Body& a, Body& b) {
 auto measure(const Joint& joint, const Body& body_a, const Body& body_b) -> JointRow {
 	JointRow row;
 
-	const glm::quat frame_a = body_a.rotation * joint.frame_a.rotation;
-	const glm::quat frame_b = body_b.rotation * joint.frame_b.rotation;
 	const glm::vec3 anchor_a = body_a.position + (body_a.rotation * joint.frame_a.position);
 	const glm::vec3 anchor_b = body_b.position + (body_b.rotation * joint.frame_b.position);
 	row.r_a = anchor_a - body_a.worldCenterOfMass();
 	row.r_b = anchor_b - body_b.worldCenterOfMass();
 	row.error = anchor_b - anchor_a;
-	row.axes_a = glm::mat3_cast(frame_a);
-	row.axes_b = glm::mat3_cast(frame_b);
-
-	if (movable(body_a) || movable(body_b)) {
-		const glm::mat3 skew_a = skew(row.r_a);
-		const glm::mat3 skew_b = skew(row.r_b);
-		const glm::mat3 point_mass = (glm::mat3 {1.0f} * (inverseMass(body_a) + inverseMass(body_b))) -
-		                             (skew_a * inverseInertia(body_a) * skew_a) - (skew_b * inverseInertia(body_b) * skew_b);
-		const glm::mat3 inverse = glm::inverse(point_mass);
-		if (std::isfinite(inverse[0][0]) && std::isfinite(inverse[1][1]) && std::isfinite(inverse[2][2])) {
-			row.inverse_point_mass = inverse;
-		}
-	}
-
-	if (std::holds_alternative<SliderParams>(joint.descriptor.params) ||
-	    std::holds_alternative<FixedParams>(joint.descriptor.params) ||
-	    std::holds_alternative<LevitationParams>(joint.descriptor.params)) {
-		row.position = glm::dot(row.error, row.axes_a[0]);
-
-		glm::quat difference = frame_b * glm::conjugate(frame_a);
-		if (difference.w < 0.0f) {
-			difference = -difference;
-		}
-		row.angular_error = 2.0f * glm::vec3 {difference.x, difference.y, difference.z};
-
-		if (movable(body_a) || movable(body_b)) {
-			const glm::mat3 inverse = glm::inverse(inverseInertia(body_a) + inverseInertia(body_b));
-			if (std::isfinite(inverse[0][0]) && std::isfinite(inverse[1][1]) && std::isfinite(inverse[2][2])) {
-				row.inverse_angular_mass = inverse;
-			}
-		}
-	}
+	row.axes_a = glm::mat3_cast(body_a.rotation * joint.frame_a.rotation);
+	row.axes_b = glm::mat3_cast(body_b.rotation * joint.frame_b.rotation);
 	return row;
+}
+
+void measurePointMass(JointRow& row, const Body& body_a, const Body& body_b) {
+	if (not movable(body_a) && not movable(body_b)) {
+		return;
+	}
+	const glm::mat3 skew_a = skew(row.r_a);
+	const glm::mat3 skew_b = skew(row.r_b);
+	const glm::mat3 point_mass = (glm::mat3 {1.0f} * (inverseMass(body_a) + inverseMass(body_b))) -
+	                             (skew_a * inverseInertia(body_a) * skew_a) - (skew_b * inverseInertia(body_b) * skew_b);
+	const glm::mat3 inverse = glm::inverse(point_mass);
+	if (std::isfinite(inverse[0][0]) && std::isfinite(inverse[1][1]) && std::isfinite(inverse[2][2])) {
+		row.inverse_point_mass = inverse;
+	}
+}
+
+void measureAngularMass(JointRow& row, const Body& body_a, const Body& body_b) {
+	if (not movable(body_a) && not movable(body_b)) {
+		return;
+	}
+	const glm::mat3 inverse = glm::inverse(inverseInertia(body_a) + inverseInertia(body_b));
+	if (std::isfinite(inverse[0][0]) && std::isfinite(inverse[1][1]) && std::isfinite(inverse[2][2])) {
+		row.inverse_angular_mass = inverse;
+	}
+}
+
+auto angularError(const Joint& joint, const Body& body_a, const Body& body_b) -> glm::vec3 {
+	glm::quat difference = (body_b.rotation * joint.frame_b.rotation) * glm::conjugate(body_a.rotation * joint.frame_a.rotation);
+	if (difference.w < 0.0f) {
+		difference = -difference;
+	}
+	return 2.0f * glm::vec3 {difference.x, difference.y, difference.z};
+}
+
+auto axialPosition(const JointRow& row) -> float {
+	return glm::dot(row.error, row.axes_a[0]);
 }
 
 auto wrapToPi(float angle) -> float {
@@ -479,6 +483,13 @@ auto makeJoint(const JointDescriptor& descriptor, const Body& body_a, const Body
 auto prepareJoint(Joint& joint, const Body& body_a, const Body& body_b, float dt) -> JointRow {
 	JointRow row = measure(joint, body_a, body_b);
 	row.inverse_dt = 1.0f / dt;
+	const bool slides = std::holds_alternative<SliderParams>(joint.descriptor.params);
+	if (not slides) {
+		measurePointMass(row, body_a, body_b);
+	}
+	if (slides || std::holds_alternative<FixedParams>(joint.descriptor.params)) {
+		measureAngularMass(row, body_a, body_b);
+	}
 
 	if (const auto* hinge = std::get_if<HingeParams>(&joint.descriptor.params); hinge != nullptr) {
 		const float raw = rawHingeAngle(row);
@@ -491,6 +502,7 @@ auto prepareJoint(Joint& joint, const Body& body_a, const Body& body_b, float dt
 			row.bounce_upper = bounce(hinge->limit_upper - row.angle, -speed, hinge->limit_restitution, dt);
 		}
 	} else if (const auto* slider = std::get_if<SliderParams>(&joint.descriptor.params); slider != nullptr) {
+		row.position = axialPosition(row);
 		joint.slider_position = row.position;
 		const float speed = glm::dot(velocityAt(body_b, row.r_b) - velocityAt(body_a, row.r_a), row.axes_a[0]);
 		row.bounce_lower = bounce(row.position - slider->linear_limit_lower, speed, slider->limit_restitution, dt);
@@ -602,7 +614,8 @@ void correctJointPositions(Joint& joint, Body& body_a, Body& body_b) {
 	}
 
 	const auto close_ends = [&](float bias) {
-		const JointRow row = measure(joint, body_a, body_b);
+		JointRow row = measure(joint, body_a, body_b);
+		measurePointMass(row, body_a, body_b);
 		shiftLinear(
 		    body_a, body_b, row.r_a, row.r_b, row.inverse_point_mass * (clampLength(row.error, k_max_position_correction) * -bias)
 		);
@@ -631,11 +644,13 @@ void correctJointPositions(Joint& joint, Body& body_a, Body& body_b) {
 			}
 		}
 	} else if (const auto* slider = std::get_if<SliderParams>(&joint.descriptor.params); slider != nullptr) {
-		const JointRow before = measure(joint, body_a, body_b);
+		JointRow before;
+		measureAngularMass(before, body_a, body_b);
 		shiftAngular(
 		    body_a,
 		    body_b,
-		    before.inverse_angular_mass * (clampLength(before.angular_error, k_max_position_correction) * -slider->bias)
+		    before.inverse_angular_mass *
+		        (clampLength(angularError(joint, body_a, body_b), k_max_position_correction) * -slider->bias)
 		);
 
 		// Only the way along the axis is free
@@ -646,17 +661,19 @@ void correctJointPositions(Joint& joint, Body& body_a, Body& body_b) {
 		}
 
 		const JointRow moved = measure(joint, body_a, body_b);
-		if (moved.position < slider->linear_limit_lower) {
-			correctLinear(moved, body_a, body_b, moved.axes_a[0], moved.position - slider->linear_limit_lower, slider->bias);
-		} else if (moved.position > slider->linear_limit_upper) {
-			correctLinear(moved, body_a, body_b, -moved.axes_a[0], slider->linear_limit_upper - moved.position, slider->bias);
+		const float position = axialPosition(moved);
+		if (position < slider->linear_limit_lower) {
+			correctLinear(moved, body_a, body_b, moved.axes_a[0], position - slider->linear_limit_lower, slider->bias);
+		} else if (position > slider->linear_limit_upper) {
+			correctLinear(moved, body_a, body_b, -moved.axes_a[0], slider->linear_limit_upper - position, slider->bias);
 		}
 	} else if (const auto* fixed = std::get_if<FixedParams>(&joint.descriptor.params); fixed != nullptr) {
-		const JointRow before = measure(joint, body_a, body_b);
+		JointRow before;
+		measureAngularMass(before, body_a, body_b);
 		shiftAngular(
 		    body_a,
 		    body_b,
-		    before.inverse_angular_mass * (clampLength(before.angular_error, k_max_position_correction) * -fixed->bias)
+		    before.inverse_angular_mass * (clampLength(angularError(joint, body_a, body_b), k_max_position_correction) * -fixed->bias)
 		);
 		close_ends(fixed->bias);
 	} else if (const auto* levitation = std::get_if<LevitationParams>(&joint.descriptor.params); levitation != nullptr) {
@@ -668,7 +685,7 @@ void correctJointPositions(Joint& joint, Body& body_a, Body& body_b) {
 			if (not levitation->rotation_free[index]) {
 				const JointRow row = measure(joint, body_a, body_b);
 				const glm::vec3 axis = row.axes_a[index];
-				correctAngular(body_a, body_b, axis, glm::dot(row.angular_error, axis), k_lock_bias);
+				correctAngular(body_a, body_b, axis, glm::dot(angularError(joint, body_a, body_b), axis), k_lock_bias);
 			}
 		}
 	}

@@ -2,6 +2,8 @@
 
 #include "toast/renderer/core/gpu_timer.hpp"
 
+#include "toast/renderer/core/vulkan_core.hpp"
+
 namespace renderer {
 
 namespace {
@@ -113,6 +115,8 @@ void GpuTimer::endLabel(vk::CommandBuffer cmd) const {
 auto GpuTimer::beginScope(uint32_t slot, vk::CommandBuffer cmd, std::string_view name) -> uint32_t {
 	// Before every early return since endScope always closes it
 	beginLabel(cmd, name);
+	VulkanCore::checkpoint(cmd, VulkanCore::checkpointMarker('>', name));
+	m_open_checkpoints.push_back(VulkanCore::checkpointMarker('<', name));
 	if (!m_supported || slot >= m_slots.size()) {
 		return k_no_scope;
 	}
@@ -130,6 +134,10 @@ auto GpuTimer::beginScope(uint32_t slot, vk::CommandBuffer cmd, std::string_view
 
 void GpuTimer::endScope(uint32_t slot, vk::CommandBuffer cmd, uint32_t scope) {
 	endLabel(cmd);
+	if (!m_open_checkpoints.empty()) {
+		VulkanCore::checkpoint(cmd, m_open_checkpoints.back());
+		m_open_checkpoints.pop_back();
+	}
 	if (scope == k_no_scope || slot >= m_slots.size()) {
 		return;
 	}

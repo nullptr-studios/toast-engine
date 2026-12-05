@@ -32,6 +32,7 @@ enum class BodyType : uint8_t {
 struct BodyDescriptor {
 	BodyType type = BodyType::dynamic_body;
 	bool allow_sleep = true;
+	bool start_asleep = false;
 	glm::vec3 position = {};
 	glm::quat rotation = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
 	glm::vec3 linear_velocity = {};
@@ -70,6 +71,7 @@ struct Body {
 	bool enabled = true;
 	bool awake = true;
 	bool allow_sleep = true;
+	bool start_asleep = false;
 	float sleep_timer = 0.0f;
 	float asleep_seconds = 0.0f;
 	glm::vec3 sleep_anchor_center = {};

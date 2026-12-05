@@ -5,9 +5,11 @@
  */
 
 #pragma once
+#include <array>
 #include <cstdint>
 #include <glm/glm.hpp>
 #include <string>
+#include <string_view>
 #include <toast/export.hpp>
 #include <toast/params/group.hpp>
 #include <vector>
@@ -19,6 +21,13 @@ TOAST_API auto defaultLayerNames() -> std::vector<std::string>;
 
 [[nodiscard]]
 TOAST_API auto defaultLayerAbbreviations() -> std::vector<std::string>;
+
+#if defined(TOAST_DEV_TOOLS)
+namespace options {
+inline constexpr std::array<std::string_view, 2> debug_shape_color {"Body state", "Island"};
+inline constexpr std::array<std::string_view, 2> debug_contact_color {"Plain", "Constraint batch"};
+}
+#endif
 
 struct PhysicsParams : toast::params::Group<"physics"> {
 	using Kind = toast::params::Kind;
@@ -118,6 +127,12 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 	    &sleep_delay, "sleep.delay", 0.5f,
 	    {.name = "Delay", .min = 0.0f, .max = 10.0f, .unit = "s", .description = "Seconds a body stays still before it sleeps"}
 	);
+	bool sleep_on_start = param(
+	    &sleep_on_start, "sleep.on_start", true,
+	    {
+	      .name = "Start asleep",
+	    }
+	);
 	float sleep_drift = param(
 	    &sleep_drift, "sleep.drift", 0.05f,
 	    {.name = "Drift", .min = 0.005f, .max = 0.5f, .unit = "m", .description = "How far a body may wander in that time"}
@@ -127,11 +142,11 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 	    {.name = "Frequency", .min = 15.0, .max = 240.0, .unit = "Hz", .description = "Physics steps per second"}
 	);
 	uint32_t max_substeps = param(
-	    &max_substeps, "step.max_substeps", 8,
+	    &max_substeps, "step.max_substeps", 3,
 	    {.name = "Max substeps", .min = 1, .max = 32, .description = "Most steps one frame may catch up with"}
 	);
 	double max_burst_seconds = param(
-	    &max_burst_seconds, "step.max_burst_seconds", 0.1,
+	    &max_burst_seconds, "step.max_burst_seconds", 0.016,
 	    {.name = "Max burst seconds",
 			 .min = 0.0,
 			 .max = 1.0,
@@ -198,6 +213,16 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .max = 256,
 			 .unit = "voxels",
 			 .description = "Smaller pieces are discarded instead of becoming debris"}
+	);
+	uint32_t min_static_split_voxels = param(
+	    &min_static_split_voxels, "fracture.min_static_split_voxels", 64,
+	    {
+	      .name = "Min static split voxels",
+	      .min = 1,
+	      .max = 4096,
+	      .unit = "voxels",
+	      .kind = Kind::advanced,
+	    }
 	);
 	uint32_t fragment_despawn_max_voxels = param(
 	    &fragment_despawn_max_voxels, "fracture.despawn_max_voxels", 16,
@@ -446,7 +471,7 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .description = "Box against voxel pairs this big are split across jobs"}
 	);
 	uint32_t voxel_voxel_split_min_voxels = param(
-	    &voxel_voxel_split_min_voxels, "jobs.voxel_voxel_split_min_voxels", 250000,
+	    &voxel_voxel_split_min_voxels, "jobs.voxel_voxel_split_min_voxels", 16000,
 	    {.name = "Voxel-voxel split threshold",
 			 .min = 1,
 			 .max = 1000000,
@@ -454,12 +479,18 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .description = "Voxel against voxel pairs this big are split across jobs"}
 	);
 	uint32_t voxel_pair_split_regions = param(
-	    &voxel_pair_split_regions, "jobs.voxel_pair_split_regions", 8,
+	    &voxel_pair_split_regions, "jobs.voxel_pair_split_regions", 16,
 	    {.name = "Voxel pair split regions",
 			 .min = 1,
 			 .max = 64,
 			 .kind = Kind::advanced,
 			 .description = "Jobs a split pair is divided into"}
+	);
+	bool reuse_contacts = param(
+	    &reuse_contacts, "contacts.reuse", true,
+	    {.name = "Reuse resting contacts",
+			 .description = "A voxel pair whose bodies moved under a millimetre relative to each other keeps its contacts instead of "
+			                "searching both surfaces again"}
 	);
 	bool time_narrow_pairs = param(
 	    &time_narrow_pairs, "step.time_narrow_pairs", false,
@@ -508,6 +539,45 @@ struct PhysicsParams : toast::params::Group<"physics"> {
 			 .kind = Kind::debug,
 			 .description = "Length of a contact normal"}
 	);
+#if defined(TOAST_DEV_TOOLS)
+	bool debug_window = param(
+	    &debug_window, "debug.window", false,
+	    {.name = "Physics debug window",
+			 .kind = Kind::debug,
+			 .description = "Opens the Physics window and records islands, manifolds and tick history while open"}
+	);
+	int64_t debug_shape_color = param(
+	    &debug_shape_color, "debug.shape_color", 0,
+	    {.name = "Shape color",
+			 .kind = Kind::debug,
+			 .description = "What Draw shapes colors by",
+			 .options = options::debug_shape_color}
+	);
+	bool debug_draw_islands = param(
+	    &debug_draw_islands, "debug.draw_islands", false,
+	    {.name = "Draw islands", .kind = Kind::debug, .description = "A box around each island's dynamic bodies"}
+	);
+	int64_t debug_contact_color = param(
+	    &debug_contact_color, "debug.contact_color", 0,
+	    {.name = "Contact color",
+			 .kind = Kind::debug,
+			 .description = "What Draw contacts colors by. Batches are the solver's parallel groups",
+			 .options = options::debug_contact_color}
+	);
+	bool debug_draw_impulses = param(
+	    &debug_draw_impulses, "debug.draw_impulses", false,
+	    {.name = "Draw impulses", .kind = Kind::debug, .description = "An arrow along each contact normal as long as its impulse"}
+	);
+	float debug_impulse_scale = param(
+	    &debug_impulse_scale, "debug.impulse_scale", 0.05f,
+	    {.name = "Impulse arrow scale",
+			 .min = 0.001f,
+			 .max = 5.0f,
+			 .unit = "m/(N·s)",
+			 .kind = Kind::debug,
+			 .description = "Metres of arrow per unit of impulse"}
+	);
+#endif
 	uint32_t sweep_refine_iterations = param(
 	    &sweep_refine_iterations, "character.sweep_refine_iterations", 6,
 	    {.name = "Sweep refine iterations", .min = 1, .max = 32, .description = "Refinement steps after a sweep hits something"}

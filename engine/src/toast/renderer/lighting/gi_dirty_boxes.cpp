@@ -75,14 +75,30 @@ void GiDirtyBoxes::gather(const RenderFrame& frame, std::optional<float> motion_
 	if (frame.voxel_storage) {
 		const uint64_t generation = frame.voxel_storage->generation();
 		if (generation != m_region_generation && m_region_generation != 0) {
+			const VoxelChangeHistory& history = frame.voxel_storage->changeHistory();
+			// A storage brings a few regions against thousands of instances, so only the edited volumes are looked up
 			m_models.clear();
-			for (const auto& proxy : frame.voxel_instances) {
-				// Regions are in model-local meters like localExtent, which the proxy model already maps to world
-				m_models.emplace(proxy.node_rid, proxy.model);
+			known = history.forEachSince(m_region_generation, [&](const VoxelRegion& region) {
+				m_models.push_back({.node_rid = region.node_rid});
+			});
+			std::ranges::sort(m_models, {}, &EditedModel::node_rid);
+			m_models.erase(std::ranges::unique(m_models, {}, &EditedModel::node_rid).begin(), m_models.end());
+			const auto lookup = [this](uint64_t node_rid) -> EditedModel* {
+				const auto found = std::ranges::lower_bound(m_models, node_rid, {}, &EditedModel::node_rid);
+				return found != m_models.end() && found->node_rid == node_rid ? &*found : nullptr;
+			};
+			if (!m_models.empty()) {
+				for (const auto& proxy : frame.voxel_instances) {
+					// Regions are in model-local meters like localExtent, which the proxy model already maps to world
+					if (EditedModel* edited = lookup(proxy.node_rid); edited != nullptr && !edited->found) {
+						edited->model = proxy.model;
+						edited->found = true;
+					}
+				}
 			}
-			known = frame.voxel_storage->changeHistory().forEachSince(m_region_generation, [&](const VoxelRegion& region) {
-				const auto found = m_models.find(region.node_rid);
-				if (found == m_models.end()) {
+			(void)history.forEachSince(m_region_generation, [&](const VoxelRegion& region) {
+				const EditedModel* found = lookup(region.node_rid);
+				if (found == nullptr || !found->found) {
 					return;
 				}
 				++counts.edits;
@@ -94,7 +110,7 @@ void GiDirtyBoxes::gather(const RenderFrame& frame, std::optional<float> motion_
 					    (corner & 2) != 0 ? region.max.y : region.min.y,
 					    (corner & 4) != 0 ? region.max.z : region.min.z
 					);
-					const glm::vec3 world = glm::vec3(found->second * glm::vec4(local, 1.0f));
+					const glm::vec3 world = glm::vec3(found->model * glm::vec4(local, 1.0f));
 					low = glm::min(low, world);
 					high = glm::max(high, world);
 				}
@@ -104,6 +120,7 @@ void GiDirtyBoxes::gather(const RenderFrame& frame, std::optional<float> motion_
 		m_region_generation = generation;
 	}
 	m_known = m_known && known;
+	ZoneValue(counts.edits);
 }
 
 auto GiDirtyBoxes::take(Counts& counts) -> bool {

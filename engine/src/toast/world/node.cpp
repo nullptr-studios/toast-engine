@@ -283,6 +283,7 @@ void Node::loadScripts() noexcept {
 	// A runtime that is executing right now must not be freed under its own frames
 	scripting::ScriptRuntime::retire(std::move(m_script_runtime));
 	m_script_runtime.reset();
+	scripting::ScriptRuntime::bumpPlacementGeneration();
 	const std::optional<size_t> placed = std::exchange(m_script_vm, std::nullopt);
 	if (m_scripts.empty()) {
 		if (placed.has_value() && scripting::LuaState::exists()) {
@@ -291,6 +292,7 @@ void Node::loadScripts() noexcept {
 		return;
 	}
 	m_script_runtime = std::make_unique<scripting::ScriptRuntime>(m_box, m_scripts, m_script_group, placed);
+	scripting::ScriptRuntime::bumpPlacementGeneration();
 }
 
 void Node::reloadScripts() noexcept {
@@ -416,8 +418,16 @@ void Node::callTick(const NodeInfo* info, TickFunctionList func_type) noexcept {
 		return;
 	}
 
-	ZoneScoped;
-	ZoneNameF("%s [%s] callTick(%s)", name().data(), info->type.data(), tickFunctionName(func_type).data());
+#if defined(TOAST_PROFILE_NODE_TICKS)
+	constexpr bool k_profile_frame_ticks = true;
+#else
+	constexpr bool k_profile_frame_ticks = false;
+#endif
+	const bool frame_tick = hasFlag(TickFunctionList::tick_mask, func_type);
+	ZoneNamed(tick_zone, k_profile_frame_ticks || !frame_tick);    // NOLINT
+	if (k_profile_frame_ticks || !frame_tick) {
+		ZoneNameVF(tick_zone, "%s [%s] callTick(%s)", name().data(), info->type.data(), tickFunctionName(func_type).data());
+	}
 
 	callTickNative(info, func_type);
 
@@ -441,9 +451,6 @@ void Node::callTickNative(const NodeInfo* info, TickFunctionList func_type) noex
 		TOAST_WARN("Node", "Tried to call a tick function but reflection data is null");
 		return;
 	}
-
-	ZoneScoped;
-	ZoneNameF("%s [%s] callTick(%s)", name().data(), info->type.data(), tickFunctionName(func_type).data());
 
 	// Frame-tick functions only run on enabled nodes; lifecycle/enable callbacks always run.
 	if (hasFlag(TickFunctionList::tick_mask, func_type) && not enabled()) {
@@ -508,7 +515,6 @@ void Node::callTickNative(const NodeInfo* info, TickFunctionList func_type) noex
 	}
 
 	if (invoker) {
-		ZoneScopedN("Function call");
 		invoker(this);
 	}
 

@@ -11,6 +11,24 @@
 
 namespace renderer {
 
+void SceneDescriptorSets::writeProbes(DescriptorWriter& writer, vk::DescriptorSet set, const ProbeBinding& binding) {
+	const auto* probes = VulkanRenderer::instance->getReflectionProbePass();
+	std::vector<vk::DescriptorImageInfo> infos;
+	infos.reserve(binding.count);
+	for (uint32_t probe = 0; probe < binding.count; ++probe) {
+		vk::ImageView view;
+		if (probes != nullptr) {
+			view = binding.irradiance ? probes->getProbeIrradianceView(probe) : probes->getProbeView(probe);
+		}
+		infos.emplace_back(
+		    probes != nullptr ? probes->getSampler() : VulkanRenderer::instance->getDefaultSampler(),
+		    view ? view : VulkanRenderer::instance->getDefaultCubeView(),
+		    vk::ImageLayout::eShaderReadOnlyOptimal
+		);
+	}
+	writer.imageArray(set, binding.binding, vk::DescriptorType::eCombinedImageSampler, infos);
+}
+
 void SceneDescriptorSets::create(
     const VulkanCore& core, const ShaderReflection& reflection, vk::DescriptorSetLayout layout, std::string_view owner
 ) {
@@ -33,6 +51,15 @@ void SceneDescriptorSets::create(
 	m_clip_ambient_binding.reset();
 	m_bound_clip.resize(VulkanRenderer::k_frames_in_flight);
 	m_bound_detail.resize(VulkanRenderer::k_frames_in_flight);
+	m_probe_maps_binding.reset();
+	m_probe_irradiance_binding.reset();
+	m_bound_probes.resize(VulkanRenderer::k_frames_in_flight);
+	if (const auto* probes = VulkanRenderer::instance->getReflectionProbePass(); probes != nullptr) {
+		// The views written below are current, so updateTlas skips them until a probe is recreated
+		for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
+			(void)m_bound_probes.update(i, probes->viewGeneration());
+		}
+	}
 
 	for (uint32_t i = 0; i < VulkanRenderer::k_frames_in_flight; ++i) {
 		const vk::DescriptorSetAllocateInfo alloc_info(pool, 1, &layout);
@@ -112,25 +139,10 @@ void SceneDescriptorSets::create(
 
 			const bool is_probe_irradiance = binding.name == "gProbeIrradiance";
 			if (binding.name == "gProbeMaps" || is_probe_irradiance) {
-				const auto* probes = VulkanRenderer::instance->getReflectionProbePass();
-				const uint32_t count = std::max(binding.count, 1U);
-
-				std::vector<vk::DescriptorImageInfo> probe_infos;
-				probe_infos.reserve(count);
-				for (uint32_t probe = 0; probe < count; ++probe) {
-					vk::ImageView view;
-					if (probes != nullptr) {
-						view = is_probe_irradiance ? probes->getProbeIrradianceView(probe) : probes->getProbeView(probe);
-					}
-
-					probe_infos.emplace_back(
-					    probes != nullptr ? probes->getSampler() : VulkanRenderer::instance->getDefaultSampler(),
-					    view ? view : VulkanRenderer::instance->getDefaultCubeView(),
-					    vk::ImageLayout::eShaderReadOnlyOptimal
-					);
-				}
-
-				writer.imageArray(*m_sets[i], binding.binding, vk::DescriptorType::eCombinedImageSampler, probe_infos);
+				ProbeBinding& probe_binding = is_probe_irradiance ? m_probe_irradiance_binding.emplace(ProbeBinding {})
+				                                                  : m_probe_maps_binding.emplace(ProbeBinding {});
+				probe_binding = {binding.binding, std::max(binding.count, 1U), is_probe_irradiance};
+				writeProbes(writer, *m_sets[i], probe_binding);
 				continue;
 			}
 
@@ -244,6 +256,20 @@ void SceneDescriptorSets::updateTlas(uint32_t frame_index) {
 			writer.flush(m_core->getDevice());
 		}
 	}
+	// A probe resize destroys the cube view this set still points at, and sampling it loses the device
+	const auto* probes = VulkanRenderer::instance->getReflectionProbePass();
+	const bool wants_probes = m_probe_maps_binding.has_value() || m_probe_irradiance_binding.has_value();
+	if (m_core != nullptr && probes != nullptr && wants_probes && frame_index < m_bound_probes.size() &&
+	    m_bound_probes.update(frame_index, probes->viewGeneration())) {
+		DescriptorWriter writer;
+		for (const auto& probe_binding : {m_probe_maps_binding, m_probe_irradiance_binding}) {
+			if (probe_binding.has_value()) {
+				writeProbes(writer, *m_sets[frame_index], *probe_binding);
+			}
+		}
+		writer.flush(m_core->getDevice());
+	}
+
 	const auto* clipmap = VulkanRenderer::instance->giClipmapPass();
 	const bool wants_clip = m_clip_frame_binding.has_value() || m_clip_radiance_binding.has_value() ||
 	                        m_clip_material_binding.has_value() || m_clip_ambient_binding.has_value();

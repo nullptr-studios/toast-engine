@@ -6,6 +6,8 @@
 
 #include "toast/renderer/shaders/spirv_entry_points.hpp"
 
+#include <cstring>
+
 namespace renderer::spirv {
 
 namespace {
@@ -76,6 +78,79 @@ auto resolveEntryPoint(
 	    names.size()
 	);
 	return requested;
+}
+
+}
+
+namespace renderer::spirv {
+
+namespace {
+
+/// "TSPB" so it never reads as SPIR-V, whose first word is k_spirv_magic
+constexpr uint32_t k_bundle_magic = 0x42505354;
+
+auto readWord(std::span<const std::byte> bytes, size_t offset, uint32_t& out) -> bool {
+	if (offset + sizeof(uint32_t) > bytes.size()) {
+		return false;
+	}
+	std::memcpy(&out, bytes.data() + offset, sizeof(uint32_t));
+	return true;
+}
+
+auto padded(size_t bytes) -> size_t {
+	return (bytes + 3) & ~size_t {3};
+}
+
+}
+
+auto isBundle(std::span<const std::byte> bytes) -> bool {
+	uint32_t magic = 0;
+	return readWord(bytes, 0, magic) && magic == k_bundle_magic;
+}
+
+auto makeBundle(const std::vector<std::pair<std::string, std::vector<std::byte>>>& entries) -> std::vector<std::byte> {
+	std::vector<std::byte> out;
+	const auto put_word = [&](uint32_t word) {
+		const auto* bytes = reinterpret_cast<const std::byte*>(&word);
+		out.insert(out.end(), bytes, bytes + sizeof(uint32_t));
+	};
+	put_word(k_bundle_magic);
+	put_word(static_cast<uint32_t>(entries.size()));
+	for (const auto& [name, code] : entries) {
+		put_word(static_cast<uint32_t>(name.size()));
+		const auto* chars = reinterpret_cast<const std::byte*>(name.data());
+		out.insert(out.end(), chars, chars + name.size());
+		out.resize(padded(out.size()), std::byte {0});
+		put_word(static_cast<uint32_t>(code.size()));
+		out.insert(out.end(), code.begin(), code.end());
+		out.resize(padded(out.size()), std::byte {0});
+	}
+	return out;
+}
+
+auto bundleEntry(std::span<const std::byte> bytes, std::string_view entry) -> std::span<const std::byte> {
+	uint32_t count = 0;
+	if (!isBundle(bytes) || !readWord(bytes, sizeof(uint32_t), count)) {
+		return {};
+	}
+	size_t offset = 2 * sizeof(uint32_t);
+	for (uint32_t i = 0; i < count; ++i) {
+		uint32_t name_bytes = 0;
+		if (!readWord(bytes, offset, name_bytes) || offset + sizeof(uint32_t) + name_bytes > bytes.size()) {
+			return {};
+		}
+		const std::string_view name(reinterpret_cast<const char*>(bytes.data() + offset + sizeof(uint32_t)), name_bytes);
+		offset = padded(offset + sizeof(uint32_t) + name_bytes);
+		uint32_t code_bytes = 0;
+		if (!readWord(bytes, offset, code_bytes) || offset + sizeof(uint32_t) + code_bytes > bytes.size()) {
+			return {};
+		}
+		if (name == entry) {
+			return bytes.subspan(offset + sizeof(uint32_t), code_bytes);
+		}
+		offset = padded(offset + sizeof(uint32_t) + code_bytes);
+	}
+	return {};
 }
 
 }

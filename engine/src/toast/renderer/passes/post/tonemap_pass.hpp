@@ -50,7 +50,7 @@ public:
 	void onResize(vk::Extent2D extent) override;
 
 private:
-	/// Mirrors tonemap.slang TonemapParams, 128 bytes under std140
+	/// Mirrors tonemap.slang TonemapParams, 128 bytes
 	struct Params {
 		float exposure = 1.0f;
 		uint32_t mode = static_cast<uint32_t>(TonemapMode::reinhard);
@@ -112,7 +112,6 @@ private:
 	std::vector<vk::raii::DescriptorSet> m_descriptor_sets;
 	std::vector<FrameResources> m_params_buffers;
 
-	/// Scene view, LUT view and the LUT's generation since a reloaded LUT can reuse a destroyed view handle
 	DescriptorCache<std::tuple<vk::ImageView, vk::ImageView, uint64_t>> m_bound_views;
 
 	ShaderLayout m_exposure_layout;
@@ -130,7 +129,6 @@ private:
 	bool m_exposure_ready = false;
 	bool m_was_metering = false;
 
-	/// Generation of the last LUT warned about, so a wrong sized LUT warns once rather than every frame
 	uint64_t m_rejected_lut = 0;
 	std::chrono::steady_clock::time_point m_last_meter;
 };

@@ -15,8 +15,8 @@ struct Params {
     float fadeOut;
     float maxSpeed;
     float maxSpin;
-    uint pad0;
-    uint pad1;
+    float inverseCell;
+    uint pushCount;
     uint pad2;
     uint pad3;
 };
@@ -45,7 +45,8 @@ struct DebrisMotion {
     uint restSteps;
     float lifetime;
     float baseScale;
-    uint pad0;
+    /// kg for pushes
+    float mass;
 };
 
 struct DebrisSpawn {
@@ -60,6 +61,22 @@ struct DebrisSpawn {
     float scale;
     uint glass;
     float emissive;
+    float mass;
+    uint pad0;
+    uint pad1;
+    uint pad2;
+};
+
+/// Radial blast shoving pieces already flying, mirrors the explosion push on bodies
+struct DebrisPush {
+    float3 point;
+    float radius;
+    /// Explosion force in J
+    float pressure;
+    float falloff;
+    float maxSpeed;
+    /// Seconds the pressure acts for
+    float duration;
 };
 
 struct DebrisVolume {
@@ -94,6 +111,13 @@ RWStructuredBuffer<uint> gGrid;
 /// Opaque caster box min xyz and max xyz as ordered uints then changing pieces then the fastest speed bits
 [[vk::binding(9, 0)]]
 RWStructuredBuffer<uint> gShadowBounds;
+/// kVolumeCells + 1 offsets into gCellVolumes
+[[vk::binding(10, 0)]]
+StructuredBuffer<uint> gCellStarts;
+[[vk::binding(11, 0)]]
+StructuredBuffer<uint> gCellVolumes;
+[[vk::binding(12, 0)]]
+StructuredBuffer<DebrisPush> gPushes;
 
 struct VolumeRecord {
     uint brickDimsX;
@@ -120,7 +144,8 @@ StructuredBuffer<uint> gVolumeGrids;
 StructuredBuffer<VolumeRecord> gVolumeRecords;
 
 static const uint kGroupSize = 64;
-static const uint kMaxVolumes = 512;        // mirrors DebrisSimulation::k_max_volumes
+static const uint kVolumeCells = 1u << 13;  // mirrors DebrisVolumeGrid::k_buckets
+static const int kMaxCellSpan = 3;
 static const uint kMaxCandidates = 32;
 static const uint kBrickDim = 8;
 static const uint kTagEmpty = 0;
@@ -255,23 +280,61 @@ struct Contact {
     float depth;
 };
 
-groupshared float4 sBoxMin[kMaxVolumes];
-groupshared float4 sBoxMax[kMaxVolumes];
-
 struct Candidates {
     uint count;
+    /// Too many to list so every point walks its own cell
+    bool overflow;
     uint index[kMaxCandidates];
 };
+
+int3 volumeCell(float3 position) {
+    return int3(floor(position * gParams.inverseCell));
+}
+
+// Mirrors DebrisVolumeGrid::bucketOf
+uint volumeBucket(int3 cell) {
+    return ((uint(cell.x) * 73856093u) ^ (uint(cell.y) * 19349663u) ^ (uint(cell.z) * 83492791u)) & (kVolumeCells - 1u);
+}
 
 // Volumes whose bounds meet the sphere the piece sweeps this step so each point skips the rest
 Candidates gatherCandidates(float3 centre, float radius) {
     Candidates candidates;
     candidates.count = 0u;
-    uint volumeCount = min(gParams.volumeCount, kMaxVolumes);
-    for (uint v = 0u; v < volumeCount && candidates.count < kMaxCandidates; ++v) {
-        if (all(centre >= sBoxMin[v].xyz - radius) && all(centre <= sBoxMax[v].xyz + radius)) {
-            candidates.index[candidates.count] = v;
-            ++candidates.count;
+    candidates.overflow = false;
+    if (gParams.volumeCount == 0u) {
+        return candidates;
+    }
+
+    int3 low = volumeCell(centre - radius);
+    int3 span = volumeCell(centre + radius) - low;
+    if (any(span > kMaxCellSpan)) {
+        candidates.overflow = true;
+        return candidates;
+    }
+    for (int z = 0; z <= span.z; ++z) {
+        for (int y = 0; y <= span.y; ++y) {
+            for (int x = 0; x <= span.x; ++x) {
+                int3 cell = low + int3(x, y, z);
+                uint bucket = volumeBucket(cell);
+                uint end = gCellStarts[bucket + 1u];
+                for (uint e = gCellStarts[bucket]; e < end; ++e) {
+                    uint v = gCellVolumes[e];
+                    float3 boxMin = gVolumes[v].boxMin.xyz;
+                    if (any(centre < boxMin - radius) || any(centre > gVolumes[v].boxMax.xyz + radius)) {
+                        continue;
+                    }
+                    // Only counts in the first cell shared with the sphere
+                    if (any(cell != max(low, volumeCell(boxMin)))) {
+                        continue;
+                    }
+                    if (candidates.count == kMaxCandidates) {
+                        candidates.overflow = true;
+                        return candidates;
+                    }
+                    candidates.index[candidates.count] = v;
+                    ++candidates.count;
+                }
+            }
         }
     }
     return candidates;
@@ -284,9 +347,16 @@ Contact contactAt(float3 world, Candidates candidates, bool buried) {
     contact.normal = float3(0.0, 0.0, 1.0);
     contact.depth = 0.0;
 
-    for (uint c = 0u; c < candidates.count; ++c) {
-        uint v = candidates.index[c];
-        if (any(world < sBoxMin[v].xyz) || any(world > sBoxMax[v].xyz)) {
+    uint first = 0u;
+    uint count = candidates.count;
+    if (candidates.overflow) {
+        uint bucket = volumeBucket(volumeCell(world));
+        first = gCellStarts[bucket];
+        count = gCellStarts[bucket + 1u] - first;
+    }
+    for (uint c = 0u; c < count; ++c) {
+        uint v = candidates.overflow ? gCellVolumes[first + c] : candidates.index[c];
+        if (any(world < gVolumes[v].boxMin.xyz) || any(world > gVolumes[v].boxMax.xyz)) {
             continue;
         }
 
@@ -460,15 +530,7 @@ void gridBuildMain(uint3 id : SV_DispatchThreadID) {
 
 [shader("compute")]
 [numthreads(kGroupSize, 1, 1)]
-void integrateMain(uint3 id : SV_DispatchThreadID, uint3 groupThread : SV_GroupThreadID) {
-    // Before any early return so every thread reaches the barrier
-    uint volumeCount = min(gParams.volumeCount, kMaxVolumes);
-    for (uint v = groupThread.x; v < volumeCount; v += kGroupSize) {
-        sBoxMin[v] = gVolumes[v].boxMin;
-        sBoxMax[v] = gVolumes[v].boxMax;
-    }
-    GroupMemoryBarrierWithGroupSync();
-
+void integrateMain(uint3 id : SV_DispatchThreadID) {
     uint i = id.x;
     if (i >= gParams.capacity) {
         return;
@@ -554,6 +616,29 @@ void integrateMain(uint3 id : SV_DispatchThreadID, uint3 groupThread : SV_GroupT
             }
         }
     }
+    // Same pressure on the side facing the blast as Simulator::explode puts on bodies
+    float3 pushVelocity = float3(0.0, 0.0, 0.0);
+    if (gParams.pushCount > 0u && motion.mass > 0.0) {
+        const float area = pow(float(countbits(mask)), 2.0 / 3.0) * unit * unit;
+        for (uint p = 0u; p < gParams.pushCount; ++p) {
+            DebrisPush push = gPushes[p];
+            float3 offset = particle.position - push.point;
+            float distance = length(offset);
+            if (distance > push.radius) {
+                continue;
+            }
+            float3 away = distance > 1e-4 ? offset / distance : float3(0.0, 0.0, 1.0);
+            float pressure = push.pressure / pow(max(distance, max(0.5, gParams.voxelSize)), push.falloff);
+            float missing = push.maxSpeed - dot(particle.velocity + crowdVelocity + pushVelocity, away);
+            float gain = min(missing, pressure * area * push.duration / motion.mass);
+            if (gain > 0.0) {
+                pushVelocity += away * gain;
+                struck = true;
+            }
+        }
+    }
+    crowdVelocity += pushVelocity;
+
     const bool heldUp = dot(supportSum, supportSum) > 1e-6;
     const float3 supportNormal = heldUp ? normalize(supportSum) : float3(0.0, 0.0, 1.0);
 
@@ -771,7 +856,7 @@ void spawnMain(uint3 id : SV_DispatchThreadID) {
     motion.restSteps = 0u;
     motion.lifetime = spawn.lifetime;
     motion.baseScale = spawn.scale;
-    motion.pad0 = 0u;
+    motion.mass = spawn.mass;
     gMotion[spawn.slot] = motion;
 
     particle.scale = displayScale(motion);

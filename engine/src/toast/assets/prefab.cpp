@@ -1601,6 +1601,13 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 			}
 			uint64_t target = (*box)->uid().data();
 			if (not m_allowed_uids.contains(target)) {
+				if (is_reference) {
+					for (const toast::Node* up = &**box; up; up = up->m_parent.exists() ? &*up->m_parent : nullptr) {
+						if (up == &node) {
+							return std::nullopt;
+						}
+					}
+				}
 				TOAST_WARN(
 				    "ResourceManager",
 				    "Field '{}' of '{}' references UID {} outside this prefab; omitting",

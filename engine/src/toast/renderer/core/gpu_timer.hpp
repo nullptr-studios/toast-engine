@@ -111,6 +111,8 @@ private:
 
 	PFN_vkCmdBeginDebugUtilsLabelEXT m_begin_label = nullptr;
 	PFN_vkCmdEndDebugUtilsLabelEXT m_end_label = nullptr;
+	/// End markers of the scopes still open, scopes nest
+	std::vector<const char*> m_open_checkpoints;
 
 	vk::raii::QueryPool m_pool = nullptr;
 	std::vector<Slot> m_slots;

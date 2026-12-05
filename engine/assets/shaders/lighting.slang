@@ -858,9 +858,15 @@ float giSpecularOpen()
     return saturate(gGiGathered.w);
 }
 
+/// Pixels interleavedGradientNoise moves a frame, subtract it from the pixel for noise that holds still
+float noiseWalk()
+{
+    return 5.588238 * float(uint(gCamera.noiseParams.z) & 63u);
+}
+
 float interleavedGradientNoise(float2 pixel)
 {
-    const float2 shifted = pixel + 5.588238 * float(uint(gCamera.noiseParams.z) & 63u);
+    const float2 shifted = pixel + noiseWalk();
     return frac(52.9829189 * frac(dot(shifted, float2(0.06711056, 0.00583715))));
 }
 

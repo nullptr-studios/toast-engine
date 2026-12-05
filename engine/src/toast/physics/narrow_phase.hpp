@@ -9,6 +9,7 @@
 #include "manifold.hpp"
 
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -30,6 +31,9 @@ enum class NarrowPhasePairType : uint8_t {
 	count
 };
 
+[[nodiscard]]
+auto pairType(ShapeType a, ShapeType b) -> NarrowPhasePairType;
+
 struct ManifoldQueue {
 	std::vector<Manifold> manifolds;
 	std::array<size_t, static_cast<size_t>(NarrowPhasePairType::count)> pair_candidates = {};
@@ -46,11 +50,21 @@ public:
 	auto generateManifolds(CollisionWorldView world, std::span<const BroadPhasePair> candidates, bool time_pairs) const
 	    -> ManifoldQueue;
 
+	[[nodiscard]]
+	auto generateManifoldsShared(
+	    CollisionWorldView world, std::span<const BroadPhasePair> candidates, bool time_pairs, std::atomic<size_t>& cursor,
+	    size_t chunk
+	) const -> ManifoldQueue;
+
 	/// Same validate/count/keep-or-reject step generateManifolds runs so a split pair can fold results in too
 	void accumulate(std::span<Manifold> manifolds, CollisionWorldView world, ManifoldQueue& queue) const;
 
 private:
 	void collide(CollisionWorldView world, BroadPhasePair pair, std::vector<Manifold>& output) const;
+
+	void processPair(
+	    CollisionWorldView world, BroadPhasePair pair, bool time_pairs, std::vector<Manifold>& pair_manifolds, ManifoldQueue& queue
+	) const;
 
 	[[nodiscard]]
 	auto validate(CollisionWorldView world, Manifold& manifold) const -> bool;

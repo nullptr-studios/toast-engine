@@ -7,6 +7,7 @@
 #pragma once
 
 #include "toast/renderer/core/descriptor_cache.hpp"
+#include "toast/renderer/core/prepare_job.hpp"
 #include "toast/renderer/core/vulkan_common.hpp"
 #include "toast/renderer/lighting/shadow_constants.hpp"
 #include "toast/renderer/passes/render_pass_base.hpp"
@@ -39,6 +40,10 @@ public:
 	auto name() const -> std::string_view override {
 		return "ShadowPass";
 	}
+
+	/// Starts the voxel caster list on a worker so it overlaps recording up to recordPre()
+	void update(uint32_t frame_index, float dt) override;
+	void finishPrepare() override;
 
 	void recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) override;
 
@@ -228,6 +233,8 @@ private:
 
 	Stats m_stats;
 	std::vector<VoxelCaster> m_voxel_eligible;
+	/// recordMap scratch: per group of the map being recorded, the voxel casters that reach it
+	std::vector<std::vector<uint32_t>> m_group_voxels;
 
 	vk::raii::Sampler m_sampler = nullptr;
 	std::vector<vk::raii::DescriptorSet> m_descriptor_sets;
@@ -292,6 +299,13 @@ private:
 	ShaderLayout m_debris_layout;
 	/// Matches m_pipeline_sets by index
 	std::array<VulkanPipeline, 3> m_debris_pipelines;
+
+	[[nodiscard]]
+	auto pipelinesReady() const -> bool;
+
+	/// prepareVoxels() from update() to recordPre(); last so it joins before the members it writes are destroyed
+	uint32_t m_job_voxel_count = 0;
+	PrepareJob m_voxel_job;
 };
 
 }

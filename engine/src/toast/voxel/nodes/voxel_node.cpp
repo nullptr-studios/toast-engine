@@ -2,6 +2,7 @@
 
 #include "voxel_node_utils.hpp"
 
+#include <mutex>
 #include <toast/physics/contact_events.hpp>
 #include <toast/physics/simulator.hpp>
 #include <toast/physics/voxel_data_lock.hpp>
@@ -57,6 +58,7 @@ void VoxelNode::setModel(assets::Handle<assets::VoxelModel> model) {
 	m_model_palette = {};
 	++m_revision;
 	refreshVolume();
+	queueVolumeRefresh();
 }
 
 auto VoxelNode::getPalette() const -> const assets::Handle<assets::VoxelPalette>& {
@@ -143,6 +145,7 @@ auto VoxelNode::volume() -> voxel::Volume* {
 		m_model_palette = {};
 		m_voxel_origin = glm::ivec3(0);
 		m_edit_shape_pending = true;
+		queueVolumeRefresh();
 
 		if (model != nullptr && !usesParts()) {
 			std::optional<voxel::Volume> instance = model->instantiate(voxel::runtimeBrickPool());
@@ -222,6 +225,7 @@ void VoxelNode::releaseVolume() {
 	m_instanced_from = nullptr;
 	m_voxel_origin = glm::ivec3(0);
 	m_volume_stale = true;
+	queueVolumeRefresh();
 }
 
 void VoxelNode::reregisterPhysics() {
@@ -240,6 +244,10 @@ void VoxelNode::retireVolume() {
 }
 
 void VoxelNode::refreshVolume() {
+	if (!m_rebuild_requested && !m_volume_stale && !m_edit_shape_pending &&
+	    voxelNodeAssetOfType(m_model, "voxel_model") == m_instanced_from) {
+		return;
+	}
 	ZoneScopedN("voxel::RefreshVolume");    // NOLINT
 	if (m_rebuild_requested) {
 		m_rebuild_requested = false;
@@ -356,6 +364,7 @@ void VoxelNode::commitEdit(const voxel::EditResult& result, std::string_view ope
 
 	if (!m_building_shape && m_volume != nullptr && m_volume->solidVoxelCount() == 0) {
 		m_pending_events.emptied = true;
+		queueEvents();
 	}
 }
 
@@ -366,9 +375,111 @@ void VoxelNode::recordDamage(uint32_t count, glm::vec3 index_sum) {
 void VoxelNode::recordDamage(uint32_t count, glm::vec3 index_sum, glm::ivec3 origin) {
 	m_pending_events.damaged_voxels += count;
 	m_pending_events.damaged_sum += index_sum + (glm::vec3(origin) + 0.5f) * static_cast<float>(count);
+	queueEvents();
 }
 
-void VoxelNode::postPhysics() {
+namespace {
+
+struct VoxelNodeQueues {
+	std::mutex mutex;
+	std::vector<toast::Box<toast::VoxelNode>> volumes;
+	std::vector<toast::Box<toast::VoxelNode>> events;
+	std::vector<toast::Box<toast::VoxelNode>> live;
+	size_t watch_cursor = 0;
+};
+
+auto voxelNodeQueues() -> VoxelNodeQueues& {
+	static VoxelNodeQueues queues;
+	return queues;
+}
+
+constexpr size_t k_model_watch_per_frame = 128;
+
+}
+
+void VoxelNode::queueVolumeRefresh() {
+	VoxelNodeQueues& queues = voxelNodeQueues();
+	std::scoped_lock lock(queues.mutex);
+	if (!m_volume_queued) {
+		m_volume_queued = true;
+		queues.volumes.push_back(box().as<VoxelNode>());
+	}
+}
+
+void VoxelNode::queueEvents() {
+	VoxelNodeQueues& queues = voxelNodeQueues();
+	std::scoped_lock lock(queues.mutex);
+	if (!m_events_queued) {
+		m_events_queued = true;
+		queues.events.push_back(box().as<VoxelNode>());
+	}
+}
+
+void VoxelNode::refreshQueuedVolumes() {
+	VoxelNodeQueues& queues = voxelNodeQueues();
+	std::vector<toast::Box<VoxelNode>> work;
+	{
+		std::scoped_lock lock(queues.mutex);
+		work.swap(queues.volumes);
+		for (Box<VoxelNode>& node : work) {
+			if (node.exists()) {
+				node->m_volume_queued = false;
+			}
+		}
+		const size_t live = queues.live.size();
+		for (size_t looked = 0; looked < std::min(live, k_model_watch_per_frame); ++looked) {
+			queues.watch_cursor = (queues.watch_cursor + 1) % live;
+			Box<VoxelNode>& node = queues.live[queues.watch_cursor];
+			if (node.exists() && !node->m_volume_queued && node->resolvedModel() != node->m_instanced_from) {
+				node->m_volume_queued = true;
+				work.push_back(node);
+			}
+		}
+	}
+	if (work.empty()) {
+		return;
+	}
+	ZoneScopedN("voxel::RefreshQueuedVolumes");    // NOLINT
+	ZoneValue(static_cast<uint64_t>(work.size()));
+	for (Box<VoxelNode>& node : work) {
+		if (!node.exists() || !node->participatesIn(NodeOwnerParticipation::gameplay_tick) || !node->enabled()) {
+			continue;
+		}
+		{
+			std::scoped_lock lock(queues.mutex);
+			node->m_volume_queued = false;
+		}
+		node->refreshVolume();
+		if (node->m_model.hasValue() && node->resolvedModel() == nullptr) {
+			node->queueVolumeRefresh();
+		}
+	}
+}
+
+void VoxelNode::deliverQueuedEvents() {
+	VoxelNodeQueues& queues = voxelNodeQueues();
+	std::vector<toast::Box<VoxelNode>> work;
+	{
+		std::scoped_lock lock(queues.mutex);
+		work.swap(queues.events);
+		for (Box<VoxelNode>& node : work) {
+			if (node.exists()) {
+				node->m_events_queued = false;
+			}
+		}
+	}
+	if (work.empty()) {
+		return;
+	}
+	ZoneScopedN("voxel::DeliverQueuedEvents");    // NOLINT
+	for (Box<VoxelNode>& node : work) {
+		if (node.exists() && node->enabled()) {
+			node->deliverPendingEvents();
+		}
+	}
+}
+
+void VoxelNode::deliverPendingEvents() {
 	if (m_pending_events.damaged_voxels == 0 && m_pending_events.broken_pieces.empty() && !m_pending_events.emptied) {
 		return;
 	}
@@ -805,9 +916,7 @@ void VoxelNode::publishPhysicsState(
 }
 
 void VoxelNode::applyPhysicsTransform(const glm::vec3& position, const glm::quat& rotation) {
-	world_position = position;
-	world_rotation = rotation;
-	syncTransform();
+	applyWorldPose(position, rotation);
 }
 
 void VoxelNode::onEditorTransformChanged() {
@@ -824,43 +933,18 @@ void VoxelNode::onEditorTransformChanged() {
 	forEachBody([&](physics::BodyID body) { physics::Simulator::setBodyTransform(body, world_position, world_rotation); });
 }
 
-void VoxelNode::handleContactBegin(const physics::BroadPhasePair& pair) {
-	physics::BodyID other_body;
-	if (ownsBody(pair.a.body)) {
-		other_body = pair.b.body;
-	} else if (ownsBody(pair.b.body)) {
-		other_body = pair.a.body;
-	} else {
-		return;
-	}
-	if (ownsBody(other_body)) {
-		return;
-	}
-
+void VoxelNode::handleContactBegin(physics::BodyID other_body, const toast::Box<toast::Node>& other_node) {
 	const auto active = std::ranges::find(m_active_contacts, other_body, &ActiveContact::other_body);
 	if (active != m_active_contacts.end()) {
 		++active->shape_pair_count;
 		return;
 	}
 
-	const toast::Box<toast::Node> other_node = physics::Simulator::nodeFor(other_body);
 	m_active_contacts.emplace_back(ActiveContact {.other_body = other_body, .other_node = other_node, .shape_pair_count = 1});
 	contact_begin.fire(other_node);
 }
 
-void VoxelNode::handleContactEnd(const physics::BroadPhasePair& pair) {
-	physics::BodyID other_body;
-	if (ownsBody(pair.a.body)) {
-		other_body = pair.b.body;
-	} else if (ownsBody(pair.b.body)) {
-		other_body = pair.a.body;
-	} else {
-		return;
-	}
-	if (ownsBody(other_body)) {
-		return;
-	}
-
+void VoxelNode::handleContactEnd(physics::BodyID other_body) {
 	const auto active = std::ranges::find(m_active_contacts, other_body, &ActiveContact::other_body);
 	if (active == m_active_contacts.end()) {
 		return;
@@ -930,11 +1014,13 @@ void VoxelNode::onReflectedFieldChanged(std::string_view field_name) {
 		m_volume_stale = true;
 		++m_revision;
 		refreshVolume();
+		queueVolumeRefresh();
 	}
 }
 
 void VoxelNode::onScriptsReloaded() {
 	m_rebuild_requested = true;
+	queueVolumeRefresh();
 }
 
 void VoxelNode::init() {
@@ -964,30 +1050,33 @@ void VoxelNode::editorTick() {
 	refreshVolume();
 }
 
-void VoxelNode::earlyTick() {
-	refreshVolume();
-}
-
 void VoxelNode::begin() {
 	refreshVolume();
+
+	if (participatesIn(NodeOwnerParticipation::gameplay_tick)) {
+		VoxelNodeQueues& queues = voxelNodeQueues();
+		std::scoped_lock lock(queues.mutex);
+		if (!m_live) {
+			m_live = true;
+			queues.live.push_back(box().as<VoxelNode>());
+		}
+	}
 
 	if (not render_only && not m_registration_requested && participatesIn(NodeOwnerParticipation::gameplay_tick)) {
 		m_registration_requested = true;
 		physics::Simulator::registerVoxelNode(*this);
-		listener().subscribe<event::ContactBegin>("voxel_contact_begin", [this](const event::ContactBegin& contact) {
-			handleContactBegin(contact.contact.pair);
-		});
-		listener().subscribe<event::ContactEnd>("voxel_contact_end", [this](const event::ContactEnd& contact) {
-			handleContactEnd(contact.pair);
-		});
 	}
 }
 
 void VoxelNode::end() {
+	if (m_live) {
+		VoxelNodeQueues& queues = voxelNodeQueues();
+		std::scoped_lock lock(queues.mutex);
+		m_live = false;
+		std::erase_if(queues.live, [this](const Box<VoxelNode>& node) { return !node.exists() || &*node == this; });
+	}
 	if (m_registration_requested) {
 		m_registration_requested = false;
-		listener().unsubscribe<event::ContactBegin>("voxel_contact_begin");
-		listener().unsubscribe<event::ContactEnd>("voxel_contact_end");
 		m_active_contacts.clear();
 		physics::Simulator::unregisterVoxelNode(*this);
 	}
@@ -1020,10 +1109,10 @@ void VoxelNode::onDisable() {
 }
 
 void VoxelNode::drawDebug() {
-	ZoneScoped;
 	if (!m_debug_visible || !show_aabb) {
 		return;
 	}
+	ZoneScoped;
 
 	const auto draw_bounds = [this](const physics::AABB& bounds, bool is_awake, const glm::vec4& base_color) {
 		const glm::vec4 draw_color = is_awake ? base_color : glm::vec4(0.5f, 0.5f, 0.5f, base_color.a);

@@ -66,7 +66,13 @@ public:
 		}
 
 		if (m_accumulator >= fixed_delta) {
-			TOAST_WARN("Physics", "Accumulator overflow: {} seconds of physics time dropped", m_accumulator);
+			m_dropped_seconds += m_accumulator - std::fmod(m_accumulator, fixed_delta);
+			const auto now = std::chrono::steady_clock::now();
+			if (now - m_last_drop_report >= std::chrono::seconds(2)) {
+				TOAST_WARN("Physics", "Physics fell behind and skipped {:.3f} seconds of simulation", m_dropped_seconds);
+				m_dropped_seconds = 0.0;
+				m_last_drop_report = now;
+			}
 			m_accumulator = std::fmod(m_accumulator, fixed_delta);
 			result.dropped_time = true;
 		}
@@ -88,6 +94,8 @@ public:
 	void reset() noexcept { m_accumulator = 0.0; }
 
 private:
+	double m_dropped_seconds = 0.0;
+	std::chrono::steady_clock::time_point m_last_drop_report;
 	double m_accumulator = 0.0;
 };
 

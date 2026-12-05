@@ -3,6 +3,8 @@
 #include "toast/physics/simulator.hpp"
 #include "world.hpp"
 
+#include <cmath>
+
 namespace toast {
 
 namespace {
@@ -147,8 +149,6 @@ auto Node3D::forward() const -> glm::vec3 {
 }
 
 void Node3D::syncTransform() const {
-	ZoneScoped;
-
 	const bool local_changed = position != m_previous_position || rotation != m_previous_rotation || scale != m_previous_scale;
 	const bool world_changed_by_user = world_position != m_previous_world_position || world_rotation != m_previous_world_rotation ||
 	                                   world_scale != m_previous_world_scale;
@@ -182,7 +182,14 @@ void Node3D::syncTransform() const {
 
 		// Convert the combined world edit back to local TRS so the next sync starts from the result we just applied.
 		const glm::mat4 desired_local = glm::inverse(parent_mat) * desired_world;
+		const glm::vec3 scale_before = scale;
 		decomposeTransform(desired_local, position, rotation, scale);
+		for (int axis = 0; axis < 3; ++axis) {
+			// The round trip through a matrix is off by a hair each time and it adds up over a drag
+			if (std::abs(scale[axis] - scale_before[axis]) <= 1.0e-5f * std::abs(scale_before[axis])) {
+				scale[axis] = scale_before[axis];
+			}
+		}
 		composeTransform(m_transform, position, rotation, scale);
 
 		m_previous_position = position;
@@ -203,19 +210,82 @@ void Node3D::syncTransform() const {
 	}
 
 	if (world_changed) {
-		auto mark_dependants = [this](const Node& node, auto&& self) -> void {
-			for (const auto& child : node.children()) {
-				if (auto child3d = child.as<Node3D>()) {
-					if (child3d->m_transform_parent.exists() && &*child3d->m_transform_parent == this) {
-						child3d->m_dirty_world = true;
-					}
-				} else {
-					self(*child, self);
-				}
-			}
-		};
-		mark_dependants(*this, mark_dependants);
+		markDependantsDirty();
 	}
+}
+
+void Node3D::markDependantsDirty() const {
+	auto mark_dependants = [this](const Node& node, auto&& self) -> void {
+		for (const auto& child : node.children()) {
+			if (auto child3d = child.as<Node3D>()) {
+				if (child3d->m_transform_parent.exists() && &*child3d->m_transform_parent == this) {
+					child3d->m_dirty_world = true;
+				}
+			} else {
+				self(*child, self);
+			}
+		}
+	};
+	mark_dependants(*this, mark_dependants);
+}
+
+void Node3D::applyWorldPose(const glm::vec3& new_position, const glm::quat& new_rotation) const {
+	const bool local_changed = position != m_previous_position || rotation != m_previous_rotation || scale != m_previous_scale;
+	const bool scale_edited = world_scale != m_previous_world_scale;
+	const auto fallback = [&] {
+		world_position = new_position;
+		world_rotation = new_rotation;
+		syncTransform();
+	};
+	if (local_changed || scale_edited || m_dirty_world) {
+		fallback();
+		return;
+	}
+
+	glm::vec3 parent_position(0.0f);
+	glm::quat parent_rotation(1.0f, 0.0f, 0.0f, 0.0f);
+	float parent_scale = 1.0f;
+	if (m_transform_parent.exists()) {
+		const glm::mat4& parent = m_transform_parent->m_world_transform;
+		const glm::vec3 x(parent[0]);
+		const glm::vec3 y(parent[1]);
+		const glm::vec3 z(parent[2]);
+		const float sx = glm::length(x);
+		const float sy = glm::length(y);
+		const float sz = glm::length(z);
+		constexpr float k_tolerance = 1.0e-4f;
+		const bool uniform = sx > 1.0e-6f && std::abs(sx - sy) <= k_tolerance * sx && std::abs(sx - sz) <= k_tolerance * sx;
+		const bool orthogonal = std::abs(glm::dot(x, y)) <= k_tolerance * sx * sx &&
+		                        std::abs(glm::dot(x, z)) <= k_tolerance * sx * sx &&
+		                        std::abs(glm::dot(y, z)) <= k_tolerance * sx * sx;
+		const bool affine = parent[0][3] == 0.0f && parent[1][3] == 0.0f && parent[2][3] == 0.0f && parent[3][3] == 1.0f;
+		const glm::mat3 basis(x / sx, y / sx, z / sx);
+		if (not uniform || not orthogonal || not affine || glm::determinant(basis) <= 0.0f) {
+			fallback();
+			return;
+		}
+		parent_scale = sx;
+		parent_rotation = glm::normalize(glm::quat_cast(basis));
+		parent_position = glm::vec3(parent[3]);
+	}
+
+	const glm::quat world_rot = new_rotation;
+	const glm::quat inverse_parent = glm::conjugate(parent_rotation);
+	position = (inverse_parent * (new_position - parent_position)) / parent_scale;
+	rotation = glm::normalize(inverse_parent * world_rot);
+	scale = world_scale / parent_scale;
+	composeTransform(m_transform, position, rotation, scale);
+	composeTransform(m_world_transform, new_position, world_rot, world_scale);
+
+	world_position = new_position;
+	world_rotation = world_rot;
+	m_previous_position = position;
+	m_previous_rotation = rotation;
+	m_previous_scale = scale;
+	m_previous_world_position = world_position;
+	m_previous_world_rotation = world_rotation;
+	m_previous_world_scale = world_scale;
+	markDependantsDirty();
 }
 
 void Node3D::syncWorldTransform() const {

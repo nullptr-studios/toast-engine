@@ -131,7 +131,7 @@ SelectionOutline::SelectionOutline(const VulkanCore& core, vk::Format output_for
 	}
 
 	createOutlinePipelines(output_format, depth_format, extent);
-	createMaskPipelines(extent);
+	createMaskPipelines(output_format, depth_format, extent);
 	createTargets(extent);
 }
 
@@ -191,7 +191,7 @@ void SelectionOutline::createTargets(vk::Extent2D extent) {
 	m_mask_state.reset(**m_mask, range);
 }
 
-void SelectionOutline::createMaskPipelines(vk::Extent2D extent) {
+void SelectionOutline::createMaskPipelines(vk::Format output_format, vk::Format depth_format, vk::Extent2D extent) {
 	ZoneScoped;
 	const auto uid = assets::resolveURI("core://shaders/selection_mask.slang");
 	const auto shader = uid.has_value() ? ShaderCache::get().acquire(*uid) : nullptr;
@@ -234,6 +234,23 @@ void SelectionOutline::createMaskPipelines(vk::Extent2D extent) {
 	voxel.fragment_entry = "voxelFragment";
 	voxel.cull_mode = vk::CullModeFlagBits::eFront;
 	m_voxel_pipeline.rebuild(*m_core, voxel);
+
+	// Drawn in the output scope, which keeps the scene depth bound
+	VulkanPipeline::Config highlight;
+	highlight.pipeline_type = VulkanPipeline::PipelineType::graphics;
+	highlight.debug_name = "Voxel Highlight";
+	highlight.extent = extent;
+	highlight.shader_spirv = shader->spirv;
+	highlight.pipeline_layout = *m_mask_layout.getPipelineLayout();
+	highlight.vertex_entry = "highlightVertex";
+	highlight.fragment_entry = "highlightFragment";
+	highlight.color_format = output_format;
+	highlight.depth_format = depth_format;
+	highlight.depth_test = false;
+	highlight.depth_write = false;
+	highlight.cull_mode = vk::CullModeFlagBits::eFront;
+	highlight.blend_preset = VulkanPipeline::BlendPreset::premultiplied;
+	m_highlight_pipeline.rebuild(*m_core, highlight);
 
 	const auto& device = m_core->getDevice();
 	const vk::DescriptorPool pool = VulkanRenderer::instance->getDescriptorPoolHandle();
@@ -347,6 +364,7 @@ void SelectionOutline::createOutlinePipelines(vk::Format output_format, vk::Form
 }
 
 auto SelectionOutline::prepareVolumes(uint32_t frame_index) -> uint32_t {
+	m_highlight_colors.clear();
 	const auto* frame = VulkanRenderer::instance->renderingFrame();
 	const auto& storage = frame->voxel_storage;
 	if (!storage || !storage->isReady() || frame_index >= m_volume_buffers.size()) {
@@ -359,16 +377,25 @@ auto SelectionOutline::prepareVolumes(uint32_t frame_index) -> uint32_t {
 	}
 
 	uint32_t count = 0;
-	forEachOutlinedVolume(*frame, [&](const VoxelVolumeProxy& proxy) {
+	const auto add = [&](const VoxelVolumeProxy& proxy) {
 		if (count == k_max_volumes) {
-			return;
+			return false;
 		}
 		instances[count] = makeVoxelInstance(proxy.model, proxy.inverse_model, proxy.model, true, proxy.record_index);
 		if (proxy.mirrored) {
 			instances[count].flags |= k_voxel_instance_mirrored;
 		}
 		++count;
-	});
+		return true;
+	};
+	forEachOutlinedVolume(*frame, add);
+	const uint32_t outlined = count;
+	m_highlight_first = count;
+	for (const VoxelVolumeProxy& proxy : frame->voxel_instances) {
+		if (proxy.visible && proxy.highlight.a > 0.0f && add(proxy)) {
+			m_highlight_colors.push_back(proxy.highlight);
+		}
+	}
 	if (count == 0) {
 		return 0;
 	}
@@ -379,12 +406,13 @@ auto SelectionOutline::prepareVolumes(uint32_t frame_index) -> uint32_t {
 		m_voxel_buffers.setStorage(frame_index, *storage);
 		m_voxel_buffers.flush(frame_index);
 	}
-	return count;
+	return outlined;
 }
 
 void SelectionOutline::recordMask(vk::CommandBuffer cmd, uint32_t frame_index, vk::ImageView scene_depth) {
 	ZoneScoped;
 	m_drawn = false;
+	m_highlight_colors.clear();
 	const auto* frame = VulkanRenderer::instance->renderingFrame();
 	if (frame == nullptr || !m_mask_attachment.has_value() || !m_mesh_pipeline.isReady() || !m_voxel_pipeline.isReady() ||
 	    !m_resolve_pipeline.isReady() || !m_composite_pipeline.isReady() || !scene_depth || frame_index >= m_mask_sets.size() ||
@@ -392,6 +420,9 @@ void SelectionOutline::recordMask(vk::CommandBuffer cmd, uint32_t frame_index, v
 		m_history_valid = false;
 		return;
 	}
+
+	// Before the early outs since highlights draw without a selection
+	const uint32_t volumes = prepareVolumes(frame_index);
 
 	const glm::mat4& view_projection = frame->frame_data.view_projection;
 	vk::Rect2D rect {};
@@ -402,7 +433,6 @@ void SelectionOutline::recordMask(vk::CommandBuffer cmd, uint32_t frame_index, v
 			rect = unite(rect, sphereRect(view_projection, proxy.bounds_center, proxy.bounds_radius, m_extent));
 		}
 	}
-	const uint32_t volumes = prepareVolumes(frame_index);
 	if (volumes > 0) {
 		forEachOutlinedVolume(*frame, [&](const VoxelVolumeProxy& proxy) {
 			rect = unite(rect, sphereRect(view_projection, proxy.bounds_center, proxy.bounds_radius, m_extent));
@@ -561,7 +591,24 @@ void SelectionOutline::recordResolve(vk::CommandBuffer cmd, uint32_t frame_index
 	target.endScope(cmd);
 }
 
+void SelectionOutline::recordHighlights(vk::CommandBuffer cmd, uint32_t frame_index) {
+	if (m_highlight_colors.empty() || !m_highlight_pipeline.isReady() || frame_index >= m_voxel_sets.size()) {
+		return;
+	}
+	const vk::PipelineLayout layout = *m_mask_layout.getPipelineLayout();
+	cmd.bindPipeline(vk::PipelineBindPoint::eGraphics, m_highlight_pipeline.getPipeline());
+	cmd.bindDescriptorSets(
+	    vk::PipelineBindPoint::eGraphics, layout, 0, std::array {*m_mask_sets[frame_index], *m_voxel_sets[frame_index]}, {}
+	);
+	for (uint32_t i = 0; i < m_highlight_colors.size(); ++i) {
+		const MaskPush push {.instance = m_highlight_first + i, .color = m_highlight_colors[i]};
+		cmd.pushConstants(layout, vk::ShaderStageFlagBits::eAll, 0, sizeof(MaskPush), &push);
+		cmd.draw(36, 1, 0, 0);
+	}
+}
+
 void SelectionOutline::recordOutline(vk::CommandBuffer cmd, uint32_t frame_index) {
+	recordHighlights(cmd, frame_index);
 	if (!m_drawn || frame_index >= m_outline_sets.size()) {
 		return;
 	}

@@ -11,6 +11,7 @@
 #include "toast/renderer/debug/voxel_debug.hpp"
 #include "toast/renderer/lighting/clustered_lighting_constants.hpp"
 #include "toast/renderer/passes/debug/perf_window.hpp"
+#include "toast/renderer/passes/debug/physics_window.hpp"
 #include "toast/renderer/passes/geometry/skinning_pass.hpp"
 #include "toast/renderer/passes/lighting/cluster_lighting_pass.hpp"
 #include "toast/renderer/passes/lighting/environment_pass.hpp"
@@ -449,6 +450,13 @@ void DebugPass::update(uint32_t frame_index, float dt) {
 			m_perf->draw();
 		}
 
+		if (show_windows && physics::tunables().debug_window) {
+			if (!m_physics) {
+				m_physics = std::make_unique<PhysicsWindow>();
+			}
+			m_physics->draw();
+		}
+
 		if (!m_voxels) {
 			m_voxels = std::make_unique<voxel_debug::Monitor>();
 		}
@@ -680,198 +688,6 @@ void DebugPass::update(uint32_t frame_index, float dt) {
 			}
 
 			m_voxels->drawPanel(*frame);
-
-			if (ImGui::CollapsingHeader("Voxel physics")) {
-				const physics::Simulator::PhysicsStepProfile& phys = physics::Simulator::stepProfile();
-
-				ImGui::Text(
-				    "Tick %6.2f ms  damage %.2f  connectivity %.2f  characters %.2f  narrow %.2f  solve %.2f",
-				    phys.tick_ms,
-				    phys.damage_apply_ms,
-				    phys.connectivity_ms,
-				    phys.character_step_ms,
-				    phys.narrow_phase_ms,
-				    phys.solve_ms
-				);
-				if (phys.ticks_this_frame > 1) {
-					ImGui::TextColored(
-					    ImVec4(1.0f, 0.7f, 0.2f, 1.0f),
-					    "The fixed step accumulator ran %zu ticks this frame trying to catch up, roughly %zu x the "
-					    "numbers above, not one of them%s",
-					    phys.ticks_this_frame,
-					    phys.ticks_this_frame,
-					    phys.ticks_capped_by_time_budget ? " (stopped by the burst time budget, not max_steps)" : ""
-					);
-				}
-				ImGui::TextDisabled(
-				    "%zu bodies (%zu awake), %zu voxel shapes, %zu manifolds, %zu constraints",
-				    phys.body_count,
-				    phys.awake_body_count,
-				    phys.voxel_shape_count,
-				    phys.manifold_count,
-				    phys.constraints
-				);
-				if (phys.character_sweep_calls > 0 || phys.character_overlap_calls > 0) {
-					ImGui::TextDisabled(
-					    "Characters: %zu sweepCapsule, %zu overlapCapsule calls this tick (each samples the voxel walk "
-					    "several times internally)",
-					    phys.character_sweep_calls,
-					    phys.character_overlap_calls
-					);
-				}
-				ImGui::TextDisabled(
-				    "Solve breakdown: cache %.2f  wake %.2f  prepare %.2f  islands %.2f  solve %.2f  sleep %.2f",
-				    phys.cache_update_ms,
-				    phys.wake_groups_ms,
-				    phys.prepare_constraints_ms,
-				    phys.build_islands_ms,
-				    phys.island_solve_ms,
-				    phys.sleep_update_ms
-				);
-
-				ImGui::Separator();
-				ImGui::Text(
-				    "Connectivity %zu jobs dispatched, %zu stale, %zu shapes still waiting",
-				    phys.connectivity_jobs_dispatched,
-				    phys.connectivity_jobs_stale,
-				    phys.connectivity_shapes_waiting
-				);
-				if (phys.connectivity_shapes_waiting > 0) {
-					ImGui::TextColored(
-					    ImVec4(1.0f, 0.7f, 0.2f, 1.0f), "Connectivity backlog: destruction is outrunning the per tick job cap"
-					);
-				}
-				ImGui::Text(
-				    "Fragments %zu spawned this tick, %zu pending, %zu active (%zu sleep locked), %zu despawned",
-				    phys.fragments_spawned,
-				    phys.fragments_pending,
-				    phys.fragments_active,
-				    phys.fragments_sleep_locked,
-				    phys.fragments_despawned
-				);
-				if (phys.fragment_spawn_failures > 0) {
-					ImGui::TextColored(
-					    ImVec4(1.0f, 0.3f, 0.3f, 1.0f),
-					    "%zu fragment extractions failed this tick, brick pool is full",
-					    phys.fragment_spawn_failures
-					);
-				}
-				if (phys.static_splits_spawned > 0) {
-					ImGui::Text("%zu static bodies split off this tick", phys.static_splits_spawned);
-				}
-
-				ImGui::Separator();
-				const float pool_ratio = phys.brick_pool_capacity > 0 ? static_cast<float>(phys.brick_pool_allocated) /
-				                                                            static_cast<float>(phys.brick_pool_capacity)
-				                                                      : 0.0f;
-				ImVec4 pool_color;
-				if (pool_ratio > 0.9f) {
-					pool_color = ImVec4(1.0f, 0.3f, 0.3f, 1.0f);
-				} else if (pool_ratio > 0.75f) {
-					pool_color = ImVec4(1.0f, 0.7f, 0.2f, 1.0f);
-				} else {
-					pool_color = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
-				}
-				ImGui::TextColored(
-				    pool_color,
-				    "Brick pool %u of %u bricks (%.0f%%)",
-				    phys.brick_pool_allocated,
-				    phys.brick_pool_capacity,
-				    pool_ratio * 100.0f
-				);
-
-				ImGui::Separator();
-				const size_t total_cached = phys.reused_cached_contacts + phys.cold_cached_contacts;
-				const float warm_ratio =
-				    total_cached > 0 ? static_cast<float>(phys.reused_cached_contacts) / static_cast<float>(total_cached) : 1.0f;
-				ImGui::TextDisabled(
-				    "Contacts %zu begin, %zu persist, %zu end, %.0f%% warm started (%zu of %zu)",
-				    phys.contact_begins,
-				    phys.contact_persists,
-				    phys.contact_ends,
-				    warm_ratio * 100.0f,
-				    phys.reused_cached_contacts,
-				    total_cached
-				);
-				ImGui::TextDisabled(
-				    "Sleep %zu slept, %zu woken (%zu approach, %zu racing, %zu contact end, %zu support)",
-				    phys.bodies_slept,
-				    phys.bodies_woken,
-				    phys.woken_by_approach,
-				    phys.woken_by_racing,
-				    phys.woken_by_contact_end,
-				    phys.woken_by_support_loss
-				);
-				ImGui::TextDisabled(
-				    "Constraints %zu warm started, %zu rejected, %zu invalid, %zu islands, %zu parallel batches",
-				    phys.warm_started_constraints,
-				    phys.rejected_constraints,
-				    phys.invalid_constraints,
-				    phys.island_jobs,
-				    phys.max_constraint_batches
-				);
-				ImGui::TextDisabled(
-				    "Narrowphase %zu jobs, %zu candidates, %zu collisions, %zu rejected manifolds, %zu sleeping pairs skipped",
-				    phys.narrow_jobs,
-				    phys.narrow_candidates,
-				    phys.narrow_collisions,
-				    phys.rejected_manifolds,
-				    phys.sleeping_pairs_skipped
-				);
-
-				using PT = physics::NarrowPhasePairType;
-				constexpr std::array<std::pair<PT, const char*>, 4> k_voxel_pairs {
-				  {{PT::sphere_voxel, "Sphere-voxel"},
-					 {PT::box_voxel, "Box-voxel"},
-					 {PT::capsule_voxel, "Capsule-voxel"},
-					 {PT::voxel_voxel, "Voxel-voxel"}}
-				};
-				if (ImGui::BeginTable("##voxel_pair_candidates", 3, ImGuiTableFlags_SizingFixedFit)) {
-					for (const auto& [type, label] : k_voxel_pairs) {
-						ImGui::TableNextColumn();
-						ImGui::TextDisabled("%s", label);
-						ImGui::TableNextColumn();
-						ImGui::TextDisabled("%zu", phys.narrow_pair_candidates[static_cast<size_t>(type)]);
-						ImGui::TableNextColumn();
-						if (physics::tunables().time_narrow_pairs) {
-							ImGui::TextDisabled("%.2f ms", phys.narrow_pair_time_ms[static_cast<size_t>(type)]);
-						} else {
-							ImGui::TextDisabled("timing off");
-						}
-					}
-					ImGui::EndTable();
-				}
-				if (phys.box_voxel_split_pairs > 0 || phys.voxel_voxel_split_pairs > 0) {
-					ImGui::TextDisabled(
-					    "Split across jobs: %zu of %zu box-voxel, %zu of %zu voxel-voxel",
-					    phys.box_voxel_split_pairs,
-					    phys.narrow_pair_candidates[static_cast<size_t>(physics::NarrowPhasePairType::box_voxel)],
-					    phys.voxel_voxel_split_pairs,
-					    phys.narrow_pair_candidates[static_cast<size_t>(physics::NarrowPhasePairType::voxel_voxel)]
-					);
-				}
-				ImGui::TextDisabled(
-				    "Max estimated_voxels this tick: box-voxel %zu (longest axis %.2f m)  voxel-voxel %zu",
-				    phys.box_voxel_max_estimated_voxels,
-				    phys.box_voxel_max_extent_meters,
-				    phys.voxel_voxel_max_estimated_voxels
-				);
-				if (phys.voxel_voxel_resolved_pairs > 0) {
-					ImGui::TextDisabled(
-					    "Voxel-voxel resolved %zu, of those %zu actually overlapped (rest: bounds don't overlap, "
-					    "not a bug)",
-					    phys.voxel_voxel_resolved_pairs,
-					    phys.voxel_voxel_nondegenerate_pairs
-					);
-				}
-				ImGui::TextColored(
-				    ImVec4(1.0f, 0.4f, 1.0f, 1.0f),
-				    "Live thresholds: box-voxel %u  voxel-voxel %u  regions %u",
-				    physics::tunables().box_voxel_split_min_voxels,
-				    physics::tunables().voxel_voxel_split_min_voxels,
-				    physics::tunables().voxel_pair_split_regions
-				);
-			}
 
 			ImGui::Separator();
 			if (voxel_debug::isView(frame->render_mode)) {
