@@ -439,6 +439,12 @@ public:
 
 	void addForce(glm::vec3 force, glm::vec3 offset = {0.0, 0.0, 0.0});
 
+	/** @returns the flat highlight color, alpha 0 when not highlighted */
+	[[nodiscard]]
+	auto highlightColor() const noexcept -> glm::vec4 {
+		return highlighted ? highlight_color : glm::vec4(0.0f);
+	}
+
 protected:
 	/**
 	 * Runs right before editShape on every rebuild, subclasses build their shape here
@@ -675,6 +681,13 @@ protected:
 	/** Draws the box filled instead of as lines */
 	[[Reflect, Name("Fill Shape"), Group("AABB")]]
 	bool aabb_fill = false;
+
+	/** Draws the voxels in a flat color on top of everything, walls included */
+	[[Reflect, Group("Highlight")]]
+	bool highlighted = false;
+
+	[[Reflect, Color, Group("Highlight")]]
+	glm::vec4 highlight_color = glm::vec4(1.0f, 0.2f, 0.2f, 0.6f);
 
 	std::unique_ptr<voxel::Volume> m_volume;
 	std::vector<std::unique_ptr<voxel::Volume>> m_retired_volumes;

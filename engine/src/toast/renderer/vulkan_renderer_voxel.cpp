@@ -279,7 +279,8 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 					.data_only = hidden,
 					.node = node,
 					.outline_id = node->rid(),
-					.piece_outlined = std::ranges::any_of(part.outline_rids, [this](uint64_t rid) { return isOutlined(rid); })
+					.piece_outlined = std::ranges::any_of(part.outline_rids, [this](uint64_t rid) { return isOutlined(rid); }),
+					.highlight = node->highlightColor()
 				});
 				key.push_back({
 					.node_rid = id,
@@ -313,7 +314,8 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			.debug_name = node->name(),
 #endif
 			.data_only = hidden,
-			.node = node
+			.node = node,
+			.highlight = node->highlightColor()
 		});
 		key.push_back({
 			.node_rid = node->rid(),
@@ -692,6 +694,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			  .model = model,
 			  .inverse_model = math.inverse,
 			  .previous_model = math.has_previous ? math.previous_model : model,
+			  .highlight = entry.highlight,
 			  .node_rid = entry.id,
 			  .brick_dims = math.dims,
 			  .record_index = math.record,

@@ -1930,6 +1930,7 @@ private:
 		uint64_t outline_id = 0;
 		bool piece_outlined = false;
 		bool outline_only = false;
+		glm::vec4 highlight {0.0f};
 	};
 
 	/// Tick thread scratch that keeps its capacity, thousands of debris fragments made these regrow every tick
