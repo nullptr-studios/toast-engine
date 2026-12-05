@@ -7,6 +7,7 @@
 #pragma once
 
 #include "toast/renderer/core/descriptor_cache.hpp"
+#include "toast/renderer/core/prepare_job.hpp"
 #include "toast/renderer/passes/render_pass_base.hpp"
 #include "toast/renderer/resources/hiz_pyramid.hpp"
 #include "toast/renderer/resources/post_process_target.hpp"
@@ -39,6 +40,10 @@ public:
 	auto stage() const -> RenderStage override {
 		return RenderStage::voxel_gbuffer;
 	}
+
+	/// Starts prepareInstances() on a worker so it overlaps recording up to prepare()
+	void update(uint32_t frame_index, float dt) override;
+	void finishPrepare() override;
 
 	/// @returns false when nothing draws so the caller skips both voxel scopes
 	[[nodiscard]]
@@ -322,7 +327,15 @@ private:
 	/// Front faced outside bricks then back faced inside bricks of the run
 	void recordGlassBricks(vk::CommandBuffer cmd, uint32_t frame_index, GlassStage stage, uint32_t first, uint32_t count);
 	/// Sorts the glass bricks of the instances written this frame far to near into the glass buffer
-	void prepareGlass(uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const VoxelInstanceGpu> instances);
+	void prepareGlass(
+	    uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const VoxelInstanceGpu> instances, bool glass_ready
+	);
+	/// Draw list, instance and bounds buffers, fresh regions, ambient grid and glass list from the frame snapshot only,
+	/// so it runs on a worker; @returns false when nothing draws
+	auto prepareInstances(uint32_t frame_index, bool glass_ready) -> bool;
+	void clearInstances();
+	[[nodiscard]]
+	auto glassReady() const -> bool;
 
 	void bindStorage(uint32_t frame_index, const std::shared_ptr<const VoxelGpuStorage>& storage);
 
@@ -527,6 +540,12 @@ private:
 	std::optional<uint64_t> m_glass_key;
 	/// Min xy max xy in NDC
 	std::optional<glm::vec4> m_glass_screen_bounds;
+
+	/// Every coarse grid fits the cell pass limits
+	bool m_cells_fit = true;
+	/// prepareInstances() from update() to prepare(); last so it joins before the members it writes are destroyed
+	bool m_job_instanced = false;
+	PrepareJob m_instance_job;
 };
 
 }

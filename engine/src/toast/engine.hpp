@@ -45,6 +45,8 @@ public:
 	void createAvaloniaWindow();
 	/// Keeps the startup splash up until the renderer settled, then shows the game window
 	void revealGameWindow();
+	/// Shows the splash over the editor while pipelines build, such as when a level opens
+	void updateEditorSplash();
 
 	auto shootVoxel(
 	    const glm::vec3& origin, const glm::vec3& direction, float max_distance, float energy_density, float fracture_radius

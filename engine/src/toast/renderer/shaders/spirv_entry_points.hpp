@@ -12,6 +12,7 @@
 #include <string>
 #include <string_view>
 #include <toast/export.hpp>
+#include <utility>
 #include <vector>
 
 namespace renderer::spirv {
@@ -32,5 +33,16 @@ auto TOAST_API entryPointNames(std::span<const std::byte> spirv, ExecutionModel 
 auto TOAST_API resolveEntryPoint(
     std::span<const std::byte> spirv, ExecutionModel model, const std::string& requested, std::string_view debug_name
 ) -> std::string;
+
+/// A bundle holds one SPIR-V module per entry point, for shaders compiled with split-entry-points
+[[nodiscard]]
+auto TOAST_API isBundle(std::span<const std::byte> bytes) -> bool;
+
+[[nodiscard]]
+auto TOAST_API makeBundle(const std::vector<std::pair<std::string, std::vector<std::byte>>>& entries) -> std::vector<std::byte>;
+
+/// Empty when @p bytes is not a bundle or has no module for @p entry
+[[nodiscard]]
+auto TOAST_API bundleEntry(std::span<const std::byte> bytes, std::string_view entry) -> std::span<const std::byte>;
 
 }

@@ -44,6 +44,8 @@ private:
 	struct MaskPush {
 		uint32_t instance = 0;
 		uint32_t test_occlusion = 0;
+		std::array<uint32_t, 2> pad {};
+		glm::vec4 color {0.0f};
 	};
 
 	/// Mirrors selection_outline.slang PushConstants
@@ -58,11 +60,14 @@ private:
 	static constexpr uint32_t k_max_volumes = 64;
 
 	void createTargets(vk::Extent2D extent);
-	void createMaskPipelines(vk::Extent2D extent);
+	void createMaskPipelines(vk::Format output_format, vk::Format depth_format, vk::Extent2D extent);
 	void createOutlinePipelines(vk::Format output_format, vk::Format depth_format, vk::Extent2D extent);
 
-	/// Bound voxel instances or 0 when no outlined volume can draw
+	/// Bound outlined voxel instances, the highlighted ones follow them and their count goes to m_highlights
 	auto prepareVolumes(uint32_t frame_index) -> uint32_t;
+
+	/// Highlighted volumes in flat color over everything
+	void recordHighlights(vk::CommandBuffer cmd, uint32_t frame_index);
 
 	/// Averages the outline over the jitter sequence while the camera and selection hold still
 	void recordResolve(vk::CommandBuffer cmd, uint32_t frame_index, bool reset);
@@ -81,6 +86,10 @@ private:
 	ShaderLayout m_mask_layout;
 	VulkanPipeline m_mesh_pipeline;
 	VulkanPipeline m_voxel_pipeline;
+	VulkanPipeline m_highlight_pipeline;
+	/// Instances after the outlined ones and their colors
+	uint32_t m_highlight_first = 0;
+	std::vector<glm::vec4> m_highlight_colors;
 	std::vector<vk::raii::DescriptorSet> m_mask_sets;
 	std::vector<vk::raii::DescriptorSet> m_voxel_sets;
 	std::vector<vma::raii::Buffer> m_volume_buffers;

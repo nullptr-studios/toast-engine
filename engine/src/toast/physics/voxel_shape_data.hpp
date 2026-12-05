@@ -36,6 +36,7 @@ struct VoxelShapeData {
 	uint32_t surface_revision = 1;
 	uint32_t solid_voxel_count = 0;
 	AnchorMask anchor_mask = k_anchor_null;
+	AuthoredAnchors authored_anchors;
 	bool connectivity_dirty = false;
 	std::optional<FragmentPush> pending_push;
 	std::vector<DetachedComponent> detached_components;

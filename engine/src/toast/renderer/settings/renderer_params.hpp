@@ -516,7 +516,7 @@ struct RendererParams : toast::params::Group<"renderer"> {
 	    &display_debug_overlay, "display.debug_overlay", false,
 	    {.name = "Debug overlay in game",
 			 .kind = Kind::debug,
-			 .description = "Show the debug windows in the game and free the cursor. F3 toggles it"}
+			 .description = "Show the debug windows in the game and free the cursor. F4 toggles it"}
 	);
 	int64_t view_mode = param(
 	    &view_mode, "view_mode", 0,

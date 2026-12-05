@@ -29,6 +29,9 @@ public:
 
 	virtual void update(uint32_t frame_index, float dt) { }
 
+	/// @brief Joins CPU work update() started for this frame; called once the frame is recorded
+	virtual void finishPrepare() { }
+
 	/// @brief Records outside any rendering scope before the main scope opens
 	virtual void recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) { }
 

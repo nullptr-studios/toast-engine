@@ -267,6 +267,119 @@ auto Simulator::windBlocked(const glm::vec3& position, const glm::vec3& toward, 
 	return blocked;
 }
 
+namespace {
+
+constexpr float k_tunneling_min_step = 0.4f * voxel::k_voxel_size;
+constexpr float k_tunneling_allowed_depth = 0.2f * voxel::k_voxel_size;
+constexpr float k_tunneling_corner_inset = 0.25f * voxel::k_voxel_size;
+constexpr float k_tunneling_min_facing = 0.2f;
+
+}
+
+void Simulator::limitTunneling(BodyID id, Body& body, const Shape& shape) {
+	const glm::vec3 previous_center = body.previous_position + (body.previous_rotation * body.local_center_of_mass);
+	const glm::vec3 step = body.worldCenterOfMass() - previous_center;
+	const float distance = glm::length(step);
+	if (not(distance > k_tunneling_min_step)) {
+		return;
+	}
+	const glm::vec3 direction = step / distance;
+
+	glm::vec3 local_center;
+	glm::quat local_rotation;
+	glm::vec3 half;
+	if (shape.type == ShapeType::voxel) {
+		const AABB& bounds = shape.voxel.local_bounds;
+		local_rotation = shape.voxel.local_rotation;
+		local_center = shape.voxel.local_center + (local_rotation * ((bounds.min + bounds.max) * 0.5f));
+		half = (bounds.max - bounds.min) * 0.5f;
+	} else if (shape.type == ShapeType::box) {
+		local_rotation = shape.box.local_rotation;
+		local_center = shape.box.local_center;
+		half = shape.box.size * 0.5f;
+	} else {
+		return;
+	}
+	half = glm::max(half - glm::vec3(k_tunneling_corner_inset), glm::vec3(0.0f));
+	const glm::vec3 box_center = body.previous_position + (body.previous_rotation * local_center);
+	const glm::mat3 axes = glm::mat3_cast(body.previous_rotation * local_rotation);
+
+	float allowed = distance;
+	const auto probe = [&](const glm::vec3& origin) {
+		const std::optional<RayQuery> query = makeRayQuery(origin, direction, distance, id, k_all_layers);
+		if (not query) {
+			return;
+		}
+		castRay(*query, [&](const RayContact& contact) {
+			const float facing = -glm::dot(contact.normal, direction);
+			const Body* other = tryGetBody(contact.body);
+			const bool holds_still = other != nullptr && other->enabled && (other->type != BodyType::dynamic_body || not other->awake);
+			if (facing < k_tunneling_min_facing || not holds_still || not layersCollide(body.layers, other->layers) ||
+			    std::ranges::binary_search(m_excluded_pairs, bodyPairKey(id, contact.body))) {
+				return query->max_distance;
+			}
+			const float reach = contact.distance + (k_tunneling_allowed_depth / facing);
+			allowed = std::min(allowed, reach);
+			return contact.distance;
+		});
+	};
+
+	probe(box_center);
+	for (int corner = 0; corner < 8; ++corner) {
+		const glm::vec3 sign {(corner & 1) != 0 ? 1.0f : -1.0f, (corner & 2) != 0 ? 1.0f : -1.0f, (corner & 4) != 0 ? 1.0f : -1.0f};
+		const glm::vec3 offset = axes * (sign * half);
+		if (glm::dot(offset, direction) < 0.0f) {
+			continue;
+		}
+		probe(box_center + offset);
+	}
+
+	if (allowed < distance) {
+		body.position -= direction * (distance - std::max(allowed, 0.0f));
+		++m_profile.tunneling_limited;
+	}
+}
+
+void Simulator::limitTunnelingOfFastBodies(std::span<const uint32_t> moved) {
+	const auto fast = [this](uint32_t index) {
+		const Body& body = m_bodies[index].body;
+		if (body.type != BodyType::dynamic_body || not body.awake) {
+			return false;
+		}
+		const glm::vec3 previous_center = body.previous_position + (body.previous_rotation * body.local_center_of_mass);
+		const glm::vec3 step = body.worldCenterOfMass() - previous_center;
+		return glm::dot(step, step) > k_tunneling_min_step * k_tunneling_min_step;
+	};
+	if (std::ranges::none_of(moved, fast)) {
+		return;
+	}
+	ZoneScopedN("physics::LimitTunneling");
+
+	constexpr uint32_t k_none = ~0u;
+	constexpr uint32_t k_several = ~0u - 1u;
+	m_tunneling_shape_of_body.assign(m_bodies.size(), k_none);
+	for (uint32_t shape_index = 0; shape_index < m_shapes.size(); ++shape_index) {
+		const ShapeSlot& slot = m_shapes[shape_index];
+		if (not slot.occupied || not slot.shape.enabled || slot.shape.owner.slot >= m_bodies.size()) {
+			continue;
+		}
+		uint32_t& entry = m_tunneling_shape_of_body[slot.shape.owner.slot];
+		entry = entry == k_none ? shape_index : k_several;
+	}
+
+	size_t limited = 0;
+	for (const uint32_t index : moved) {
+		const uint32_t shape_index = m_tunneling_shape_of_body[index];
+		if (shape_index >= k_several || not fast(index)) {
+			continue;
+		}
+		BodySlot& slot = m_bodies[index];
+		limitTunneling(BodyID {.slot = index, .generation = slot.generation}, slot.body, m_shapes[shape_index].shape);
+		++limited;
+	}
+	ZoneValue(static_cast<uint64_t>(limited));
+}
+
 auto Simulator::makeRayQuery(glm::vec3 origin, glm::vec3 direction, float max_distance, BodyID ignored, uint32_t layers)
     -> std::optional<RayQuery> {
 	const bool finite_origin = std::isfinite(origin.x) && std::isfinite(origin.y) && std::isfinite(origin.z);

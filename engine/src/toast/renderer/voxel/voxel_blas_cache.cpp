@@ -6,6 +6,7 @@
 
 #include "toast/renderer/core/gpu_sync.hpp"
 
+#include <cassert>
 #include <toast/voxel/voxel_constants.hpp>
 
 namespace renderer {
@@ -137,7 +138,44 @@ void VoxelBlasCache::update(
     vk::CommandBuffer cmd, uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const uint32_t> records,
     uint32_t budget
 ) {
+	prepare(frame_index, storage, records, budget);
+	record(cmd, frame_index);
+}
+
+void VoxelBlasCache::record(vk::CommandBuffer cmd, uint32_t frame_index) {
+	if (m_pending_frame != frame_index) {
+		return;
+	}
+	m_pending_frame.reset();
+	FrameResources& frame = m_frames[frame_index];
+	cmd.copyBuffer(**frame.staging, *m_pool, m_copies);
+	std::vector<const VkAccelerationStructureBuildRangeInfoKHR*> range_ptrs;
+	range_ptrs.reserve(m_ranges.size());
+	for (const auto& range : m_ranges) {
+		range_ptrs.push_back(reinterpret_cast<const VkAccelerationStructureBuildRangeInfoKHR*>(&range));
+	}
+	m_core->getDevice().getDispatcher()->vkCmdBuildAccelerationStructuresKHR(
+	    static_cast<VkCommandBuffer>(cmd),
+	    static_cast<uint32_t>(m_infos.size()),
+	    reinterpret_cast<const VkAccelerationStructureBuildGeometryInfoKHR*>(m_infos.data()),
+	    range_ptrs.data()
+	);
+
+	// The TLAS build that follows references these and every voxel ray reads the brick pool
+	sync::BarrierBatch barriers;
+	barriers.memory(sync::Usage::acceleration_build, sync::Usage::acceleration_build);
+	barriers.memory(sync::Usage::transfer_dst, sync::Usage::compute_storage_read);
+	barriers.memory(sync::Usage::transfer_dst, sync::Usage::fragment_storage_read);
+	barriers.flush(cmd);
+}
+
+void VoxelBlasCache::prepare(
+    uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const uint32_t> records, uint32_t budget
+) {
 	ZoneScoped;
+	// A prepare that was never recorded must not leave lookups pointing at BLASes nothing built
+	assert(!m_pending_frame.has_value() && "VoxelBlasCache::prepare without record");
+	m_pending_frame.reset();
 	if (frame_index >= m_frames.size()) {
 		return;
 	}
@@ -228,11 +266,16 @@ void VoxelBlasCache::update(
 		};
 
 		std::vector<Built> built;
-		std::vector<vk::AccelerationStructureGeometryKHR> geometries;
-		std::vector<vk::AccelerationStructureBuildGeometryInfoKHR> infos;
-		std::vector<vk::AccelerationStructureBuildRangeInfoKHR> ranges;
+		auto& geometries = m_geometries;
+		auto& infos = m_infos;
+		auto& ranges = m_ranges;
+		auto& copies = m_copies;
+		geometries.clear();
+		infos.clear();
+		ranges.clear();
+		copies.clear();
 		std::vector<vk::DeviceSize> scratch_offsets;
-		std::vector<vk::BufferCopy> copies;
+		// Reserved before any info takes the address of a geometry
 		built.reserve(chosen);
 		geometries.reserve(2 * chosen);
 		infos.reserve(2 * chosen);
@@ -318,26 +361,7 @@ void VoxelBlasCache::update(
 				infos[i].scratchData.deviceAddress = scratch_base + scratch_offsets[i];
 			}
 			frame.staging->getAllocation().flush(0, staging_size);
-
-			cmd.copyBuffer(**frame.staging, *m_pool, copies);
-			std::vector<const VkAccelerationStructureBuildRangeInfoKHR*> range_ptrs;
-			range_ptrs.reserve(ranges.size());
-			for (const auto& range : ranges) {
-				range_ptrs.push_back(reinterpret_cast<const VkAccelerationStructureBuildRangeInfoKHR*>(&range));
-			}
-			m_core->getDevice().getDispatcher()->vkCmdBuildAccelerationStructuresKHR(
-			    static_cast<VkCommandBuffer>(cmd),
-			    static_cast<uint32_t>(infos.size()),
-			    reinterpret_cast<const VkAccelerationStructureBuildGeometryInfoKHR*>(infos.data()),
-			    range_ptrs.data()
-			);
-
-			// The TLAS build that follows references these and every voxel ray reads the brick pool
-			sync::BarrierBatch barriers;
-			barriers.memory(sync::Usage::acceleration_build, sync::Usage::acceleration_build);
-			barriers.memory(sync::Usage::transfer_dst, sync::Usage::compute_storage_read);
-			barriers.memory(sync::Usage::transfer_dst, sync::Usage::fragment_storage_read);
-			barriers.flush(cmd);
+			m_pending_frame = frame_index;
 		}
 
 		for (Built& result : built) {

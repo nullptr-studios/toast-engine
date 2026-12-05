@@ -11,6 +11,8 @@ namespace {
 
 constexpr float k_approach_epsilon = 1.0e-4f;
 constexpr float k_kinematic_wake_margin = 0.05f;
+constexpr float k_kinematic_press_down = 0.005f;
+constexpr float k_kinematic_min_move = 1.0e-4f;
 
 auto capsuleProbe(BodyID owner, const CapsuleShape& capsule) -> Shape {
 	return Shape {.owner = owner, .type = ShapeType::capsule, .capsule = capsule};
@@ -830,7 +832,8 @@ void Simulator::moveKinematicBody(BodyID id, const glm::vec3& position, const gl
 		return;
 	}
 
-	const bool moved = body->position != position;
+	const glm::vec3 step = position - body->position;
+	const bool moved = glm::dot(step, step) > k_kinematic_min_move * k_kinematic_min_move;
 	body->position = position;
 	body->rotation = glm::normalize(rotation);
 	body->linear_velocity = velocity;
@@ -839,14 +842,33 @@ void Simulator::moveKinematicBody(BodyID id, const glm::vec3& position, const gl
 	if (not moved) {
 		return;
 	}
+
+	const glm::vec3 gravity = tunables().gravity;
+	const float gravity_length = glm::length(gravity);
+	const glm::vec3 up = gravity_length > 1.0e-6f ? -gravity / gravity_length : glm::vec3 {0.0f};
+	const bool presses_down = glm::dot(step, up) < -k_kinematic_press_down;
+
 	for (const NodeBinding& binding : m_node_bindings) {
 		if (binding.body != id) {
 			continue;
 		}
 		for (const ColliderBinding& collider : binding.colliders) {
-			if (const Shape* shape = tryGetShape(collider.shape)) {
-				wakeBodiesInBounds(worldShapeBounds(*body, *shape).expanded(k_kinematic_wake_margin));
+			const Shape* shape = tryGetShape(collider.shape);
+			if (shape == nullptr) {
+				continue;
 			}
+			const AABB bounds = worldShapeBounds(*body, *shape);
+			AABB wake = bounds.expanded(k_kinematic_wake_margin);
+			if (not presses_down) {
+				for (int axis = 0; axis < 3; ++axis) {
+					if (up[axis] > 0.9f) {
+						wake.min[axis] = bounds.min[axis] + k_kinematic_wake_margin;
+					} else if (up[axis] < -0.9f) {
+						wake.max[axis] = bounds.max[axis] - k_kinematic_wake_margin;
+					}
+				}
+			}
+			wakeBodiesInBounds(wake, true);
 		}
 		break;
 	}

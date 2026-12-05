@@ -98,6 +98,8 @@ public:
 
 	void syncTransform() const;
 
+	void applyWorldPose(const glm::vec3& new_position, const glm::quat& new_rotation) const;
+
 	void syncWorldTransform() const;
 
 	void refreshTransformParent();
@@ -118,6 +120,8 @@ protected:
 	void init();
 
 private:
+	void markDependantsDirty() const;
+
 	mutable bool m_dirty_world = true;
 	Box<Node3D> m_transform_parent;
 

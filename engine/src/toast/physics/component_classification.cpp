@@ -65,11 +65,69 @@ auto brickSlot(glm::ivec3 brick, glm::uvec3 brick_dims) -> uint32_t {
 	// clang-format on
 }
 
+auto touchesAuthoredAnchor(const voxel::BrickPiece& piece, glm::uvec3 brick_size, const AuthoredAnchors& anchors) -> bool {
+	const uint32_t slot = brickSlot(piece.brick, brick_size);
+	const auto found = std::ranges::lower_bound(anchors, slot, {}, &std::pair<uint32_t, voxel::BrickOccupancy>::first);
+	if (found == anchors.end() || found->first != slot) {
+		return false;
+	}
+	for (uint32_t z = 0; z < voxel::k_brick_dim; ++z) {
+		if ((piece.voxels[z] & found->second[z]) != 0) {
+			return true;
+		}
+	}
+	return false;
 }
 
-auto classifyComponents(const voxel::Connectivity& c, glm::uvec3 /*brick_size*/, AnchorMask mask) -> std::vector<ComponentClass> {
+}
+
+auto computeAuthoredAnchors(const voxel::Connectivity& c, glm::uvec3 brick_size) -> AuthoredAnchors {
+	ZoneScopedN("physics::ComputeAuthoredAnchors");
+	constexpr auto dim = static_cast<int32_t>(voxel::k_brick_dim);
+
+	std::vector<int32_t> lowest(c.component_count, std::numeric_limits<int32_t>::max());
+	for (const voxel::BrickPiece& piece : c.pieces) {
+		lowest[piece.component] = std::min(lowest[piece.component], extentOf(piece).min.z);
+	}
+
+	AuthoredAnchors anchors;
+	for (const voxel::BrickPiece& piece : c.pieces) {
+		const int32_t layer = lowest[piece.component] - (piece.brick.z * dim);
+		if (layer < 0 || layer >= dim) {
+			continue;
+		}
+		const uint64_t bits = piece.voxels[static_cast<uint32_t>(layer)];
+		if (bits == 0) {
+			continue;
+		}
+		voxel::BrickOccupancy occupancy {};
+		occupancy[static_cast<uint32_t>(layer)] = bits;
+		anchors.emplace_back(brickSlot(piece.brick, brick_size), occupancy);
+	}
+
+	// merge into one entry
+	std::ranges::sort(anchors, {}, &std::pair<uint32_t, voxel::BrickOccupancy>::first);
+	AuthoredAnchors merged;
+	merged.reserve(anchors.size());
+	for (const auto& [slot, occupancy] : anchors) {
+		if (not merged.empty() && merged.back().first == slot) {
+			for (uint32_t z = 0; z < voxel::k_brick_dim; ++z) {
+				merged.back().second[z] |= occupancy[z];
+			}
+			continue;
+		}
+		merged.emplace_back(slot, occupancy);
+	}
+	return merged;
+}
+
+auto classifyComponents(const voxel::Connectivity& c, glm::uvec3 brick_size, AnchorMask mask, const AuthoredAnchors* anchors)
+    -> std::vector<ComponentClass> {
 	ZoneScopedN("physics::ClassifyComponents");
 	std::vector<ComponentClass> classes(c.component_count, ComponentClass::dropped);
+
+	const bool authored_bottom = anchors != nullptr && hasAnchorFace(mask, AnchorFace::neg_z);
+	const AnchorMask face_mask = authored_bottom ? static_cast<AnchorMask>(mask & ~anchorFaceBit(AnchorFace::neg_z)) : mask;
 
 	OccupiedExtent shape;
 	for (const voxel::BrickPiece& piece : c.pieces) {
@@ -82,7 +140,7 @@ auto classifyComponents(const voxel::Connectivity& c, glm::uvec3 /*brick_size*/,
 		if (classes[piece.component] == ComponentClass::anchored) {
 			continue;
 		}
-		if (pieceTouchesAnchor(piece, shape, mask)) {
+		if ((authored_bottom && touchesAuthoredAnchor(piece, brick_size, *anchors)) || pieceTouchesAnchor(piece, shape, face_mask)) {
 			classes[piece.component] = ComponentClass::anchored;
 		}
 	}

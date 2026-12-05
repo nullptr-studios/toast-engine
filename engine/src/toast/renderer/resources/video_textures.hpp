@@ -32,6 +32,20 @@ public:
 	static void record(vk::CommandBuffer cmd, uint32_t frame_index);
 
 	static void shutdown();
+
+#if defined(TOAST_DEV_TOOLS)
+	struct CacheStats {
+		size_t budget_bytes = 0;
+		/// Reserved by cached videos up front, decoded is how much of that is filled so far
+		size_t reserved_bytes = 0;
+		size_t decoded_bytes = 0;
+		/// Videos over the budget decode every frame into a triple buffer plus per-frame staging instead
+		uint32_t streaming_videos = 0;
+		size_t streaming_bytes = 0;
+	};
+
+	static auto cacheStats() -> CacheStats;
+#endif
 };
 
 }

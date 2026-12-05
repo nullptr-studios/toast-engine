@@ -10,6 +10,7 @@
 #include <atomic>
 #include <format>
 #include <mutex>
+#include <optional>
 
 namespace renderer {
 
@@ -61,6 +62,37 @@ auto createShaderModule(const vk::raii::Device& device, std::span<const std::byt
 	const auto* words = reinterpret_cast<const uint32_t*>(spirv.data());
 	const vk::ShaderModuleCreateInfo shader_module_ci({}, byte_count, words);
 	return {device, shader_module_ci};
+}
+
+/// Swaps a split-entry-points bundle for the module of the entry each stage uses, so the rest only sees plain SPIR-V
+static auto unbundled(const VulkanPipeline::Config& config) -> VulkanPipeline::Config {
+	const auto pick = [&](const std::vector<std::byte>& bytes, const std::string& entry) -> std::vector<std::byte> {
+		const auto code = spirv::bundleEntry(bytes, entry);
+		if (code.empty()) {
+			TOAST_CRITICAL("Render", "{}: entry point '{}' is not in the shader's split entry point bundle", config.debug_name, entry);
+		}
+		return {code.begin(), code.end()};
+	};
+
+	VulkanPipeline::Config out = config;
+	if (config.pipeline_type != VulkanPipeline::PipelineType::graphics) {
+		out.shader_spirv = pick(config.shader_spirv, config.compute_entry);
+		return out;
+	}
+	const bool mesh = !config.mesh_entry.empty();
+	const bool shared_bundle = spirv::isBundle(config.shader_spirv);
+	if ((!config.depth_only || config.depth_fragment) &&
+	    (spirv::isBundle(config.fragment_spirv) || (config.fragment_spirv.empty() && shared_bundle))) {
+		out.fragment_spirv = pick(config.fragment_spirv.empty() ? config.shader_spirv : config.fragment_spirv, config.fragment_entry);
+	}
+	if (mesh && !config.task_entry.empty() &&
+	    (spirv::isBundle(config.task_spirv) || (config.task_spirv.empty() && shared_bundle))) {
+		out.task_spirv = pick(config.task_spirv.empty() ? config.shader_spirv : config.task_spirv, config.task_entry);
+	}
+	if (shared_bundle) {
+		out.shader_spirv = pick(config.shader_spirv, mesh ? config.mesh_entry : config.vertex_entry);
+	}
+	return out;
 }
 
 auto createGraphicsPipelineImpl(
@@ -395,9 +427,13 @@ auto pipelinesBuilt() noexcept -> uint64_t {
 	return g_built.load(std::memory_order_acquire);
 }
 
-auto VulkanPipeline::rebuild(const VulkanCore& core, const Config& config) -> void {
+auto VulkanPipeline::rebuild(const VulkanCore& core, const Config& bundled_config) -> void {
 	ZoneScoped;
 	reset();
+	const bool bundled = spirv::isBundle(bundled_config.shader_spirv) || spirv::isBundle(bundled_config.fragment_spirv) ||
+	                     spirv::isBundle(bundled_config.task_spirv);
+	std::optional<Config> unbundled_config;
+	const Config& config = bundled ? unbundled_config.emplace(unbundled(bundled_config)) : bundled_config;
 
 	if (!config.pipeline_layout) {
 		TOAST_CRITICAL("Render", "A valid pipeline_layout must be provided!");

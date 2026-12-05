@@ -6,6 +6,7 @@
 
 #include "toast/renderer/core/descriptor_cache.hpp"
 #include "toast/renderer/core/gpu_sync.hpp"
+#include "toast/renderer/core/prepare_job.hpp"
 #include "toast/renderer/core/vulkan_common.hpp"
 #include "toast/renderer/gpu_types.hpp"
 #include "toast/renderer/lighting/gi_clip_math.hpp"
@@ -37,6 +38,11 @@ public:
 	static constexpr uint32_t k_max_tail = 5;
 	/// Mirrors gi_clip_common kGiClipFaces
 	static constexpr uint32_t k_faces = 6;
+
+	/// Starts the body and edit box gather on a worker from the frame snapshot, record() joins it
+	void beginPrepare(uint32_t frame_index);
+	/// Joins it when record() did not run this frame
+	void finishPrepare();
 
 #if defined(TOAST_DEV_TOOLS)
 	/// What the last fill refilled and why
@@ -256,6 +262,9 @@ private:
 	std::array<DirectionalLightData, k_max_directional_lights> m_last_suns {};
 	uint32_t m_last_sun_count = 0;
 	std::vector<GpuLight> m_last_lights;
+
+	/// gatherBodies and the edit gather from beginPrepare() to record(); after the state it writes so it joins first
+	PrepareJob m_prepare_job;
 
 #if defined(TOAST_DEV_TOOLS)
 	mutable std::mutex m_stats_mutex;

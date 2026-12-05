@@ -23,11 +23,16 @@
 #include "voxel_render.hpp"
 #include "voxel_shape_data.hpp"
 
+#if defined(TOAST_DEV_TOOLS)
+#include "debug_snapshot.hpp"
+#endif
+
 #include <atomic>
 #include <cstdint>
 #include <deque>
 #include <functional>
 #include <glm/glm.hpp>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -234,6 +239,8 @@ public:
 		double sleep_update_ms = 0.0;
 
 		size_t body_count = 0;
+		/// Enabled dynamic bodies, awake_body_count counts only these
+		size_t dynamic_body_count = 0;
 		size_t awake_body_count = 0;
 		size_t voxel_shape_count = 0;
 		size_t manifold_count = 0;
@@ -253,6 +260,8 @@ public:
 		size_t fragments_active = 0;
 		size_t fragments_sleep_locked = 0;
 		size_t fragments_despawned = 0;
+		size_t tunneling_limited = 0;
+		size_t reused_contact_pairs = 0;
 		size_t fragments_evicted = 0;
 		size_t static_splits_spawned = 0;
 
@@ -271,6 +280,19 @@ public:
 	/// The last tick profile is safe to read from another thread between ticks
 	[[nodiscard]]
 	static auto stepProfile() -> const PhysicsStepProfile&;
+
+#if defined(TOAST_DEV_TOOLS)
+	/// Copies the last snapshot taken while physics.debug.window was on, false until there is one
+	static auto copyDebugSnapshot(PhysicsDebugSnapshot& out) -> bool;
+	/// Islands are rebuilt every tick so the selection is the island's sort_key, cleared once no island has it
+	static void setDebugSelectedIsland(std::optional<BodyID> sort_key);
+	[[nodiscard]]
+	static auto debugSelectedIsland() -> std::optional<BodyID>;
+	/// One body boxed in white in the world, cleared once the body is gone
+	static void setDebugSelectedBody(std::optional<BodyID> body);
+	[[nodiscard]]
+	static auto debugSelectedBody() -> std::optional<BodyID>;
+#endif
 
 	/// Stamps how many ticks the accumulator ran once it stops catching up for this frame
 	static void recordTickBurst(size_t steps, bool time_budget_reached);
@@ -361,6 +383,9 @@ public:
 	[[nodiscard]]
 	auto takeDebrisSpawns() -> std::vector<DebrisSpawn>;
 
+	[[nodiscard]]
+	auto takeDebrisPushes() -> std::vector<DebrisPush>;
+
 	/// Simulator running the current step, null outside a play session
 	[[nodiscard]]
 	static auto current() -> Simulator*;
@@ -372,6 +397,10 @@ public:
 	[[nodiscard]]
 	static auto wind() -> glm::vec3;
 	static void resetWind();
+
+	/// Destroys every body no node owns (fragments, static splits, queued pieces) and the GPU debris, for a scene change
+	/// @note Runs as a request when called off the simulator thread
+	static void clearUnownedBodies();
 
 private:
 	enum class SimulationPhase : uint8_t {
@@ -402,13 +431,21 @@ private:
 		BodyID body;
 		toast::Box<Rigidbody> node;
 		std::vector<ColliderBinding> colliders;
+		toast::Box<DynamicRigidbody> dynamic;
+		glm::vec3 published_position = glm::vec3(std::numeric_limits<float>::quiet_NaN());
+		glm::quat published_rotation = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
 	};
+
+	static constexpr uint64_t k_static_revisit = 8;
 
 	struct VoxelNodeBinding {
 		BodyID body;
 		ShapeID shape;
 		toast::Box<toast::VoxelNode> node;
+		uint32_t part_hint = 0;
 		bool is_part = false;
+		bool fixed_body = false;
+		bool published_asleep = false;
 		uint32_t source_revision = 0;
 		uint64_t part_key = 0;
 		uint64_t source_model = 0;
@@ -435,6 +472,8 @@ private:
 		float rest_seconds = 0.0f;
 		glm::vec3 rest_center = {};
 		glm::quat rest_rotation = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
+		/// Palette max_emissive below which the glow snaps off, 0 once it has or for a piece with no emissive voxel
+		float glow_floor = 0.0f;
 	};
 
 	struct PendingFragments {
@@ -470,6 +509,9 @@ private:
 	/// @returns true if a static body is within @p distance of @p position along @p toward
 	[[nodiscard]]
 	auto windBlocked(const glm::vec3& position, const glm::vec3& toward, float distance, BodyID ignored) const -> bool;
+
+	void limitTunneling(BodyID id, Body& body, const Shape& shape);
+	void limitTunnelingOfFastBodies(std::span<const uint32_t> moved);
 
 	[[nodiscard]]
 	static auto makeRayQuery(glm::vec3 origin, glm::vec3 direction, float max_distance, BodyID ignored, uint32_t layers)
@@ -588,13 +630,15 @@ private:
 	void addExclusion(BodyID a, BodyID b);
 	void removeExclusion(BodyID a, BodyID b);
 	void adjustJointContacts(std::vector<Manifold>& manifolds);
-	void wakeBodiesInBounds(const AABB& bounds);
+	void wakeBodiesInBounds(const AABB& bounds, bool exact = false);
 	void convertImpulsesToDamage(std::span<const SimulationIsland> islands);
 	void wakeDisturbedSleepers(float dt);
 	void unlockDisturbedFragments();
 	void markSupportedBodies();
 	[[nodiscard]]
 	auto isStill(const Body& body, float scale) const -> bool;
+	[[nodiscard]]
+	auto isStill(const Body& body, float scale, const glm::vec3& linear_velocity, const glm::vec3& angular_velocity) const -> bool;
 	[[nodiscard]]
 	auto sleepScale(size_t slot) const -> float;
 	[[nodiscard]]
@@ -608,6 +652,28 @@ private:
 	[[nodiscard]]
 	auto generateManifoldsAsync(CollisionWorldView world, std::span<const BroadPhasePair> candidates) -> std::vector<Manifold>;
 
+	struct PersistentContacts {
+		BroadPhasePair pair;
+		uint32_t revision_a = 0;
+		uint32_t revision_b = 0;
+		uint64_t content_a = 0;
+		uint64_t content_b = 0;
+		glm::vec3 relative_position = {};
+		glm::quat relative_rotation = {1.0f, 0.0f, 0.0f, 0.0f};
+		float lever = 0.0f;
+		std::vector<Manifold> manifolds;
+		std::vector<std::array<glm::vec3, 4>> points_b;
+		uint64_t found_tick = 0;
+		uint64_t used_tick = 0;
+	};
+
+	auto reusePersistentContacts(CollisionWorldView world, const BroadPhasePair& pair, std::vector<Manifold>& out) -> bool;
+	void storePersistentContacts(
+	    CollisionWorldView world, std::span<const BroadPhasePair> searched, std::span<const Manifold> found
+	);
+	[[nodiscard]]
+	auto persistentContactKey(CollisionWorldView world, const BroadPhasePair& pair) const -> std::optional<PersistentContacts>;
+
 	[[nodiscard]]
 	/// Returns m_constraints, valid until the next call
 	auto prepareConstraints(const std::vector<Manifold>& manifolds) -> std::vector<Constraint>&;
@@ -618,6 +684,29 @@ private:
 	auto buildIslands(std::span<const Manifold> manifolds, const std::vector<Constraint>& constraints)
 	    -> std::vector<SimulationIsland>&;
 	void updateCache(std::span<const Manifold> manifolds);
+
+	struct BodyOwner {
+		BodyID body;
+		toast::Box<Rigidbody> rigidbody;
+		toast::Box<toast::VoxelNode> voxel;
+	};
+
+	struct ContactNotice {
+		toast::Box<Rigidbody> rigidbody;
+		toast::Box<toast::VoxelNode> voxel;
+		BodyID other_body;
+		toast::Box<toast::Node> other_node;
+		bool begin = false;
+	};
+	struct ContactNoticeBatch;
+
+	[[nodiscard]]
+	auto ownerOf(BodyID body) -> const BodyOwner*;
+	void invalidateBodyOwners();
+	void queueContactNotice(const BroadPhasePair& pair, bool begin);
+	void flushContactNotices();
+	static void deliverContactNotices(std::span<ContactNotice> notices);
+
 	[[nodiscard]]
 	auto findCachedContact(const BroadPhasePair& pair, uint8_t normal_index, ContactFeatureID feature_a, ContactFeatureID feature_b)
 	    -> CachedContact*;
@@ -631,6 +720,10 @@ private:
 	auto shapeRevision(ShapeID shape) const -> uint32_t;
 	void incrementShapeRevision(ShapeID shape);
 	void solveIslands(std::vector<SimulationIsland>& islands);
+	void solveJointedIsland(
+	    SimulationIsland& island, uint32_t substeps, float substep_dt, uint32_t substep_iterations, uint32_t position_iterations,
+	    size_t& invalid_constraint_count
+	);
 	[[nodiscard]]
 	auto solveConstraintBatch(std::span<Constraint> batch) -> size_t;
 	[[nodiscard]]
@@ -640,8 +733,16 @@ private:
 	auto publishTransform(NodeBinding& binding) -> bool;
 	[[nodiscard]]
 	auto publishVoxelTransform(VoxelNodeBinding& binding) -> bool;
+	[[nodiscard]]
+	auto sleepingAndPublished(const VoxelNodeBinding& binding) const -> bool;
+
+	[[nodiscard]]
+	auto isQuiet() const -> bool;
 	void publishVoxelRenderRecords();
+	auto ownedVoxelShapes() -> std::span<const uint32_t>;
 	void rebuildRenderPoseLookup();
+	[[nodiscard]]
+	auto renderDriverBody(const toast::Node& node) const -> BodyID;
 
 	static auto velocityAtPoint(const Body& body, const glm::vec3& r) -> glm::vec3;
 	static auto effectiveMassAlong(
@@ -656,6 +757,11 @@ private:
 	[[nodiscard]]
 	auto correctPositions(std::span<const size_t> manifold_indices) -> size_t;
 	void publishProfile(std::span<const SimulationIsland> islands);
+#if defined(TOAST_DEV_TOOLS)
+	void captureDebugSnapshot(std::span<const SimulationIsland> islands);
+	/// Island index per body slot, k_debug_no_island for bodies in none
+	void fillBodyIslands(std::span<const SimulationIsland> islands, std::vector<uint32_t>& out) const;
+#endif
 
 	/// @param deferred_dirty when set only carves and collects the dirty bricks, finishSourceCarve does the rest once
 	void clearFragmentFromSource(
@@ -697,6 +803,7 @@ private:
 	void retireVoxelBody(BodyID id);
 	auto debrisIfSmall(ShapeID shape) -> bool;
 	void destroyFragmentsOf(BodyID origin);
+	void destroyAllFragments();
 
 	[[nodiscard]]
 	auto voxelNodeFor(ShapeID shape) -> toast::VoxelNode*;
@@ -714,6 +821,7 @@ private:
 	[[nodiscard]]
 	auto reconcileComponent(const voxel::Volume& volume, const DetachedComponent& component) const -> bool;
 	void enforceFragmentBudget(float dt);
+	void fadeFragmentGlow(float dt);
 	void unlockSleep(BodyID id);
 	void recheckNeighborsOf(BodyID id);
 	void rebuildFragmentIndex();
@@ -750,6 +858,8 @@ private:
 	std::vector<uint8_t> m_joint_active;
 	std::vector<uint32_t> m_joint_next_free_batch;
 	std::vector<uint32_t> m_joint_wave;
+	std::vector<uint8_t> m_joint_substepped;
+	std::vector<uint8_t> m_joint_hovering;
 	std::vector<uint64_t> m_excluded_pairs;
 	Body m_world_body {.type = BodyType::static_body, .inverse_mass = 0.0f};
 
@@ -768,6 +878,10 @@ private:
 	std::vector<BrokenJoint> m_broken_joints;
 	std::vector<NodeBinding> m_node_bindings;
 	std::vector<VoxelNodeBinding> m_voxel_bindings;
+	bool m_body_owners_dirty = true;
+	std::vector<BodyOwner> m_body_owners;
+	std::vector<ContactNotice> m_contact_notices;
+	std::vector<toast::VoxelNode*> m_mass_dirty_nodes;
 
 	/// Persistent wake/sleep scratch sized to m_bodies each tick instead of reallocated
 	std::vector<uint8_t> m_body_supported;
@@ -799,6 +913,10 @@ private:
 
 	/// Reused across waves instead of a fresh vector every iteration x wave x tick
 	std::vector<size_t> m_wave_chunk_invalid_counts;
+	std::vector<glm::vec3> m_joint_predicted_center;
+	std::vector<size_t> m_jointed_invalid_counts;
+	std::vector<size_t> m_jointed_order;
+	std::vector<std::vector<size_t>> m_jointed_jobs;
 
 	std::vector<ShapeSlot> m_shapes;
 	std::deque<uint32_t> m_free_shape_slots;
@@ -808,16 +926,32 @@ private:
 	std::vector<CachedManifold> m_cached_manifolds;
 	/// Swapped with m_cached_manifolds every updateCache so neither side reallocates
 	std::vector<CachedManifold> m_cached_manifolds_next;
+	std::unordered_map<uint64_t, PersistentContacts> m_persistent_contacts;
 	mutable PhysicsStepProfile m_profile;
 	PhysicsStepProfile m_published_profile;
+#if defined(TOAST_DEV_TOOLS)
+	std::mutex m_debug_mutex;
+	PhysicsDebugSnapshot m_debug_snapshot;
+	PhysicsDebugSnapshot m_debug_scratch;
+	std::vector<DebugTickSample> m_debug_history;
+	size_t m_debug_history_head = 0;
+	/// Wall time per island index, only jointed islands are timed
+	std::vector<float> m_debug_island_ms;
+	/// slot << 32 | generation, all ones for none
+	std::atomic<uint64_t> m_debug_selected_island {std::numeric_limits<uint64_t>::max()};
+	std::atomic<uint64_t> m_debug_selected_body {std::numeric_limits<uint64_t>::max()};
+	bool m_debug_captured = false;
+#endif
 
 	std::vector<VoxelShapeSlot> m_voxel_shapes;
 	std::deque<uint32_t> m_free_voxel_shape_slots;
 	std::vector<VoxelRenderRecord> m_voxel_render_records;
 	std::vector<DebrisSpawn> m_debris_spawns;
+	std::vector<DebrisPush> m_debris_pushes;
 
 	TOAST_LOCKABLE(std::mutex, m_damage_mutex, "Physics damage");
 	std::vector<DamageCommand> m_damage_commands;
+	bool m_connectivity_scan_needed = true;
 	std::vector<DebugDirtyBrick> m_debug_dirty_bricks;
 
 	uint64_t m_next_fragment_sequence = 1;
@@ -840,9 +974,11 @@ private:
 
 	float m_interpolation_alpha = 0.0f;
 
-	/// Nearest dynamic body above each node uid rebuilt by syncRenderPoses
-	std::unordered_map<uint64_t, BodyID> m_render_body_of_node;
-
+	std::vector<std::pair<const toast::Node*, BodyID>> m_render_pose_drivers;
+	std::vector<uint32_t> m_integrate_work;
+	std::vector<uint32_t> m_tunneling_shape_of_body;
+	std::vector<ShapeID> m_split_shapes;
+	std::vector<uint32_t> m_owned_shape_slots;
 	event::Listener m_listener;
 
 	// triggers stuff

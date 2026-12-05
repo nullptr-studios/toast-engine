@@ -130,6 +130,8 @@ auto EnvironmentPass::uploadEquirect(const assets::HdrImage& image) -> bool {
 		return false;
 	}
 
+	// The tick switches environments while the render thread may be recording a frame that binds the old image
+	const auto recording = VulkanRenderer::instance->pauseRecording();
 	VulkanRenderer::instance->waitGpuIdle();
 
 	m_equirect_view.reset();

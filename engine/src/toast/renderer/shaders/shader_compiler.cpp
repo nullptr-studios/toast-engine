@@ -6,9 +6,11 @@
 
 #include "toast/renderer/core/depth_convention.hpp"
 #include "toast/renderer/shaders/slang_vfs.hpp"
+#include "toast/renderer/shaders/spirv_entry_points.hpp"
 
 #include <condition_variable>
 #include <cstdlib>
+#include <exception>
 #include <slang-com-ptr.h>
 #include <slang.h>
 #include <thread>
@@ -284,84 +286,169 @@ void logDiagnostics(const Slang::ComPtr<slang::IBlob>& diagnostics, std::string_
 	}
 }
 
-auto compileModule(std::string_view module_name, std::string_view source_path, std::string_view source) -> CompiledShaderCode {
+/// One entry point on its own session, so the optimizer only sees what that entry reaches
+auto compileEntryPoint(
+    std::string_view module_name, std::string_view source_path, std::string_view source, const std::string& entry
+) -> std::vector<std::byte> {
 	ZoneScoped;
 	const SlangGlobalSessionPool::Lease global_session;
 	auto slang_session = createSession(global_session.get());
 
-	Slang::ComPtr<slang::IModule> slang_module;
-	Slang::ComPtr<slang::IBlob> slang_diagnostics;
-
 	Slang::ComPtr<ISlangBlob> source_blob;
 	source_blob.attach(SlangVfs::makeBlob(source.data(), source.size()));
-
+	Slang::ComPtr<slang::IBlob> diagnostics;
 	const std::string module_name_str(module_name);
 	const std::string source_path_str(source_path);
-
-	SlangVfs::Recorder import_recorder;
-	slang_module = slang_session->loadModuleFromSource(
-	    module_name_str.c_str(), source_path_str.c_str(), source_blob, slang_diagnostics.writeRef()
+	// Its load warnings were already logged by the whole-module pass
+	Slang::ComPtr<slang::IModule> slang_module(
+	    slang_session->loadModuleFromSource(module_name_str.c_str(), source_path_str.c_str(), source_blob, diagnostics.writeRef())
 	);
-
-	logDiagnostics(slang_diagnostics, source_path);
-
-	if (!slang_module) {
-		TOAST_ERROR("Render", "Failed to load Slang module: {}", source_path);
+	Slang::ComPtr<slang::IEntryPoint> entry_point;
+	if (!slang_module || SLANG_FAILED(slang_module->findEntryPointByName(entry.c_str(), entry_point.writeRef())) || !entry_point) {
+		logDiagnostics(diagnostics, source_path);
+		TOAST_ERROR("Render", "Failed to find entry point {} in {}", entry, source_path);
 		return {};
 	}
 
-	const std::array<slang::IComponentType*, 1> components {slang_module};
+	const std::array<slang::IComponentType*, 2> components {slang_module, entry_point};
 	Slang::ComPtr<slang::IComponentType> program;
-	slang_session->createCompositeComponentType(components.data(), 1, program.writeRef());
-	if (!program) {
-		TOAST_ERROR("Render", "Failed to create Slang composite component for: {}", source_path);
-		return {};
-	}
-
-	// Reflection must come from the linked program since the composite misses parameters owned by imports
 	Slang::ComPtr<slang::IComponentType> linked_program;
-	Slang::ComPtr<slang::IBlob> link_diagnostics;
-	program->link(linked_program.writeRef(), link_diagnostics.writeRef());
-	logDiagnostics(link_diagnostics, source_path);
-	if (!linked_program) {
-		TOAST_ERROR("Render", "Failed to link Slang program for: {}", source_path);
-		return {};
+	slang_session->createCompositeComponentType(components.data(), components.size(), program.writeRef());
+	if (program) {
+		program->link(linked_program.writeRef(), diagnostics.writeRef());
 	}
-
 	Slang::ComPtr<slang::IBlob> spirv_blob;
-	Slang::ComPtr<slang::IBlob> spirv_diagnostics;
-	const SlangResult got = slang_module->getTargetCode(0, spirv_blob.writeRef(), spirv_diagnostics.writeRef());
-	logDiagnostics(spirv_diagnostics, source_path);
-	if (SLANG_FAILED(got) || !spirv_blob || spirv_blob->getBufferSize() == 0) {
-		TOAST_ERROR("Render", "Failed to get SPIR-V target code for: {}", source_path);
+	if (!linked_program || SLANG_FAILED(linked_program->getEntryPointCode(0, 0, spirv_blob.writeRef(), diagnostics.writeRef())) ||
+	    !spirv_blob || spirv_blob->getBufferSize() == 0) {
+		logDiagnostics(diagnostics, source_path);
+		TOAST_ERROR("Render", "Failed to get SPIR-V for entry point {} of {}", entry, source_path);
 		return {};
 	}
-
 	const auto* bytes = static_cast<const std::byte*>(spirv_blob->getBufferPointer());
+	return {bytes, bytes + spirv_blob->getBufferSize()};
+}
 
+/// Each entry on its own thread and session, then bundled, see spirv::makeBundle
+auto compileEntryPointsInParallel(
+    std::string_view module_name, std::string_view source_path, std::string_view source,
+    const std::vector<ShaderEntryPoint>& entries
+) -> std::vector<std::byte> {
+	ZoneScoped;
+	std::vector<std::pair<std::string, std::vector<std::byte>>> compiled(entries.size());
+	std::vector<std::exception_ptr> errors(entries.size());
+	std::vector<std::thread> workers;
+	workers.reserve(entries.size());
+	for (size_t i = 0; i < entries.size(); ++i) {
+		workers.emplace_back([&, i] {
+			try {
+				compiled[i] = {entries[i].name, compileEntryPoint(module_name, source_path, source, entries[i].name)};
+			} catch (...) { errors[i] = std::current_exception(); }
+		});
+	}
+	for (auto& worker : workers) {
+		worker.join();
+	}
+	for (size_t i = 0; i < entries.size(); ++i) {
+		if (errors[i]) {
+			std::rethrow_exception(errors[i]);
+		}
+		if (compiled[i].second.empty()) {
+			return {};
+		}
+	}
+	return spirv::makeBundle(compiled);
+}
+
+auto compileModule(std::string_view module_name, std::string_view source_path, std::string_view source) -> CompiledShaderCode {
+	ZoneScoped;
+	// Opt in per shader: the result is a bundle that only VulkanPipeline understands, not one module with every entry
+	const bool split_entry_points = source.contains("toast: split-entry-points");
 	CompiledShaderCode result;
-	result.spirv.assign(bytes, bytes + spirv_blob->getBufferSize());
-	result.reflection = extractReflection(linked_program->getLayout());
-	extractModuleEntryPoints(slang_module, result.reflection);
+	{
+		// Scoped so the session and its lease are gone before the per-entry compiles lease their own from the same pool
+		const SlangGlobalSessionPool::Lease global_session;
+		auto slang_session = createSession(global_session.get());
 
-	auto add_dependency = [&](std::string uri) {
-		if (uri.empty() || uri == source_path || std::ranges::contains(result.dependencies, uri)) {
-			return;
+		Slang::ComPtr<slang::IModule> slang_module;
+		Slang::ComPtr<slang::IBlob> slang_diagnostics;
+
+		Slang::ComPtr<ISlangBlob> source_blob;
+		source_blob.attach(SlangVfs::makeBlob(source.data(), source.size()));
+
+		const std::string module_name_str(module_name);
+		const std::string source_path_str(source_path);
+
+		SlangVfs::Recorder import_recorder;
+		slang_module = slang_session->loadModuleFromSource(
+		    module_name_str.c_str(), source_path_str.c_str(), source_blob, slang_diagnostics.writeRef()
+		);
+
+		logDiagnostics(slang_diagnostics, source_path);
+
+		if (!slang_module) {
+			TOAST_ERROR("Render", "Failed to load Slang module: {}", source_path);
+			return {};
 		}
-		result.dependencies.push_back(std::move(uri));
-	};
 
-	for (const auto& uri : import_recorder.resolved()) {
-		add_dependency(uri);
+		const std::array<slang::IComponentType*, 1> components {slang_module};
+		Slang::ComPtr<slang::IComponentType> program;
+		slang_session->createCompositeComponentType(components.data(), 1, program.writeRef());
+		if (!program) {
+			TOAST_ERROR("Render", "Failed to create Slang composite component for: {}", source_path);
+			return {};
+		}
+
+		// Reflection must come from the linked program since the composite misses parameters owned by imports
+		Slang::ComPtr<slang::IComponentType> linked_program;
+		Slang::ComPtr<slang::IBlob> link_diagnostics;
+		program->link(linked_program.writeRef(), link_diagnostics.writeRef());
+		logDiagnostics(link_diagnostics, source_path);
+		if (!linked_program) {
+			TOAST_ERROR("Render", "Failed to link Slang program for: {}", source_path);
+			return {};
+		}
+
+		if (!split_entry_points) {
+			Slang::ComPtr<slang::IBlob> spirv_blob;
+			Slang::ComPtr<slang::IBlob> spirv_diagnostics;
+			const SlangResult got = slang_module->getTargetCode(0, spirv_blob.writeRef(), spirv_diagnostics.writeRef());
+			logDiagnostics(spirv_diagnostics, source_path);
+			if (SLANG_FAILED(got) || !spirv_blob || spirv_blob->getBufferSize() == 0) {
+				TOAST_ERROR("Render", "Failed to get SPIR-V target code for: {}", source_path);
+				return {};
+			}
+			const auto* bytes = static_cast<const std::byte*>(spirv_blob->getBufferPointer());
+			result.spirv.assign(bytes, bytes + spirv_blob->getBufferSize());
+		}
+
+		result.reflection = extractReflection(linked_program->getLayout());
+		extractModuleEntryPoints(slang_module, result.reflection);
+
+		auto add_dependency = [&](std::string uri) {
+			if (uri.empty() || uri == source_path || std::ranges::contains(result.dependencies, uri)) {
+				return;
+			}
+			result.dependencies.push_back(std::move(uri));
+		};
+
+		for (const auto& uri : import_recorder.resolved()) {
+			add_dependency(uri);
+		}
+
+		const SlangInt32 dependency_count = slang_module->getDependencyFileCount();
+		for (SlangInt32 i = 0; i < dependency_count; ++i) {
+			if (const char* dep_path = slang_module->getDependencyFilePath(i); dep_path != nullptr) {
+				add_dependency(SlangVfs::normalizeUri(dep_path));
+			}
+		}
 	}
 
-	const SlangInt32 dependency_count = slang_module->getDependencyFileCount();
-	for (SlangInt32 i = 0; i < dependency_count; ++i) {
-		if (const char* dep_path = slang_module->getDependencyFilePath(i); dep_path != nullptr) {
-			add_dependency(SlangVfs::normalizeUri(dep_path));
+	if (split_entry_points) {
+		result.spirv = compileEntryPointsInParallel(module_name, source_path, source, result.reflection.entry_points);
+		if (result.spirv.empty()) {
+			return {};
 		}
 	}
-
 	return result;
 }
 

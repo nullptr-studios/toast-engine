@@ -257,6 +257,8 @@ void VulkanRenderer::mainRenderThread() try {
 		}
 #endif
 
+		// Released once the frame is handed to the submit thread, see pauseRecording
+		std::unique_lock record_lock(m_record_mutex);
 		updateVoxelDetailArray();
 
 #if defined(TOAST_DEV_TOOLS)
@@ -303,6 +305,7 @@ void VulkanRenderer::mainRenderThread() try {
 			}
 #endif
 		}
+		record_lock.unlock();
 
 		// handling graphics capture
 		if (do_capture && rdoc_api != nullptr) {

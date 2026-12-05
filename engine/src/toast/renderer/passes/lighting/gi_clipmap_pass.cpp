@@ -844,6 +844,24 @@ void GiClipmapPass::updateFillBudget(uint32_t frame_index) {
 	m_fill_scale = std::clamp(k_fill_target_ns / (m_fill_ns_per_cell * full), 0.0, 1.0);
 }
 
+void GiClipmapPass::beginPrepare(uint32_t frame_index) {
+	const auto* frame = VulkanRenderer::instance->renderingFrame();
+	// The gates record() checks before it gathers
+	if (!VulkanRenderer::instance->giSettings().enabled.load(std::memory_order_relaxed) || frame == nullptr ||
+	    frame_index >= m_storage_sets.size() || !m_fill_pipeline.isReady()) {
+		return;
+	}
+	m_prepare_job.start([this, frame] {
+		ZoneScopedN("GiClipmapPass gather");
+		gatherBodies(*frame);
+		m_dirty_boxes.gather(*frame, std::nullopt);
+	});
+}
+
+void GiClipmapPass::finishPrepare() {
+	m_prepare_job.join();
+}
+
 void GiClipmapPass::markFull() {
 	for (Level& level : m_levels) {
 		level.needs_full = true;
@@ -870,9 +888,11 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 		return source_view;
 	}
 
-	gatherBodies(*frame);
-	// Bodies are tracked above against the last fill so only edits and new bodies come from here
-	m_dirty_boxes.gather(*frame, std::nullopt);
+	if (!m_prepare_job.join()) {
+		gatherBodies(*frame);
+		// Bodies are tracked against the last fill so only edits and new bodies come from here
+		m_dirty_boxes.gather(*frame, std::nullopt);
+	}
 	GiDirtyBoxes::Counts counts;
 	const bool known = m_dirty_boxes.take(counts);
 

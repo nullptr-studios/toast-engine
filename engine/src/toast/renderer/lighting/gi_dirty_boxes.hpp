@@ -8,7 +8,6 @@
 #include <glm/glm.hpp>
 #include <optional>
 #include <span>
-#include <unordered_map>
 #include <vector>
 
 namespace renderer {
@@ -46,8 +45,15 @@ public:
 	void clear() { m_boxes.clear(); }
 
 private:
+	struct EditedModel {
+		uint64_t node_rid = 0;
+		glm::mat4 model {1.0f};
+		bool found = false;
+	};
+
 	std::vector<glm::vec3> m_boxes;
-	std::unordered_map<uint64_t, glm::mat4> m_models;
+	/// Sorted by node rid, only the volumes the new edits touch
+	std::vector<EditedModel> m_models;
 	Counts m_counts;
 	uint64_t m_region_generation = 0;
 	bool m_known = true;

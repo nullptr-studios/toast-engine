@@ -19,7 +19,7 @@
 namespace renderer {
 class VulkanCore;
 
-/// Render thread only apart from stats()
+/// One thread at a time apart from stats(): prepare() may run on a worker, record() on the thread recording the frame
 class VoxelBlasCache {
 public:
 	/// Records this small keep the unit box since marching them whole is already short
@@ -60,6 +60,10 @@ public:
 	    vk::CommandBuffer cmd, uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const uint32_t> records,
 	    uint32_t budget
 	);
+	/// The CPU half of update(): picks the builds, fills the staging buffer and creates the BLASes, no command buffer
+	void prepare(uint32_t frame_index, const VoxelGpuStorage& storage, std::span<const uint32_t> records, uint32_t budget);
+	/// Records what the last prepare() of @p frame_index set up, which lookup() already points at
+	void record(vk::CommandBuffer cmd, uint32_t frame_index);
 
 	/// Null keeps the volume on the unit box
 	[[nodiscard]]
@@ -120,6 +124,12 @@ private:
 	std::vector<FrameResources> m_frames;
 	std::unordered_map<uint64_t, Entry> m_entries;
 	std::vector<Job> m_jobs;
+	/// Build inputs prepare() leaves for record(), the infos point into m_geometries
+	std::vector<vk::AccelerationStructureGeometryKHR> m_geometries;
+	std::vector<vk::AccelerationStructureBuildGeometryInfoKHR> m_infos;
+	std::vector<vk::AccelerationStructureBuildRangeInfoKHR> m_ranges;
+	std::vector<vk::BufferCopy> m_copies;
+	std::optional<uint32_t> m_pending_frame;
 
 	vma::raii::Buffer m_pool = nullptr;
 	/// Free runs of the pool as offset to length
