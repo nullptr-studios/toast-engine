@@ -401,110 +401,119 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vulkan__core_8
 </div>
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
 <div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classrenderer_1_1VulkanCore.html#acbbe31149fe88e65bf7e1cce41b58850">reportDeviceLost</a>(std::string_view where) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>  <span class="comment">// TODO UI system should submit on the render thread</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span></div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  <span class="keyword">auto</span> graphicsSubmitMutex() const noexcept -&gt; std::mutex&amp; {</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="keywordflow">return</span> m_graphics_submit_mutex;</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>  }</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>  <span class="keywordtype">void</span> createInstance(std::span&lt;const char* const&gt; required_instance_extensions, <span class="keywordtype">bool</span> validate_ray_query);</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>  <span class="keywordtype">void</span> pickPhysicalDevice(std::span&lt;const char* const&gt; required_device_extensions);</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>  <span class="keywordtype">void</span> createLogicalDeviceAndAllocator(std::span&lt;const char* const&gt; required_device_extensions);</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span> </div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>  <span class="keyword">auto</span> calculateDeviceScore(<span class="keyword">const</span> vk::PhysicalDevice&amp; device, std::span&lt;const char* const&gt; required_device_extensions)</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>      -&gt; DeviceScore;</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>  <span class="keyword">auto</span> checkValidationLayerSupport() -&gt; bool;</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>  <span class="keyword">static</span> <span class="keyword">auto</span> checkInstanceExtensionSupport(std::string_view extension) -&gt; bool;</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="preprocessor">#if defined(_WIN32)</span></div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>  <span class="keywordtype">void</span> initializeNsightActivity();</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>  vk::raii::Context m_context;</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>  vk::raii::Instance m_instance = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span><span class="preprocessor">#ifndef NDEBUG</span></div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>  vk::raii::DebugUtilsMessengerEXT m_debug_messenger = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>  vk::raii::PhysicalDevice m_physical_device = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>  vk::raii::Device m_device = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>  vk::raii::PipelineCache m_pipeline_cache = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>  std::unique_ptr&lt;AsyncCompute&gt; m_async_compute;</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>  std::optional&lt;vma::raii::Allocator&gt; m_allocator;</div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>  uint32_t m_graphics_queue_family_index = std::numeric_limits&lt;uint32_t&gt;::max();</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>  uint32_t m_compute_queue_family_index = std::numeric_limits&lt;uint32_t&gt;::max();</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>  uint32_t m_transfer_queue_family_index = std::numeric_limits&lt;uint32_t&gt;::max();</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span> </div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>  uint32_t m_transfer_queue_index = 0;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  <span class="keyword">static</span> <span class="keyword">auto</span> <a class="code hl_function" href="classrenderer_1_1VulkanCore.html#ac281fa1d3cfc7b47a4a6472f9f2d6f3b">checkpointMarker</a>(<span class="keywordtype">char</span> kind, std::string_view name, std::string_view detail = {}) -&gt; <span class="keyword">const</span> <span class="keywordtype">char</span>*;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classrenderer_1_1VulkanCore.html#a3c99cc03738120131aae762ddcb6d9a4">checkpoint</a>(vk::CommandBuffer cmd, <span class="keyword">const</span> <span class="keywordtype">char</span>* marker) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>  <span class="comment">// TODO UI system should submit on the render thread</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>  <span class="keyword">auto</span> graphicsSubmitMutex() const noexcept -&gt; std::mutex&amp; {</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordflow">return</span> m_graphics_submit_mutex;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>  }</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  <span class="keywordtype">void</span> createInstance(std::span&lt;const char* const&gt; required_instance_extensions, <span class="keywordtype">bool</span> validate_ray_query);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>  <span class="keywordtype">void</span> pickPhysicalDevice(std::span&lt;const char* const&gt; required_device_extensions);</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>  <span class="keywordtype">void</span> createLogicalDeviceAndAllocator(std::span&lt;const char* const&gt; required_device_extensions);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>  <span class="keyword">auto</span> calculateDeviceScore(<span class="keyword">const</span> vk::PhysicalDevice&amp; device, std::span&lt;const char* const&gt; required_device_extensions)</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>      -&gt; DeviceScore;</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>  <span class="keyword">auto</span> checkValidationLayerSupport() -&gt; bool;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>  <span class="keyword">static</span> <span class="keyword">auto</span> checkInstanceExtensionSupport(std::string_view extension) -&gt; bool;</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span><span class="preprocessor">#if defined(_WIN32)</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>  <span class="keywordtype">void</span> initializeNsightActivity();</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span> </div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>  vk::raii::Context m_context;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>  vk::raii::Instance m_instance = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="preprocessor">#ifndef NDEBUG</span></div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>  vk::raii::DebugUtilsMessengerEXT m_debug_messenger = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>  vk::raii::PhysicalDevice m_physical_device = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>  vk::raii::Device m_device = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>  vk::raii::PipelineCache m_pipeline_cache = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>  std::unique_ptr&lt;AsyncCompute&gt; m_async_compute;</div>
 <div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span> </div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>  vk::Queue m_graphics_queue = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>  vk::Queue m_compute_queue = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>  vk::Queue m_transfer_queue = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>  <span class="keywordtype">float</span> m_max_sampler_anisotropy = 1.0f;</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>  std::optional&lt;vma::raii::Allocator&gt; m_allocator;</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>  uint32_t m_graphics_queue_family_index = std::numeric_limits&lt;uint32_t&gt;::max();</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>  uint32_t m_compute_queue_family_index = std::numeric_limits&lt;uint32_t&gt;::max();</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>  uint32_t m_transfer_queue_family_index = std::numeric_limits&lt;uint32_t&gt;::max();</div>
 <div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>  uint32_t m_as_scratch_alignment = 0;</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>  uint32_t m_transfer_queue_index = 0;</div>
 <div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>  <span class="keyword">mutable</span> std::mutex m_graphics_submit_mutex;</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>  <span class="keyword">mutable</span> std::mutex m_transfer_submit_mutex;</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>  RENDERDOC_API_1_6_0* rdoc_api = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span> </div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>  <span class="keyword">mutable</span> NsightMode m_nsight_mode = NsightMode::none;</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>  <span class="keyword">mutable</span> <span class="keywordtype">bool</span> m_nsight_gputrace_activated = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>  vk::Queue m_graphics_queue = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>  vk::Queue m_compute_queue = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>  vk::Queue m_transfer_queue = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span> </div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>  <span class="keywordtype">float</span> m_max_sampler_anisotropy = 1.0f;</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>  uint32_t m_as_scratch_alignment = 0;</div>
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span> </div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>  <span class="keywordtype">bool</span> m_frame_boundary_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>  <span class="keywordtype">bool</span> m_memory_budget_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>  <span class="keywordtype">bool</span> m_device_fault_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>  <span class="keywordtype">bool</span> m_pageable_memory_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>  <span class="keywordtype">bool</span> m_unused_attachments_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>  <span class="keywordtype">bool</span> m_texture_sharing_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>  <span class="keyword">mutable</span> std::mutex m_graphics_submit_mutex;</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>  <span class="keyword">mutable</span> std::mutex m_transfer_submit_mutex;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>  RENDERDOC_API_1_6_0* rdoc_api = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span> </div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>  <span class="keyword">mutable</span> NsightMode m_nsight_mode = NsightMode::none;</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>  <span class="keyword">mutable</span> <span class="keywordtype">bool</span> m_nsight_gputrace_activated = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>  <span class="keywordtype">bool</span> m_ray_tracing_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>  <a class="code hl_enumeration" href="namespacerenderer.html#a0d9650875754896fa95f1a9978d34458">RayTracingMode</a> m_ray_tracing_startup_mode {};</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>  <span class="keywordtype">bool</span> m_mesh_shader_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>  <span class="keywordtype">bool</span> m_fragment_shading_rate_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>  <span class="keywordtype">bool</span> m_pipeline_stats_enabled = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>  std::string_view m_ray_tracing_reason = <span class="stringliteral">&quot;not probed&quot;</span>;</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>  uint32_t m_mesh_multiview_views = 0;</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>  <span class="keywordtype">bool</span> m_dlss_extensions_enabled = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>  std::string m_dlss_reason = <span class="stringliteral">&quot;not probed&quot;</span>;</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>  <span class="keywordtype">bool</span> m_depth_clamp_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>  <span class="keywordtype">bool</span> m_dual_source_blend_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>  <span class="keywordtype">bool</span> m_sampler_anisotropy_supported = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span> </div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>  <span class="keywordtype">bool</span> m_validation_enabled = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>  <span class="keywordtype">bool</span> m_debug_utils_enabled = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>};</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>  <span class="keywordtype">bool</span> m_frame_boundary_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>  <span class="keywordtype">bool</span> m_memory_budget_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>  <span class="keywordtype">bool</span> m_device_fault_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>  <span class="keywordtype">bool</span> m_checkpoints_enabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>  <span class="keywordtype">bool</span> m_diagnostics_config_enabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>  <span class="keywordtype">bool</span> m_pageable_memory_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>  <span class="keywordtype">bool</span> m_unused_attachments_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>  <span class="keywordtype">bool</span> m_texture_sharing_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>  <span class="keywordtype">bool</span> m_ray_tracing_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>  <a class="code hl_enumeration" href="namespacerenderer.html#a0d9650875754896fa95f1a9978d34458">RayTracingMode</a> m_ray_tracing_startup_mode {};</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>  <span class="keywordtype">bool</span> m_mesh_shader_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>  <span class="keywordtype">bool</span> m_fragment_shading_rate_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>  <span class="keywordtype">bool</span> m_pipeline_stats_enabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>  std::string_view m_ray_tracing_reason = <span class="stringliteral">&quot;not probed&quot;</span>;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span> </div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>  uint32_t m_mesh_multiview_views = 0;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span> </div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>  <span class="keywordtype">bool</span> m_dlss_extensions_enabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>  std::string m_dlss_reason = <span class="stringliteral">&quot;not probed&quot;</span>;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>  <span class="keywordtype">bool</span> m_depth_clamp_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>  <span class="keywordtype">bool</span> m_dual_source_blend_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>  <span class="keywordtype">bool</span> m_sampler_anisotropy_supported = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span> </div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>  <span class="keywordtype">bool</span> m_validation_enabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>  <span class="keywordtype">bool</span> m_debug_utils_enabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>};</div>
 </div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>}</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>}</div>
 <div class="ttc" id="aasync__compute_8hpp_html"><div class="ttname"><a href="async__compute_8hpp.html">async_compute.hpp</a></div></div>
 <div class="ttc" id="aclassrenderer_1_1AsyncCompute_html"><div class="ttname"><a href="classrenderer_1_1AsyncCompute.html">renderer::AsyncCompute</a></div><div class="ttdef"><b>Definition</b> async_compute.hpp:20</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a06caca9e13f8d362f6478315fbc4f73f"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a06caca9e13f8d362f6478315fbc4f73f">renderer::VulkanCore::isUnusedAttachmentsSupported</a></div><div class="ttdeci">auto isUnusedAttachmentsSupported() const noexcept -&gt; bool</div><div class="ttdoc">VK_EXT_dynamic_rendering_unused_attachments, a null colour view then discards the writes of a pipelin...</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:204</div></div>
-<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a212e2a92f2003f248f3e4b52a3500f08"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a212e2a92f2003f248f3e4b52a3500f08">renderer::VulkanCore::updateTracyMemory</a></div><div class="ttdeci">void updateTracyMemory() const</div><div class="ttdoc">Replays live VRAM blocks to a newly connected Tracy and plots heap usage.</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1614</div></div>
+<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a212e2a92f2003f248f3e4b52a3500f08"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a212e2a92f2003f248f3e4b52a3500f08">renderer::VulkanCore::updateTracyMemory</a></div><div class="ttdeci">void updateTracyMemory() const</div><div class="ttdoc">Replays live VRAM blocks to a newly connected Tracy and plots heap usage.</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1751</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a215962067ce303b69688d36728e8b338"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a215962067ce303b69688d36728e8b338">renderer::VulkanCore::dlssExtensionsEnabled</a></div><div class="ttdeci">auto dlssExtensionsEnabled() const noexcept -&gt; bool</div><div class="ttdoc">Every instance and device extension NGX asked for is enabled, DlssUpscaler still has to initialise NG...</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:152</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a289f5415aa9f1c0f8174bf0dc51355bb"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a289f5415aa9f1c0f8174bf0dc51355bb">renderer::VulkanCore::meshMultiviewViews</a></div><div class="ttdeci">auto meshMultiviewViews() const noexcept -&gt; uint32_t</div><div class="ttdoc">Views a multiview scope may have under a mesh pipeline or 0 without multiview mesh shaders.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:174</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a2e28f6cbefb2a309156669595b55372b"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a2e28f6cbefb2a309156669595b55372b">renderer::VulkanCore::isFragmentShadingRateSupported</a></div><div class="ttdeci">auto isFragmentShadingRateSupported() const noexcept -&gt; bool</div><div class="ttdoc">VK_KHR_fragment_shading_rate with a per pipeline rate, which always offers 2x2.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:139</div></div>
+<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a3c99cc03738120131aae762ddcb6d9a4"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a3c99cc03738120131aae762ddcb6d9a4">renderer::VulkanCore::checkpoint</a></div><div class="ttdeci">static void checkpoint(vk::CommandBuffer cmd, const char *marker) noexcept</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1682</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a450bb1e0462bc345add949a516af99f5"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a450bb1e0462bc345add949a516af99f5">renderer::VulkanCore::getAlignedScratchAddress</a></div><div class="ttdeci">auto getAlignedScratchAddress(vk::Buffer buffer) const -&gt; vk::DeviceAddress</div><div class="ttdoc">Pair with getScratchAllocationSize().</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:192</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_a6da949ca8a17d1180638b2266fe7d360"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#a6da949ca8a17d1180638b2266fe7d360">renderer::VulkanCore::getComputeQueue</a></div><div class="ttdeci">auto getComputeQueue() const noexcept -&gt; vk::Queue</div><div class="ttdoc">Only AsyncCompute submits to it.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:102</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_ab24eb6b60c88d405eb8696ce5993fcae"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#ab24eb6b60c88d405eb8696ce5993fcae">renderer::VulkanCore::asyncCompute</a></div><div class="ttdeci">auto asyncCompute() const noexcept -&gt; AsyncCompute &amp;</div><div class="ttdoc">The only way to submit compute work outside a frame.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:264</div></div>
-<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_ab7f4f70b1227b97b13e01c654e1695fd"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#ab7f4f70b1227b97b13e01c654e1695fd">renderer::VulkanCore::loadPipelineCache</a></div><div class="ttdeci">void loadPipelineCache() const</div><div class="ttdoc">Before creating pipelines. Missing or stale files are ignored.</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1569</div></div>
+<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_ab7f4f70b1227b97b13e01c654e1695fd"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#ab7f4f70b1227b97b13e01c654e1695fd">renderer::VulkanCore::loadPipelineCache</a></div><div class="ttdeci">void loadPipelineCache() const</div><div class="ttdoc">Before creating pipelines. Missing or stale files are ignored.</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1706</div></div>
+<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_ac281fa1d3cfc7b47a4a6472f9f2d6f3b"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#ac281fa1d3cfc7b47a4a6472f9f2d6f3b">renderer::VulkanCore::checkpointMarker</a></div><div class="ttdeci">static auto checkpointMarker(char kind, std::string_view name, std::string_view detail={}) -&gt; const char *</div><div class="ttdoc">Stable &quot;&lt;kind&gt; &lt;name&gt; &lt;detail&gt;&quot; string for checkpoint(), null while checkpoints are off.</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1672</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_ac2c43d541c8e0493c65dcb5b36b851b6"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#ac2c43d541c8e0493c65dcb5b36b851b6">renderer::VulkanCore::transferSubmitMutex</a></div><div class="ttdeci">auto transferSubmitMutex() const noexcept -&gt; std::mutex &amp;</div><div class="ttdoc">Only contended when AsyncCompute shares the transfer queue.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:270</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_ac3ead9ae912f90a07b4f43eee2ae169d"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#ac3ead9ae912f90a07b4f43eee2ae169d">renderer::VulkanCore::getPipelineCache</a></div><div class="ttdeci">auto getPipelineCache() const noexcept -&gt; const vk::raii::PipelineCache &amp;</div><div class="ttdoc">Usable from any thread.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:250</div></div>
-<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_acbbe31149fe88e65bf7e1cce41b58850"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#acbbe31149fe88e65bf7e1cce41b58850">renderer::VulkanCore::reportDeviceLost</a></div><div class="ttdeci">void reportDeviceLost(std::string_view where) const noexcept</div><div class="ttdoc">Logs what VK_EXT_device_fault knows about the loss, once per process.</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1498</div></div>
+<div class="ttc" id="aclassrenderer_1_1VulkanCore_html_acbbe31149fe88e65bf7e1cce41b58850"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#acbbe31149fe88e65bf7e1cce41b58850">renderer::VulkanCore::reportDeviceLost</a></div><div class="ttdeci">void reportDeviceLost(std::string_view where) const noexcept</div><div class="ttdoc">Logs what VK_EXT_device_fault knows about the loss, once per process.</div><div class="ttdef"><b>Definition</b> vulkan_core.cpp:1565</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_ad8e87601f3cd69b85c8af0702e5ec35e"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#ad8e87601f3cd69b85c8af0702e5ec35e">renderer::VulkanCore::isMeshShaderSupported</a></div><div class="ttdeci">auto isMeshShaderSupported() const noexcept -&gt; bool</div><div class="ttdoc">VK_EXT_mesh_shader with task shaders and the output limits the voxel meshlets need.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:133</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_af8f6906c529bd5afb801d2a34df382f3"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#af8f6906c529bd5afb801d2a34df382f3">renderer::VulkanCore::isPipelineStatsEnabled</a></div><div class="ttdeci">auto isPipelineStatsEnabled() const noexcept -&gt; bool</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:146</div></div>
 <div class="ttc" id="aclassrenderer_1_1VulkanCore_html_afa12367bcd2fda57ae1bc31b63e56716"><div class="ttname"><a href="classrenderer_1_1VulkanCore.html#afa12367bcd2fda57ae1bc31b63e56716">renderer::VulkanCore::dlssReason</a></div><div class="ttdeci">auto dlssReason() const noexcept -&gt; std::string_view</div><div class="ttdoc">Why the NGX extensions were left out.</div><div class="ttdef"><b>Definition</b> vulkan_core.hpp:158</div></div>

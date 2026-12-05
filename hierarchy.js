@@ -78,6 +78,7 @@ var hierarchy =
     [ "editor.LuaEditor.Layout.AutoLayout", "classeditor_1_1LuaEditor_1_1Layout_1_1AutoLayout.html", null ],
     [ "editor.Workspace.AutosaveService", "classeditor_1_1Workspace_1_1AutosaveService.html", null ],
     [ "toast::ProceduralVoxel::BakedPart", "structtoast_1_1ProceduralVoxel_1_1BakedPart.html", null ],
+    [ "toast::BakeTarget", "structtoast_1_1BakeTarget.html", null ],
     [ "renderer::sync::BarrierBatch", "classrenderer_1_1sync_1_1BarrierBatch.html", null ],
     [ "editor.Assets.Types.BaseAsset", "classeditor_1_1Assets_1_1Types_1_1BaseAsset.html", [
       [ "editor.Assets.Types.AnimationAsset", "classeditor_1_1Assets_1_1Types_1_1AnimationAsset.html", null ],
@@ -139,6 +140,7 @@ var hierarchy =
       [ "editor.Components.Elements.GitChip", "classeditor_1_1Components_1_1Elements_1_1GitChip.html", null ]
     ] ],
     [ "renderer::MaterialPass::InstanceResources::BoundView", "structrenderer_1_1MaterialPass_1_1InstanceResources_1_1BoundView.html", null ],
+    [ "physics::DebrisVolumeGrid::Box", "structphysics_1_1DebrisVolumeGrid_1_1Box.html", null ],
     [ "renderer::Box", "structrenderer_1_1Box.html", null ],
     [ "renderer::gi_clip::Box", "structrenderer_1_1gi__clip_1_1Box.html", null ],
     [ "toast::Box&lt; T &gt;", "classtoast_1_1Box.html", null ],
@@ -152,7 +154,6 @@ var hierarchy =
     [ "physics::BoxVoxelPairView", "structphysics_1_1BoxVoxelPairView.html", null ],
     [ "physics::BoxVoxelSplitInfo", "structphysics_1_1BoxVoxelSplitInfo.html", null ],
     [ "editor.Assets.BreadcrumbItem", "classeditor_1_1Assets_1_1BreadcrumbItem.html", null ],
-    [ "renderer::VoxelStorageDebugInfo::BrickCensus", "structrenderer_1_1VoxelStorageDebugInfo_1_1BrickCensus.html", null ],
     [ "voxel::BrickCoord", "structvoxel_1_1BrickCoord.html", null ],
     [ "assets::BrickEntry", "structassets_1_1BrickEntry.html", null ],
     [ "voxel::BrickEntry", "structvoxel_1_1BrickEntry.html", null ],
@@ -230,7 +231,9 @@ var hierarchy =
     [ "renderer::DataValue", "classrenderer_1_1DataValue.html", null ],
     [ "physics::DebrisBlast", "structphysics_1_1DebrisBlast.html", null ],
     [ "physics::DebrisCluster", "structphysics_1_1DebrisCluster.html", null ],
+    [ "physics::DebrisPush", "structphysics_1_1DebrisPush.html", null ],
     [ "physics::DebrisSpawn", "structphysics_1_1DebrisSpawn.html", null ],
+    [ "physics::DebrisVolumeGrid", "classphysics_1_1DebrisVolumeGrid.html", null ],
     [ "physics::DebrisVoxel", "structphysics_1_1DebrisVoxel.html", null ],
     [ "physics::Simulator::DebugDirtyBrick", "structphysics_1_1Simulator_1_1DebugDirtyBrick.html", null ],
     [ "Decorator", null, [
@@ -359,6 +362,7 @@ var hierarchy =
     [ "renderer::GpuLight", "structrenderer_1_1GpuLight.html", null ],
     [ "physics::DebrisSimulation::GpuMotion", "structphysics_1_1DebrisSimulation_1_1GpuMotion.html", null ],
     [ "physics::DebrisSimulation::GpuParticle", "structphysics_1_1DebrisSimulation_1_1GpuParticle.html", null ],
+    [ "physics::DebrisSimulation::GpuPush", "structphysics_1_1DebrisSimulation_1_1GpuPush.html", null ],
     [ "renderer::GpuScope", "classrenderer_1_1GpuScope.html", null ],
     [ "physics::DebrisSimulation::GpuSpawn", "structphysics_1_1DebrisSimulation_1_1GpuSpawn.html", null ],
     [ "renderer::GpuTimer", "classrenderer_1_1GpuTimer.html", null ],
@@ -967,6 +971,9 @@ var hierarchy =
       [ "event::Event< WorkspaceUndo >", "structevent_1_1Event.html", [
         [ "event::WorkspaceUndo", "structevent_1_1WorkspaceUndo.html", null ]
       ] ],
+      [ "event::Event< ContactNoticeBatch >", "structevent_1_1Event.html", [
+        [ "physics::Simulator::ContactNoticeBatch", "structphysics_1_1Simulator_1_1ContactNoticeBatch.html", null ]
+      ] ],
       [ "event::Event< Defer >", "structevent_1_1Event.html", [
         [ "toast::_detail::Defer", "structtoast_1_1__detail_1_1Defer.html", null ]
       ] ],
@@ -1468,6 +1475,7 @@ var hierarchy =
     [ "renderer::PostProcessParams", "classrenderer_1_1PostProcessParams.html", null ],
     [ "renderer::PostProcessSettings", "structrenderer_1_1PostProcessSettings.html", null ],
     [ "renderer::PostProcessTarget", "classrenderer_1_1PostProcessTarget.html", null ],
+    [ "renderer::PrepareJob", "classrenderer_1_1PrepareJob.html", null ],
     [ "ui::PreprocessContext", "structui_1_1PreprocessContext.html", null ],
     [ "renderer::voxel_debug::Probe", "structrenderer_1_1voxel__debug_1_1Probe.html", null ],
     [ "renderer::voxel_debug::ProbeResult", "structrenderer_1_1voxel__debug_1_1ProbeResult.html", null ],
@@ -1902,10 +1910,10 @@ var hierarchy =
     [ "renderer::VoxelRegion", "structrenderer_1_1VoxelRegion.html", null ],
     [ "physics::VoxelRenderRecord", "structphysics_1_1VoxelRenderRecord.html", null ],
     [ "renderer::VoxelScenePatcher", "classrenderer_1_1VoxelScenePatcher.html", null ],
+    [ "renderer::VoxelSceneStaging", "structrenderer_1_1VoxelSceneStaging.html", null ],
     [ "physics::VoxelShape", "structphysics_1_1VoxelShape.html", null ],
     [ "physics::VoxelShapeData", "structphysics_1_1VoxelShapeData.html", null ],
     [ "physics::VoxelShapeSlot", "structphysics_1_1VoxelShapeSlot.html", null ],
-    [ "renderer::VoxelStorageDebugInfo", "structrenderer_1_1VoxelStorageDebugInfo.html", null ],
     [ "toast::Workspace::VoxelToolState", "structtoast_1_1Workspace_1_1VoxelToolState.html", null ],
     [ "renderer::VoxelTraceScene", "classrenderer_1_1VoxelTraceScene.html", null ],
     [ "renderer::VoxelVolumeProxy", "structrenderer_1_1VoxelVolumeProxy.html", null ],

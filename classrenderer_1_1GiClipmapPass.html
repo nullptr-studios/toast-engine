@@ -141,6 +141,12 @@ Collaboration diagram for renderer::GiClipmapPass:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a57607f0e8b43ac0218a6eedbb71fd2c2" id="r_a57607f0e8b43ac0218a6eedbb71fd2c2"><td class="memItemLeft"><a id="a57607f0e8b43ac0218a6eedbb71fd2c2" name="a57607f0e8b43ac0218a6eedbb71fd2c2"></a>
+void&#160;</td><td class="memItemRight"><b>beginPrepare</b> (uint32_t frame_index)</td></tr>
+<tr class="memdesc:a57607f0e8b43ac0218a6eedbb71fd2c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the body and edit box gather on a worker from the frame snapshot, <a class="el" href="#ab47152a56353a24aaa06919702f3fe99">record()</a> joins it. <br /></td></tr>
+<tr class="memitem:ac6a4a176406329351d45bb7ecb70ae99" id="r_ac6a4a176406329351d45bb7ecb70ae99"><td class="memItemLeft"><a id="ac6a4a176406329351d45bb7ecb70ae99" name="ac6a4a176406329351d45bb7ecb70ae99"></a>
+void&#160;</td><td class="memItemRight"><b>finishPrepare</b> ()</td></tr>
+<tr class="memdesc:ac6a4a176406329351d45bb7ecb70ae99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joins it when <a class="el" href="#ab47152a56353a24aaa06919702f3fe99">record()</a> did not run this frame. <br /></td></tr>
 <tr class="memitem:a61fa73bcae83b7fb4f890f1bfac1a392" id="r_a61fa73bcae83b7fb4f890f1bfac1a392"><td class="memItemLeft"><a id="a61fa73bcae83b7fb4f890f1bfac1a392" name="a61fa73bcae83b7fb4f890f1bfac1a392"></a>
 &#160;</td><td class="memItemRight"><b>GiClipmapPass</b> (const <a class="el" href="classrenderer_1_1VulkanCore.html">VulkanCore</a> &amp;core, vk::Format scene_format, vk::Extent2D extent)</td></tr>
 <tr class="memitem:a6cf381e6830502df62871c653a79a153" id="r_a6cf381e6830502df62871c653a79a153"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a6cf381e6830502df62871c653a79a153">name</a> () const -&gt; std::string_view override</td></tr>

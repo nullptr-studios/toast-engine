@@ -29,6 +29,7 @@ var classrenderer_1_1VulkanRenderer =
     [ "gpuTimer", "classrenderer_1_1VulkanRenderer.html#a5a208b8749d343cef7f65a0b0db58b65", null ],
     [ "hdrPaperWhiteScale", "classrenderer_1_1VulkanRenderer.html#ae5a2c0ee1227130d9821ab47fcf81302", null ],
     [ "materialMipBias", "classrenderer_1_1VulkanRenderer.html#afea407079d4af63d2e38da474fe8e0d0", null ],
+    [ "pauseRecording", "classrenderer_1_1VulkanRenderer.html#a317b73144a254568a6c3eaac9bf9dc49", null ],
     [ "pipelinesSettled", "classrenderer_1_1VulkanRenderer.html#a1aba08c8d1187ef5804e6edb56103a2b", null ],
     [ "previousResolvedColour", "classrenderer_1_1VulkanRenderer.html#aaf4666c23f8558bd13789f052edbaf3b", null ],
     [ "queueDebugLine", "classrenderer_1_1VulkanRenderer.html#a64451eb0105c628add467b121e7527fe", null ],

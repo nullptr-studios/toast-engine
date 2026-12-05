@@ -146,28 +146,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('render__pass__
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> update(uint32_t frame_index, <span class="keywordtype">float</span> dt) { }</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a">   33</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a">recordPre</a>(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) { }</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> record(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) = 0;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  <span class="keyword">virtual</span> <span class="keyword">auto</span> name() const -&gt; std::string_view {</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;Pass&quot;</span>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  }</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="keywordtype">void</span> setEnabled(<span class="keywordtype">bool</span> enabled) <span class="keyword">noexcept</span> { m_enabled.store(enabled, std::memory_order_relaxed); }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keyword">auto</span> isEnabled() const noexcept -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">return</span> m_enabled.load(std::memory_order_relaxed);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  }</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  std::atomic_bool m_enabled {<span class="keyword">true</span>};</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>};</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classIRenderPass.html#a6cb572e38f4e921b6f7fb7d03bbe5668">   33</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classIRenderPass.html#a6cb572e38f4e921b6f7fb7d03bbe5668">finishPrepare</a>() { }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a">   36</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a">recordPre</a>(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) { }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> record(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) = 0;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keyword">virtual</span> <span class="keyword">auto</span> name() const -&gt; std::string_view {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;Pass&quot;</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keywordtype">void</span> setEnabled(<span class="keywordtype">bool</span> enabled) <span class="keyword">noexcept</span> { m_enabled.store(enabled, std::memory_order_relaxed); }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keyword">auto</span> isEnabled() const noexcept -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">return</span> m_enabled.load(std::memory_order_relaxed);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  std::atomic_bool m_enabled {<span class="keyword">true</span>};</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>};</div>
 </div>
 <div class="ttc" id="aclassIRenderPass_html"><div class="ttname"><a href="classIRenderPass.html">IRenderPass</a></div><div class="ttdef"><b>Definition</b> render_pass_base.hpp:21</div></div>
-<div class="ttc" id="aclassIRenderPass_html_a04a8a53572c6ad42934b6cdd9a30839a"><div class="ttname"><a href="classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a">IRenderPass::recordPre</a></div><div class="ttdeci">virtual void recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index)</div><div class="ttdoc">Records outside any rendering scope before the main scope opens.</div><div class="ttdef"><b>Definition</b> render_pass_base.hpp:33</div></div>
+<div class="ttc" id="aclassIRenderPass_html_a04a8a53572c6ad42934b6cdd9a30839a"><div class="ttname"><a href="classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a">IRenderPass::recordPre</a></div><div class="ttdeci">virtual void recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index)</div><div class="ttdoc">Records outside any rendering scope before the main scope opens.</div><div class="ttdef"><b>Definition</b> render_pass_base.hpp:36</div></div>
+<div class="ttc" id="aclassIRenderPass_html_a6cb572e38f4e921b6f7fb7d03bbe5668"><div class="ttname"><a href="classIRenderPass.html#a6cb572e38f4e921b6f7fb7d03bbe5668">IRenderPass::finishPrepare</a></div><div class="ttdeci">virtual void finishPrepare()</div><div class="ttdoc">Joins CPU work update() started for this frame; called once the frame is recorded.</div><div class="ttdef"><b>Definition</b> render_pass_base.hpp:33</div></div>
 <div class="ttc" id="anamespacerenderer_html_ae9bb563c3061694add431731831277c0a380e537acdaedd487ca1adb49d020f7e"><div class="ttname"><a href="namespacerenderer.html#ae9bb563c3061694add431731831277c0a380e537acdaedd487ca1adb49d020f7e">renderer::GamePassStage::overlay</a></div><div class="ttdeci">@ overlay</div><div class="ttdoc">After the tonemap at output resolution, use viewProjection.</div><div class="ttdef"><b>Definition</b> game_pass.hpp:54</div></div>
 <div class="ttc" id="anamespacerenderer_html_ae9bb563c3061694add431731831277c0a7d793037a0760186574b0282f2f435e7"><div class="ttname"><a href="namespacerenderer.html#ae9bb563c3061694add431731831277c0a7d793037a0760186574b0282f2f435e7">renderer::GamePassStage::world</a></div><div class="ttdeci">@ world</div><div class="ttdoc">HDR scene before TAA, bloom and tonemap.</div><div class="ttdef"><b>Definition</b> game_pass.hpp:52</div></div>
 </div><!-- fragment --></div><!-- contents -->

@@ -155,9 +155,7 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a5b84ac8da34c51e5f269534b30c556a2" id="r_a5b84ac8da34c51e5f269534b30c556a2"><td class="memItemLeft"><a id="a5b84ac8da34c51e5f269534b30c556a2" name="a5b84ac8da34c51e5f269534b30c556a2"></a>
 static std::unordered_map&lt; std::type_index, <a class="el" href="structevent_1_1EventSystem_1_1EventInfo.html">EventInfo</a> &gt;&#160;</td><td class="memItemRight"><b>event_data</b></td></tr>
 <tr class="memdesc:a5b84ac8da34c51e5f269534b30c556a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dispatch table keyed by event type; one entry per registered event type. <br /></td></tr>
-<tr class="memitem:aa8de0d699e9b01d7a91ce34f5dba2019" id="r_aa8de0d699e9b01d7a91ce34f5dba2019"><td class="memItemLeft"><a id="aa8de0d699e9b01d7a91ce34f5dba2019" name="aa8de0d699e9b01d7a91ce34f5dba2019"></a>
-static std::unordered_map&lt; std::type_index, std::function&lt; void(std::any)&gt; &gt;&#160;</td><td class="memItemRight"><b>unsubscribe_map</b></td></tr>
-<tr class="memdesc:aa8de0d699e9b01d7a91ce34f5dba2019"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-erased unsubscribe functions keyed by event type; used by <a class="el" href="classevent_1_1Listener.html" title="manages the lifetime, subscription, and unsubscription of callbacks">Listener</a> to erase iterators without the concrete type. <br /></td></tr>
+<tr class="memitem:ab1cc42b7c3e16738828943618ef5193d" id="r_ab1cc42b7c3e16738828943618ef5193d"><td class="memItemLeft">static std::unordered_map&lt; std::type_index, void(*)(const std::any &amp;)&gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab1cc42b7c3e16738828943618ef5193d">unsubscribe_map</a></td></tr>
 <tr class="memitem:ab243df3d6617188e1fd9a00d39a27f58" id="r_ab243df3d6617188e1fd9a00d39a27f58"><td class="memItemLeft">static std::vector&lt; std::unique_ptr&lt; void, void(*)(void *)&gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab243df3d6617188e1fd9a00d39a27f58">deletion_queue</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -184,6 +182,29 @@ static std::unordered_map&lt; std::type_index, std::function&lt; void(std::any)&
 </table>
 </div><div class="memdoc">
 <p>Deferred-delete queue; callbacks that unsubscribed during pollEvents are freed here on the next call to avoid invalidating the processing vector mid-dispatch </p>
+
+</div>
+</div>
+<a id="ab1cc42b7c3e16738828943618ef5193d" name="ab1cc42b7c3e16738828943618ef5193d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1cc42b7c3e16738828943618ef5193d">&#9670;&#160;</a></span>unsubscribe_map</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt; std::type_index, void(*)(const std::any &amp;)&gt; event::EventSystem::unsubscribe_map</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Type-erased unsubscribe functions keyed by event type; used by <a class="el" href="classevent_1_1Listener.html" title="manages the lifetime, subscription, and unsubscription of callbacks">Listener</a> to erase iterators without the concrete type Plain pointers: a std::function made in the game DLL would call into it from this map's destructor after unload </p>
 
 </div>
 </div>

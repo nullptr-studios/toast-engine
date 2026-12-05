@@ -1,21 +1,23 @@
 <map id="toast::Box&lt; T &gt;" name="toast::Box&lt; T &gt;">
-<area shape="rect" id="Node000001" title="Intrusive reference&#45;counted handle to a Node." alt="" coords="5,310,131,338"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html" title=" " alt="" coords="377,24,520,69"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,294,72,245,85,185,96,154,111,124,129,97,153,74,178,57,206,45,264,31,323,28,379,33,374,35,323,33,265,36,207,50,181,62,156,78,134,100,115,127,101,156,90,186,77,246,72,295"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Box.html" title=" " alt="" coords="377,94,520,138"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="73,294,82,261,98,222,121,184,153,152,179,137,207,125,266,110,324,104,379,106,374,109,324,110,266,115,209,130,181,142,156,157,126,187,103,224,87,262,78,296"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1Box.html" title=" " alt="" coords="377,163,520,208"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="84,296,113,261,132,244,153,230,209,207,268,192,325,184,378,183,374,185,325,190,269,197,211,212,156,234,136,248,117,264,89,299"/>
-<area shape="rect" id="Node000005" href="$classtoast_1_1Box.html" title=" " alt="" coords="373,232,524,277"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="117,302,154,291,268,269,374,258,370,262,269,275,155,296,120,306"/>
-<area shape="rect" id="Node000006" href="$classtoast_1_1Box.html" title=" " alt="" coords="373,302,524,346"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="146,321,374,322,370,326,147,327"/>
-<area shape="rect" id="Node000007" href="$classtoast_1_1Box.html" title=" " alt="" coords="373,371,524,416"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="118,341,155,352,269,373,375,386,370,389,268,378,154,357,120,346"/>
-<area shape="rect" id="Node000008" href="$classtoast_1_1Box.html" title=" " alt="" coords="377,440,520,485"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="86,348,117,383,136,400,156,413,211,436,269,450,325,458,379,463,374,465,325,463,268,456,209,441,153,418,132,404,114,387,86,353"/>
-<area shape="rect" id="Node000009" href="$classtoast_1_1Box.html" title=" " alt="" coords="373,510,524,554"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="75,350,87,385,103,424,126,461,156,491,181,506,207,517,264,532,320,538,375,540,370,541,320,543,263,537,206,522,178,510,153,495,122,464,98,426,82,387,75,355"/>
-<area shape="rect" id="Node000010" href="$classtoast_1_1Box.html" title=" " alt="" coords="377,579,520,624"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="70,351,77,402,90,461,101,492,115,521,134,547,156,570,181,586,207,598,265,611,323,615,374,614,379,614,323,620,264,617,206,603,178,590,153,574,130,551,111,524,96,494,85,463,72,403,69,356"/>
+<area shape="rect" id="Node000001" title="Intrusive reference&#45;counted handle to a Node." alt="" coords="5,344,131,372"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html" title=" " alt="" coords="409,24,552,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,329,70,275,82,208,93,173,108,140,128,109,153,83,182,63,213,48,246,38,281,32,348,28,410,33,406,35,348,33,281,37,248,43,215,53,184,68,156,87,132,112,112,142,98,175,87,209,75,276,72,329"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Box.html" title=" " alt="" coords="409,93,552,138"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="69,328,76,286,91,236,116,186,133,164,153,145,172,135,198,127,265,117,339,112,411,113,406,115,339,118,265,122,200,133,174,140,156,150,137,168,120,189,96,238,82,287,74,329"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Box.html" title=" " alt="" coords="409,162,552,207"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="77,329,106,275,127,248,153,226,184,210,216,197,284,182,350,175,410,177,406,180,350,181,284,187,218,203,186,215,156,231,131,252,110,278,82,331"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Box.html" title=" " alt="" coords="405,232,556,276"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="96,333,124,314,154,300,218,280,285,266,407,254,402,258,286,271,219,285,156,305,126,319,101,336"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Box.html" title=" " alt="" coords="409,301,552,346"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="145,349,410,327,407,332,147,354"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Box.html" title=" " alt="" coords="405,370,556,415"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="131,374,155,378,287,390,407,393,402,396,287,395,154,383,133,378"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Box.html" title=" " alt="" coords="405,440,556,484"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="93,380,123,403,156,422,219,442,285,454,348,460,407,464,402,465,348,465,284,459,218,447,154,427,120,408,94,386"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Box.html" title=" " alt="" coords="397,509,564,554"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="79,384,109,441,130,469,156,491,184,507,214,518,277,533,339,539,399,540,394,541,339,544,276,538,212,523,182,511,153,496,126,473,104,444,79,389"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Box.html" title=" " alt="" coords="405,578,556,623"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="72,385,81,429,95,480,119,530,136,552,156,570,184,587,215,600,280,614,345,617,407,614,402,615,345,622,279,620,213,605,182,592,153,574,132,555,115,533,90,482,76,431,71,390"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Box.html" title=" " alt="" coords="409,648,552,692"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="74,385,87,451,105,530,128,603,142,630,156,648,184,666,215,679,248,687,281,692,348,692,405,687,411,687,348,697,281,697,247,692,213,684,182,671,153,652,137,633,123,605,100,532,82,452,73,390"/>
 </map>

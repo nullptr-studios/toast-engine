@@ -121,7 +121,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('debug__visuals
 
 <p>How the simulation is drawn for the debug parameters.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;glm/glm.hpp&gt;</code><br />
+<div class="textblock"><code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;glm/glm.hpp&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
 <code>#include &lt;<a class="el" href="export_8hpp_source.html">toast/export.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="body_8hpp_source.html">toast/physics/body.hpp</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -129,32 +131,35 @@ Include dependency graph for debug_visuals.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="debug__visuals_8hpp__incl.png" border="0" usemap="#aengine_2src_2toast_2physics_2debug__visuals_8hpp" loading="lazy" alt=""/></div>
 <map name="aengine_2src_2toast_2physics_2debug__visuals_8hpp" id="aengine_2src_2toast_2physics_2debug__visuals_8hpp">
-<area shape="rect" title="How the simulation is drawn for the debug parameters." alt="" coords="67,5,245,50"/>
-<area shape="rect" title=" " alt="" coords="104,174,208,201"/>
-<area shape="poly" title=" " alt="" coords="158,48,159,159,154,157,154,52"/>
-<area shape="rect" href="export_8hpp.html" title=" " alt="" coords="5,249,134,277"/>
-<area shape="poly" title=" " alt="" coords="147,48,122,107,95,175,78,235,73,233,90,173,117,105,144,53"/>
-<area shape="rect" href="body_8hpp.html" title="Body identifiers, creation data, and copied runtime state." alt="" coords="300,98,469,126"/>
-<area shape="poly" title=" " alt="" coords="217,48,336,91,331,94,217,53"/>
-<area shape="poly" title=" " alt="" coords="341,128,212,171,210,166,346,125"/>
-<area shape="rect" href="layers_8hpp.html" title="Collision layers." alt="" coords="232,174,321,201"/>
-<area shape="poly" title=" " alt="" coords="367,125,309,167,307,162,362,127"/>
-<area shape="rect" title=" " alt="" coords="578,249,644,277"/>
-<area shape="poly" title=" " alt="" coords="469,114,541,120,614,131,677,148,700,159,717,172,723,183,724,195,711,215,687,233,659,247,657,242,685,228,707,212,719,194,718,185,713,175,698,163,675,153,613,136,540,125,470,119"/>
-<area shape="rect" title=" " alt="" coords="345,174,423,201"/>
-<area shape="poly" title=" " alt="" coords="386,124,386,159,382,157,383,128"/>
-<area shape="rect" title=" " alt="" coords="447,174,620,201"/>
-<area shape="poly" title=" " alt="" coords="411,124,496,166,491,167,410,129"/>
-<area shape="rect" title=" " alt="" coords="644,174,703,201"/>
-<area shape="poly" title=" " alt="" coords="442,124,632,172,626,173,441,129"/>
-<area shape="poly" title=" " alt="" coords="241,204,122,246,120,241,237,200"/>
-<area shape="poly" title=" " alt="" coords="322,196,566,250,561,253,321,201"/>
-<area shape="rect" title=" " alt="" coords="247,249,305,277"/>
-<area shape="poly" title=" " alt="" coords="278,200,278,235,274,232,274,204"/>
-<area shape="rect" title=" " alt="" coords="329,249,426,277"/>
-<area shape="poly" title=" " alt="" coords="295,199,350,240,345,240,293,204"/>
-<area shape="rect" title=" " alt="" coords="161,249,223,277"/>
-<area shape="poly" title=" " alt="" coords="264,201,220,241,217,237,259,203"/>
+<area shape="rect" title="How the simulation is drawn for the debug parameters." alt="" coords="65,5,244,50"/>
+<area shape="rect" title=" " alt="" coords="136,249,202,277"/>
+<area shape="poly" title=" " alt="" coords="113,53,73,81,33,118,18,138,10,159,9,179,18,200,39,222,65,237,94,248,124,257,118,257,92,253,63,242,35,226,14,203,4,180,5,158,14,136,29,115,70,77,116,48"/>
+<area shape="rect" title=" " alt="" coords="28,174,131,201"/>
+<area shape="poly" title=" " alt="" coords="143,48,118,99,92,160,87,158,113,97,140,53"/>
+<area shape="rect" title=" " alt="" coords="128,98,181,126"/>
+<area shape="poly" title=" " alt="" coords="155,48,157,83,152,82,153,53"/>
+<area shape="rect" href="export_8hpp.html" title=" " alt="" coords="650,249,779,277"/>
+<area shape="poly" title=" " alt="" coords="244,40,362,61,494,91,557,108,613,128,659,149,691,172,702,186,709,202,716,235,711,232,704,203,697,188,687,176,656,153,611,133,556,113,493,96,361,66,244,45"/>
+<area shape="rect" href="body_8hpp.html" title="Body identifiers, creation data, and copied runtime state." alt="" coords="208,98,378,126"/>
+<area shape="poly" title=" " alt="" coords="191,48,260,89,255,91,191,53"/>
+<area shape="poly" title=" " alt="" coords="257,128,227,148,197,175,182,204,174,236,170,232,177,202,192,172,223,143,262,125"/>
+<area shape="poly" title=" " alt="" coords="253,128,133,171,131,166,257,124"/>
+<area shape="rect" href="layers_8hpp.html" title="Collision layers." alt="" coords="486,174,575,201"/>
+<area shape="poly" title=" " alt="" coords="336,124,476,168,471,169,335,129"/>
+<area shape="rect" title=" " alt="" coords="599,174,678,201"/>
+<area shape="poly" title=" " alt="" coords="361,124,587,172,582,174,360,129"/>
+<area shape="rect" title=" " alt="" coords="207,174,379,201"/>
+<area shape="poly" title=" " alt="" coords="295,124,295,159,291,157,291,128"/>
+<area shape="rect" title=" " alt="" coords="404,174,462,201"/>
+<area shape="poly" title=" " alt="" coords="319,124,397,166,392,166,318,129"/>
+<area shape="poly" title=" " alt="" coords="488,199,475,204,218,255,217,250,474,199,483,200"/>
+<area shape="poly" title=" " alt="" coords="564,199,670,243,665,243,563,205"/>
+<area shape="rect" title=" " alt="" coords="448,249,506,277"/>
+<area shape="poly" title=" " alt="" coords="523,201,497,239,494,234,519,203"/>
+<area shape="rect" title=" " alt="" coords="530,249,627,277"/>
+<area shape="poly" title=" " alt="" coords="540,200,564,237,559,235,538,204"/>
+<area shape="rect" title=" " alt="" coords="362,249,424,277"/>
+<area shape="poly" title=" " alt="" coords="508,201,432,244,430,239,503,203"/>
 </map>
 </div>
 </div>

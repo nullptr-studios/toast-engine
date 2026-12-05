@@ -1,3 +1,57 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structtoast_1_1params_1_1ReadResult.html" title=" " alt="" coords="5,5,199,33"/>
+<area shape="rect" id="Node000000" href="$classtoast_1_1params_1_1GroupBase.html" title=" " alt="" coords="5,464,196,492"/>
+<area shape="rect" id="Node000001" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,5,402,50"/>
+<area shape="poly" id="edge810_Node000000_Node000001" title=" " alt="" coords="101,449,111,373,134,271,152,215,176,160,205,108,242,60,259,48,256,53,246,64,210,111,181,162,157,217,139,272,116,374,107,450"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,75,402,119"/>
+<area shape="poly" id="edge812_Node000000_Node000003" title=" " alt="" coords="104,449,117,385,143,300,161,255,183,210,210,168,242,130,260,118,257,122,246,134,214,171,188,213,166,257,148,302,122,386,109,450"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,144,402,189"/>
+<area shape="poly" id="edge814_Node000000_Node000005" title=" " alt="" coords="107,449,124,397,152,330,191,261,215,228,242,199,261,187,258,191,245,203,219,232,195,264,157,333,129,399,112,450"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,213,402,258"/>
+<area shape="poly" id="edge816_Node000000_Node000007" title=" " alt="" coords="112,450,133,410,162,362,198,312,242,268,262,256,259,261,245,272,202,316,166,365,137,413,117,452"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,283,402,327"/>
+<area shape="poly" id="edge818_Node000000_Node000009" title=" " alt="" coords="121,451,173,395,206,365,242,337,265,326,262,330,245,342,210,369,177,399,125,454"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,352,402,397"/>
+<area shape="poly" id="edge820_Node000000_Node000011" title=" " alt="" coords="142,455,243,407,271,395,268,399,245,411,146,459"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,421,402,466"/>
+<area shape="poly" id="edge822_Node000000_Node000013" title=" " alt="" coords="206,459,245,454,241,458,210,464"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,491,402,535"/>
+<area shape="poly" id="edge824_Node000000_Node000015" title=" " alt="" coords="207,493,245,499,241,502,209,498"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,560,402,605"/>
+<area shape="poly" id="edge826_Node000000_Node000017" title=" " alt="" coords="144,497,245,545,272,559,267,560,243,550,145,502"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,629,402,674"/>
+<area shape="poly" id="edge828_Node000000_Node000019" title=" " alt="" coords="123,502,177,558,210,588,245,615,266,628,261,629,242,619,206,592,173,562,123,507"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,699,402,743"/>
+<area shape="poly" id="edge830_Node000000_Node000021" title=" " alt="" coords="114,503,137,544,166,592,202,641,245,684,263,698,258,698,242,688,198,644,162,595,133,547,115,509"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,768,402,813"/>
+<area shape="poly" id="edge832_Node000000_Node000023" title=" " alt="" coords="110,504,129,558,157,624,195,693,219,725,245,754,262,767,256,767,242,758,215,728,191,696,152,626,124,560,109,510"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,837,402,882"/>
+<area shape="poly" id="edge834_Node000000_Node000025" title=" " alt="" coords="106,505,122,571,148,655,166,700,188,744,214,786,246,823,261,837,256,837,242,827,210,789,183,746,161,702,143,656,117,572,106,510"/>
+<area shape="rect" id="Node000027" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="244,907,402,951"/>
+<area shape="poly" id="edge836_Node000000_Node000027" title=" " alt="" coords="104,505,116,582,139,685,157,740,181,794,210,846,246,892,260,907,255,906,242,896,205,849,176,797,152,742,134,686,111,583,104,510"/>
+<area shape="rect" id="Node000002" href="$structassets_1_1AssetParams.html" title=" " alt="" coords="490,14,645,42"/>
+<area shape="poly" id="edge811_Node000001_Node000002" title=" " alt="" coords="417,25,491,26,487,29,419,30"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1EventParams.html" title=" " alt="" coords="492,83,643,111"/>
+<area shape="poly" id="edge813_Node000003_Node000004" title=" " alt="" coords="417,95,493,96,489,98,419,99"/>
+<area shape="rect" id="Node000006" href="$structinput_1_1InputParams.html" title=" " alt="" coords="496,152,639,180"/>
+<area shape="poly" id="edge815_Node000005_Node000006" title=" " alt="" coords="417,164,497,165,493,168,419,169"/>
+<area shape="rect" id="Node000008" href="$structphysics_1_1PhysicsParams.html" title=" " alt="" coords="480,222,655,250"/>
+<area shape="poly" id="edge817_Node000007_Node000008" title=" " alt="" coords="417,233,481,234,477,237,419,238"/>
+<area shape="rect" id="Node000010" href="$structrenderer_1_1RendererParams.html" title=" " alt="" coords="472,291,663,319"/>
+<area shape="poly" id="edge819_Node000009_Node000010" title=" " alt="" coords="417,303,473,304,469,306,419,307"/>
+<area shape="rect" id="Node000012" href="$structscripting_1_1ScriptingParams.html" title=" " alt="" coords="472,360,662,388"/>
+<area shape="poly" id="edge821_Node000011_Node000012" title=" " alt="" coords="417,372,474,373,469,376,419,377"/>
+<area shape="rect" id="Node000014" href="$structtoast_1_1EditorParams.html" title=" " alt="" coords="493,430,641,458"/>
+<area shape="poly" id="edge823_Node000013_Node000014" title=" " alt="" coords="417,441,495,442,490,445,419,446"/>
+<area shape="rect" id="Node000016" href="$structtoast_1_1TimeParams.html" title=" " alt="" coords="496,499,639,527"/>
+<area shape="poly" id="edge825_Node000015_Node000016" title=" " alt="" coords="417,510,498,512,493,514,419,516"/>
+<area shape="rect" id="Node000018" href="$structtoast_1_1WorldParams.html" title=" " alt="" coords="494,568,641,596"/>
+<area shape="poly" id="edge827_Node000017_Node000018" title=" " alt="" coords="417,580,496,581,491,583,419,585"/>
+<area shape="rect" id="Node000020" href="$structtoast_1_1params_1_1GameplayParams.html" title=" " alt="" coords="450,638,684,666"/>
+<area shape="poly" id="edge829_Node000019_Node000020" title=" " alt="" coords="417,649,452,651,447,653,418,654"/>
+<area shape="rect" id="Node000022" href="$structtoast_1_1params_1_1ProjectParams.html" title=" " alt="" coords="461,707,673,735"/>
+<area shape="poly" id="edge831_Node000021_Node000022" title=" " alt="" coords="417,718,463,720,458,722,418,724"/>
+<area shape="rect" id="Node000024" href="$structtoast_1_1params_1_1UIParams.html" title=" " alt="" coords="476,776,658,804"/>
+<area shape="poly" id="edge833_Node000023_Node000024" title=" " alt="" coords="417,788,479,790,473,791,418,793"/>
+<area shape="rect" id="Node000026" href="$structvoxel_1_1VoxelParams.html" title=" " alt="" coords="494,846,641,874"/>
+<area shape="poly" id="edge835_Node000025_Node000026" title=" " alt="" coords="418,857,496,859,490,860,418,862"/>
 </map>

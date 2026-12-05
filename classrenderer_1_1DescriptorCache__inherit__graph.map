@@ -1,29 +1,31 @@
 <map id="renderer::DescriptorCache&lt; Key &gt;" name="renderer::DescriptorCache&lt; Key &gt;">
-<area shape="rect" id="Node000001" title="What each descriptor set slot was last written with." alt="" coords="5,518,197,563"/>
-<area shape="rect" id="Node000002" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="531,62,753,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,503,119,409,143,292,159,234,176,182,196,140,219,112,255,88,294,71,335,59,378,53,463,51,542,60,537,63,463,56,379,58,336,64,296,76,257,93,222,116,201,143,181,184,164,235,148,293,124,410,110,504"/>
-<area shape="rect" id="Node000003" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,136,770,180"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="100,503,106,434,123,348,139,304,159,262,186,223,219,190,259,178,332,170,515,160,511,163,333,175,260,184,222,195,190,227,164,265,144,306,129,350,111,435,105,503"/>
-<area shape="rect" id="Node000004" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="546,205,738,250"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="103,503,113,446,133,377,148,342,167,309,191,279,219,253,244,241,277,232,362,221,457,218,548,221,544,224,457,224,362,227,278,237,246,246,222,258,195,282,171,312,153,344,138,379,118,447,108,504"/>
+<area shape="rect" id="Node000001" title="What each descriptor set slot was last written with." alt="" coords="5,546,197,590"/>
+<area shape="rect" id="Node000002" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="531,63,753,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,530,118,431,141,305,157,243,175,187,195,142,219,113,255,88,294,71,336,59,379,52,464,51,543,61,539,64,464,56,379,58,337,64,296,76,257,93,222,117,200,145,180,189,162,244,146,306,123,432,109,531"/>
+<area shape="rect" id="Node000003" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,136,770,181"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,530,103,456,119,363,135,315,156,269,183,227,219,191,234,184,259,179,332,170,515,160,512,164,333,175,260,184,236,189,222,195,188,230,160,272,140,317,125,365,108,457,104,530"/>
+<area shape="rect" id="Node000004" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="546,206,738,250"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="102,530,110,468,129,392,144,353,164,317,189,283,219,255,243,243,277,233,361,222,456,219,548,222,543,225,456,224,362,228,278,238,245,248,222,259,193,287,168,319,149,356,134,394,115,469,107,530"/>
 <area shape="rect" id="Node000005" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="527,274,756,336"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="109,503,124,461,146,414,178,368,197,348,220,332,262,321,340,313,529,306,525,309,340,319,263,326,222,337,201,352,182,372,151,416,129,463,115,504"/>
-<area shape="rect" id="Node000006" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,361,770,406"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="122,504,162,453,189,429,220,410,272,395,346,386,515,380,511,384,347,391,273,401,222,415,192,434,166,457,126,506"/>
-<area shape="rect" id="Node000007" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="508,431,776,493"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="159,510,220,489,293,475,368,466,510,459,505,462,368,471,294,480,221,494,163,514"/>
-<area shape="rect" id="Node000008" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,518,770,563"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="212,538,515,539,511,543,213,543"/>
-<area shape="rect" id="Node000009" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,597,770,642"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="156,568,221,591,296,605,372,614,516,622,511,625,371,620,295,611,220,596,158,573"/>
-<area shape="rect" id="Node000010" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,667,748,729"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="122,574,164,629,191,654,222,674,260,689,299,701,382,714,462,716,537,713,532,716,462,722,381,719,298,706,258,694,219,678,188,658,160,632,122,579"/>
-<area shape="rect" id="Node000011" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="531,753,752,832"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="107,576,121,629,142,689,157,719,175,747,196,772,222,792,245,802,275,809,354,814,444,811,533,805,528,807,444,816,354,819,275,814,243,807,219,797,193,776,170,750,152,722,137,691,116,631,107,581"/>
-<area shape="rect" id="Node000012" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,857,749,918"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="103,576,113,644,131,724,146,765,165,803,191,838,222,867,244,879,275,887,355,896,447,897,537,895,532,897,447,902,355,901,274,892,243,883,219,872,187,842,161,806,141,767,126,725,107,645,103,581"/>
-<area shape="rect" id="Node000013" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,942,749,1004"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="108,576,125,669,150,782,165,837,182,886,202,925,222,950,244,962,275,971,355,980,446,982,537,981,532,982,446,987,354,986,274,976,242,967,219,954,197,928,177,888,160,838,144,783,120,670,107,581"/>
-<area shape="rect" id="Node000014" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,1027,749,1089"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="106,576,120,686,143,825,158,893,176,955,198,1004,222,1036,256,1058,294,1075,334,1086,375,1092,458,1092,532,1085,537,1085,458,1098,375,1097,333,1091,292,1080,254,1063,219,1039,193,1006,171,956,153,895,137,826,115,687,105,581"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="107,530,120,483,142,429,174,376,195,353,219,334,262,322,340,314,529,306,525,310,340,320,263,328,222,338,199,357,179,379,147,431,125,485,112,531"/>
+<area shape="rect" id="Node000006" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,360,770,405"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="117,531,134,500,157,468,186,438,220,413,261,404,333,396,515,386,511,389,334,401,261,409,222,418,189,442,161,471,139,503,122,533"/>
+<area shape="rect" id="Node000007" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="546,430,738,474"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="136,534,175,506,220,484,304,461,390,449,473,443,548,445,544,447,473,449,391,454,305,467,222,489,178,511,141,537"/>
+<area shape="rect" id="Node000008" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="508,498,776,560"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="211,556,220,555,509,535,505,539,221,560,214,560"/>
+<area shape="rect" id="Node000009" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,584,770,629"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="168,594,221,607,296,617,372,620,515,618,511,621,372,626,295,622,220,613,170,598"/>
+<area shape="rect" id="Node000010" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="514,663,770,708"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="128,600,170,641,195,659,222,673,294,694,370,704,444,706,516,704,511,706,445,711,369,710,293,699,220,678,192,663,167,645,129,605"/>
+<area shape="rect" id="Node000011" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,733,748,795"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="113,602,130,643,152,687,183,728,201,745,222,760,245,769,277,775,357,780,448,778,537,774,532,776,448,783,357,785,276,780,244,774,219,764,198,749,179,731,148,690,125,645,113,608"/>
+<area shape="rect" id="Node000012" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="531,819,752,898"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="105,603,117,664,136,734,151,769,170,802,193,831,222,855,244,866,275,872,354,878,444,876,533,871,528,873,444,881,354,884,274,878,243,871,219,860,190,835,165,805,146,771,131,735,111,665,105,608"/>
+<area shape="rect" id="Node000013" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,922,749,984"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="102,603,109,678,125,768,140,815,161,859,188,899,222,932,244,943,275,952,355,961,446,962,537,961,532,962,446,968,355,966,274,957,242,948,219,936,184,902,156,861,135,817,120,770,103,679,101,609"/>
+<area shape="rect" id="Node000014" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,1008,749,1069"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="107,603,123,703,146,828,162,889,180,944,200,988,222,1016,244,1028,275,1037,354,1046,446,1048,537,1047,532,1048,446,1053,354,1052,273,1042,242,1033,219,1020,195,991,175,946,157,891,141,829,118,704,106,608"/>
+<area shape="rect" id="Node000015" href="$classrenderer_1_1DescriptorCache.html" title=" " alt="" coords="535,1093,749,1155"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="105,603,118,721,140,872,155,946,174,1013,196,1067,209,1087,222,1101,256,1124,294,1141,333,1152,375,1158,458,1159,531,1151,537,1151,458,1164,374,1164,332,1157,292,1146,254,1129,219,1105,205,1090,192,1069,169,1015,150,947,135,872,113,722,105,609"/>
 </map>

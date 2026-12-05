@@ -156,8 +156,9 @@ Inheritance diagram for IRenderPass:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a20c2a6eb810858231770e7b47ec69d9c" id="r_a20c2a6eb810858231770e7b47ec69d9c"><td class="memItemLeft">virtual auto&#160;</td><td class="memItemRight"><a class="el" href="#a20c2a6eb810858231770e7b47ec69d9c">stage</a> () const -&gt; RenderStage</td></tr>
-<tr class="memitem:a37aa8b6af93965bee7b343c6cfa68128" id="r_a37aa8b6af93965bee7b343c6cfa68128"><td class="memItemLeft"><a id="a37aa8b6af93965bee7b343c6cfa68128" name="a37aa8b6af93965bee7b343c6cfa68128"></a>
-virtual void&#160;</td><td class="memItemRight"><b>update</b> (uint32_t frame_index, float dt)</td></tr>
+<tr class="memitem:a37aa8b6af93965bee7b343c6cfa68128" id="r_a37aa8b6af93965bee7b343c6cfa68128"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a37aa8b6af93965bee7b343c6cfa68128">update</a> (uint32_t frame_index, float dt)</td></tr>
+<tr class="memitem:a6cb572e38f4e921b6f7fb7d03bbe5668" id="r_a6cb572e38f4e921b6f7fb7d03bbe5668"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a6cb572e38f4e921b6f7fb7d03bbe5668">finishPrepare</a> ()</td></tr>
+<tr class="memdesc:a6cb572e38f4e921b6f7fb7d03bbe5668"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joins CPU work update() started for this frame; called once the frame is recorded.  <br /></td></tr>
 <tr class="memitem:a04a8a53572c6ad42934b6cdd9a30839a" id="r_a04a8a53572c6ad42934b6cdd9a30839a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a04a8a53572c6ad42934b6cdd9a30839a">recordPre</a> (vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index)</td></tr>
 <tr class="memdesc:a04a8a53572c6ad42934b6cdd9a30839a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records outside any rendering scope before the main scope opens.  <br /></td></tr>
 <tr class="memitem:adae680443ec76fab7b01899ff721325d" id="r_adae680443ec76fab7b01899ff721325d"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#adae680443ec76fab7b01899ff721325d">record</a> (vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index)=0</td></tr>
@@ -169,6 +170,35 @@ void&#160;</td><td class="memItemRight"><b>setEnabled</b> (bool enabled) noexcep
 auto&#160;</td><td class="memItemRight"><b>isEnabled</b> () const noexcept -&gt; bool</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a6cb572e38f4e921b6f7fb7d03bbe5668" name="a6cb572e38f4e921b6f7fb7d03bbe5668"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cb572e38f4e921b6f7fb7d03bbe5668">&#9670;&#160;</a></span>finishPrepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void IRenderPass::finishPrepare </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joins CPU work update() started for this frame; called once the frame is recorded. </p>
+
+<p>Reimplemented in <a class="el" href="classrenderer_1_1ShadowPass.html#a81a55685d4657144aaba4bd4766238ef">renderer::ShadowPass</a>, and <a class="el" href="classrenderer_1_1VoxelPass.html#aa618b4bc596599d7a29d7c161126bb0d">renderer::VoxelPass</a>.</p>
+
+</div>
+</div>
 <a id="adae680443ec76fab7b01899ff721325d" name="adae680443ec76fab7b01899ff721325d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adae680443ec76fab7b01899ff721325d">&#9670;&#160;</a></span>record()</h2>
 
@@ -267,6 +297,37 @@ auto&#160;</td><td class="memItemRight"><b>isEnabled</b> () const noexcept -&gt;
 </div><div class="memdoc">
 
 <p>Reimplemented in <a class="el" href="classui_1_1UIPass.html#ac599f6d260aeffd39746ba9468da3dd8">ui::UIPass</a>.</p>
+
+</div>
+</div>
+<a id="a37aa8b6af93965bee7b343c6cfa68128" name="a37aa8b6af93965bee7b343c6cfa68128"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37aa8b6af93965bee7b343c6cfa68128">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void IRenderPass::update </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>frame_index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reimplemented in <a class="el" href="classrenderer_1_1ShadowPass.html#a0216f310506e8dc7de51ec2324970386">renderer::ShadowPass</a>, and <a class="el" href="classrenderer_1_1VoxelPass.html#a09fdd8c34024ae963a0778ef077dbbef">renderer::VoxelPass</a>.</p>
 
 </div>
 </div>

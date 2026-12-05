@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classrenderer_
 </div><!--header-->
 <div class="contents">
 
-<p>Render thread only apart from stats().  
+<p>One thread at a time apart from stats(): <a class="el" href="#aab4cf64ad10c7fa15402e6da63d4a006" title="The CPU half of update(): picks the builds, fills the staging buffer and creates the BLASes,...">prepare()</a> may run on a worker, <a class="el" href="#ac04c8421ca9292c3d6a84bd4c85dd64a" title="Records what the last prepare() of frame_index set up, which lookup() already points at.">record()</a> on the thread recording the frame.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="voxel__blas__cache_8hpp_source.html">voxel_blas_cache.hpp</a>&gt;</code></p>
@@ -136,6 +136,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a107532aa3d559000398a0f1acab2912e" id="r_a107532aa3d559000398a0f1acab2912e"><td class="memItemLeft"><a id="a107532aa3d559000398a0f1acab2912e" name="a107532aa3d559000398a0f1acab2912e"></a>
 void&#160;</td><td class="memItemRight"><b>update</b> (vk::CommandBuffer cmd, uint32_t frame_index, const <a class="el" href="classrenderer_1_1VoxelGpuStorage.html">VoxelGpuStorage</a> &amp;storage, std::span&lt; const uint32_t &gt; records, uint32_t budget)</td></tr>
 <tr class="memdesc:a107532aa3d559000398a0f1acab2912e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Before the TLAS build once the fence of <code class="param">frame_index</code> was waited on and the first build ignores <code class="param">budget</code>. <br /></td></tr>
+<tr class="memitem:aab4cf64ad10c7fa15402e6da63d4a006" id="r_aab4cf64ad10c7fa15402e6da63d4a006"><td class="memItemLeft"><a id="aab4cf64ad10c7fa15402e6da63d4a006" name="aab4cf64ad10c7fa15402e6da63d4a006"></a>
+void&#160;</td><td class="memItemRight"><b>prepare</b> (uint32_t frame_index, const <a class="el" href="classrenderer_1_1VoxelGpuStorage.html">VoxelGpuStorage</a> &amp;storage, std::span&lt; const uint32_t &gt; records, uint32_t budget)</td></tr>
+<tr class="memdesc:aab4cf64ad10c7fa15402e6da63d4a006"><td class="mdescLeft">&#160;</td><td class="mdescRight">The CPU half of <a class="el" href="#a107532aa3d559000398a0f1acab2912e" title="Before the TLAS build once the fence of frame_index was waited on and the first build ignores budget.">update()</a>: picks the builds, fills the staging buffer and creates the BLASes, no command buffer. <br /></td></tr>
+<tr class="memitem:ac04c8421ca9292c3d6a84bd4c85dd64a" id="r_ac04c8421ca9292c3d6a84bd4c85dd64a"><td class="memItemLeft"><a id="ac04c8421ca9292c3d6a84bd4c85dd64a" name="ac04c8421ca9292c3d6a84bd4c85dd64a"></a>
+void&#160;</td><td class="memItemRight"><b>record</b> (vk::CommandBuffer cmd, uint32_t frame_index)</td></tr>
+<tr class="memdesc:ac04c8421ca9292c3d6a84bd4c85dd64a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records what the last <a class="el" href="#aab4cf64ad10c7fa15402e6da63d4a006" title="The CPU half of update(): picks the builds, fills the staging buffer and creates the BLASes,...">prepare()</a> of <code class="param">frame_index</code> set up, which <a class="el" href="#acae28dcd0d272a42abcaf846b1e2b292" title="Null keeps the volume on the unit box.">lookup()</a> already points at. <br /></td></tr>
 <tr class="memitem:acae28dcd0d272a42abcaf846b1e2b292" id="r_acae28dcd0d272a42abcaf846b1e2b292"><td class="memItemLeft"><a id="acae28dcd0d272a42abcaf846b1e2b292" name="acae28dcd0d272a42abcaf846b1e2b292"></a>
 auto&#160;</td><td class="memItemRight"><b>lookup</b> (uint64_t node_rid) const -&gt; const <a class="el" href="structrenderer_1_1VoxelBlasCache_1_1Lookup.html">Lookup</a> *</td></tr>
 <tr class="memdesc:acae28dcd0d272a42abcaf846b1e2b292"><td class="mdescLeft">&#160;</td><td class="mdescRight">Null keeps the volume on the unit box. <br /></td></tr>
@@ -162,7 +168,7 @@ static constexpr uint32_t&#160;</td><td class="memItemRight"><b>k_instance_brick
 static constexpr uint32_t&#160;</td><td class="memItemRight"><b>k_instance_glass</b> = 1u &lt;&lt; 22</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Render thread only apart from stats(). </p>
+<div class="textblock"><p>One thread at a time apart from stats(): <a class="el" href="#aab4cf64ad10c7fa15402e6da63d4a006" title="The CPU half of update(): picks the builds, fills the staging buffer and creates the BLASes,...">prepare()</a> may run on a worker, <a class="el" href="#ac04c8421ca9292c3d6a84bd4c85dd64a" title="Records what the last prepare() of frame_index set up, which lookup() already points at.">record()</a> on the thread recording the frame. </p>
 </div><hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/src/toast/renderer/voxel/<a class="el" href="voxel__blas__cache_8hpp_source.html">voxel_blas_cache.hpp</a></li>
 <li>engine/src/toast/renderer/voxel/<a class="el" href="voxel__blas__cache_8cpp.html">voxel_blas_cache.cpp</a></li>

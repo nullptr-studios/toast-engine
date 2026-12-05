@@ -143,8 +143,8 @@ Collaboration diagram for renderer::VoxelSceneUpload:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a3059b4b54b236b037c8ed63d5d3715ce" id="r_a3059b4b54b236b037c8ed63d5d3715ce"><td class="memItemLeft"><a id="a3059b4b54b236b037c8ed63d5d3715ce" name="a3059b4b54b236b037c8ed63d5d3715ce"></a>
-&#160;</td><td class="memItemRight"><b>VoxelSceneUpload</b> (std::shared_ptr&lt; <a class="el" href="classrenderer_1_1VoxelGpuStorage.html">VoxelGpuStorage</a> &gt; storage, std::shared_ptr&lt; const <a class="el" href="structrenderer_1_1VoxelPackedScene.html">VoxelPackedScene</a> &gt; packed)</td></tr>
+<tr class="memitem:a26979d44ddf61519ea8107110d0e1440" id="r_a26979d44ddf61519ea8107110d0e1440"><td class="memItemLeft"><a id="a26979d44ddf61519ea8107110d0e1440" name="a26979d44ddf61519ea8107110d0e1440"></a>
+&#160;</td><td class="memItemRight"><b>VoxelSceneUpload</b> (std::shared_ptr&lt; <a class="el" href="classrenderer_1_1VoxelGpuStorage.html">VoxelGpuStorage</a> &gt; storage, <a class="el" href="structrenderer_1_1VoxelSceneStaging.html">VoxelSceneStaging</a> staging)</td></tr>
 <tr class="memitem:a278b9b61411ed7f8375b7ae1f35ed42e" id="r_a278b9b61411ed7f8375b7ae1f35ed42e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a278b9b61411ed7f8375b7ae1f35ed42e">build</a> (const <a class="el" href="classrenderer_1_1VulkanCore.html">VulkanCore</a> &amp;core) override</td></tr>
 <tr class="memitem:a785a145048b9c4c98c7bdae7971fd038" id="r_a785a145048b9c4c98c7bdae7971fd038"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a785a145048b9c4c98c7bdae7971fd038">record</a> (vk::CommandBuffer cmd) override</td></tr>
 <tr class="memitem:a5ac52b34a971f464d1d7d377ffac6109" id="r_a5ac52b34a971f464d1d7d377ffac6109"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5ac52b34a971f464d1d7d377ffac6109">recordAcquire</a> (<a class="el" href="classrenderer_1_1sync_1_1BarrierBatch.html">sync::BarrierBatch</a> &amp;batch) override</td></tr>
@@ -250,6 +250,15 @@ vk::DeviceSize&#160;</td><td class="memItemRight"><b>host_bytes</b> = 0</td></tr
 <p>On the consuming queue after the upload fence signalled. No op for an upload that stayed on one queue. </p>
 
 <p>Reimplemented from <a class="el" href="classrenderer_1_1PendingResourceUpload.html#a6277995cabc9a39aa2e5440fe53fb5ff">renderer::PendingResourceUpload</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classrenderer_1_1VoxelSceneUpload_a5ac52b34a971f464d1d7d377ffac6109_icgraph.png" border="0" usemap="#aclassrenderer_1_1VoxelSceneUpload_a5ac52b34a971f464d1d7d377ffac6109_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassrenderer_1_1VoxelSceneUpload_a5ac52b34a971f464d1d7d377ffac6109_icgraph" id="aclassrenderer_1_1VoxelSceneUpload_a5ac52b34a971f464d1d7d377ffac6109_icgraph">
+<area shape="rect" title="On the consuming queue after the upload fence signalled. No op for an upload that stayed on one queue..." alt="" coords="5,29,210,74"/>
+<area shape="poly" title=" " alt="" coords="139,14,128,10,107,8,89,10,77,15,72,21,73,30,68,28,67,19,74,10,87,5,108,3,129,5,144,14"/>
+</map>
+</div>
 
 </div>
 </div>

@@ -183,33 +183,41 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('accumulator_8h
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">if</span> (m_accumulator &gt;= fixed_delta) {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>      <a class="code hl_define" href="log_8hpp.html#ab63a5bc8461f5f1c3fab37b7fb8627f9">TOAST_WARN</a>(<span class="stringliteral">&quot;Physics&quot;</span>, <span class="stringliteral">&quot;Accumulator overflow: {} seconds of physics time dropped&quot;</span>, m_accumulator);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>      m_accumulator = std::fmod(m_accumulator, fixed_delta);</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      result.dropped_time = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    result.alpha = m_accumulator / fixed_delta;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  }</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="keyword">auto</span> alpha() <span class="keyword">const</span> <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">double</span> {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">return</span> m_accumulator / fixedDelta();</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  }</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  [[nodiscard]]</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="keyword">auto</span> value() <span class="keyword">const</span> <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">double</span> {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">return</span> m_accumulator;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  }</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keywordtype">void</span> reset() <span class="keyword">noexcept</span> { m_accumulator = 0.0; }</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <span class="keywordtype">double</span> m_accumulator = 0.0;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>};</div>
-</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>      m_dropped_seconds += m_accumulator - std::fmod(m_accumulator, fixed_delta);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>      <span class="keyword">const</span> <span class="keyword">auto</span> now = std::chrono::steady_clock::now();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      <span class="keywordflow">if</span> (now - m_last_drop_report &gt;= std::chrono::seconds(2)) {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <a class="code hl_define" href="log_8hpp.html#ab63a5bc8461f5f1c3fab37b7fb8627f9">TOAST_WARN</a>(<span class="stringliteral">&quot;Physics&quot;</span>, <span class="stringliteral">&quot;Physics fell behind and skipped {:.3f} seconds of simulation&quot;</span>, m_dropped_seconds);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        m_dropped_seconds = 0.0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        m_last_drop_report = now;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>      m_accumulator = std::fmod(m_accumulator, fixed_delta);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>      result.dropped_time = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    result.alpha = m_accumulator / fixed_delta;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keyword">auto</span> alpha() <span class="keyword">const</span> <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">double</span> {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">return</span> m_accumulator / fixedDelta();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  [[nodiscard]]</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <span class="keyword">auto</span> value() <span class="keyword">const</span> <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">double</span> {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">return</span> m_accumulator;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  }</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>}</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="keywordtype">void</span> reset() <span class="keyword">noexcept</span> { m_accumulator = 0.0; }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="keywordtype">double</span> m_dropped_seconds = 0.0;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  std::chrono::steady_clock::time_point m_last_drop_report;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keywordtype">double</span> m_accumulator = 0.0;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>};</div>
+</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>}</div>
 <div class="ttc" id="aclassphysics_1_1Accumulator_html"><div class="ttname"><a href="classphysics_1_1Accumulator.html">physics::Accumulator</a></div><div class="ttdef"><b>Definition</b> accumulator.hpp:30</div></div>
 <div class="ttc" id="alog_8hpp_html"><div class="ttname"><a href="log_8hpp.html">log.hpp</a></div><div class="ttdoc">Public logging interface for the engine.</div></div>
 <div class="ttc" id="alog_8hpp_html_ab63a5bc8461f5f1c3fab37b7fb8627f9"><div class="ttname"><a href="log_8hpp.html#ab63a5bc8461f5f1c3fab37b7fb8627f9">TOAST_WARN</a></div><div class="ttdeci">#define TOAST_WARN(sink,...)</div><div class="ttdoc">Indicates possible code missuse.</div><div class="ttdef"><b>Definition</b> log.hpp:193</div></div>

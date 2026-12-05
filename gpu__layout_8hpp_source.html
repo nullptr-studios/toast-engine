@@ -298,67 +298,73 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('gpu__layout_8h
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>[[nodiscard]]</div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>TOAST_API <span class="keyword">auto</span> packPool(<span class="keyword">const</span> BrickPool&amp; pool) -&gt; <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedPool.html">PackedPool</a>;</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>TOAST_API <span class="keywordtype">void</span> packOccupancyWords(<span class="keyword">const</span> BrickOccupancy&amp; occupancy, uint32_t* out);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>[[nodiscard]]</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>TOAST_API <span class="keyword">auto</span> packedPoolSlots(<span class="keyword">const</span> BrickPool&amp; pool) -&gt; uint32_t;</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span></div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>[[nodiscard]]</div>
-<div class="foldopen" id="foldopen00194" data-start="{" data-end="}">
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="gpu__layout_8hpp.html#a4e2b59d456f6221bbd57c595896b3359">  194</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="gpu__layout_8hpp.html#a4e2b59d456f6221bbd57c595896b3359">subBrickBit</a>(glm::uvec3 local) <span class="keyword">noexcept</span> -&gt; uint32_t {</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  <span class="keywordflow">return</span> (local.x &amp; 3u) | ((local.y &amp; 3u) &lt;&lt; 2u) | ((local.z &amp; 3u) &lt;&lt; 4u);</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>}</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>TOAST_API <span class="keywordtype">void</span> packPoolInto(<span class="keyword">const</span> BrickPool&amp; pool, uint32_t slots, uint32_t* materials, uint32_t* occupancy);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>TOAST_API <span class="keywordtype">void</span> packOccupancyWords(<span class="keyword">const</span> BrickOccupancy&amp; occupancy, uint32_t* out);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>[[nodiscard]]</div>
+<div class="foldopen" id="foldopen00201" data-start="{" data-end="}">
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="gpu__layout_8hpp.html#a4e2b59d456f6221bbd57c595896b3359">  201</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="gpu__layout_8hpp.html#a4e2b59d456f6221bbd57c595896b3359">subBrickBit</a>(glm::uvec3 local) <span class="keyword">noexcept</span> -&gt; uint32_t {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>  <span class="keywordflow">return</span> (local.x &amp; 3u) | ((local.y &amp; 3u) &lt;&lt; 2u) | ((local.z &amp; 3u) &lt;&lt; 4u);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>}</div>
 </div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>[[nodiscard]]</div>
-<div class="foldopen" id="foldopen00200" data-start="{" data-end="}">
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="gpu__layout_8hpp.html#aa18d153faae3a21c487421f4fb5ff47f">  200</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="gpu__layout_8hpp.html#aa18d153faae3a21c487421f4fb5ff47f">subBlockShift</a>(glm::uvec3 local) <span class="keyword">noexcept</span> -&gt; uint32_t {</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>  <span class="keywordflow">return</span> (local.x &amp; 2u) | ((local.y &amp; 2u) &lt;&lt; 2u) | ((local.z &amp; 2u) &lt;&lt; 4u);</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>}</div>
-</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="keyword">inline</span> <span class="keyword">constexpr</span> uint64_t k_sub_block_mask = 0x0033&#39;0033ull;</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>[[nodiscard]]</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>TOAST_API <span class="keyword">auto</span> packScene(std::span&lt;const SceneVolume&gt; volumes) -&gt; PackedScene;</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>[[nodiscard]]</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>TOAST_API <span class="keyword">auto</span> packLayout(std::span&lt;const SceneVolume&gt; volumes) -&gt; SceneLayout;</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="foldopen" id="foldopen00207" data-start="{" data-end="}">
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="gpu__layout_8hpp.html#aa18d153faae3a21c487421f4fb5ff47f">  207</a></span><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="gpu__layout_8hpp.html#aa18d153faae3a21c487421f4fb5ff47f">subBlockShift</a>(glm::uvec3 local) <span class="keyword">noexcept</span> -&gt; uint32_t {</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>  <span class="keywordflow">return</span> (local.x &amp; 2u) | ((local.y &amp; 2u) &lt;&lt; 2u) | ((local.z &amp; 2u) &lt;&lt; 4u);</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>}</div>
+</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span><span class="keyword">inline</span> <span class="keyword">constexpr</span> uint64_t k_sub_block_mask = 0x0033&#39;0033ull;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>[[nodiscard]]</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>TOAST_API <span class="keyword">auto</span> layoutMatches(<span class="keyword">const</span> PackedScene&amp; retained, <span class="keyword">const</span> SceneLayout&amp; layout) -&gt; bool;</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span></div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>[[nodiscard]]</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>TOAST_API <span class="keyword">auto</span> computePatch(</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    PackedScene&amp; retained, uint32_t retained_pool_slots, <span class="keyword">const</span> <a class="code hl_class" href="classvoxel_1_1BrickPool.html">BrickPool</a>&amp; pool, std::span&lt;const SceneVolume&gt; volumes,</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    std::span&lt;const VolumeDirty&gt; dirty, std::span&lt;const uint32_t&gt; appended = {}, uint32_t first_new_palette_word = UINT32_MAX</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>) -&gt; ScenePatch;</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>TOAST_API <span class="keywordtype">void</span> applyPatch(PackedPool&amp; pool, PackedScene&amp; scene, <span class="keyword">const</span> ScenePatch&amp; patch);</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>[[nodiscard]]</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>TOAST_API <span class="keyword">auto</span> patchWords(<span class="keyword">const</span> ScenePatch&amp; patch) -&gt; size_t;</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span></div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>[[nodiscard]]</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>TOAST_API <span class="keyword">auto</span> sampleMaterial(<span class="keyword">const</span> PackedPool&amp; pool, <span class="keyword">const</span> PackedScene&amp; scene, uint32_t volume, glm::ivec3 voxel) -&gt; uint8_t;</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>[[nodiscard]]</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>TOAST_API <span class="keyword">auto</span> sampleSolid(<span class="keyword">const</span> PackedPool&amp; pool, <span class="keyword">const</span> PackedScene&amp; scene, uint32_t volume, glm::ivec3 voxel) -&gt; bool;</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>[[nodiscard]]</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>TOAST_API <span class="keyword">auto</span> pooledSubBrick(<span class="keyword">const</span> PackedPool&amp; pool, uint32_t slot, glm::uvec3 local) -&gt; uint64_t;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>[[nodiscard]]</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>TOAST_API <span class="keyword">auto</span> sampleCoarse(<span class="keyword">const</span> PackedScene&amp; scene, uint32_t volume, glm::ivec3 cell) -&gt; bool;</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>[[nodiscard]]</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>TOAST_API <span class="keyword">auto</span> samplePaletteEntry(<span class="keyword">const</span> PackedScene&amp; scene, uint32_t volume, uint8_t index) -&gt; PaletteEntry;</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>}</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>TOAST_API <span class="keyword">auto</span> packScene(std::span&lt;const SceneVolume&gt; volumes) -&gt; PackedScene;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>[[nodiscard]]</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>TOAST_API <span class="keyword">auto</span> packLayout(std::span&lt;const SceneVolume&gt; volumes) -&gt; SceneLayout;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>[[nodiscard]]</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>TOAST_API <span class="keyword">auto</span> layoutMatches(<span class="keyword">const</span> PackedScene&amp; retained, <span class="keyword">const</span> SceneLayout&amp; layout) -&gt; bool;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>[[nodiscard]]</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>TOAST_API <span class="keyword">auto</span> computePatch(</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    PackedScene&amp; retained, uint32_t retained_pool_slots, <span class="keyword">const</span> <a class="code hl_class" href="classvoxel_1_1BrickPool.html">BrickPool</a>&amp; pool, std::span&lt;const SceneVolume&gt; volumes,</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    std::span&lt;const VolumeDirty&gt; dirty, std::span&lt;const uint32_t&gt; appended = {}, uint32_t first_new_palette_word = UINT32_MAX,</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    std::span&lt;const uint32_t&gt; rewritten = {}</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>) -&gt; <a class="code hl_struct" href="structvoxel_1_1gpu_1_1ScenePatch.html">ScenePatch</a>;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>TOAST_API <span class="keywordtype">void</span> applyPatch(<a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedPool.html">PackedPool</a>&amp; pool, <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedScene.html">PackedScene</a>&amp; scene, <span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1ScenePatch.html">ScenePatch</a>&amp; patch);</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>[[nodiscard]]</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>TOAST_API <span class="keyword">auto</span> patchWords(<span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1ScenePatch.html">ScenePatch</a>&amp; patch) -&gt; size_t;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>[[nodiscard]]</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>TOAST_API <span class="keyword">auto</span> sampleMaterial(<span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedPool.html">PackedPool</a>&amp; pool, <span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedScene.html">PackedScene</a>&amp; scene, uint32_t volume, glm::ivec3 voxel) -&gt; uint8_t;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>[[nodiscard]]</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>TOAST_API <span class="keyword">auto</span> sampleSolid(<span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedPool.html">PackedPool</a>&amp; pool, <span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedScene.html">PackedScene</a>&amp; scene, uint32_t volume, glm::ivec3 voxel) -&gt; bool;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>[[nodiscard]]</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>TOAST_API <span class="keyword">auto</span> pooledSubBrick(<span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedPool.html">PackedPool</a>&amp; pool, uint32_t slot, glm::uvec3 local) -&gt; uint64_t;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>[[nodiscard]]</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>TOAST_API <span class="keyword">auto</span> sampleCoarse(<span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedScene.html">PackedScene</a>&amp; scene, uint32_t volume, glm::ivec3 cell) -&gt; bool;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>[[nodiscard]]</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>TOAST_API <span class="keyword">auto</span> samplePaletteEntry(<span class="keyword">const</span> <a class="code hl_struct" href="structvoxel_1_1gpu_1_1PackedScene.html">PackedScene</a>&amp; scene, uint32_t volume, uint8_t index) -&gt; PaletteEntry;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>}</div>
 <div class="ttc" id="abrick__pool_8hpp_html"><div class="ttname"><a href="brick__pool_8hpp.html">brick_pool.hpp</a></div></div>
-<div class="ttc" id="aclassvoxel_1_1BrickPool_html"><div class="ttname"><a href="classvoxel_1_1BrickPool.html">voxel::BrickPool</a></div><div class="ttdef"><b>Definition</b> brick_pool.hpp:27</div></div>
+<div class="ttc" id="aclassvoxel_1_1BrickPool_html"><div class="ttname"><a href="classvoxel_1_1BrickPool.html">voxel::BrickPool</a></div><div class="ttdef"><b>Definition</b> brick_pool.hpp:28</div></div>
 <div class="ttc" id="aclassvoxel_1_1Volume_html"><div class="ttname"><a href="classvoxel_1_1Volume.html">voxel::Volume</a></div><div class="ttdef"><b>Definition</b> voxel_volume.hpp:36</div></div>
 <div class="ttc" id="aexport_8hpp_html"><div class="ttname"><a href="export_8hpp.html">export.hpp</a></div></div>
 <div class="ttc" id="agpu__layout_8hpp_html_a381433c7ab147922d5685279e0f54032"><div class="ttname"><a href="gpu__layout_8hpp.html#a381433c7ab147922d5685279e0f54032">voxel::gpu::k_no_glass</a></div><div class="ttdeci">constexpr uint32_t k_no_glass</div><div class="ttdoc">VolumeRecord::glass_offset of a volume whose palette has no glass.</div><div class="ttdef"><b>Definition</b> gpu_layout.hpp:67</div></div>
-<div class="ttc" id="agpu__layout_8hpp_html_a4e2b59d456f6221bbd57c595896b3359"><div class="ttname"><a href="gpu__layout_8hpp.html#a4e2b59d456f6221bbd57c595896b3359">voxel::gpu::subBrickBit</a></div><div class="ttdeci">constexpr auto subBrickBit(glm::uvec3 local) noexcept -&gt; uint32_t</div><div class="ttdoc">Bit of local in its sub-brick.</div><div class="ttdef"><b>Definition</b> gpu_layout.hpp:194</div></div>
-<div class="ttc" id="agpu__layout_8hpp_html_aa18d153faae3a21c487421f4fb5ff47f"><div class="ttname"><a href="gpu__layout_8hpp.html#aa18d153faae3a21c487421f4fb5ff47f">voxel::gpu::subBlockShift</a></div><div class="ttdeci">constexpr auto subBlockShift(glm::uvec3 local) noexcept -&gt; uint32_t</div><div class="ttdoc">k_sub_block_mask shifted by this covers the 2x2x2 block holding local</div><div class="ttdef"><b>Definition</b> gpu_layout.hpp:200</div></div>
+<div class="ttc" id="agpu__layout_8hpp_html_a4e2b59d456f6221bbd57c595896b3359"><div class="ttname"><a href="gpu__layout_8hpp.html#a4e2b59d456f6221bbd57c595896b3359">voxel::gpu::subBrickBit</a></div><div class="ttdeci">constexpr auto subBrickBit(glm::uvec3 local) noexcept -&gt; uint32_t</div><div class="ttdoc">Bit of local in its sub-brick.</div><div class="ttdef"><b>Definition</b> gpu_layout.hpp:201</div></div>
+<div class="ttc" id="agpu__layout_8hpp_html_aa18d153faae3a21c487421f4fb5ff47f"><div class="ttname"><a href="gpu__layout_8hpp.html#aa18d153faae3a21c487421f4fb5ff47f">voxel::gpu::subBlockShift</a></div><div class="ttdeci">constexpr auto subBlockShift(glm::uvec3 local) noexcept -&gt; uint32_t</div><div class="ttdoc">k_sub_block_mask shifted by this covers the 2x2x2 block holding local</div><div class="ttdef"><b>Definition</b> gpu_layout.hpp:207</div></div>
 <div class="ttc" id="astructvoxel_1_1Palette_html"><div class="ttname"><a href="structvoxel_1_1Palette.html">voxel::Palette</a></div><div class="ttdoc">Entry 0 is the empty voxel and must stay all zero.</div><div class="ttdef"><b>Definition</b> palette.hpp:97</div></div>
 <div class="ttc" id="astructvoxel_1_1gpu_1_1PackedPool_html"><div class="ttname"><a href="structvoxel_1_1gpu_1_1PackedPool.html">voxel::gpu::PackedPool</a></div><div class="ttdef"><b>Definition</b> gpu_layout.hpp:76</div></div>
 <div class="ttc" id="astructvoxel_1_1gpu_1_1PackedPool_html_a473c5bcef38c80867db00051146f4290"><div class="ttname"><a href="structvoxel_1_1gpu_1_1PackedPool.html#a473c5bcef38c80867db00051146f4290">voxel::gpu::PackedPool::occupancy</a></div><div class="ttdeci">std::vector&lt; uint32_t &gt; occupancy</div><div class="ttdoc">Eight 4x4x4 sub-bricks per slot in the packOccupancyWords layout.</div><div class="ttdef"><b>Definition</b> gpu_layout.hpp:81</div></div>

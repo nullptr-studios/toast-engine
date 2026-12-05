@@ -135,43 +135,42 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('joint__solver_
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  glm::mat3 axes_b = {1.0f};</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  glm::mat3 inverse_point_mass = {0.0f};</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  glm::mat3 inverse_angular_mass = {0.0f};</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  glm::vec3 angular_error = {};    <span class="comment">// slider</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keywordtype">float</span> position = 0.0f;           <span class="comment">// slider</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keywordtype">float</span> angle = 0.0f;              <span class="comment">// hinge</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keywordtype">float</span> bounce_lower = 0.0f;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="keywordtype">float</span> bounce_upper = 0.0f;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="keywordtype">float</span> inverse_dt = 0.0f;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>};</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keywordtype">float</span> position = 0.0f;    <span class="comment">// slider</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keywordtype">float</span> angle = 0.0f;       <span class="comment">// hinge</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keywordtype">float</span> bounce_lower = 0.0f;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keywordtype">float</span> bounce_upper = 0.0f;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="keywordtype">float</span> inverse_dt = 0.0f;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>};</div>
 </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>[[nodiscard]]</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>TOAST_API <span class="keyword">auto</span> makeJoint(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1JointDescriptor.html">JointDescriptor</a>&amp; descriptor, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b) -&gt; <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>;</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>[[nodiscard]]</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>TOAST_API <span class="keyword">auto</span> prepareJoint(<a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b, <span class="keywordtype">float</span> dt) -&gt; <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointRow.html">JointRow</a>;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>TOAST_API <span class="keywordtype">void</span> warmStartJoint(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointRow.html">JointRow</a>&amp; row, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b);</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>TOAST_API <span class="keywordtype">void</span> solveJoint(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointRow.html">JointRow</a>&amp; row, <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structphysics_1_1__detail_1_1JointReaction.html">   40</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structphysics_1_1__detail_1_1JointReaction.html">JointReaction</a> {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keywordtype">float</span> linear = 0.0f;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="keywordtype">float</span> angular = 0.0f;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>};</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>[[nodiscard]]</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>TOAST_API <span class="keyword">auto</span> makeJoint(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1JointDescriptor.html">JointDescriptor</a>&amp; descriptor, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b) -&gt; <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>[[nodiscard]]</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>TOAST_API <span class="keyword">auto</span> prepareJoint(<a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b, <span class="keywordtype">float</span> dt) -&gt; <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointRow.html">JointRow</a>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>TOAST_API <span class="keywordtype">void</span> warmStartJoint(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointRow.html">JointRow</a>&amp; row, <span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>TOAST_API <span class="keywordtype">void</span> solveJoint(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointRow.html">JointRow</a>&amp; row, <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structphysics_1_1__detail_1_1JointReaction.html">   39</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structphysics_1_1__detail_1_1JointReaction.html">JointReaction</a> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="keywordtype">float</span> linear = 0.0f;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keywordtype">float</span> angular = 0.0f;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>};</div>
 </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>[[nodiscard]]</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>TOAST_API <span class="keyword">auto</span> jointReaction(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint) -&gt; <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointReaction.html">JointReaction</a>;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>TOAST_API <span class="keywordtype">void</span> correctJointPositions(<a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b);</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>[[nodiscard]]</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>TOAST_API <span class="keyword">auto</span> jointReaction(<span class="keyword">const</span> <a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint) -&gt; <a class="code hl_struct" href="structphysics_1_1__detail_1_1JointReaction.html">JointReaction</a>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>TOAST_API <span class="keywordtype">void</span> correctJointPositions(<a class="code hl_struct" href="structphysics_1_1Joint.html">Joint</a>&amp; joint, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_a, <a class="code hl_struct" href="structphysics_1_1Body.html">Body</a>&amp; body_b);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
 <div class="ttc" id="ajoint_8hpp_html"><div class="ttname"><a href="joint_8hpp.html">joint.hpp</a></div><div class="ttdoc">Joint parameters.</div></div>
-<div class="ttc" id="astructphysics_1_1Body_html"><div class="ttname"><a href="structphysics_1_1Body.html">physics::Body</a></div><div class="ttdef"><b>Definition</b> body.hpp:68</div></div>
+<div class="ttc" id="astructphysics_1_1Body_html"><div class="ttname"><a href="structphysics_1_1Body.html">physics::Body</a></div><div class="ttdef"><b>Definition</b> body.hpp:69</div></div>
 <div class="ttc" id="astructphysics_1_1JointDescriptor_html"><div class="ttname"><a href="structphysics_1_1JointDescriptor.html">physics::JointDescriptor</a></div><div class="ttdef"><b>Definition</b> joint.hpp:113</div></div>
 <div class="ttc" id="astructphysics_1_1Joint_html"><div class="ttname"><a href="structphysics_1_1Joint.html">physics::Joint</a></div><div class="ttdef"><b>Definition</b> joint.hpp:141</div></div>
-<div class="ttc" id="astructphysics_1_1__detail_1_1JointReaction_html"><div class="ttname"><a href="structphysics_1_1__detail_1_1JointReaction.html">physics::_detail::JointReaction</a></div><div class="ttdef"><b>Definition</b> joint_solver.hpp:40</div></div>
+<div class="ttc" id="astructphysics_1_1__detail_1_1JointReaction_html"><div class="ttname"><a href="structphysics_1_1__detail_1_1JointReaction.html">physics::_detail::JointReaction</a></div><div class="ttdef"><b>Definition</b> joint_solver.hpp:39</div></div>
 <div class="ttc" id="astructphysics_1_1__detail_1_1JointRow_html"><div class="ttname"><a href="structphysics_1_1__detail_1_1JointRow.html">physics::_detail::JointRow</a></div><div class="ttdef"><b>Definition</b> joint_solver.hpp:14</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

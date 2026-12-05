@@ -9,5 +9,6 @@ var classtoast_1_1Engine =
     [ "refreshNodeInfos", "classtoast_1_1Engine.html#a78593ab9e11d3f7d994538b82654dea9", null ],
     [ "revealGameWindow", "classtoast_1_1Engine.html#a6abb3ec549168b1168bee2061161c9e8", null ],
     [ "startGame", "classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57", null ],
+    [ "updateEditorSplash", "classtoast_1_1Engine.html#a47c6dfb4e909b53d52f3f571c63dd55a", null ],
     [ "viewportTarget", "classtoast_1_1Engine.html#adf6ad6837641effe8705546361eeddbf", null ]
 ];

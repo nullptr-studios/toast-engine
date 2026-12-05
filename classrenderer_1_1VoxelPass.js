@@ -3,6 +3,7 @@ var classrenderer_1_1VoxelPass =
     [ "GlassDraw", "structrenderer_1_1VoxelPass_1_1GlassDraw.html", "structrenderer_1_1VoxelPass_1_1GlassDraw" ],
     [ "ambientRaysActive", "classrenderer_1_1VoxelPass.html#a236cbd3049cf0bbc93e8e107adde3b86", null ],
     [ "denoiseActive", "classrenderer_1_1VoxelPass.html#aabf852a97c975abca57d33b1ce497f79", null ],
+    [ "finishPrepare", "classrenderer_1_1VoxelPass.html#aa618b4bc596599d7a29d7c161126bb0d", null ],
     [ "giGatherPacked", "classrenderer_1_1VoxelPass.html#a5a8741b5a17876e3da6180312ce2682e", null ],
     [ "glassDraws", "classrenderer_1_1VoxelPass.html#adb4ca96742622156fd42dd59d25a23eb", null ],
     [ "glassScreenBounds", "classrenderer_1_1VoxelPass.html#ab98067e7fbd73400cebad015b9bc974e", null ],
@@ -29,5 +30,6 @@ var classrenderer_1_1VoxelPass =
     [ "recordQuadDepth", "classrenderer_1_1VoxelPass.html#acf15185b20303261cf938694283ac3cf", null ],
     [ "recordSpatial", "classrenderer_1_1VoxelPass.html#a0ee8b75134b7db0ec2d618e41a40637b", null ],
     [ "setNearestGlassValid", "classrenderer_1_1VoxelPass.html#af216363ce59b896d2f1847611673d5e0", null ],
-    [ "spatialActive", "classrenderer_1_1VoxelPass.html#a14be3f339a0f0f4733d5e9b476e72a75", null ]
+    [ "spatialActive", "classrenderer_1_1VoxelPass.html#a14be3f339a0f0f4733d5e9b476e72a75", null ],
+    [ "update", "classrenderer_1_1VoxelPass.html#a09fdd8c34024ae963a0778ef077dbbef", null ]
 ];

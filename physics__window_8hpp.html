@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Toast Engine: renderer::VoxelStorageDebugInfo Struct Reference</title>
+<title>Toast Engine: engine/src/toast/renderer/passes/debug/physics_window.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('structrenderer_1_1VoxelStorageDebugInfo.html','','structrenderer_1_1VoxelStorageDebugInfo-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('physics__window_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -115,48 +115,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structrenderer
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">renderer::VoxelStorageDebugInfo Struct Reference</div></div>
+  <div class="headertitle"><div class="title">physics_window.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Immutable once the storage is published.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="voxel__gpu__storage_8hpp_source.html">voxel_gpu_storage.hpp</a>&gt;</code></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:BrickCensus" id="r_BrickCensus"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1VoxelStorageDebugInfo_1_1BrickCensus.html">BrickCensus</a></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
-Public Attributes</h2></td></tr>
-<tr class="memitem:aeac62c303c411c8b2293cd2c2650be2a" id="r_aeac62c303c411c8b2293cd2c2650be2a"><td class="memItemLeft"><a id="aeac62c303c411c8b2293cd2c2650be2a" name="aeac62c303c411c8b2293cd2c2650be2a"></a>
-std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><b>node_names</b></td></tr>
-<tr class="memdesc:aeac62c303c411c8b2293cd2c2650be2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per record. <br /></td></tr>
-<tr class="memitem:a3e69b8fa176f16ce7ee04b77942abcbc" id="r_a3e69b8fa176f16ce7ee04b77942abcbc"><td class="memItemLeft"><a id="a3e69b8fa176f16ce7ee04b77942abcbc" name="a3e69b8fa176f16ce7ee04b77942abcbc"></a>
-std::vector&lt; <a class="el" href="structrenderer_1_1VoxelStorageDebugInfo_1_1BrickCensus.html">BrickCensus</a> &gt;&#160;</td><td class="memItemRight"><b>bricks</b></td></tr>
-<tr class="memitem:a56965e0586ca1311a4845ab415605fcf" id="r_a56965e0586ca1311a4845ab415605fcf"><td class="memItemLeft"><a id="a56965e0586ca1311a4845ab415605fcf" name="a56965e0586ca1311a4845ab415605fcf"></a>
-uint64_t&#160;</td><td class="memItemRight"><b>sequence</b> = 0</td></tr>
-<tr class="memitem:ae226adddd402c5b014db7b3c32ea4806" id="r_ae226adddd402c5b014db7b3c32ea4806"><td class="memItemLeft"><a id="ae226adddd402c5b014db7b3c32ea4806" name="ae226adddd402c5b014db7b3c32ea4806"></a>
-double&#160;</td><td class="memItemRight"><b>pack_ms</b> = 0.0</td></tr>
-<tr class="memitem:aa7edfa1a41b66a92e17aca5e6a66b4ee" id="r_aa7edfa1a41b66a92e17aca5e6a66b4ee"><td class="memItemLeft"><a id="aa7edfa1a41b66a92e17aca5e6a66b4ee" name="aa7edfa1a41b66a92e17aca5e6a66b4ee"></a>
-uint32_t&#160;</td><td class="memItemRight"><b>packed_slots</b> = 0</td></tr>
-<tr class="memitem:a1b4f681d4ce35fc0af30c5ce85ca188e" id="r_a1b4f681d4ce35fc0af30c5ce85ca188e"><td class="memItemLeft"><a id="a1b4f681d4ce35fc0af30c5ce85ca188e" name="a1b4f681d4ce35fc0af30c5ce85ca188e"></a>
-uint32_t&#160;</td><td class="memItemRight"><b>packed_palettes</b> = 0</td></tr>
-<tr class="memitem:a7bbcfc2a9f512aa997a775c6044c6fd2" id="r_a7bbcfc2a9f512aa997a775c6044c6fd2"><td class="memItemLeft"><a id="a7bbcfc2a9f512aa997a775c6044c6fd2" name="a7bbcfc2a9f512aa997a775c6044c6fd2"></a>
-bool&#160;</td><td class="memItemRight"><b>patched</b> = false</td></tr>
-<tr class="memitem:a1074001b94948bdec40f10e345a5e9ca" id="r_a1074001b94948bdec40f10e345a5e9ca"><td class="memItemLeft"><a id="a1074001b94948bdec40f10e345a5e9ca" name="a1074001b94948bdec40f10e345a5e9ca"></a>
-uint32_t&#160;</td><td class="memItemRight"><b>patched_bricks</b> = 0</td></tr>
-<tr class="memitem:a939e3cb5adf9a91d679ee5cbf6e983ed" id="r_a939e3cb5adf9a91d679ee5cbf6e983ed"><td class="memItemLeft"><a id="a939e3cb5adf9a91d679ee5cbf6e983ed" name="a939e3cb5adf9a91d679ee5cbf6e983ed"></a>
-std::shared_ptr&lt; const <a class="el" href="structrenderer_1_1VoxelPackedScene.html">VoxelPackedScene</a> &gt;&#160;</td><td class="memItemRight"><b>mirror</b></td></tr>
-<tr class="memdesc:a939e3cb5adf9a91d679ee5cbf6e983ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only kept while a voxel debug view is active. <br /></td></tr>
-</table>
+<div class="textblock"><div class="dynheader">
+This graph shows which files directly or indirectly include this file:</div>
+<div class="dyncontent">
+<div class="center"><img src="physics__window_8hpp__dep__incl.png" border="0" usemap="#aengine_2src_2toast_2renderer_2passes_2debug_2physics__window_8hppdep" loading="lazy" alt=""/></div>
+<map name="aengine_2src_2toast_2renderer_2passes_2debug_2physics__window_8hppdep" id="aengine_2src_2toast_2renderer_2passes_2debug_2physics__window_8hppdep">
+<area shape="rect" title=" " alt="" coords="5,5,257,50"/>
+<area shape="rect" href="physics__window_8cpp.html" title=" " alt="" coords="6,98,256,143"/>
+<area shape="poly" title=" " alt="" coords="133,64,133,99,129,97,129,68"/>
+</map>
+</div>
+</div>
+<p><a href="physics__window_8hpp_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Immutable once the storage is published. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
-<li>engine/src/toast/renderer/voxel/<a class="el" href="voxel__gpu__storage_8hpp_source.html">voxel_gpu_storage.hpp</a></li>
-</ul>
-</div><!-- contents -->
+<div class="textblock"><dl class="section date"><dt>Date</dt><dd>03 Dec 2026 </dd></dl>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -169,7 +145,7 @@ std::shared_ptr&lt; const <a class="el" href="structrenderer_1_1VoxelPackedScene
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespacerenderer.html">renderer</a></li><li class="navelem"><a href="structrenderer_1_1VoxelStorageDebugInfo.html">VoxelStorageDebugInfo</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>renderer</b></li><li class="navelem"><b>passes</b></li><li class="navelem"><b>debug</b></li><li class="navelem"><a href="physics__window_8hpp.html">physics_window.hpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
   </ul>
 </div>

@@ -696,9 +696,8 @@ void&#160;</td><td class="memItemRight"><b>setOutlinedNodes</b> (std::vector&lt;
 <tr class="memitem:a5a46e434d7d11074125c6e1102c38285" id="r_a5a46e434d7d11074125c6e1102c38285"><td class="memItemLeft"><a id="a5a46e434d7d11074125c6e1102c38285" name="a5a46e434d7d11074125c6e1102c38285"></a>
 auto&#160;</td><td class="memItemRight"><b>isNodeOutlined</b> (uint64_t node_rid) const -&gt; bool</td></tr>
 <tr class="memitem:ad4242b49e702897c660bdb6efba7a42e" id="r_ad4242b49e702897c660bdb6efba7a42e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad4242b49e702897c660bdb6efba7a42e">flushSubmissions</a> ()</td></tr>
-<tr class="memitem:a59f8f16ff2a7765a6fb16f6af3256e62" id="r_a59f8f16ff2a7765a6fb16f6af3256e62"><td class="memItemLeft"><a id="a59f8f16ff2a7765a6fb16f6af3256e62" name="a59f8f16ff2a7765a6fb16f6af3256e62"></a>
-void&#160;</td><td class="memItemRight"><b>waitGpuIdle</b> ()</td></tr>
-<tr class="memdesc:a59f8f16ff2a7765a6fb16f6af3256e62"><td class="mdescLeft">&#160;</td><td class="mdescRight">flushSubmissions then a device wait, for code about to free what recorded frames reference <br /></td></tr>
+<tr class="memitem:a59f8f16ff2a7765a6fb16f6af3256e62" id="r_a59f8f16ff2a7765a6fb16f6af3256e62"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a59f8f16ff2a7765a6fb16f6af3256e62">waitGpuIdle</a> ()</td></tr>
+<tr class="memitem:a317b73144a254568a6c3eaac9bf9dc49" id="r_a317b73144a254568a6c3eaac9bf9dc49"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a317b73144a254568a6c3eaac9bf9dc49">pauseRecording</a> () -&gt; std::unique_lock&lt; std::mutex &gt;</td></tr>
 <tr class="memitem:a1aba08c8d1187ef5804e6edb56103a2b" id="r_a1aba08c8d1187ef5804e6edb56103a2b"><td class="memItemLeft"><a id="a1aba08c8d1187ef5804e6edb56103a2b" name="a1aba08c8d1187ef5804e6edb56103a2b"></a>
 auto&#160;</td><td class="memItemRight"><b>pipelinesSettled</b> () const noexcept -&gt; bool</td></tr>
 <tr class="memdesc:a1aba08c8d1187ef5804e6edb56103a2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">True once a frame was drawn without building any pipeline, the game window stays hidden until then. <br /></td></tr>
@@ -765,6 +764,8 @@ void&#160;</td><td class="memItemRight"><b>setRenderOwnerFilter</b> (const <a cl
 <tr class="memdesc:a31165884aa4a043743e459d974eabbc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">nullptr renders every owner. Main thread only <br /></td></tr>
 <tr class="memitem:a9f9e8aa2a8136a0250660b9ffc4c934c" id="r_a9f9e8aa2a8136a0250660b9ffc4c934c"><td class="memItemLeft"><a id="a9f9e8aa2a8136a0250660b9ffc4c934c" name="a9f9e8aa2a8136a0250660b9ffc4c934c"></a>
 void&#160;</td><td class="memItemRight"><b>setSecondaryOwner</b> (const <a class="el" href="classtoast_1_1INodeOwner.html">toast::INodeOwner</a> *owner, const glm::mat4 &amp;transform, const <a class="el" href="classtoast_1_1Node.html">toast::Node</a> *hidden)</td></tr>
+<tr class="memitem:a9611a8c1dc32bcd45a29da44961d4bfb" id="r_a9611a8c1dc32bcd45a29da44961d4bfb"><td class="memItemLeft"><a id="a9611a8c1dc32bcd45a29da44961d4bfb" name="a9611a8c1dc32bcd45a29da44961d4bfb"></a>
+auto&#160;</td><td class="memItemRight"><b>secondaryOwner</b> () const noexcept -&gt; const <a class="el" href="classtoast_1_1INodeOwner.html">toast::INodeOwner</a> *</td></tr>
 <tr class="memitem:ac394e7962137c1e94dba67b0e91be6b0" id="r_ac394e7962137c1e94dba67b0e91be6b0"><td class="memItemLeft"><a id="ac394e7962137c1e94dba67b0e91be6b0" name="ac394e7962137c1e94dba67b0e91be6b0"></a>
 auto&#160;</td><td class="memItemRight"><b>renderingFrame</b> () const -&gt; const <a class="el" href="structrenderer_1_1RenderFrame.html">RenderFrame</a> *</td></tr>
 <tr class="memitem:a04e9f5dd3b7d8b363964c6d92fb080a1" id="r_a04e9f5dd3b7d8b363964c6d92fb080a1"><td class="memItemLeft"><a id="a04e9f5dd3b7d8b363964c6d92fb080a1" name="a04e9f5dd3b7d8b363964c6d92fb080a1"></a>
@@ -816,7 +817,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="classrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph.png" border="0" usemap="#aclassrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph" loading="lazy" alt=""/></div>
 <map name="aclassrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph" id="aclassrenderer_1_1VulkanRenderer_ad4242b49e702897c660bdb6efba7a42e_icgraph">
 <area shape="rect" title=" " alt="" coords="240,5,426,50"/>
-<area shape="rect" href="classrenderer_1_1VulkanRenderer.html#a59f8f16ff2a7765a6fb16f6af3256e62" title="flushSubmissions then a device wait, for code about to free what recorded frames reference" alt="" coords="5,5,192,50"/>
+<area shape="rect" href="classrenderer_1_1VulkanRenderer.html#a59f8f16ff2a7765a6fb16f6af3256e62" title=" " alt="" coords="5,5,192,50"/>
 <area shape="poly" title=" " alt="" coords="222,28,192,30,192,25,227,27"/>
 </map>
 </div>
@@ -901,6 +902,32 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a317b73144a254568a6c3eaac9bf9dc49" name="a317b73144a254568a6c3eaac9bf9dc49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a317b73144a254568a6c3eaac9bf9dc49">&#9670;&#160;</a></span>pauseRecording()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto renderer::VulkanRenderer::pauseRecording </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; std::unique_lock&lt; std::mutex &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Waits for the render thread to finish the frame it is recording and keeps it from starting another while held A no-op on the render thread itself, which is never recording when its own code reaches this </p>
+
+</div>
+</div>
 <a id="a081c61aaea88d9afbefe0e8b9ecbac2e" name="a081c61aaea88d9afbefe0e8b9ecbac2e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a081c61aaea88d9afbefe0e8b9ecbac2e">&#9670;&#160;</a></span>setPostProcessNumber()</h2>
 
@@ -946,6 +973,24 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <dl class="section note"><dt>Note</dt><dd>Render thread only </dd></dl>
+
+</div>
+</div>
+<a id="a59f8f16ff2a7765a6fb16f6af3256e62" name="a59f8f16ff2a7765a6fb16f6af3256e62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59f8f16ff2a7765a6fb16f6af3256e62">&#9670;&#160;</a></span>waitGpuIdle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void renderer::VulkanRenderer::waitGpuIdle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>flushSubmissions then a device wait, for code about to free what recorded frames reference </p><dl class="section note"><dt>Note</dt><dd>Off the render thread, hold pauseRecording first or the frame being recorded can still bind what is freed </dd></dl>
 
 </div>
 </div>

@@ -132,10 +132,11 @@ Classes</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a644182f641b6a1d54fd7d74f03021f7d" id="r_a644182f641b6a1d54fd7d74f03021f7d"><td class="memItemLeft"><a id="a644182f641b6a1d54fd7d74f03021f7d" name="a644182f641b6a1d54fd7d74f03021f7d"></a>
 &#160;</td><td class="memItemRight"><b>VoxelTraceScene</b> (const <a class="el" href="classrenderer_1_1VulkanCore.html">VulkanCore</a> &amp;core, uint32_t frames_in_flight)</td></tr>
-<tr class="memitem:a5c3da6b1188b9bf8c8959ebccb91313c" id="r_a5c3da6b1188b9bf8c8959ebccb91313c"><td class="memItemLeft"><a id="a5c3da6b1188b9bf8c8959ebccb91313c" name="a5c3da6b1188b9bf8c8959ebccb91313c"></a>
-void&#160;</td><td class="memItemRight"><b>update</b> (uint32_t frame_index, std::span&lt; const <a class="el" href="structrenderer_1_1VoxelTraceScene_1_1Volume.html">Volume</a> &gt; volumes, glm::vec3 camera_position, float cell_size)</td></tr>
-<tr class="memdesc:a5c3da6b1188b9bf8c8959ebccb91313c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render thread before the acceleration structure builds and every pass that marches voxels. <br /></td></tr>
-<tr class="memitem:a765154af62b1f1ee15bee628dfd042fb" id="r_a765154af62b1f1ee15bee628dfd042fb"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a765154af62b1f1ee15bee628dfd042fb">addRayQueryInstances</a> (vk::CommandBuffer cmd, uint32_t frame_index, <a class="el" href="classrenderer_1_1RayTracingScene.html">RayTracingScene</a> &amp;scene, const <a class="el" href="classrenderer_1_1VoxelBlasCache.html">VoxelBlasCache</a> *bricks, const <a class="el" href="classrenderer_1_1VoxelGpuStorage.html">VoxelGpuStorage</a> *storage) -&gt; bool</td></tr>
+<tr class="memitem:aa8ac71005c751dff019c47f966b871ae" id="r_aa8ac71005c751dff019c47f966b871ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa8ac71005c751dff019c47f966b871ae">update</a> (uint32_t frame_index, std::vector&lt; <a class="el" href="structrenderer_1_1VoxelTraceScene_1_1Volume.html">Volume</a> &gt; &amp;volumes, glm::vec3 camera_position, float cell_size)</td></tr>
+<tr class="memitem:aed6adceed4ff8d6ea4e103a40182fe1a" id="r_aed6adceed4ff8d6ea4e103a40182fe1a"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#aed6adceed4ff8d6ea4e103a40182fe1a">prepareRayQueryInstances</a> (uint32_t frame_index, const <a class="el" href="classrenderer_1_1VoxelBlasCache.html">VoxelBlasCache</a> *bricks, const <a class="el" href="classrenderer_1_1VoxelGpuStorage.html">VoxelGpuStorage</a> *storage) -&gt; bool</td></tr>
+<tr class="memitem:a06046ebc8a32e0ecac547fb33ce79ab7" id="r_a06046ebc8a32e0ecac547fb33ce79ab7"><td class="memItemLeft"><a id="a06046ebc8a32e0ecac547fb33ce79ab7" name="a06046ebc8a32e0ecac547fb33ce79ab7"></a>
+void&#160;</td><td class="memItemRight"><b>recordRayQueryInstances</b> (vk::CommandBuffer cmd, <a class="el" href="classrenderer_1_1RayTracingScene.html">RayTracingScene</a> &amp;scene)</td></tr>
+<tr class="memdesc:a06046ebc8a32e0ecac547fb33ce79ab7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render thread: builds the unit box once and adds what <a class="el" href="#aed6adceed4ff8d6ea4e103a40182fe1a">prepareRayQueryInstances()</a> built to <code class="param">scene</code>. <br /></td></tr>
 <tr class="memitem:a05ee136617668dbe9064d29d47e13b52" id="r_a05ee136617668dbe9064d29d47e13b52"><td class="memItemLeft"><a id="a05ee136617668dbe9064d29d47e13b52" name="a05ee136617668dbe9064d29d47e13b52"></a>
 auto&#160;</td><td class="memItemRight"><b>volumeBuffer</b> (uint32_t frame_index) const -&gt; vk::Buffer</td></tr>
 <tr class="memitem:a84d77901a767a0694187472d75c84c51" id="r_a84d77901a767a0694187472d75c84c51"><td class="memItemLeft"><a id="a84d77901a767a0694187472d75c84c51" name="a84d77901a767a0694187472d75c84c51"></a>
@@ -145,6 +146,9 @@ auto&#160;</td><td class="memItemRight"><b>gridBuffer</b> (uint32_t frame_index)
 <tr class="memitem:a3594f0f42856418e9d7b8909f9fc4bf1" id="r_a3594f0f42856418e9d7b8909f9fc4bf1"><td class="memItemLeft"><a id="a3594f0f42856418e9d7b8909f9fc4bf1" name="a3594f0f42856418e9d7b8909f9fc4bf1"></a>
 auto&#160;</td><td class="memItemRight"><b>brickBaseBuffer</b> (uint32_t frame_index) const -&gt; vk::Buffer</td></tr>
 <tr class="memdesc:a3594f0f42856418e9d7b8909f9fc4bf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirrors scene_trace.slang gTraceBrickBases. <br /></td></tr>
+<tr class="memitem:a9b6d932da51bec80f6c36774e1ea413f" id="r_a9b6d932da51bec80f6c36774e1ea413f"><td class="memItemLeft"><a id="a9b6d932da51bec80f6c36774e1ea413f" name="a9b6d932da51bec80f6c36774e1ea413f"></a>
+auto&#160;</td><td class="memItemRight"><b>volumes</b> () const noexcept -&gt; std::span&lt; const <a class="el" href="structrenderer_1_1VoxelTraceScene_1_1Volume.html">Volume</a> &gt;</td></tr>
+<tr class="memdesc:a9b6d932da51bec80f6c36774e1ea413f"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the last update kept, in TLAS custom index order. <br /></td></tr>
 <tr class="memitem:a7137330aca7669cd61c83be0cba140cf" id="r_a7137330aca7669cd61c83be0cba140cf"><td class="memItemLeft"><a id="a7137330aca7669cd61c83be0cba140cf" name="a7137330aca7669cd61c83be0cba140cf"></a>
 auto&#160;</td><td class="memItemRight"><b>volumeCount</b> () const noexcept -&gt; uint32_t</td></tr>
 </table><table class="memberdecls">
@@ -171,26 +175,16 @@ static constexpr uint8_t&#160;</td><td class="memItemRight"><b>k_mask_glass</b> 
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="structrenderer_1_1VoxelTraceScene_1_1Volume.html">Volume</a> order shared by scene_trace.slang and the ray query instances. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a765154af62b1f1ee15bee628dfd042fb" name="a765154af62b1f1ee15bee628dfd042fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a765154af62b1f1ee15bee628dfd042fb">&#9670;&#160;</a></span>addRayQueryInstances()</h2>
+<a id="aed6adceed4ff8d6ea4e103a40182fe1a" name="aed6adceed4ff8d6ea4e103a40182fe1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed6adceed4ff8d6ea4e103a40182fe1a">&#9670;&#160;</a></span>prepareRayQueryInstances()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">auto renderer::VoxelTraceScene::addRayQueryInstances </td>
+          <td class="memname">auto renderer::VoxelTraceScene::prepareRayQueryInstances </td>
           <td>(</td>
-          <td class="paramtype">vk::CommandBuffer</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>frame_index</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classrenderer_1_1RayTracingScene.html">RayTracingScene</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -204,12 +198,59 @@ static constexpr uint8_t&#160;</td><td class="memItemRight"><b>k_mask_glass</b> 
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Trace job after <a class="el" href="#aa8ac71005c751dff019c47f966b871ae">update()</a>: builds the TLAS instances of the volumes and writes the brick bases, no command buffer </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bricks</td><td>Prepared for this frame, its lookups already point at the BLASes it will record </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>false while the unit box is not usable yet </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classrenderer_1_1VoxelTraceScene_a765154af62b1f1ee15bee628dfd042fb_icgraph.png" border="0" usemap="#aclassrenderer_1_1VoxelTraceScene_a765154af62b1f1ee15bee628dfd042fb_icgraph" loading="lazy" alt=""/></div>
-<map name="aclassrenderer_1_1VoxelTraceScene_a765154af62b1f1ee15bee628dfd042fb_icgraph" id="aclassrenderer_1_1VoxelTraceScene_a765154af62b1f1ee15bee628dfd042fb_icgraph">
+<div class="center"><img src="classrenderer_1_1VoxelTraceScene_aed6adceed4ff8d6ea4e103a40182fe1a_icgraph.png" border="0" usemap="#aclassrenderer_1_1VoxelTraceScene_aed6adceed4ff8d6ea4e103a40182fe1a_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassrenderer_1_1VoxelTraceScene_aed6adceed4ff8d6ea4e103a40182fe1a_icgraph" id="aclassrenderer_1_1VoxelTraceScene_aed6adceed4ff8d6ea4e103a40182fe1a_icgraph">
+<area shape="rect" title=" " alt="" coords="5,29,211,74"/>
+<area shape="poly" title=" " alt="" coords="139,14,128,10,108,8,89,10,77,15,72,21,74,30,69,28,67,19,74,10,88,5,108,3,130,5,145,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa8ac71005c751dff019c47f966b871ae" name="aa8ac71005c751dff019c47f966b871ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8ac71005c751dff019c47f966b871ae">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void renderer::VoxelTraceScene::update </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>frame_index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structrenderer_1_1VoxelTraceScene_1_1Volume.html">Volume</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>volumes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>camera_position</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>cell_size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Render thread before the acceleration structure builds and every pass that marches voxels </p><dl class="section note"><dt>Note</dt><dd>Swaps volumes in, so the caller gets the previous list back as scratch </dd></dl>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classrenderer_1_1VoxelTraceScene_aa8ac71005c751dff019c47f966b871ae_icgraph.png" border="0" usemap="#aclassrenderer_1_1VoxelTraceScene_aa8ac71005c751dff019c47f966b871ae_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassrenderer_1_1VoxelTraceScene_aa8ac71005c751dff019c47f966b871ae_icgraph" id="aclassrenderer_1_1VoxelTraceScene_aa8ac71005c751dff019c47f966b871ae_icgraph">
 <area shape="rect" title=" " alt="" coords="5,29,198,74"/>
 <area shape="poly" title=" " alt="" coords="131,14,121,10,101,8,84,10,73,15,68,21,69,30,64,28,63,19,69,10,82,5,102,3,122,5,136,14"/>
 </map>

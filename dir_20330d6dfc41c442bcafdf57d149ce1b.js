@@ -8,6 +8,7 @@ var dir_20330d6dfc41c442bcafdf57d149ce1b =
     [ "gpu_sync.hpp", "gpu__sync_8hpp.html", "gpu__sync_8hpp" ],
     [ "gpu_timer.cpp", "gpu__timer_8cpp.html", null ],
     [ "gpu_timer.hpp", "gpu__timer_8hpp.html", "gpu__timer_8hpp" ],
+    [ "prepare_job.hpp", "prepare__job_8hpp_source.html", null ],
     [ "vma.cpp", "vma_8cpp.html", null ],
     [ "vulkan_common.hpp", "vulkan__common_8hpp_source.html", null ],
     [ "vulkan_core.hpp", "vulkan__core_8hpp_source.html", null ],

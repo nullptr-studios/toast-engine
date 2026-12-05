@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"classassets_1_1UIStyle.html":[13,0,0,67],
 "classassets_1_1Video.html":[13,0,0,68],
 "classassets_1_1Video.html#a2dd53b461838346f81b94bc1a72e66be":[13,0,0,68,0],
 "classassets_1_1Volume.html":[13,0,0,69],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "classeditor_1_1Assets_1_1Types_1_1FontAsset.html":[11,0,0,0,1,14],
 "classeditor_1_1Assets_1_1Types_1_1FontAsset.html":[13,0,3,0,1,14],
 "classeditor_1_1Assets_1_1Types_1_1HapticAsset.html":[11,0,0,0,1,15],
-"classeditor_1_1Assets_1_1Types_1_1HapticAsset.html":[13,0,3,0,1,15],
-"classeditor_1_1Assets_1_1Types_1_1ImageLocalizationAsset.html":[11,0,0,0,1,16]
+"classeditor_1_1Assets_1_1Types_1_1HapticAsset.html":[13,0,3,0,1,15]
 };

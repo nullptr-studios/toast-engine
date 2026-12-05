@@ -200,6 +200,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A flat set of named post-process values.  <a href="classrenderer_1_1PostProcessParams.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PostProcessSettings" id="r_PostProcessSettings"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1PostProcessSettings.html">PostProcessSettings</a></td></tr>
 <tr class="memitem:PostProcessTarget" id="r_PostProcessTarget"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1PostProcessTarget.html">PostProcessTarget</a></td></tr>
+<tr class="memitem:PrepareJob" id="r_PrepareJob"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1PrepareJob.html">PrepareJob</a></td></tr>
 <tr class="memitem:RawTextureUpload" id="r_RawTextureUpload"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1RawTextureUpload.html">RawTextureUpload</a></td></tr>
 <tr class="memitem:RayTracingScene" id="r_RayTracingScene"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1RayTracingScene.html">RayTracingScene</a></td></tr>
 <tr class="memitem:ReflectionProbeData" id="r_ReflectionProbeData"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1ReflectionProbeData.html">ReflectionProbeData</a></td></tr>
@@ -254,7 +255,7 @@ Classes</h2></td></tr>
 <tr class="memitem:VolumetricPass" id="r_VolumetricPass"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1VolumetricPass.html">VolumetricPass</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Height fog and fog volumes marched at half or quarter resolution.  <a href="classrenderer_1_1VolumetricPass.html#details">More...</a><br /></td></tr>
 <tr class="memitem:VoxelBlasCache" id="r_VoxelBlasCache"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1VoxelBlasCache.html">VoxelBlasCache</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render thread only apart from stats().  <a href="classrenderer_1_1VoxelBlasCache.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One thread at a time apart from stats(): <a class="el" href="classrenderer_1_1VoxelBlasCache.html#aab4cf64ad10c7fa15402e6da63d4a006" title="The CPU half of update(): picks the builds, fills the staging buffer and creates the BLASes,...">prepare()</a> may run on a worker, <a class="el" href="classrenderer_1_1VoxelBlasCache.html#ac04c8421ca9292c3d6a84bd4c85dd64a" title="Records what the last prepare() of frame_index set up, which lookup() already points at.">record()</a> on the thread recording the frame.  <a href="classrenderer_1_1VoxelBlasCache.html#details">More...</a><br /></td></tr>
 <tr class="memitem:VoxelBrickList" id="r_VoxelBrickList"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1VoxelBrickList.html">VoxelBrickList</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bricks of one record packed as x | y &lt;&lt; 10 | z &lt;&lt; 20 for its brick BLAS.  <a href="structrenderer_1_1VoxelBrickList.html#details">More...</a><br /></td></tr>
 <tr class="memitem:VoxelBufferAddresses" id="r_VoxelBufferAddresses"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1VoxelBufferAddresses.html">VoxelBufferAddresses</a></td></tr>
@@ -279,9 +280,9 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A box that changed in the voxel space of one volume.  <a href="structrenderer_1_1VoxelRegion.html#details">More...</a><br /></td></tr>
 <tr class="memitem:VoxelScenePatcher" id="r_VoxelScenePatcher"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1VoxelScenePatcher.html">VoxelScenePatcher</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records stay in place so a removed volume leaves a dead record and a new one is appended.  <a href="classrenderer_1_1VoxelScenePatcher.html#details">More...</a><br /></td></tr>
+<tr class="memitem:VoxelSceneStaging" id="r_VoxelSceneStaging"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1VoxelSceneStaging.html">VoxelSceneStaging</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every section of a full upload laid out back to back in one staging buffer.  <a href="structrenderer_1_1VoxelSceneStaging.html#details">More...</a><br /></td></tr>
 <tr class="memitem:VoxelSceneUpload" id="r_VoxelSceneUpload"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1VoxelSceneUpload.html">VoxelSceneUpload</a></td></tr>
-<tr class="memitem:VoxelStorageDebugInfo" id="r_VoxelStorageDebugInfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1VoxelStorageDebugInfo.html">VoxelStorageDebugInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable once the storage is published.  <a href="structrenderer_1_1VoxelStorageDebugInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:VoxelTraceScene" id="r_VoxelTraceScene"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classrenderer_1_1VoxelTraceScene.html">VoxelTraceScene</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structrenderer_1_1VoxelTraceScene_1_1Volume.html">Volume</a> order shared by scene_trace.slang and the ray query instances.  <a href="classrenderer_1_1VoxelTraceScene.html#details">More...</a><br /></td></tr>
 <tr class="memitem:VoxelVolumeProxy" id="r_VoxelVolumeProxy"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrenderer_1_1VoxelVolumeProxy.html">VoxelVolumeProxy</a></td></tr>
@@ -467,6 +468,7 @@ auto&#160;</td><td class="memItemRight"><b>regionsReach</b> (const <a class="el"
 <tr class="memitem:a5ab18b6c3fb406ac5da12c3bc0d7845a" id="r_a5ab18b6c3fb406ac5da12c3bc0d7845a"><td class="memItemLeft"><a id="a5ab18b6c3fb406ac5da12c3bc0d7845a" name="a5ab18b6c3fb406ac5da12c3bc0d7845a"></a>
 auto&#160;</td><td class="memItemRight"><b>makeVoxelInstance</b> (const glm::mat4 &amp;model, const glm::mat4 &amp;inverse_model, const glm::mat4 &amp;previous_model, bool has_previous, uint32_t record_index) -&gt; <a class="el" href="structrenderer_1_1VoxelInstanceGpu.html">VoxelInstanceGpu</a></td></tr>
 <tr class="memdesc:a5ab18b6c3fb406ac5da12c3bc0d7845a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voxel (x y z) occupies [x x + 1] in the space the instance maps from. <br /></td></tr>
+<tr class="memitem:a617dffed025eb5d5046a5df7468c3b1c" id="r_a617dffed025eb5d5046a5df7468c3b1c"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a617dffed025eb5d5046a5df7468c3b1c">stageVoxelScene</a> (const <a class="el" href="classrenderer_1_1VulkanCore.html">VulkanCore</a> &amp;core, const <a class="el" href="classvoxel_1_1BrickPool.html">voxel::BrickPool</a> &amp;pool, const <a class="el" href="structvoxel_1_1gpu_1_1PackedScene.html">voxel::gpu::PackedScene</a> &amp;scene) -&gt; <a class="el" href="structrenderer_1_1VoxelSceneStaging.html">VoxelSceneStaging</a></td></tr>
 <tr class="memitem:aecd4170d5dff7926132149e41baf879f" id="r_aecd4170d5dff7926132149e41baf879f"><td class="memItemLeft"><a id="aecd4170d5dff7926132149e41baf879f" name="aecd4170d5dff7926132149e41baf879f"></a>
 void&#160;</td><td class="memItemRight"><b>start</b> ()</td></tr>
 <tr class="memitem:aa76bcf81a0b4c00684a85450e0222e8b" id="r_aa76bcf81a0b4c00684a85450e0222e8b"><td class="memItemLeft"><a id="aa76bcf81a0b4c00684a85450e0222e8b" name="aa76bcf81a0b4c00684a85450e0222e8b"></a>
@@ -594,7 +596,7 @@ constexpr int64_t&#160;</td><td class="memItemRight"><b>k_default_preset</b> = 1
 constexpr std::string_view&#160;</td><td class="memItemRight"><b>k_hdr_output</b> = &quot;renderer.display.hdr&quot;</td></tr>
 <tr class="memitem:a833def4e32bf9be3dec12e5396d16463" id="r_a833def4e32bf9be3dec12e5396d16463"><td class="memItemLeft"><a id="a833def4e32bf9be3dec12e5396d16463" name="a833def4e32bf9be3dec12e5396d16463"></a>
 constexpr std::string_view&#160;</td><td class="memItemRight"><b>k_debug_overlay_in_game</b> = &quot;renderer.display.debug_overlay&quot;</td></tr>
-<tr class="memdesc:a833def4e32bf9be3dec12e5396d16463"><td class="mdescLeft">&#160;</td><td class="mdescRight">F3 in game view flips it. <br /></td></tr>
+<tr class="memdesc:a833def4e32bf9be3dec12e5396d16463"><td class="mdescLeft">&#160;</td><td class="mdescRight">F4 in game view flips it. <br /></td></tr>
 <tr class="memitem:a73f23ff725c13de04e9a227d99eeaa4b" id="r_a73f23ff725c13de04e9a227d99eeaa4b"><td class="memItemLeft"><a id="a73f23ff725c13de04e9a227d99eeaa4b" name="a73f23ff725c13de04e9a227d99eeaa4b"></a>
 constexpr uint32_t&#160;</td><td class="memItemRight"><b>k_brick_coord_bits</b> = 10</td></tr>
 <tr class="memdesc:a73f23ff725c13de04e9a227d99eeaa4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirrors scene_trace.slang kTraceBrickBits. <br /></td></tr>
@@ -783,6 +785,41 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="131,14,121,10,102,8,84,10,73,15,69,21,70,30,65,28,64,19,70,10,83,5,102,3,123,5,137,14"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="a617dffed025eb5d5046a5df7468c3b1c" name="a617dffed025eb5d5046a5df7468c3b1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a617dffed025eb5d5046a5df7468c3b1c">&#9670;&#160;</a></span>stageVoxelScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto renderer::stageVoxelScene </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classrenderer_1_1VulkanCore.html">VulkanCore</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>core</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classvoxel_1_1BrickPool.html">voxel::BrickPool</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pool</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvoxel_1_1gpu_1_1PackedScene.html">voxel::gpu::PackedScene</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>&#160;) -&gt;  <a class="el" href="structrenderer_1_1VoxelSceneStaging.html">VoxelSceneStaging</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Packs the pool straight into staging so a full upload holds no second CPU copy of every brick </p><dl class="section note"><dt>Note</dt><dd>Call under the lock that keeps <code class="param">pool</code> still </dd></dl>
 
 </div>
 </div>

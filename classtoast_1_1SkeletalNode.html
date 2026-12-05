@@ -162,6 +162,12 @@ auto&#160;</td><td class="memItemRight"><b>crossfade</b> (std::string_view clip_
 <tr class="memdesc:aea7a189ea197254e18803d45ca79e661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blends from the current pose into the clip over <code class="param">seconds</code>. <br /></td></tr>
 <tr class="memitem:a284ec4f6859bc5f57db7ffbc525582ab" id="r_a284ec4f6859bc5f57db7ffbc525582ab"><td class="memItemLeft"><a id="a284ec4f6859bc5f57db7ffbc525582ab" name="a284ec4f6859bc5f57db7ffbc525582ab"></a>
 void&#160;</td><td class="memItemRight"><b>stop</b> ()</td></tr>
+<tr class="memitem:abc9e5425ee1adcd6bdb8faeb8495c8f7" id="r_abc9e5425ee1adcd6bdb8faeb8495c8f7"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#abc9e5425ee1adcd6bdb8faeb8495c8f7">playLayer</a> (std::string_view clip_name, std::string_view bone_name, bool loop, float fade_seconds) -&gt; bool</td></tr>
+<tr class="memitem:a426fffa79c000391d96e0d2181b2ea6e" id="r_a426fffa79c000391d96e0d2181b2ea6e"><td class="memItemLeft"><a id="a426fffa79c000391d96e0d2181b2ea6e" name="a426fffa79c000391d96e0d2181b2ea6e"></a>
+void&#160;</td><td class="memItemRight"><b>stopLayer</b> (float fade_seconds)</td></tr>
+<tr class="memitem:a7978f0d10a09b3bfb6d2da30e21a5ec1" id="r_a7978f0d10a09b3bfb6d2da30e21a5ec1"><td class="memItemLeft"><a id="a7978f0d10a09b3bfb6d2da30e21a5ec1" name="a7978f0d10a09b3bfb6d2da30e21a5ec1"></a>
+auto&#160;</td><td class="memItemRight"><b>setBoneRotation</b> (std::string_view bone_name, const glm::quat &amp;rotation) -&gt; bool</td></tr>
+<tr class="memdesc:a7978f0d10a09b3bfb6d2da30e21a5ec1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotates a bone around its own pivot in skeleton space on top of the clips, kept until set again. <br /></td></tr>
 <tr class="memitem:afae4db3152b30953a3efbc2a28900c8d" id="r_afae4db3152b30953a3efbc2a28900c8d"><td class="memItemLeft"><a id="afae4db3152b30953a3efbc2a28900c8d" name="afae4db3152b30953a3efbc2a28900c8d"></a>
 void&#160;</td><td class="memItemRight"><b>pause</b> (bool value)</td></tr>
 <tr class="memitem:a13fe98657d5d524aee6ade62967ea24e" id="r_a13fe98657d5d524aee6ade62967ea24e"><td class="memItemLeft"><a id="a13fe98657d5d524aee6ade62967ea24e" name="a13fe98657d5d524aee6ade62967ea24e"></a>
@@ -220,6 +226,8 @@ auto&#160;</td><td class="memItemRight"><b>alwaysDrawsBones</b> () const noexcep
 <tr class="memitem:a4adfecbb6f02cfd6f54b443e60c73f15 pub_methods_classtoast_1_1Node3D" id="r_a4adfecbb6f02cfd6f54b443e60c73f15"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="classtoast_1_1Node3D.html#a4adfecbb6f02cfd6f54b443e60c73f15">forward</a> () const -&gt; glm::vec3</td></tr>
 <tr class="memitem:a53b4d9c262b2653fb6a1ff1157ab2e92 pub_methods_classtoast_1_1Node3D" id="r_a53b4d9c262b2653fb6a1ff1157ab2e92"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>syncTransform</b> () const</td></tr>
+<tr class="memitem:af46856718db9f2bbdee03b8f20026fe0 pub_methods_classtoast_1_1Node3D" id="r_af46856718db9f2bbdee03b8f20026fe0"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>applyWorldPose</b> (const glm::vec3 &amp;new_position, const glm::quat &amp;new_rotation) const</td></tr>
 <tr class="memitem:ab2253b26a0140b971dee2ac1fa066a5d pub_methods_classtoast_1_1Node3D" id="r_ab2253b26a0140b971dee2ac1fa066a5d"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>syncWorldTransform</b> () const</td></tr>
 <tr class="memitem:a2d7716ab7cff9a3c78a236c7d27439f6 pub_methods_classtoast_1_1Node3D" id="r_a2d7716ab7cff9a3c78a236c7d27439f6"><td class="memItemLeft">
@@ -381,7 +389,40 @@ INodeOwner *&#160;</td><td class="memItemRight"><b>m_owner</b> = nullptr</td></t
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Also ticked outside Play by Workspace::tickAnimationPreviews(). </p>
-</div><hr/>The documentation for this class was generated from the following files:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="abc9e5425ee1adcd6bdb8faeb8495c8f7" name="abc9e5425ee1adcd6bdb8faeb8495c8f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc9e5425ee1adcd6bdb8faeb8495c8f7">&#9670;&#160;</a></span>playLayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::SkeletalNode::playLayer </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>clip_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>bone_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>loop</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>fade_seconds</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Plays a clip over the base one on <code class="param">bone_name</code> and every bone below it, at normal speed Repeating the same looping layer keeps it running </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/src/toast/world/<a class="el" href="skeletal__node_8hpp_source.html">skeletal_node.hpp</a></li>
 <li>engine/src/toast/world/<b>skeletal_node.cpp</b></li>
 </ul>

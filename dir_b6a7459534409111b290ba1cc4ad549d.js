@@ -16,6 +16,8 @@ var dir_b6a7459534409111b290ba1cc4ad549d =
     [ "damage_command.hpp", "damage__command_8hpp.html", "damage__command_8hpp" ],
     [ "debris.hpp", "debris_8hpp.html", "debris_8hpp" ],
     [ "debris_simulation.hpp", "engine_2src_2toast_2physics_2debris__simulation_8hpp.html", "engine_2src_2toast_2physics_2debris__simulation_8hpp" ],
+    [ "debris_volume_grid.hpp", "debris__volume__grid_8hpp.html", "debris__volume__grid_8hpp" ],
+    [ "debug_snapshot.hpp", "debug__snapshot_8hpp.html", null ],
     [ "debug_visuals.hpp", "debug__visuals_8hpp.html", null ],
     [ "destruction_material.hpp", "destruction__material_8hpp.html", "destruction__material_8hpp" ],
     [ "fracture.hpp", "fracture_8hpp.html", "fracture_8hpp" ],

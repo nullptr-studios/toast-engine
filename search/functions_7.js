@@ -13,6 +13,7 @@ var searchData=
   ['hastickfunction_10',['hasTickFunction',['../classtoast_1_1Node.html#a8a7a227e71c9efcae3df2ed20ff6a177',1,'toast::Node']]],
   ['hdrpaperwhitescale_11',['hdrPaperWhiteScale',['../classrenderer_1_1VulkanRenderer.html#ae5a2c0ee1227130d9821ab47fcf81302',1,'renderer::VulkanRenderer']]],
   ['hex_12',['hex',['../classassets_1_1ColorScheme.html#afdcf39131613bd0870fb475a40972c6d',1,'assets::ColorScheme']]],
-  ['hotreload_13',['hotReload',['../classtoast_1_1World.html#ad16a66b6bb01415bcf352684f236a92d',1,'toast::World']]],
-  ['hotreloadscripts_14',['hotReloadScripts',['../classtoast_1_1World.html#a90cea18bdad6811b74052915c1522ea9',1,'toast::World']]]
+  ['highlightcolor_13',['highlightColor',['../classtoast_1_1VoxelNode.html#afcf2cdc130137364946d72ed1df62cfa',1,'toast::VoxelNode']]],
+  ['hotreload_14',['hotReload',['../classtoast_1_1World.html#ad16a66b6bb01415bcf352684f236a92d',1,'toast::World']]],
+  ['hotreloadscripts_15',['hotReloadScripts',['../classtoast_1_1World.html#a90cea18bdad6811b74052915c1522ea9',1,'toast::World']]]
 ];

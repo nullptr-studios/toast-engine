@@ -137,39 +137,37 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('volume__bounds
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>[[nodiscard]]</div>
 <div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="volume__bounds_8hpp.html#a8bcc2356535914bf762c007f5ff01cc4">   23</a></span><span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="volume__bounds_8hpp.html#a8bcc2356535914bf762c007f5ff01cc4">worldBoundingSphere</a>(<span class="keyword">const</span> glm::mat4&amp; model, glm::uvec3 brick_dims) -&gt; glm::vec4 {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keyword">const</span> glm::vec3 extent = localExtent(brick_dims);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keyword">const</span> glm::vec3 centre = glm::vec3(model * glm::vec4(extent * 0.5f, 1.0f));</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keyword">const</span> glm::vec3 half = localExtent(brick_dims) * 0.5f;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keyword">const</span> glm::vec3 centre = glm::vec3(model * glm::vec4(half, 1.0f));</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="keywordtype">float</span> radius_squared = 0.0f;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> corner = 0; corner &lt; 8; ++corner) {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">const</span> glm::vec3 local(</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        (corner &amp; 1) != 0 ? extent.x : 0.0f, (corner &amp; 2) != 0 ? extent.y : 0.0f, (corner &amp; 4) != 0 ? extent.z : 0.0f</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    );</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keyword">const</span> glm::vec3 offset = glm::vec3(model * glm::vec4(local, 1.0f)) - centre;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    radius_squared = std::max(radius_squared, glm::dot(offset, offset));</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  }</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="keywordflow">return</span> {centre, std::sqrt(radius_squared)};</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="comment">// Affine models put the corners at centre +-x +-y +-z, and opposite corners are as far, so four sign pairs cover eight</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="keyword">const</span> glm::vec3 x = glm::vec3(model[0]) * half.x;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="keyword">const</span> glm::vec3 y = glm::vec3(model[1]) * half.y;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keyword">const</span> glm::vec3 z = glm::vec3(model[2]) * half.z;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="keyword">const</span> <span class="keyword">auto</span> squared = [](glm::vec3 v) { <span class="keywordflow">return</span> glm::dot(v, v); };</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keyword">const</span> <span class="keywordtype">float</span> radius_squared = std::max({squared(x + y + z), squared(x + y - z), squared(x - y + z), squared(x - y - z)});</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="keywordflow">return</span> {centre, std::sqrt(radius_squared)};</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>}</div>
 </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>[[nodiscard]]</div>
-<div class="foldopen" id="foldopen00040" data-start="{" data-end="}">
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="volume__bounds_8hpp.html#afc804997411c4c5db6621a0343ea206a">   40</a></span><span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="volume__bounds_8hpp.html#afc804997411c4c5db6621a0343ea206a">containsPoint</a>(<span class="keyword">const</span> glm::mat4&amp; inverse_model, glm::uvec3 brick_dims, glm::vec3 world_point, <span class="keywordtype">float</span> margin = 0.0f)</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="keyword">const</span> glm::vec3 local = glm::vec3(inverse_model * glm::vec4(world_point, 1.0f));</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keyword">const</span> <span class="keywordtype">float</span> largest_scale = std::max(</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>      {glm::length(glm::vec3(inverse_model[0])),</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>       glm::length(glm::vec3(inverse_model[1])),</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>       glm::length(glm::vec3(inverse_model[2]))}</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  );</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keyword">const</span> glm::vec3 guard(margin * largest_scale);</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="keywordflow">return</span> glm::all(glm::greaterThanEqual(local, -guard)) &amp;&amp; glm::all(glm::lessThanEqual(local, localExtent(brick_dims) + guard));</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>[[nodiscard]]</div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="volume__bounds_8hpp.html#afc804997411c4c5db6621a0343ea206a">   38</a></span><span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="volume__bounds_8hpp.html#afc804997411c4c5db6621a0343ea206a">containsPoint</a>(<span class="keyword">const</span> glm::mat4&amp; inverse_model, glm::uvec3 brick_dims, glm::vec3 world_point, <span class="keywordtype">float</span> margin = 0.0f)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="keyword">const</span> glm::vec3 local = glm::vec3(inverse_model * glm::vec4(world_point, 1.0f));</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keyword">const</span> <span class="keywordtype">float</span> largest_scale = std::max(</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>      {glm::length(glm::vec3(inverse_model[0])),</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>       glm::length(glm::vec3(inverse_model[1])),</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>       glm::length(glm::vec3(inverse_model[2]))}</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  );</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keyword">const</span> glm::vec3 guard(margin * largest_scale);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keywordflow">return</span> glm::all(glm::greaterThanEqual(local, -guard)) &amp;&amp; glm::all(glm::lessThanEqual(local, localExtent(brick_dims) + guard));</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
+</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
-</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
 <div class="ttc" id="avolume__bounds_8hpp_html_a8bcc2356535914bf762c007f5ff01cc4"><div class="ttname"><a href="volume__bounds_8hpp.html#a8bcc2356535914bf762c007f5ff01cc4">voxel::worldBoundingSphere</a></div><div class="ttdeci">auto worldBoundingSphere(const glm::mat4 &amp;model, glm::uvec3 brick_dims) -&gt; glm::vec4</div><div class="ttdef"><b>Definition</b> volume_bounds.hpp:23</div></div>
-<div class="ttc" id="avolume__bounds_8hpp_html_afc804997411c4c5db6621a0343ea206a"><div class="ttname"><a href="volume__bounds_8hpp.html#afc804997411c4c5db6621a0343ea206a">voxel::containsPoint</a></div><div class="ttdeci">auto containsPoint(const glm::mat4 &amp;inverse_model, glm::uvec3 brick_dims, glm::vec3 world_point, float margin=0.0f) -&gt; bool</div><div class="ttdoc">Pass the near plane distance as margin.</div><div class="ttdef"><b>Definition</b> volume_bounds.hpp:40</div></div>
+<div class="ttc" id="avolume__bounds_8hpp_html_afc804997411c4c5db6621a0343ea206a"><div class="ttname"><a href="volume__bounds_8hpp.html#afc804997411c4c5db6621a0343ea206a">voxel::containsPoint</a></div><div class="ttdeci">auto containsPoint(const glm::mat4 &amp;inverse_model, glm::uvec3 brick_dims, glm::vec3 world_point, float margin=0.0f) -&gt; bool</div><div class="ttdoc">Pass the near plane distance as margin.</div><div class="ttdef"><b>Definition</b> volume_bounds.hpp:38</div></div>
 <div class="ttc" id="avoxel__constants_8hpp_html"><div class="ttname"><a href="voxel__constants_8hpp.html">voxel_constants.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classeditor_1_1Assets_1_1Types_1_1ImageLocalizationAsset.html":[11,0,0,0,1,16],
 "classeditor_1_1Assets_1_1Types_1_1ImageLocalizationAsset.html":[13,0,3,0,1,16],
 "classeditor_1_1Assets_1_1Types_1_1InputActionAsset.html":[11,0,0,0,1,17],
 "classeditor_1_1Assets_1_1Types_1_1InputActionAsset.html":[13,0,3,0,1,17],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "classeditor_1_1Editors_1_1PaletteSwatchVM.html":[11,0,0,4,13],
 "classeditor_1_1Editors_1_1PaletteSwatchVM.html":[13,0,3,4,13],
 "classeditor_1_1Editors_1_1PaletteView.html":[11,0,0,4,14],
-"classeditor_1_1Editors_1_1PaletteView.html":[13,0,3,4,14],
-"classeditor_1_1Editors_1_1PaletteViewModel.html":[11,0,0,4,15]
+"classeditor_1_1Editors_1_1PaletteView.html":[13,0,3,4,14]
 };

@@ -151,31 +151,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('voxel__shape__
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  uint32_t surface_revision = 1;</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  uint32_t solid_voxel_count = 0;</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  AnchorMask anchor_mask = k_anchor_null;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="keywordtype">bool</span> connectivity_dirty = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  std::optional&lt;FragmentPush&gt; pending_push;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  std::vector&lt;DetachedComponent&gt; detached_components;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  std::unique_ptr&lt;voxel::Volume&gt; owned_volume;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structphysics_1_1VoxelShapeData.html#a197a12b13675a27ba51cbe578662171c">   44</a></span>  std::unique_ptr&lt;voxel::ConnectivityCache&gt; <a class="code hl_variable" href="structphysics_1_1VoxelShapeData.html#a197a12b13675a27ba51cbe578662171c">connectivity_cache</a>;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <a class="code hl_struct" href="structphysics_1_1BodyID.html">BodyID</a> fragment_origin;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  uint64_t fragment_sequence = 0;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keywordtype">float</span> fragment_sleep_seconds = 0.0f;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>};</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  AuthoredAnchors authored_anchors;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="keywordtype">bool</span> connectivity_dirty = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  std::optional&lt;FragmentPush&gt; pending_push;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  std::vector&lt;DetachedComponent&gt; detached_components;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  std::unique_ptr&lt;voxel::Volume&gt; owned_volume;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structphysics_1_1VoxelShapeData.html#a197a12b13675a27ba51cbe578662171c">   45</a></span>  std::unique_ptr&lt;voxel::ConnectivityCache&gt; <a class="code hl_variable" href="structphysics_1_1VoxelShapeData.html#a197a12b13675a27ba51cbe578662171c">connectivity_cache</a>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <a class="code hl_struct" href="structphysics_1_1BodyID.html">BodyID</a> fragment_origin;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  uint64_t fragment_sequence = 0;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keywordtype">float</span> fragment_sleep_seconds = 0.0f;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
 </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structphysics_1_1VoxelShapeSlot.html">   50</a></span><span class="keyword">struct </span>VoxelShapeSlot {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  VoxelShapeSlot() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  VoxelShapeSlot(<span class="keyword">const</span> VoxelShapeSlot&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keyword">auto</span> operator=(<span class="keyword">const</span> VoxelShapeSlot&amp;) -&gt; VoxelShapeSlot&amp; = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  VoxelShapeSlot(VoxelShapeSlot&amp;&amp;) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="keyword">auto</span> operator=(VoxelShapeSlot&amp;&amp;) <span class="keyword">noexcept</span> -&gt; VoxelShapeSlot&amp; = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  std::optional&lt;VoxelShapeData&gt; data;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  uint32_t generation = 1;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="};">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structphysics_1_1VoxelShapeSlot.html">   51</a></span><span class="keyword">struct </span>VoxelShapeSlot {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  VoxelShapeSlot() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  VoxelShapeSlot(<span class="keyword">const</span> VoxelShapeSlot&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keyword">auto</span> operator=(<span class="keyword">const</span> VoxelShapeSlot&amp;) -&gt; VoxelShapeSlot&amp; = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  VoxelShapeSlot(VoxelShapeSlot&amp;&amp;) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keyword">auto</span> operator=(VoxelShapeSlot&amp;&amp;) <span class="keyword">noexcept</span> -&gt; VoxelShapeSlot&amp; = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  std::optional&lt;VoxelShapeData&gt; data;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  uint32_t generation = 1;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
 </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
 <div class="ttc" id="aanchor__mask_8hpp_html"><div class="ttname"><a href="anchor__mask_8hpp.html">anchor_mask.hpp</a></div><div class="ttdoc">TODO: Brief description of the file&#39;s purpose.</div></div>
 <div class="ttc" id="aclassvoxel_1_1VolumeSurface_html"><div class="ttname"><a href="classvoxel_1_1VolumeSurface.html">voxel::VolumeSurface</a></div><div class="ttdoc">Keyed by brick slot not pool id since uniform bricks have no pool id and shared bricks differ per ins...</div><div class="ttdef"><b>Definition</b> surface.hpp:175</div></div>
 <div class="ttc" id="aclassvoxel_1_1Volume_html"><div class="ttname"><a href="classvoxel_1_1Volume.html">voxel::Volume</a></div><div class="ttdef"><b>Definition</b> voxel_volume.hpp:36</div></div>
@@ -187,7 +188,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('voxel__shape__
 <div class="ttc" id="ashape_8hpp_html"><div class="ttname"><a href="shape_8hpp.html">shape.hpp</a></div><div class="ttdoc">Shape identifiers, geometry, and runtime records.</div></div>
 <div class="ttc" id="astructphysics_1_1BodyID_html"><div class="ttname"><a href="structphysics_1_1BodyID.html">physics::BodyID</a></div><div class="ttdef"><b>Definition</b> body.hpp:20</div></div>
 <div class="ttc" id="astructphysics_1_1VoxelShapeData_html"><div class="ttname"><a href="structphysics_1_1VoxelShapeData.html">physics::VoxelShapeData</a></div><div class="ttdef"><b>Definition</b> voxel_shape_data.hpp:27</div></div>
-<div class="ttc" id="astructphysics_1_1VoxelShapeData_html_a197a12b13675a27ba51cbe578662171c"><div class="ttname"><a href="structphysics_1_1VoxelShapeData.html#a197a12b13675a27ba51cbe578662171c">physics::VoxelShapeData::connectivity_cache</a></div><div class="ttdeci">std::unique_ptr&lt; voxel::ConnectivityCache &gt; connectivity_cache</div><div class="ttdoc">The last connectivity analysis so the next one skips the bricks a carve did not touch.</div><div class="ttdef"><b>Definition</b> voxel_shape_data.hpp:44</div></div>
+<div class="ttc" id="astructphysics_1_1VoxelShapeData_html_a197a12b13675a27ba51cbe578662171c"><div class="ttname"><a href="structphysics_1_1VoxelShapeData.html#a197a12b13675a27ba51cbe578662171c">physics::VoxelShapeData::connectivity_cache</a></div><div class="ttdeci">std::unique_ptr&lt; voxel::ConnectivityCache &gt; connectivity_cache</div><div class="ttdoc">The last connectivity analysis so the next one skips the bricks a carve did not touch.</div><div class="ttdef"><b>Definition</b> voxel_shape_data.hpp:45</div></div>
 <div class="ttc" id="astructphysics_1_1VoxelShapeData_html_a3391c187fb9ac9b447d59a54be1a8fea"><div class="ttname"><a href="structphysics_1_1VoxelShapeData.html#a3391c187fb9ac9b447d59a54be1a8fea">physics::VoxelShapeData::palette_uid</a></div><div class="ttdeci">uint64_t palette_uid</div><div class="ttdoc">Source palette uid so a hot reload can refresh the copies above.</div><div class="ttdef"><b>Definition</b> voxel_shape_data.hpp:34</div></div>
 <div class="ttc" id="astructvoxel_1_1MassMoments_html"><div class="ttname"><a href="structvoxel_1_1MassMoments.html">voxel::MassMoments</a></div><div class="ttdef"><b>Definition</b> mass_accumulator.hpp:21</div></div>
 <div class="ttc" id="astructvoxel_1_1MaterialLibrary_html"><div class="ttname"><a href="structvoxel_1_1MaterialLibrary.html">voxel::MaterialLibrary</a></div><div class="ttdef"><b>Definition</b> palette.hpp:181</div></div>

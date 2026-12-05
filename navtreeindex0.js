@@ -119,7 +119,8 @@ var NAVTREEINDEX0 =
 "carve__volume_8hpp_source.html":[14,0,2,0,0,11,1,0],
 "classIComputePass.html":[13,0,18],
 "classIRenderPass.html":[13,0,19],
-"classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a":[13,0,19,0],
+"classIRenderPass.html#a04a8a53572c6ad42934b6cdd9a30839a":[13,0,19,1],
+"classIRenderPass.html#a6cb572e38f4e921b6f7fb7d03bbe5668":[13,0,19,0],
 "classMyGame.html":[13,0,20],
 "classRenderInterface__VK.html":[13,0,21],
 "classRenderInterface__VK.html#a182660b47dc555fd7b8dab54c8b1b8bd":[13,0,21,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "classassets_1_1Skeleton.html#afa92510d42201dc8a8387e2371c15b8f":[13,0,0,60,2],
 "classassets_1_1Texture.html":[13,0,0,62],
 "classassets_1_1UIElement.html":[13,0,0,65],
-"classassets_1_1UIImage.html":[13,0,0,66],
-"classassets_1_1UIStyle.html":[13,0,0,67]
+"classassets_1_1UIImage.html":[13,0,0,66]
 };

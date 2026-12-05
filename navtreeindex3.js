@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"classeditor_1_1Editors_1_1PaletteViewModel.html":[11,0,0,4,15],
 "classeditor_1_1Editors_1_1PaletteViewModel.html":[13,0,3,4,15],
 "classeditor_1_1Editors_1_1PaletteViewModel.html#a095c0a942dcd91e6d86c6273f2f6d0a9":[11,0,0,4,15,0],
 "classeditor_1_1Editors_1_1PaletteViewModel.html#a095c0a942dcd91e6d86c6273f2f6d0a9":[13,0,3,4,15,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "classeditor_1_1Settings_1_1BoolSettingRow.html":[11,0,0,10,3],
 "classeditor_1_1Settings_1_1BoolSettingRow.html":[13,0,3,9,3],
 "classeditor_1_1Settings_1_1ChoiceSettingRow.html":[11,0,0,10,4],
-"classeditor_1_1Settings_1_1ChoiceSettingRow.html":[13,0,3,9,4],
-"classeditor_1_1Settings_1_1FloatSettingRow.html":[11,0,0,10,5]
+"classeditor_1_1Settings_1_1ChoiceSettingRow.html":[13,0,3,9,4]
 };

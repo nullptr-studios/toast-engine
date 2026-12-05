@@ -26,5 +26,6 @@ var searchData=
   ['dragsensitivityproperty_23',['DragSensitivityProperty',['../classeditor_1_1Components_1_1Elements_1_1DragNumberBoxBase.html#a2046f2689022681bd961ab49b1d1e6b6',1,'editor::Components::Elements::DragNumberBoxBase']]],
   ['drain_5fpending_24',['drain_pending',['../classlogging_1_1Logger.html#ae086d7a54e2a8828d5fe9d5d5d05a039',1,'logging::Logger']]],
   ['drawn_25',['drawn',['../classtoast_1_1VoxelPiece.html#a775e11481562b88228e1dc743fdda7f0',1,'toast::VoxelPiece']]],
-  ['duration_26',['duration',['../structassets_1_1AnimationClip.html#a630bcaf8d16d37841132d55614678fba',1,'assets::AnimationClip']]]
+  ['duration_26',['duration',['../structassets_1_1AnimationClip.html#a630bcaf8d16d37841132d55614678fba',1,'assets::AnimationClip::duration'],['../structphysics_1_1DebrisPush.html#ac17c19b101a750c3e4a81e8b6905d8c3',1,'physics::DebrisPush::duration']]],
+  ['dynamic_5fbody_5fcount_27',['dynamic_body_count',['../structphysics_1_1Simulator_1_1PhysicsStepProfile.html#a1e8a98054cb06e2a2add42cfaa5510f9',1,'physics::Simulator::PhysicsStepProfile']]]
 ];

@@ -224,8 +224,55 @@ void&#160;</td><td class="memItemRight"><b>reportDeviceLost</b> (std::string_vie
 <tr class="memdesc:acbbe31149fe88e65bf7e1cce41b58850"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs what VK_EXT_device_fault knows about the loss, once per process. <br /></td></tr>
 <tr class="memitem:ab1aa6a824b9d2847fa36a5b9a09ea34e" id="r_ab1aa6a824b9d2847fa36a5b9a09ea34e"><td class="memItemLeft"><a id="ab1aa6a824b9d2847fa36a5b9a09ea34e" name="ab1aa6a824b9d2847fa36a5b9a09ea34e"></a>
 auto&#160;</td><td class="memItemRight"><b>graphicsSubmitMutex</b> () const noexcept -&gt; std::mutex &amp;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ac281fa1d3cfc7b47a4a6472f9f2d6f3b" id="r_ac281fa1d3cfc7b47a4a6472f9f2d6f3b"><td class="memItemLeft"><a id="ac281fa1d3cfc7b47a4a6472f9f2d6f3b" name="ac281fa1d3cfc7b47a4a6472f9f2d6f3b"></a>
+static auto&#160;</td><td class="memItemRight"><b>checkpointMarker</b> (char kind, std::string_view name, std::string_view detail={}) -&gt; const char *</td></tr>
+<tr class="memdesc:ac281fa1d3cfc7b47a4a6472f9f2d6f3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable "&lt;kind&gt; &lt;name&gt; &lt;detail&gt;" string for <a class="el" href="#a3c99cc03738120131aae762ddcb6d9a4">checkpoint()</a>, null while checkpoints are off. <br /></td></tr>
+<tr class="memitem:a3c99cc03738120131aae762ddcb6d9a4" id="r_a3c99cc03738120131aae762ddcb6d9a4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a3c99cc03738120131aae762ddcb6d9a4">checkpoint</a> (vk::CommandBuffer cmd, const char *marker) noexcept</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a3c99cc03738120131aae762ddcb6d9a4" name="a3c99cc03738120131aae762ddcb6d9a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c99cc03738120131aae762ddcb6d9a4">&#9670;&#160;</a></span>checkpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void renderer::VulkanCore::checkpoint </td>
+          <td>(</td>
+          <td class="paramtype">vk::CommandBuffer</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>marker</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>VK_NV_device_diagnostic_checkpoints breadcrumb that reportDeviceLost prints per queue, no-op while off </p><dl class="section note"><dt>Note</dt><dd>On in Debug builds, elsewhere with TOAST_GPU_CHECKPOINTS=1 </dd></dl>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classrenderer_1_1VulkanCore_a3c99cc03738120131aae762ddcb6d9a4_icgraph.png" border="0" usemap="#aclassrenderer_1_1VulkanCore_a3c99cc03738120131aae762ddcb6d9a4_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassrenderer_1_1VulkanCore_a3c99cc03738120131aae762ddcb6d9a4_icgraph" id="aclassrenderer_1_1VulkanCore_a3c99cc03738120131aae762ddcb6d9a4_icgraph">
+<area shape="rect" title=" " alt="" coords="236,5,393,50"/>
+<area shape="rect" href="classrenderer_1_1AsyncCompute.html#aa574c748247959cad6b2c64fc7c46d6e" title=" " alt="" coords="5,5,188,50"/>
+<area shape="poly" title=" " alt="" coords="217,28,188,30,188,25,223,27"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="af8f6906c529bd5afb801d2a34df382f3" name="af8f6906c529bd5afb801d2a34df382f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af8f6906c529bd5afb801d2a34df382f3">&#9670;&#160;</a></span>isPipelineStatsEnabled()</h2>
 
