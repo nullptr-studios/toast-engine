@@ -145,7 +145,8 @@ struct TOAST_API EventSystem {
 	static TOAST_LOCKABLE_BASE(std::mutex) pool_mutex;
 
 	/// Type-erased unsubscribe functions keyed by event type; used by Listener to erase iterators without the concrete type
-	static std::unordered_map<std::type_index, std::function<void(std::any)>> unsubscribe_map;
+	/// Plain pointers: a std::function made in the game DLL would call into it from this map's destructor after unload
+	static std::unordered_map<std::type_index, void (*)(const std::any&)> unsubscribe_map;
 
 	/// Deferred-delete queue; callbacks that unsubscribed during pollEvents are freed here on the next call
 	/// to avoid invalidating the processing vector mid-dispatch

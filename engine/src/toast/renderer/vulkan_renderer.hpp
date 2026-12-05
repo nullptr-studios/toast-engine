@@ -1493,6 +1493,8 @@ private:
 	void updateVoxelTraceScene(uint32_t frame_index);
 	/// The trace job's second half: decides m_trace_bricks and prepares the brick BLAS builds it records
 	void prepareVoxelBlas(uint32_t frame_index);
+	/// The trace job's last step: decides m_voxel_queries and builds the voxel TLAS instances the AS builds add
+	void prepareVoxelQueries(uint32_t frame_index);
 	void recordAccelerationStructureBuilds(FrameContext& frame);
 
 	void createPresentResources();
@@ -2074,9 +2076,12 @@ private:
 	std::unique_ptr<VoxelBlasCache> m_voxel_blas_cache;
 	/// Render thread scratch
 	std::vector<VoxelTraceScene::Volume> m_trace_volumes;
+	std::vector<uint64_t> m_trace_keys;
 	std::vector<uint32_t> m_trace_records;
 	/// Set by the trace job, read by the AS builds so both agree on whether brick BLASes are traced this frame
 	bool m_trace_bricks = false;
+	/// Set by the trace job: voxel ray query instances are ready to add to the TLAS this frame
+	bool m_voxel_queries = false;
 	/// updateVoxelTraceScene runs here from the pass updates to the AS builds; declared after what it writes so it joins first
 	PrepareJob m_trace_job;
 

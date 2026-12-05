@@ -134,6 +134,9 @@ private:
 		std::array<Face, k_faces> ambient;
 		glm::ivec3 origin {0};
 		bool needs_full = true;
+		/// Cells moving bodies left or reached, refilled before pending on a budget of their own so a moving light keeps up
+		/// with the frame instead of queueing behind edits and debris
+		std::vector<gi_clip::Box> moving;
 		/// Dirty cells past the fill budget that later frames refill first
 		std::vector<gi_clip::Box> pending;
 		/// Whole level refill after the edit history was lost, spread over frames since the old cells are still close
@@ -148,6 +151,9 @@ private:
 	static constexpr int64_t k_sweep_budget_cells = 65536;
 	/// GPU time per frame the budgeted refill aims for
 	static constexpr double k_fill_target_ns = 2.0e6;
+	/// Moving bodies in the k_relight_levels near levels refill at least this many cells a frame whatever the GPU budget
+	/// learned, about a 20 cell cube, since that is where a moving emissive is seen up close
+	static constexpr int64_t k_near_moving_cells = 8192;
 	/// Fewest filled cells a timing is learned from
 	static constexpr int64_t k_fill_sample_cells = 4096;
 
@@ -159,6 +165,9 @@ private:
 	void updateFillBudget(uint32_t frame_index);
 	void unpublish(vk::CommandBuffer cmd);
 	void gatherBodies(const RenderFrame& frame);
+	/// After the gathers: clips each level's queues to where this frame's camera puts it and merges the body and edit
+	/// boxes into them. Levels record() refills whole clear their queues anyway, so a layout change only wastes this
+	void queueDirtyBoxes(const RenderFrame& frame);
 	/// Range boxes of local lights that changed as low then high into @p boxes
 	/// @returns true when a sun changed or too many lights did so the near levels relight whole
 	auto gatherLightChanges(const RenderFrame& frame, std::vector<glm::vec3>& boxes) -> bool;
@@ -254,6 +263,10 @@ private:
 	std::unordered_map<uint64_t, TrackedBody> m_bodies;
 	uint64_t m_body_gather = 0;
 	std::vector<glm::vec3> m_body_boxes;
+#if defined(TOAST_DEV_TOOLS)
+	/// Body boxes queueDirtyBoxes() merged this frame, for Stats
+	uint32_t m_queued_body_boxes = 0;
+#endif
 
 	/// Levels a sun change relights at once and coarser ones follow the round robin and the downsample
 	static constexpr uint32_t k_relight_levels = 2;

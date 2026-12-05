@@ -8,6 +8,7 @@
 #include "toast/renderer/upscale/dlss_upscaler.hpp"
 
 #include <SDL3/SDL_filesystem.h>
+#include <array>
 #include <atomic>
 #include <cctype>
 #include <chrono>
@@ -1572,10 +1573,12 @@ void VulkanCore::reportDeviceLost(std::string_view where) const noexcept {
 	    g_set_checkpoint != nullptr && get_checkpoints != nullptr) {
 		// The hung work sits after the last end that reached the bottom of the pipe and before the last begin seen at the top
 		std::string trail;
-		const std::pair<const char*, vk::Queue> queues[] {
-		  {"graphics", m_graphics_queue},
-		  { "compute",  m_compute_queue},
-		  {"transfer", m_transfer_queue},
+		const std::array<std::pair<const char*, vk::Queue>, 3> queues {
+		  {
+		   {"graphics", m_graphics_queue},
+		   {"compute", m_compute_queue},
+		   {"transfer", m_transfer_queue},
+		   }
 		};
 		for (size_t q = 0; q < std::size(queues); ++q) {
 			const auto& [queue_name, queue] = queues[q];

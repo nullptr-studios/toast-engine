@@ -268,27 +268,41 @@ void VulkanRenderer::updateVoxelTraceScene(uint32_t frame_index) {
 		const bool clipmap = m_gi_settings.enabled.load(std::memory_order_relaxed);
 		const auto cap =
 		    clipmap ? VoxelTraceScene::k_max_volumes : std::min<size_t>(voxelShadowInstances(), VoxelTraceScene::k_max_volumes);
-		// Drawn volumes first so the cap drops off screen ones
-		for (const bool visible : {true, false}) {
-			for (const VoxelVolumeProxy& proxy : render_frame->voxel_instances) {
-				if (proxy.visible != visible || m_trace_volumes.size() >= cap) {
-					continue;
+		const std::vector<VoxelVolumeProxy>& proxies = render_frame->voxel_instances;
+		// Record in the high word, proxy index in the low one: sorting these is far cheaper than sorting the volumes
+		m_trace_keys.clear();
+		const auto take = [&](auto&& wanted) {
+			for (size_t i = 0; i < proxies.size() && m_trace_keys.size() < cap; ++i) {
+				if (wanted(proxies[i])) {
+					m_trace_keys.push_back((static_cast<uint64_t>(proxies[i].record_index) << 32) | i);
 				}
-				VoxelTraceScene::Volume volume {
-				  .instance =
-				      makeVoxelInstance(proxy.model, proxy.inverse_model, proxy.previous_model, proxy.has_previous, proxy.record_index),
-				  .bounds = glm::vec4(proxy.bounds_center, proxy.bounds_radius),
-				  .glass = !storage->glassBricks(proxy.record_index).empty(),
-				  .voxel_dims = proxy.brick_dims * voxel::k_brick_dim,
-				};
-				if (proxy.mirrored) {
-					volume.instance.flags |= k_voxel_instance_mirrored;
-				}
-				m_trace_volumes.push_back(volume);
 			}
+		};
+		if (proxies.size() <= cap) {
+			take([](const VoxelVolumeProxy&) { return true; });
+		} else {
+			// Drawn volumes first so the cap drops off screen ones
+			take([](const VoxelVolumeProxy& proxy) { return proxy.visible; });
+			take([](const VoxelVolumeProxy& proxy) { return !proxy.visible; });
 		}
 		// The index is the TLAS custom index so a camera dependent order would rebuild the TLAS whenever the camera moves
-		std::ranges::sort(m_trace_volumes, {}, [](const VoxelTraceScene::Volume& volume) { return volume.instance.record_index; });
+		std::ranges::sort(m_trace_keys);
+		m_trace_volumes.reserve(m_trace_keys.size());
+		for (const uint64_t key : m_trace_keys) {
+			const VoxelVolumeProxy& proxy = proxies[static_cast<uint32_t>(key)];
+			VoxelTraceScene::Volume& volume = m_trace_volumes.emplace_back(
+			    VoxelTraceScene::Volume {
+			      .instance =
+			          makeVoxelInstance(proxy.model, proxy.inverse_model, proxy.previous_model, proxy.has_previous, proxy.record_index),
+			      .bounds = glm::vec4(proxy.bounds_center, proxy.bounds_radius),
+			      .glass = !storage->glassBricks(proxy.record_index).empty(),
+			      .voxel_dims = proxy.brick_dims * voxel::k_brick_dim,
+			    }
+			);
+			if (proxy.mirrored) {
+				volume.instance.flags |= k_voxel_instance_mirrored;
+			}
+		}
 	}
 	m_voxel_trace_scene->update(frame_index, m_trace_volumes, render_frame->frame_data.camera_position, voxelTraceCellSize());
 }
@@ -307,10 +321,23 @@ void VulkanRenderer::prepareVoxelBlas(uint32_t frame_index) {
 		return;
 	}
 	m_trace_records.clear();
-	for (const VoxelTraceScene::Volume& volume : m_trace_volumes) {
+	for (const VoxelTraceScene::Volume& volume : m_voxel_trace_scene->volumes()) {
 		m_trace_records.push_back(volume.instance.record_index);
 	}
 	m_voxel_blas_cache->prepare(frame_index, *storage, m_trace_records, voxelBlasBudget());
+}
+
+void VulkanRenderer::prepareVoxelQueries(uint32_t frame_index) {
+	m_voxel_queries = false;
+	const auto* render_frame = renderingFrame();
+	if (!m_core->isRayTracingSupported() || render_frame == nullptr || m_ray_tracing_scene == nullptr ||
+	    m_voxel_trace_scene == nullptr || render_frame->frame_data.traced_shadow_params.y < 0.5f) {
+		return;
+	}
+	// After prepareVoxelBlas so the brick lookups point at this frame's BLASes
+	m_voxel_queries = m_voxel_trace_scene->prepareRayQueryInstances(
+	    frame_index, m_trace_bricks ? m_voxel_blas_cache.get() : nullptr, render_frame->voxel_storage.get()
+	);
 }
 
 void VulkanRenderer::recordAccelerationStructureBuilds(FrameContext& frame) {
@@ -400,20 +427,15 @@ void VulkanRenderer::recordAccelerationStructureBuilds(FrameContext& frame) {
 			    {.transform = posed ? glm::mat4(1.0f) : proxy.model, .blas_address = blas_address, .mask = 0x01, .deforming = posed}
 			);
 		}
-		const bool queries = render_frame->frame_data.traced_shadow_params.y >= 0.5f && m_voxel_trace_scene != nullptr;
-		const VoxelGpuStorage* storage = render_frame->voxel_storage.get();
-		// Prepared on the trace job, which decided it from the same snapshot
-		const bool bricks = m_trace_bricks;
-		if (bricks) {
+		// Both prepared on the trace job, which decided them from the same snapshot
+		if (m_trace_bricks) {
 			const GpuScope scope(m_gpu_timer.get(), m_current_frame, *frame.command_buffer, "Voxel BLAS");
 			m_voxel_blas_cache->record(*frame.command_buffer, m_current_frame);
 		}
-		const bool voxel_queries =
-		    queries &&
-		    m_voxel_trace_scene->addRayQueryInstances(
-		        *frame.command_buffer, m_current_frame, *m_ray_tracing_scene, bricks ? m_voxel_blas_cache.get() : nullptr, storage
-		    );
-		m_ray_tracing_scene->build(*frame.command_buffer, m_current_frame, tracing || voxel_queries);
+		if (m_voxel_queries) {
+			m_voxel_trace_scene->recordRayQueryInstances(*frame.command_buffer, *m_ray_tracing_scene);
+		}
+		m_ray_tracing_scene->build(*frame.command_buffer, m_current_frame, tracing || m_voxel_queries);
 	}
 }
 
@@ -1815,6 +1837,7 @@ auto VulkanRenderer::drawFrame(RenderFrame& frame_data) -> bool {
 	m_trace_job.start([this, frame_index = m_current_frame] {
 		updateVoxelTraceScene(frame_index);
 		prepareVoxelBlas(frame_index);
+		prepareVoxelQueries(frame_index);
 	});
 	if (m_gi_clipmap_pass != nullptr) {
 		m_gi_clipmap_pass->beginPrepare(m_current_frame);

@@ -233,6 +233,8 @@ private:
 
 	Stats m_stats;
 	std::vector<VoxelCaster> m_voxel_eligible;
+	/// recordMap scratch: per group of the map being recorded, the voxel casters that reach it
+	std::vector<std::vector<uint32_t>> m_group_voxels;
 
 	vk::raii::Sampler m_sampler = nullptr;
 	std::vector<vk::raii::DescriptorSet> m_descriptor_sets;

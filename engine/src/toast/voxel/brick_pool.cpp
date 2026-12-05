@@ -24,14 +24,14 @@ constexpr auto headTag(uint64_t head) noexcept -> uint32_t {
 
 }
 
+// NOLINTBEGIN(cppcoreguidelines-no-malloc)
 BrickPool::BrickPool(uint32_t capacity)
     : m_capacity(capacity),
       m_free_head(packHead(k_invalid_brick, 0)),
       m_next_free(std::make_unique_for_overwrite<uint32_t[]>(capacity)),     // NOLINT(modernize-avoid-c-arrays)
       m_references(std::make_unique_for_overwrite<uint32_t[]>(capacity)),    // NOLINT(modernize-avoid-c-arrays)
-      m_occupancy(
-          static_cast<BrickOccupancy*>(std::malloc(sizeof(BrickOccupancy) * capacity))
-      ) {                                                                    // NOLINT(cppcoreguidelines-no-malloc)
+      m_occupancy(static_cast<BrickOccupancy*>(std::malloc(sizeof(BrickOccupancy) * capacity))) {
+	// NOLINTEND(cppcoreguidelines-no-malloc)
 	assert(capacity < k_invalid_brick);
 	if (!m_occupancy) {
 		throw std::bad_alloc();

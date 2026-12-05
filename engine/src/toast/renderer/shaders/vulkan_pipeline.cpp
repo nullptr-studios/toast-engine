@@ -65,7 +65,7 @@ auto createShaderModule(const vk::raii::Device& device, std::span<const std::byt
 }
 
 /// Swaps a split-entry-points bundle for the module of the entry each stage uses, so the rest only sees plain SPIR-V
-static auto unbundled(const VulkanPipeline::Config& config) -> VulkanPipeline::Config {
+auto unbundled(const VulkanPipeline::Config& config) -> VulkanPipeline::Config {
 	const auto pick = [&](const std::vector<std::byte>& bytes, const std::string& entry) -> std::vector<std::byte> {
 		const auto code = spirv::bundleEntry(bytes, entry);
 		if (code.empty()) {

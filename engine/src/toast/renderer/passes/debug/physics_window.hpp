@@ -25,9 +25,9 @@ private:
 	};
 
 	void drawSummary(const physics::Simulator::PhysicsStepProfile& phys);
-	void drawPhasesTab(const physics::Simulator::PhysicsStepProfile& phys);
-	void drawIslandsTab();
-	void drawContactsTab(const physics::Simulator::PhysicsStepProfile& phys);
+	void drawPhasesTab(const physics::Simulator::PhysicsStepProfile& phys) const;
+	void drawIslandsTab() const;
+	void drawContactsTab(const physics::Simulator::PhysicsStepProfile& phys) const;
 	void drawSleepTab(const physics::Simulator::PhysicsStepProfile& phys);
 	static void drawDestructionTab(const physics::Simulator::PhysicsStepProfile& phys);
 	static void drawColorsTab();

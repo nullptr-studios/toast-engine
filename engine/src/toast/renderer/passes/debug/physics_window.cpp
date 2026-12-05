@@ -97,7 +97,10 @@ enum class PhysLevel : uint8_t {
 };
 
 auto physLevel(bool bad, bool warn) -> PhysLevel {
-	return bad ? PhysLevel::bad : (warn ? PhysLevel::warn : PhysLevel::good);
+	if (bad) {
+		return PhysLevel::bad;
+	}
+	return warn ? PhysLevel::warn : PhysLevel::good;
 }
 
 auto physLevelColor(PhysLevel level) -> ImVec4 {
@@ -379,10 +382,11 @@ void PhysicsWindow::drawSummary(const Profile& phys) {
 	                       : 0.0f;
 	const bool failed = phys.fragment_spawn_failures > 0;
 	const bool backlog = phys.connectivity_shapes_waiting > 0;
+	const char* backlog_word = backlog ? "behind" : "ok";
 	physVerdict(
 	    "Bricks",
 	    physLevel(failed || pool > 0.9f, backlog || pool > 0.75f),
-	    failed ? "full" : (backlog ? "behind" : "ok"),
+	    failed ? "full" : backlog_word,
 	    std::format(
 	        "pool {:.0f}%{}",
 	        pool * 100.0f,
@@ -417,7 +421,7 @@ void PhysicsWindow::drawSummary(const Profile& phys) {
 	}
 }
 
-void PhysicsWindow::drawPhasesTab(const Profile& phys) {
+void PhysicsWindow::drawPhasesTab(const Profile& phys) const {
 	const std::vector<physics::DebugTickSample>& history = m_snapshot.history;
 	std::array<float, k_phys_phase_count> average {};
 	for (const physics::DebugTickSample& sample : history) {
@@ -462,7 +466,7 @@ void PhysicsWindow::drawPhasesTab(const Profile& phys) {
 	}
 }
 
-void PhysicsWindow::drawIslandsTab() {
+void PhysicsWindow::drawIslandsTab() const {
 	const std::vector<physics::DebugIslandRow>& islands = m_snapshot.islands;
 	if (islands.empty()) {
 		ImGui::TextDisabled("No islands this tick");
@@ -614,7 +618,7 @@ void PhysicsWindow::drawIslandsTab() {
 	ImGui::EndTable();
 }
 
-void PhysicsWindow::drawContactsTab(const Profile& phys) {
+void PhysicsWindow::drawContactsTab(const Profile& phys) const {
 	const bool timed = physics::tunables().time_narrow_pairs;
 	ImGui::SeparatorText("Narrow phase");
 	if (physBeginRows("##phys_narrow")) {

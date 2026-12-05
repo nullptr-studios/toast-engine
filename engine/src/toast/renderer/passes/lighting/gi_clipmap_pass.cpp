@@ -668,6 +668,21 @@ void GiClipmapPass::gatherBodies(const RenderFrame& frame) {
 		return glm::distance(glm::vec3(from.bounds), glm::vec3(to.bounds)) + (spread * to.bounds.w / scale);
 	};
 
+	// World box of the outermost near level as record() last placed it; a body reaching it refills every frame it moves
+	// since a moving light seen up close must not wait to land. Empty before the first fill so everything waits as before
+	glm::vec3 near_min(0.0f);
+	glm::vec3 near_max(-1.0f);
+	if (const uint32_t near = std::min(k_relight_levels, m_level_count);
+	    near > 0 && near <= m_levels.size() && !m_levels[near - 1].needs_full) {
+		const float near_cell = m_cell * static_cast<float>(1u << (near - 1));
+		near_min = glm::vec3(m_levels[near - 1].origin) * near_cell;
+		near_max = near_min + (static_cast<float>(m_resolution) * near_cell);
+	}
+	const auto reaches_near = [&](const glm::vec4& bounds) {
+		return glm::all(glm::lessThan(glm::vec3(bounds) - bounds.w, near_max)) &&
+		       glm::all(glm::greaterThan(glm::vec3(bounds) + bounds.w, near_min));
+	};
+
 	// Updated in place so a steady scene allocates nothing
 	const uint64_t gather = ++m_body_gather;
 	size_t seen = 0;
@@ -688,7 +703,7 @@ void GiClipmapPass::gatherBodies(const RenderFrame& frame) {
 		tracked.gather = gather;
 		const bool drifted = tracked.filled.model != body.model && motion(tracked.filled, body) >= threshold;
 		// A fragment in flight refills once it lands, or every few frames if it never stops, instead of every frame
-		const bool flying = tracked.seen.model != body.model && motion(tracked.seen, body) >= threshold;
+		const bool flying = tracked.seen.model != body.model && motion(tracked.seen, body) >= threshold && !reaches_near(body.bounds);
 		tracked.seen = body;
 		if (!drifted) {
 			tracked.flying = 0;
@@ -855,7 +870,46 @@ void GiClipmapPass::beginPrepare(uint32_t frame_index) {
 		ZoneScopedN("GiClipmapPass gather");
 		gatherBodies(*frame);
 		m_dirty_boxes.gather(*frame, std::nullopt);
+		queueDirtyBoxes(*frame);
 	});
+}
+
+void GiClipmapPass::queueDirtyBoxes(const RenderFrame& frame) {
+	ZoneScoped;
+	const glm::vec3 camera = frame.frame_data.camera_position;
+	const int side = static_cast<int>(m_resolution);
+	const std::span<const glm::vec3> edits = m_dirty_boxes.boxes();
+	for (uint32_t i = 0; i < m_level_count && i < m_levels.size(); ++i) {
+		Level& level = m_levels[i];
+		if (level.needs_full) {
+			continue;
+		}
+		const float level_cell = m_cell * static_cast<float>(1u << i);
+		const glm::ivec3 origin = gi_clip::origin(camera, level_cell, side);
+		// Queued cells that scrolled out are gone and the ones that scrolled in come with record()'s slabs
+		const auto outside = [&](gi_clip::Box& box) {
+			box.min = glm::max(box.min, origin);
+			box.max = glm::min(box.max, origin + side);
+			return gi_clip::empty(box);
+		};
+		std::erase_if(level.moving, outside);
+		std::erase_if(level.pending, outside);
+		std::erase_if(level.sweep, outside);
+		const auto queue = [&](std::span<const glm::vec3> dirty, std::vector<gi_clip::Box>& into) {
+			for (size_t b = 0; b + 1 < dirty.size(); b += 2) {
+				const gi_clip::Box box = gi_clip::cells(dirty[b], dirty[b + 1], level_cell, origin, side);
+				if (!gi_clip::empty(box)) {
+					mergeInto(into, box);
+				}
+			}
+		};
+		queue(m_body_boxes, level.moving);
+		queue(edits, level.pending);
+	}
+#if defined(TOAST_DEV_TOOLS)
+	m_queued_body_boxes = static_cast<uint32_t>(m_body_boxes.size() / 2);
+#endif
+	m_body_boxes.clear();
 }
 
 void GiClipmapPass::finishPrepare() {
@@ -892,6 +946,7 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 		gatherBodies(*frame);
 		// Bodies are tracked against the last fill so only edits and new bodies come from here
 		m_dirty_boxes.gather(*frame, std::nullopt);
+		queueDirtyBoxes(*frame);
 	}
 	GiDirtyBoxes::Counts counts;
 	const bool known = m_dirty_boxes.take(counts);
@@ -1009,13 +1064,10 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 	  .levels = level_count,
 	  .edits = counts.edits,
 	  .edit_boxes = static_cast<uint32_t>(m_dirty_boxes.boxes().size() / 2),
-	  .body_boxes = static_cast<uint32_t>(m_body_boxes.size() / 2),
+	  .body_boxes = m_queued_body_boxes,
 	  .history_lost = !known,
 	};
 #endif
-	std::vector<glm::vec3> dirty = std::move(m_body_boxes);
-	m_body_boxes.clear();
-	dirty.insert(dirty.end(), m_dirty_boxes.boxes().begin(), m_dirty_boxes.boxes().end());
 	std::array<std::vector<gi_clip::Box>, k_max_levels> boxes;
 	std::array<bool, k_max_levels> whole {};
 	std::array<size_t, k_max_levels> scrolled_boxes {};
@@ -1029,6 +1081,7 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 			boxes[i].push_back({.min = origin, .max = origin + side});
 			whole[i] = true;
 			scrolled_boxes[i] = 1;
+			level.moving.clear();
 			level.pending.clear();
 			level.sweep.clear();
 			level.resweep = false;
@@ -1037,20 +1090,7 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 			const uint32_t count = gi_clip::scrolled(level.origin, origin, side, slabs);
 			boxes[i].assign(slabs.begin(), slabs.begin() + count);
 			scrolled_boxes[i] = count;
-			// Queued cells that scrolled out are gone and the ones that scrolled in come with the slabs
-			const auto outside = [&](gi_clip::Box& box) {
-				box.min = glm::max(box.min, origin);
-				box.max = glm::min(box.max, origin + side);
-				return gi_clip::empty(box);
-			};
-			std::erase_if(level.pending, outside);
-			std::erase_if(level.sweep, outside);
-			for (size_t b = 0; b + 1 < dirty.size(); b += 2) {
-				const gi_clip::Box box = gi_clip::cells(dirty[b], dirty[b + 1], level_cell, origin, side);
-				if (!gi_clip::empty(box)) {
-					mergeInto(level.pending, box);
-				}
-			}
+			// queueDirtyBoxes() already clipped the queues to this origin and merged the dirty boxes in
 			// Edits past the history could be anywhere so the whole level refreshes, a budget a frame
 			level.resweep = level.resweep || !known;
 			if (level.resweep && level.sweep.empty()) {
@@ -1058,7 +1098,10 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 				level.resweep = false;
 			}
 			// A floor so even a dense pile keeps converging
-			takeBudget(level.pending, std::max<int64_t>(static_cast<int64_t>(k_fill_budget_cells * m_fill_scale), 64), boxes[i]);
+			const int64_t fill_budget = std::max<int64_t>(static_cast<int64_t>(k_fill_budget_cells * m_fill_scale), 64);
+			// After the scrolled slabs, which the push marks by index
+			takeBudget(level.moving, i < k_relight_levels ? std::max(fill_budget, k_near_moving_cells) : fill_budget, boxes[i]);
+			takeBudget(level.pending, fill_budget, boxes[i]);
 			takeBudget(level.sweep, std::max<int64_t>(static_cast<int64_t>(k_sweep_budget_cells * m_fill_scale), 256), boxes[i]);
 		}
 		level.origin = origin;
@@ -1073,8 +1116,10 @@ auto GiClipmapPass::record(vk::CommandBuffer cmd, uint32_t frame_index, vk::Imag
 			stats.cells[i] += box_cells;
 			stats.largest[i] = std::max(stats.largest[i], box_cells);
 		}
-		for (const gi_clip::Box& box : level.pending) {
-			stats.queued[i] += static_cast<uint64_t>(cellCount(box));
+		for (const std::vector<gi_clip::Box>* queue : {&level.moving, &level.pending}) {
+			for (const gi_clip::Box& box : *queue) {
+				stats.queued[i] += static_cast<uint64_t>(cellCount(box));
+			}
 		}
 #endif
 	}

@@ -24,9 +24,21 @@
 #include <string_view>
 #include <toast/params/registry.hpp>
 #include <toast/params/text.hpp>
+#include <toast/voxel/procedural_pool.hpp>
+#include <toast/voxel/runtime_pool.hpp>
 #include <tracy/Tracy.hpp>
 #include <utility>
 #include <vector>
+
+#if defined(_WIN32)
+#include <windows.h>
+// windows.h first, psapi needs its types
+#include <psapi.h>
+#else
+#include <cstdlib>
+#include <fstream>
+#include <string>
+#endif
 
 namespace renderer {
 
@@ -161,7 +173,17 @@ void drawSettingRow(toast::params::ParamBase* param, bool preset_driven = false)
 		if (leaves_tier) {
 			requestCustomPreset();
 		}
-		VulkanRenderer::instance->requestSettingValue(path, *changed);
+		if (param->requiresRestart()) {
+			// A runtime value would not outlive the restart it waits for
+			toast::params::Registry::get().request(path, *changed, toast::params::Layer::saved);
+		} else {
+			VulkanRenderer::instance->requestSettingValue(path, *changed);
+		}
+	}
+	// Written to disk once a drag ends instead of every frame of it
+	if (param->requiresRestart() && param->group() != nullptr &&
+	    ((changed.has_value() && !ImGui::IsItemActive()) || ImGui::IsItemDeactivatedAfterEdit())) {
+		toast::params::Registry::get().requestSaveGroup(std::string {param->group()->name()});
 	}
 	ImGui::PopID();
 }
@@ -213,6 +235,64 @@ constexpr float k_perf_trend = 0.25f;
 
 auto perfMiB(uint64_t bytes) -> double {
 	return static_cast<double>(bytes) / (1024.0 * 1024.0);
+}
+
+struct ProcessMemory {
+	uint64_t working_set = 0;
+	uint64_t peak_working_set = 0;
+	uint64_t committed = 0;    // 0 where the OS has no such count
+};
+
+auto processMemory() -> ProcessMemory {
+#if defined(_WIN32)
+	PROCESS_MEMORY_COUNTERS_EX counters {};
+	if (GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&counters), sizeof(counters)) == 0) {
+		return {};
+	}
+	return {counters.WorkingSetSize, counters.PeakWorkingSetSize, counters.PrivateUsage};
+#else
+	ProcessMemory memory;
+	std::ifstream status("/proc/self/status");
+	for (std::string line; std::getline(status, line);) {
+		const auto read = [&line](std::string_view key, uint64_t& out) {
+			if (line.starts_with(key)) {
+				out = std::strtoull(line.c_str() + key.size(), nullptr, 10) * 1024;    // the file counts kB
+			}
+		};
+		read("VmRSS:", memory.working_set);
+		read("VmHWM:", memory.peak_working_set);
+	}
+	return memory;
+#endif
+}
+
+// Material, occupancy, free list link and reference count of one brick
+constexpr uint64_t k_perf_bytes_per_brick =
+    voxel::k_brick_material_bytes + sizeof(voxel::BrickOccupancy) + (2 * sizeof(uint32_t));
+
+void drawBrickPool(const char* name, const voxel::BrickPool* pool) {
+	if (pool == nullptr) {
+		ImGui::TextDisabled("%s pool not created yet", name);
+		return;
+	}
+	const uint64_t capacity = pool->capacity();
+	const uint64_t allocated = pool->allocatedCount();
+	const float fill = capacity > 0 ? static_cast<float>(allocated) / static_cast<float>(capacity) : 0.0f;
+	const std::string label = std::format(
+	    "{} {} / {} bricks, {:.0f} / {:.0f} MiB",
+	    name,
+	    allocated,
+	    capacity,
+	    perfMiB(allocated * k_perf_bytes_per_brick),
+	    perfMiB(capacity * k_perf_bytes_per_brick)
+	);
+	ImGui::PushStyleColor(ImGuiCol_PlotHistogram, perfTextColor(perfLevel(fill, 0.75f, 0.9f)));
+	ImGui::ProgressBar(fill, ImVec2(ImGui::GetFontSize() * 30.0f, 0.0f), label.c_str());
+	ImGui::PopStyleColor();
+	// Freed bricks keep their pages, so the highest slot ever used is what stays in RAM
+	ImGui::TextDisabled(
+	    "  %.0f MiB touched by the %u slots ever used", perfMiB(pool->slotsInUse() * k_perf_bytes_per_brick), pool->slotsInUse()
+	);
 }
 
 void perfSwatch(ImU32 color) {
@@ -895,6 +975,36 @@ void PerfWindow::drawGpuTab() {
 void PerfWindow::drawMemoryTab() {
 	auto* renderer = VulkanRenderer::instance;
 	const VulkanCore& core = renderer->getCore();
+
+	ImGui::SeparatorText("Process RAM");
+	const ProcessMemory ram = processMemory();
+	ImGui::Text("In use     %.0f MiB", perfMiB(ram.working_set));
+	ImGui::SameLine();
+	ImGui::TextDisabled("peak %.0f MiB", perfMiB(ram.peak_working_set));
+	if (ram.committed > 0) {
+		ImGui::Text("Committed  %.0f MiB", perfMiB(ram.committed));
+		if (ImGui::IsItemHovered()) {
+			ImGui::SetTooltip("Memory promised to the process, counted against RAM plus page file even where never touched");
+		}
+	}
+
+	ImGui::SeparatorText("Voxel pools");
+	drawBrickPool("runtime", voxel::createdRuntimeBrickPool());
+	drawBrickPool("procedural", voxel::createdProceduralBrickPool());
+	if (ImGui::BeginTable("##perf_voxel_limits", 2, ImGuiTableFlags_SizingStretchProp)) {
+		for (const std::string_view key :
+		     {"voxel.pools.runtime_bricks",
+		      "voxel.pools.procedural_bricks",
+		      "voxel.limits.max_bricks_per_axis",
+		      "voxel.limits.max_bricks",
+		      "physics.debris.max_particles",
+		      "physics.debris.max_spawns_per_step"}) {
+			if (toast::params::ParamBase* entry = toast::params::Registry::get().find(key); entry != nullptr) {
+				drawSettingRow(entry);
+			}
+		}
+		ImGui::EndTable();
+	}
 
 	ImGui::SeparatorText("GPU memory heaps");
 	if (!core.isMemoryBudgetSupported()) {

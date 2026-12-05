@@ -367,6 +367,8 @@ void Engine::init() {
 		const std::string name {root->name()};    // the box dies with the node
 		World::cacheNode(*root);
 		World::destroyNode(*root);
+		// The root is gone before the new one loads, so swapRoot sees no old scene and would keep its debris
+		physics::Simulator::clearUnownedBodies();
 		World::loadNode(prefab);
 		return {true, std::format("reloading '{}'", name)};
 	});
@@ -584,6 +586,10 @@ Engine::~Engine() noexcept {
 
 		delete m;
 		m = nullptr;
+
+		// Queued deleters can live in the game DLL, which the host frees right after this
+		std::scoped_lock lock(event::EventSystem::deletion_mutex);
+		event::EventSystem::deletion_queue.clear();
 	}
 
 	instance = nullptr;

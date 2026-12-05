@@ -1076,7 +1076,12 @@ auto collideVoxelBoxes(const WorldBox& probe, const WorldBox& ref, uint8_t probe
 	glm::vec3 probe_half {0.0f};
 	for (int column = 0; column < 3; ++column) {
 		const glm::vec3 axis = glm::abs(probe.rotation[column]);
-		const int along = axis.x >= axis.y ? (axis.x >= axis.z ? 0 : 2) : (axis.y >= axis.z ? 1 : 2);
+		int along = 2;
+		if (axis.x >= axis.y && axis.x >= axis.z) {
+			along = 0;
+		} else if (axis.x < axis.y && axis.y >= axis.z) {
+			along = 1;
+		}
 		if (axis[along] < k_aligned) {
 			return collideBoxAgainstAxisAlignedBox(probe, ref, probe_exposure, ref_exposure);
 		}

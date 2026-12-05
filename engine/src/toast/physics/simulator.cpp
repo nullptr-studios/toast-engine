@@ -3033,7 +3033,7 @@ auto Simulator::renderPoseDeltaFor(const toast::Node& node) -> glm::mat4 {
 			return renderPoseDelta(id);
 		}
 	}
-	return glm::mat4(1.0f);
+	return {1.0f};
 }
 
 void Simulator::syncRenderPoses() {

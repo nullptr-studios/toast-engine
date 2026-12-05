@@ -95,7 +95,7 @@ public:
 
 private:
 	double m_dropped_seconds = 0.0;
-	std::chrono::steady_clock::time_point m_last_drop_report {};
+	std::chrono::steady_clock::time_point m_last_drop_report;
 	double m_accumulator = 0.0;
 };
 
