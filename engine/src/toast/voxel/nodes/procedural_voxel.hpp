@@ -278,7 +278,8 @@ TOAST_API void placePiece(VoxelPiece& piece, const voxel::LatticeOrientation& or
 struct BakeTarget {
 	std::function<Box<Node>(Box<Node> into, std::string_view name)> add_group;
 	std::function<void(Box<Node> into, const glm::mat4& into_to_shape, std::string_view name, uint64_t key)> add_model;
-	std::function<void(Box<Node> node, Box<Node> into)> move;
+	/// Puts node under into, or a copy of it, and returns the one that is there now
+	std::function<Box<Node>(Box<Node> node, Box<Node> into)> move;
 };
 
 /**

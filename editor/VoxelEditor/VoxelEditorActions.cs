@@ -130,6 +130,8 @@ public static class VoxelEditorActions {
 
 	private static void CreateVoxelFile(string virtualPath) {
 		var realPath = ProjectContext.Resolve(virtualPath);
+		// A rebake writes over the old model in place, a failed one must leave it and its uid alone
+		if (File.Exists(realPath) && MetaFile.ReadHeader(realPath) is not null) return;
 		Directory.CreateDirectory(Path.GetDirectoryName(realPath)!);
 		File.WriteAllBytes(realPath, Array.Empty<byte>());
 		MetaFile.Write(realPath, new MetaHeader { Uid = UidGenerator.Generate(), Type = "voxel_model" });

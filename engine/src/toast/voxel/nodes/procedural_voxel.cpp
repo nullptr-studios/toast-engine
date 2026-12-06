@@ -208,7 +208,9 @@ void mirrorBaked(
 
 	for (const Box<Node>& other : others) {
 		// The pieces above are gone after the bake so their transform goes into the node
-		auto* other_3d = reflect_cast<Node3D>(&const_cast<Node&>(*other));
+		// move may hand back a copy, the source then keeps its own transform
+		const Box<Node> placed = target.move(other, into);
+		auto* other_3d = placed.exists() ? reflect_cast<Node3D>(&const_cast<Node&>(*placed)) : nullptr;
 		if (other_3d != nullptr && source_to_shape != into_to_shape) {
 			other_3d->syncTransform();
 			glm::vec3 skew;
@@ -223,7 +225,6 @@ void mirrorBaked(
 			);
 			other_3d->syncTransform();
 		}
-		target.move(other, into);
 	}
 }
 

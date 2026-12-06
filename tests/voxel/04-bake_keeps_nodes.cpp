@@ -149,6 +149,7 @@ TOAST_TEST_NAMED("voxel", "voxel/04-bake_keeps_nodes", test_voxel_04_bake_keeps_
 		          // moveToChild() only takes nodes that already began
 		          std::erase(const_cast<std::vector<Box<Node>>&>(WorldTestAccess::childrenOf(*node->parent())), node);
 		          WorldTestAccess::attachChild(*into, *node);
+		          return node;
 	          },
 	    }
 	);
