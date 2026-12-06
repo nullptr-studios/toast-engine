@@ -180,7 +180,7 @@ void SDLWindow::pollEvents() {
 			case SDL_EVENT_KEY_UP: {
 				// hardcode f11 for fullscreen toggle
 				if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat && event.key.key == SDLK_F11) {
-					bool fs = (SDL_GetWindowFlags(m.sdl_window.get()) & SDL_WINDOW_FULLSCREEN) != 0;
+					const bool fs = (SDL_GetWindowFlags(m.sdl_window.get()) & SDL_WINDOW_FULLSCREEN) != 0;
 					SDL_SetWindowFullscreen(m.sdl_window.get(), !fs);
 					break;
 				}

@@ -1,6 +1,7 @@
 #include "toast/renderer/shaders/shader_cache.hpp"
 
 #include "toast/renderer/shaders/shader_compiler.hpp"
+#include "toast/renderer/shaders/spirv_entry_points.hpp"
 
 #include <cstdlib>
 #include <toast/assets/asset_manager.hpp>
@@ -150,8 +151,12 @@ auto ShaderCache::loadFromDisk(toast::UID uid) -> EntryPtr {
 	auto json_bytes = manager.tryLoadBytes(reflectionUri(uid));
 	// A truncated file would abort in createShaderModule instead of recompiling
 	constexpr uint32_t k_spirv_magic = 0x07230203;
-	if (!spirv_bytes || spirv_bytes->size() < sizeof(uint32_t) || spirv_bytes->size() % sizeof(uint32_t) != 0 || !json_bytes ||
-	    std::memcmp(spirv_bytes->data(), &k_spirv_magic, sizeof(k_spirv_magic)) != 0) {
+	if (!spirv_bytes || spirv_bytes->size() < sizeof(uint32_t) || spirv_bytes->size() % sizeof(uint32_t) != 0 || !json_bytes) {
+		return nullptr;
+	}
+	const std::span<const std::byte> spirv_span(reinterpret_cast<const std::byte*>(spirv_bytes->data()), spirv_bytes->size());
+	const bool bundle = spirv::isBundle(spirv_span);
+	if (!bundle && std::memcmp(spirv_bytes->data(), &k_spirv_magic, sizeof(k_spirv_magic)) != 0) {
 		return nullptr;
 	}
 
@@ -162,6 +167,12 @@ auto ShaderCache::loadFromDisk(toast::UID uid) -> EntryPtr {
 
 	auto reflection = ShaderReflection::fromJson(parsed.value("reflection", nlohmann::json::object()));
 	if (!reflection) {
+		return nullptr;
+	}
+	// A truncated bundle loses its last entries, which pipeline creation treats as critical
+	if (bundle && std::ranges::any_of(reflection->entry_points, [&](const ShaderEntryPoint& entry) {
+		    return spirv::bundleEntry(spirv_span, entry.name).empty();
+	    })) {
 		return nullptr;
 	}
 
