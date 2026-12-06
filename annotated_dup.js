@@ -1304,7 +1304,7 @@ var annotated_dup =
       [ "AudioListener", "classtoast_1_1AudioListener.html", null ],
       [ "AudioSphereEmitter", "classtoast_1_1AudioSphereEmitter.html", "classtoast_1_1AudioSphereEmitter" ],
       [ "AudioVolume", "classtoast_1_1AudioVolume.html", "classtoast_1_1AudioVolume" ],
-      [ "BakeTarget", "structtoast_1_1BakeTarget.html", null ],
+      [ "BakeTarget", "structtoast_1_1BakeTarget.html", "structtoast_1_1BakeTarget" ],
       [ "BoneAttachment", "classtoast_1_1BoneAttachment.html", null ],
       [ "Box", "classtoast_1_1Box.html", "classtoast_1_1Box" ],
       [ "Camera", "classtoast_1_1Camera.html", "classtoast_1_1Camera" ],

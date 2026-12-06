@@ -209,8 +209,8 @@ var NAVTREEINDEX =
 "structphysics_1_1CoreSplit.html",
 "structrenderer_1_1GpuLight.html#adaa44f0edc28b4bb401fead78dea0023",
 "structrenderer_1_1VulkanPipeline_1_1Config.html#a25ecb19e8e5f4ef83c86f19a846ff0c1",
-"structtoast_1_1VoxelNode_1_1ActiveContact.html",
-"texture_8hpp_source.html"
+"structtoast_1_1VolumeTarget.html#af0874dc418c3b3c2a3e9b802e6d05234",
+"text__format_8hpp_source.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
