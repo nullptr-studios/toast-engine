@@ -79,8 +79,8 @@ private:
 	void end();
 	void onEnable();
 	void onDisable();
-	void handleContactBegin(const BroadPhasePair& pair);
-	void handleContactEnd(const BroadPhasePair& pair);
+	void handleContactBegin(BodyID other_body, const toast::Box<toast::Node>& other_node);
+	void handleContactEnd(BodyID other_body);
 
 	[[nodiscard]]
 	auto descriptor() const -> BodyDescriptor;

@@ -240,7 +240,6 @@ struct EnginePimpl {
 	event::SetShowOthers show_others;
 	bool show_others_warned = false;
 
-	/// Up from the shader compile until the renderer drew a frame without building a pipeline
 	std::unique_ptr<StartupSplash> splash = nullptr;
 	uint64_t splash_built = 0;
 	std::chrono::steady_clock::time_point splash_last_build;
@@ -337,6 +336,42 @@ void Engine::init() {
 	console::Console::get().setAssetCheck([](std::string_view uri) {
 		return !assets::AssetManager::isInitialized() || assets::AssetManager::resolveURI(uri).has_value();
 	});
+	console::Console::get().setPassControl({
+	  .list =
+	      [] {
+		      std::vector<std::pair<std::string, bool>> passes;
+		      for (const auto& pass : renderer::listRenderPasses()) {
+			      passes.emplace_back(pass.name, pass.enabled);
+		      }
+		      return passes;
+	      },
+	  .set = [](std::string_view name, bool enabled) { renderer::setRenderPassEnabled(name, enabled); },
+	});
+	console::Console::get().setRestart([this]() -> console::Result {
+		{
+			std::scoped_lock lock(m->owners_mutex);
+			if (const auto it = m->owners.find(m->active_workspace); it != m->owners.end()) {
+				if (Workspace* workspace = it->second->asWorkspace(); workspace != nullptr && workspace->isValid()) {
+					return {false, "reload not available on Editor"};
+				}
+			}
+		}
+		Box<Node> root = World::root();
+		if (!root.exists()) {
+			return {false, "there is no root node to restart"};
+		}
+		const UID prefab = root->sourcePrefab().uid();
+		if (prefab.data() == 0) {
+			return {false, std::format("'{}' was not loaded from a prefab, so it cannot be reloaded", root->name())};
+		}
+		const std::string name {root->name()};    // the box dies with the node
+		World::cacheNode(*root);
+		World::destroyNode(*root);
+		// The root is gone before the new one loads, so swapRoot sees no old scene and would keep its debris
+		physics::Simulator::clearUnownedBodies();
+		World::loadNode(prefab);
+		return {true, std::format("reloading '{}'", name)};
+	});
 	console::Console::get().setNodeRoot([this]() -> Box<Node> {
 		{
 			std::scoped_lock lock(m->owners_mutex);
@@ -372,6 +407,7 @@ void Engine::init() {
 		}
 		if (!packaged) {
 			params::upgradeLegacyConfig(config_dir);
+			params::migrateEditorConfig(config_dir, saved_config_dir);
 		}
 		if (const auto old_user_file = legacyUserSettingsFile(toast_path); !old_user_file.empty() && !saved_config_dir.empty()) {
 			params::migrateLegacyUserSettings(old_user_file, saved_config_dir);
@@ -387,6 +423,11 @@ void Engine::init() {
 		registry.setSaveHandler([this] {
 			if (m && m->params_files) {
 				m->params_files->saveDirty();
+			}
+		});
+		registry.setSaveGroupHandler([this](const std::string& group) {
+			if (m && m->params_files) {
+				m->params_files->saveDirtyGroup(group);
 			}
 		});
 		registry.setRestoreHandler([this] {
@@ -545,6 +586,10 @@ Engine::~Engine() noexcept {
 
 		delete m;
 		m = nullptr;
+
+		// Queued deleters can live in the game DLL, which the host frees right after this
+		std::scoped_lock lock(event::EventSystem::deletion_mutex);
+		event::EventSystem::deletion_queue.clear();
 	}
 
 	instance = nullptr;
@@ -645,6 +690,8 @@ void Engine::tick() {
 	// Before the window polls so the splash sees its own close button
 	if (m->splash && m->renderer && m->window) {
 		revealGameWindow();
+	} else if (m->shared_target != nullptr) {
+		updateEditorSplash();
 	}
 
 	params::Registry::get().applyPending();
@@ -843,8 +890,13 @@ auto Engine::shootVoxel(
 
 void Engine::createSDLWindow(const char* w_name) {
 	ZoneScoped;
-	// Hidden until the shaders compile
-	m->window = std::make_unique<SDLWindow>(w_name, 1080, 720, SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN);
+	uint64_t window_flags = SDL_WINDOW_VULKAN;
+	const bool video_ready = SDL_Init(SDL_INIT_VIDEO);
+	const char* video_driver = video_ready ? SDL_GetCurrentVideoDriver() : nullptr;
+	if (video_driver == nullptr || std::string_view(video_driver) != "wayland") {
+		window_flags |= SDL_WINDOW_HIDDEN;
+	}
+	m->window = std::make_unique<SDLWindow>(w_name, 1080, 720, window_flags);
 
 	auto* sdl_window = static_cast<SDL_Window*>(m->window->nativeHandle());
 	if (m->ui_system) {
@@ -910,7 +962,7 @@ void Engine::createSDLWindow(const char* w_name) {
 	}
 
 #if defined(TOAST_DEV_TOOLS)
-	// Overlay above the game UI and hidden until F3
+	// Overlay above the game UI and hidden until F4
 	auto debug_pass =
 	    std::make_unique<renderer::DebugPass>(*m->vulkan_core, color_format, depth_format, extent, &cluster_lighting_pass_ref);
 	debug_pass->setEditorPanelsEnabled(false);
@@ -952,6 +1004,26 @@ void Engine::revealGameWindow() {
 	m->renderer->setDisplayHdr(display_hdr.sdr_white, display_hdr.headroom);
 }
 
+void Engine::updateEditorSplash() {
+	constexpr auto k_quiet_close = std::chrono::milliseconds(500);
+	const auto now = std::chrono::steady_clock::now();
+	const auto activity = renderer::pipelineBuildActivity();
+	if (!activity.building.empty()) {
+		m->splash_last_build = now;
+		if (!m->splash) {
+			m->splash = std::make_unique<StartupSplash>(SDL_WINDOW_ALWAYS_ON_TOP | SDL_WINDOW_NOT_FOCUSABLE);
+		}
+	}
+	if (!m->splash) {
+		return;
+	}
+	if (now - m->splash_last_build > k_quiet_close) {
+		m->splash.reset();
+		return;
+	}
+	m->splash->update("Compiling pipelines", static_cast<size_t>(activity.built), 0, activity.building);
+}
+
 void Engine::createAvaloniaWindow() {
 	ZoneScoped;
 	params::Registry::get().setAuthoringLayer(params::Layer::project);
@@ -961,14 +1033,12 @@ void Engine::createAvaloniaWindow() {
 	// Compile every stale shader up front
 	renderer::ShaderCompiler::setFullOptimization(false);
 	renderer::ShaderCompiler::setMaxParallelCompiles(std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 16));
-	{
-		StartupSplash splash;
-		renderer::ShaderCache::get().compileAllAtStartup([&splash](const renderer::ShaderCache::StartupProgress& progress) {
-			splash.update("Compiling shaders", progress.finished, progress.total, progress.compiling);
-		});
-		if (splash.closeRequested()) {
-			event::send<event::ExitApplication>();
-		}
+	auto splash = std::make_unique<StartupSplash>();
+	renderer::ShaderCache::get().compileAllAtStartup([&splash](const renderer::ShaderCache::StartupProgress& progress) {
+		splash->update("Compiling shaders", progress.finished, progress.total, progress.compiling);
+	});
+	if (splash->closeRequested()) {
+		event::send<event::ExitApplication>();
 	}
 
 	auto output_target = std::make_unique<renderer::SharedTextureOutputTarget>(*m->vulkan_core, vk::Extent2D(1080, 720));
@@ -980,8 +1050,15 @@ void Engine::createAvaloniaWindow() {
 
 	m->renderer = std::make_unique<renderer::VulkanRenderer>(*m->vulkan_core, std::move(output_target));
 
+	auto scene_passes = std::async(std::launch::async, [&] {
+		return &addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
+	});
+	while (scene_passes.wait_for(std::chrono::milliseconds(30)) != std::future_status::ready) {
+		updatePipelineSplash(*splash);
+	}
 	[[maybe_unused]]
-	const auto& cluster_lighting_pass_ref = addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
+	const auto& cluster_lighting_pass_ref = *scene_passes.get();
+	splash.reset();
 
 	// Editor overlays, drawn after the tonemap in display space (see DebugPass::stage() / GridPass::stage())
 	m->renderer->addRenderPass(std::make_unique<renderer::GridPass>(*m->vulkan_core, color_format, depth_format, extent));
@@ -1053,6 +1130,7 @@ auto Engine::openWorkspace(UID uid) -> std::pair<UID, std::string> {
 		return {};
 	}
 
+	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
 	auto [it, _] = m->owners.emplace(uid, std::make_unique<Workspace>(uid));
 
 	auto* ws = static_cast<Workspace*>(it->second.get());
@@ -1075,6 +1153,7 @@ auto Engine::openWorkspace(UID uid, std::string_view source_uri) -> std::pair<UI
 		return {};
 	}
 
+	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
 	auto [it, _] = m->owners.emplace(uid, std::make_unique<Workspace>(uid, source_uri));
 
 	auto* ws = static_cast<Workspace*>(it->second.get());
@@ -1109,6 +1188,7 @@ auto Engine::playWorkspace(UID source_handle) -> std::pair<UID, std::string> {
 
 	UID handle;
 	handle.generate();
+	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
 	auto [it, _] = m->owners.emplace(handle, std::make_unique<PlayWorkspace>(handle, prefab));
 
 	auto* play = static_cast<PlayWorkspace*>(it->second.get());
@@ -1128,6 +1208,7 @@ auto Engine::playWorkspace(UID source_handle) -> std::pair<UID, std::string> {
 void Engine::destroyWorkspace(UID handle) {
 	std::scoped_lock lock(m->owners_mutex);
 	m->owners.erase(handle);
+	physics::Simulator::clearUnownedBodies();    // stop, close and reload all end a scene
 	if (m->active_workspace.data() == handle.data()) {
 		m->active_workspace = UID {0};
 	}

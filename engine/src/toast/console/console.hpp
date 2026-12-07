@@ -71,6 +71,10 @@ public:
 
 	void setNodeRoot(std::function<Box<Node>()> root);
 
+	void setPassControl(PassControl control);
+
+	void setRestart(std::function<Result()> restart);
+
 private:
 	void handleKey(int key, int mods);
 	void execute();

@@ -1,4 +1,5 @@
 // Forward glass one box per glass brick far to near
+// toast: split-entry-points (each entry inlines all of compositeGlass, so they compile in parallel instead of one ~200s module)
 import voxel_dda;
 import lighting;
 import gi_sample;
@@ -318,6 +319,8 @@ float3 shadeInterface(float3 hitWorld, float3 normal, float3 view, float2 pixel,
 /// SurfaceOnly is a template so the attachment-writing passes never reference the nearest mask and depth samplers
 /// Surfaces reflect by Fresnel and scatter by glassScatter and the path filters by glassPathFilter
 /// Never shortened per voxel or the grid shows
+/// Never [noinline]: the NVIDIA driver then emits a real call (out struct pointer plus ray queries) and faults with
+/// InstructionPointerInvalid on the first glass draw
 bool compositeGlass<let SurfaceOnly : int>(VSOutput input, out GlassComposite result)
 {
     result.color = float3(0.0, 0.0, 0.0);
@@ -622,6 +625,11 @@ bool compositeGlass<let SurfaceOnly : int>(VSOutput input, out GlassComposite re
     }
     const float4 clip = mul(gCamera.viewProjection, float4(camera + worldDirection * firstT, 1.0));
     result.depth = clip.z / clip.w;
+    // Nothing below runs for the surface passes, but without this the optimizer keeps the whole lighting tail in them
+    if (SurfaceOnly != 0)
+    {
+        return true;
+    }
 
     // Only the nearest glass surface of the pixel takes the cluster lights and the reflection, the panes behind it are seen through
     // it so they keep the suns and ambient alone. Without the pre-pass the first surface of each brick stands in. Debug views keep

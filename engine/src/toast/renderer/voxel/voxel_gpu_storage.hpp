@@ -30,6 +30,7 @@ struct VoxelPackedScene {
 };
 
 /// Immutable once the storage is published
+#if defined(TOAST_DEV_TOOLS)
 struct VoxelStorageDebugInfo {
 	struct BrickCensus {
 		uint32_t uniform = 0;
@@ -52,6 +53,7 @@ struct VoxelStorageDebugInfo {
 	/// Only kept while a voxel debug view is active
 	std::shared_ptr<const VoxelPackedScene> mirror;
 };
+#endif
 
 class VoxelGpuSections;
 
@@ -130,6 +132,7 @@ public:
 		return index < m_node_rids.size() ? m_node_rids[index] : 0;
 	}
 
+#if defined(TOAST_DEV_TOOLS)
 	/// @note Main thread only and before the upload is queued
 	void setDebugInfo(VoxelStorageDebugInfo info) { m_debug = std::move(info); }
 
@@ -137,6 +140,7 @@ public:
 	auto debugInfo() const -> const VoxelStorageDebugInfo& {
 		return m_debug;
 	}
+#endif
 
 	/// @note Main thread only and before the upload is queued
 	void setChangeHistory(VoxelChangeHistory history) { m_history = std::move(history); }
@@ -177,7 +181,9 @@ private:
 
 	uint64_t m_generation = 0;
 
+#if defined(TOAST_DEV_TOOLS)
 	VoxelStorageDebugInfo m_debug;
+#endif
 
 	VoxelChangeHistory m_history;
 
@@ -291,9 +297,24 @@ private:
 	std::vector<bool> m_dirty;
 };
 
+/// Every section of a full upload laid out back to back in one staging buffer
+struct VoxelSceneStaging {
+	vma::raii::Buffer buffer = nullptr;
+	std::array<vk::DeviceSize, VoxelGpuStorage::k_section_count> offsets {};
+	std::array<vk::DeviceSize, VoxelGpuStorage::k_section_count> bytes {};
+	uint32_t slots = 0;
+	bool ok = false;
+};
+
+/// Packs the pool straight into staging so a full upload holds no second CPU copy of every brick
+/// @note Call under the lock that keeps @p pool still
+[[nodiscard]]
+auto stageVoxelScene(const VulkanCore& core, const voxel::BrickPool& pool, const voxel::gpu::PackedScene& scene)
+    -> VoxelSceneStaging;
+
 class VoxelSceneUpload : public PendingResourceUpload {
 public:
-	VoxelSceneUpload(std::shared_ptr<VoxelGpuStorage> storage, std::shared_ptr<const VoxelPackedScene> packed);
+	VoxelSceneUpload(std::shared_ptr<VoxelGpuStorage> storage, VoxelSceneStaging staging);
 
 	void build(const VulkanCore& core) override;
 
@@ -306,14 +327,9 @@ public:
 private:
 	std::shared_ptr<VoxelGpuStorage> m_storage;
 
-	std::shared_ptr<const VoxelPackedScene> m_packed;
-
 	bool m_released = false;
 
-	vma::raii::Buffer m_staging = nullptr;
-	std::array<vk::DeviceSize, VoxelGpuStorage::k_section_count> m_offsets {};
-
-	std::array<vk::DeviceSize, VoxelGpuStorage::k_section_count> m_bytes {};
+	VoxelSceneStaging m_staging;
 };
 
 }

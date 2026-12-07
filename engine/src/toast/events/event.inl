@@ -91,6 +91,14 @@ void Event<T>::notify() noexcept {
 	}
 }
 
+template<typename T>
+  requires std::is_base_of_v<_detail::IEvent, T>
+auto hasSubscribers() noexcept -> bool {
+	auto& g = EventSystem::info<T>();
+	std::scoped_lock _(g.mutex);
+	return not g.callbacks.empty();
+}
+
 template<typename T, typename... Args>
   requires std::is_base_of_v<_detail::IEvent, T>
 void send(Args&&... args) noexcept {

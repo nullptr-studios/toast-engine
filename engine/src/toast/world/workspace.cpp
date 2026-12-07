@@ -878,6 +878,8 @@ auto Workspace::promoteNode(Box<Node>& target, std::string_view path) -> Box<Nod
 	// Spawn the saved file as a prefab child of the same parent
 	auto uid = assets::resolveURI(path);
 	if (uid.has_value()) {
+		// Written over a prefab that is already loaded
+		assets::AssetManager::get().replacePrefab(*uid, prefab);
 		Box<Node> spawned = requestRuntimeSpawn(parent, *uid);
 		if (auto* spawned_3d = spawned.exists() ? reflect_cast<Node3D>(&*spawned) : nullptr; spawned_3d && placement) {
 			std::tie(spawned_3d->position, spawned_3d->rotation, spawned_3d->scale) = *placement;
@@ -2788,9 +2790,14 @@ void Workspace::sendEnabledChanges() {
 void Workspace::tick() {
 	ZoneScoped;
 
+	const bool drawn_as_other = renderer::VulkanRenderer::instance != nullptr &&
+	                            renderer::VulkanRenderer::instance->secondaryOwner() == static_cast<const INodeOwner*>(this);
+	const bool walk_tree =
+	    m_root_node.exists() && (isActiveWorkspace() || drawn_as_other || participatesIn(NodeOwnerParticipation::gameplay_tick));
+
 	if (!participatesIn(NodeOwnerParticipation::gameplay_tick)) {
 		tickActiveCameraController();
-		if (m_root_node.exists()) {
+		if (walk_tree) {
 			tickAnimationPreviews(*m_root_node);
 			if (receivesEvents() && isActiveWorkspace()) {
 				m_root_node->propagateCallTick(m_root_node->info(), TickFunctionList::editor_tick);
@@ -2807,7 +2814,7 @@ void Workspace::tick() {
 		m_editor_camera_controller.tick(static_cast<float>(Time::delta()), m_editor_camera.get());
 	}
 
-	if (m_root_node.exists()) {
+	if (walk_tree) {
 		INodeOwner::updateTransforms(*m_root_node);
 	}
 

@@ -15,10 +15,11 @@
 
 namespace toast {
 
-/// Software drawn window shown while shaders and pipelines compile, before the game window
+/// Software drawn window shown while shaders and pipelines compile
 class StartupSplash {
 public:
-	StartupSplash() = default;
+	explicit StartupSplash(SDL_WindowFlags flags = 0) : m_flags(flags) { }
+
 	~StartupSplash();
 
 	StartupSplash(const StartupSplash&) = delete;
@@ -36,6 +37,7 @@ public:
 private:
 	void draw(std::string_view title, size_t finished, size_t total, std::span<const std::string> active) const;
 
+	SDL_WindowFlags m_flags;
 	SDL_Window* m_window = nullptr;
 	SDL_Renderer* m_renderer = nullptr;
 	/// SDL ticks when work was first seen, 0 before

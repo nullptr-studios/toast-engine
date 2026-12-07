@@ -4,6 +4,10 @@
 
 namespace toast {
 
+struct NodeInfo;
+template<class T>
+class Reflect;
+
 template<typename T>
 Box<T>::~Box() noexcept {
 	if (control) {
@@ -194,12 +198,16 @@ template<typename T>
 template<typename U>
   requires std::derived_from<U, T>
 auto Box<T>::as() const noexcept -> Box<U> {
-	if (control && control->node) {
-		if (dynamic_cast<const U*>(control->node)) {
-			return Box<U>(control);
+	if (not control || not control->node) {
+		return Box<U>();
+	}
+	const T* base = static_cast<const T*>(control->node);
+	if constexpr (requires { &Reflect<U>::type_info; }) {
+		if (const auto* info = base->info(); info != nullptr) {
+			return info->isA(&Reflect<U>::type_info) ? Box<U>(control) : Box<U>();
 		}
 	}
-	return Box<U>();
+	return dynamic_cast<const U*>(base) != nullptr ? Box<U>(control) : Box<U>();
 }
 
 template<typename T>

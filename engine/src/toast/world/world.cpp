@@ -13,6 +13,7 @@
 #include <toast/scripting/script_dispatch.hpp>
 #include <toast/scripting/script_runtime.hpp>
 #include <toast/uri_handler.hpp>
+#include <toast/voxel/nodes/voxel_node.hpp>
 
 namespace toast {
 
@@ -91,6 +92,7 @@ void World::tick() {
 	drainSpawnQueue();
 
 	m_scheduler.runPhase(m_scheduler.schedule.early_tick, TickFunctionList::early_tick, "early_tick");
+	VoxelNode::refreshQueuedVolumes();
 
 	if (trees.root.exists()) {
 		INodeOwner::updateTransforms(*trees.root);
@@ -110,6 +112,7 @@ void World::tick() {
 	physics::Simulator::syncRenderPoses();
 	physics::stepDebris(step_result.steps);
 	// TODO Is this class really needed?
+	VoxelNode::deliverQueuedEvents();
 	m_scheduler.runPhase(m_scheduler.schedule.post_physics, TickFunctionList::post_physics, "post_physics");
 
 	m_scheduler.runPhase(m_scheduler.schedule.late_tick, TickFunctionList::late_tick, "late_tick");
@@ -854,6 +857,11 @@ auto World::swapRoot(Node& node) -> Box<Node> {
 				std::erase(trees.global, node.box());
 			}
 			break;
+	}
+
+	// The old scene ended above, but its fragments, splits and debris belong to the simulator and outlive it
+	if (root_node.exists()) {
+		physics::Simulator::clearUnownedBodies();
 	}
 
 	node.m_type = NodeType::world_root;

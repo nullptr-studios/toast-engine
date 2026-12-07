@@ -200,4 +200,9 @@ void Panel::reloadDocument() {
 	loadDocument();
 }
 
+auto Panel::elementClientSize(const std::string& id) -> glm::vec2 {
+	auto* element = m_document ? m_document->GetElementById(id) : nullptr;
+	return element ? glm::vec2(element->GetClientWidth(), element->GetClientHeight()) : glm::vec2(0.0f);
+}
+
 }

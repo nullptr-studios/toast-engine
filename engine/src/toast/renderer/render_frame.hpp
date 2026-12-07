@@ -77,6 +77,9 @@ struct VoxelVolumeProxy {
 	glm::mat4 inverse_model {1.0f};
 	glm::mat4 previous_model {1.0f};
 
+	/// Flat color drawn through walls, alpha 0 when not highlighted
+	glm::vec4 highlight {0.0f};
+
 	uint64_t node_rid = 0;
 
 	glm::uvec3 brick_dims {0};

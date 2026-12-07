@@ -279,6 +279,10 @@ public:
 	/// Destroys retired runtimes that finished executing; call from the main thread when no script is running
 	static void drainRetired() noexcept;
 
+	[[nodiscard]]
+	static auto placementGeneration() noexcept -> uint64_t;
+	static void bumpPlacementGeneration() noexcept;
+
 private:
 	std::vector<std::unique_ptr<ScriptInstance>> m_instances;
 	size_t m_state_index = 0;

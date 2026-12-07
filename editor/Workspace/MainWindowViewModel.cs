@@ -1171,7 +1171,11 @@ public partial class MainWindowViewModel : ViewModelBase, IDisposable {
 		if (!ProjectContext.IsInitialized) return;
 
 		var toastPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", gameConfig, "toast_engine"));
-		if (!File.Exists(Path.Combine(toastPath, "bin", OperatingSystem.IsWindows() ? "toast_engine.dll" : "libtoast_engine.so"))) {
+		// The engine library is in bin on Windows and lib on Linux, as the game's CMake expects
+		var engineLibrary = OperatingSystem.IsWindows()
+			? Path.Combine(toastPath, "bin", "toast_engine.dll")
+			: Path.Combine(toastPath, "lib", "libtoast_engine.so");
+		if (!File.Exists(engineLibrary)) {
 			Log.Error($"Cannot build the game in {gameConfig}: the {gameConfig} engine was not built ({toastPath})");
 			return;
 		}

@@ -7,6 +7,7 @@
 #include "vulkan_renderer.hpp"
 
 #include <SDL3/SDL_keycode.h>
+#include <glm/gtc/matrix_inverse.hpp>
 #include <ranges>
 #include <toast/assets/animation.hpp>
 #include <toast/assets/asset_manager.hpp>
@@ -61,20 +62,21 @@ auto voxelFragmentRenderId(physics::ShapeID shape) -> uint64_t {
 [[nodiscard]]
 auto collisionVolume(const glm::mat4& model, const glm::mat4& inverse, const glm::vec4& sphere, glm::uvec3 dims, uint32_t record)
     -> VoxelCollisionWorld::Volume {
-	const glm::vec3 extent = voxel::localExtent(dims);
-	glm::vec3 box_min {std::numeric_limits<float>::max()};
-	glm::vec3 box_max {std::numeric_limits<float>::lowest()};
-	for (int corner = 0; corner < 8; ++corner) {
-		const glm::vec3 local(
-		    (corner & 1) != 0 ? extent.x : 0.0f, (corner & 2) != 0 ? extent.y : 0.0f, (corner & 4) != 0 ? extent.z : 0.0f
-		);
-		const glm::vec3 world = glm::vec3(model * glm::vec4(local, 1.0f));
-		box_min = glm::min(box_min, world);
-		box_max = glm::max(box_max, world);
+	// World box of the affine model's local box: centre plus the absolute linear part times the half extent
+	const glm::vec3 half = voxel::localExtent(dims) * 0.5f;
+	const glm::vec3 centre = glm::vec3(model * glm::vec4(half, 1.0f));
+	const glm::mat3 linear(model);
+	const glm::vec3 reach = (glm::abs(linear[0]) * half.x) + (glm::abs(linear[1]) * half.y) + (glm::abs(linear[2]) * half.z);
+	const glm::vec3 box_min = centre - reach;
+	const glm::vec3 box_max = centre + reach;
+	// Scaling the rows of the inverse to voxel units, as the scale matrix times it did
+	glm::mat4 world_to_voxel = inverse;
+	const float to_voxel_units = 1.0f / voxel::k_voxel_size;
+	for (int column = 0; column < 4; ++column) {
+		world_to_voxel[column] = glm::vec4(glm::vec3(inverse[column]) * to_voxel_units, inverse[column].w);
 	}
-	const glm::mat4 to_voxel_units = glm::scale(glm::mat4(1.0f), glm::vec3(1.0f / voxel::k_voxel_size));
 	return VoxelCollisionWorld::Volume {
-	  .world_to_voxel = to_voxel_units * inverse,
+	  .world_to_voxel = world_to_voxel,
 	  .bounds_center = glm::vec3(sphere),
 	  .bounds_radius = sphere.w,
 	  .box_min = box_min,
@@ -189,22 +191,6 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		}
 	}
 
-	struct Gathered {
-		uint64_t id;
-		const voxel::Volume* volume;
-		const voxel::Palette* palette;
-		glm::mat4 model;
-		/// Node name and the suffix are only joined when a pack needs the debug rows
-		std::string_view debug_name;
-		std::string_view debug_suffix;
-		uint32_t fragment_slot = ~0u;
-		bool data_only = false;
-		const toast::VoxelNode* node = nullptr;
-		uint64_t outline_id = 0;
-		bool piece_outlined = false;
-		bool outline_only = false;
-	};
-
 	// chatty vibed this
 	const auto part_render_id = [](uint64_t node_rid, uint64_t part_key) {
 		uint64_t mixed = (node_rid * 0x9E3779B97F4A7C15ull) ^ ((part_key + 0x7F4A7C15ull) * 0xC2B2AE3D27D4EB4Full);
@@ -212,10 +198,11 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		return (mixed & 0x3FFFFFFFFFFFFFFFull) | (uint64_t {1} << 62);
 	};
 
-	std::vector<Gathered> gathered;
-	std::vector<VoxelSceneKey> key;
-	gathered.reserve(nodes.size());
-	key.reserve(nodes.size());
+	using Gathered = VoxelGathered;
+	auto& gathered = m_voxel_gathered;
+	auto& key = m_voxel_gathered_key;
+	gathered.clear();
+	key.clear();
 
 	std::unique_lock voxel_lock {voxel::runtimePoolMutex()};
 
@@ -244,8 +231,10 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				.volume = ghost.volume.get(),
 				.palette = ghost_palette,
 				.model = *owner_transform * node->getWorldTransform() * ghost.localTransform(),
+#if defined(TOAST_DEV_TOOLS)
 				.debug_name = node->name(),
 				.debug_suffix = " outline",
+#endif
 				.data_only = true,
 				.node = node,
 				.outline_only = !hidden
@@ -269,9 +258,13 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				if (part.volume == nullptr) {
 					continue;
 				}
-				glm::mat4 pose = node->getWorldTransform();
-				if (part.has_pose) {
-					pose = glm::translate(glm::mat4(1.0f), part.pose_position) * glm::mat4_cast(part.pose_rotation);
+				glm::mat4 model {1.0f};
+				if (!hidden) {
+					glm::mat4 pose = node->getWorldTransform();
+					if (part.has_pose) {
+						pose = glm::translate(glm::mat4(1.0f), part.pose_position) * glm::mat4_cast(part.pose_rotation);
+					}
+					model = *owner_transform * physics::Simulator::renderPoseDelta(part) * pose * part.localTransform();
 				}
 				const uint64_t id = part_render_id(node->rid(), part.key);
 				// clang-format off
@@ -279,12 +272,15 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 					.id = id,
 					.volume = part.volume.get(),
 					.palette = parts_palette,
-					.model = *owner_transform * physics::Simulator::renderPoseDelta(part) * pose * part.localTransform(),
+					.model = model,
+#if defined(TOAST_DEV_TOOLS)
 					.debug_name = node->name(),
+#endif
 					.data_only = hidden,
 					.node = node,
 					.outline_id = node->rid(),
-					.piece_outlined = std::ranges::any_of(part.outline_rids, [this](uint64_t rid) { return isOutlined(rid); })
+					.piece_outlined = std::ranges::any_of(part.outline_rids, [this](uint64_t rid) { return isOutlined(rid); }),
+					.highlight = node->highlightColor()
 				});
 				key.push_back({
 					.node_rid = id,
@@ -312,10 +308,14 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			.id = node->rid(),
 			.volume = volume,
 			.palette = palette,
-			.model = *owner_transform * physics::Simulator::renderPoseDelta(*node) * node->getWorldTransform() * node->volumeLocalTransform(),
+			.model = hidden ? glm::mat4(1.0f)
+			                : *owner_transform * physics::Simulator::renderPoseDelta(*node) * node->getWorldTransform() * node->volumeLocalTransform(),
+#if defined(TOAST_DEV_TOOLS)
 			.debug_name = node->name(),
+#endif
 			.data_only = hidden,
-			.node = node
+			.node = node,
+			.highlight = node->highlightColor()
 		});
 		key.push_back({
 			.node_rid = node->rid(),
@@ -329,6 +329,8 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 
 	// Fragments of one blast share an origin and part entries repeat their node so each origin is checked once per node
 	std::vector<std::pair<physics::BodyID, bool>> origin_owned;
+	// Fragments are appended after the node entries and never own a body, so only these are walked
+	const size_t node_entries = gathered.size();
 	const auto owned_by_gathered = [&](physics::BodyID origin) {
 		if (const auto known = std::ranges::find(origin_owned, origin, &std::pair<physics::BodyID, bool>::first);
 		    known != origin_owned.end()) {
@@ -336,7 +338,8 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		}
 		bool owned = false;
 		const toast::VoxelNode* checked = nullptr;
-		for (const Gathered& g : gathered) {
+		for (size_t i = 0; i < node_entries; ++i) {
+			const Gathered& g = gathered[i];
 			if (g.node == nullptr || g.data_only || g.node == checked) {
 				continue;
 			}
@@ -364,14 +367,16 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		const uint64_t id = voxelFragmentRenderId(record.shape);
 
 		const glm::mat4 drawn_transform = physics::Simulator::renderPoseDelta(record.body) * record.transform;
-		gathered.push_back(
-		    {.id = id,
-				 .volume = record.volume,
-				 .palette = palette,
-				 .model = drawn_transform,
-				 .debug_name = "Voxel fragment ",
-				 .fragment_slot = record.shape.slot}
-		);
+		gathered.push_back({
+		  .id = id,
+		  .volume = record.volume,
+		  .palette = palette,
+		  .model = drawn_transform,
+#if defined(TOAST_DEV_TOOLS)
+		  .debug_name = "Voxel fragment ",
+		  .fragment_slot = record.shape.slot,
+#endif
+		});
 		key.push_back(
 		    {.node_rid = id,
 				 .revision = record.revision,
@@ -381,10 +386,15 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		);
 	}
 
+#if defined(TOAST_DEV_TOOLS)
 	const bool keep_mirror = voxel_debug::isView(m_render_mode);
+#else
+	constexpr bool keep_mirror = false;
+#endif
 
 	// A pack still uploading is left alone rather than replaced every frame
 	if (m_voxel_storage_pending == nullptr && (key != m_voxel_scene_key || keep_mirror != m_voxel_mirror_kept)) {
+		ZoneScopedN("Voxel proxies: repack");
 		std::vector<TrackedVolume> tracked;
 		tracked.reserve(gathered.size());
 		for (const Gathered& entry : gathered) {
@@ -415,7 +425,9 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			std::vector<voxel::gpu::SceneVolume> scene_volumes;
 			std::vector<uint64_t> node_rids;
 			std::vector<glm::uvec3> brick_dims;
+#if defined(TOAST_DEV_TOOLS)
 			VoxelStorageDebugInfo debug;
+#endif
 			scene_volumes.reserve(gathered.size());
 			node_rids.reserve(gathered.size());
 			brick_dims.reserve(gathered.size());
@@ -424,6 +436,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				node_rids.push_back(entry.id);
 				brick_dims.push_back(entry.volume->brickDims());
 			}
+#if defined(TOAST_DEV_TOOLS)
 			// Only the voxel debug view reads names, and it always takes the full pack
 			if (keep_mirror) {
 				debug.node_names.reserve(gathered.size());
@@ -441,6 +454,7 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			const auto elapsed_ms = [&pack_start] {
 				return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - pack_start).count();
 			};
+#endif
 
 			// Carves spawns and despawns patch the shared buffers in place and only running out of spare room uploads
 			// everything again
@@ -454,9 +468,12 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			}
 
 			if (patch_sequence.has_value()) {
+#if defined(TOAST_DEV_TOOLS)
 				debug.pack_ms = elapsed_ms();
+#endif
 				voxel_lock.unlock();
 
+#if defined(TOAST_DEV_TOOLS)
 				const voxel::gpu::ScenePatch& patch = patched->patch;
 				const VoxelStorageDebugInfo& previous = m_voxel_storage->debugInfo();
 				debug.sequence = ++m_voxel_upload_sequence;
@@ -479,12 +496,15 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 					    return sum + delta.bricks.size();
 				    })
 				);
+#endif
 
 				auto storage = std::make_shared<VoxelGpuStorage>(
 				    std::move(patched->record_rids), std::move(patched->record_dims), *m_voxel_storage, *patch_sequence
 				);
 				storage->setBrickLists(packedBrickLists(m_voxel_patcher.scene(), *storage, m_voxel_storage.get(), deltas));
+#if defined(TOAST_DEV_TOOLS)
 				storage->setDebugInfo(std::move(debug));
+#endif
 				storage->setChangeHistory(m_voxel_change_tracker.packed(storage->generation()));
 				m_voxel_storage = std::move(storage);
 				m_voxel_change_tracker.published();
@@ -503,14 +523,23 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 
 					TOAST_INFO("Render", "Voxel scene uploads every brick again: {}", reason);
 				}
-				auto packed = std::make_shared<VoxelPackedScene>(VoxelPackedScene {
-				  .pool = voxel::gpu::packPool(voxel::runtimeBrickPool()), .scene = voxel::gpu::packScene(scene_volumes)
-				});
+				const voxel::BrickPool& brick_pool = voxel::runtimeBrickPool();
+				auto packed = std::make_shared<VoxelPackedScene>(VoxelPackedScene {.scene = voxel::gpu::packScene(scene_volumes)});
+				// Under the voxel lock so the bricks packed into staging match the scene packed above
+				VoxelSceneStaging staging = stageVoxelScene(*m_core, brick_pool, packed->scene);
+				const uint32_t packed_slots = staging.slots;
+				if (keep_mirror) {
+					// Only the debug mirror needs a CPU copy of every brick
+					packed->pool = voxel::gpu::packPool(brick_pool);
+				}
+#if defined(TOAST_DEV_TOOLS)
 				debug.pack_ms = elapsed_ms();
+#endif
 				voxel_lock.unlock();
 
+#if defined(TOAST_DEV_TOOLS)
 				debug.sequence = ++m_voxel_upload_sequence;
-				debug.packed_slots = static_cast<uint32_t>(packed->pool.materials.size() / voxel::gpu::k_material_words_per_brick);
+				debug.packed_slots = packed_slots;
 				debug.packed_palettes = static_cast<uint32_t>(packed->scene.palettes.size() / voxel::gpu::k_palette_words);
 				debug.bricks.reserve(packed->scene.records.size());
 				for (const voxel::gpu::VolumeRecord& record : packed->scene.records) {
@@ -529,14 +558,17 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 				if (keep_mirror) {
 					debug.mirror = packed;
 				}
+#endif
 
-				m_voxel_patcher.adopt(packed->scene, debug.packed_slots, node_rids);
+				m_voxel_patcher.adopt(packed->scene, packed_slots, node_rids);
 
 				auto storage = std::make_shared<VoxelGpuStorage>(std::move(node_rids), std::move(brick_dims));
 				storage->setBrickLists(packedBrickLists(packed->scene, *storage, nullptr, {}));
+#if defined(TOAST_DEV_TOOLS)
 				storage->setDebugInfo(std::move(debug));
+#endif
 				storage->setChangeHistory(m_voxel_change_tracker.packed(storage->generation()));
-				queueResourceUpload(std::make_unique<VoxelSceneUpload>(storage, std::move(packed)));
+				queueResourceUpload(std::make_unique<VoxelSceneUpload>(storage, std::move(staging)));
 				m_voxel_storage_pending = std::move(storage);
 			}
 		}
@@ -558,10 +590,19 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 
 	// Existing keys are rewritten in place so a steady scene allocates nothing here
 	const uint64_t proxy_frame = ++m_voxel_proxy_frame;
-	frame.voxel_instances.reserve(gathered.size());
 	const uint64_t storage_generation = m_voxel_storage->generation();
-	m_voxel_collision_volumes.clear();
 	bool collision_changed = m_voxel_collision_storage != m_voxel_storage.get();
+
+	// Serial: map lookups, record refresh and motion bookkeeping; the per volume math and writes split over workers below
+	struct Emit {
+		const Gathered* entry;
+		VoxelProxyMath* math;
+		bool changed;
+	};
+
+	std::vector<Emit> work;
+	work.reserve(gathered.size());
+	bool duplicate = false;
 
 	for (const Gathered& entry : gathered) {
 		const uint64_t node_rid = entry.id;
@@ -609,19 +650,15 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 			math.record = *record;
 			math.storage_generation = storage_generation;
 		}
-		const glm::uvec3 dims = math.dims;
-		const uint32_t record = math.record;
 		const glm::mat4& model = entry.model;
-		if (geometry_changed || math.model != model) {
+		// Two entries with one id would share the math, which only a single chunk handles in order
+		duplicate = duplicate || (!inserted && math.frame == proxy_frame);
+		const bool changed = geometry_changed || math.model != model;
+		if (changed) {
 			math.model = model;
-			math.inverse = glm::inverse(model);
-			math.sphere = voxel::worldBoundingSphere(model, dims);
-			math.mirrored = glm::determinant(model) < 0.0f;
-			math.collision = collisionVolume(model, math.inverse, math.sphere, dims, record);
 			collision_changed = true;
 		}
 		math.frame = proxy_frame;
-		m_voxel_collision_volumes.push_back(math.collision);
 
 		// The model drawn in a frame that was committed since becomes the previous one, a probe capture commits nothing
 		if (inserted) {
@@ -632,23 +669,57 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 		}
 		math.drawn_model = model;
 		math.drawn_epoch = m_voxel_motion_epoch;
-		const bool has_previous = math.has_previous;
+		work.push_back({.entry = &entry, .math = &math, .changed = changed});
+	}
 
-		frame.voxel_instances.push_back(
-		    VoxelVolumeProxy {
-		      .model = model,
-		      .inverse_model = math.inverse,
-		      .previous_model = has_previous ? math.previous_model : model,
-		      .node_rid = node_rid,
-		      .brick_dims = dims,
-		      .record_index = record,
-		      .bounds_center = glm::vec3(math.sphere),
-		      .bounds_radius = math.sphere.w,
-		      .has_previous = has_previous,
-		      .mirrored = math.mirrored,
-		      .outlined = entry.piece_outlined || isOutlined(entry.outline_id != 0 ? entry.outline_id : node_rid),
-		    }
-		);
+	// Each item owns its math (unordered_map references stay valid) and its output slots, so chunks never share writes
+	const size_t base = frame.voxel_instances.size();
+	frame.voxel_instances.resize(base + work.size());
+	m_voxel_collision_volumes.resize(work.size());
+	const auto emit = [&](size_t begin, size_t end) {
+		for (size_t i = begin; i < end; ++i) {
+			const Emit& item = work[i];
+			const Gathered& entry = *item.entry;
+			VoxelProxyMath& math = *item.math;
+			const glm::mat4& model = entry.model;
+			if (item.changed) {
+				// Voxel models are affine (TRS products and pose deltas)
+				math.inverse = glm::affineInverse(model);
+				math.sphere = voxel::worldBoundingSphere(model, math.dims);
+				math.mirrored = glm::determinant(glm::mat3(model)) < 0.0f;
+				math.collision = collisionVolume(model, math.inverse, math.sphere, math.dims, math.record);
+			}
+			m_voxel_collision_volumes[i] = math.collision;
+			frame.voxel_instances[base + i] = VoxelVolumeProxy {
+			  .model = model,
+			  .inverse_model = math.inverse,
+			  .previous_model = math.has_previous ? math.previous_model : model,
+			  .highlight = entry.highlight,
+			  .node_rid = entry.id,
+			  .brick_dims = math.dims,
+			  .record_index = math.record,
+			  .bounds_center = glm::vec3(math.sphere),
+			  .bounds_radius = math.sphere.w,
+			  .has_previous = math.has_previous,
+			  .mirrored = math.mirrored,
+			  .outlined = entry.piece_outlined || isOutlined(entry.outline_id != 0 ? entry.outline_id : entry.id),
+			};
+		}
+	};
+	{
+		ZoneScopedN("Voxel proxies: emit");
+		// A chunk small enough that a few thousand debris fragments spread over the workers
+		constexpr size_t k_emit_chunk = 512;
+		std::array<PrepareJob, 7> jobs;
+		const size_t count = work.size();
+		const size_t chunks = duplicate ? 1 : std::clamp<size_t>(count / k_emit_chunk, 1, jobs.size() + 1);
+		for (size_t chunk = 1; chunk < chunks; ++chunk) {
+			jobs[chunk - 1].start([&emit, chunk, chunks, count] { emit(chunk * count / chunks, (chunk + 1) * count / chunks); });
+		}
+		emit(0, count / chunks);
+		for (PrepareJob& job : jobs) {
+			job.join();
+		}
 	}
 
 	// Only sweeps when something left since a full walk costs as much as the frame saved
@@ -666,7 +737,8 @@ void VulkanRenderer::buildVoxelProxies(RenderFrame& frame) {
 
 	auto collision = std::make_shared<VoxelCollisionWorld>();
 	collision->storage = m_voxel_storage;
-	collision->volumes = m_voxel_collision_volumes;
+	collision->volumes = std::move(m_voxel_collision_volumes);
+	m_voxel_collision_volumes.reserve(drawn);
 	std::scoped_lock lock(m_voxel_collision_mutex);
 	m_voxel_collision_world = std::move(collision);
 }

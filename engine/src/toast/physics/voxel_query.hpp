@@ -19,6 +19,7 @@
 #include <toast/voxel/surface.hpp>
 #include <toast/voxel/voxel_volume.hpp>
 #include <type_traits>
+#include <utility>
 
 namespace physics {
 
@@ -58,8 +59,37 @@ auto invokeVoxelCallback(Callback& callback, const VoxelCandidate& candidate) ->
 
 }
 
-template<typename Callback>
-void queryVoxelSurface(const VoxelQueryContext& context, const AABB& aabb, Callback&& callback) {
+[[nodiscard]]
+inline auto anySurfaceInAABB(const VoxelQueryContext& context, const AABB& aabb) -> bool {
+	glm::ivec3 first = glm::ivec3(glm::floor(aabb.min / voxel::k_voxel_size));
+	glm::ivec3 last = glm::ivec3(glm::ceil(aabb.max / voxel::k_voxel_size)) - 1;
+	const glm::ivec3 voxel_dims = glm::ivec3(context.volume.voxelDims());
+	if (glm::any(glm::lessThan(last, glm::ivec3(0))) || glm::any(glm::greaterThanEqual(first, voxel_dims))) {
+		return false;
+	}
+	first = glm::clamp(first, glm::ivec3(0), voxel_dims - 1);
+	last = glm::clamp(last, glm::ivec3(0), voxel_dims - 1);
+	if (first.x > last.x || first.y > last.y || first.z > last.z) {
+		return false;
+	}
+
+	const glm::ivec3 first_brick = first >> 3;
+	const glm::ivec3 last_brick = last >> 3;
+	for (int32_t z = first_brick.z; z <= last_brick.z; ++z) {
+		for (int32_t y = first_brick.y; y <= last_brick.y; ++y) {
+			for (int32_t x = first_brick.x; x <= last_brick.x; ++x) {
+				const glm::ivec3 brick {x, y, z};
+				if (context.volume.entryAt(brick).tag() != voxel::BrickTag::empty && not context.surface.brickSurface(brick).empty()) {
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+template<typename Callback, typename BrickFilter>
+void queryVoxelSurface(const VoxelQueryContext& context, const AABB& aabb, Callback&& callback, BrickFilter&& brick_filter) {
 	// floor and ceil before clamping or a negative corner loses the info needed to reject it
 	glm::ivec3 first = glm::ivec3(glm::floor(aabb.min / voxel::k_voxel_size));
 	glm::ivec3 last = glm::ivec3(glm::ceil(aabb.max / voxel::k_voxel_size)) - 1;
@@ -89,6 +119,9 @@ void queryVoxelSurface(const VoxelQueryContext& context, const AABB& aabb, Callb
 
 		const std::span<const voxel::SurfaceVoxel> surface = context.surface.brickSurface(brick);
 		if (surface.empty()) {
+			return;
+		}
+		if (not brick_filter(brick)) {
 			return;
 		}
 
@@ -198,6 +231,11 @@ void queryVoxelSurface(const VoxelQueryContext& context, const AABB& aabb, Callb
 			}
 		}
 	}
+}
+
+template<typename Callback>
+void queryVoxelSurface(const VoxelQueryContext& context, const AABB& aabb, Callback&& callback) {
+	queryVoxelSurface(context, aabb, std::forward<Callback>(callback), [](glm::ivec3) { return true; });
 }
 
 struct VoxelRayEntry {

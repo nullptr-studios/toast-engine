@@ -118,6 +118,9 @@ class [[ToastNode, Icon("BoxMesh")]] TOAST_API VoxelNode : public Voxel {
 	friend class physics::Simulator;
 
 public:
+	static void refreshQueuedVolumes();
+	static void deliverQueuedEvents();
+
 	/** Makes an empty shape */
 	VoxelNode() = default;
 
@@ -436,6 +439,12 @@ public:
 
 	void addForce(glm::vec3 force, glm::vec3 offset = {0.0, 0.0, 0.0});
 
+	/** @returns the flat highlight color, alpha 0 when not highlighted */
+	[[nodiscard]]
+	auto highlightColor() const noexcept -> glm::vec4 {
+		return highlighted ? highlight_color : glm::vec4(0.0f);
+	}
+
 protected:
 	/**
 	 * Runs right before editShape on every rebuild, subclasses build their shape here
@@ -451,7 +460,10 @@ protected:
 	}
 
 	/** Rebuilds the shape the next time it refreshes */
-	void requestRebuild() noexcept { m_rebuild_requested = true; }
+	void requestRebuild() noexcept {
+		m_rebuild_requested = true;
+		queueVolumeRefresh();
+	}
 
 	/**
 	 * True when the subclass builds its shape on other threads and applies it itself
@@ -473,8 +485,9 @@ protected:
 	void onEnable();
 	void onDisable();
 	void editorTick();
-	void earlyTick();
-	void postPhysics();
+	void deliverPendingEvents();
+	void queueVolumeRefresh();
+	void queueEvents();
 	void onReflectedFieldChanged(std::string_view field_name) override;
 	void onScriptsReloaded() override;
 	void updateInspectorMessages() override;
@@ -571,8 +584,8 @@ protected:
 		return m_shape;
 	}
 
-	void handleContactBegin(const physics::BroadPhasePair& pair);
-	void handleContactEnd(const physics::BroadPhasePair& pair);
+	void handleContactBegin(physics::BodyID other_body, const toast::Box<toast::Node>& other_node);
+	void handleContactEnd(physics::BodyID other_body);
 
 	void applyPhysicsTransform(const glm::vec3& position, const glm::quat& rotation);
 	void publishPhysicsState(bool is_awake, const glm::vec3& current_linear_velocity, const glm::vec3& current_angular_velocity);
@@ -669,6 +682,13 @@ protected:
 	[[Reflect, Name("Fill Shape"), Group("AABB")]]
 	bool aabb_fill = false;
 
+	/** Draws the voxels in a flat color on top of everything, walls included */
+	[[Reflect, Group("Highlight")]]
+	bool highlighted = false;
+
+	[[Reflect, Color, Group("Highlight")]]
+	glm::vec4 highlight_color = glm::vec4(1.0f, 0.2f, 0.2f, 0.6f);
+
 	std::unique_ptr<voxel::Volume> m_volume;
 	std::vector<std::unique_ptr<voxel::Volume>> m_retired_volumes;
 	std::vector<VoxelPart> m_parts;
@@ -682,6 +702,9 @@ protected:
 	std::vector<std::optional<voxel::Region>> m_regions;
 
 	bool m_volume_stale = false;
+	bool m_volume_queued = false;
+	bool m_events_queued = false;
+	bool m_live = false;
 	bool m_rebuild_requested = false;
 	bool m_edit_shape_pending = false;
 	bool m_split_pending = false;

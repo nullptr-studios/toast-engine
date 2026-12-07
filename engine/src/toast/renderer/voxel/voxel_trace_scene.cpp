@@ -74,14 +74,17 @@ VoxelTraceScene::VoxelTraceScene(const VulkanCore& core, uint32_t frames_in_flig
 	}
 }
 
-void VoxelTraceScene::update(uint32_t frame_index, std::span<const Volume> volumes, glm::vec3 camera_position, float cell_size) {
+void VoxelTraceScene::update(uint32_t frame_index, std::vector<Volume>& volumes, glm::vec3 camera_position, float cell_size) {
 	ZoneScoped;
 	if (frame_index >= m_frames.size()) {
 		return;
 	}
 	FrameResources& frame = m_frames[frame_index];
 
-	m_volumes.assign(volumes.begin(), volumes.begin() + std::min<size_t>(volumes.size(), k_max_volumes));
+	m_volumes.swap(volumes);
+	if (m_volumes.size() > k_max_volumes) {
+		m_volumes.resize(k_max_volumes);
+	}
 
 	auto* instances = mapped<VoxelInstanceGpu>(frame.volumes);
 	auto* bounds = mapped<glm::vec4>(frame.bounds);
@@ -261,13 +264,10 @@ void VoxelTraceScene::createUnitBox() {
 	m_box_address = device.getAccelerationStructureAddressKHR(address_info);
 }
 
-auto VoxelTraceScene::addRayQueryInstances(
-    vk::CommandBuffer cmd, uint32_t frame_index, RayTracingScene& scene, const VoxelBlasCache* bricks,
-    const VoxelGpuStorage* storage
-) -> bool {
+void VoxelTraceScene::recordRayQueryInstances(vk::CommandBuffer cmd, RayTracingScene& scene) {
 	ZoneScoped;
 	if (m_box_address == 0) {
-		return false;
+		return;
 	}
 
 	if (!m_box_built) {
@@ -299,6 +299,19 @@ auto VoxelTraceScene::addRayQueryInstances(
 		m_box_built = true;
 	}
 
+	for (const RayTracingScene::Instance& instance : m_query_instances) {
+		scene.addInstance(instance);
+	}
+}
+
+auto VoxelTraceScene::prepareRayQueryInstances(uint32_t frame_index, const VoxelBlasCache* bricks, const VoxelGpuStorage* storage)
+    -> bool {
+	ZoneScoped;
+	m_query_instances.clear();
+	if (m_box_address == 0) {
+		return false;
+	}
+
 	auto* bases = frame_index < m_frames.size() ? mapped<glm::uvec4>(m_frames[frame_index].brick_bases) : nullptr;
 	for (size_t i = 0; i < m_volumes.size(); ++i) {
 		const Volume& volume = m_volumes[i];
@@ -307,7 +320,7 @@ auto VoxelTraceScene::addRayQueryInstances(
 		                                          : nullptr;
 		if (found != nullptr) {
 			const auto index = static_cast<uint32_t>(i) | VoxelBlasCache::k_instance_bricks;
-			scene.addInstance(
+			m_query_instances.push_back(
 			    RayTracingScene::Instance {
 			      .transform = volume.instance.voxel_to_world,
 			      .blas_address = found->opaque,
@@ -316,7 +329,7 @@ auto VoxelTraceScene::addRayQueryInstances(
 			    }
 			);
 			if (found->glass != 0) {
-				scene.addInstance(
+				m_query_instances.push_back(
 				    RayTracingScene::Instance {
 				      .transform = volume.instance.voxel_to_world,
 				      .blas_address = found->glass,
@@ -328,7 +341,7 @@ auto VoxelTraceScene::addRayQueryInstances(
 			bases[i] = glm::uvec4(found->opaque_base, found->glass_base, volume.instance.record_index, 0u);
 			continue;
 		}
-		scene.addInstance(
+		m_query_instances.push_back(
 		    RayTracingScene::Instance {
 		      .transform = volume.instance.voxel_to_world * glm::scale(glm::mat4(1.0f), glm::vec3(volume.voxel_dims)),
 		      .blas_address = m_box_address,

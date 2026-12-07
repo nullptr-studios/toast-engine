@@ -444,4 +444,25 @@ void VideoTextures::shutdown() {
 	r.cache_used = 0;
 }
 
+#if defined(TOAST_DEV_TOOLS)
+auto VideoTextures::cacheStats() -> CacheStats {
+	auto& r = registry();
+	std::lock_guard lock(r.mutex);
+	CacheStats stats {.budget_bytes = cacheBudgetBytes(), .reserved_bytes = r.cache_used};
+	for (const auto& entry : r.videos | std::views::values) {
+		if (entry.gpu == nullptr) {
+			continue;
+		}
+		const DecodeState& d = *entry.decode;
+		if (d.streaming()) {
+			++stats.streaming_videos;
+			stats.streaming_bytes += d.frame_bytes * (d.slots.size() + k_ring);
+		} else {
+			stats.decoded_bytes += d.frame_bytes * d.filled.load(std::memory_order_acquire);
+		}
+	}
+	return stats;
+}
+#endif
+
 }

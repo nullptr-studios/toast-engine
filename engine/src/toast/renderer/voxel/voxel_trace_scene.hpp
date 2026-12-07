@@ -5,6 +5,7 @@
 #pragma once
 
 #include "toast/renderer/core/vulkan_common.hpp"
+#include "toast/renderer/raytracing/ray_tracing_scene.hpp"
 #include "toast/renderer/voxel/voxel_gpu_storage.hpp"
 
 #include <cstdint>
@@ -16,7 +17,6 @@
 
 namespace renderer {
 class VulkanCore;
-class RayTracingScene;
 class VoxelBlasCache;
 
 /// Volume order shared by scene_trace.slang and the ray query instances
@@ -46,13 +46,16 @@ public:
 	VoxelTraceScene(const VulkanCore& core, uint32_t frames_in_flight);
 
 	/// Render thread before the acceleration structure builds and every pass that marches voxels
-	void update(uint32_t frame_index, std::span<const Volume> volumes, glm::vec3 camera_position, float cell_size);
+	/// @note Swaps volumes in, so the caller gets the previous list back as scratch
+	void update(uint32_t frame_index, std::vector<Volume>& volumes, glm::vec3 camera_position, float cell_size);
 
+	/// Trace job after update(): builds the TLAS instances of the volumes and writes the brick bases, no command buffer
+	/// @param bricks Prepared for this frame, its lookups already point at the BLASes it will record
 	/// @return false while the unit box is not usable yet
-	auto addRayQueryInstances(
-	    vk::CommandBuffer cmd, uint32_t frame_index, RayTracingScene& scene, const VoxelBlasCache* bricks,
-	    const VoxelGpuStorage* storage
-	) -> bool;
+	auto prepareRayQueryInstances(uint32_t frame_index, const VoxelBlasCache* bricks, const VoxelGpuStorage* storage) -> bool;
+
+	/// Render thread: builds the unit box once and adds what prepareRayQueryInstances() built to @p scene
+	void recordRayQueryInstances(vk::CommandBuffer cmd, RayTracingScene& scene);
 
 	[[nodiscard]]
 	auto volumeBuffer(uint32_t frame_index) const -> vk::Buffer {
@@ -73,6 +76,12 @@ public:
 	[[nodiscard]]
 	auto brickBaseBuffer(uint32_t frame_index) const -> vk::Buffer {
 		return *m_frames[frame_index].brick_bases;
+	}
+
+	/// What the last update kept, in TLAS custom index order
+	[[nodiscard]]
+	auto volumes() const noexcept -> std::span<const Volume> {
+		return m_volumes;
 	}
 
 	[[nodiscard]]
@@ -96,6 +105,7 @@ private:
 	const VulkanCore* m_core = nullptr;
 	std::vector<FrameResources> m_frames;
 	std::vector<Volume> m_volumes;
+	std::vector<RayTracingScene::Instance> m_query_instances;
 	std::vector<uint32_t> m_cell_counts;
 	std::vector<uint32_t> m_cell_cursor;
 	/// writeGrid scratch kept for its capacity

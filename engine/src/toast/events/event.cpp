@@ -14,7 +14,7 @@ namespace event {
 std::unordered_map<std::type_index, EventSystem::EventInfo> EventSystem::event_data;
 TOAST_SHARED_LOCKABLE(std::shared_mutex, EventSystem::registration_mutex, "Event registration");
 TOAST_LOCKABLE(std::mutex, EventSystem::pool_mutex, "Event pool");
-std::unordered_map<std::type_index, std::function<void(std::any)>> EventSystem::unsubscribe_map;
+std::unordered_map<std::type_index, void (*)(const std::any&)> EventSystem::unsubscribe_map;
 std::vector<std::unique_ptr<void, void (*)(void*)>> EventSystem::deletion_queue;
 TOAST_LOCKABLE(std::mutex, EventSystem::deletion_mutex, "Event deletion");
 
@@ -42,7 +42,7 @@ auto allocate(std::size_t size, std::size_t align) noexcept -> void* {
 }
 
 void EventSystem::unsubscribeAny(std::type_index type, const std::any& iterator) {
-	std::function<void(std::any)> unsubscribe;
+	void (*unsubscribe)(const std::any&) = nullptr;
 	{
 		std::shared_lock lock(registration_mutex);
 		const auto found = unsubscribe_map.find(type);

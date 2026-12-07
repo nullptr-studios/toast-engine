@@ -35,7 +35,7 @@ public:
 	}
 
 	[[nodiscard]]
-	auto rmlDocument() -> Rml::ElementDocument* {
+	auto rmlDocument() const -> Rml::ElementDocument* {
 		return m_document;
 	}
 
@@ -59,6 +59,12 @@ public:
 
 	void reloadDocument();
 	void syncContextDimensions();
+
+	/// Bind values that outlive document reloads; scripts write here before the document has loaded
+	[[nodiscard]]
+	auto bindStore() const -> ui::UIBindStore& {
+		return *m_bind_store;
+	}
 
 private:
 	void onReflectedFieldChanged(std::string_view field_name) override;

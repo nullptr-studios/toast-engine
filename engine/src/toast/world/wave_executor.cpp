@@ -3,6 +3,7 @@
 #if defined(_M_X64) || defined(__x86_64__)
 #include <immintrin.h>
 #endif
+#include <algorithm>
 #include <thread>
 #include <toast/scripting/lua_state.hpp>
 #include <toast/world/world_params.hpp>
@@ -62,6 +63,14 @@ void finishItem(Run& run) noexcept {
 		run.remaining.notify_all();
 	}
 }
+
+void finishItems(Run& run, size_t count) noexcept {
+	if (run.remaining.fetch_sub(count) == count) {
+		run.remaining.notify_all();
+	}
+}
+
+constexpr size_t k_max_plain_batch = 32;
 }
 
 void runJobs(const std::vector<WaveJob>& jobs, size_t item_count, ItemRunner run_item, const ExecuteOptions& options) {
@@ -77,7 +86,11 @@ void runJobs(const std::vector<WaveJob>& jobs, size_t item_count, ItemRunner run
 	}
 	const auto run = std::make_shared<Run>(scripted, item_count);
 
-	auto work = [run, &jobs, run_item, scripted, non_blocking = options.non_blocking, label = options.label] {
+	const size_t plain_jobs = jobs.size() - scripted;
+	const size_t plain_batch =
+	    std::clamp<size_t>(plain_jobs / (std::max<size_t>(ThreadPool::workerCount(), 1) * 8), 1, k_max_plain_batch);
+
+	auto work = [run, &jobs, run_item, scripted, plain_batch, non_blocking = options.non_blocking, label = options.label] {
 		Run& state = *run;
 		const Inside inside(state);
 		state.entered.fetch_add(1, std::memory_order_relaxed);
@@ -118,10 +131,13 @@ void runJobs(const std::vector<WaveJob>& jobs, size_t item_count, ItemRunner run
 				claim.held.store(0, std::memory_order_release);
 			}
 			if (!worked) {
-				const size_t index = state.next_plain.fetch_add(1, std::memory_order_relaxed);
+				const size_t index = state.next_plain.fetch_add(plain_batch, std::memory_order_relaxed);
 				if (index < jobs.size()) {
-					run_item(jobs[index].items.front());
-					finishItem(state);
+					const size_t end = std::min(index + plain_batch, jobs.size());
+					for (size_t plain = index; plain < end; ++plain) {
+						run_item(jobs[plain].items.front());
+					}
+					finishItems(state, end - index);
 					worked = true;
 				}
 			}

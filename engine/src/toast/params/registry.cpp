@@ -55,6 +55,16 @@ void Registry::requestSave() {
 	m_save_requested = true;
 }
 
+void Registry::setSaveGroupHandler(std::function<void(const std::string&)> handler) {
+	const std::lock_guard lock(m_mutex);
+	m_save_group_handler = std::move(handler);
+}
+
+void Registry::requestSaveGroup(std::string name) {
+	const std::lock_guard lock(m_mutex);
+	m_save_groups.push_back(std::move(name));
+}
+
 void Registry::setLayerPath(Layer layer, std::string path) {
 	const std::lock_guard lock(m_mutex);
 	m_layer_paths[static_cast<size_t>(layer)] = std::move(path);
@@ -128,6 +138,20 @@ auto Registry::applyPending() -> size_t {
 		}
 		if (handler) {
 			handler();
+		}
+	}
+	{
+		std::vector<std::string> groups;
+		std::function<void(const std::string&)> handler;
+		{
+			const std::lock_guard lock(m_mutex);
+			groups.swap(m_save_groups);
+			handler = m_save_group_handler;
+		}
+		if (handler) {
+			for (const auto& name : groups) {
+				handler(name);
+			}
 		}
 	}
 	++m_passes_finished;

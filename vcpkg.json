@@ -47,6 +47,20 @@
     },
     {
       "name": "vulkan-loader",
+      "features": [
+        {
+          "name": "wayland",
+          "platform": "linux"
+        },
+        {
+          "name": "xcb",
+          "platform": "linux"
+        },
+        {
+          "name": "xlib",
+          "platform": "linux"
+        }
+      ],
       "version>=": "1.4.341.0"
     },
     {

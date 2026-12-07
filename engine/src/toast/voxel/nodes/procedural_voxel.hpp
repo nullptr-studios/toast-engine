@@ -19,6 +19,7 @@
 #include "voxel_volume.hpp"
 
 #include <cstdint>
+#include <functional>
 #include <future>
 #include <memory>
 #include <optional>
@@ -271,6 +272,24 @@ TOAST_API auto pieceBounds(VoxelPiece& piece) -> voxel::EditBounds;
  * @note A VoxelMesh cannot resize so it keeps its size with its corner at min
  */
 TOAST_API void placePiece(VoxelPiece& piece, const voxel::LatticeOrientation& orientation, glm::ivec3 min, glm::ivec3 max);
+
+// Baking
+
+struct BakeTarget {
+	std::function<Box<Node>(Box<Node> into, std::string_view name)> add_group;
+	std::function<void(Box<Node> into, const glm::mat4& into_to_shape, std::string_view name, uint64_t key)> add_model;
+	/// Puts node under into, or a copy of it, and returns the one that is there now
+	std::function<Box<Node>(Box<Node> node, Box<Node> into)> move;
+};
+
+/**
+ * Rebuilds the tree of a shape out of what it bakes to, groups stay groups and every fill piece becomes a model
+ * @note Nodes that are not voxel pieces are moved over as they are and keep their place
+ */
+TOAST_API void mirrorBaked(
+    Node& source, const Box<Node>& into, const BakeTarget& target, const glm::mat4& source_to_shape = glm::mat4(1.0f),
+    const glm::mat4& into_to_shape = glm::mat4(1.0f), bool merged = false
+);
 
 /** A clip plane from piece voxels to shape voxels */
 [[nodiscard]]

@@ -114,6 +114,10 @@ static const float kMissDistance = 60000.0;
 
 /// Covers the 4x4 stratum tile
 static const int kResolveReach = 2;
+/// Surface anchored cells are up to 1.4 texels wide so a rough lobe misses strata in 5x5
+static const int kRoughResolveReach = 3;
+/// Rougher surfaces take the wider resolve
+static const float kRoughResolve = 0.35;
 /// Lobe over pdf a single ray may reach so one unlikely neighbour cannot take the texel
 static const float kMaxRayWeight = 8.0;
 
@@ -267,8 +271,14 @@ bool screenRadiance(float3 position, float3 normal, float coneWidth, out float3 
 }
 
 
+/// Below this a lobe is too narrow for the resolve to average random light picks so hits take them steadily
+static const float kSteadyRoughness = 0.25;
+/// Lights a steady hit traces one shadow ray each, only the rest are picked at random
+static const uint kSteadyLights = 4u;
+
 /// rayTan is the cone half angle tangent each of the strata rays stands for
-float3 hitRadiance(SceneHit hit, float3 origin, float3 direction, float coneSlope, float rayTan, float2 pixel, inout uint random)
+float3 hitRadiance(SceneHit hit, float3 origin, float3 direction, float coneSlope, float rayTan, float roughness, float2 pixel,
+                   inout uint random)
 {
     const float3 position = origin + direction * hit.t;
     const float3 normal = sceneHitNormal(hit, direction);
@@ -288,10 +298,18 @@ float3 hitRadiance(SceneHit hit, float3 origin, float3 direction, float coneSlop
             irradiance += gIrradianceMap.SampleLevel(normal, 0.0).rgb;
         }
     }
-    const float3 local =
-        gParams.march.w > 0.5 ? traceLocalLight(position, normal, palette.albedo, coneSlope, random) : float3(0.0, 0.0, 0.0);
+    const bool steady = roughness < kSteadyRoughness;
+    float3 local = float3(0.0, 0.0, 0.0);
+    if (gParams.march.w > 0.5)
+    {
+        uint2 taken;
+        local = traceStrongestLights(position, normal, palette.albedo, coneSlope, steady ? kSteadyLights : 0u, taken);
+        local += traceLocalLight(position, normal, palette.albedo, coneSlope, taken, random);
+    }
+    // One shadow filter rotation for every pixel and frame
+    const float2 noisePixel = steady ? float2(-noiseWalk(), -noiseWalk()) : pixel;
     return palette.albedo * (palette.emissive + irradiance) + local +
-           traceSunLight(position, normal, palette.albedo, coneSlope, gParams.tracing.w, pixel);
+           traceSunLight(position, normal, palette.albedo, coneSlope, gParams.tracing.w, noisePixel);
 }
 
 /// Face plane distance since camera distance jumps every pixel on a grazing floor
@@ -337,17 +355,20 @@ struct LobeFrame
     int2 axes;
 };
 
+/// Voxel of the trace scene within @p reach of a visible point, meshes and debris have none
+SceneHit probeVisible(float3 position, float reach)
+{
+    const float3 V = normalize(gCamera.position - position);
+    return traceScene(position + V * reach, -V, 0.0, 2.0 * reach, 0.0);
+}
+
 /// Probes back along the view ray since the gbuffer has no volume id
 LobeFrame lobeFrameOf(TracedPixel surface)
 {
     LobeFrame frame;
     const float scale = 1.0 / kVoxelSize;
     frame.worldToVoxel = float4x4(scale, 0.0, 0.0, 0.0, 0.0, scale, 0.0, 0.0, 0.0, 0.0, scale, 0.0, 0.0, 0.0, 0.0, 1.0);
-    const float3 toCamera = gCamera.position - surface.position;
-    const float distance = length(toCamera);
-    const float3 V = toCamera / max(distance, 1e-4);
-    const float reach = 0.05 + 0.01 * distance;
-    const SceneHit hit = traceScene(surface.position + V * reach, -V, 0.0, 2.0 * reach, 0.0);
+    const SceneHit hit = probeVisible(surface.position, 0.05 + 0.01 * length(gCamera.position - surface.position));
     if (hit.hit)
     {
         frame.worldToVoxel = gTraceVolumes[hit.volume].worldToVoxel;
@@ -421,9 +442,16 @@ TracedPixel unpackSurface(uint4 packed, float3 face)
     return surface;
 }
 
-uint packedStratum(uint4 packed)
+/// Steps the stratum of a texel takes over its cell across frames
+static const uint kRayShifts = 8u;
+
+/// Neighbours hold different steps so the resolve window sees all of them every frame and the mean barely moves
+float2 raySample(uint4 packed, int2 texel)
 {
-    return packed.w >> 28;
+    const uint step = (uint(gCamera.noiseParams.z) + lobeStratumIndex(texel.yx)) % kRayShifts;
+    const uint reversed = ((step & 1u) << 2) | (step & 2u) | (step >> 2);
+    const float2 shift = (float2(float(step), float(reversed)) + 0.5) / float(kRayShifts) - 0.5;
+    return frac(lobeStratumSample(packed.w >> 28) + 0.25 * shift);
 }
 
 [shader("fragment")]
@@ -456,7 +484,7 @@ SpecularRay specularRay(TracedPixel surface, int2 texel)
     const uint4 packed = gSurface.Load(int3(texel, 0));
     float pdf;
     SpecularRay ray;
-    ray.direction = rayDirection(unpackSurface(packed, surface.face), lobeStratumSample(packedStratum(packed)), pdf);
+    ray.direction = rayDirection(unpackSurface(packed, surface.face), raySample(packed, texel), pdf);
     ray.coneSlope = 0.25 * surface.roughness * surface.roughness;
     ray.origin = surface.position + surface.face * (kOriginOffset * kVoxelSize);
     ray.rayTan = surface.roughness > kMirrorRoughness ? lobeTanHalf(surface.roughness) / sqrt(float(kLobeStrata)) : 0.0;
@@ -509,17 +537,18 @@ TraceOutput traceMain(VSOutput input)
     const float3 origin = ray.origin;
     const float rayTan = ray.rayTan;
 
-    // Screen first so a hit the depth buffer shows skips the voxel trace and the hit lighting
+    const SceneHit hit = traceScene(origin, L, 0.0, gParams.tracing.x, coneSlope);
+
+    // Only adds what the trace scene lacks since the march guesses thickness and its voxel hits ghost
     if (gParams.march.y > 0.5)
     {
         ScreenMarch march;
         march.viewProjection = gCamera.jitteredViewProjection;
         march.inverseViewProjection = gParams.inverseViewProjection;
-        march.reach = gParams.tracing.x;
+        march.reach = hit.t;
         march.thickness = gParams.march.z;
         march.maxSteps = uint(gParams.march.y);
         march.levels = int(gParams.march.x);
-        // Fixed per texel so the stable strata stay stable
         const float jitter = float(giHash(uint(texel.x) | (uint(texel.y) << 16)) & 0xffffu) / 65536.0;
         float2 hitUv;
         float fade;
@@ -530,16 +559,16 @@ TraceOutput traceMain(VSOutput input)
             gDepth.GetDimensions(width, height);
             const int2 hitPixel = clamp(int2(hitUv * float2(float(width), float(height))), int2(0, 0), int2(int(width), int(height)) - 1);
             const float3 hitPosition = worldAt(hitPixel, gDepth.Load(int3(hitPixel, 0)).r);
-            // A ray reaching the back of what the screen shows hit something hidden so the voxel trace decides
-            if (dot(gSceneNormal.Load(int3(hitPixel, 0)).xyz, L) < 0.0)
+            const float hitDistance = length(gCamera.position - hitPosition);
+            // A back face means the ray went behind what the screen shows
+            if (dot(gSceneNormal.Load(int3(hitPixel, 0)).xyz, L) < 0.0 && !probeVisible(hitPosition, 0.01 + 0.002 * hitDistance).hit)
             {
                 const float t = length(hitPosition - origin);
-                return traceResult(float4(screenColour(hitPixel, length(gCamera.position - hitPosition), 2.0 * rayTan * t), t));
+                return traceResult(float4(screenColour(hitPixel, hitDistance, 2.0 * rayTan * t), t));
             }
         }
     }
 
-    const SceneHit hit = traceScene(origin, L, 0.0, gParams.tracing.x, coneSlope);
     if (!hit.hit)
     {
         return traceResult(float4(ambientSpecularRadiance(surface.position, mirror, surface.roughness), kMissDistance));
@@ -572,7 +601,7 @@ float4 shadeMain(VSOutput input) : SV_Target0
         return float4(ambientSpecularRadiance(surface.position, mirror, surface.roughness), kMissDistance);
     }
     uint random = hitRandom(texel);
-    return float4(hitRadiance(hit, ray.origin, ray.direction, ray.coneSlope, ray.rayTan, float2(pixel), random), hit.t);
+    return float4(hitRadiance(hit, ray.origin, ray.direction, ray.coneSlope, ray.rayTan, surface.roughness, float2(pixel), random), hit.t);
 }
 
 float specularLuma(float3 colour)
@@ -618,11 +647,13 @@ float4 resolveMain(VSOutput input) : SV_Target0
     const float alpha = max(surface.roughness * surface.roughness, 1e-3);
     const float distance = length(gCamera.position - surface.position);
 
+    const bool wide = surface.roughness > kRoughResolve;
+    const int reach = wide ? kRoughResolveReach : kResolveReach;
     float3 sum = float3(0.0, 0.0, 0.0);
     float weightSum = 0.0;
-    for (int y = -kResolveReach; y <= kResolveReach; ++y)
+    for (int y = -reach; y <= reach; ++y)
     {
-        for (int x = -kResolveReach; x <= kResolveReach; ++x)
+        for (int x = -reach; x <= reach; ++x)
         {
             const int2 offset = int2(x, y);
             const int2 tap = texel + offset;
@@ -638,7 +669,8 @@ float4 resolveMain(VSOutput input) : SV_Target0
             const uint4 packed = gSurface.Load(int3(tap, 0));
             const TracedPixel neighbour = unpackSurface(packed, surface.face);
             // A neighbour on another surface traced a ray this texel could not have
-            const float geometry = lobeStratumWeight(offset) * planeWeight(surface, neighbour.position, distance) *
+            const float tent = wide ? (1.0 - 0.25 * abs(float(x))) * (1.0 - 0.25 * abs(float(y))) : lobeStratumWeight(offset);
+            const float geometry = tent * planeWeight(surface, neighbour.position, distance) *
                                    saturate(dot(neighbour.normal, N) * 4.0 - 3.0);
             if (geometry <= 1e-3)
             {
@@ -646,7 +678,7 @@ float4 resolveMain(VSOutput input) : SV_Target0
             }
 
             float pdf;
-            const float3 sampled = rayDirection(neighbour, lobeStratumSample(packedStratum(packed)), pdf);
+            const float3 sampled = rayDirection(neighbour, raySample(packed, tap), pdf);
             const float3 hitPoint = neighbour.position + neighbour.face * (kOriginOffset * kVoxelSize) + sampled * hit.a;
             const float3 L = hit.a >= kMissDistance ? sampled : normalize(hitPoint - surface.position);
             const float NdotL = dot(N, L);
@@ -670,8 +702,12 @@ float4 resolveMain(VSOutput input) : SV_Target0
 
 /// Sigmas of the neighbour box history may sit from the mean like voxel_denoise kSpecularClip
 static const float kHistoryClip = 1.25;
+/// The same for the roughest traced lobe, whose blur hides ghosting
+static const float kRoughHistoryClip = 4.0;
 /// Blend gained per half resolution texel of motion a frame
 static const float kMotionFade = 0.05;
+/// Share of that blend the roughest traced lobe takes since its blur hides the slide and one frame of it is noisy
+static const float kRoughMotion = 0.25;
 
 bool historyMatches(float4 value, float roughness)
 {
@@ -757,6 +793,9 @@ float4 temporalMain(VSOutput input) : SV_Target0
     uint height;
     gResolved.GetDimensions(width, height);
     const int2 last = int2(int(width), int(height)) - 1;
+    const float roughShare = saturate(roughness / max(gParams.tracing.y, 1e-3));
+    // The resolve shares rays between neighbours so adjacent texels understate the noise of a rough lobe
+    const int spacing = roughShare > 0.3 ? 2 : 1;
     // Same surface only so a thin strip does not borrow the spread of what surrounds it
     float3 mean = float3(0.0, 0.0, 0.0);
     float3 meanSquared = float3(0.0, 0.0, 0.0);
@@ -765,7 +804,7 @@ float4 temporalMain(VSOutput input) : SV_Target0
     {
         for (int x = -1; x <= 1; ++x)
         {
-            const float4 value = gResolved.Load(int3(clamp(texel + int2(x, y), int2(0, 0), last), 0));
+            const float4 value = gResolved.Load(int3(clamp(texel + int2(x, y) * spacing, int2(0, 0), last), 0));
             if (!historyMatches(value, roughness))
             {
                 continue;
@@ -797,10 +836,11 @@ float4 temporalMain(VSOutput input) : SV_Target0
 
     // A young history trusts the box less since it is still mostly noise
     const float frames = historyAge + 1.0;
-    const float3 clipped = clamp(history, mean - kHistoryClip * sigma, mean + kHistoryClip * sigma);
-    const float floorBlend = lerp(0.2, 0.04, saturate(roughness / max(gParams.tracing.y, 1e-3)));
+    const float clip = lerp(kHistoryClip, kRoughHistoryClip, roughShare);
+    const float3 clipped = clamp(history, mean - clip * sigma, mean + clip * sigma);
+    const float floorBlend = lerp(0.2, 0.04, roughShare);
     // Reflections slide against surface motion so fast movement trusts history less
-    const float moving = saturate(length(movement * size) * kMotionFade);
+    const float moving = saturate(length(movement * size) * kMotionFade) * lerp(1.0, kRoughMotion, roughShare);
     const float blend = max(max(1.0 / (frames + 1.0), floorBlend), moving);
     return float4(expand(lerp(clipped, compress(current.rgb), blend)), packHistory(frames, roughness));
 }
@@ -826,8 +866,12 @@ float4 pyramidMain(VSOutput input) : SV_Target0
 static const float kBilinearSigma = 0.6;
 /// Vogel disk taps spread over the reflection footprint
 static const int kFootprintTaps = 12;
-/// Full resolution pixels the footprint radius may reach so 12 taps still overlap
+static const int kWideFootprintTaps = 32;
+/// Full resolution pixels past which a footprint takes kWideFootprintTaps
+static const float kWideFootprintPixels = 16.0;
+/// Full resolution pixels the footprint radius may reach so the taps still overlap
 static const float kMaxFootprintPixels = 32.0;
+static const float kMaxRoughFootprintPixels = 48.0;
 /// Below this the bilinear core already covers the blur
 static const float kMinFootprintPixels = 1.5;
 /// Elongation cap along the view so grazing floors keep their taps on screen
@@ -938,12 +982,13 @@ float4 filterMain(VSOutput input) : SV_Target0
     const float pixels = max(length(alongPixels), length(acrossPixels));
     if (pixels > kMinFootprintPixels)
     {
-        radius *= min(1.0, kMaxFootprintPixels / pixels);
-        const float turn = interleavedGradientNoise(float2(texel)) * 6.28318530718;
-        for (int i = 0; i < kFootprintTaps; ++i)
+        radius *= min(1.0, (surface.roughness > kRoughResolve ? kMaxRoughFootprintPixels : kMaxFootprintPixels) / pixels);
+        const int taps = pixels > kWideFootprintPixels ? kWideFootprintTaps : kFootprintTaps;
+        // No turn per texel since no later pass averages it out
+        for (int i = 0; i < taps; ++i)
         {
-            const float r = sqrt((float(i) + 0.5) / float(kFootprintTaps));
-            const float angle = float(i) * 2.39996323 + turn;
+            const float r = sqrt((float(i) + 0.5) / float(taps));
+            const float angle = float(i) * 2.39996323;
             const float3 position = surface.position + (along * (cos(angle) * stretch) + across * sin(angle)) * (r * radius);
             const int2 tap = int2(floor(fullPixelOf(position, fullSize, visible) * 0.5));
             if (!visible || any(tap < int2(0, 0)) || any(tap > last))

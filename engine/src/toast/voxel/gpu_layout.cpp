@@ -149,24 +149,29 @@ void packOccupancyWords(const BrickOccupancy& occupancy, uint32_t* out) {
 	}
 }
 
-auto packPool(const BrickPool& pool) -> PackedPool {
-	ZoneScoped;
+auto packedPoolSlots(const BrickPool& pool) -> uint32_t {
+	return poolSlotsInUse(pool);
+}
 
+void packPoolInto(const BrickPool& pool, uint32_t slots, uint32_t* materials, uint32_t* occupancy) {
+	ZoneScoped;
+	assert(slots <= poolSlotsInUse(pool));
+	for (uint32_t id = 0; id < slots; ++id) {
+		// Little endian host so byte i is the low byte of word i / 4 >> 8 * (i % 4)
+		const std::span<const uint8_t, k_brick_material_bytes> bytes = pool.material(id);
+		std::memcpy(materials + (static_cast<size_t>(id) * k_material_words_per_brick), bytes.data(), k_brick_material_bytes);
+
+		packOccupancyWords(pool.occupancy(id), occupancy + (static_cast<size_t>(id) * k_occupancy_words_per_brick));
+	}
+}
+
+auto packPool(const BrickPool& pool) -> PackedPool {
 	const uint32_t used = poolSlotsInUse(pool);
 
 	PackedPool out;
-	out.materials.assign(static_cast<size_t>(used) * k_material_words_per_brick, 0u);
-	out.occupancy.assign(static_cast<size_t>(used) * k_occupancy_words_per_brick, 0u);
-
-	for (uint32_t id = 0; id < used; ++id) {
-		// Little endian host so byte i is the low byte of word i / 4 >> 8 * (i % 4)
-		const std::span<const uint8_t, k_brick_material_bytes> bytes = pool.material(id);
-		std::memcpy(
-		    out.materials.data() + (static_cast<size_t>(id) * k_material_words_per_brick), bytes.data(), k_brick_material_bytes
-		);
-
-		packOccupancyWords(pool.occupancy(id), out.occupancy.data() + (static_cast<size_t>(id) * k_occupancy_words_per_brick));
-	}
+	out.materials.resize(static_cast<size_t>(used) * k_material_words_per_brick);
+	out.occupancy.resize(static_cast<size_t>(used) * k_occupancy_words_per_brick);
+	packPoolInto(pool, used, out.materials.data(), out.occupancy.data());
 	return out;
 }
 
@@ -271,7 +276,8 @@ auto layoutMatches(const PackedScene& retained, const SceneLayout& layout) -> bo
 
 auto computePatch(
     PackedScene& retained, uint32_t retained_pool_slots, const BrickPool& pool, std::span<const SceneVolume> volumes,
-    std::span<const VolumeDirty> dirty, std::span<const uint32_t> appended, uint32_t first_new_palette_word
+    std::span<const VolumeDirty> dirty, std::span<const uint32_t> appended, uint32_t first_new_palette_word,
+    std::span<const uint32_t> rewritten
 ) -> ScenePatch {
 	ZoneScoped;
 
@@ -387,6 +393,13 @@ auto computePatch(
 				retained.coarse[word_index] ^= bit;
 				coarse_words.push_back(word_index);
 			}
+		}
+	}
+
+	constexpr uint32_t k_record_words = sizeof(VolumeRecord) / sizeof(uint32_t);
+	for (const uint32_t index : rewritten) {
+		for (uint32_t i = 0; i < k_record_words; ++i) {
+			record_words.push_back((index * k_record_words) + i);
 		}
 	}
 

@@ -20,6 +20,7 @@
 
 namespace renderer {
 class VulkanCore;
+class DescriptorWriter;
 
 class SceneDescriptorSets {
 public:
@@ -57,6 +58,18 @@ private:
 	std::optional<uint32_t> m_clip_material_binding;
 	std::optional<uint32_t> m_clip_ambient_binding;
 	DescriptorCache<std::array<vk::ImageView, 2>> m_bound_clip;
+
+	struct ProbeBinding {
+		uint32_t binding = 0;
+		uint32_t count = 1;
+		bool irradiance = false;
+	};
+
+	static void writeProbes(DescriptorWriter& writer, vk::DescriptorSet set, const ProbeBinding& binding);
+	std::optional<ProbeBinding> m_probe_maps_binding;
+	std::optional<ProbeBinding> m_probe_irradiance_binding;
+	/// Keyed by ReflectionProbePass::viewGeneration since a recreated cube can reuse the destroyed view's handle value
+	DescriptorCache<uint64_t> m_bound_probes;
 
 	/// Handle plus generation since a recreated structure can reuse a destroyed handle value
 	DescriptorCache<std::pair<vk::AccelerationStructureKHR, uint64_t>> m_bound_tlas;

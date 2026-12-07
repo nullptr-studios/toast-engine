@@ -138,14 +138,29 @@ void sendPassList() {
 	if (VulkanRenderer::instance == nullptr) {
 		return;
 	}
+	event::send<event::RenderPassList>(listRenderPasses());
+}
 
+}
+
+auto listRenderPasses() -> std::vector<event::RenderPassList::PassInfo> {
 	std::vector<event::RenderPassList::PassInfo> passes;
+	if (VulkanRenderer::instance == nullptr) {
+		return passes;
+	}
 	for (const auto& pass : VulkanRenderer::instance->listPasses()) {
 		passes.push_back(event::RenderPassList::PassInfo {.name = pass.name, .enabled = pass.enabled});
 	}
-	event::send<event::RenderPassList>(std::move(passes));
+	return passes;
 }
 
+auto setRenderPassEnabled(std::string_view name, bool enabled) -> bool {
+	if (VulkanRenderer::instance == nullptr) {
+		return false;
+	}
+	VulkanRenderer::instance->setPassEnabled(name, enabled);
+	sendPassList();
+	return true;
 }
 
 void registerRenderEvents() {
@@ -163,10 +178,7 @@ void registerRenderEvents() {
 	});
 
 	listener.subscribe<event::SetRenderPassEnabled>([](const event::SetRenderPassEnabled& e) {
-		if (VulkanRenderer::instance != nullptr) {
-			VulkanRenderer::instance->setPassEnabled(e.name, e.enabled);
-			sendPassList();
-		}
+		setRenderPassEnabled(e.name, e.enabled);
 		return false;
 	});
 

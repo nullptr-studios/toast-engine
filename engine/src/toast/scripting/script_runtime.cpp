@@ -1183,6 +1183,18 @@ void ScriptRuntime::retire(std::unique_ptr<ScriptRuntime> runtime) noexcept {
 	g_retired_runtimes.push_back(std::move(runtime));
 }
 
+namespace {
+std::atomic<uint64_t> g_placement_generation {1};    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+}
+
+auto ScriptRuntime::placementGeneration() noexcept -> uint64_t {
+	return g_placement_generation.load(std::memory_order_acquire);
+}
+
+void ScriptRuntime::bumpPlacementGeneration() noexcept {
+	g_placement_generation.fetch_add(1, std::memory_order_acq_rel);
+}
+
 void ScriptRuntime::drainRetired() noexcept {
 	std::vector<std::unique_ptr<ScriptRuntime>> finished;
 	{

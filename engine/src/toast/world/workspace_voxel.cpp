@@ -1225,13 +1225,31 @@ void Workspace::subscribeVoxelEditing() {
 			event::send<event::VoxelBakeCompleted>(done);
 		};
 
+		// The shape is the root of its own prefab tab, the baked prefab is only written to disk
 		Box<Node> parent = target->parentInternal();
-		if (!parent.exists()) {
-			give_up("the root of a workspace cannot become a prefab");
-			return true;
-		}
+		const bool at_root = !parent.exists();
 
 		try {
+			// The voxel editor bakes the whole shape into the one model at path
+			if (e.pieces.empty() && e.base_path.empty()) {
+				const std::optional<ProceduralVoxel::Composed> composed = shape->composeAll();
+				if (!composed.has_value()) {
+					give_up("the ProceduralVoxel draws nothing");
+					return true;
+				}
+				const std::vector<uint8_t> bytes =
+				    assets::VoxelModel::capture(composed->volume, shape->paletteUid())->serialize(assets::SaveMode::editor);
+				if (!assets::AssetManager::get().saveBytes(e.path, bytes)) {
+					TOAST_WARN("Voxel", "Bake could not write {}", e.path);
+					give_up("nothing was written");
+					return true;
+				}
+				event::VoxelBakeCompleted completed;
+				completed.path = e.path;
+				event::send<event::VoxelBakeCompleted>(completed);
+				return true;
+			}
+
 			struct Written {
 				glm::ivec3 origin {0};
 				UID model;
@@ -1321,20 +1339,24 @@ void Workspace::subscribeVoxelEditing() {
 				});
 			};
 
-			recordHistory(voxelHistory(event::HistoryOperation::promote, target, "Baked"), [&] {
-				const auto here = std::ranges::find(parent->m_children, target);
-				const auto index = static_cast<size_t>(here - parent->m_children.begin());
-
+			// groups stay groups
+			// every other piece becomes a VoxelNode
+			const auto build_tree = [&](Box<Node> into) -> Box<Node> {
 				shape->syncTransform();
-				Box<Node> root = requestRuntimeCreate(parent, "toast::Node3D");
+				Box<Node> root = requestRuntimeCreate(into, "toast::Node3D");
 				auto* root_3d = root.exists() ? reflect_cast<Node3D>(&*root) : nullptr;
 				if (root_3d == nullptr) {
-					return;
+					return {};
+				}
+				if (at_root) {
+					// Out of the shape before the mirror walks its children, the prefab is saved at the origin
+					std::erase(into->m_children, root);
+				} else {
+					root_3d->position = shape->position;
+					root_3d->rotation = shape->rotation;
+					root_3d->scale = shape->scale;
 				}
 				root->name(shape->name());
-				root_3d->position = shape->position;
-				root_3d->rotation = shape->rotation;
-				root_3d->scale = shape->scale;
 				root_3d->syncTransform();
 
 				const auto make_model = [&](Box<Node> into, const glm::mat4& into_to_shape, std::string_view name, const Written& model) {
@@ -1359,59 +1381,60 @@ void Workspace::subscribeVoxelEditing() {
 					make_model(root, glm::mat4(1.0f), "Model", base->second);
 				}
 
-				// groups stay groups
-				// every other piece becomes a VoxelNode
-				const auto mirror =
-				    [&](this auto&& self, Node& source, Box<Node> into, const glm::mat4& into_to_shape, bool merged) -> void {
-					std::vector<Box<Node>> others;
-					for (const Box<Node>& child_box : source.children()) {
-						if (!child_box.exists()) {
-							continue;
-						}
-						Node& child = const_cast<Node&>(*child_box);
-						if (auto* group = reflect_cast<VoxelGroup>(&child)) {
-							if (!child.enabled()) {
-								continue;
-							}
-							Box<Node> made = requestRuntimeCreate(into, "toast::Node3D");
-							auto* made_3d = made.exists() ? reflect_cast<Node3D>(&*made) : nullptr;
-							if (made_3d == nullptr) {
-								continue;
-							}
-							group->syncTransform();
-							made->name(group->name());
-							made_3d->position = group->position;
-							made_3d->rotation = group->rotation;
-							made_3d->scale = group->scale;
-							made_3d->syncTransform();
-							const glm::mat4 group_to_shape = into_to_shape * group->getTransform();
-							bool inside = merged;
-							if (!merged && group->mergesVolumes()) {
-								inside = true;
-								if (const auto found = written.find(ProceduralVoxel::partKeyOf(*group)); found != written.end()) {
-									make_model(made, group_to_shape, group->name(), found->second);
-								}
-							}
-							self(child, made, group_to_shape, inside);
-						} else if (auto* piece = reflect_cast<VoxelPiece>(&child)) {
-							if (!child.enabled()) {
-								continue;
-							}
-							if (!merged && piece->kind() == PieceKind::fill) {
-								if (const auto found = written.find(ProceduralVoxel::partKeyOf(*piece)); found != written.end()) {
-									make_model(into, into_to_shape, piece->name(), found->second);
-								}
-							}
-							self(child, into, into_to_shape, merged);
-						} else if (reflect_cast<VoxelBucket>(&child) == nullptr) {
-							others.push_back(child_box);
-						}
+				mirrorBaked(
+				    *shape,
+				    root,
+				    {
+				      .add_group =
+				          [&](Box<Node> into, std::string_view name) {
+					          Box<Node> made = requestRuntimeCreate(into, "toast::Node3D");
+					          if (made.exists()) {
+						          made->name(name);
+					          }
+					          return made;
+				          },
+				      .add_model =
+				          [&](const Box<Node>& into, const glm::mat4& into_to_shape, std::string_view name, uint64_t key) {
+					          if (const auto found = written.find(key); found != written.end()) {
+						          make_model(into, into_to_shape, name, found->second);
+					          }
+				          },
+				      .move = [&](const Box<Node>& node, Box<Node> into) -> Box<Node> {
+					      // The shape in its own tab stays as it is
+					      if (at_root) {
+						      return duplicateNode(node, into, false);
+					      }
+					      voxelReparent(node, into, into->children().size());
+					      return node;
+				      },
+				    }
+				);
+				return root;
+			};
+
+			if (at_root) {
+				Box<Node> root = build_tree(target);
+				if (root.exists()) {
+					const assets::Prefab prefab(*root);
+					if (!assets::AssetManager::get().saveBytes(e.path, prefab.serialize(assets::SaveMode::editor))) {
+						TOAST_WARN("Voxel", "Bake could not write {}", e.path);
+					} else if (const std::optional<UID> prefab_uid = assets::resolveURI(e.path)) {
+						// Written over a prefab that is already loaded
+						assets::AssetManager::get().replacePrefab(*prefab_uid, prefab);
 					}
-					for (Box<Node>& other : others) {
-						voxelReparent(other, into, into->m_children.size());
-					}
-				};
-				mirror(*shape, root, glm::mat4(1.0f), false);
+					destroyOwnedTree(root);
+				}
+				return true;
+			}
+
+			recordHistory(voxelHistory(event::HistoryOperation::promote, target, "Baked"), [&] {
+				const auto here = std::ranges::find(parent->m_children, target);
+				const auto index = static_cast<size_t>(here - parent->m_children.begin());
+
+				Box<Node> root = build_tree(parent);
+				if (!root.exists()) {
+					return;
+				}
 
 				std::erase(parent->m_children, target);
 				destroyOwnedTree(target);

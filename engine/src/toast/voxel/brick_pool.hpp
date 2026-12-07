@@ -12,6 +12,7 @@
 #include <bit>
 #include <cassert>
 #include <cstdint>
+#include <cstdlib>
 #include <memory>
 #include <span>
 #include <toast/export.hpp>
@@ -103,12 +104,23 @@ private:
 	std::atomic<uint32_t> m_allocated {0};
 
 	std::atomic<uint64_t> m_free_head;
-	std::unique_ptr<std::atomic<uint32_t>[]> m_next_free;     // NOLINT(modernize-avoid-c-arrays)
-	std::unique_ptr<std::atomic<bool>[]> m_is_free;           // NOLINT(modernize-avoid-c-arrays)
-	std::unique_ptr<std::atomic<uint32_t>[]> m_references;    // NOLINT(modernize-avoid-c-arrays)
-	std::unique_ptr<uint8_t[]> m_material;                    // NOLINT(modernize-avoid-c-arrays)
-	std::vector<BrickOccupancy> m_occupancy;
+
+	struct FreeDeleter {
+		void operator()(void* p) const noexcept {
+			std::free(p);    // NOLINT(cppcoreguidelines-no-malloc)
+		}
+	};
+
+	// Plain words reached through std::atomic_ref so the arrays start untouched instead of zeroed by std::atomic
+	std::unique_ptr<uint32_t[]> m_next_free;           // NOLINT(modernize-avoid-c-arrays)
+	std::unique_ptr<std::atomic<bool>[]> m_is_free;    // NOLINT(modernize-avoid-c-arrays)
+	std::unique_ptr<uint32_t[]> m_references;          // NOLINT(modernize-avoid-c-arrays)
+	std::unique_ptr<uint8_t[]> m_material;             // NOLINT(modernize-avoid-c-arrays)
+	// malloc so no constructor writes it; a slot is cleared or overwritten when allocate hands it out
+	std::unique_ptr<BrickOccupancy[], FreeDeleter> m_occupancy;    // NOLINT(modernize-avoid-c-arrays)
 };
+
+static_assert(std::atomic_ref<uint32_t>::required_alignment <= alignof(uint32_t), "pool words must be atomic_ref aligned");
 
 static_assert(std::endian::native == std::endian::little, "the brick material layer assumes a little-endian host");
 

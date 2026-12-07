@@ -125,6 +125,7 @@ public partial class ToastEngine : IDisposable {
 		// init after set_working_directory so the engine knows where to find its assets
 		toast_init();
 		IsEngineReady = true;
+		AssetBrowserSettings.Load();
 		DataSchemaStubGenerator.Generate();
 		// fresh projects need asset markers after engine startup
 		ProjectContext.GenerateAssetTypeStubs();

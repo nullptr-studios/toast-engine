@@ -105,6 +105,12 @@ void UISystemInterface::JoinPath(Rml::String& translated_path, const Rml::String
 }
 
 auto UISystemInterface::LogMessage(Rml::Log::Type type, const Rml::String& message) -> bool {
+	if (type == Rml::Log::LT_WARNING && message.starts_with("Syntax error parsing inline property declaration") &&
+	    message.ends_with(": ;'.")) {
+		TOAST_TRACE("UI", "{}", message);
+		return true;
+	}
+
 	switch (type) {
 		case Rml::Log::LT_ALWAYS:
 		case Rml::Log::LT_ERROR:

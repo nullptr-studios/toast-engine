@@ -39,6 +39,10 @@ struct PushConstants
 {
     uint instance;
     uint testOcclusion;
+    uint pad0;
+    uint pad1;
+    /// Straight alpha color for highlightFragment
+    float4 color;
 };
 
 [[vk::push_constant]]
@@ -98,8 +102,7 @@ struct VoxelVSOutput
 };
 
 // Back faces only so each pixel marches once even with the camera inside the volume
-[shader("vertex")]
-VoxelVSOutput voxelVertex(uint vertexId : SV_VertexID)
+VoxelVSOutput voxelBox(uint vertexId, float4x4 viewProjection)
 {
     const VoxelInstance instance = gVoxelInstances[gPush.instance];
     const VolumeRecord record = gVolumeRecords[instance.recordIndex];
@@ -116,17 +119,29 @@ VoxelVSOutput voxelVertex(uint vertexId : SV_VertexID)
 
     VoxelVSOutput output;
     output.worldPosition = world.xyz;
-    output.position = mul(gCamera.jitteredViewProjection, world);
+    output.position = mul(viewProjection, world);
     return output;
 }
 
-[shader("fragment")]
-void voxelFragment(VoxelVSOutput input)
+[shader("vertex")]
+VoxelVSOutput voxelVertex(uint vertexId : SV_VertexID)
+{
+    return voxelBox(vertexId, gCamera.jitteredViewProjection);
+}
+
+/// Unjittered since it draws straight into the output after TAA
+[shader("vertex")]
+VoxelVSOutput highlightVertex(uint vertexId : SV_VertexID)
+{
+    return voxelBox(vertexId, gCamera.viewProjection);
+}
+
+/// t = 1 is the back face
+RayHit marchPixel(VoxelVSOutput input)
 {
     const VoxelInstance instance = gVoxelInstances[gPush.instance];
     const float3 camera = gCamera.position;
 
-    // t = 1 is the back face
     const float3 worldDirection = input.worldPosition - camera;
     const float3 origin = mul(instance.worldToVoxel, float4(camera, 1.0)).xyz;
     const float3 direction = mul(instance.worldToVoxel, float4(worldDirection, 0.0)).xyz;
@@ -135,17 +150,36 @@ void voxelFragment(VoxelVSOutput input)
     const float nearStep = clipNearDistance(mul(gCamera.viewProjection, float4(worldDirection, 0.0)));
     const float tMin = nearStep > 0.0 ? max(0.0, -nearOrigin / nearStep) : 0.0;
 
-    const RayHit hit = marchRay(instance.recordIndex, origin, direction, tMin, 1.0, false);
+    return marchRay(instance.recordIndex, origin, direction, tMin, 1.0, false);
+}
+
+[shader("fragment")]
+void voxelFragment(VoxelVSOutput input)
+{
+    const RayHit hit = marchPixel(input);
     if (!hit.hit)
     {
         discard;
     }
     if (gPush.testOcclusion != 0u)
     {
-        const float4 clip = mul(gCamera.jitteredViewProjection, float4(camera + worldDirection * hit.t, 1.0));
+        const float3 camera = gCamera.position;
+        const float4 clip = mul(gCamera.jitteredViewProjection, float4(camera + (input.worldPosition - camera) * hit.t, 1.0));
         if (!unoccluded(int2(input.position.xy), clip.z / clip.w))
         {
             discard;
         }
     }
+}
+
+/// Flat color with no depth test so it shows through walls
+[shader("fragment")]
+float4 highlightFragment(VoxelVSOutput input) : SV_Target0
+{
+    if (!marchPixel(input).hit)
+    {
+        discard;
+    }
+    // Premultiplied
+    return float4(gPush.color.rgb * gPush.color.a, gPush.color.a);
 }

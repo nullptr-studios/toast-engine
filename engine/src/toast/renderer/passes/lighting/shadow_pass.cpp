@@ -772,6 +772,14 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 			layer_view_indices[candidate.layer] = i;
 		}
 	}
+	// Per layer so reaches() does no normalize per caster
+	std::vector<glm::vec3> layer_away(map.layer_count, glm::vec3(0.0f));
+	for (uint32_t layer = 0; layer < map.layer_count; ++layer) {
+		if (const auto* view = layer_views[layer]; view != nullptr && view->directional) {
+			const auto& m = view->view_projection;
+			layer_away[layer] = glm::normalize(glm::vec3(m[0][2], m[1][2], m[2][2]));
+		}
+	}
 
 	const auto& proxies = frame->mesh_instances;
 	const size_t instance_count = frame->shadow_instance_data.size();
@@ -807,8 +815,7 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 			}
 
 			// Any distance toward the sun since clamped depth keeps casters in front
-			const auto& m = member->view_projection;
-			const glm::vec3 away = glm::normalize(glm::vec3(m[0][2], m[1][2], m[2][2]));
+			const glm::vec3& away = layer_away[group.base_layer + i];
 			const float along = glm::dot(offset, away);
 			const glm::vec3 lateral = offset - (away * along);
 			const float depth_reach = (member->cull_sphere.w * receiver_depth_radii) + radius;
@@ -825,9 +832,21 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 	};
 
 	const auto& voxel_proxies = frame->voxel_instances;
-	const auto voxel_eligible = [&](const LayerGroup& group, size_t index) {
-		return reaches(group, voxel_proxies[index].bounds_center, voxel_proxies[index].bounds_radius);
-	};
+	// Each occupied group tests every voxel caster once; the signatures and draws below walk only what reached it.
+	// Static map groups share the layer layout, so index g serves both maps
+	m_group_voxels.resize(map.groups.size());
+	for (size_t g = 0; g < map.groups.size(); ++g) {
+		std::vector<uint32_t>& reached = m_group_voxels[g];
+		reached.clear();
+		if (!occupied(map.groups[g])) {
+			continue;
+		}
+		for (uint32_t index = 0; index < m_voxel_instance_count; ++index) {
+			if (reaches(map.groups[g], voxel_proxies[index].bounds_center, voxel_proxies[index].bounds_radius)) {
+				reached.push_back(index);
+			}
+		}
+	}
 
 	// Without the cache every voxel caster draws with the moving ones into each slot
 	const bool static_cache = shadows::staticCasterCache();
@@ -853,10 +872,10 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 	};
 
 	// Summed since voxel proxies are sorted by camera distance and a static light must not re-render as the camera moves
-	const auto voxel_signature = [&](const LayerGroup& group, bool moving, std::vector<VoxelCaster>* casters) -> uint64_t {
+	const auto voxel_signature = [&](size_t g, bool moving, std::vector<VoxelCaster>* casters) -> uint64_t {
 		uint64_t sum = 0;
-		for (size_t index = 0; index < m_voxel_instance_count; ++index) {
-			if (voxel_moving(index) != moving || !voxel_eligible(group, index)) {
+		for (const uint32_t index : m_group_voxels[g]) {
+			if (voxel_moving(index) != moving) {
 				continue;
 			}
 			ShadowSignature caster;
@@ -888,7 +907,8 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 	};
 
 	/// Empty while a posed mesh is eligible since its pose changes without its transform
-	const auto moving_signature_of = [&](const LayerGroup& group, const LayerGroup& static_group) -> std::optional<uint64_t> {
+	const auto moving_signature_of =
+	    [&](size_t g, const LayerGroup& group, const LayerGroup& static_group) -> std::optional<uint64_t> {
 		ShadowSignature signature;
 		// Leaving or entering the reach changes the signature too so the old debris shadow clears once
 		if (debris_reaches(group)) {
@@ -915,10 +935,7 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 
 		uint64_t voxel_casters = 0;
 		m_voxel_eligible.clear();
-		for (size_t index = 0; index < m_voxel_instance_count; ++index) {
-			if (!voxel_eligible(group, index)) {
-				continue;
-			}
+		for (const uint32_t index : m_group_voxels[g]) {
 			ShadowSignature caster;
 			caster.add(voxel_proxies[index].node_rid);
 			caster.add(m_caster_models[index]);
@@ -978,7 +995,7 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 
 		m_voxel_eligible.clear();
 		const uint64_t view_signature = view_signature_of(group);
-		const uint64_t caster_signature = voxel_signature(group, false, &m_voxel_eligible) + resting_mesh_signature(group);
+		const uint64_t caster_signature = voxel_signature(g, false, &m_voxel_eligible) + resting_mesh_signature(group);
 		const bool has_voxels = !m_voxel_eligible.empty();
 		if (static_group.signature != view_signature) {
 			++m_stats.static_views;
@@ -1005,7 +1022,7 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 		if (!occupied(group)) {
 			continue;
 		}
-		group_signatures[g] = moving_signature_of(group, static_map.groups[g]);
+		group_signatures[g] = moving_signature_of(g, group, static_map.groups[g]);
 		if (group_signatures[g].has_value() && group.signature == group_signatures[g]) {
 			++m_stats.cached;
 		} else {
@@ -1125,7 +1142,7 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 	};
 
 	const auto draw_voxels =
-	    [&](const LayerGroup& group, const Scope& scope, const ShadowView& view, uint32_t group_view_index, bool moving) {
+	    [&](size_t g, const LayerGroup& group, const Scope& scope, const ShadowView& view, uint32_t group_view_index, bool moving) {
 		    const uint32_t view_index = group_view_index + scope.view_offset;
 		    const VoxelPipelineSet* voxel_pipelines = voxelPipelineSetFor(scope.view_mask);
 		    if (voxel_pipelines == nullptr || m_voxel_instance_count == 0) {
@@ -1142,8 +1159,8 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 		    // Meshed first since their quads keep early depth for the marched volumes behind them
 		    m_voxel_draw_order.clear();
 		    bool meshes_bound = false;
-		    for (uint32_t index = 0; index < m_voxel_instance_count; ++index) {
-			    if (voxel_moving(index) != moving || !voxel_eligible(group, index)) {
+		    for (const uint32_t index : m_group_voxels[g]) {
+			    if (voxel_moving(index) != moving) {
 				    continue;
 			    }
 			    const auto& proxy = voxel_proxies[index];
@@ -1271,7 +1288,7 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 				begin_scope(static_map, scopes[s], vk::AttachmentLoadOp::eClear);
 				bind_viewport(view, static_map.resolution);
 				draw_meshes(group, scopes[s], view_index, false);
-				draw_voxels(group, scopes[s], view, view_index, false);
+				draw_voxels(g, group, scopes[s], view, view_index, false);
 				cmd.endRendering();
 			}
 		}
@@ -1331,7 +1348,7 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 			begin_scope(map, scopes[s], vk::AttachmentLoadOp::eLoad);
 			bind_viewport(view, map.resolution);
 			draw_meshes(group, scopes[s], view_index, true);
-			draw_voxels(group, scopes[s], view, view_index, true);
+			draw_voxels(g, group, scopes[s], view, view_index, true);
 			draw_debris(group, scopes[s], view_index);
 			cmd.endRendering();
 		}
@@ -1341,14 +1358,31 @@ void ShadowPass::recordMap(vk::CommandBuffer cmd, ShadowMap& map, ShadowMap& sta
 	sync::transition(cmd, map.state, sync::Usage::fragment_sampled);
 }
 
+auto ShadowPass::pipelinesReady() const -> bool {
+	return !m_pipeline_sets.empty() &&
+	       std::ranges::all_of(m_pipeline_sets, [](const PipelineSet& set) { return set.pipeline.isReady(); });
+}
+
+void ShadowPass::update(uint32_t frame_index, float dt) {
+	(void)dt;
+	// The gates recordPre checks, so the job it joins is this frame's
+	if (!isEnabled() || !pipelinesReady() || frame_index >= m_targets.size() ||
+	    VulkanRenderer::instance->renderingFrame() == nullptr) {
+		return;
+	}
+	++m_caster_frame;
+	m_voxel_job.start([this, frame_index] { m_job_voxel_count = prepareVoxels(frame_index); });
+}
+
+void ShadowPass::finishPrepare() {
+	m_voxel_job.join();
+}
+
 void ShadowPass::recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t image_index) {
 	ZoneScoped;
 	(void)image_index;
 
-	const bool pipelines_ready = !m_pipeline_sets.empty() && std::ranges::all_of(m_pipeline_sets, [](const PipelineSet& set) {
-		return set.pipeline.isReady();
-	});
-	if (!isEnabled() || !pipelines_ready || frame_index >= m_targets.size()) {
+	if (!isEnabled() || !pipelinesReady() || frame_index >= m_targets.size()) {
 		return;
 	}
 
@@ -1376,10 +1410,13 @@ void ShadowPass::recordPre(vk::CommandBuffer cmd, uint32_t frame_index, uint32_t
 		}
 	}
 
-	// Advances even without voxels so meshes settle
-	++m_caster_frame;
+	// Advances even without voxels so meshes settle; update() already did when it started the voxel job
+	if (!m_voxel_job.active()) {
+		++m_caster_frame;
+	}
+	// Meshes and the voxel job write disjoint caster state
 	prepareMeshes(frame_index);
-	m_voxel_instance_count = prepareVoxels(frame_index);
+	m_voxel_instance_count = m_voxel_job.join() ? m_job_voxel_count : prepareVoxels(frame_index);
 	for (uint32_t index = 0; index < m_voxel_instance_count; ++index) {
 		m_stats.moving_volumes += m_caster_moving[index];
 	}

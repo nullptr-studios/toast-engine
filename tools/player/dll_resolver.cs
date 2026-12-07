@@ -7,9 +7,20 @@ internal static class NativeResolver {
 	private static readonly object s_lock = new();
 	private static bool s_registered;
 
-	// PInvoke dlopen to allow RTLD_GLOBAL preload of engine library on Linux
-	[DllImport("libdl")]
-	private static extern IntPtr dlopen(string filename, int flags);
+	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+	private delegate IntPtr DlopenFn([MarshalAs(UnmanagedType.LPUTF8Str)] string filename, int flags);
+
+	private static readonly Lazy<DlopenFn?> s_dlopen = new(() => {
+		IntPtr sym;
+		if (NativeLibrary.TryGetExport(NativeLibrary.GetMainProgramHandle(), "dlopen", out sym))
+			return Marshal.GetDelegateForFunctionPointer<DlopenFn>(sym);
+		foreach (var name in new[] { "libc.so.6", "libdl.so.2" })
+			if (NativeLibrary.TryLoad(name, out var lib) && NativeLibrary.TryGetExport(lib, "dlopen", out sym))
+				return Marshal.GetDelegateForFunctionPointer<DlopenFn>(sym);
+		return null;
+	});
+
+	private static IntPtr dlopen(string filename, int flags) => s_dlopen.Value?.Invoke(filename, flags) ?? IntPtr.Zero;
 
 	internal static void EnsureRegistered() {
 		lock (s_lock) {

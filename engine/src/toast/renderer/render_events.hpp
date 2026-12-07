@@ -6,7 +6,9 @@
 
 #pragma once
 #include <string>
+#include <string_view>
 #include <toast/events/event.hpp>
+#include <toast/export.hpp>
 #include <vector>
 
 namespace event {
@@ -61,5 +63,9 @@ struct ShaderReflectionReady : Event<ShaderReflectionReady> {
 namespace renderer {
 
 void registerRenderEvents();
+
+TOAST_API auto listRenderPasses() -> std::vector<event::RenderPassList::PassInfo>;
+
+TOAST_API auto setRenderPassEnabled(std::string_view name, bool enabled) -> bool;
 
 }
