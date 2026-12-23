@@ -11,7 +11,7 @@ add_requires("tracy v0.15.0", { configs = { on_demand = true, shared = true } })
 -- private to the engine
 add_requires("toml++", "nlohmann_json", "lz4", "sqlite3", "cpptrace", "asio", "libsdl3")
 add_requires("lua 5.4.x", "luabridge3")
-add_requires("protobuf-cpp", { configs = { cxxflags = "/DTOAST_PROTOBUF_CXX20" } })
+add_requires("protobuf-cpp", { configs = { cxxflags = (is_plat("windows") and "/D" or "-D") .. "TOAST_PROTOBUF_CXX20" } })
 add_requireconfs("protobuf-cpp.abseil", { configs = { cxx_standard = "20" } })
 
 target("toast-types", function()

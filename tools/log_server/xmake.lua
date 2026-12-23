@@ -5,7 +5,7 @@
  * @brief The log server and its checks binary, both share every source but main
 ]]
 
-add_requires("protobuf-cpp", { configs = { cxxflags = "/DTOAST_PROTOBUF_CXX20" } })
+add_requires("protobuf-cpp", { configs = { cxxflags = (is_plat("windows") and "/D" or "-D") .. "TOAST_PROTOBUF_CXX20" } })
 add_requires("asio", "libcurl", "zlib", "nlohmann_json")
 
 local function log_server_target(name, main)

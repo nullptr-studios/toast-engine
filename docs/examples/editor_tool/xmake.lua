@@ -6,7 +6,7 @@ includes(path.join(os.getenv("TOAST_SDK"), "xmake"))
 
 --! [protobuf]
 -- the same protobuf build the engine and the editor use, so the package is shared
-add_requires("protobuf-cpp", { configs = { cxxflags = "/DTOAST_PROTOBUF_CXX20" } })
+add_requires("protobuf-cpp", { configs = { cxxflags = (is_plat("windows") and "/D" or "-D") .. "TOAST_PROTOBUF_CXX20" } })
 add_requireconfs("protobuf-cpp.abseil", { configs = { cxx_standard = "20" } })
 
 --! [editor_sdk]
