@@ -119,10 +119,10 @@ jobs:
           cache-key: ${{ matrix.toolchain }}-${{ matrix.mode }}
 
       - name: Configure
-        run: xmake f -y -m ${{ matrix.mode }} ${{ matrix.toolchain != '' && format('--toolchain={0}', matrix.toolchain) || '' }}
+        run: ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake f -y -m ${{ matrix.mode }} ${{ matrix.toolchain != '' && format('--toolchain={0}', matrix.toolchain) || '' }}
 
       - name: Build
-        run: xmake build -a
+        run: ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake build -a
 
       - name: Test
         run: xmake test

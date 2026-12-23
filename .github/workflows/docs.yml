@@ -163,15 +163,16 @@ jobs:
 
       - name: Build the engine SDK
         run: |
-          xmake f -y -m release
-          xmake build -a
+          ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake f -y -m release
+          ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake build -a
           xmake install -o build/sdk toast-engine
+          xmake install -o build/sdk reflection_generator
 
       - name: Build every example
         shell: bash
         env:
           TOAST_SDK: ${{ github.workspace }}/build/sdk
-        run: xmake docs -P docs/xmake --os=${{ matrix.os }} examples
+        run: bash .github/scripts/logged.sh xmake docs -P docs/xmake --os=${{ matrix.os }} examples
 
   deploy:
     name: publish

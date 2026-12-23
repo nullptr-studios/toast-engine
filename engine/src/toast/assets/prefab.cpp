@@ -2173,6 +2173,7 @@ void Prefab::collectInteriorOverrides(const toast::Node& instance, BasicNode& ou
 	// applyInteriorOverrides() in node_owner.cpp, which searches in the same depth-first order.
 	// Unresolved nested instances have no live fields worth diffing and are skipped (but still counted).
 	std::unordered_map<u64, u32> seen;
+	const Prefab& prefab = *this;    // gcc 15 crashes when a lambda with an explicit `self` uses `this`
 	auto visit = [&](this auto&& self, const toast::Node& node) -> void {
 		for (const auto& child : node.m_children) {
 			const u32 occurrence = seen[child->uid().data()]++;
@@ -2180,7 +2181,7 @@ void Prefab::collectInteriorOverrides(const toast::Node& instance, BasicNode& ou
 				continue;
 			}
 			const NodeInfo* info = child->info();
-			const std::optional<BasicNode> base = info != nullptr ? interiorBase(*child) : std::nullopt;
+			const std::optional<BasicNode> base = info != nullptr ? prefab.interiorBase(*child) : std::nullopt;
 			if (base) {
 				InteriorOverride entry {.target = child->uid(), .occurrence = occurrence};
 				info->forEachBaseType([&](const NodeInfo& level) {
@@ -2197,7 +2198,7 @@ void Prefab::collectInteriorOverrides(const toast::Node& instance, BasicNode& ou
 							value = (*box)->uid();
 						}
 						const auto base_field = base->find(field.name);
-						if (base_field && fieldEquals(field.value_type, field.is_array, value, base_field->value)) {
+						if (base_field && prefab.fieldEquals(field.value_type, field.is_array, value, base_field->value)) {
 							continue;
 						}
 						entry.fields.push_back(

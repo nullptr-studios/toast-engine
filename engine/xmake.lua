@@ -121,7 +121,8 @@ target("toast-engine", function()
 		if target:symbolfile() and os.isfile(target:symbolfile()) then
 			os.cp(target:symbolfile(), sdk)
 		end
-		local implib = path.join(target:targetdir(), target:basename() .. ".lib")
+		-- after_link moved it there
+		local implib = path.join(target:targetdir(), "lib", target:basename() .. ".lib")
 		if os.isfile(implib) then
 			os.cp(implib, path.join(sdk, "lib"))
 		end
