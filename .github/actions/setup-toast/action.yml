@@ -26,14 +26,24 @@ runs:
       if: runner.os == 'Windows'
       uses: ilammy/msvc-dev-cmd@v1
 
+    # Without these xmake builds SDL, all of X11 and Wayland, and the Vulkan loader from source.
+    # That is slow, needs the GNU servers to answer, and its Vulkan loader can't find X11/X.h
+    - name: Install system libraries
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get -o Acquire::Retries=5 update -qq
+        sudo apt-get -o Acquire::Retries=5 install -y -qq --no-install-recommends libsdl3-dev libvulkan-dev libtool-bin
+
     # the Linux runners are GitHub-hosted and start empty, the Windows one keeps its packages
     - name: Cache xmake packages
       if: runner.os == 'Linux'
       uses: actions/cache@v5
       with:
         path: ~/.xmake/packages
-        key: xmake-${{ runner.os }}-${{ inputs.cache-key }}-${{ hashFiles('engine/xmake.lua', 'tools/**/xmake.lua') }}
-        restore-keys: xmake-${{ runner.os }}-${{ inputs.cache-key }}-
+        key: xmake-apt-${{ runner.os }}-${{ inputs.cache-key }}-${{ hashFiles('engine/xmake.lua', 'tools/**/xmake.lua') }}
+        restore-keys: xmake-apt-${{ runner.os }}-${{ inputs.cache-key }}-
 
     # install-llvm-action has no LLVM 23, the PyPI builds do
     - name: Setup uv

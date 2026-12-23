@@ -3,15 +3,32 @@
 # reason shows on the PR itself and not only at the end of a long log.
 #
 #     bash .github/scripts/logged.sh xmake build -a
+#
+# --retry tries up to three times, for commands that download things. xmake keeps the
+# packages it already installed, so a new try only does what is missing.
+#
+#     bash .github/scripts/logged.sh --retry xmake f -y
 
 set -uo pipefail
+
+tries=1
+if [[ "${1:-}" == "--retry" ]]; then
+  tries=3
+  shift
+fi
 
 log="$(mktemp)"
 trap 'rm -f "${log}"' EXIT
 
-"$@" 2>&1 | tee "${log}"
-code="${PIPESTATUS[0]}"
-[[ "${code}" -eq 0 ]] && exit 0
+for ((try = 1; try <= tries; try++)); do
+  "$@" 2>&1 | tee "${log}"
+  code="${PIPESTATUS[0]}"
+  [[ "${code}" -eq 0 ]] && exit 0
+  if ((try < tries)); then
+    echo "try ${try} of ${tries} failed (exit ${code}), trying again"
+    sleep "${RETRY_DELAY:-15}"
+  fi
+done
 
 # annotations are one line: no colors, and newlines are escaped
 annotate() {

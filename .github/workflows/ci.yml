@@ -119,9 +119,9 @@ jobs:
           cache-key: ${{ matrix.toolchain }}-${{ matrix.mode }}
 
       - name: Configure
-        # -v on Linux makes xmake install packages one at a time. In parallel, libx11 and libx11#1
-        # (libsdl3 asks for it twice) share an install folder and delete each other's files
-        run: ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake f -y ${{ runner.os == 'Linux' && '-v' || '' }} -m ${{ matrix.mode }} ${{ matrix.toolchain != '' && format('--toolchain={0}', matrix.toolchain) || '' }}
+        # -v on Linux makes xmake install packages one at a time. In parallel, two copies of one
+        # package (libx11 and libx11#1) share an install folder and delete each other's files
+        run: ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh --retry' || '' }} xmake f -y ${{ runner.os == 'Linux' && '-v' || '' }} -m ${{ matrix.mode }} ${{ matrix.toolchain != '' && format('--toolchain={0}', matrix.toolchain) || '' }}
 
       - name: Build
         run: ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake build -a
