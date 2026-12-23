@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <AssemblyName>reflection_generator</AssemblyName>
+        <RootNamespace>ReflectionGenerator</RootNamespace>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- nix shell has runtime 8 windows may only have 10 -->
+        <RollForward>Major</RollForward>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <Company>nullptr Studios</Company>
+        <!-- xmake keeps obj in build/ so the sdk stops ignoring the one an ide leaves here -->
+        <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+    </PropertyGroup>
+
+    <!-- natives are content so they extract next to managed code -->
+    <PropertyGroup>
+        <PublishSingleFile>true</PublishSingleFile>
+        <SelfContained>false</SelfContained>
+        <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+        <DebugType>none</DebugType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Scriban" Version="7.6.1" />
+        <PackageReference Include="Spectre.Console" Version="0.49.1" />
+        <!-- package ships natives for every platform so take only ours -->
+        <PackageReference Include="TreeSitter.DotNet" Version="1.3.0" ExcludeAssets="native" GeneratePathProperty="true" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Output/Templates/*.scriban" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <Target Name="CollectTreeSitterNatives" BeforeTargets="AssignTargetPaths">
+        <PropertyGroup>
+            <TreeSitterNativeDir>$(PkgTreeSitter_DotNet)/runtimes/$(NETCoreSdkRuntimeIdentifier)/native</TreeSitterNativeDir>
+        </PropertyGroup>
+        <ItemGroup>
+            <TreeSitterNative Include="$(TreeSitterNativeDir)/*tree-sitter.*;$(TreeSitterNativeDir)/*tree-sitter-cpp.*" />
+            <None Include="@(TreeSitterNative)" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+        </ItemGroup>
+        <Error Condition="'@(TreeSitterNative)' == ''" Text="TreeSitter.DotNet ships no natives for '$(NETCoreSdkRuntimeIdentifier)' (looked in $(TreeSitterNativeDir))" />
+    </Target>
+
+</Project>

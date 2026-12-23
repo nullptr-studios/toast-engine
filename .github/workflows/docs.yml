@@ -1,0 +1,178 @@
+name: docs
+
+# Builds the documentation site (engine + editor), checks it, and publishes it
+# to GitHub Pages from main.
+#
+# The site reads the toast-editor repository too. Set these once in the repo
+# settings:
+#   vars.TOAST_EDITOR_REPO      owner/name of the editor repo, e.g. nullptr-studios/toast-editor
+#   secrets.TOAST_EDITOR_TOKEN  a fine-grained token with read access to it (only if it's private)
+# The editor repo sends a repository_dispatch ("editor-docs") when its main branch
+# changes, so its docs don't go stale either. GitHub runs those on the default
+# branch (dev), so they check out the engine's main themselves and publish that.
+# The github-pages environment has to allow deployments from both branches.
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  repository_dispatch:
+    types: [editor-docs]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.event_name == 'repository_dispatch' && 'refs/heads/main' || github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOXYGEN_VERSION: "1.18.0"
+
+jobs:
+  site:
+    name: build site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout engine
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'repository_dispatch' && 'main' || '' }}
+          fetch-depth: 0 # the docs task reads the latest tag for the version number
+
+      - name: Checkout editor
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.TOAST_EDITOR_REPO }}
+          ref: ${{ github.event.client_payload.ref || github.base_ref || github.ref_name }}
+          token: ${{ secrets.TOAST_EDITOR_TOKEN || github.token }}
+          path: toast-editor
+        continue-on-error: true
+        id: editor
+
+      - name: Fall back to the editor's main branch
+        if: steps.editor.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.TOAST_EDITOR_REPO }}
+          token: ${{ secrets.TOAST_EDITOR_TOKEN || github.token }}
+          path: toast-editor
+
+      - name: Checkout toast-curves
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-curves
+          path: toast-curves
+
+      - name: Checkout toast-discord
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-discord
+          path: toast-discord
+
+      - name: Checkout toast-fmod
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-fmod
+          path: toast-fmod
+
+      - name: Checkout toast-input
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-input
+          path: toast-input
+
+      - name: Checkout toast-steamworks
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-steamworks
+          path: toast-steamworks
+
+      - name: Setup xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      - name: Install doxygen and graphviz
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq graphviz fonts-dejavu-core
+          curl -fsSL "https://www.doxygen.nl/files/doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz" -o doxygen.tgz
+          tar -xzf doxygen.tgz
+          echo "$PWD/doxygen-${DOXYGEN_VERSION}/bin" >> "$GITHUB_PATH"
+
+      - name: Check doc changes are comment-only
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          # only PRs labelled "docs" promise not to touch code
+          if [[ "${{ contains(github.event.pull_request.labels.*.name, 'docs') }}" == "true" ]]; then
+            xmake docs -P docs/xmake --ref="origin/${{ github.base_ref }}" comment-only
+          else
+            echo "not a docs PR, skipping"
+          fi
+
+      - name: Build
+        # -P keeps xmake from loading the engine project (and its packages) just to run the docs task
+        run: xmake docs -P docs/xmake --strict --editor="${{ github.workspace }}/toast-editor" build
+
+      - name: Upload warnings log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doxygen-warnings
+          path: build/docs/warnings.log
+          if-no-files-found: ignore
+
+      - name: Upload site
+        if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request') || github.event_name == 'repository_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/docs/html
+
+  examples:
+    name: build tutorial examples (${{ matrix.os }})
+    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || fromJSON('["self-hosted","Linux","X64"]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows, linux]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'repository_dispatch' && 'main' || '' }}
+
+      - uses: ./.github/actions/setup-toast
+
+      - name: Build the engine SDK
+        run: |
+          xmake f -y -m release
+          xmake build -a
+          xmake install -o build/sdk toast-engine
+
+      - name: Build every example
+        shell: bash
+        env:
+          TOAST_SDK: ${{ github.workspace }}/build/sdk
+        run: xmake docs -P docs/xmake --os=${{ matrix.os }} examples
+
+  deploy:
+    name: publish
+    if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request') || github.event_name == 'repository_dispatch'
+    needs: [site, examples]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

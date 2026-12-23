@@ -1,0 +1,35 @@
+-- ============================================================
+-- AUTO-GENERATED FILE - DO NOT MODIFY DIRECTLY
+-- Changes will not persist
+-- ============================================================
+
+{{ for struct in structs ~}}
+--- `[[ToastStruct]]`: passed to and from Lua as a plain table with these keys.
+---@class {{ struct.name }}
+{{ for field in struct.fields ~}}
+---@field {{ field.name }} {{ field.lua_type }}
+{{ end ~}}
+
+{{ end ~}}
+{{ for table in tables ~}}
+{{ table }} = {{ table }} or {}
+{{ end ~}}
+{{ if tables.size > 0 ~}}
+
+{{ end ~}}
+{{ for node in nodes ~}}
+---@class {{ node.name }}{{ node.inheritance }}
+{{ for field in node.fields ~}}
+---@field {{ field.name }} {{ field.lua_type }}
+{{ end ~}}
+{{ for method in node.methods ~}}
+---@field {{ method.name }} {{ method.lua_type }}
+{{ end ~}}
+{{ for signal in node.signals ~}}
+---@field {{ signal.name }} {{ signal.lua_type }}
+{{ end ~}}
+
+---@type TypeMarker<{{ node.name }}>
+{{ node.marker }} = nil
+
+{{ end ~}}

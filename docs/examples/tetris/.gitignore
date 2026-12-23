@@ -1,0 +1,17 @@
+.toast/
+build/
+saveData/
+lib/build/
+lib/.xmake/
+lib/generated/
+lib/include/
+lib/out/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+.cache/
+
+**/imgui.ini
+lib/compile_commands.json

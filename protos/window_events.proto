@@ -1,0 +1,64 @@
+/**
+ * @file window_events.proto
+ * @author Xein
+ * @date 15 Jun 2026
+ */
+
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+package proto.events;
+
+message ExitApplication {}
+
+message WindowClose {
+  uint32 window_id = 1;
+}
+
+message WindowDrop {
+  repeated string paths = 1;
+}
+
+message WindowKey {
+  int32 key = 1;
+  int32 scancode = 2;
+  int32 actions = 3;
+  int32 mods = 4;
+}
+
+message WindowChar {
+  uint32 key = 1;
+}
+
+message WindowMousePosition {
+  float x = 1;
+  float y = 2;
+}
+
+message WindowMouseButton {
+  int32 button = 1;
+  int32 action = 2;
+  int32 mods = 3;
+}
+
+message WindowMouseScroll {
+  float x = 1;
+  float y = 2;
+}
+
+message WindowResize {
+  int32 width = 1;
+  int32 height = 2;
+}
+
+message WindowDisplayScale {
+  float scale = 1;
+}
+
+message WindowMouseLock {
+  bool locked = 1;
+}
+
+// The game window (or the editor viewport) gained or lost keyboard focus.
+message WindowFocus {
+  bool focused = 1;
+}

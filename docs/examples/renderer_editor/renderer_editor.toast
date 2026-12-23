@@ -1,0 +1,19 @@
+# Tutorial 10: the OpenGL renderer, showing its picture in the editor's viewport.
+name = "Docs OpenGL Renderer (editor)"
+author = "Toast Engine"
+
+id = "com.toast.docs.renderer_editor"
+
+namespace = "edr"
+
+version = [0, 1, 0]
+
+dependencies = []
+
+[Metadata]
+color = "Orange"
+icon = "monitor"
+description = "The OpenGL tutorial renderer, plus an editor::IViewport so the editor can show and drive it"
+
+[Config]
+order = 0

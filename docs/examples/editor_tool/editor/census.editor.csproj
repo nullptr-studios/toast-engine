@@ -1,0 +1,25 @@
+<!--
+  The census tool's editor extension. The editor builds every .csproj in editor/
+  with `dotnet build` and loads it next to the native library.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- The editor passes ToastEditorDir when it builds; an IDE build falls back to TOAST_EDITOR_SDK, which the editor sets when it starts. -->
+	<PropertyGroup>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and '$(TOAST_EDITOR_SDK)' != ''">$([MSBuild]::EnsureTrailingSlash('$(TOAST_EDITOR_SDK)'))</ToastEditorDir>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' != ''">$([MSBuild]::EnsureTrailingSlash('$(ToastEditorDir)'))</ToastEditorDir>
+	</PropertyGroup>
+	<Import Project="$(ToastEditorDir)EditorExtension.props" />
+
+	<PropertyGroup>
+		<RootNamespace>editor.Census</RootNamespace>
+		<AssemblyName>census.editor</AssemblyName>
+	</PropertyGroup>
+
+	<!--! [protobuf] -->
+	<ItemGroup>
+		<!-- protoc for C#: turns the shared .proto into the message classes Events.Send and Listener use -->
+		<PackageReference Include="Grpc.Tools" Version="2.80.0" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+		<Protobuf Include="..\protos\census_events.proto" GrpcServices="None" Link="Protos\census_events.proto" />
+	</ItemGroup>
+	<!--! [protobuf] -->
+</Project>

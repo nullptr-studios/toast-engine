@@ -1,0 +1,116 @@
+// ============================================================
+// AUTO-GENERATED FILE - DO NOT MODIFY DIRECTLY
+// Changes will not persist
+// ============================================================
+
+// NOLINTBEGIN
+// clang-format off
+{{ for node in registry.nodes ~}}
+#include "{{ node.slug }}.generated.hpp"
+{{ end ~}}
+{{ for event in registry.events ~}}
+#include <{{ event.source_file }}>
+{{ end ~}}
+{{ for include in registry.includes ~}}
+#include <{{ include }}>
+{{ end ~}}
+#include <toast/reflect/reflect_node.hpp>
+#include <toast/scripting/lua_event.hpp>
+{{ if registry.structs.size > 0 || registry.assets.size > 0 ~}}
+#include <toast/scripting/lua.hpp>
+#include <toast/assets/asset_type.hpp>
+#include <toast/assets/schema.hpp>
+{{ end ~}}
+#include <toast/log.hpp>
+#include <array>
+// clang-format on
+
+namespace toast {
+template<class T>
+auto nodeTypeInfo() noexcept -> const NodeInfo* {
+	return &Reflect<T>::type_info;
+}
+{{ for node in registry.nodes ~}}
+template {{ registry.api_macro }} auto nodeTypeInfo<{{ node.qualified_name }}>() noexcept -> const NodeInfo*;
+{{ end ~}}
+
+{{ for struct in registry.structs ~}}
+// [[ToastStruct]] {{ struct.qualified_name }}
+static constexpr toast::lua::_detail::StructField k_struct_{{ for.index }}_fields[] = {
+{{ for field in struct.fields ~}}
+	toast::lua::_detail::structField<{{ struct.qualified_name }}, &{{ struct.qualified_name }}::{{ field.name }}>({{ field.literal }}),
+{{ end ~}}
+};
+{{ end ~}}
+
+void {{ registry.register_fn }}() {
+{{ if registry.nodes.size > 0 ~}}
+	static const std::array<const NodeInfo*, {{ registry.nodes.size }}> all_types = { {
+{{ for node in registry.nodes ~}}
+		&Reflect<{{ node.qualified_name }}>::type_info,
+{{ end ~}}
+	} };
+	for (const auto* info : all_types) {
+		NodeRegistry::registerNode(info);
+	}
+{{ end ~}}
+{{ for event in registry.events ~}}
+	scripting::registerLuaEvent<{{ event.qualified_name }}, {{ event.sendable }}>("{{ event.name }}"{{ for field in event.fields }},
+		scripting::luaEventField<{{ event.qualified_name }}>("{{ field.name }}", "{{ field.type_name }}",
+			[](const {{ event.qualified_name }}& e) -> const auto& { return e.{{ field.name }}; },
+			[](auto& e, auto&& v) { e.{{ field.name }} = std::forward<decltype(v)>(v); }){{ end }});
+{{ end ~}}
+{{ for struct in registry.structs ~}}
+	toast::lua::_detail::registerStruct<{{ struct.qualified_name }}>({{ struct.name_literal }}, k_struct_{{ for.index }}_fields);
+{{ end ~}}
+{{ for asset in registry.assets ~}}
+	{
+		// [[ToastAsset]] {{ asset.qualified_name }}
+		using T = {{ asset.qualified_name }};
+		::assets::AssetTypeInfo info {
+		  .type = {{ asset.type_literal }},
+		  .cpp_type = {{ asset.cpp_literal }},
+		  .lua_name = {{ asset.lua_literal }},
+		  .loader = ::assets::Loader::{{ asset.loader }},
+		  .reload = ::assets::Reload::{{ asset.reload }},
+		};
+{{ if asset.loader == "raw" ~}}
+		info.load_raw = [](std::vector<u8> bytes) -> std::unique_ptr<::assets::Asset> { return T::load(std::move(bytes)); };
+{{ else if asset.loader == "toml" ~}}
+		info.load_toml = [](const toml::table& table) -> std::unique_ptr<::assets::Asset> { return T::load(table); };
+{{ else ~}}
+		info.load_schema_toml = [](const toml::table& table, const ::assets::Handle<::assets::Schema>& schema) -> std::unique_ptr<::assets::Asset> {
+			return T::load(table, schema);
+		};
+{{ end ~}}
+{{ if asset.has_reload ~}}
+		info.reload_in_place = [](::assets::Asset& asset, std::vector<u8> bytes) {
+			static_cast<T&>(asset).reload(std::move(bytes));
+			return true;
+		};
+{{ end ~}}
+{{ if asset.has_create ~}}
+		info.create = [] { return T::create(); };
+{{ end ~}}
+{{ if asset.has_import ~}}
+		info.import = [](::assets::ImportContext& ctx, const nlohmann::json& json) -> ::assets::ImportResult {
+			typename T::ImportSettings settings {};
+{{ for field in asset.settings_fields ~}}
+			if (auto it = json.find({{ field.literal }}); it != json.end()) {
+				it->get_to(settings.{{ field.name }});
+			}
+{{ end ~}}
+			return T::import(ctx, settings);
+		};
+{{ end ~}}
+{{ if asset.has_thumbnail ~}}
+		info.thumbnail = [](::assets::ThumbnailContext& ctx) { return T::thumbnail(ctx); };
+{{ end ~}}
+		::assets::setHandleType<T>(info);
+		::assets::registerType(info);
+	}
+{{ end ~}}
+	TOAST_TRACE("Reflection", "Registered {{ registry.nodes.size }} nodes, {{ registry.structs.size }} structs and {{ registry.assets.size }} assets ({{ registry.register_fn }})");
+}
+} // namespace toast
+// NOLINTEND

@@ -1,0 +1,223 @@
+/*
+ * Toast Engine docs theme, layered on top of doxygen-awesome-css.
+ * Only override what we need: brand color, a few custom blocks, figures.
+ */
+
+html {
+  --primary-color: #c2621d;
+  --primary-dark-color: #9a4c14;
+  --primary-light-color: #e38a45;
+  --page-font-size: 15.6px;
+  --navigation-font-size: 14.4px;
+  --toc-font-size: 13.4px;
+  --content-maxwidth: 980px;
+  --toast-callout-bg: #fbf3ea;
+  --toast-callout-border: #e8b98a;
+  --toast-red: #e5322d;
+}
+
+html.dark-mode {
+  --primary-color: #e99a5c;
+  --primary-dark-color: #f3b989;
+  --primary-light-color: #b86a2e;
+  --toast-callout-bg: #2b2119;
+  --toast-callout-border: #6e4a2b;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light-mode) {
+    --primary-color: #e99a5c;
+    --primary-dark-color: #f3b989;
+    --primary-light-color: #b86a2e;
+    --toast-callout-bg: #2b2119;
+    --toast-callout-border: #6e4a2b;
+  }
+}
+
+#projectname a,
+#projectlogo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Figures and screenshots ------------------------------------------------ */
+
+div.image img,
+div.toast-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+div.image .caption {
+  font-size: 0.92em;
+  color: var(--page-secondary-foreground-color);
+  margin-top: 0.6em;
+}
+
+/* "Under the hood" and other custom blocks ------------------------------- */
+
+dl.section.toast-hood,
+div.toast-hood {
+  background: var(--toast-callout-bg);
+  border-left: 4px solid var(--toast-callout-border);
+  border-radius: 0 6px 6px 0;
+  padding: 0.7em 1em;
+  margin: 1.2em 0;
+}
+
+div.toast-hood > p:first-child {
+  margin-top: 0;
+}
+
+div.toast-hood-title {
+  font-weight: 600;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary-dark-color);
+  margin-bottom: 0.3em;
+}
+
+/* Labels like noexcept, private or [[Reflect]]: small white text on the brand orange is hard to read,
+   so only the outline is orange */
+
+span.mlabel {
+  background: none;
+  border: 1px solid var(--primary-color);
+  color: var(--page-foreground-color);
+  padding: 3px 8px;
+}
+
+/* Little inline badges produced by the \threadsafe, \mainthread, \since aliases */
+
+span.toast-badge {
+  display: inline-block;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.3em 0.55em;
+  border-radius: 999px;
+  margin-right: 0.4em;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+span.toast-badge.threadsafe {
+  background: #e3f3e6;
+  color: #1f6b33;
+}
+
+span.toast-badge.mainthread {
+  background: #fdecd9;
+  color: #8a4510;
+}
+
+span.toast-badge.since {
+  background: #e7ecf7;
+  color: #2c4a8a;
+}
+
+span.toast-badge.platform {
+  background: #eee6f6;
+  color: #5b2f86;
+}
+
+html.dark-mode span.toast-badge.threadsafe { background: #1d3524; color: #9fd8ac; }
+html.dark-mode span.toast-badge.mainthread { background: #3b2a1a; color: #f2c391; }
+html.dark-mode span.toast-badge.since { background: #1e2740; color: #a9bdf0; }
+html.dark-mode span.toast-badge.platform { background: #2d2140; color: #cdb2ee; }
+
+/* Step lists in tutorials read better with a bit more air ------------------ */
+
+div.contents ol > li {
+  margin-bottom: 0.35em;
+}
+
+/* Comparison tables: make the first column read as a label --------------- */
+
+table.markdownTable td:first-child {
+  font-weight: 500;
+}
+
+/* Mermaid diagrams: centre them and stop them from overflowing on phones */
+
+div.mermaid,
+pre.mermaid {
+  text-align: center;
+  overflow-x: auto;
+  background: transparent;
+  border: none;
+}
+
+/* A diagram taller than the window is scaled down so it shows whole. */
+pre.mermaid svg {
+  max-height: max(82vh, 600px);
+}
+
+pre.mermaid svg .cluster rect {
+  fill: transparent !important;
+  stroke-dasharray: 5 4;
+}
+
+/* Doxygen asks for a scrollbar even when the graph fits. */
+div.contents div.dotgraph {
+  overflow-x: auto !important;
+}
+
+/* Landing page cards ------------------------------------------------------ */
+
+div.toast-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 1.4em 0 2em;
+}
+
+div.toast-cards a.toast-card {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--separator-color);
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--page-background-color);
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+div.toast-cards a.toast-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+div.toast-cards a.toast-card strong {
+  display: block;
+  color: var(--primary-color);
+  margin-bottom: 4px;
+}
+
+div.toast-cards a.toast-card span {
+  font-size: 0.93em;
+  color: var(--page-secondary-foreground-color);
+}
+
+/* "List of all members", moved under the class description by toast.js ----- */
+
+a.toast-members-button,
+a.toast-members-button:visited {
+  display: inline-block;
+  margin: 0.4em 0 1.6em;
+  padding: 0.5em 1em;
+  border: 1px solid var(--primary-color);
+  border-radius: 6px;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.toast-members-button:hover {
+  background: var(--primary-color);
+  color: var(--page-background-color);
+  text-decoration: none;
+}

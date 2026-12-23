@@ -1,0 +1,21 @@
+.xmake/
+build/
+[Oo]bj/
+[Tt]arget/
+
+# MacOS Cache
+.DS_Store
+
+# Documentation
+html/
+
+# IDEs
+.idea/
+.vs/
+.vscode/
+.cache/
+
+# generated Lua and xmake reference pages (xmake docs build)
+docs/.generated/
+compile_commands.json
+engine/include

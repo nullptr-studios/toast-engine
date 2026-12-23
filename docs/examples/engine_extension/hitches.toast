@@ -1,0 +1,11 @@
+name = "Hitches"
+author = "Toast Engine docs"
+id = "com.toast.docs.hitches"
+namespace = "hitches"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Red"
+icon = "activity"
+description = "Logs frames that take too long"
