@@ -10,6 +10,7 @@ target("player", function ()
 	set_group("tools")
 	set_default(false)
 	add_rules("csharp")
+	set_toolchains("dotnet") -- --toolchain=gcc and the like replace the default ones, and they have no C# compiler
 	add_files("src/*.cs")
 	add_deps("toast-engine", { inherit = false }) -- loaded throug p/invoxe so dont link
 	set_symbols("none")

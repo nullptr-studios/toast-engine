@@ -162,8 +162,10 @@ jobs:
           cache-key: gcc-release
 
       - name: Build the engine SDK
+        # -v on Linux makes xmake install packages one at a time. In parallel, libx11 and libx11#1
+        # (libsdl3 asks for it twice) share an install folder and delete each other's files
         run: |
-          ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake f -y -m release
+          ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake f -y ${{ runner.os == 'Linux' && '-v' || '' }} -m release
           ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake build -a
           xmake install -o build/sdk toast-engine
           xmake install -o build/sdk reflection_generator
