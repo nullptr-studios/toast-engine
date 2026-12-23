@@ -60,6 +60,9 @@ rule("toast.extension")
 		else
 			target:add("defines", macro .. "=__attribute__((visibility(\"default\")))", { public = true })
 		end
+		if target:is_plat("linux") then
+			target:add("shflags", "-Wl,-soname,lib" .. m.library .. ".so", { force = true })
+		end
 
 		target:set("values", "toast.module", m.id)
 		target:set("values", "toast.namespace", m.namespace)

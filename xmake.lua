@@ -28,6 +28,8 @@ if is_plat("windows") then
 	-- c4324 padding is on purpose from math type alignment
 	-- reflection attributes are read by the generator not the compiler
 	add_cxflags("/wd4251", "/wd4275", "/wd4324", "/wd4702", "/wd5030", "/wd5222", { tools = { "cl", "clang_cl" } })
+else
+	add_cxflags("-Wno-attributes")
 end
 
 -- generate compile commands

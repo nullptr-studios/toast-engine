@@ -9,6 +9,9 @@ add_requires("lz4", "indicators")
 
 target("toast-pack", function()
 	set_kind("static")
+	if not is_plat("windows", "mingw") then
+		add_cxflags("-fPIC")
+	end
 	set_default(false)
 	set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/lib")
 	set_basename("toast_pack")

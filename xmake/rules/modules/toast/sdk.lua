@@ -6,6 +6,7 @@
 ]]
 
 import("core.project.config")
+import("core.package.package")
 
 --- Returns the engine SDK folder
 ---
@@ -50,9 +51,14 @@ function apply(target)
 		target:set("runtimes", "MD")
 		target:add("defines", "NOMINMAX", "WIN32_LEAN_AND_MEAN")
 		target:add("cxflags", "/wd4251", "/wd4275", "/utf-8", { tools = { "cl", "clang_cl" } })
+	else
+		target:add("cxflags", "-Wno-attributes")
 	end
 	target:add("includedirs", path.join(sdk, "include"))
 	target:add("linkdirs", path.join(sdk, "lib"))
+	if not target:is_plat("windows") then
+		target:add("linkdirs", sdk)
+	end
 	target:add("links", "toast_engine")
 
 	local tracy = path.join(sdk, "xmake", "tracy_defines.txt")
@@ -77,4 +83,24 @@ function copy_binaries(target)
 	local root = dir()
 	local from = os.isfile(path.join(root, "toast_engine.dll")) and root or path.join(root, "bin")
 	os.trycp(path.join(from, "*.dll"), target:targetdir())
+end
+
+--- Copies the shared libraries of every package the target uses, dependencies included, to a folder
+---@param target target The xmake target
+---@param outdir string The folder to copy to
+function copy_shared_libs(target, outdir)
+	if target:is_plat("windows", "mingw") then
+		return
+	end
+	local packages = path.absolute(package.installdir())
+	for _, pkg in ipairs(target:orderpkgs()) do
+		-- libfiles also lists the libraries of the package's own dependencies
+		for _, lib in ipairs(table.wrap(pkg:get("libfiles"))) do
+			local name = path.filename(lib)
+			local shared = name:endswith(".so") or name:find(".so.", 1, true) or name:endswith(".dylib")
+			if shared and path.absolute(lib):startswith(packages .. path.sep()) then
+				os.cp(lib, outdir .. "/", { symlink = true, force = true })
+			end
+		end
+	end
 end

@@ -231,8 +231,8 @@ function resolve(target)
 end
 
 --- Resolves the dependencies and adds their include folders, link folders and
---- libraries to the target; on Windows it also defines each dependency's export
---- macro as dllimport
+--- libraries to the target, and defines each dependency's export macro: dllimport
+--- on Windows, default visibility elsewhere
 ---@param target target The xmake target
 function load(target)
 	local list = resolve(target)
@@ -243,6 +243,9 @@ function load(target)
 		target:add("links", e.library)
 		if target:is_plat("windows") then
 			target:add("defines", e.namespace:upper() .. "_API=__declspec(dllimport)")
+		else
+			target:add("linkdirs", e.bindir)
+			target:add("defines", e.namespace:upper() .. "_API=__attribute__((visibility(\"default\")))")
 		end
 	end
 end

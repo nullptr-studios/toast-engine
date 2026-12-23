@@ -37,13 +37,16 @@
 
     <Target Name="CollectTreeSitterNatives" BeforeTargets="AssignTargetPaths">
         <PropertyGroup>
-            <TreeSitterNativeDir>$(PkgTreeSitter_DotNet)/runtimes/$(NETCoreSdkRuntimeIdentifier)/native</TreeSitterNativeDir>
+            <TreeSitterRid>$(NETCoreSdkRuntimeIdentifier)</TreeSitterRid>
+            <TreeSitterRid Condition="'$(TreeSitterRid)' == 'arch-x64'">linux-x64</TreeSitterRid>
+            <TreeSitterRid Condition="'$(TreeSitterRid)' == 'arch-arm64'">linux-arm64</TreeSitterRid>
+            <TreeSitterNativeDir>$(PkgTreeSitter_DotNet)/runtimes/$(TreeSitterRid)/native</TreeSitterNativeDir>
         </PropertyGroup>
         <ItemGroup>
             <TreeSitterNative Include="$(TreeSitterNativeDir)/*tree-sitter.*;$(TreeSitterNativeDir)/*tree-sitter-cpp.*" />
             <None Include="@(TreeSitterNative)" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
         </ItemGroup>
-        <Error Condition="'@(TreeSitterNative)' == ''" Text="TreeSitter.DotNet ships no natives for '$(NETCoreSdkRuntimeIdentifier)' (looked in $(TreeSitterNativeDir))" />
+        <Error Condition="'@(TreeSitterNative)' == ''" Text="TreeSitter.DotNet ships no natives for '$(TreeSitterRid)' (looked in $(TreeSitterNativeDir))" />
     </Target>
 
 </Project>

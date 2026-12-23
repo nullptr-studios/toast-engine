@@ -57,17 +57,21 @@ target("toast-engine", function()
 	add_deps("toast-types", { public = true })
 	add_deps("toast-pack", "reflection_generator")
 
+	-- a system package can put /usr/lib in the search path, and -llua would pick the system's Lua over ours
+	add_packages("lua")
 	add_packages("glm", "tracy", "toml++", "nlohmann_json", { public = true })
 	if is_plat("windows") then
 		add_defines("TRACY_IMPORTS", { public = true })
 		add_links("TracyClient")
 	end
-	add_packages("lz4", "sqlite3", "cpptrace", "asio", "libsdl3", "lua", "luabridge3", "protobuf-cpp")
+	add_packages("lz4", "sqlite3", "cpptrace", "asio", "libsdl3", "luabridge3", "protobuf-cpp")
 
 	if is_plat("windows") then
 		add_syslinks("user32", "shell32", "ole32", "dbghelp", "ws2_32")
 	elseif is_plat("linux") then
 		add_syslinks("dl", "pthread")
+		add_rpathdirs("$ORIGIN")
+		add_shflags("-Wl,-soname,libtoast_engine.so", { force = true })
 	end
 
 	after_build(function(target)
@@ -77,7 +81,10 @@ target("toast-engine", function()
 			end
 		end
 
-		-- same layout as an installed sdk, so a build folder works as TOAST_SDK
+		import("toast.sdk", { alias = "toast_sdk" })
+		toast_sdk.copy_shared_libs(target, target:targetdir())
+
+		-- same layout as an installed sdk
 		os.cp(path.join(os.projectdir(), ".clang-format"), target:targetdir())
 		local paths = target:data("toast.reflect.paths")
 		if paths and os.isfile(paths.database) then
@@ -146,6 +153,9 @@ target("toast-engine", function()
 				os.cp(dll, sdk)
 			end
 		end
+
+		import("toast.sdk", { alias = "toast_sdk" })
+		toast_sdk.copy_shared_libs(target, sdk)
 
 		local paths = target:data("toast.reflect.paths")
 		if paths and os.isfile(paths.database) then
