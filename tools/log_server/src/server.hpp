@@ -64,7 +64,7 @@ public:
 	 * @param port  TCP port, 12801 in the shipped server
 	 * @return Never completes normally; throws if the port can't be bound
 	 */
-	asio::awaitable<void> runTuiListener(u16 port);
+	auto runTuiListener(u16 port) -> asio::awaitable<void>;
 
 	/**
 	 * @brief Answers LAN discovery probes on UDP 12802
@@ -76,7 +76,7 @@ public:
 	 * @param tui_port  Port to advertise for viewers
 	 * @return Runs until the io_context stops
 	 */
-	asio::awaitable<void> runDiscovery(u16 tui_port);
+	auto runDiscovery(u16 tui_port) -> asio::awaitable<void>;
 
 	/**
 	 * @brief Accepts engine connections one at a time and records each as a session
@@ -90,7 +90,7 @@ public:
 	 * @param infinite  Keep accepting engines, without it the process exits right after the first session
 	 * @return Never completes normally; throws if the port can't be bound
 	 */
-	asio::awaitable<void> runEngineListener(u16 port, bool infinite);
+	auto runEngineListener(u16 port, bool infinite) -> asio::awaitable<void>;
 
 private:
 	/**
@@ -98,13 +98,13 @@ private:
 	 * @param socket  Accepted connection
 	 * @return Completes when the viewer is gone
 	 */
-	asio::awaitable<void> handleTuiConnection(asio::ip::tcp::socket socket);
+	auto handleTuiConnection(asio::ip::tcp::socket socket) -> asio::awaitable<void>;
 
 	/**
 	 * @brief Waits until every viewer's queue is empty, or 500 ms, whichever comes first
 	 * @return Completes when flushed or timed out
 	 */
-	asio::awaitable<void> flushTuiSessions();
+	auto flushTuiSessions() -> asio::awaitable<void>;
 
 	void closeTuiSessions();
 

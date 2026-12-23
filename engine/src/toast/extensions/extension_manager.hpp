@@ -370,7 +370,7 @@ private:
 	 * @param fraction Clamped to 0..1
 	 * @param message  Text
 	 */
-	void progress(const std::string& id, i32 stage, f32 fraction, std::string message);
+	void progress(const std::string& id, i32 stage, f32 fraction, std::string message) const;
 	/**
 	 * @brief Expands a set of ids with everything that depends on them, directly or not
 	 * @param ids Starting ids

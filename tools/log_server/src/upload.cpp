@@ -562,7 +562,7 @@ static auto spawnDetached(const std::vector<std::string>& args) -> bool {
 // POSIX version of spawnDetached(): fork, start a new session, close every
 // inherited descriptor except stdio (pointed at /dev/null) and exec
 // ourselves. Linux only, since it reads /proc/self/exe.
-static bool spawnDetached(const std::vector<std::string>& args) {
+static auto spawnDetached(const std::vector<std::string>& args) -> bool {
 	std::error_code ec;
 	const fs::path exe = fs::read_symlink("/proc/self/exe", ec);
 	if (ec) {
@@ -572,6 +572,7 @@ static bool spawnDetached(const std::vector<std::string>& args) {
 	storage.push_back(exe.string());
 	storage.insert(storage.end(), args.begin(), args.end());
 	std::vector<char*> argv;
+	argv.reserve(storage.size() + 1);
 	for (auto& arg : storage) {
 		argv.push_back(arg.data());
 	}

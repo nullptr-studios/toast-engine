@@ -22,7 +22,7 @@ namespace log_server {
  *
  * @return The URL, read from the environment on every call
  */
-inline std::string remoteBaseUrl() {
+inline auto remoteBaseUrl() -> std::string {
 	std::string url = "http://kenzo.nullptr.es:8080";
 	if (const char* env = std::getenv("KENZO_REMOTE_URL"); env != nullptr && *env != '\0') {
 		url = env;

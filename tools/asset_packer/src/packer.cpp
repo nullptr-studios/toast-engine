@@ -149,7 +149,7 @@ static auto run(int argc, char** argv) -> int {
 		e.offset = offset;
 		e.orig_size = orig_size;
 		e.stored_size = payload.size();
-		e.flags = is_compressed ? pack::FLAG_COMPRESSED : 0;
+		e.flags = is_compressed ? pack::flag_compressed : 0;
 		total_orig += e.orig_size;
 		total_stored += e.stored_size;
 		entries.push_back(std::move(e));
@@ -170,7 +170,7 @@ static auto run(int argc, char** argv) -> int {
 	pack::writeTable(out, entries);
 
 	// rewrite header with final values
-	// The header has a fixed size (HEADER_SIZE), so rewriting it in place
+	// The header has a fixed size (header_size), so rewriting it in place
 	// can't shift any data written after it.
 	out.seekp(0);
 	pack::writeHeader(out, {static_cast<u32>(entries.size()), table_offset});

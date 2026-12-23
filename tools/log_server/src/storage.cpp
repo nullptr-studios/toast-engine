@@ -217,7 +217,7 @@ static void closeFile(NativeFile file) {
 using NativeFile = int;
 constexpr NativeFile no_file = -1;
 
-static NativeFile createNewFile(const fs::path& path, std::error_code& ec) {
+static auto createNewFile(const fs::path& path, std::error_code& ec) -> NativeFile {
 	const int fd = ::open(path.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0666);
 	if (fd < 0) {
 		ec.assign(errno, std::generic_category());
@@ -225,7 +225,7 @@ static NativeFile createNewFile(const fs::path& path, std::error_code& ec) {
 	return fd;
 }
 
-static bool writeSome(NativeFile file, const char* data, usize size, usize& written, std::error_code& ec) {
+static auto writeSome(NativeFile file, const char* data, usize size, usize& written, std::error_code& ec) -> bool {
 	for (;;) {
 		const ssize_t count = ::write(file, data, size);
 		if (count >= 0) {
@@ -239,7 +239,7 @@ static bool writeSome(NativeFile file, const char* data, usize size, usize& writ
 	}
 }
 
-static bool syncFile(NativeFile file, std::error_code& ec) {
+static auto syncFile(NativeFile file, std::error_code& ec) -> bool {
 	if (::fsync(file) != 0) {
 		ec.assign(errno, std::generic_category());
 		return false;
@@ -408,7 +408,8 @@ public:
 	 * @brief Flushes the file to disk before it's closed and uploaded
 	 * @return The sync error, or none
 	 */
-	auto finish() -> std::error_code {
+	[[nodiscard]]
+	auto finish() const -> std::error_code {
 		std::error_code ec;
 		syncFile(file, ec);
 		return ec;

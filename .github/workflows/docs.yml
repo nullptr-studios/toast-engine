@@ -1,32 +1,40 @@
 name: docs
 
-# Builds the documentation site (engine + editor), checks it, and publishes it
-# to GitHub Pages from main.
+# Builds the documentation site (engine + editor) and checks it. Pull requests and
+# pushes to dev stop there.
 #
-# The site reads the toast-editor repository too. Set these once in the repo
-# settings:
-#   vars.TOAST_EDITOR_REPO      owner/name of the editor repo, e.g. nullptr-studios/toast-editor
+# A merge to main publishes it: release.yml calls this workflow once the new tag
+# exists (so the site shows the right version), and the site is pushed to the docs
+# branch, which GitHub Pages serves at docs.nullptr.es.
+#
+# The site reads the toast-editor repository too. Both settings are optional:
+#   vars.TOAST_EDITOR_REPO      owner/name of the editor repo, default nullptr-studios/toast-editor
 #   secrets.TOAST_EDITOR_TOKEN  a fine-grained token with read access to it (only if it's private)
-# The editor repo sends a repository_dispatch ("editor-docs") when its main branch
-# changes, so its docs don't go stale either. GitHub runs those on the default
-# branch (dev), so they check out the engine's main themselves and publish that.
-# The github-pages environment has to allow deployments from both branches.
 
 on:
   push:
-    branches: [main, dev]
+    branches: [dev]
   pull_request:
     branches: [main, dev]
-  repository_dispatch:
-    types: [editor-docs]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Tag or branch to build
+        type: string
+        required: true
+      publish:
+        description: Push the site to the docs branch
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: docs-${{ github.event_name == 'repository_dispatch' && 'refs/heads/main' || github.ref }}
-  cancel-in-progress: true
+  group: docs-${{ github.workflow }}-${{ github.ref }}
+  # half a publish is worse than a late one
+  cancel-in-progress: ${{ !inputs.publish }}
 
 env:
   DOXYGEN_VERSION: "1.18.0"
@@ -39,14 +47,14 @@ jobs:
       - name: Checkout engine
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'repository_dispatch' && 'main' || '' }}
+          ref: ${{ inputs.ref }}
           fetch-depth: 0 # the docs task reads the latest tag for the version number
 
       - name: Checkout editor
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.TOAST_EDITOR_REPO }}
-          ref: ${{ github.event.client_payload.ref || github.base_ref || github.ref_name }}
+          repository: ${{ vars.TOAST_EDITOR_REPO || 'nullptr-studios/toast-editor' }}
+          ref: ${{ github.base_ref || github.ref_name }}
           token: ${{ secrets.TOAST_EDITOR_TOKEN || github.token }}
           path: toast-editor
         continue-on-error: true
@@ -56,7 +64,7 @@ jobs:
         if: steps.editor.outcome == 'failure'
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.TOAST_EDITOR_REPO }}
+          repository: ${{ vars.TOAST_EDITOR_REPO || 'nullptr-studios/toast-editor' }}
           token: ${{ secrets.TOAST_EDITOR_TOKEN || github.token }}
           path: toast-editor
 
@@ -106,7 +114,7 @@ jobs:
           echo "$PWD/doxygen-${DOXYGEN_VERSION}/bin" >> "$GITHUB_PATH"
 
       - name: Check doc changes are comment-only
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && !inputs.publish
         shell: bash
         run: |
           set -euo pipefail
@@ -131,14 +139,15 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload site
-        if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request') || github.event_name == 'repository_dispatch'
-        uses: actions/upload-pages-artifact@v3
+        if: inputs.publish
+        uses: actions/upload-artifact@v4
         with:
+          name: site
           path: build/docs/html
 
   examples:
     name: build tutorial examples (${{ matrix.os }})
-    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || fromJSON('["self-hosted","Linux","X64"]') }}
+    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -146,9 +155,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'repository_dispatch' && 'main' || '' }}
+          ref: ${{ inputs.ref }}
 
       - uses: ./.github/actions/setup-toast
+        with:
+          cache-key: gcc-release
 
       - name: Build the engine SDK
         run: |
@@ -164,15 +175,45 @@ jobs:
 
   deploy:
     name: publish
-    if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request') || github.event_name == 'repository_dispatch'
+    if: inputs.publish
     needs: [site, examples]
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Checkout the docs branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs
+          path: docs-branch
+
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - name: Push to the docs branch
+        shell: bash
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+          test -f site/index.html
+
+          find docs-branch -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r site/. docs-branch/
+          touch docs-branch/.nojekyll
+          # everything on the branch gets replaced, and without this file pages drops the domain
+          echo "docs.nullptr.es" > docs-branch/CNAME
+
+          cd docs-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Docs unchanged, nothing to publish."
+            exit 0
+          fi
+          git commit -q -m "Update docs for ${REF}"
+          git push origin HEAD:docs

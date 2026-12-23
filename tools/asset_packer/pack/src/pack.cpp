@@ -70,14 +70,14 @@ static auto getLE(std::istream& r) -> T {
 /**
  * @brief Reads one file-table record (hash, path, offset, sizes, flags)
  * @param r  Binary input stream positioned at a record
- * @return The entry, throws if path_len is over MAX_PATH_LEN or the stream ends early
+ * @return The entry, throws if path_len is over pack::max_path_len or the stream ends early
  */
 static auto readEntryFrom(std::istream& r) -> Entry {
 	Entry e;
 	e.hash = getLE<u64>(r);
 
 	const auto path_len = getLE<u32>(r);
-	if (path_len > MAX_PATH_LEN) {
+	if (path_len > pack::max_path_len) {
 		fail(std::format("path_len {} is unreasonably large", path_len));
 	}
 	e.rel.resize(path_len);
@@ -98,8 +98,8 @@ static auto readEntryFrom(std::istream& r) -> Entry {
 using namespace _detail;
 
 void writeHeader(std::ostream& w, const Header& header) {
-	w.write(reinterpret_cast<const char*>(MAGIC.data()), MAGIC.size());
-	putLE<u16>(w, VERSION);
+	w.write(reinterpret_cast<const char*>(pack::magic.data()), pack::magic.size());
+	putLE<u16>(w, pack::version);
 	putLE<u32>(w, header.file_count);
 	putLE<u64>(w, header.file_table_offset);
 }
@@ -110,13 +110,13 @@ auto readHeader(std::istream& r) -> Header {
 	if (!r) {
 		fail("unexpected end of file");
 	}
-	if (magic != MAGIC) {
+	if (magic != pack::magic) {
 		fail(R"(bad magic: expected "PACK\0\0")");
 	}
 
 	const auto version = getLE<u16>(r);
-	if (version != VERSION) {
-		fail(std::format("unsupported version {}, expected {}", version, VERSION));
+	if (version != pack::version) {
+		fail(std::format("unsupported version {}, expected {}", version, pack::version));
 	}
 
 	Header h;

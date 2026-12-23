@@ -29,8 +29,6 @@
 
 #pragma once
 
-#include <toast/types.hpp>
-
 #include <array>
 #include <cstdint>
 #include <filesystem>
@@ -39,6 +37,7 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <toast/types.hpp>
 #include <unordered_map>
 #include <vector>
 
@@ -53,17 +52,17 @@
  */
 namespace pack {
 
-inline constexpr std::array<u8, 6> MAGIC = {'P', 'A', 'C', 'K', '\0', '\0'};
-inline constexpr u16 VERSION = 2;
-inline constexpr u64 HEADER_SIZE = 20;
-inline constexpr u8 FLAG_COMPRESSED = 1;
-inline constexpr u32 MAX_PATH_LEN = 4096;
+inline constexpr std::array<u8, 6> magic = {'P', 'A', 'C', 'K', '\0', '\0'};
+inline constexpr u16 version = 2;
+inline constexpr u64 header_size = 20;
+inline constexpr u8 flag_compressed = 1;
+inline constexpr u32 max_path_len = 4096;
 
 /**
  * @brief The two variable fields of the 20-byte pack header
  *
- * Magic and version aren't stored here: writeHeader() always writes MAGIC
- * and VERSION, and readHeader() checks them.
+ * Magic and version aren't stored here: writeHeader() always writes magic
+ * and version, and readHeader() checks them.
  */
 struct Header {
 	u32 file_count = 0;
@@ -90,16 +89,16 @@ struct Entry {
 
 	/**
 	 * @brief Tells whether the blob is LZ4 data that needs decompress()
-	 * @return True when FLAG_COMPRESSED is set
+	 * @return True when flag_compressed is set
 	 */
 	[[nodiscard]]
 	auto isCompressed() const -> bool {
-		return (flags & FLAG_COMPRESSED) != 0;
+		return (flags & flag_compressed) != 0;
 	}
 };
 
 /**
- * @brief Writes the 20-byte header (magic, VERSION, count, table offset) at the stream's current position
+ * @brief Writes the 20-byte header (magic, version, count, table offset) at the stream's current position
  *
  * The packer calls it twice: once with a zeroed header as a placeholder, and
  * again after seeking back to 0 once the table offset is known.
@@ -129,7 +128,7 @@ void writeTable(std::ostream& w, const std::vector<Entry>& entries);
  * @brief Reads the file table at the stream's current position
  *
  * Throws if the table's own count doesn't match @p expected_count, if a
- * path is longer than MAX_PATH_LEN, or on a short read.
+ * path is longer than max_path_len, or on a short read.
  *
  * @param r               Binary input stream, already seeked to Header::file_table_offset
  * @param expected_count  Header::file_count

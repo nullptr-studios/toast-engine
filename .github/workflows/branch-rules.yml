@@ -54,8 +54,14 @@ jobs:
               exit 0
             fi
 
+            # the v3 rewrite lands from its own long-lived branch
+            if [[ "${HEAD_REF}" == "v3" ]]; then
+              echo "v3 -> dev PR is explicitly allowed."
+              exit 0
+            fi
+
             if [[ "${HEAD_REF}" != feature/* ]]; then
-              fail "PRs targeting dev must come from feature/* (exceptions: main, dev). Rename your branch and reopen the PR."
+              fail "PRs targeting dev must come from feature/* (exceptions: main, dev, v3). Rename your branch and reopen the PR."
             fi
 
             echo "Branch naming is valid for dev target."

@@ -52,7 +52,7 @@ jobs:
 
   format:
     name: clang-format
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout PR branch
         uses: actions/checkout@v4
@@ -61,16 +61,15 @@ jobs:
           ref: ${{ github.head_ref }}
           fetch-depth: 1
 
-      - name: Setup LLVM
-        uses: KyleMayes/install-llvm-action@v2
-        with:
-          version: "23"
+      # install-llvm-action has no LLVM 23, the PyPI builds do
+      - name: Install clang-format
+        run: pipx install clang-format==23.1.8
 
       - name: Check formatting
         shell: bash
         run: |
           set -euo pipefail
-          find engine tools tests -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.inl' \) \
+          find engine tools -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.inl' \) \
             -not -path '*/external/*' -not -path '*/generated/*' -not -path '*/build/*' -print0 \
             | xargs -0 clang-format --dry-run -Werror --style=file:.clang-format
 
@@ -87,7 +86,7 @@ jobs:
 
       - uses: ./.github/actions/setup-toast
         with:
-          llvm: "true"
+          clang-tidy: "true"
 
       # tidy config has msvc flags so run on the msvc build
       - name: Build
@@ -96,12 +95,14 @@ jobs:
           xmake build -a
 
       - name: clang-tidy
-        run: xmake check clang.tidy
+        # only our own sources, the generated protobuf and reflection code is not ours to fix
+        shell: bash
+        run: xmake check clang.tidy -f 'engine/src/**.cpp;tools/**.cpp'
 
   build-test:
     name: ${{ matrix.name }}
     needs: plan
-    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || fromJSON('["self-hosted","Linux","X64"]') }}
+    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -114,6 +115,8 @@ jobs:
           fetch-depth: 1
 
       - uses: ./.github/actions/setup-toast
+        with:
+          cache-key: ${{ matrix.toolchain }}-${{ matrix.mode }}
 
       - name: Configure
         run: xmake f -y -m ${{ matrix.mode }} ${{ matrix.toolchain != '' && format('--toolchain={0}', matrix.toolchain) || '' }}

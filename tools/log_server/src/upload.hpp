@@ -42,19 +42,19 @@ struct UploadJob {
  * @param time  Time to format
  * @return The text
  */
-std::string formatUtc(std::chrono::system_clock::time_point time);
+auto formatUtc(std::chrono::system_clock::time_point time) -> std::string;
 
 /**
  * @brief This machine's DNS host name
  * @return The name, or `unknown`
  */
-std::string hostName();
+auto hostName() -> std::string;
 
 /**
  * @brief The current OS user's login name
  * @return The name, or `unknown`
  */
-std::string userName();
+auto userName() -> std::string;
 
 /**
  * @brief Compresses a file to gzip format with zlib's default level
@@ -62,7 +62,7 @@ std::string userName();
  * @param out_path  Destination, truncated first
  * @return False if either file can't be opened or a read, deflate or write fails
  */
-bool gzipFile(const std::filesystem::path& in_path, const std::filesystem::path& out_path);
+auto gzipFile(const std::filesystem::path& in_path, const std::filesystem::path& out_path) -> bool;
 
 inline long g_upload_timeout_seconds = 300;
 
@@ -81,7 +81,7 @@ void runUpload(const UploadJob& job);
  * @param job  What to upload
  * @return Arguments without the program name
  */
-std::vector<std::string> uploadArgs(const UploadJob& job);
+auto uploadArgs(const UploadJob& job) -> std::vector<std::string>;
 
 /**
  * @brief Parses an uploader command line, the inverse of uploadArgs()
@@ -94,7 +94,7 @@ std::vector<std::string> uploadArgs(const UploadJob& job);
  * @param args  Arguments without the program name, UTF-8
  * @return The job, or nullopt
  */
-std::optional<UploadJob> parseUploadArgs(const std::vector<std::string>& args);
+auto parseUploadArgs(const std::vector<std::string>& args) -> std::optional<UploadJob>;
 
 inline std::function<bool(const std::vector<std::string>&)> g_spawn_override;
 

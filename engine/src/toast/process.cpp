@@ -17,7 +17,9 @@
 #include <spawn.h>
 #include <sys/wait.h>
 #include <unistd.h>
-extern char** environ;
+#if defined(__APPLE__)
+extern char** environ;    // glibc declares it in unistd.h
+#endif
 #endif
 
 namespace toast::process {
@@ -234,8 +236,8 @@ auto run(const std::string& program, const std::vector<std::string>& args, const
 	// stdout and stderr and close the read end in the child. argv and envp
 	// need mutable char*, so we keep owning strings alive alongside them.
 	// Note addchdir_np is a glibc/macOS extension.
-	int pipe_fds[2];
-	if (pipe(pipe_fds) != 0) {
+	std::array<int, 2> pipe_fds {};
+	if (pipe(pipe_fds.data()) != 0) {
 		return std::nullopt;
 	}
 	posix_spawn_file_actions_t actions;
@@ -250,6 +252,7 @@ auto run(const std::string& program, const std::vector<std::string>& args, const
 	std::vector<std::string> owned {executable.string()};
 	owned.insert(owned.end(), args.begin(), args.end());
 	std::vector<char*> argv;
+	argv.reserve(owned.size() + 1);
 	for (auto& a : owned) {
 		argv.push_back(a.data());
 	}
@@ -268,6 +271,7 @@ auto run(const std::string& program, const std::vector<std::string>& args, const
 		env_owned.push_back(key + "=" + value);
 	}
 	std::vector<char*> envp;
+	envp.reserve(env_owned.size() + 1);
 	for (auto& e : env_owned) {
 		envp.push_back(e.data());
 	}

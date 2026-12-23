@@ -86,7 +86,7 @@ static auto trimmed(std::string_view text) -> std::string_view {
  * @return `true` for `scheme://...` and `git@...`; everything else is a folder
  */
 static auto isUrl(std::string_view target) -> bool {
-	return target.find("://") != std::string_view::npos || target.starts_with("git@");
+	return target.contains("://") || target.starts_with("git@");
 }
 
 /**
@@ -116,7 +116,7 @@ static auto utf8String(const std::filesystem::path& path) -> std::string {
  * @return The TOML string, quotes included
  */
 static auto tomlString(std::string_view text) -> std::string {
-	if (text.find('\'') == std::string_view::npos) {
+	if (!text.contains('\'')) {
 		return std::format("'{}'", text);
 	}
 	std::string out = "\"";
@@ -282,7 +282,11 @@ auto manifestFromTable(
 			if (auto text = dep.value<std::string>()) {
 				// folders are kept absolute so they read the same from anywhere
 				const auto r = parseDependency(*text, base);
-				m.dependencies.push_back(!r.path.empty() ? r.path : r.version == "latest" ? r.url : r.url + " " + r.version);
+				if (!r.path.empty()) {
+					m.dependencies.push_back(r.path);
+				} else {
+					m.dependencies.push_back(r.version == "latest" ? r.url : r.url + " " + r.version);
+				}
 			}
 		}
 	}
@@ -370,12 +374,16 @@ auto writeRequirements(const std::filesystem::path& project_file, const std::vec
 		}
 		std::string spec = r.spec;
 		if (spec.empty()) {
-			spec = !r.path.empty() ? r.path : r.version.empty() || r.version == "latest" ? r.url : r.url + " " + r.version;
+			if (!r.path.empty()) {
+				spec = r.path;
+			} else {
+				spec = r.version.empty() || r.version == "latest" ? r.url : r.url + " " + r.version;
+			}
 		}
 		list += "\n\t" + tomlString(spec) + ",";
 	}
 	list += list.ends_with('[') ? "]" : "\n]";
-	const bool crlf = text->find("\r\n") != std::string::npos;
+	const bool crlf = text->contains("\r\n");
 	const auto lines = [crlf](std::string value) {
 		if (crlf) {
 			for (usize at = value.find('\n'); at != std::string::npos; at = value.find('\n', at + 2)) {
@@ -418,7 +426,7 @@ auto writeRequirements(const std::filesystem::path& project_file, const std::vec
 			insert = "\n" + insert;
 		}
 		if (first_section != std::string::npos) {
-			insert += "\n";
+			insert += '\n';
 		}
 		s.insert(at, lines(insert));
 	} else {

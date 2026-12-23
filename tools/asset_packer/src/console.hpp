@@ -50,7 +50,7 @@ inline void initUtf8() {
  * @brief Width of the terminal window in columns
  * @return The visible width, or 80 when stdout isn't a terminal
  */
-inline usize width() {
+inline auto width() -> usize {
 #ifdef _WIN32
 	CONSOLE_SCREEN_BUFFER_INFO info;
 	if (GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &info)) {
@@ -92,7 +92,7 @@ public:
 	~Progress() { std::cout << "\x1b[?25h" << std::flush; }
 
 	Progress(const Progress&) = delete;
-	Progress& operator=(const Progress&) = delete;
+	auto operator=(const Progress&) -> Progress& = delete;
 
 	/**
 	 * @brief Redraws the bar
@@ -109,11 +109,11 @@ public:
 		const std::string counter = std::format(" {}/{} ", done, m_total);
 
 		const usize fixed = 2 + counter.size();    // brackets + counter
-		const usize barWidth = std::min<usize>(40, cols > fixed ? cols - fixed : 0);
-		const usize filled = m_total == 0 ? 0 : barWidth * done / m_total;
+		const usize bar_width = std::min<usize>(40, cols > fixed ? cols - fixed : 0);
+		const usize filled = m_total == 0 ? 0 : bar_width * done / m_total;
 
 		std::string bar;
-		for (usize i = 0; i < barWidth; ++i) {
+		for (usize i = 0; i < bar_width; ++i) {
 			if (i < filled) {
 				bar += (i + 1 == filled && done < m_total) ? '>' : '=';
 			} else {
@@ -121,7 +121,7 @@ public:
 			}
 		}
 
-		const usize used = 2 + barWidth + counter.size();
+		const usize used = 2 + bar_width + counter.size();
 		std::string msg = message;
 		const usize room = cols > used ? cols - used : 0;
 		if (msg.size() > room) {

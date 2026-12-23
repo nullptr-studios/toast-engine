@@ -1,10 +1,13 @@
 name: setup-toast
-description: Toolchains the engine needs - xmake, .NET (reflection generator, player), the MSVC environment on Windows, LLVM
+description: Toolchains the engine needs - xmake, .NET (reflection generator, player), the MSVC environment on Windows, clang-tidy
 
 inputs:
-  llvm:
-    description: Install LLVM (clang-format, clang-tidy, clang)
+  clang-tidy:
+    description: Install clang-tidy
     default: "false"
+  cache-key:
+    description: Tells apart the xmake package caches of different toolchains and modes (Linux only)
+    default: default
 
 runs:
   using: composite
@@ -23,8 +26,24 @@ runs:
       if: runner.os == 'Windows'
       uses: ilammy/msvc-dev-cmd@v1
 
-    - name: Setup LLVM
-      if: inputs.llvm == 'true'
-      uses: KyleMayes/install-llvm-action@v2
+    # the Linux runners are GitHub-hosted and start empty, the Windows one keeps its packages
+    - name: Cache xmake packages
+      if: runner.os == 'Linux'
+      uses: actions/cache@v5
       with:
-        version: "23"
+        path: ~/.xmake/packages
+        key: xmake-${{ runner.os }}-${{ inputs.cache-key }}-${{ hashFiles('engine/xmake.lua', 'tools/**/xmake.lua') }}
+        restore-keys: xmake-${{ runner.os }}-${{ inputs.cache-key }}-
+
+    # install-llvm-action has no LLVM 23, the PyPI builds do
+    - name: Setup uv
+      if: inputs.clang-tidy == 'true'
+      uses: astral-sh/setup-uv@v7
+
+    - name: Install clang-tidy
+      if: inputs.clang-tidy == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        uv tool install --force clang-tidy==23.1.8
+        uv tool dir --bin >> "${GITHUB_PATH}"

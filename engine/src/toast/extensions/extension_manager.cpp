@@ -503,7 +503,7 @@ void ExtensionManager::order() {
 	// itself is reported by `place`
 	std::map<std::string, bool> late;
 	std::set<std::string> visiting;
-	std::function<bool(Entry*)> isLate = [&](Entry* e) -> bool {
+	std::function<bool(Entry*)> is_late = [&](Entry* e) -> bool {
 		if (const auto it = late.find(e->manifest.id); it != late.end()) {
 			return it->second;
 		}
@@ -512,7 +512,7 @@ void ExtensionManager::order() {
 		}
 		bool result = e->manifest.after_dependencies;
 		for (const auto& dep : e->dependencies) {
-			if (Entry* d = entryFor(dep); d != nullptr && isLate(d)) {
+			if (Entry* d = entryFor(dep); d != nullptr && is_late(d)) {
 				result = true;
 			}
 		}
@@ -553,7 +553,7 @@ void ExtensionManager::order() {
 	};
 	for (const bool late_pass : {false, true}) {
 		for (Entry* e : by_order) {
-			if (isLate(e) == late_pass) {
+			if (is_late(e) == late_pass) {
 				place(e);
 			}
 		}
@@ -1251,7 +1251,7 @@ void ExtensionManager::saveLock() {
 	writeLock(m_paths.cache / "extensions_lock.json", m_lock);
 }
 
-void ExtensionManager::progress(const std::string& id, i32 stage, f32 fraction, std::string message) {
+void ExtensionManager::progress(const std::string& id, i32 stage, f32 fraction, std::string message) const {
 	event::send<event::ExtensionReloadProgress>(
 	    id, static_cast<Stage>(stage), std::clamp(fraction, 0.0F, 1.0F), std::move(message)
 	);

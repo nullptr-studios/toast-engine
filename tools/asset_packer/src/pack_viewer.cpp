@@ -123,7 +123,7 @@ static auto run(int argc, char** argv) -> int {
 	} catch (const std::exception& e) { throw std::runtime_error(std::format("Header validation failed: {}", e.what())); }
 	std::cout << "Header:\n";
 	std::cout << "  magic:             PACK\\0\\0\n";
-	std::cout << "  version:           " << pack::VERSION << '\n';
+	std::cout << "  version:           " << pack::version << '\n';
 	std::cout << "  file_count:        " << header.file_count << '\n';
 	std::cout << "  file_table_offset: " << header.file_table_offset << '\n';
 
@@ -154,8 +154,8 @@ static auto run(int argc, char** argv) -> int {
 	for (const auto& e : entries) {
 		// data block must lie entirely between the header and the table
 		const u64 end = e.offset + e.stored_size < e.offset ? UINT64_MAX : e.offset + e.stored_size;
-		if (e.offset < pack::HEADER_SIZE) {
-			errors.push_back(std::format("'{}': offset {} is before end of header ({})", e.rel, e.offset, pack::HEADER_SIZE));
+		if (e.offset < pack::header_size) {
+			errors.push_back(std::format("'{}': offset {} is before end of header ({})", e.rel, e.offset, pack::header_size));
 		} else if (end > header.file_table_offset) {
 			errors.push_back(
 			    std::format(

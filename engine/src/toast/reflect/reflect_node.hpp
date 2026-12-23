@@ -273,7 +273,7 @@ struct TOAST_API NodeInfo {
 	Factory construct = nullptr;                 ///< Factory; null for abstract types
 	Deleter destroy = nullptr;                   ///< Deleter
 
-	std::string_view base_name {};               ///< Base type name, for bases that live in another module
+	std::string_view base_name;                  ///< Base type name, for bases that live in another module
 
 	                                             /**
 																							  * @brief Finds a signal by name here or in a base

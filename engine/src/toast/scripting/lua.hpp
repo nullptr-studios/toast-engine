@@ -786,6 +786,7 @@ public:
 	 * @brief Calls with no arguments, ignoring results; may queue
 	 * @return true if it ran or was queued without error
 	 */
+	// NOLINTNEXTLINE(modernize-use-nodiscard) callers may ignore whether it ran
 	auto call() const noexcept -> bool;
 
 	/// Calls and reads a boolean result; never queues
@@ -930,7 +931,7 @@ struct Convert<Table> {
 		if (!_detail::isTable(l, index)) {
 			throw Error(std::string(what) + ": expected a table");
 		}
-		return Table(l, index);
+		return {l, index};
 	}
 
 	/**
@@ -1135,6 +1136,7 @@ void registerAny(std::string_view cpp_type);
  * @param fields   Field accessors
  */
 template<typename T, usize N>
+// NOLINTNEXTLINE(modernize-avoid-c-arrays) N is deduced from a braced list
 void registerStruct(std::string_view cpp_type, const StructField (&fields)[N]) {
 	static_assert(std::is_trivially_copyable_v<T>, "[[ToastStruct]] types must be trivially copyable");
 	static_assert(std::is_default_constructible_v<T>, "[[ToastStruct]] types must be default constructible");

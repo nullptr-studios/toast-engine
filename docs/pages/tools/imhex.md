@@ -128,7 +128,7 @@ you change a writer, change the pattern in the same commit:
 - voxel models: `src/voxel/assets/voxel_model.cpp` in mafia-voxels, with
   `_detail::voxel_format_version` in `voxel_model.hpp`. Same rule: one version
   only.
-- packs: `tools/asset_packer/pack/src/pack.cpp` and `pack::VERSION`.
+- packs: `tools/asset_packer/pack/src/pack.cpp` and `pack::version`.
 
 \note Unlike the pack format, the other three formats are written in host
 byte order. On the x64 machines we build on that's

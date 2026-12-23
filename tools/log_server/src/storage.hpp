@@ -33,7 +33,7 @@ using LogBatch = proto::logging::LogBatch;
  * @brief Wall-clock time in nanoseconds since the Unix epoch, the unit of LogData timestamps
  * @return The time, clamped to 0 for clocks set before 1970
  */
-u64 nowNanos();
+auto nowNanos() -> u64;
 
 /**
  * @brief Folders to try for session CSVs, best first
@@ -45,14 +45,14 @@ u64 nowNanos();
  *
  * @return The candidates; LogStorage::beginSession() takes the first that works
  */
-std::vector<std::filesystem::path> candidateLogDirs();
+auto candidateLogDirs() -> std::vector<std::filesystem::path>;
 
 /**
  * @brief Converts a path to a UTF-8 string, also on Windows where `string()` uses the ANSI code page
  * @param path  Any path
  * @return UTF-8 text
  */
-std::string toUtf8(const std::filesystem::path& path);
+auto toUtf8(const std::filesystem::path& path) -> std::string;
 
 /**
  * @brief Makes a log row that comes from the server itself (sink `Log Server`), stamped now
@@ -60,7 +60,7 @@ std::string toUtf8(const std::filesystem::path& path);
  * @param message   Row text
  * @return The row
  */
-LogData serverLog(LogData::Severity severity, std::string message);
+auto serverLog(LogData::Severity severity, std::string message) -> LogData;
 
 class SessionWriter;
 
@@ -93,7 +93,7 @@ public:
 	LogStorage();
 	~LogStorage();
 	LogStorage(const LogStorage&) = delete;
-	LogStorage& operator=(const LogStorage&) = delete;
+	auto operator=(const LogStorage&) -> LogStorage& = delete;
 
 	/**
 	 * @brief Opens a new session CSV in the first usable candidate folder
@@ -103,7 +103,7 @@ public:
 	 *
 	 * @return The new file's path, or the last error message if every folder failed
 	 */
-	std::expected<std::filesystem::path, std::string> beginSession();
+	auto beginSession() -> std::expected<std::filesystem::path, std::string>;
 
 	/**
 	 * @brief Writes a batch to the session file, hands each row to the subscribers and keeps it
@@ -121,7 +121,8 @@ public:
 	 * @brief Copies the whole history, for a viewer that just connected
 	 * @return Every row so far, oldest first
 	 */
-	LogBatch snapshot() const;
+	[[nodiscard]]
+	auto snapshot() const -> LogBatch;
 
 	/**
 	 * @brief Registers a callback for new rows
@@ -132,7 +133,7 @@ public:
 	 * @param subscriber  Callback
 	 * @return Id for unsubscribe()
 	 */
-	u64 subscribe(Subscriber subscriber);
+	auto subscribe(Subscriber subscriber) -> u64;
 
 	/**
 	 * @brief Removes a callback, unknown ids are ignored
@@ -148,7 +149,7 @@ public:
 	 *
 	 * @return The finished session, or nullopt when none was open
 	 */
-	std::optional<SessionSummary> finishSession();
+	auto finishSession() -> std::optional<SessionSummary>;
 
 private:
 	std::deque<LogData> logs;

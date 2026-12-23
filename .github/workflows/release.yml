@@ -89,7 +89,7 @@ jobs:
     name: sdk ${{ matrix.name }}
     needs: version
     if: needs.version.outputs.create_release == 'true'
-    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || fromJSON('["self-hosted","Linux","X64"]') }}
+    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -114,6 +114,8 @@ jobs:
           fetch-depth: 1
 
       - uses: ./.github/actions/setup-toast
+        with:
+          cache-key: gcc-releasedbg
 
       - name: Build releasedbg
         run: |
@@ -125,6 +127,18 @@ jobs:
 
       - name: Attach to the release
         run: gh release upload "${{ needs.version.outputs.new_tag }}" "toast-sdk-${{ needs.version.outputs.new_tag }}-${{ matrix.name }}.zip" --clobber --repo "${{ github.repository }}"
+
+  # after the tag, the site takes its version number from it
+  docs:
+    name: docs
+    needs: version
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs.yml
+    with:
+      ref: ${{ needs.version.outputs.new_tag || 'main' }}
+      publish: true
+    secrets: inherit
 
   publish:
     name: publish release
