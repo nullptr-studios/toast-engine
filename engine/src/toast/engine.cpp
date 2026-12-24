@@ -1,427 +1,271 @@
+/**
+ * @file engine.cpp
+ * @ingroup api_core
+ */
+
 #include "engine.hpp"
 
-#include "application.hpp"
-#include "assets/asset_manager.hpp"
-#include "assets/asset_registry.hpp"
-#include "assets/data_schema_codegen.hpp"
-#include "assets/prefab.hpp"
-#include "audio/audio_system.hpp"
-#include "crash_handler.hpp"
-#include "events/defer.hpp"
-#include "ffi/engine.h"    // ffi
-#include "input/haptics_system.hpp"
-#include "input/input_events.hpp"
-#include "input/input_system.hpp"
+#include "accumulator.hpp"
+#include "application_stack.hpp"
 #include "logger.hpp"
-#include "physics/debris_simulation.hpp"
-#include "physics/physics_settings.hpp"
-#include "physics/simulator.hpp"
-#include "profiler_sections.hpp"
-#include "project_settings.hpp"
-#include "reflect/reflect.hpp"
-#include "toast/renderer/passes/geometry/debris_pass.hpp"
-#include "toast/renderer/passes/lighting/cluster_lighting_pass.hpp"
-#include "toast/renderer/passes/post/bloom_pass.hpp"
-#if defined(TOAST_DEV_TOOLS)
-#include "toast/renderer/passes/debug/debug_pass.hpp"
-#endif
-#include "console/console.hpp"
-#include "params/files.hpp"
-#include "params/migrate.hpp"
-#include "params/pack_source.hpp"
-#include "params/registry.hpp"
-#include "renderer/settings/renderer_params.hpp"
-#include "scripting/lua_state.hpp"
-#include "scripting/script_dispatch.hpp"
-#include "scripting/script_runtime.hpp"
+#include "module_registry.hpp"
 #include "time_params.hpp"
-#include "toast/assets/asset_params.hpp"
-#include "toast/events/event_params.hpp"
-#include "toast/input/input_params.hpp"
-#include "toast/renderer/output/sdl_output_target.hpp"
-#include "toast/renderer/output/shared_texture_output_target.hpp"
-#include "toast/renderer/passes/debug/console_pass.hpp"
-#include "toast/renderer/passes/debug/grid_pass.hpp"
-#include "toast/renderer/passes/geometry/voxel_pass.hpp"
-#include "toast/renderer/passes/lighting/environment_pass.hpp"
-#include "toast/renderer/passes/lighting/gi_clipmap_pass.hpp"
-#include "toast/renderer/passes/lighting/reflection_probe_pass.hpp"
-#include "toast/renderer/passes/lighting/shadow_pass.hpp"
-#include "toast/renderer/passes/lighting/ssao_pass.hpp"
-#include "toast/renderer/passes/lighting/ssr_pass.hpp"
-#include "toast/renderer/passes/lighting/traced_shadow_pass.hpp"
-#include "toast/renderer/passes/lighting/traced_specular_pass.hpp"
-#include "toast/renderer/passes/lighting/volumetric_pass.hpp"
-#include "toast/renderer/passes/post/fxaa_pass.hpp"
-#include "toast/renderer/passes/post/lens_flare_pass.hpp"
-#include "toast/renderer/passes/post/motion_blur_pass.hpp"
-#include "toast/renderer/passes/post/taa_pass.hpp"
-#include "toast/renderer/passes/post/tonemap_pass.hpp"
-#include "toast/renderer/render_events.hpp"
-#include "toast/renderer/settings/renderer_settings.hpp"
-#include "toast/renderer/shaders/shader_cache.hpp"
-#include "toast/renderer/shaders/shader_compiler.hpp"
-#include "toast/renderer/shaders/shader_layout.hpp"
-#include "toast/renderer/vulkan_renderer.hpp"
-#include "toast/scripting/scripting_params.hpp"
-#include "toast/voxel/voxel_params.hpp"
-#include "toast/world/editor_params.hpp"
-#include "toast/world/world_params.hpp"
-#include "ui/render/ui_pass.hpp"
-#include "ui/render/world_ui_pass.hpp"
-#include "ui/ui_system.hpp"
-#include "window/base_window.hpp"
-#include "window/sdl_window.hpp"
-#include "window/startup_splash.hpp"
-#include "window/window_events.hpp"
-#include "world/camera.hpp"
-#include "world/fly_camera.hpp"
-#include "world/play_workspace.hpp"
-#include "world/workspace.hpp"
-#include "world/workspace_events.hpp"
-#include "world/world.hpp"
 
 #include <SDL3/SDL.h>
-#include <cassert>
+#include <SDL3/SDL_vulkan.h>
+#include <array>
+#include <bit>
+#include <chrono>
+#include <cstdint>
 #include <cstdlib>
+#include <cstring>
+#include <format>
 #include <fstream>
 #include <future>
 #include <iostream>
+#include <map>
+#include <memory>
 #include <new>
+#include <optional>
 #include <sstream>
 #include <thread>
+#include <toast/assets/asset_manager.hpp>
+#include <toast/assets/asset_params.hpp>
+#include <toast/assets/asset_type.hpp>
+#include <toast/assets/core_asset_types.hpp>
+#include <toast/assets/prefab.hpp>
+#include <toast/events/defer.hpp>
+#include <toast/events/event_internal.hpp>
+#include <toast/events/event_params.hpp>
+#include <toast/extensions/extension_events.hpp>
+#include <toast/extensions/extension_manager.hpp>
+#include <toast/ffi/engine.h>
+#include <toast/reflect/reflect_node.hpp>
+#include <toast/run_mode.hpp>
+#include <toast/scripting/lua_state.hpp>
+#include <toast/scripting/script_dispatch.hpp>
+#include <toast/scripting/script_runtime.hpp>
+#include <toast/scripting/scripting_params.hpp>
+#include <toast/settings/console/console.hpp>
+#include <toast/settings/console/model.hpp>
+#include <toast/settings/files.hpp>
+#include <toast/settings/pack_source.hpp>
+#include <toast/settings/project.hpp>
+#include <toast/settings/registry.hpp>
+#include <toast/thread_pool.hpp>
+#include <toast/time.hpp>
+#include <toast/uri_handler.hpp>
+#include <toast/window/sdl_window.hpp>
+#include <toast/window/startup_splash.hpp>
+#include <toast/window/window.hpp>
+#include <toast/window/window_events.hpp>
+#include <toast/world/missing_types.hpp>
+#include <toast/world/owners.hpp>
+#include <toast/world/owners_internal.hpp>
+#include <toast/world/world.hpp>
+#include <toast/world/world_params.hpp>
+
+#if defined(_WIN32)
+#include <windows.h>
+#else
+#include <dlfcn.h>
+#endif
 
 namespace toast {
 
-namespace {
-IApplication* active_application = nullptr;
-double clear_assets_timer = 0.0;
+/// Everything the engine owns
+struct Engine::Impl {
+	std::unique_ptr<ThreadPool> thread_pool;        ///< Created first, destroyed second to last
+	std::unique_ptr<logging::Logger> logger;        ///< Destroyed last so shutdown can still log
+	std::unique_ptr<Time> time;                     ///< The Time singleton
 
-double script_reload_timer = 0.0;
+	EnginePaths paths;                              ///< Folders from setPaths()
+	std::unique_ptr<ProjectSettings> project;       ///< The open project file
+	std::unique_ptr<params::Files> params_files;    ///< Project and saved settings sources
+	/// Loads and caches assets; made in init(), dropped in shutdown() after the extensions unload
+	std::unique_ptr<assets::AssetManager> asset_manager;
+	/// The Lua VM for node scripts; made in init(), dropped in shutdown()
+	std::unique_ptr<scripting::LuaState> lua_state;
+	/// Builds, loads and ticks the project's extensions; made in init(), dropped in shutdown()
+	std::unique_ptr<extensions::ExtensionManager> extensions;
+	std::unique_ptr<IBaseWindow> window;             ///< The SDL window if createWindow() ran
 
-void addDebrisPass(
-    const renderer::VulkanCore& core, renderer::VulkanRenderer& renderer, vk::Format depth_format, vk::Extent2D extent
-) {
-	auto debris = std::make_shared<physics::DebrisSimulation>(physics::tunables().debris_max_particles);
-	auto debris_pass =
-	    std::make_unique<renderer::DebrisPass>(core, renderer.getSceneColorFormat(), depth_format, extent, std::move(debris));
-	renderer.setDebrisPass(debris_pass.get());
-	renderer.addRenderPass(std::move(debris_pass));
-}
+	Accumulator accumulator;                         ///< Drives the fixed-step loop in tick()
+	UID world_handle;                                ///< Owner handle of the World, chanves after every extension reload
+	event::Listener listener;                        ///< The engine's own subscriptions
+	bool network = true;                             ///< Passed to the extension manager's resolve()
+	bool should_close = false;                       ///< Set by requestClose() and ExitApplication
+	bool initialized = false;                        ///< True between init() and shutdown()
+	f64 unload_timer = 0.0;                          ///< Seconds since the last unused-asset sweep
+	f64 hot_reload_timer = 0.0;                      ///< Seconds since the last modified-asset poll
 
-/// Lists the pipelines the driver is compiling and pumps the splash window
-void updatePipelineSplash(StartupSplash& splash) {
-	const auto activity = renderer::pipelineBuildActivity();
-	splash.update("Compiling pipelines", static_cast<size_t>(activity.built), 0, activity.building);
-	if (splash.closeRequested()) {
-		event::send<event::ExitApplication>();
-	}
-}
-
-/// Everything up to the display space overlays which differ between the game window and the editor viewport
-auto addScenePasses(
-    const renderer::VulkanCore& core, renderer::VulkanRenderer& renderer, vk::Format color_format, vk::Format depth_format,
-    vk::Extent2D extent
-) -> const renderer::ClusterLightingPass& {
-	// Constructed before any material pass so materials can bind the culled light buffers straight away
-	auto cluster_lighting_pass = std::make_unique<renderer::ClusterLightingPass>(core);
-	const auto& cluster_lighting_pass_ref = *cluster_lighting_pass;
-	renderer.setClusterLightingPass(&cluster_lighting_pass_ref);
-	renderer.addComputePass(std::move(cluster_lighting_pass));
-
-	// Same ordering requirement as the lighting pass
-	auto shadow_pass = std::make_unique<renderer::ShadowPass>(core);
-	renderer.setShadowPass(shadow_pass.get());
-	renderer.addRenderPass(std::move(shadow_pass));
-
-	// Environment cubemaps
-	auto environment_pass = std::make_unique<renderer::EnvironmentPass>(core, renderer.getSceneColorFormat(), depth_format);
-	renderer.setEnvironmentPass(environment_pass.get());
-	renderer.addRenderPass(std::move(environment_pass));
-
-	// Probe cubemaps
-	auto reflection_probe_pass =
-	    std::make_unique<renderer::ReflectionProbePass>(core, renderer.getSceneColorFormat(), depth_format);
-	renderer.setReflectionProbePass(reflection_probe_pass.get());
-	renderer.addRenderPass(std::move(reflection_probe_pass));
-
-	// Mesh rendering runs through per-material passes
-
-	// World-stage passes render into the HDR scene target
-	const auto scene_format = renderer.getSceneColorFormat();
-
-	// Before the passes whose scene sets bind its clipmap
-	auto gi_clipmap_pass = std::make_unique<renderer::GiClipmapPass>(core, scene_format, extent);
-	renderer.setGiClipmapPass(gi_clipmap_pass.get());
-
-	// Recorded in its own scopes so registration order here does not matter
-	auto voxel_pass = std::make_unique<renderer::VoxelPass>(core, scene_format, depth_format, extent);
-	renderer.setVoxelPass(voxel_pass.get());
-	renderer.addRenderPass(std::move(voxel_pass));
-	addDebrisPass(core, renderer, depth_format, extent);
-
-	// World-space UI panels are scene content and get exposed with it, the screen-space UI does not
-	renderer.addRenderPass(std::make_unique<ui::WorldUIPass>(core, scene_format, depth_format, extent));
-
-	// First in the chain so the probes read depth before any post pass
-	renderer.addPostProcessPass(std::move(gi_clipmap_pass));
-
-	if (core.isRayTracingSupported()) {
-		renderer.addPostProcessPass(std::make_unique<renderer::TracedShadowPass>(core, scene_format, extent));
-	}
-
-	// SSAO first
-	renderer.addPostProcessPass(std::make_unique<renderer::SsaoPass>(core, scene_format, extent));
-	// Before SSR so the scene colour it reads already holds the traced voxel reflections
-	auto traced_specular = std::make_unique<renderer::TracedSpecularPass>(core, scene_format, extent);
-	renderer.setTracedSpecularPass(traced_specular.get());
-	renderer.addPostProcessPass(std::move(traced_specular));
-	renderer.addPostProcessPass(std::make_unique<renderer::SsrPass>(core, scene_format, extent));
-	renderer.addPostProcessPass(std::make_unique<renderer::VolumetricPass>(core, scene_format, extent));
-	auto taa = std::make_unique<renderer::TaaPass>(core, scene_format, extent);
-	renderer.setTaaPass(taa.get());
-	renderer.addPostProcessPass(std::move(taa));
-	renderer.addPostProcessPass(std::make_unique<renderer::MotionBlurPass>(core, scene_format, extent));
-	renderer.addPostProcessPass(std::make_unique<renderer::LensFlarePass>(core, scene_format, extent));
-	renderer.addPostProcessPass(std::make_unique<renderer::BloomPass>(core, scene_format, extent));
-	renderer.addPostProcessPass(std::make_unique<renderer::TonemapPass>(core, color_format, extent));
-	renderer.addPostProcessPass(std::make_unique<renderer::FxaaPass>(core, color_format, extent));
-
-	return cluster_lighting_pass_ref;
-}
-}
-
-Engine* Engine::instance = nullptr;
-
-NodeRegistry* NodeRegistry::instance = nullptr;
-
-NodeRegistry::NodeRegistry() {
-	instance = this;
-}
-
-void NodeRegistry::registerNode(const NodeInfo* info) {
-	instance->types[info->type] = info;
-}
-
-struct EnginePimpl {
-	std::unique_ptr<ThreadPool> thread_pool = nullptr;
-	std::unique_ptr<logging::Logger> logger = nullptr;
-	std::unique_ptr<IBaseWindow> window = nullptr;
-	std::unique_ptr<World> world = nullptr;
-	std::unique_ptr<FlyCamera> fly_camera = nullptr;
-	std::unique_ptr<assets::AssetManager> asset_manager = nullptr;
-	std::unique_ptr<input::InputSystem> input_system = nullptr;
-	std::unique_ptr<input::HapticsSystem> haptics_system = nullptr;
-
-	std::unique_ptr<renderer::VulkanCore> vulkan_core = nullptr;
-	std::unique_ptr<renderer::VulkanRenderer> renderer = nullptr;
-	std::unique_ptr<audio::AudioSystem> audio_system = nullptr;
-	std::unique_ptr<ui::UISystem> ui_system = nullptr;
-	std::unique_ptr<ProjectSettings> settings = nullptr;
-	std::unique_ptr<params::Files> params_files = nullptr;
-	std::unique_ptr<scripting::LuaState> lua_state = nullptr;
-	std::unique_ptr<physics::Simulator> physics_simulator = nullptr;
-	// owned by renderer's output target
-	renderer::SharedTextureOutputTarget* shared_target = nullptr;
-
-	/// Hash of the thread that ran tick() for the last time
-	std::atomic<size_t> tick_thread {0};
-	Time time;
-	event::Listener listener;
-	toast::NodeRegistry reflection_registry;
-
-	/// Stands in for tick_thread until the first tick
-	size_t creator_thread = std::hash<std::thread::id> {}(std::this_thread::get_id());
-
-	std::mutex owners_mutex;
-	std::map<toast::UID, std::unique_ptr<INodeOwner>> owners;
-	toast::UID active_workspace {0};
-	ProfilerSections profiler_sections;
-	event::SetShowOthers show_others;
-	bool show_others_warned = false;
-
-	std::unique_ptr<StartupSplash> splash = nullptr;
-	uint64_t splash_built = 0;
-	std::chrono::steady_clock::time_point splash_last_build;
+	std::optional<std::vector<u8>> stashed_world;    ///< The current scene saved as .tbnode for extension reloading
 };
 
-Engine::Engine() noexcept {
+namespace _detail {
+
+/**
+ * @brief Finds the SDK folder the engine library was installed into
+ *
+ * `TOAST_SDK` wins if set. Otherwise it walks up from `toast_engine`'s own
+ * file until it finds a folder with `xmake/rules/reflect.lua`, and falls back
+ * to two levels above the library.
+ *
+ * @return The SDK root
+ */
+static auto findSdk() -> std::filesystem::path {
+	if (const char* env = std::getenv("TOAST_SDK"); env != nullptr && *env != '\0') {
+		return env;
+	}
+	std::filesystem::path library;
+#if defined(_WIN32)
+	HMODULE self = nullptr;
+	GetModuleHandleExW(
+	    GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+	    reinterpret_cast<LPCWSTR>(&findSdk),
+	    &self
+	);
+	std::array<wchar_t, MAX_PATH> buffer {};
+	if (GetModuleFileNameW(self, buffer.data(), MAX_PATH) > 0) {
+		library = buffer.data();
+	}
+#else
+	Dl_info info;
+	if (dladdr(reinterpret_cast<void*>(&findSdk), &info) != 0 && info.dli_fname != nullptr) {
+		library = info.dli_fname;
+	}
+#endif
+	for (auto dir = library.parent_path(); !dir.empty() && dir != dir.parent_path(); dir = dir.parent_path()) {
+		if (std::filesystem::exists(dir / "xmake" / "rules" / "reflect.lua")) {
+			return dir;
+		}
+	}
+	return library.parent_path().parent_path();
+}
+
+/**
+ * @brief Picks the folder for the saved (per-user) settings layer
+ * @param saved  EnginePaths::saved
+ * @return `<saved>/config`, or SDL's pref path `toast/engine/config` when @p saved is empty
+ */
+static auto savedConfigDirectory(const std::filesystem::path& saved) -> std::filesystem::path {
+	if (!saved.empty()) {
+		return saved / "config";
+	}
+	if (const std::unique_ptr<char, decltype(&SDL_free)> pref {SDL_GetPrefPath("toast", "engine"), &SDL_free}) {
+		return std::filesystem::path(pref.get()) / "config";
+	}
+	return {};
+}
+
+}
+
+using namespace _detail;
+
+Engine::Engine() : m(std::make_unique<Impl>()) {
 	instance = this;
+	m->thread_pool = ThreadPool::create();
+	m->logger = logging::Logger::create();
+	m->time = std::unique_ptr<Time>(new Time());
+	assets::registerCoreAssetTypes();
+}
 
-	// clang-format off
-	m = new EnginePimpl {
-		.thread_pool = ThreadPool::create(),
-		.logger = logging::Logger::create()
-	};
-	// clang-format on
-
-	/*
-	 *	Initialize in Engine::init() instead, unless it genuinely cannot wait.
-	 *	This runs before the working directory is set and before the project exists,
-	 *	so only the logger and the thread pool it depends on belong here.
-	 *	toasty tosted is tost
-	 *	all toasters tost toast
-	 *	- xein <3
-	 */
+Engine::~Engine() {
+	shutdown();
+	m->window.reset();
+	m->time.reset();
+	m->thread_pool.reset();
+	m->logger.reset();
+	instance = nullptr;
 }
 
 auto Engine::get() noexcept -> Engine* {
-	// If at any point toast doesn't exist just crash the damn game
-	assert(instance && "Toast Engine doesn't exist");
 	return instance;
 }
 
-static auto legacyUserSettingsFile(const std::filesystem::path& toast_path) -> std::filesystem::path {
-	std::string app_name = "Toast";
-	if (std::error_code ec; std::filesystem::is_regular_file(toast_path, ec)) {
-		std::ifstream in(toast_path, std::ios::binary);
-		std::stringstream buffer;
-		buffer << in.rdbuf();
-		if (auto document = params::tomlToDocument(buffer.str());
-		    document && document->contains("name") && (*document)["name"].is_string()) {
-			app_name = (*document)["name"].get<std::string>();
-		}
-	}
-
-	std::filesystem::path user_file;
-	if (char* pref_path = SDL_GetPrefPath("nullptr-studios", app_name.c_str())) {
-		user_file = std::filesystem::path(pref_path) / "settings.toml";
-		auto game_dir = std::filesystem::path(pref_path);
-		if (!game_dir.has_filename()) {
-			game_dir = game_dir.parent_path();
-		}
-		const auto older_file = game_dir.parent_path().parent_path() / "Nullptr Studios" / app_name / "settings.toml";
-		std::error_code ec;
-		if (std::filesystem::exists(older_file, ec) && !std::filesystem::exists(user_file, ec)) {
-			std::filesystem::copy_file(older_file, user_file, ec);
-		}
-		SDL_free(pref_path);
-	}
-	return user_file;
+void Engine::setPaths(EnginePaths paths) {
+	m->paths = std::move(paths);
+	assets::AssetManager::setPaths({
+	  .project = m->paths.project,
+	  .artworks = m->paths.artwork,
+	  .cache = m->paths.cache,
+	  .saved = m->paths.saved,
+	  .core = m->paths.core,
+	  .config = {},
+	});
 }
 
-static auto savedConfigDirectory(const std::filesystem::path& toast_path) -> std::filesystem::path {
-	if (const auto& saved = assets::AssetManager::savedRoot(); !saved.empty()) {
-		return saved / "config";
-	}
+void Engine::setNetworkAllowed(bool allowed) {
+	m->network = allowed;
+}
 
-	std::string app_name = "Toast";
-	if (std::error_code ec; std::filesystem::is_regular_file(toast_path, ec)) {
-		std::ifstream in(toast_path, std::ios::binary);
-		std::stringstream buffer;
-		buffer << in.rdbuf();
-		if (auto document = params::tomlToDocument(buffer.str());
-		    document && document->contains("name") && (*document)["name"].is_string()) {
-			app_name = (*document)["name"].get<std::string>();
-		}
-	}
-	std::filesystem::path result;
-	if (char* pref_path = SDL_GetPrefPath("nullptr-studios", app_name.c_str())) {
-		result = std::filesystem::path(pref_path) / "config";
-		SDL_free(pref_path);
-	}
-	return result;
+auto Engine::extensions() -> extensions::ExtensionManager* {
+	return m->extensions.get();
 }
 
 void Engine::init() {
 	ZoneScoped;
-	TracySetProgramName("ToastEngine");
-#ifdef TRACY_ENABLE
-	tracy::SetThreadName("Main Thread");
-#endif
+	TracySetProgramName("Toast Engine");
+	if (m->initialized) {
+		return;
+	}
 
-	event::registerProtoEvents();
-
+	// Phase 1: things that need no project
+	// The console gets its callbacks (asset check, node root, the "restart" command) and
+	// the engine's own node types are registered before any extension can derive from them.
 	console::Console::get().attach();
+	registerEngineTypes();
 	console::Console::get().setAssetCheck([](std::string_view uri) {
 		return !assets::AssetManager::isInitialized() || assets::AssetManager::resolveURI(uri).has_value();
 	});
-	console::Console::get().setPassControl({
-	  .list =
-	      [] {
-		      std::vector<std::pair<std::string, bool>> passes;
-		      for (const auto& pass : renderer::listRenderPasses()) {
-			      passes.emplace_back(pass.name, pass.enabled);
-		      }
-		      return passes;
-	      },
-	  .set = [](std::string_view name, bool enabled) { renderer::setRenderPassEnabled(name, enabled); },
-	});
-	console::Console::get().setRestart([this]() -> console::Result {
-		{
-			std::scoped_lock lock(m->owners_mutex);
-			if (const auto it = m->owners.find(m->active_workspace); it != m->owners.end()) {
-				if (Workspace* workspace = it->second->asWorkspace(); workspace != nullptr && workspace->isValid()) {
-					return {false, "reload not available on Editor"};
-				}
-			}
-		}
+	console::Console::get().setNodeRoot([]() -> Box<Node> { return World::root(); });
+	console::Console::get().setRestart([]() -> console::Result {
 		Box<Node> root = World::root();
 		if (!root.exists()) {
-			return {false, "there is no root node to restart"};
+			return {.ok = false, .message = "there is no root node to restart"};
 		}
 		const UID prefab = root->sourcePrefab().uid();
 		if (prefab.data() == 0) {
-			return {false, std::format("'{}' was not loaded from a prefab, so it cannot be reloaded", root->name())};
+			return {.ok = false, .message = std::format("'{}' was not loaded from a prefab, so it cannot be reloaded", root->name())};
 		}
 		const std::string name {root->name()};    // the box dies with the node
 		World::cacheNode(*root);
 		World::destroyNode(*root);
-		// The root is gone before the new one loads, so swapRoot sees no old scene and would keep its debris
-		physics::Simulator::clearUnownedBodies();
+		// root gone before load or swapRoot keeps physics leftovers
+		event::send<event::SceneChanged>();
 		World::loadNode(prefab);
-		return {true, std::format("reloading '{}'", name)};
+		return {.ok = true, .message = std::format("reloading '{}'", name)};
 	});
-	console::Console::get().setNodeRoot([this]() -> Box<Node> {
-		{
-			std::scoped_lock lock(m->owners_mutex);
-			if (const auto it = m->owners.find(m->active_workspace); it != m->owners.end()) {
-				if (Workspace* workspace = it->second->asWorkspace(); workspace != nullptr && workspace->isValid()) {
-					return workspace->rootBox();
-				}
-			}
-		}
-		return World::root();
-	});
-	registerEngineTypes();
 
-	// Find the first .toast project file in the project root and load settings
-	std::filesystem::path toast_path;
+	// Phase 2: open the project
+	// A source project has a `.toast` file; a packed game has none and ships `configs.pak` instead
+	// With neither we still continue, so the editor's start screen can run an empty engine
+	const auto project_file = ProjectSettings::find(m->paths.project);
+	const bool packed_project = project_file.empty() && std::filesystem::is_regular_file(m->paths.project / "configs.pak");
+	m->project = packed_project ? std::make_unique<ProjectSettings>(ProjectSettings::fromPack(m->paths.project / "configs.pak"))
+	                            : std::make_unique<ProjectSettings>(project_file);
+	ProjectSettings::setCurrent(m->project.get());
+
+	// Phase 3: settings
+	// Two layers, project (config dir or configs.pak) and saved (per user)
+	// The registry only queues changes; the handlers here are what actually touch disk
+	// Every built-in group is touched once so it registers its params before the first reload()
+	// reads the files, and the two time params are bound to Time so edits apply live
 	{
-		const auto& proj_root = assets::AssetManager::projectRoot();
-		if (!proj_root.empty() && std::filesystem::is_directory(proj_root)) {
-			for (const auto& entry : std::filesystem::directory_iterator(proj_root)) {
-				if (entry.path().extension() == ".toast") {
-					toast_path = entry.path();
-					break;
-				}
-			}
-		}
 		const auto& config_dir = assets::AssetManager::configRoot();
-		const auto config_pak = proj_root / "configs.pak";
-		const bool packaged = std::filesystem::is_regular_file(config_pak);
-
-		const auto saved_config_dir = savedConfigDirectory(toast_path);
-		if (!packaged && !toast_path.empty()) {
-			params::migrateProjectToast(toast_path, config_dir);
-		}
-		if (!packaged) {
-			params::upgradeLegacyConfig(config_dir);
-			params::migrateEditorConfig(config_dir, saved_config_dir);
-		}
-		if (const auto old_user_file = legacyUserSettingsFile(toast_path); !old_user_file.empty() && !saved_config_dir.empty()) {
-			params::migrateLegacyUserSettings(old_user_file, saved_config_dir);
-		}
-
+		const auto saved_dir = savedConfigDirectory(m->paths.saved);
 		m->params_files = std::make_unique<params::Files>(
-		    params::openProjectSource(config_dir, config_pak), std::make_unique<params::DirectoryConfigSource>(saved_config_dir)
+		    params::openProjectSource(config_dir, m->paths.project / "configs.pak"),
+		    std::make_unique<params::DirectoryConfigSource>(saved_dir)
 		);
-
 		auto& registry = params::Registry::get();
 		registry.setLayerPath(params::Layer::project, config_dir.string());
-		registry.setLayerPath(params::Layer::saved, saved_config_dir.string());
+		registry.setLayerPath(params::Layer::saved, saved_dir.string());
+		// in the editor, edits to project settings belong in the shared project config; Kind::user params
+		// (editor preferences and the like) still go to the saved layer whatever this says
+		registry.setAuthoringLayer(runMode() == RunMode::editor ? params::Layer::project : params::Layer::saved);
 		registry.setSaveHandler([this] {
-			if (m && m->params_files) {
+			if (m->params_files) {
 				m->params_files->saveDirty();
 			}
 		});
@@ -431,1253 +275,997 @@ void Engine::init() {
 			}
 		});
 		registry.setRestoreHandler([this] {
-			if (m && m->params_files) {
+			if (m->params_files) {
 				m->params_files->reload();
 			}
 		});
+		registry.setFreshHandler([this] {
+			if (m->params_files) {
+				m->params_files->loadFresh();
+			}
+		});
 
-		m->settings.reset();
-		m->settings = std::make_unique<ProjectSettings>(toast_path, m->params_files.get());
-	}
-
-	// Register content database VFS roots derived from project settings
-	{
-		const auto& proj_root = assets::AssetManager::projectRoot();
-		for (const auto& db : ProjectSettings::databases()) {
-			assets::AssetManager::registerDatabase(db, proj_root / db);
-		}
-	}
-
-	{
-		// Before the renderer exists, ShadowPass reads its resolution when it allocates, so this cannot wait
-		// for the rest of the renderer settings
-		renderer::registerRendererStartupSettings();
-
-		physics::registerPhysicsSettings();
-		(void)editorParams();
+		(void)params::projectParams();
+		(void)params::gameplayParams();
 		(void)assets::assetParams();
-		(void)input::inputParams();
 		(void)scripting::scriptingParams();
-		(void)voxel::voxelParams();
 		(void)event::eventParams();
 		(void)worldParams();
 		(void)timeParams();
-
 		m->params_files->reload();
 
-		toast::params::onChange(timeParams().scale, [](const float& value) { Time::scale(value); });
-		toast::params::onChange(timeParams().max_delta, [](const float& value) { Time::setMaxDelta(value); });
+		params::onChange(timeParams().scale, [](const f32& value) { Time::scale(value); });
+		params::onChange(timeParams().max_delta, [](const f32& value) { Time::setMaxDelta(value); });
+	}
+
+	// Phase 4: assets and Lua, then the engine's own event subscriptions
+	// Script and asset reloads fan out to every node owner here
+	for (const auto& db : ProjectSettings::databases()) {
+		assets::AssetManager::registerDatabase(db, m->paths.project / db);
 	}
 
 	m->asset_manager = std::make_unique<assets::AssetManager>();
-
-	renderer::registerRenderEvents();
-
-	m->input_system = std::make_unique<input::InputSystem>();
-	m->haptics_system = std::make_unique<input::HapticsSystem>();
-
 	m->lua_state = scripting::LuaState::create();
 
-	// TODO: This should be moved into VulkanRenderer
-	m->listener.subscribe<event::WindowResize>([this](const event::WindowResize& e) {
-		if (!m->renderer || !m->vulkan_core || e.width <= 0 || e.height <= 0) {
-			return false;
-		}
-
-		m->renderer->applyResize(vk::Extent2D {static_cast<uint32_t>(e.width), static_cast<uint32_t>(e.height)});
-		return false;
-	});
-
-	// Unfocused, the renderer drops to its background frame rate so an idle window does not hold the GPU at full load.
-	// The editor has no SDL window and reports focus through toast_set_window_state() instead
-	m->listener.subscribe<event::WindowFocus>([this](const event::WindowFocus& e) {
-		if (m->renderer) {
-			m->renderer->setApplicationFocused(e.focused);
-		}
-		return false;
-	});
-
-	m->listener.subscribe<event::WorkspaceDestroy>([this](const event::WorkspaceDestroy& e) {
-		destroyWorkspace(e.handle);
-		event::send<event::ClearUnusedAssets>();
-		return false;
-	});
-
-	// The editor tells us which workspace is focused; only that one answers hierarchy requests
-	m->listener.subscribe<event::SetActiveWorkspace>([this](const event::SetActiveWorkspace& e) {
-		m->active_workspace = e.handle;
-		event::send<event::RequestHierarchyUpdate>();
-		return false;
-	});
-
-	m->listener.subscribe<event::SetShowOthers>([this](const event::SetShowOthers& e) {
-		m->show_others = e;
-		m->show_others_warned = false;
-		return true;
-	});
-
-	// A script source changed on disk
-	// rebuild the runtimes that use it everywhere and let the schedulers recompute
-	m->listener.subscribe<event::ScriptAssetReloaded>([this](const event::ScriptAssetReloaded& e) {
-		{
-			std::scoped_lock lock(m->owners_mutex);
-			for (const auto& [_, node_owner] : m->owners) {
-				node_owner->reloadScriptsUsing(e.uid);
-			}
-		}
-		World::hotReloadScripts(e.uid);
-		event::send<event::RequestHierarchyUpdate>();
-		return false;
-	});
-
-	// Someone modified an assset, reload it
-	m->listener.subscribe<event::AssetReplaced>([this](const event::AssetReplaced& e) {
-		{
-			std::scoped_lock lock(m->owners_mutex);
-			for (const auto& [_, node_owner] : m->owners) {
-				node_owner->rebindAssetHandles(e.uid);
-			}
-		}
-		event::send<event::RequestHierarchyUpdate>();
-		return false;
-	});
+	m->listener.subscribe<event::ExitApplication>([this] { m->should_close = true; });
 
 	m->listener.subscribe<_detail::Defer>([](_detail::Defer& e) { e.cb(); });
 
-	m->audio_system = std::make_unique<audio::AudioSystem>();
-	m->ui_system = std::make_unique<ui::UISystem>();
-	m->physics_simulator = std::make_unique<physics::Simulator>();
-}
-
-Engine::~Engine() noexcept {
-	ZoneScoped;
-	if (m) {
-		// Save settings before closing down
-		try {
-			if (m->params_files) {
-				m->params_files->saveDirty();
-			}
-			params::Registry::get().setSaveHandler(nullptr);
-			params::Registry::get().setRestoreHandler(nullptr);
-		} catch (const std::exception& e) { TOAST_ERROR("Engine", "Failed to save settings on shutdown: {}", e.what()); }
-
-		// Stops the render thread and waits for anything still building
-		if (m->renderer) {
-			m->renderer->stop();
-		}
-
-		scripting::ScriptDispatch::clear();
-		{
-			std::scoped_lock lock(m->owners_mutex);
-			m->owners.clear();
-		}
-		console::Console::get().setNodeRoot({});
-		m->fly_camera.reset();
-		m->world.reset();
-		m->ui_system.reset();
-		m->input_system.reset();
-		m->physics_simulator.reset();
-		m->audio_system.reset();
-		// lua_close finalizers release assets, which must still exist
-		m->lua_state.reset();
-		m->renderer.reset();
-		m->asset_manager.reset();
-		m->vulkan_core.reset();
-
-		delete m;
-		m = nullptr;
-
-		// Queued deleters can live in the game DLL, which the host frees right after this
-		std::scoped_lock lock(event::EventSystem::deletion_mutex);
-		event::EventSystem::deletion_queue.clear();
-	}
-
-	instance = nullptr;
-}
-
-void Engine::reloadSettings() {
-	ZoneScoped;
-	// Find the .toast project file in the project root
-	std::filesystem::path toast_path;
-	const auto& proj_root = assets::AssetManager::projectRoot();
-	if (!proj_root.empty() && std::filesystem::is_directory(proj_root)) {
-		for (const auto& entry : std::filesystem::directory_iterator(proj_root)) {
-			if (entry.path().extension() == ".toast") {
-				toast_path = entry.path();
-				break;
-			}
-		}
-	}
-
-	// Clear old content database routes and reload settings
-	assets::AssetManager::clearDatabases();
-	m->settings.reset();
-	m->settings = std::make_unique<ProjectSettings>(toast_path, m->params_files.get());
-
-	// Re-register content databases from updated settings
-	for (const auto& db : ProjectSettings::databases()) {
-		assets::AssetManager::registerDatabase(db, proj_root / db);
-	}
-
-	if (m->asset_manager) {
-		m->asset_manager->reloadManifest();
-	}
-}
-
-/// True while a playWorkspace exists
-static auto gameIsAdvancing(EnginePimpl& pimpl) -> bool {
-	std::scoped_lock lock(pimpl.owners_mutex);
-	return std::ranges::any_of(pimpl.owners, [](const auto& entry) {
-		if (const auto* play = dynamic_cast<const PlayWorkspace*>(entry.second.get())) {
-			return !play->paused();
-		}
-		return dynamic_cast<const World*>(entry.second.get()) != nullptr;
+	m->listener.subscribe<event::ScriptAssetReloaded>([](const event::ScriptAssetReloaded& e) {
+		owners::forEach([&](UID, INodeOwner& owner) { owner.reloadScriptsUsing(e.uid); });
+		World::hotReloadScripts(e.uid);
+		return false;
 	});
+
+	m->listener.subscribe<event::AssetReplaced>([](const event::AssetReplaced& e) {
+		owners::forEach([&](UID, INodeOwner& owner) { owner.rebindAssetHandles(e.uid); });
+		return false;
+	});
+
+	// Phase 5: extensions
+	// The reload hooks are the delicate part: before a hot reload the scene is serialized
+	// to .tbnode (anything boxed would point into the library about to be freed), the World
+	// owner is destroyed and pending events are flushed
+	// After the reload a new World is made and the scene is loaded back from those bytes
+	m->extensions = std::make_unique<extensions::ExtensionManager>(extensions::Paths {
+	  .project_file = project_file,
+	  .cache = m->paths.cache,
+	  .bin = m->paths.project / "bin",
+	  .sdk = findSdk(),
+	});
+	m->extensions->on_before_reload = [this](const std::vector<std::string>&) {
+		if (owners::find(m->world_handle) != nullptr && World::root().exists()) {
+			// stash as bytes since boxed values die with the extension
+			m->stashed_world = assets::Prefab(*World::root()).toBinary();
+		}
+		owners::remove(m->world_handle);
+		owners::reap();
+		event::_detail::dispatchPending();
+	};
+	m->extensions->on_after_reload = [this](const std::vector<std::string>&) {
+		m->world_handle = owners::add(std::make_unique<World>());
+		if (m->stashed_world) {
+			const UID uid = UID::make();
+			m->asset_manager->replacePrefab(uid, assets::Prefab(std::span<const u8>(*m->stashed_world)));
+			World::loadNode(uid);
+			m->stashed_world.reset();
+		}
+		scripting::LuaState::get().refreshTypeMarkers();
+	};
+	m->extensions->on_added = [] { scripting::LuaState::get().refreshTypeMarkers(); };
+	m->extensions->on_progress = [] { event::pollEvents(); };
+
+	if (!project_file.empty() || packed_project) {
+		// the host checks for updates once it listens, events sent during init reach nobody
+		m->extensions->resolve(m->network);
+		m->extensions->buildAll();
+		m->extensions->activateAll();
+	}
+
+	// Phase 6: copy the engine's reflection JSON next to the extensions'
+	// Tools reading the cache see one consistent set, then create the World and let every
+	// extension load its project-level state
+	if (const auto own = findSdk() / "reflect" / "engine.json"; std::filesystem::exists(own)) {
+		std::error_code ec;
+		std::filesystem::create_directories(m->paths.cache / "reflect", ec);
+		std::filesystem::copy_file(
+		    own, m->paths.cache / "reflect" / "engine.json", std::filesystem::copy_options::overwrite_existing, ec
+		);
+	}
+
+	scripting::LuaState::get().refreshTypeMarkers();
+
+	m->world_handle = owners::add(std::make_unique<World>());
+	m->extensions->loadProject();
+
+	m->initialized = true;
+	TOAST_INFO("Engine", "{} is open", m->project->name());
 }
 
-static void updateProfilerSections(EnginePimpl& pimpl) {
-	ProfilerSections::Mode mode = ProfilerSections::Mode::none;
-	std::string world;
+void Engine::reloadProjectSettings() {
+	const auto project_file = ProjectSettings::find(m->paths.project);
+	auto fresh = std::make_unique<ProjectSettings>(project_file);
+	ProjectSettings::setCurrent(fresh.get());
+	m->project = std::move(fresh);
 
-	std::scoped_lock lock(pimpl.owners_mutex);
-	for (const auto& [handle, owner] : pimpl.owners) {
-		if (auto* play = dynamic_cast<PlayWorkspace*>(owner.get())) {
-			const bool active = handle.data() == pimpl.active_workspace.data();
-			if (mode == ProfilerSections::Mode::play || mode == ProfilerSections::Mode::simulate) {
-				if (!active) {
-					continue;
-				}
-			}
-			mode = play->usesGameCamera() ? ProfilerSections::Mode::play : ProfilerSections::Mode::simulate;
-			world = play->name();
-		} else if (mode == ProfilerSections::Mode::none && dynamic_cast<Workspace*>(owner.get())) {
-			mode = ProfilerSections::Mode::editor;
+	assets::AssetManager::clearDatabases();
+	for (const auto& db : ProjectSettings::databases()) {
+		assets::AssetManager::registerDatabase(db, m->paths.project / db);
+	}
+	event::send<event::ReloadAssetsManifest>();
+}
+
+void Engine::shutdown() {
+	if (!m->initialized) {
+		return;
+	}
+	m->initialized = false;
+	// The order matters because extension code must stay loaded as long as anything can
+	// still call into it
+	// Save settings first, then drain jobs (a job may run extension code), then destroy
+	// everything that holds extension objects (layers, owners, scripts, queued events,
+	// cached assets), and only then unload the libraries
+	params::Registry::get().requestSave();
+	if (m->params_files) {
+		m->params_files->saveDirty();
+	}
+
+	// let project jobs finish before extensions unload
+	if (m->thread_pool) {
+		m->thread_pool->waitIdle();
+		ThreadPool::waitLowPriorityIdle();
+	}
+
+	if (m->extensions) {
+		m->extensions->unloadProject();
+	}
+	layers::clear();
+	owners::clear();
+	scripting::ScriptDispatch::clear();
+	event::_detail::dispatchPending();
+	// clear unused assets while extension libraries are still loaded
+	if (m->asset_manager) {
+		m->asset_manager->clearUnusedAssets();
+	}
+	if (m->extensions) {
+		m->extensions->deactivateAll();
+		m->extensions.reset();
+	}
+	m->lua_state.reset();
+	m->asset_manager.reset();
+	ProjectSettings::setCurrent(nullptr);
+	m->project.reset();
+	TOAST_INFO("Engine", "Project closed");
+}
+
+/**
+ * @brief Returns true if any node owner is simulating (playing, not paused in the editor)
+ *
+ * Asset hot reload waits while this is true, so a running game doesn't get
+ * its assets swapped underneath it
+ *
+ * @return True when at least one owner reports isAdvancing()
+ */
+static auto gameIsAdvancing() -> bool {
+	bool advancing = false;
+	owners::forEach([&](UID, INodeOwner& owner) { advancing = advancing || owner.isAdvancing(); });
+	return advancing;
+}
+
+namespace _detail {
+
+/**
+ * @brief Cheap phase timer for Engine::tick(), switched on with `TOAST_TICK_PROFILE=1`
+ *
+ * Every two seconds it logs one info line with the average milliseconds per
+ * tick spent in each phase (events, earlyTick, owners, fixed, lateTick,
+ * extensions, assets, cleanup). Use it when Tracy isn't attached. With the
+ * variable unset every call returns right away.
+ *
+ * @todo Maybe make this work with a setting rather than an enviroment variable
+ */
+class TickProfile {
+public:
+	/**
+	 * @returns True when profiling
+	 */
+	static auto enabled() -> bool {
+		static const bool value = [] {
+			const char* env = std::getenv("TOAST_TICK_PROFILE");
+			return env != nullptr && env[0] != 0 && env[0] != '0';
+		}();
+		return value;
+	}
+
+	/// Starts timing the first phase of a tick
+	void begin() {
+		if (enabled()) {
+			m_mark = Clock::now();
 		}
 	}
-	pimpl.profiler_sections.update(mode, world);
-}
 
-static void assertOnTickThread(const std::atomic<size_t>& tick_thread, std::string_view what) {
-	TOAST_ASSERT(
-	    tick_thread.load() == 0 || tick_thread.load() == std::hash<std::thread::id> {}(std::this_thread::get_id()),
-	    "Engine",
-	    "{} has to run on the thread that ticks the engine",
-	    what
-	);
-}
+	/**
+	 * @brief Charges the time since the last mark to @p phase and restarts the mark
+	 * @param phase  Phase label
+	 */
+	void lap(std::string_view phase) {
+		if (!enabled()) {
+			return;
+		}
+		const auto now = Clock::now();
+		m_phases[std::string(phase)] += std::chrono::duration<f64, std::milli>(now - m_mark).count();
+		m_mark = now;
+	}
 
-void Engine::requireTickThread(std::string_view what) const {
-	::toast::assertOnTickThread(m->tick_thread, what);
-}
+	/// Ends a tick; logs and resets the averages once two seconds have passed
+	void frame() {
+		if (!enabled()) {
+			return;
+		}
+		++m_frames;
+		const auto now = Clock::now();
+		if (now - m_window < std::chrono::seconds(2)) {
+			return;
+		}
+		std::string line;
+		f64 total = 0.0;
+		for (auto& [phase, ms] : m_phases) {
+			line += std::format(" {} {:.2f}", phase, ms / static_cast<f64>(m_frames));
+			total += ms / static_cast<f64>(m_frames);
+			ms = 0.0;
+		}
+		TOAST_INFO("Engine", "tick profile ({} ticks, {:.2f} ms each):{}", m_frames, total, line);
+		m_frames = 0;
+		m_window = now;
+	}
 
-auto Engine::onTickThread() const -> bool {
-	const size_t tick_thread = m->tick_thread.load();
-	return (tick_thread != 0 ? tick_thread : m->creator_thread) == std::hash<std::thread::id> {}(std::this_thread::get_id());
+private:
+	/// Monotonic, so phase timings don't jump when the wall clock changes
+	using Clock = std::chrono::steady_clock;
+	Clock::time_point m_mark = Clock::now();      ///< Start of the phase being timed
+	Clock::time_point m_window = Clock::now();    ///< Start of the current two-second window
+	std::map<std::string, f64> m_phases;          ///< Milliseconds per phase in this window
+	u32 m_frames = 0;                             ///< Ticks in this window
+};
+
 }
 
 void Engine::tick() {
 	ZoneScoped;
+	static TickProfile profile;
+	profile.begin();
+	m->time->tick();
 
-	m->tick_thread.store(std::hash<std::thread::id> {}(std::this_thread::get_id()));
-	physics::Simulator::bindToThisThread();
-
-	// Before polling so the waits do not age the input
-	if (m->renderer) {
-		m->renderer->waitForFrameSlot();
-	}
-	m->time.tick();
-
-	// Before the window polls so the splash sees its own close button
-	if (m->splash && m->renderer && m->window) {
-		revealGameWindow();
-	} else if (m->shared_target != nullptr) {
-		updateEditorSplash();
-	}
-
+	// Settings changes are queued from any thread and applied here
+	// Done this way so params never change mid-frame
+	params::Registry::get().loadFreshGroups();
 	params::Registry::get().applyPending();
-
 	console::Model::applyQueued();
 	console::Console::get().updatePins();
 
-	// Poll window events
-	if (m->window) {
-		m->window->pollEvents();
+	// Input and events
+	// OS events become engine events, then the queue is dispatched, then Lua handlers get what was queued for them
+	{
+		ZoneScopedN("Events");
+
+		if (m->window) {
+			m->window->pollEvents();
+		}
+		event::pollEvents();
+		scripting::ScriptDispatch::deliver();
+
+		profile.lap("events");
 	}
-
-	event::pollEvents();
-
-	// Scripts that had to wait because their interpreter was busy
-	scripting::ScriptDispatch::deliver();
-
-	m->input_system->tick();
-	m->haptics_system->tick();
-
-	// Delivers the InputEvents of this tick
-	event::pollEvents();
 
 	{
-		std::scoped_lock lock(m->owners_mutex);
-		for (const auto& [_, node_owner] : m->owners) {
-			node_owner->tick();
+		ZoneScopedN("Extensions earlyTick()");
+
+		if (m->extensions) {
+			m->extensions->earlyTick();
 		}
-	}
-	scripting::ScriptDispatch::deliver();
 
-	if (!m->fly_camera) {
-		m->fly_camera = std::make_unique<FlyCamera>();
-	}
-	m->fly_camera->tick(static_cast<float>(Time::delta()));
-
-	if (m->physics_simulator) {
-		m->physics_simulator->drawDebugVisuals();
+		profile.lap("earlyTick");
 	}
 
-	// Run application layer
-	if (active_application) {
-		ZoneScopedN("GameLayer::tick()");
-		active_application->tick();
-	}
-
-	if (m->audio_system) {
-		m->audio_system->tick();
-	}
-
-	if (m->ui_system) {
-		m->ui_system->tick();
-	}
-
-	// TODO MOVE THIS
-	// FIXME: @XEIN where should we move this??
-	clear_assets_timer += Time::delta();
-	const double unload_interval = assets::assetParams().unload_interval;
-	if (unload_interval > 0.0 && clear_assets_timer > unload_interval) {
-		m->asset_manager->clearUnusedAssets();
-		clear_assets_timer = 0.0;
-	}
-
-	// FIXME: move this to editor only scope
+	// Owners destroyed last frame are freed before anyone tick
+	// Then each owner (World, editor workspaces) ticks its node tree
+	// Scripts queued during the tick are delivered straight after
 	{
-		std::scoped_lock lock(m->owners_mutex);
-		auto it = m->owners.find(m->active_workspace);
+		ZoneScopedN("NodeOwners tick()");
+		owners::reap();
 
-		// Proxies land in one global list whichever workspace owns them, so without this every open workspace
-		// draws into the one viewport. No active workspace means no filter, which is the standalone case
-		if (m->renderer) {
-			m->renderer->setRenderOwnerFilter(it != m->owners.end() ? it->second.get() : nullptr);
-		}
+		owners::forEach([](UID, INodeOwner& owner) { owner.tick(); });
+		scripting::ScriptDispatch::deliver();
 
-		if (m->renderer) {
-			const INodeOwner* other = nullptr;
-			glm::mat4 other_transform(1.0f);
-			const Node* hidden = nullptr;
-			const event::SetShowOthers& show = m->show_others;
-			if (show.show && show.workspace == m->active_workspace.data()) {
-				auto source = m->owners.find(UID(show.source_workspace));
-				Workspace* level = source != m->owners.end() ? source->second->asWorkspace() : nullptr;
-				// An opened prefab workspace has the prefab asset uid as its handle
-				Box<Node> instance =
-				    level != nullptr ? level->findPrefabInstance(m->active_workspace, show.source_instance) : Box<Node> {};
-				Workspace* editing = it != m->owners.end() ? it->second->asWorkspace() : nullptr;
-				const Node3D* root =
-				    editing != nullptr && editing->isValid() ? reflect_cast<Node3D>(const_cast<Node*>(&editing->rootNode())) : nullptr;
-				if (auto spatial = instance.as<Node3D>(); spatial.exists() && root != nullptr) {
-					// The level moves so the instance lands on the prefab root
-					spatial->syncTransform();
-					root->syncTransform();
-					other = level;
-					other_transform = root->getWorldTransform() * glm::inverse(spatial->getWorldTransform());
-					hidden = &*instance;
-				} else if (!m->show_others_warned) {
-					m->show_others_warned = true;
-					TOAST_WARN(
-					    "Engine",
-					    "Show Others: level {} {} the prefab instance",
-					    show.source_workspace,
-					    level == nullptr ? "is not open, cannot find" : "does not hold"
-					);
-				}
-			}
-			m->renderer->setSecondaryOwner(other, other_transform, hidden);
-		}
-
-		if (m->renderer && it != m->owners.end()) {
-			if (Workspace* ws = it->second->asWorkspace()) {
-				const auto gizmo = ws->gizmoRenderState();
-				renderer::GizmoState gizmo_state {
-				  .origin = gizmo.origin,
-				  .orientation = gizmo.orientation,
-				  .drag_scale_factor = gizmo.drag_scale_factor,
-				  .size_handle_count = gizmo.size_handle_count,
-				  .size_handle_scale = gizmo.size_handle_scale,
-				  .visible = gizmo.visible,
-				  .tool = gizmo.tool,
-				  .hover = gizmo.hover,
-				  .active = gizmo.active,
-				};
-				for (uint32_t i = 0; i < gizmo.size_handle_count; ++i) {
-					gizmo_state.size_handles[i] = {
-					  .world_position = gizmo.size_handles[i].world_position, .handle = gizmo.size_handles[i].handle
-					};
-				}
-				m->renderer->setGizmoState(gizmo_state);
-			}
-		}
-
-		if (m->renderer) {
-			std::vector<uint64_t> outlined;
-			if (it != m->owners.end()) {
-				// A live game shows no editor selection
-				if (const Workspace* ws = it->second->asWorkspace(); ws != nullptr && !ws->isPlaying()) {
-					ws->collectOutlinedRids(outlined);
-				}
-			}
-			m->renderer->setOutlinedNodes(std::move(outlined));
-		}
-
-		if (m->renderer) {
-			// The standalone player is always the game
-			bool game_view = m->shared_target == nullptr;
-			if (it != m->owners.end()) {
-				if (const Workspace* ws = it->second->asWorkspace(); ws != nullptr) {
-					game_view = ws->isPlaying() && ws->usesGameCamera();
-				}
-			}
-			m->renderer->setGameView(game_view);
-		}
+		profile.lap("owners");
 	}
 
-	if (m->renderer) {
-		m->renderer->tick(Time::uptime());
+	// Fixed steps
+	// Zero or more per frame depending on how much time is owed
+	// Nodes step before extensions (physics) so a physics extension sees this step's forces, and layers go last
+	{
+		ZoneScopedN("FixedTick");
+
+		m->accumulator.tick(Time::delta(), [this] {
+			owners::forEach([](UID, INodeOwner& owner) { owner.fixedTick(); });
+			if (m->extensions) {
+				m->extensions->fixedTick();
+			}
+			layers::fixedTick();
+		});
+
+		profile.lap("fixed");
 	}
 
-	// Files that changed on disk are noticed once a second
-	// The reloads are only applied in the editor while nothing is playing
-	if (m->shared_target != nullptr && m->asset_manager && !gameIsAdvancing(*m)) {
-		script_reload_timer += Time::delta();
-		const auto& reload = assets::assetParams();
-		if (reload.hot_reload_enabled && script_reload_timer > reload.hot_reload_interval) {
-			script_reload_timer = 0.0;
-			m->asset_manager->pollModifiedAssets();
+	{
+		ZoneScopedN("lateTick()");
+		owners::forEach([](UID, INodeOwner& owner) { owner.lateTick(); });
+		profile.lap("lateTick");
+	}
+
+	{
+		ZoneScopedN("Extensions tick()");
+
+		if (m->extensions) {
+			m->extensions->tick();
 		}
-		if (m->asset_manager->hasPendingReloads()) {
-			for (const auto& reloaded : m->asset_manager->applyPendingReloads()) {
-				if (reloaded.prefab) {
-					publishPrefab(reloaded.uid, *reloaded.prefab);
+		layers::tick();
+
+		profile.lap("extensions");
+	}
+
+	// Asset housekeeping runs on raw time so a paused game still evicts
+	// Hot reload only happens in editor load mode and never while a game is advancing
+	// Assets won't change under a running simulation
+	{
+		ZoneScopedN("Assets");
+
+		m->unload_timer += Time::rawDelta();
+		if (const f64 interval = assets::assetParams().unload_interval; interval > 0.0 && m->unload_timer > interval) {
+			m->asset_manager->clearUnusedAssets();
+			m->unload_timer = 0.0;
+		}
+		if (assets::AssetManager::getLoadMode() == assets::SaveMode::editor && !gameIsAdvancing()) {
+			m->hot_reload_timer += Time::rawDelta();
+			const auto& reload = assets::assetParams();
+			if (reload.hot_reload_enabled && m->hot_reload_timer > reload.hot_reload_interval) {
+				m->hot_reload_timer = 0.0;
+				m->asset_manager->pollModifiedAssets();
+			}
+			if (m->asset_manager->hasPendingReloads()) {
+				for (const auto& reloaded : m->asset_manager->applyPendingReloads()) {
+					if (reloaded.prefab) {
+						event::send<event::PrefabAssetReloaded>(reloaded.uid);
+					}
 				}
 			}
 		}
+
+		// Nodes whose type no loaded extension provides were skipped during load
+		// Report them once per batch, naming the extension that would provide the type when the manager knows it
+		if (auto missing = toast::world::takeMissingTypes(); !missing.empty()) {
+			std::vector<event::MissingNodeTypes::Missing> report;
+			for (const auto& [type, count] : missing) {
+				const std::string extension = m->extensions ? m->extensions->extensionOfType(type) : std::string {};
+				TOAST_WARN(
+				    "Engine",
+				    "{} node(s) could not be loaded because they require {} ({})",
+				    count,
+				    extension.empty() ? "an unknown extension" : extension,
+				    type
+				);
+				report.push_back({.type = type, .extension = extension, .count = count});
+			}
+			event::send<event::MissingNodeTypes>(std::move(report));
+		}
+
+		profile.lap("assets");
 	}
 
-	// Nothing is running scripts here so runtimes that were replaced while executing can go
-	scripting::ScriptRuntime::drainRetired();
-	INodeOwner::reapOrphanedControlBoxes();
+	{
+		ZoneScopedN("Destruction Queue");
 
-	updateProfilerSections(*m);
+		scripting::ScriptRuntime::drainRetired();
+		INodeOwner::reapOrphanedControlBoxes();
+		profile.lap("cleanup");
+	}
 
+	profile.frame();
 	FrameMark;
 }
 
-auto Engine::shouldClose() -> bool {
-	return m->window ? m->window->shouldClose() : false;
+auto Engine::shouldClose() const -> bool {
+	return m->should_close || (m->window && m->window->shouldClose());
 }
 
-auto Engine::shootVoxel(
-    const glm::vec3& origin, const glm::vec3& direction, float max_distance, float energy_density, float fracture_radius
-) -> bool {
-	return m->physics_simulator &&
-	       m->physics_simulator->shootVoxel(origin, direction, max_distance, energy_density, fracture_radius);
+void Engine::requestClose() {
+	m->should_close = true;
 }
 
-void Engine::createSDLWindow(const char* w_name) {
-	ZoneScoped;
-	uint64_t window_flags = SDL_WINDOW_VULKAN;
+namespace _detail {
+
+/// True while an extension has called window::holdReveal() and not yet window::show()
+static bool g_reveal_held = false;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+/// True while startup progress is being reported to the editor's overlay instead of the splash
+static bool g_editor_progress = false;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+/// The startup splash window, alive between the first startupProgress() and show() or endStartupProgress()
+static std::unique_ptr<toast::StartupSplash> g_splash;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+
+}
+
+void Engine::createWindow(std::string_view title) {
+	const std::string name = title.empty() ? std::string(m->project ? m->project->name() : "Toast Engine") : std::string(title);
+	// The window is created hidden so the renderer can build its swapchain in
+	// windowCreated() before the user sees an empty frame
+	// An extension that needs longer (shader compilation, say) calls holdReveal() and later show()
+	// Otherwise we show it as soon as windowCreated() returns
+	// hidden until extensions are ready but wayland cannot show again
+	u64 flags = SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
 	const bool video_ready = SDL_Init(SDL_INIT_VIDEO);
 	const char* video_driver = video_ready ? SDL_GetCurrentVideoDriver() : nullptr;
 	if (video_driver == nullptr || std::string_view(video_driver) != "wayland") {
-		window_flags |= SDL_WINDOW_HIDDEN;
+		flags |= SDL_WINDOW_HIDDEN;
 	}
-	m->window = std::make_unique<SDLWindow>(w_name, 1080, 720, window_flags);
-
-	auto* sdl_window = static_cast<SDL_Window*>(m->window->nativeHandle());
-	if (m->ui_system) {
-		m->ui_system->setSDLWindow(sdl_window);
+	g_reveal_held = false;
+	m->window = std::make_unique<SDLWindow>(name.c_str(), 1600, 900, flags);
+	if (m->extensions) {
+		m->extensions->windowCreated();
 	}
-	auto instance_extensions = renderer::SDLOutputTarget::getRequiredInstanceExtensions(sdl_window);
-	auto device_extensions = renderer::SDLOutputTarget::getRequiredDeviceExtensions();
-	m->vulkan_core = std::make_unique<renderer::VulkanCore>(instance_extensions, device_extensions);
-
-	// Compile every stale shader up front
-	renderer::ShaderCompiler::setFullOptimization(true);
-	renderer::ShaderCompiler::setMaxParallelCompiles(std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 16));
-	// The game window stays hidden behind the splash until shaders and pipelines are done, see revealGameWindow
-	m->splash = std::make_unique<StartupSplash>();
-	renderer::ShaderCache::get().compileAllAtStartup([this](const renderer::ShaderCache::StartupProgress& progress) {
-		m->splash->update("Compiling shaders", progress.finished, progress.total, progress.compiling);
-	});
-	if (m->splash->closeRequested()) {
-		event::send<event::ExitApplication>();
-	}
-
-	// From the display while hidden, the white levels are read again when it shows
-	const SDLWindow::DisplayHdr display_hdr = SDLWindow::queryDisplayHdr(sdl_window);
-	const bool prefer_hdr = display_hdr.enabled && renderer::rendererParams().display_hdr;
-	TOAST_INFO(
-	    "Render",
-	    "Display HDR {} (SDR white {:.2f}, headroom {:.2f}), HDR output {}",
-	    display_hdr.enabled ? "on" : "off",
-	    display_hdr.sdr_white,
-	    display_hdr.headroom,
-	    prefer_hdr ? "requested" : "off"
-	);
-
-	// create output texture
-	auto output_target = std::make_unique<renderer::SDLOutputTarget>(
-	    *m->vulkan_core, sdl_window, renderer::SDLOutputTarget::queryExtent(sdl_window), prefer_hdr
-	);
-	auto extent = output_target->getExtent();
-	auto color_format = output_target->getColorFormat();
-	auto depth_format = renderer::VulkanRenderer::selectDepthFormat(*m->vulkan_core);
-
-	m->renderer = std::make_unique<renderer::VulkanRenderer>(*m->vulkan_core, std::move(output_target));
-	m->renderer->setDisplayHdr(display_hdr.sdr_white, display_hdr.headroom);
-
-	// Off this thread so the splash keeps drawing while pipelines compile
-	auto scene_passes = std::async(std::launch::async, [&] {
-		return &addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
-	});
-	while (scene_passes.wait_for(std::chrono::milliseconds(30)) != std::future_status::ready) {
-		updatePipelineSplash(*m->splash);
-	}
-	[[maybe_unused]]
-	const auto& cluster_lighting_pass_ref = *scene_passes.get();
-
-	// always_on_top world panels, after the tonemap and under the screen-space UI
-	m->renderer->addRenderPass(
-	    std::make_unique<ui::WorldUIPass>(*m->vulkan_core, color_format, depth_format, extent, ui::WorldUIPass::Layer::overlay)
-	);
-	m->renderer->addRenderPass(std::make_unique<ui::UIPass>(*m->vulkan_core, color_format, depth_format, extent));
-	if (m->ui_system) {
-		m->ui_system->initializeRenderer(*m->vulkan_core);
-		m->renderer->setUIFrameBuilder([ui = m->ui_system.get()](renderer::RenderFrame& frame) { ui->buildDrawFrame(frame); });
-	}
-
-#if defined(TOAST_DEV_TOOLS)
-	// Overlay above the game UI and hidden until F4
-	auto debug_pass =
-	    std::make_unique<renderer::DebugPass>(*m->vulkan_core, color_format, depth_format, extent, &cluster_lighting_pass_ref);
-	debug_pass->setEditorPanelsEnabled(false);
-	m->renderer->addRenderPass(std::move(debug_pass));
-#endif
-
-	m->renderer->addRenderPass(std::make_unique<renderer::ConsolePass>(*m->vulkan_core, color_format, depth_format));
-
-	// FIXME: CAPPED AT 240 for now
-	m->renderer->setFrameRateLimit(240.0);
-
-	renderer::registerRendererSettings(*m->renderer);
-
-	m->renderer->start();
-	m->splash_built = renderer::pipelinesBuilt();
-	m->splash_last_build = std::chrono::steady_clock::now();
-}
-
-void Engine::revealGameWindow() {
-	// Shown anyway once nothing built for this long, so a scene that never draws cannot keep the window hidden
-	constexpr auto k_quiet_reveal = std::chrono::seconds(10);
-	const auto now = std::chrono::steady_clock::now();
-	const auto activity = renderer::pipelineBuildActivity();
-	if (activity.built != m->splash_built || !activity.building.empty()) {
-		m->splash_built = activity.built;
-		m->splash_last_build = now;
-	}
-	const bool quiet = activity.building.empty() && now - m->splash_last_build > k_quiet_reveal;
-	if (!m->renderer->pipelinesSettled() && !quiet) {
-		updatePipelineSplash(*m->splash);
-		return;
-	}
-
-	m->splash.reset();
-	auto* sdl_window = static_cast<SDL_Window*>(m->window->nativeHandle());
-	SDL_ShowWindow(sdl_window);
-	SDL_RaiseWindow(sdl_window);
-	const SDLWindow::DisplayHdr display_hdr = SDLWindow::queryDisplayHdr(sdl_window);
-	m->renderer->setDisplayHdr(display_hdr.sdr_white, display_hdr.headroom);
-}
-
-void Engine::updateEditorSplash() {
-	constexpr auto k_quiet_close = std::chrono::milliseconds(500);
-	const auto now = std::chrono::steady_clock::now();
-	const auto activity = renderer::pipelineBuildActivity();
-	if (!activity.building.empty()) {
-		m->splash_last_build = now;
-		if (!m->splash) {
-			m->splash = std::make_unique<StartupSplash>(SDL_WINDOW_ALWAYS_ON_TOP | SDL_WINDOW_NOT_FOCUSABLE);
-		}
-	}
-	if (!m->splash) {
-		return;
-	}
-	if (now - m->splash_last_build > k_quiet_close) {
-		m->splash.reset();
-		return;
-	}
-	m->splash->update("Compiling pipelines", static_cast<size_t>(activity.built), 0, activity.building);
-}
-
-void Engine::createAvaloniaWindow() {
-	ZoneScoped;
-	params::Registry::get().setAuthoringLayer(params::Layer::project);
-
-	m->vulkan_core = std::make_unique<renderer::VulkanCore>(std::span<const char* const> {}, std::span<const char* const> {});
-
-	// Compile every stale shader up front
-	renderer::ShaderCompiler::setFullOptimization(false);
-	renderer::ShaderCompiler::setMaxParallelCompiles(std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 16));
-	auto splash = std::make_unique<StartupSplash>();
-	renderer::ShaderCache::get().compileAllAtStartup([&splash](const renderer::ShaderCache::StartupProgress& progress) {
-		splash->update("Compiling shaders", progress.finished, progress.total, progress.compiling);
-	});
-	if (splash->closeRequested()) {
-		event::send<event::ExitApplication>();
-	}
-
-	auto output_target = std::make_unique<renderer::SharedTextureOutputTarget>(*m->vulkan_core, vk::Extent2D(1080, 720));
-	auto color_format = output_target->getColorFormat();
-	auto extent = output_target->getExtent();
-	auto depth_format = renderer::VulkanRenderer::selectDepthFormat(*m->vulkan_core);
-
-	m->shared_target = output_target.get();
-
-	m->renderer = std::make_unique<renderer::VulkanRenderer>(*m->vulkan_core, std::move(output_target));
-
-	auto scene_passes = std::async(std::launch::async, [&] {
-		return &addScenePasses(*m->vulkan_core, *m->renderer, color_format, depth_format, extent);
-	});
-	while (scene_passes.wait_for(std::chrono::milliseconds(30)) != std::future_status::ready) {
-		updatePipelineSplash(*splash);
-	}
-	[[maybe_unused]]
-	const auto& cluster_lighting_pass_ref = *scene_passes.get();
-	splash.reset();
-
-	// Editor overlays, drawn after the tonemap in display space (see DebugPass::stage() / GridPass::stage())
-	m->renderer->addRenderPass(std::make_unique<renderer::GridPass>(*m->vulkan_core, color_format, depth_format, extent));
-#if defined(TOAST_DEV_TOOLS)
-	m->renderer->addRenderPass(
-	    std::make_unique<renderer::DebugPass>(*m->vulkan_core, color_format, depth_format, extent, &cluster_lighting_pass_ref)
-	);
-
-	// DebugPass is enabled on editor
-	m->renderer->setDebugDrawEnabled(true);
-#endif
-	m->renderer->addRenderPass(
-	    std::make_unique<ui::WorldUIPass>(*m->vulkan_core, color_format, depth_format, extent, ui::WorldUIPass::Layer::overlay)
-	);
-	m->renderer->addRenderPass(std::make_unique<ui::UIPass>(*m->vulkan_core, color_format, depth_format, extent));
-	if (m->ui_system) {
-		m->ui_system->initializeRenderer(*m->vulkan_core);
-		m->renderer->setUIFrameBuilder([ui = m->ui_system.get()](renderer::RenderFrame& frame) { ui->buildDrawFrame(frame); });
-	}
-
-	m->renderer->addRenderPass(std::make_unique<renderer::ConsolePass>(*m->vulkan_core, color_format, depth_format));
-
-	// editor will always be capped
-	m->renderer->setFrameRateLimit(240.0);
-
-	renderer::registerRendererSettings(*m->renderer);
-
-	m->renderer->start();
-}
-
-void Engine::publishPrefab(UID uid, const assets::Prefab& prefab) {
-	if (uid.data() == 0) {
-		return;
-	}
-	std::scoped_lock lock(m->owners_mutex);
-	std::vector<Workspace*> workspaces;
-	for (const auto& [_, owner] : m->owners) {
-		if (dynamic_cast<PlayWorkspace*>(owner.get())) {
-			continue;
-		}
-		if (auto* workspace = dynamic_cast<Workspace*>(owner.get())) {
-			workspace->preparePrefabReload(uid);
-			workspaces.push_back(workspace);
-		}
-	}
-	assets::AssetManager::get().replacePrefab(uid, prefab);
-	for (Workspace* workspace : workspaces) {
-		workspace->finishPrefabReload();
-	}
-	event::send<event::PrefabAssetReloaded>(uid);
-}
-
-auto Engine::createWorkspace(std::string_view type) -> std::pair<UID, std::string> {
-	assertOnTickThread(m->tick_thread, "createWorkspace");
-	UID uid;
-	uid.generate();
-	std::scoped_lock lock(m->owners_mutex);
-	auto [it, _] = m->owners.emplace(uid, std::make_unique<Workspace>(type, uid));
-	std::string name = it->second->name();
-	return {uid, name};
-}
-
-auto Engine::openWorkspace(UID uid) -> std::pair<UID, std::string> {
-	ZoneScoped;
-	assertOnTickThread(m->tick_thread, "openWorkspace");
-	std::scoped_lock lock(m->owners_mutex);
-	if (m->owners.contains(uid)) {
-		TOAST_ERROR("Engine", "Trying to open workspace {} which is already open", uid);
-		return {};
-	}
-
-	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
-	auto [it, _] = m->owners.emplace(uid, std::make_unique<Workspace>(uid));
-
-	auto* ws = static_cast<Workspace*>(it->second.get());
-	if (!ws->isValid()) {
-		TOAST_ERROR("Engine", "Failed to load asset {} into workspace", uid);
-		m->owners.erase(it);
-		return {};
-	}
-
-	std::string name = it->second->name();
-	return {uid, name};
-}
-
-auto Engine::openWorkspace(UID uid, std::string_view source_uri) -> std::pair<UID, std::string> {
-	ZoneScoped;
-	assertOnTickThread(m->tick_thread, "openWorkspace");
-	std::scoped_lock lock(m->owners_mutex);
-	if (m->owners.contains(uid)) {
-		TOAST_ERROR("Engine", "Trying to open workspace {} which is already open", uid);
-		return {};
-	}
-
-	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
-	auto [it, _] = m->owners.emplace(uid, std::make_unique<Workspace>(uid, source_uri));
-
-	auto* ws = static_cast<Workspace*>(it->second.get());
-	if (!ws->isValid()) {
-		TOAST_ERROR("Engine", "Failed to load {} into workspace {}", source_uri, uid);
-		m->owners.erase(it);
-		return {};
-	}
-
-	std::string name = it->second->name();
-	return {uid, name};
-}
-
-auto Engine::playWorkspace(UID source_handle) -> std::pair<UID, std::string> {
-	ZoneScoped;
-	assertOnTickThread(m->tick_thread, "playWorkspace");
-	std::scoped_lock lock(m->owners_mutex);
-	auto source_it = m->owners.find(source_handle);
-	if (source_it == m->owners.end()) {
-		TOAST_ERROR("Engine", "Trying to play workspace {} which doesn't exist", source_handle);
-		return {};
-	}
-
-	auto* source = static_cast<Workspace*>(source_it->second.get());
-	if (!source->isValid()) {
-		TOAST_ERROR("Engine", "Trying to play invalid workspace {}", source_handle);
-		return {};
-	}
-
-	// clone the live tree in memory, the play workspace instantiates from it with the same node UIDs
-	assets::Prefab prefab(source->rootNode());
-
-	UID handle;
-	handle.generate();
-	physics::Simulator::clearUnownedBodies();    // a scene opens, nothing from the last one may linger
-	auto [it, _] = m->owners.emplace(handle, std::make_unique<PlayWorkspace>(handle, prefab));
-
-	auto* play = static_cast<PlayWorkspace*>(it->second.get());
-	if (!play->isValid()) {
-		TOAST_ERROR("Engine", "Failed to clone workspace {} for play mode", source_handle);
-		m->owners.erase(it);
-		syncOwnerListeners();
-		return {};
-	}
-	play->inheritEditorCamera(*source);
-	syncOwnerListeners();    // Only the play workspace runs now
-
-	std::string name = it->second->name();
-	return {handle, name};
-}
-
-void Engine::destroyWorkspace(UID handle) {
-	std::scoped_lock lock(m->owners_mutex);
-	m->owners.erase(handle);
-	physics::Simulator::clearUnownedBodies();    // stop, close and reload all end a scene
-	if (m->active_workspace.data() == handle.data()) {
-		m->active_workspace = UID {0};
-	}
-	syncOwnerListeners();    // Unsilences previous workspaces
-}
-
-void Engine::syncOwnerListeners() {
-	for (const auto& [_, owner] : m->owners) {
-		owner->syncListenerState();
+	if (!g_reveal_held) {
+		window::show();
 	}
 }
 
-auto Engine::activeWorkspace() -> UID {
-	return m->active_workspace;
-}
-
-void Engine::refreshNodeInfos() {
-	std::scoped_lock lock(m->owners_mutex);
-	for (const auto& [_, node_owner] : m->owners) {
-		node_owner->refreshNodeInfos();
-	}
-}
-
-auto Engine::getViewportFrame(void* dst, uint32_t dst_capacity, renderer::ViewportFrameDesc* out) -> int {
-	if (!m->shared_target) {
-		return 0;
-	}
-	return m->shared_target->copyLatestFrame(dst, dst_capacity, out);
-}
-
-auto Engine::viewportTarget() -> renderer::SharedTextureOutputTarget* {
-	return m->shared_target;
-}
-
-void pushApplicationLayer(IApplication* app) {
-	if (active_application && active_application != app) {
-		active_application->destroy();
-		delete active_application;
-	}
-
-	active_application = app;
-	app->registerTypes();
-	toast::World::hotReload();
-
-	if (Engine::get() != nullptr) {
-		Engine::get()->refreshNodeInfos();
-	}
-	if (scripting::LuaState::exists()) {
-		scripting::LuaState::get().refreshTypeMarkers();
-	}
-}
-
-void popApplicationLayer(IApplication* app) {
-	if (active_application == app) {
-		active_application = nullptr;
-	}
-}
-
-void Engine::popApplication() {
-	if (active_application) {
-		active_application->destroy();
-		delete active_application;
-		active_application = nullptr;
-	}
-}
-
-void Engine::beginApplication() {
-	if (active_application) {
-		active_application->begin();
-	}
+auto Engine::nativeWindow() const -> void* {
+	return m->window ? m->window->nativeHandle() : nullptr;
 }
 
 void Engine::startGame() {
 	ZoneScoped;
-	{
-		std::scoped_lock lock(m->owners_mutex);
-		// Use a well-known sentinel UID (-1) so the world can be found/removed if needed
-		m->owners.emplace(UID {static_cast<uint64_t>(-1ULL)}, std::make_unique<World>());
-	}
-
-	// Resolve the start scene from project settings
-	const ProjectSettings* ps = ProjectSettings::get();
-	if (!ps) {
-		TOAST_WARN("Engine", "startGame: no project settings; skipping start scene");
+	const auto& scene = params::gameplayParams().init_scene;
+	if (scene.uri.empty()) {
+		TOAST_WARN("Engine", "The project has no start scene (gameplay.init_scene)");
 		return;
 	}
-
-	const auto& init_scene_handle = toast::ProjectSettings::gameplaySettings().initScene();
-	const auto path = init_scene_handle.path();
-	if (path.empty()) {
-		TOAST_WARN("Engine", "startGame: no init_scene set in project settings");
-		return;
-	}
-
-	if (path.size() == 11) {
-		const toast::UID uid(toast::UID::fromString(path));
-		TOAST_INFO("Engine", "startGame: loading init scene by UID {}", uid);
-		World::loadNode(uid);
-	} else {
-		TOAST_INFO("Engine", "startGame: loading init scene by URI '{}'", path);
-		World::loadNode(path);
-	}
-}
+	World::loadNode(std::string_view(scene.uri));
 }
 
-// ffi stuff
+}
+
+namespace _detail {
+/**
+ * @brief Turns a UTF-8 C string from the host into a path without a codepage round trip
+ * @param text  UTF-8 text, or null
+ * @return The path; empty for null
+ */
+static auto utf8Path(const char* text) -> std::filesystem::path {
+	if (text == nullptr) {
+		return {};
+	}
+	return {std::u8string(reinterpret_cast<const char8_t*>(text))};
+}
+
+/**
+ * @brief Backing storage for every JSON string the C API returns
+ *
+ * One per thread. A returned `const char*` is valid until the same thread
+ * calls another JSON-returning `toast_*` function, so copy it right away
+ */
+static thread_local std::string g_ffi_string;
+}
+
+using namespace ::_detail;
+
 extern "C" {
 
-auto toast_create() noexcept -> engine_t* {
-	// Before anything else, so a crash while the engine is still coming up is reported too
-	toast::crash::install();
+auto toast_create(void) noexcept -> engine_t* {
 	return reinterpret_cast<engine_t*>(new toast::Engine());
 }
 
-void toast_init() noexcept {
-	toast::Engine::get()->init();
-
-	if (toast::active_application) {
-		toast::active_application->begin();
-	}
-}
-
-void toast_create_SDL_window(const char* w_name) noexcept {
-	toast::Engine::get()->createSDLWindow(w_name);
-}
-
-void toast_create_avalonia_window() noexcept {
-	toast::Engine::get()->createAvaloniaWindow();
-}
-
-void toast_tick() noexcept {
-#ifdef TRACY_ENABLE
-	static std::once_flag s_thread_named;
-	std::call_once(s_thread_named, [] { tracy::SetThreadName("Main Thread"); });
-#endif
-	toast::Engine::get()->tick();
-}
-
-auto toast_should_close() noexcept -> int {
-	return toast::Engine::get()->shouldClose();
-}
-
-void toast_destroy(engine_t* e) noexcept {
-	delete reinterpret_cast<toast::Engine*>(e);
+void toast_destroy(engine_t* engine) noexcept {
+	delete reinterpret_cast<toast::Engine*>(engine);
 }
 
 void toast_set_working_directory(
-    const char* project, const char* artworks, const char* cache, const char* saved, const char* core
+    const char* project, const char* artwork, const char* cache, const char* saved, const char* core
 ) noexcept {
-	assets::AssetManager::setPaths({.project = project, .artworks = artworks, .cache = cache, .saved = saved, .core = core});
-	if (cache != nullptr && *cache != '\0') {
-		toast::crash::setDumpDirectory(std::filesystem::path(cache) / "crashes");
+	if (auto* engine = toast::Engine::get()) {
+		engine->setPaths(
+		    {.project = utf8Path(project),
+				 .artwork = utf8Path(artwork),
+				 .cache = utf8Path(cache),
+				 .saved = utf8Path(saved),
+				 .core = utf8Path(core)}
+		);
 	}
 }
 
-auto toast_viewport_get_frame(void* dst, uint32_t dst_capacity, toast_viewport_frame_t* out) noexcept -> int {
-	renderer::ViewportFrameDesc desc {};
-	const int result = toast::Engine::get()->getViewportFrame(dst, dst_capacity, &desc);
-	if (out) {
-		out->width = desc.width;
-		out->height = desc.height;
-		out->row_pitch = desc.row_pitch;
-		out->frame_id = desc.frame_id;
-	}
-	return result;
-}
-
-void toast_viewport_request_readback() noexcept {
-	if (auto* target = toast::Engine::get()->viewportTarget()) {
-		target->requestReadback();
+void toast_set_network(int allowed) noexcept {
+	if (auto* engine = toast::Engine::get()) {
+		engine->setNetworkAllowed(allowed != 0);
 	}
 }
 
-auto toast_viewport_enable_shared(uint64_t adapter_luid, const uint8_t* adapter_uuid) noexcept -> int {
-	auto* target = toast::Engine::get()->viewportTarget();
-	return target != nullptr && target->enableSharedTextures(adapter_luid, adapter_uuid) ? 1 : 0;
-}
-
-void toast_viewport_disable_shared() noexcept {
-	if (auto* target = toast::Engine::get()->viewportTarget()) {
-		target->disableSharedTextures();
+void toast_init(void) noexcept {
+	if (auto* engine = toast::Engine::get()) {
+		engine->init();
 	}
 }
 
-auto toast_viewport_get_shared_frame(toast_viewport_shared_frame_t* out) noexcept -> int {
-	auto* target = toast::Engine::get()->viewportTarget();
-	if (target == nullptr) {
-		return -1;
-	}
-	renderer::ViewportSharedFrameDesc desc {};
-	const int result = target->sharedFrame(&desc);
-	if (out != nullptr && result == 1) {
-		out->width = desc.width;
-		out->height = desc.height;
-		out->frame_id = desc.frame_id;
-		out->generation = desc.generation;
-		out->memory_size = desc.memory_size;
-		out->slot = desc.slot;
-		out->slot_count = desc.slot_count;
-	}
-	return result;
-}
-
-auto toast_viewport_export_shared_slot(uint64_t generation, uint32_t slot, toast_viewport_shared_handles_t* out) noexcept -> int {
-	auto* target = toast::Engine::get()->viewportTarget();
-	renderer::ViewportSharedHandles handles {};
-	if (target == nullptr || out == nullptr || !target->exportSharedSlot(generation, slot, &handles)) {
-		return 0;
-	}
-	out->image = handles.image;
-	out->ready = handles.ready;
-	out->done = handles.done;
-	return 1;
-}
-
-auto toast_viewport_hold_shared_slot(uint64_t generation, uint32_t slot, uint64_t frame_id) noexcept -> int {
-	auto* target = toast::Engine::get()->viewportTarget();
-	return target != nullptr && target->holdSharedSlot(generation, slot, frame_id) ? 1 : 0;
-}
-
-void toast_viewport_release_shared_slot(uint64_t generation, uint32_t slot, int consumed) noexcept {
-	if (auto* target = toast::Engine::get()->viewportTarget()) {
-		target->releaseSharedSlot(generation, slot, consumed != 0);
+void toast_tick(void) noexcept {
+	if (auto* engine = toast::Engine::get()) {
+		engine->tick();
 	}
 }
 
-auto toast_create_workspace(const char* type) noexcept -> workspace_result {
-	auto [uid, name] = toast::Engine::get()->createWorkspace(type);
-
-	static thread_local std::string s_name;
-	s_name = std::move(name);
-	return {.uid = uid.data(), .name = s_name.c_str()};
+auto toast_should_close(void) noexcept -> int {
+	auto* engine = toast::Engine::get();
+	return engine == nullptr || engine->shouldClose() ? 1 : 0;
 }
 
-auto toast_open_workspace(const char* uid) noexcept -> workspace_result {
-	auto [root_uid, name] = toast::Engine::get()->openWorkspace(toast::UID::fromString(uid));
-
-	static thread_local std::string s_name;
-	s_name = std::move(name);
-	return {.uid = root_uid.data(), .name = s_name.c_str()};
-}
-
-auto toast_play_workspace(uint64_t source_handle) noexcept -> workspace_result {
-	auto [uid, name] = toast::Engine::get()->playWorkspace(toast::UID(source_handle));
-
-	static thread_local std::string s_name;
-	s_name = std::move(name);
-	return {.uid = uid.data(), .name = s_name.c_str()};
-}
-
-auto toast_open_workspace_from(const char* uid, const char* source_uri) noexcept -> workspace_result {
-	auto [root_uid, name] = toast::Engine::get()->openWorkspace(toast::UID::fromString(uid), source_uri);
-
-	static thread_local std::string s_name;
-	s_name = std::move(name);
-	return {.uid = root_uid.data(), .name = s_name.c_str()};
-}
-
-void toast_rename_prefab_root(const char* path, const char* new_name) noexcept {
-	std::ifstream file_in(path, std::ios::binary | std::ios::ate);
-	if (!file_in.is_open()) {
-		return;
-	}
-
-	const auto size = static_cast<std::size_t>(file_in.tellg());
-	file_in.seekg(0, std::ios::beg);
-	std::vector<uint8_t> bytes(size);
-	if (!file_in.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(size))) {
-		return;
-	}
-	file_in.close();
-
-	// Detect binary format by the TNODE magic header; otherwise it's text
-	const bool is_binary = bytes.size() >= 6 && bytes[0] == 'T' && bytes[1] == 'N' && bytes[2] == 'O' && bytes[3] == 'D' &&
-	                       bytes[4] == 'E' && bytes[5] == '\0';
-
-	std::unique_ptr<assets::Prefab> prefab;
-	if (is_binary) {
-		const std::span<const uint8_t> byte_span {bytes};
-		prefab = std::make_unique<assets::Prefab>(byte_span);
-	} else {
-		std::string text_content(reinterpret_cast<const char*>(bytes.data()), bytes.size());
-		std::istringstream ss {text_content};
-		prefab = std::make_unique<assets::Prefab>(ss);
-	}
-
-	if (!prefab || prefab->nodes.empty()) {
-		return;
-	}
-	prefab->nodes[0].name = new_name;
-
-	std::ofstream out(path, std::ios::binary | std::ios::trunc);
-	if (is_binary) {
-		auto new_bytes = prefab->toBinary();
-		out.write(reinterpret_cast<const char*>(new_bytes.data()), static_cast<std::streamsize>(new_bytes.size()));
-	} else {
-		const auto text = prefab->toFile();
-		out.write(text.data(), static_cast<std::streamsize>(text.size()));
+void toast_request_close(void) noexcept {
+	if (auto* engine = toast::Engine::get()) {
+		engine->requestClose();
 	}
 }
 
-void toast_create_tnode(const char* path, const char* node_type) noexcept {
-	toast::Engine::get()->requireTickThread("createTNode");
-	const auto stem = std::filesystem::path(path).stem().string();
-
-	toast::Workspace temp_ws(node_type, toast::UID(static_cast<uint64_t>(-1ULL)));
-
-	assets::Prefab prefab(temp_ws.rootNode());
-	if (!prefab.nodes.empty()) {
-		prefab.nodes[0].name = stem;
-	}
-
-	const auto bytes = prefab.serialize(assets::SaveMode::editor);
-	std::ofstream out(path, std::ios::binary);
-	out.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
-}
-
-void toast_reload_manifest() noexcept {
-	toast::Engine::get()->requireTickThread("reloadManifest");
-	auto& mgr = assets::AssetManager::get();
-	mgr.clearUnusedAssets();
-	mgr.reloadManifest();
-
-	// update lua schemas file
-	if (scripting::LuaState::exists()) {
-		scripting::LuaState::get().refreshTypeMarkers();
+void toast_shutdown(void) noexcept {
+	if (auto* engine = toast::Engine::get()) {
+		engine->shutdown();
 	}
 }
 
-void toast_reload_project_settings() noexcept {
-	toast::Engine::get()->reloadSettings();
-}
-
-auto toast_get_max_tick_rate() noexcept -> uint32_t {
-	return toast::ProjectSettings::maxTickRate();
-}
-
-void toast_set_show_debug_windows(int visible) noexcept {
-	if (auto* vk_renderer = renderer::VulkanRenderer::instance; vk_renderer != nullptr) {
-		vk_renderer->setDebugWindowsVisible(visible != 0);
+void toast_create_window(const char* title) noexcept {
+	if (auto* engine = toast::Engine::get()) {
+		engine->createWindow(title != nullptr ? title : "");
 	}
 }
 
-auto toast_console_is_open() noexcept -> int {
-	return toast::console::Console::get().isOpen() ? 1 : 0;
-}
-
-auto toast_debug_overlay_owns_cursor() noexcept -> int {
-	const auto* vk_renderer = renderer::VulkanRenderer::instance;
-	return vk_renderer != nullptr && vk_renderer->debugOverlayOwnsCursor() ? 1 : 0;
-}
-
-void toast_set_window_state(int focused, int minimized) noexcept {
-	auto* vk_renderer = renderer::VulkanRenderer::instance;
-	if (vk_renderer == nullptr) {
-		return;
+void toast_start_game(void) noexcept {
+	if (auto* engine = toast::Engine::get()) {
+		engine->startGame();
 	}
-	vk_renderer->setApplicationFocused(focused != 0);
-	vk_renderer->setRenderingPaused(minimized != 0);
+}
+
+auto toast_max_tick_rate(void) noexcept -> uint32_t {
+	return toast::ProjectSettings::get() != nullptr ? toast::ProjectSettings::maxTickRate() : 0;
 }
 
 void toast_set_load_mode(int mode) noexcept {
 	assets::AssetManager::setLoadMode(mode == 1 ? assets::SaveMode::game : assets::SaveMode::editor);
 }
 
-auto toast_open_asset_database(const char* db_path) noexcept -> int {
-	if (!db_path) {
-		return 0;
-	}
-	return assets::AssetManager::openDatabase(std::filesystem::path(db_path)) ? 1 : 0;
-}
-
 void toast_mount_pack(const char* scheme, const char* pak_path) noexcept {
-	if (!scheme || !pak_path) {
+	if (scheme != nullptr) {
+		assets::AssetManager::mountPack(scheme, utf8Path(pak_path));
+	}
+}
+
+auto toast_open_asset_database(const char* db_path) noexcept -> int {
+	return assets::AssetManager::openDatabase(utf8Path(db_path)) ? 1 : 0;
+}
+
+void toast_reload_manifest(void) noexcept {
+	event::send<event::ReloadAssetsManifest>();
+}
+
+auto toast_console_is_open(void) noexcept -> int {
+	return toast::console::Console::get().isOpen() ? 1 : 0;
+}
+
+void toast_reload_project_settings(void) noexcept {
+	auto* engine = toast::Engine::get();
+	if (engine == nullptr) {
 		return;
 	}
-	assets::AssetManager::mountPack(scheme, pak_path);
+	engine->reloadProjectSettings();
 }
 
-void toast_start_game() noexcept {
-	toast::Engine::get()->startGame();
-}
+// extensions
 
-void toast_begin_application() noexcept {
-	toast::Engine::get()->beginApplication();
-}
-
-void toast_pop_application() noexcept {
-	toast::Engine::get()->popApplication();
-}
-
-auto toast_bake_asset(const char* uid_str, const char* out_path) noexcept -> int {
-	ZoneScoped;
-	if (!uid_str || !out_path) {
-		return 0;
+auto toast_extensions_json(void) noexcept -> const char* {
+	auto* engine = toast::Engine::get();
+	nlohmann::json list = nlohmann::json::array();
+	if (engine != nullptr && engine->extensions() != nullptr) {
+		for (const auto& info : engine->extensions()->list()) {
+			const auto& m = info.manifest;
+			list.push_back({
+			  {               "id",                                  m.id},
+			  {             "name",                                m.name},
+			  {           "author",                              m.author},
+			  {        "namespace",                                  m.ns},
+			  {          "version",                     m.versionString()},
+			  {      "description",                         m.description},
+			  {            "color",                               m.color},
+			  {             "icon",                                m.icon},
+			  {      "editor_only",                         m.editor_only},
+			  {              "url",                              info.url},
+			  {"requested_version",                          info.version},
+			  {           "commit",                           info.commit},
+			  {         "override", info.override_folder.generic_string()},
+			  {           "source",          info.source.generic_string()},
+			  {          "install",         info.install.generic_string()},
+			  {         "required",              info.required_by_project},
+			  {           "loaded",                           info.loaded},
+			  {          "enabled",                          info.enabled},
+			  {            "error",                            info.error},
+			});
+		}
 	}
-	try {
-		const toast::UID uid(toast::UID::fromString(uid_str));
-		std::vector<uint8_t> bytes;
+	g_ffi_string = list.dump();
+	return g_ffi_string.c_str();
+}
 
-		auto* asset = assets::AssetManager::get().load(uid);
-		if (auto* prefab = dynamic_cast<assets::Prefab*>(asset)) {
-			bytes = prefab->serialize(assets::SaveMode::game);
-		} else {
-			TOAST_WARN("Editor", "toast_bake_asset: could not load node {}, baking the staged file instead", uid_str);
-			std::ifstream in(out_path, std::ios::binary);
-			if (!in.is_open()) {
-				TOAST_ERROR("Editor", "toast_bake_asset: cannot read staged file {}", out_path);
-				return 0;
+auto toast_extensions_plan(const char* project_dir, const char* cache_dir) noexcept -> const char* {
+	nlohmann::json list = nlohmann::json::array();
+	try {
+		if (project_dir != nullptr && cache_dir != nullptr) {
+			const auto project_file = toast::ProjectSettings::find(utf8Path(project_dir));
+			if (!project_file.empty()) {
+				const toast::extensions::ExtensionManager planner(
+				    toast::extensions::Paths {
+				      .project_file = project_file,
+				      .cache = utf8Path(cache_dir),
+				      .bin = utf8Path(project_dir) / "bin",
+				      .sdk = toast::findSdk(),
+				    }
+				);
+				for (const auto& build : planner.plan()) {
+					list.push_back({
+					  {  "id",   build.id},
+					  {"name", build.name},
+					});
+				}
 			}
-			const std::string text {std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
-			in.close();
-			std::istringstream stream {text};
-			bytes = assets::Prefab(stream).serialize(assets::SaveMode::game);
 		}
+	} catch (const std::exception& e) { TOAST_ERROR("Extensions", "Could not plan the builds: {}", e.what()); }
+	g_ffi_string = list.dump();
+	return g_ffi_string.c_str();
+}
 
-		std::ofstream out(out_path, std::ios::binary | std::ios::trunc);
-		if (!out.is_open()) {
-			TOAST_ERROR("Editor", "toast_bake_asset: cannot open output path {}", out_path);
+void toast_extensions_add_host(const char* folder) noexcept {
+	if (folder != nullptr) {
+		toast::extensions::addHostFolder(utf8Path(folder));
+	}
+}
+
+auto toast_extensions_add(const char* url, const char* version) noexcept -> int {
+	auto* engine = toast::Engine::get();
+	if (engine == nullptr || engine->extensions() == nullptr || url == nullptr) {
+		return 0;
+	}
+	return engine->extensions()->add(url, version != nullptr ? version : "latest") ? 1 : 0;
+}
+
+auto toast_extensions_remove(const char* id_or_url) noexcept -> int {
+	auto* engine = toast::Engine::get();
+	if (engine == nullptr || engine->extensions() == nullptr || id_or_url == nullptr) {
+		return 0;
+	}
+	return engine->extensions()->remove(id_or_url) ? 1 : 0;
+}
+
+auto toast_extensions_set_enabled(const char* id, int enabled) noexcept -> int {
+	auto* engine = toast::Engine::get();
+	if (engine == nullptr || engine->extensions() == nullptr || id == nullptr) {
+		return 0;
+	}
+	return engine->extensions()->setEnabled(id, enabled != 0) ? 1 : 0;
+}
+
+auto toast_extensions_recompile(const char* const* ids, uint32_t count) noexcept -> int {
+	auto* engine = toast::Engine::get();
+	if (engine == nullptr || engine->extensions() == nullptr) {
+		return 0;
+	}
+	std::vector<std::string> list;
+	for (uint32_t i = 0; i < count; ++i) {
+		if (ids[i] != nullptr) {
+			list.emplace_back(ids[i]);
+		}
+	}
+	return engine->extensions()->recompile(list) ? 1 : 0;
+}
+
+auto toast_extensions_set_override(const char* id, const char* folder) noexcept -> int {
+	auto* engine = toast::Engine::get();
+	if (engine == nullptr || engine->extensions() == nullptr || id == nullptr) {
+		return 0;
+	}
+	if (folder == nullptr || *folder == '\0') {
+		return engine->extensions()->clearOverride(id) ? 1 : 0;
+	}
+	return engine->extensions()->setOverride(id, utf8Path(folder)) ? 1 : 0;
+}
+
+auto toast_extensions_update(const char* id) noexcept -> int {
+	auto* engine = toast::Engine::get();
+	if (engine == nullptr || engine->extensions() == nullptr || id == nullptr) {
+		return 0;
+	}
+	return engine->extensions()->update(id) ? 1 : 0;
+}
+
+void toast_extensions_skip_update(const char* id) noexcept {
+	auto* engine = toast::Engine::get();
+	if (engine != nullptr && engine->extensions() != nullptr && id != nullptr) {
+		engine->extensions()->skipUpdate(id);
+	}
+}
+
+// assets
+
+auto toast_asset_import(const char* type, const char* source, const char* dest_dir, const char* settings_json) noexcept -> const
+    char* {
+	nlohmann::json result = {
+	  {     "ok",                   false},
+    {  "error",                      ""},
+    {"outputs", nlohmann::json::array()}
+	};
+	// The result is always a JSON object {ok, error, outputs[]}, even on failure, so the editor parses one shape
+	// The importer writes into dest_dir and reports each produced file through ctx.outputs
+	// We pass those back with their uid so the editor can update its asset index
+	// Exceptions (bad settings JSON, importer bugs) become the error string
+	const assets::AssetTypeInfo* info = type != nullptr ? assets::findType(type) : nullptr;
+	if (info == nullptr || info->import == nullptr) {
+		result["error"] = std::format("asset type '{}' has no importer", type != nullptr ? type : "");
+	} else {
+		assets::ImportContext ctx;
+		ctx.source = utf8Path(source);
+		ctx.dest_dir = utf8Path(dest_dir);
+		if (auto uri = toast::uri::fromPath(ctx.source)) {
+			ctx.source_uri = *uri;
+		}
+		try {
+			const auto settings =
+			    settings_json != nullptr && *settings_json != '\0' ? nlohmann::json::parse(settings_json) : nlohmann::json::object();
+			std::error_code ec;
+			std::filesystem::create_directories(ctx.dest_dir, ec);
+			const assets::ImportResult r = info->import(ctx, settings);
+			result["ok"] = r.ok;
+			result["error"] = r.error;
+			for (const auto& out : ctx.outputs) {
+				const auto utf8 = out.path.generic_u8string();
+				result["outputs"].push_back({
+				  {"path", std::string(reinterpret_cast<const char*>(utf8.data()), utf8.size())},
+				  {"type", out.type},
+				  {"uid", out.uid.data() != 0 ? out.uid.get() : std::string {}}
+				});
+			}
+		} catch (const std::exception& e) { result["error"] = e.what(); }
+	}
+	g_ffi_string = result.dump();
+	return g_ffi_string.c_str();
+}
+
+auto toast_asset_create(const char* type, const char* path) noexcept -> int {
+	const assets::AssetTypeInfo* info = type != nullptr ? assets::findType(type) : nullptr;
+	if (info == nullptr || info->create == nullptr) {
+		return 0;
+	}
+	const auto bytes = info->create();
+	const auto file = utf8Path(path);
+	std::error_code ec;
+	std::filesystem::create_directories(file.parent_path(), ec);
+	std::ofstream out(file, std::ios::binary | std::ios::trunc);
+	out.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+	return out ? 1 : 0;
+}
+
+auto toast_asset_thumbnail(
+    const char* type, const char* source, const char* uid, uint32_t size, uint8_t* rgba, uint32_t capacity
+) noexcept -> int {
+	const assets::AssetTypeInfo* info = type != nullptr ? assets::findType(type) : nullptr;
+	if (info == nullptr || info->thumbnail == nullptr || rgba == nullptr) {
+		return 0;
+	}
+	assets::ThumbnailContext ctx;
+	ctx.source = utf8Path(source);
+	ctx.uid = toast::UID(toast::UID::fromString(uid != nullptr ? uid : ""));
+	ctx.size = size;
+	try {
+		if (!info->thumbnail(ctx) || ctx.rgba.size() > capacity) {
 			return 0;
 		}
-		out.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
-		TOAST_TRACE("Editor", "Baked asset {} → {}", uid_str, out_path);
-		return out.good() ? 1 : 0;
-	} catch (const std::exception& e) { TOAST_ERROR("Editor", "toast_bake_asset: {}", e.what()); }
-	return 0;
+	} catch (const std::exception&) { return 0; }
+	std::memcpy(rgba, ctx.rgba.data(), ctx.rgba.size());
+	return 1;
 }
 
-auto toast_generate_data_schema_stubs(const char* out_path) noexcept -> int {
-	ZoneScoped;
-	if (!out_path) {
-		return 0;
-	}
-	try {
-		return assets::generateDataSchemaLuaStubs(out_path) ? 1 : 0;
-	} catch (const std::exception& e) {
-		TOAST_ERROR("Engine", "toast_generate_data_schema_stubs: {}", e.what());
-		return 0;
-	}
+auto toast_asset_types_json(void) noexcept -> const char* {
+	nlohmann::json list = nlohmann::json::array();
+	assets::forEachType([&](const assets::AssetTypeInfo& info) {
+		list.push_back({
+		  {     "type",                 info.type},
+		  { "cpp_type",             info.cpp_type},
+		  { "lua_name",             info.lua_name},
+		  { "importer",    info.import != nullptr},
+		  {"creatable",    info.create != nullptr},
+		  {"thumbnail", info.thumbnail != nullptr},
+		});
+	});
+	g_ffi_string = list.dump();
+	return g_ffi_string.c_str();
 }
 
-auto toast_generate_asset_type_stubs(const char* out_path) noexcept -> int {
-	ZoneScoped;
-	if (!out_path) {
-		return 0;
-	}
-	try {
-		std::ofstream out(out_path, std::ios::binary | std::ios::trunc);
-		if (!out.is_open()) {
-			TOAST_ERROR("Engine", "toast_generate_asset_type_stubs: cannot open {}", out_path);
-			return 0;
-		}
-		out << assets::AssetRegistry::luaStubs();
-		return out.good() ? 1 : 0;
-	} catch (const std::exception& e) {
-		TOAST_ERROR("Engine", "toast_generate_asset_type_stubs: {}", e.what());
-		return 0;
+void toast_extensions_check_updates(void) noexcept {
+	auto* engine = toast::Engine::get();
+	if (engine != nullptr && engine->extensions() != nullptr) {
+		engine->extensions()->checkUpdates();
 	}
 }
+}
 
-void toast_haptics_test(const char* toml_text) noexcept {
-	if (toml_text == nullptr) {
+namespace toast::window {
+
+auto native() -> void* {
+	const auto* engine = Engine::get();
+	return engine ? engine->nativeWindow() : nullptr;
+}
+
+auto pixelSize() -> PixelSize {
+	auto* handle = static_cast<SDL_Window*>(native());
+	int w = 0;
+	int h = 0;
+	if (handle && SDL_GetWindowSizeInPixels(handle, &w, &h)) {
+		return {.width = static_cast<u32>(w), .height = static_cast<u32>(h)};
+	}
+	return {};
+}
+
+}
+
+namespace toast::window {
+
+void setCursor(std::string_view name) {
+	if (native() == nullptr) {
 		return;
 	}
-	try {
-		toml::table table = toml::parse(std::string_view {toml_text});
-		auto* haptic = new assets::Haptic(table);
-		assets::Handle<assets::Haptic> handle {haptic, toast::UID::make(), "editor://haptic_test"};
-		event::send<event::PlayHapticDirect>(uint32_t {0}, std::move(handle));
-	} catch (const std::exception& e) { TOAST_ERROR("Haptics", "Failed to parse test haptic: {}", e.what()); }
+	static std::unordered_map<std::string, SDL_Cursor*> cursors;
+	const std::string key(name);
+	auto it = cursors.find(key);
+	if (it == cursors.end()) {
+		SDL_SystemCursor system = SDL_SYSTEM_CURSOR_DEFAULT;
+		if (name == "move") {
+			system = SDL_SYSTEM_CURSOR_MOVE;
+		} else if (name == "pointer") {
+			system = SDL_SYSTEM_CURSOR_POINTER;
+		} else if (name == "resize") {
+			system = SDL_SYSTEM_CURSOR_NWSE_RESIZE;
+		} else if (name == "cross") {
+			system = SDL_SYSTEM_CURSOR_CROSSHAIR;
+		} else if (name == "text") {
+			system = SDL_SYSTEM_CURSOR_TEXT;
+		} else if (name == "wait" || name == "progress") {
+			system = SDL_SYSTEM_CURSOR_WAIT;
+		} else if (name == "unavailable") {
+			system = SDL_SYSTEM_CURSOR_NOT_ALLOWED;
+		}
+		SDL_Cursor* cursor = SDL_CreateSystemCursor(system);
+		if (cursor == nullptr) {
+			TOAST_WARN("Window", "Failed to create cursor '{}': {}", name, SDL_GetError());
+			return;
+		}
+		it = cursors.emplace(key, cursor).first;
+	}
+	SDL_SetCursor(it->second);
 }
+
+auto displayScale() -> f32 {
+	auto* handle = static_cast<SDL_Window*>(native());
+	const f32 scale = handle != nullptr ? SDL_GetWindowDisplayScale(handle) : 1.0F;
+	return scale > 0.0F ? scale : 1.0F;
+}
+
+auto clipboardText() -> std::string {
+	if (native() == nullptr) {
+		return {};
+	}
+	const std::unique_ptr<char, decltype(&SDL_free)> raw {SDL_GetClipboardText(), &SDL_free};
+	return raw ? std::string {raw.get()} : std::string {};
+}
+
+void setClipboardText(std::string_view text) {
+	if (native() != nullptr) {
+		SDL_SetClipboardText(std::string(text).c_str());
+	}
+}
+
+void startTextInput(i32 x, i32 y, i32 line_height) {
+	auto* handle = static_cast<SDL_Window*>(native());
+	if (handle == nullptr) {
+		return;
+	}
+	SDL_Rect area {.x = x, .y = y, .w = 1, .h = std::max(1, line_height)};
+	SDL_SetTextInputArea(handle, &area, 0);
+	SDL_StartTextInput(handle);
+}
+
+void stopTextInput() {
+	if (auto* handle = static_cast<SDL_Window*>(native())) {
+		SDL_StopTextInput(handle);
+	}
+}
+
+void holdReveal() {
+	g_reveal_held = true;
+}
+
+void show() {
+	g_reveal_held = false;
+	g_splash.reset();
+	if (auto* handle = static_cast<SDL_Window*>(native())) {
+		SDL_ShowWindow(handle);
+		SDL_RaiseWindow(handle);
+	}
+}
+
+void startupProgress(std::string_view title, usize finished, usize total, std::span<const std::string> active, bool overlay) {
+	// Two sinks
+	// With overlay the editor draws the progress itself, so we only forward an event
+	// Without it we own a small SDL splash window, created lazily
+	// Closing the splash quits the engine
+	// The overlay flags in the make_unique below can never apply, because the overlay case returned already
+	if (overlay) {
+		g_editor_progress = true;
+		event::send<event::StartupProgress>(
+		    std::string(title), finished, total, std::vector<std::string>(active.begin(), active.end()), false
+		);
+		return;
+	}
+	if (!g_splash) {
+		// overlay returned above, so the splash is always a normal window
+		g_splash = std::make_unique<StartupSplash>(SDL_WindowFlags {0});
+	}
+	g_splash->update(title, finished, total, active);
+	if (g_splash->closeRequested()) {
+		event::send<event::ExitApplication>();
+	}
+}
+
+void endStartupProgress() {
+	if (g_editor_progress) {
+		g_editor_progress = false;
+		event::send<event::StartupProgress>(std::string(), 0, 0, std::vector<std::string> {}, true);
+	}
+	g_splash.reset();
+}
+
+auto displayHdr() -> DisplayHdr {
+	auto* handle = static_cast<SDL_Window*>(native());
+	if (handle == nullptr) {
+		return {};
+	}
+	const auto hdr = SDLWindow::queryDisplayHdr(handle);
+	return {.enabled = hdr.enabled, .sdr_white = hdr.sdr_white, .headroom = hdr.headroom};
+}
+
+auto vulkanInstanceExtensions() -> std::vector<const char*> {
+	if (native() == nullptr) {
+		return {};
+	}
+	Uint32 count = 0;
+	const char* const* names = SDL_Vulkan_GetInstanceExtensions(&count);
+	return names != nullptr ? std::vector<const char*>(names, names + count) : std::vector<const char*> {};
+}
+
+auto createVulkanSurface(void* instance) -> u64 {
+	auto* handle = static_cast<SDL_Window*>(native());
+	if (handle == nullptr) {
+		return 0;
+	}
+	VkSurfaceKHR surface {};
+	if (!SDL_Vulkan_CreateSurface(handle, static_cast<VkInstance>(instance), nullptr, &surface)) {
+		TOAST_ERROR("Window", "SDL_Vulkan_CreateSurface failed: {}", SDL_GetError());
+		return 0;
+	}
+	return static_cast<u64>(std::bit_cast<std::uintptr_t>(surface));
+}
+
+void destroyVulkanSurface(void* instance, u64 surface) {
+	SDL_Vulkan_DestroySurface(
+	    static_cast<VkInstance>(instance), std::bit_cast<VkSurfaceKHR>(static_cast<std::uintptr_t>(surface)), nullptr
+	);
+}
+
 }

@@ -1,0 +1,29 @@
+<!-- Tutorial 7's first view: stock Avalonia controls, no editor styling. Tutorial 8 replaces it with CensusPanel. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:editor.Census"
+             x:Class="editor.Census.CensusView"
+             x:DataType="local:CensusViewModel">
+	<!--! [view] -->
+	<DockPanel Margin="12">
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+			<Button Content="Count nodes" Command="{Binding RefreshCommand}" />
+			<CheckBox Content="Include disabled" IsChecked="{Binding IncludeDisabled}" />
+			<TextBox Width="200" PlaceholderText="Filter" Text="{Binding Filter}" />
+		</StackPanel>
+		<TextBlock DockPanel.Dock="Top" Margin="0,8" Text="{Binding Summary}" />
+		<ScrollViewer>
+			<ItemsControl ItemsSource="{Binding Rows}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate x:DataType="local:CensusRow">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<TextBlock Width="60" Text="{Binding Count}" />
+							<TextBlock Text="{Binding Type}" />
+						</StackPanel>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+	</DockPanel>
+	<!--! [view] -->
+</UserControl>

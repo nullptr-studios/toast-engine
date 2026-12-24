@@ -1,0 +1,151 @@
+name: release
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - closed
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    name: tag
+    runs-on: [self-hosted, Linux, X64]
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.repo.fork == false && github.event.pull_request.base.repo.full_name == github.repository
+    outputs:
+      new_tag: ${{ steps.version.outputs.new_tag }}
+      create_release: ${{ steps.version.outputs.create_release }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: true
+
+      - name: Determine next tag
+        id: version
+        shell: bash
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          set -euo pipefail
+
+          latest_tag="$(git tag --list "3.*.*" --sort=-version:refname | head -n 1 || true)"
+          if [[ -z "${latest_tag}" ]]; then
+            new_tag="3.0.0"
+          else
+            IFS='.' read -r major minor patch <<< "${latest_tag}"
+            if [[ "${HEAD_REF}" == "dev" ]]; then
+              minor=$((minor + 1))
+              patch=0
+            elif [[ "${HEAD_REF}" == hotfix/* ]]; then
+              patch=$((patch + 1))
+            else
+              echo "Head ref '${HEAD_REF}' does not match dev or hotfix/*; skipping."
+              echo "create_release=false" >> "${GITHUB_OUTPUT}"
+              exit 0
+            fi
+            new_tag="${major}.${minor}.${patch}"
+          fi
+
+          if git rev-parse -q --verify "refs/tags/${new_tag}" > /dev/null; then
+            echo "Tag ${new_tag} already exists; skipping."
+            echo "create_release=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          echo "new_tag=${new_tag}" >> "${GITHUB_OUTPUT}"
+          echo "merge_sha=${MERGE_SHA}" >> "${GITHUB_OUTPUT}"
+          echo "create_release=true" >> "${GITHUB_OUTPUT}"
+
+      - name: Create tag
+        if: steps.version.outputs.create_release == 'true'
+        run: |
+          git tag "${{ steps.version.outputs.new_tag }}" "${{ steps.version.outputs.merge_sha }}"
+          git push origin "refs/tags/${{ steps.version.outputs.new_tag }}"
+
+      - name: Create draft release
+        if: steps.version.outputs.create_release == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const tag = "${{ steps.version.outputs.new_tag }}";
+            await github.rest.repos.createRelease({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              tag_name: tag,
+              name: `Toast Engine v${tag}`,
+              body: "",
+              // Published once the SDKs are attached, the editor only follows the latest published release
+              draft: true
+            });
+
+  sdk:
+    name: sdk ${{ matrix.name }}
+    needs: version
+    if: needs.version.outputs.create_release == 'true'
+    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows
+            toolchain: ""
+            builddir: build/windows/x64/releasedbg
+          - name: linux-x64
+            os: linux
+            toolchain: "--toolchain=gcc"
+            builddir: build/linux/x86_64/releasedbg
+    env:
+      TOAST_VERSION: ${{ needs.version.outputs.new_tag }}
+      TOAST_NO_FORMAT: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout the tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.version.outputs.new_tag }}
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup-toast
+        with:
+          cache-key: gcc-releasedbg
+
+      - name: Build releasedbg
+        run: |
+          xmake f -y -m releasedbg ${{ matrix.toolchain }}
+          xmake build -a
+
+      - name: Zip the SDK
+        run: xmake lua xmake/scripts/package_sdk.lua ${{ matrix.builddir }} ${{ needs.version.outputs.new_tag }} toast-sdk-${{ needs.version.outputs.new_tag }}-${{ matrix.name }}.zip
+
+      - name: Attach to the release
+        run: gh release upload "${{ needs.version.outputs.new_tag }}" "toast-sdk-${{ needs.version.outputs.new_tag }}-${{ matrix.name }}.zip" --clobber --repo "${{ github.repository }}"
+
+  # after the tag, the site takes its version number from it
+  docs:
+    name: docs
+    needs: version
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs.yml
+    with:
+      ref: ${{ needs.version.outputs.new_tag || 'main' }}
+      publish: true
+    secrets: inherit
+
+  publish:
+    name: publish release
+    needs: [version, sdk]
+    runs-on: [self-hosted, Linux, X64]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish release
+        run: gh release edit "${{ needs.version.outputs.new_tag }}" --repo "${{ github.repository }}" --draft=false --latest

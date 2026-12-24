@@ -2,277 +2,447 @@
  * @file asset_manager.hpp
  * @author Xein
  * @date 06 Jun 2026
+ * @brief AssetManager: the manifest, the cache of loaded assets, pack mounts and hot reload
+ * @ingroup api_assets
  *
- * @brief Maps URI schemes to filesystem roots and manages asset lifetime
+ * Engine-internal. Extensions use the free functions in `toast/assets/assets.hpp`, which forward here.
  *
- * Fixed special schemes: project://, artwork://, cache://, core://, saved://
- * Content database schemes: any name registered via registerDatabase() or
- * derived from ProjectSettings::databases() (e.g. assets://, dlc://, ...)
- *
- * Fixed roots are configured via setPaths() before any load call.
- * Content databases are added via registerDatabase() after ProjectSettings loads.
+ * @see @ref manual_assets
  */
 
 #pragma once
-
-#include "assets.hpp"
-#include "pack.hpp"
-#include "types.hpp"
 
 #include <filesystem>
 #include <memory>
 #include <mutex>
 #include <optional>
 #include <string>
+#include <toast/assets/assets.hpp>
+#include <toast/assets/pack.hpp>
 #include <toast/events/listener.hpp>
 #include <toast/export.hpp>
+#include <toast/types.hpp>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
 namespace assets {
 
+/// One row of the manifest: where an asset lives and what it is
 struct AssetInfo {
-	std::string path;
-	std::string type;
-};
-
-struct Paths {
-	std::filesystem::path project;    ///< project root folder; special databases are derived from here
-	std::filesystem::path artworks;
-	std::filesystem::path cache;
-	std::filesystem::path saved;
-	std::filesystem::path core;
-	std::filesystem::path config;
+	std::string path;    ///< Virtual path, `<db>://<relative path>`, e.g. `assets://levels/intro.tnode`
+	std::string type;    ///< Type id from the `.meta`, e.g. `"node"`
 };
 
 /**
- * @brief Maps URI schemes to filesystem roots and manages asset lifetime
+ * @brief The folders behind the built-in URI schemes, passed to AssetManager::setPaths()
  *
- * Fixed special schemes (always registered via setPaths):
- *   - project://  the project root folder
- *   - artwork://  raw art source files (textures, models before baking)
- *   - cache://    generated or baked files that can be rebuilt
- *   - core://     engine built-in assets (default shaders, primitives)
- *   - saved://    user save data and preferences
- *   - config://   committed parameter files, `<project>/config` unless the host says otherwise
+ * Each becomes a scheme of the same name (`artworks` becomes `artwork://`). Project databases like
+ * `assets://` are registered separately with AssetManager::registerDatabase().
+ */
+struct Paths {
+	std::filesystem::path project;     ///< Project root, `project://`
+	std::filesystem::path artworks;    ///< Source art the importers read, `artwork://`
+	std::filesystem::path cache;       ///< Editor cache (`.toast/cache`), `cache://`, holds `assets.db` in editor mode
+	std::filesystem::path saved;       ///< Per-user save data, `saved://`
+	std::filesystem::path core;        ///< Engine and extension content, `core://`
+	std::filesystem::path config;      ///< Project config, `config://`, empty means `<project>/config`
+};
+
+/**
+ * @brief Owns every loaded asset and the manifest that maps UIDs to files
  *
- * Content database schemes (registered via registerDatabase after ProjectSettings loads):
- *   - assets://   default content database (always present for a new project)
- *   - <name>://   additional databases listed in the project's databases array
+ * There's one, created by Engine::init() after the project's databases are registered and destroyed
+ * in Engine::shutdown(). It isn't a service; reach it through get() or, better, the free functions in
+ * `assets.hpp`.
  *
- * Roots are configured via setPaths() then registerDatabase() before any load call.
- * Assets stay resident in the cache until clearUnusedAssets() is called and their
- * ref count is zero.
+ * The manifest comes from a SQLite database: `cache://assets.db`, which the editor keeps in sync with
+ * the `.meta` files, or in a shipped game the `game.db` passed to openDatabase(). Extension content
+ * under `core://` mounts is indexed straight from its `.meta` files on top of that.
  *
- * @see Paths, Handle, setPaths(), registerDatabase()
+ * Loaded assets live in a cache keyed by UID and are reference counted by their handles. Nothing is
+ * freed when the count reaches zero; clearUnusedAssets() sweeps them, which the engine does every
+ * `assets.unload.interval` seconds (30 by default).
+ *
+ * @threadsafe Public members lock #mutex unless their docs say otherwise. Hot reload
+ *             (pollModifiedAssets(), applyPendingReloads()) is driven from Engine::tick() on the main
+ *             thread.
  */
 class AssetManager {
 public:
+	/**
+	 * @brief Becomes the global instance, reads the manifest and starts listening for asset events
+	 *
+	 * Also hooks module unload (once per process) so a module's assets are evicted at priority 300,
+	 * before its asset types disappear at 310.
+	 */
 	AssetManager();
+
+	/**
+	 * @brief Frees every cached asset that nothing references, then lets the rest leak on purpose
+	 *
+	 * Assets still referenced at this point would be released by handles that outlive the manager.
+	 * Asset::setFreeingAll(true) makes those handles skip their release instead of touching freed memory.
+	 */
 	~AssetManager();
 
+	/**
+	 * @brief Returns the instance, asserts if there isn't one
+	 * @return The manager created by Engine::init()
+	 */
 	static auto get() noexcept -> AssetManager&;
 
+	/// @brief Tells you whether get() is safe to call
+	/// @return True between Engine::init() and Engine::shutdown()
 	[[nodiscard]]
 	static auto isInitialized() noexcept -> bool {
 		return instance != nullptr;
 	}
 
 	/**
-	 * @brief Loads an asset by UID, returning the cached copy if already resident
-	 * @param uid The asset's manifest UID
-	 * @return Raw pointer owned by the manager; do not delete; null if the asset was not found or failed to parse
-	 * @note The returned pointer stays valid until clearUnusedAssets() is called and the ref count reaches zero
+	 * @brief Returns the cached asset or loads it
+	 * @param uid  Asset UID, 0 returns nullptr quietly
+	 * @return Raw pointer owned by the cache, or nullptr on failure; wrap it in a Handle right away or the next
+	 *         clearUnusedAssets() may free it
+	 * @threadsafe Holds #mutex for the whole load, including file IO and the type's loader.
 	 */
 	auto load(toast::UID uid) -> Asset*;
 
 	/**
-	 * @brief Loads an asset by virtual URI, returning the cached copy if already resident
-	 * @param uri Virtual path, e.g. "assets://characters/knight.node"
-	 * @return Raw pointer owned by the manager; null if the URI could not be resolved or the asset failed to parse
-	 * @note Resolves the URI to a UID via the manifest, then delegates to load(UID)
+	 * @brief Resolves @p uri through the manifest and loads it
+	 * @param uri  Virtual path
+	 * @return Same as load(toast::UID)
+	 * @threadsafe
 	 */
 	auto load(std::string_view uri) -> Asset*;
 
 	/**
-	 * @brief Serializes the cached asset at the given UID back to its backing file
-	 * @param uid The asset's manifest UID
-	 * @return false if the asset is not currently cached or the write fails
+	 * @brief Serializes a cached asset in editor format and writes it over its file
+	 * @param uid  A loaded asset that implements ISaveable (asserts otherwise)
+	 * @return True if written
+	 * @threadsafe
 	 */
 	auto save(toast::UID uid) -> bool;
 
 	/**
-	 * @brief Serializes the cached asset at the given URI back to its backing file
-	 * @param uri Virtual path of the asset to save
-	 * @return false if the URI cannot be resolved, the asset is not cached, or the write fails
+	 * @brief Resolves @p uri and calls save(toast::UID)
+	 * @param uri  Virtual path
+	 * @return True if written
+	 * @threadsafe
 	 */
 	auto save(std::string_view uri) -> bool;
 
 	/**
-	 * @brief Writes raw bytes to the path resolved by a virtual URI, bypassing the manifest
-	 * @param uri Virtual path, e.g. "cache://generated/mesh.bin"
-	 * @param data Bytes to write
-	 * @return false on write failure
-	 * @note Useful for newly created assets that are not yet in the manifest; does not update the manifest
+	 * @brief Writes bytes to a virtual path on disk, doesn't touch the cache or manifest
+	 * @param uri   Virtual path
+	 * @param data  Contents
+	 * @return True if written
+	 * @threadsafe
 	 */
-	auto saveBytes(std::string_view uri, const std::vector<uint8_t>& data) -> bool;
+	auto saveBytes(std::string_view uri, const std::vector<u8>& data) -> bool;
+
+	/**
+	 * @brief Caches @p prefab under @p uid and forgets any pending reload of it
+	 * @param uid     UID to store it under
+	 * @param prefab  Copied into the cache (or over the cached Prefab)
+	 * @threadsafe
+	 * @see assets::replacePrefab()
+	 */
 	void replacePrefab(toast::UID uid, const Prefab& prefab);
 
 	/**
-	 * @brief Reads raw bytes from the URI, bypassing the manifest
+	 * @brief Reads a file by virtual path, logging a warning that it bypassed the asset system
+	 * @param uri  Virtual path
+	 * @return The bytes, or nullopt (with an error logged) if it can't be read
+	 * @threadsafe
+	 */
+	auto loadBytes(std::string_view uri) -> std::optional<std::vector<u8>>;
+
+	/**
+	 * @brief Reads a file by virtual path, quietly returning nullopt if it's missing
+	 * @param uri  Virtual path with a scheme
+	 * @return The bytes or nullopt
+	 * @threadsafe
+	 */
+	auto tryLoadBytes(std::string_view uri) -> std::optional<std::vector<u8>>;
+
+	/**
+	 * @brief Frees unused assets, then rebuilds the manifest from the active database and the core mounts
 	 *
-	 * You should 99% of the time not use this
-	 */
-	auto loadBytes(std::string_view uri) -> std::optional<std::vector<uint8_t>>;
-
-	/**
-	 * @brief Like loadBytes() but silent on misses
-	 */
-	auto tryLoadBytes(std::string_view uri) -> std::optional<std::vector<uint8_t>>;
-
-	/**
-	 * @brief Re-reads the project manifest from disk
-	 * @note Call after importing or creating a new asset; does not evict the asset cache
+	 * Runs on construction and on event::ReloadAssetsManifest. Loaded assets stay in the cache even
+	 * if their row disappeared.
+	 *
+	 * @threadsafe
 	 */
 	void reloadManifest();
 
 	/**
-	 * @brief Evicts all assets whose ref count is zero from the cache
-	 * @note Assets still referenced by an Handle will not be evicted; safe to call periodically
+	 * @brief Frees every cached or retired asset whose reference count is zero
+	 * @threadsafe
 	 */
 	void clearUnusedAssets();
 
 	/**
-	 * @brief Configures the five fixed special URI roots; must be called before Engine::init()
-	 * @param paths Filesystem paths for each fixed scheme (project, artwork, cache, core, saved)
-	 * @warning Not thread-safe after initialization; call this before creating the AssetManager or spawning load threads
+	 * @brief Registers the built-in URI schemes (`project`, `artwork`, `cache`, `saved`, `core`, `config`)
+	 * @param paths  Folders; consumed
+	 * @mainthread Call before the manager is created; Engine::setPaths() does.
 	 */
-	TOAST_API static void setPaths(Paths&& paths);
+	static void setPaths(Paths&& paths);
 
 	/**
-	 * @brief Registers a content database scheme
-	 * @note Call after setPaths and before AssetManager construction (or before reloadManifest)
+	 * @brief Registers a project asset database as a URI scheme, e.g. `assets` → `<project>/assets`
+	 *
+	 * The databases come from the project file. Registering doesn't reload the manifest; send
+	 * event::ReloadAssetsManifest for that.
+	 *
+	 * @param name  Scheme name, also the `db` column in the asset database
+	 * @param root  Folder on disk
 	 */
-	TOAST_API static void registerDatabase(std::string_view name, std::filesystem::path root);
+	static void registerDatabase(std::string_view name, std::filesystem::path root);
 
-	/**
-	 * @brief Removes all content database schemes (non-fixed), leaving only special roots intact
-	 * @note Used by reloadSettings to reset before re-registering databases from updated project settings
-	 */
-	TOAST_API static void clearDatabases();
+	/// @brief Unregisters every scheme added by registerDatabase(), used when project settings reload
+	static void clearDatabases();
 
-	/**
-	 * @brief Returns the project root path (project:// root)
-	 */
+	/// @brief Returns the folder behind `project://`
+	/// @return A reference to a function-local static that's overwritten on every call; copy it if you keep it
 	static auto projectRoot() -> const std::filesystem::path&;
 
-	TOAST_API static auto configRoot() -> const std::filesystem::path&;
+	/// @brief Returns the folder behind `config://`
+	/// @return Same static-reference caveat as projectRoot()
+	static auto configRoot() -> const std::filesystem::path&;
 
-	TOAST_API static auto savedRoot() -> const std::filesystem::path&;
+	/// An extension listed in a shipped game's `game.db`, read by the extension manager at startup
+	struct ShippedExtension {
+		std::string id;              ///< Extension id, e.g. `com.mafia.voxels`
+		std::string dependencies;    ///< Its dependency list as the editor wrote it
+	};
 
 	/**
-	 * @brief Maps a virtual URI to its manifest UID
-	 * @param uri A string of the form scheme://relative/path
-	 * @return The UID from the manifest, or nullopt if the scheme is unknown or the path has no manifest entry
+	 * @brief Reads the `extensions` table of the database opened with openDatabase()
+	 * @return The rows in insertion order; empty in editor mode or if the table is missing
+	 */
+	static auto shippedExtensions() -> std::vector<ShippedExtension>;
+
+	/// @brief Returns the folder behind `saved://`
+	/// @return Same static-reference caveat as projectRoot()
+	static auto savedRoot() -> const std::filesystem::path&;
+
+	/**
+	 * @brief Maps a virtual path to its UID
+	 * @param uri  Exact virtual path
+	 * @return The UID or nullopt
+	 * @note Doesn't lock. The instance methods that call it hold #mutex; the free function doesn't.
 	 */
 	static auto resolveURI(std::string_view uri) -> std::optional<toast::UID>;
 
 	/**
-	 * @returns The path of the given UID
-	 *
-	 * This is useful for debugging, or printing which file you have
+	 * @brief Returns the virtual path of @p uid
+	 * @param uid  Asset UID
+	 * @return The URI, or empty if unknown or there's no manager; doesn't lock
 	 */
 	static auto getURI(toast::UID uid) -> std::string;
 
 	/**
-	 * @brief Searches the manifest for entries whose path contains the given query string
-	 * @param query Substring to search for in manifest paths
-	 * @return Loaded asset handles for all matching entries; empty vector if none found
+	 * @brief Loads every asset whose virtual path contains @p query
+	 *
+	 * It really loads them all, so a short query can pull half the project into memory.
+	 *
+	 * @param query  Substring, case-sensitive
+	 * @return Handles to the ones that loaded
+	 * @threadsafe
 	 */
 	auto search(std::string_view query) -> std::vector<Handle<Asset>>;
 
+	/**
+	 * @brief Drops every cached and retired asset of the given types, referenced or not
+	 *
+	 * Called when a module unloads. Handles that still point at those assets dangle afterwards, which
+	 * is why each one is logged.
+	 *
+	 * @param types  Type ids to evict
+	 * @return How many evicted assets still had references
+	 * @threadsafe
+	 */
+	auto evictTypes(const std::vector<std::string>& types) -> usize;
+
+	/**
+	 * @brief Applies unsaved bytes to a loaded asset through its type's reload_in_place
+	 * @param uid    A cached asset
+	 * @param bytes  New contents
+	 * @return False if the asset isn't loaded, the type can't reload in place, or the reload threw
+	 * @threadsafe
+	 */
+	auto preview(toast::UID uid, std::vector<u8> bytes) -> bool;
+
+	/**
+	 * @brief Lists manifest UIDs of one type
+	 * @param type  Type id
+	 * @return UIDs, unordered
+	 * @threadsafe
+	 */
 	auto listByType(std::string_view type) -> std::vector<toast::UID>;
 
 	/**
-	 * @brief Looks up an asset's type string in the manifest without loading it
-	 * @return The manifest type
+	 * @brief Returns the manifest type of @p uid
+	 * @param uid  Asset UID
+	 * @return The type id, or empty if unknown
+	 * @threadsafe
 	 */
 	static auto typeOf(toast::UID uid) -> std::string;
 
+	/**
+	 * @brief Finds manifest entries by file name
+	 * @param file_name  File name with extension
+	 * @param type       Optional type filter
+	 * @return Matching UIDs
+	 * @threadsafe
+	 */
+	auto findByName(std::string_view file_name, std::string_view type = {}) -> std::vector<toast::UID>;
+
+	/// One asset applyPendingReloads() reloaded
 	struct ReloadedAsset {
-		toast::UID uid;
-		std::string type;
-		bool replaced = false;
-		std::shared_ptr<const Prefab> prefab;
+		toast::UID uid;           ///< The asset
+		std::string type;         ///< Its type id
+		bool replaced = false;    ///< True if a new object took its place in the cache
+		std::shared_ptr<const Prefab>
+		    prefab;               ///< For `.tnode` files, the freshly parsed prefab worlds rebuild from; null otherwise
 	};
 
 	/**
-	 * @brief Searches what assets have been modified
+	 * @brief Compares the file timestamps of loaded, reloadable assets with the ones last seen
+	 *
+	 * Assets whose timestamp moved go into the pending set. The first sighting only records the time,
+	 * so an asset has to change after it was loaded to be picked up. Engine::tick() calls this every
+	 * `assets.hot_reload.interval` seconds, in editor load mode, while no game is running.
+	 *
+	 * @mainthread
 	 */
 	void pollModifiedAssets();
 
+	/// @brief Tells you whether pollModifiedAssets() found anything to reload
+	/// @return True if applyPendingReloads() has work
 	[[nodiscard]]
 	auto hasPendingReloads() const -> bool;
 
 	/**
-	 * @brief Reloads the assets pollModifiedAssets() changed
+	 * @brief Reloads everything in the pending set, then sends the matching events
+	 *
+	 * Per type: `node` files are parsed into a new Prefab returned in ReloadedAsset::prefab (the cached
+	 * one is left alone); `script` assets get their bytes swapped; types with Reload::in_place call
+	 * reload_in_place, and `data`-style assets are skipped with a warning if the file no longer names
+	 * the schema they were loaded with; everything else is loaded again and swapped in, with the old
+	 * object kept in #retired_assets until its handles let go. Then it sends AssetReplaced,
+	 * ScriptAssetReloaded or AssetReloaded. PrefabAssetReloaded is sent by the caller.
+	 *
+	 * @return What was reloaded
+	 * @mainthread
 	 */
 	auto applyPendingReloads() -> std::vector<ReloadedAsset>;
 
+	/// @brief Returns the folder behind `cache://`
+	/// @return Same static-reference caveat as projectRoot()
 	[[nodiscard]]
 	auto getCachePath() const -> const std::filesystem::path&;
 
 	/**
-	 * @brief Selects the asset load mode
+	 * @brief Switches between editor files and packaged game files
+	 *
+	 * In SaveMode::game `.tnode` files are read as binary and the manifest only comes from a database
+	 * opened with openDatabase(). Hot reload only runs in SaveMode::editor. The player sets game mode
+	 * through `toast_set_load_mode(1)` before init.
+	 *
+	 * @param mode  New mode
 	 */
 	static void setLoadMode(SaveMode mode);
 
-	/**
-	 * @return Current load mode
-	 */
+	/// @brief Returns the current load mode
+	/// @return SaveMode::editor unless setLoadMode() changed it
 	static auto getLoadMode() -> SaveMode;
 
 	/**
-	 * @brief Mounts a .pak archive at a URI scheme
-	 * @param scheme URI scheme without "://"
-	 * @param pak_path Absolute path to the .pak file
+	 * @brief Serves every `<scheme>://` read from a `.pak` archive instead of the disk
 	 *
-	 * After mounting, reads for that scheme go to the pack instead of the filesystem
+	 * Failures are logged, not thrown. A scheme can only be mounted once per process.
+	 *
+	 * @param scheme    Scheme name, e.g. `assets`
+	 * @param pak_path  The archive written by the packer
 	 */
 	static void mountPack(std::string_view scheme, const std::filesystem::path& pak_path);
 
+	/**
+	 * @brief Uses @p db_file as the manifest and mounts the paks it lists
+	 *
+	 * The file needs an `assets` table. If it also has a `paks` table, each row's `file` (relative to
+	 * the database's folder) is mounted under its `db` scheme, and the database is only adopted if all
+	 * of them mounted. This is how a shipped game starts: `game.db` next to `assets.pak`, `core.pak`, ...
+	 *
+	 * @param db_file  SQLite file
+	 * @return True if the database was adopted, doesn't reload the manifest by itself
+	 */
 	static auto openDatabase(const std::filesystem::path& db_file) -> bool;
 
 private:
-	static inline AssetManager* instance = nullptr;
+	static inline AssetManager* instance = nullptr;         ///< The live manager, or nullptr
 
-	static inline SaveMode load_mode = SaveMode::editor;
+	static inline SaveMode load_mode = SaveMode::editor;    ///< See setLoadMode()
 
-	static inline std::unordered_map<std::string, std::unique_ptr<PackArchive>> mounts;
+	static inline std::unordered_map<std::string, std::unique_ptr<PackArchive>>
+	    mounts;                                             ///< Mounted paks by scheme, never unmounted
 
-	static inline std::filesystem::path db_path;
+	static inline std::filesystem::path db_path;            ///< Database adopted by openDatabase(); empty in the editor
 
+	/// @brief Returns the database the manifest reads: #db_path, else `cache://assets.db` in editor mode
+	/// @return The path, or empty if there's none
 	auto activeDatabasePath() -> std::filesystem::path;
 
-	event::Listener listener;
-	mutable std::mutex mutex;
-	std::unordered_map<uint64_t, AssetInfo> manifest;
-	std::unordered_map<std::string, uint64_t> uri_index;
-	std::unordered_map<uint64_t, std::unique_ptr<Asset>> cache;
-	std::unordered_map<uint64_t, std::filesystem::file_time_type> asset_mtimes;
-	std::unordered_set<uint64_t> pending_reloads;
-	std::vector<std::unique_ptr<Asset>> retired_assets;
+	/// @brief Adds every `.meta` under the extension core mounts to the manifest as `core://<mount>/<path>`
+	/// @note Caller holds #mutex.
+	void indexCoreMounts();
 
-	/// Builds an asset from the bytes of its file
-	auto createAsset(const AssetInfo& info, std::vector<uint8_t>& raw_data) -> std::unique_ptr<Asset>;
+	event::Listener listener;                       ///< Subscriptions to ReloadAssetsManifest, ClearUnusedAssets and PreviewAsset
+	mutable std::mutex mutex;                       ///< Guards everything below
+	std::unordered_map<u64, AssetInfo> manifest;    ///< UID to path and type
+	std::unordered_map<std::string, u64> uri_index;           ///< Virtual path to UID
+	std::unordered_map<u64, std::unique_ptr<Asset>> cache;    ///< Loaded assets by UID
+	std::unordered_map<u64, std::filesystem::file_time_type>
+	    asset_mtimes;                                         ///< Last seen file time per loaded asset, for hot reload
+	std::unordered_set<u64> pending_reloads;                  ///< UIDs pollModifiedAssets() flagged
+	std::vector<std::unique_ptr<Asset>> retired_assets;       ///< Replaced objects kept alive until their handles are gone
 
-	static inline std::unordered_map<std::string, std::filesystem::path> roots;
+	/**
+	 * @brief Turns file bytes into an asset using the type's loader
+	 *
+	 * `node` is special-cased to Prefab (text or binary by load mode). For Loader::schema_toml it
+	 * resolves the `schema` key to a cached or freshly parsed Schema first. Parse errors are logged
+	 * and give nullptr.
+	 *
+	 * @param info      Manifest row
+	 * @param raw_data  File bytes; may be moved from
+	 * @return The asset or nullptr
+	 * @note Caller holds #mutex.
+	 */
+	auto createAsset(const AssetInfo& info, std::vector<u8>& raw_data) -> std::unique_ptr<Asset>;
 
+	/// @brief Maps a virtual path to a real one through the URI scheme table
+	/// @param virtual_path  `scheme://path`
+	/// @return The real path, or nullopt for unknown schemes
 	auto resolveVirtualPath(std::string_view virtual_path) -> std::optional<std::filesystem::path>;
-	auto readVirtualPath(std::string_view virtual_path) -> std::optional<std::vector<uint8_t>>;
-	auto openFile(const std::filesystem::path& path) -> std::optional<std::vector<uint8_t>>;
-	auto saveFile(const std::filesystem::path& path, const std::vector<uint8_t>& data) -> bool;
+
+	/// @brief Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures
+	/// @param virtual_path  `scheme://path`
+	/// @return The bytes or nullopt
+	auto readVirtualPath(std::string_view virtual_path) -> std::optional<std::vector<u8>>;
+
+	/// @brief Reads a whole file, logs failures
+	/// @param path  Real path
+	/// @return The bytes or nullopt
+	auto openFile(const std::filesystem::path& path) -> std::optional<std::vector<u8>>;
+
+	/// @brief Writes a whole file, creating parent folders, logs failures
+	/// @param path  Real path
+	/// @param data  Contents
+	/// @return True if written
+	auto saveFile(const std::filesystem::path& path, const std::vector<u8>& data) -> bool;
 };
 
 }

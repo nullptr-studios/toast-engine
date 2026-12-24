@@ -2,16 +2,16 @@
  * @file logger.hpp
  * @author Xein
  * @date 16 Mar 2026
- * @brief Internal log delivery system
+ * @brief The logger behind the log macros
  *
- * Handles the heavy lifting of serializing logs and shipping them over TCP;
- * it's designed to be as "fire-and-forget" as possible for the caller
+ * Engine-internal, please use the macros in log.hpp
+ *
+ * @ingroup api_diagnostics
  */
 
 #pragma once
 
-#include "backtrace.hpp"
-#include "generated/logging.pb.h"
+#include "logging.pb.h"
 
 #include <asio.hpp>
 #include <atomic>
@@ -24,107 +24,146 @@
 #include <memory>
 #include <mutex>
 #include <string_view>
+#include <toast/backtrace.hpp>
+#include <toast/types.hpp>
 #include <vector>
 
 namespace logging {
 
-/// log plus its raw trace
+/// A log record waiting to be sent
 struct Pending {
-	proto::logging::LogData data;
-	RawBacktrace trace;
+	proto::logging::LogData data;    ///< The protobuf record, minus its backtrace text
+	RawBacktrace trace;              ///< Raw return addresses captured at the log call
 };
 
+/**
+ * @brief Collects log records and ships them to the log server
+ *
+ * The flow: Logger::log() captures a backtrace, builds a protobuf record and
+ * pushes it on a queue. The first record into an empty pipeline schedules a
+ * drain() job on the ThreadPool, which symbolizes the backtraces, packs
+ * records into a `LogBatch` of at most 4 MiB, and writes it as a frame: a
+ * 4-byte big-endian length, then the batch. A zero-length frame says goodbye.
+ *
+ * At startup create() pushes a job that finds `log_server(.exe)` next to the
+ * engine library or the executable, starts it (detached, no window), and then
+ * tries to connect to 127.0.0.1:12800 up to ten times, one second apart.
+ * Records logged before the logger exists go into a fallback list and are put
+ * in front of the queue once it does. If the server never answers, the logger
+ * marks itself unavailable and drops records from then on.
+ *
+ * Two locks: `send_mutex` owns the socket, `queue_mutex` owns the queue.
+ * Always take `send_mutex` first.
+ *
+ * @threadsafe
+ * @see @ref tools_log_server
+ */
 class Logger {
-	inline static Logger* instance = nullptr;
+	inline static Logger* instance = nullptr;    ///< The live logger; null before create() and during destruction
 
+	                                             // ...
+
+	/// Logger state
 	struct {
-		asio::io_context io_ctx;
-		asio::ip::tcp::socket socket {io_ctx};
+		asio::io_context io_ctx;                  ///< Owns the socket; no async work runs on it
+		asio::ip::tcp::socket socket {io_ctx};    ///< Connection to the log server
 
 		// send_mutex before queue_mutex
 
-		std::deque<Pending> log_queue;
-		std::mutex queue_mutex;
-		/// records ever queued
-		uint64_t enqueued = 0;
+		std::deque<Pending> log_queue;                       ///< Records not yet sent
+		std::mutex queue_mutex;                              ///< Guards log_queue and enqueued
+		u64 enqueued = 0;                                    ///< Total records ever queued; flush() waits until `sent` reaches it
 
-		/// held while writing to the socket
-		std::timed_mutex send_mutex;
-		std::atomic<uint64_t> sent = 0;       ///< records that left the queue
-		std::atomic<bool> stopped = false;    ///< set by stop
+		std::timed_mutex send_mutex;                         ///< Owns the socket, timed so flush() can give up after 500 ms
+		std::atomic<u64> sent = 0;                           ///< Total records taken off the queue (sent or lost)
+		std::atomic<bool> stopped = false;                   ///< Set by stop(); flush() is a no-op afterwards
 
-		/**
-		 * @brief Means a drain job is queued or running
-		 */
-		std::atomic<bool> drain_pending = false;
+		std::atomic<bool> drain_pending = false;             ///< True while a drain job is queued or running; at most one exists
 
-		/**
-		 * @brief True once initNetworkRetry has established the connection
-		 */
-		std::atomic<bool> connected = false;
+		std::atomic<bool> connected = false;                 ///< True once the socket is connected
 
-		/**
-		 * @brief Set once initNetworkRetry has given up
-		 *
-		 */
-		std::atomic<bool> unavailable = false;
-	} m;
+		std::atomic<bool> unavailable = false;               ///< True after ten failed connects; records are discarded
+	} m;                                                   ///< The state
 
-	static constexpr uint16_t port = 12800;                ///< Port to connect to the server
-	static constexpr bool auto_spawn_log_server = true;    ///< Decides if the engine should create a log server or not
-	static constexpr bool show_server_logs = false;        ///< If true, log server consoole will also appear on the terminal
-	static constexpr std::size_t k_max_frame_bytes = 4 * 1024 * 1024;    ///< largest batch per frame
+	static constexpr u16 port = 12800;                     ///< Log server TCP port on localhost
+	static constexpr bool auto_spawn_log_server = true;    ///< Start the log server process at startup
+	static constexpr bool show_server_logs = false;    ///< On Linux and macOS, keep the server's stdout instead of discarding it
+	static constexpr usize k_max_frame_bytes = 4 * 1024 * 1024;    ///< Largest batch in one frame
 
 public:
 	/**
-	 * @brief Set up the global logger instance, gives ownership to the caller
-	 * @return A unique_ptr that manages the logger's lifetime
-	 * @note This function asserts it will only be called once
+	 * @brief Creates the logger and starts the background connect job
+	 * @return The owning pointer, the Engine holds it and destroys it last
 	 */
 	static auto create() noexcept -> std::unique_ptr<Logger>;
 
-	/**
-	 * @brief Clean shutdown: flushes remaining logs and closes the connection
-	 */
+	/// Stops the logger: flushes what's left, sends the goodbye frame and closes the socket
 	~Logger() noexcept;
 
-	// Copying a global logger doesn't make sense
 	Logger(const Logger&) = delete;
 	Logger(Logger&&) = delete;
 	auto operator=(const Logger&) -> Logger& = delete;
 	auto operator=(Logger&&) -> Logger& = delete;
 
 	/**
-	 * @brief Entry point for all engine logs
-	 *
-	 * Thread-safe. It pushes the log to a local queue and signals a background
-	 * task to handle the actual network I/O
+	 * @brief Queues one record, errors and criticals (severity 3 and up) are flushed before returning
+	 * @param file      Source file name
+	 * @param line      Source line
+	 * @param severity  0 trace to 4 critical
+	 * @param sink      Category; anything up to the last `:` is cut off
+	 * @param message   Message text
+	 * @param details   Optional details text
+	 * @threadsafe
 	 */
 	static void
 	    log(std::string_view file, unsigned line, char severity, std::string_view sink, std::string_view message,
 			    std::string_view details = {});
 
-	/// sends what is queued on the calling thread
+	/**
+	 * @brief Sends everything queued so far, giving up after 500 ms
+	 * @threadsafe
+	 */
 	static void flush() noexcept;
 
-	/// logs a crash and sends everything queued
+	/**
+	 * @brief Queues a critical "Crash" record with @p trace and tries to send it within one second
+	 *
+	 * Meant for crash handlers. The send runs on a fresh thread, so a crashed
+	 * thread holding a logger lock can't deadlock it forever.
+	 *
+	 * @param reason  What happened
+	 * @param trace   Backtrace of the crash site
+	 */
 	static void crashFlush(std::string_view reason, const RawBacktrace& trace) noexcept;
 
 private:
 	Logger() = default;
 
-	void initNetworkRetry();    ///< @brief Tries to establish a connection, retrying if the server isn't ready
-	void stop();                ///< @brief Blocks until the background work finishes to avoid data races during shutdown
-	void drain();               ///< @brief Background worker that batches queued logs and sends them
-	/// pulls queued records into a batch
-	auto collectQueue(std::size_t max_bytes) -> std::vector<uint8_t>;
-	/// never sends an empty payload
-	auto writeFrame(const std::vector<uint8_t>& payload) -> asio::error_code;
+	/// Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected
+	void initNetworkRetry();
+	/// Claims the drain slot, flushes synchronously, sends the goodbye frame and closes the socket
+	void stop();
+	/// The drain job: sends batches until the queue is empty, then releases the slot
+	void drain();
 	/**
-	 * @brief Synchronous fallback for when we can't rely on background threads (like shutdown)
+	 * @brief Takes records off the queue, symbolizes them and serializes a batch
+	 * @param max_bytes  Batch size cap; at least one record is always taken
+	 * @return The serialized `LogBatch`, or empty when the queue was empty
+	 */
+	auto collectQueue(usize max_bytes) -> std::vector<u8>;
+	/**
+	 * @brief Writes one length-prefixed frame, caller holds `send_mutex`
+	 * @param payload  Non-empty batch bytes
+	 * @return The socket error, if any
+	 */
+	auto writeFrame(const std::vector<u8>& payload) -> asio::error_code;
+	/**
+	 * @brief Sends batches until @p target records are out or @p deadline passes, caller holds `send_mutex`
+	 * @param target    Stop once `sent` reaches this
+	 * @param deadline  Stop at this time
 	 */
 	void flushSync(
-	    uint64_t target = std::numeric_limits<uint64_t>::max(),
+	    u64 target = std::numeric_limits<u64>::max(),
 	    std::chrono::steady_clock::time_point deadline = std::chrono::steady_clock::time_point::max()
 	);
 };

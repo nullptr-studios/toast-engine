@@ -1,0 +1,19 @@
+# Tutorial 9b: the same renderer in Direct3D 12 (Windows only).
+name = "Docs DirectX 12 Renderer"
+author = "Toast Engine"
+
+id = "com.toast.docs.renderer_dx12"
+
+namespace = "dxr"
+
+version = [0, 1, 0]
+
+dependencies = []
+
+[Metadata]
+color = "Blue"
+icon = "monitor"
+description = "Draws every Cube node from the first Camera node with Direct3D 12"
+
+[Config]
+order = 0

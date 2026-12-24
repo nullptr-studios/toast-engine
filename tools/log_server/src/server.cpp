@@ -1,14 +1,15 @@
 /**
  * @file server.cpp
- * @author Xein
- * @date 25 Oct 2026
+ * @ingroup api_tool_logserver
  */
 
 #include "server.hpp"
+
 #include "upload.hpp"
 
 #include <array>
 #include <chrono>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <deque>
@@ -17,42 +18,56 @@
 
 namespace log_server {
 
-namespace {
+namespace _detail {
 
 using asio::ip::tcp;
 
-/// largest frame the server accepts
-constexpr std::uint32_t max_frame_len = 64 * 1024 * 1024;
+constexpr u32 max_frame_len = 64 * 1024 * 1024;
 
-/// how long to wait for the TUIs before exiting
 constexpr auto tui_flush_limit = std::chrono::milliseconds(500);
 
-/// how an engine session ended
-enum class SessionEnd {
-	/// the engine sent the goodbye frame
+enum class SessionEnd : std::uint8_t {
 	goodbye,
-	/// anything else ending the connection
 	lost,
 };
 
-std::string endpointText(const tcp::endpoint& endpoint) {
+/**
+ * @brief Formats an endpoint as `host:port`, with brackets around IPv6 addresses
+ * @param endpoint  Peer address
+ * @return The text
+ */
+static auto endpointText(const tcp::endpoint& endpoint) -> std::string {
 	const auto address = endpoint.address();
 	const std::string host = address.is_v6() ? "[" + address.to_string() + "]" : address.to_string();
 	return host + ":" + std::to_string(endpoint.port());
 }
 
-tcp::acceptor listen(asio::io_context& context, std::uint16_t port) {
+/**
+ * @brief Opens a TCP acceptor on all IPv4 interfaces
+ *
+ * Address reuse is off on Windows, where it would let a second server
+ * steal the port; a second server there fails to start instead.
+ *
+ * @param context  io_context to run on
+ * @param port     Port to bind
+ * @return The listening acceptor; throws if the port is taken
+ */
+static auto listen(asio::io_context& context, u16 port) -> tcp::acceptor {
 	// no address reuse on windows
 #ifdef _WIN32
 	constexpr bool reuse_address = false;
 #else
 	constexpr bool reuse_address = true;
 #endif
-	return tcp::acceptor(context, tcp::endpoint(tcp::v4(), port), reuse_address);
+	return {context, tcp::endpoint(tcp::v4(), port), reuse_address};
 }
 
-/// last row of a session
-LogData buildEndLog(SessionEnd end) {
+/**
+ * @brief The row that closes a session in the CSV and in the viewers
+ * @param end  How it ended
+ * @return INFO `Toast Engine exited cleanly`, or CRITICAL `connection lost (probable crash or kill)`
+ */
+static auto buildEndLog(SessionEnd end) -> LogData {
 	switch (end) {
 		case SessionEnd::goodbye: return serverLog(LogData::INFO, "Toast Engine exited cleanly");
 		case SessionEnd::lost: return serverLog(LogData::CRITICAL, "Toast Engine connection lost (probable crash or kill)");
@@ -60,34 +75,54 @@ LogData buildEndLog(SessionEnd end) {
 	return serverLog(LogData::CRITICAL, "Toast Engine connection lost (probable crash or kill)");
 }
 
-/// eof is how a killed process looks
-SessionEnd connectionLost(const asio::error_code& error) {
+/**
+ * @brief Notes a read error (EOF stays quiet) and reports the session as lost
+ * @param error  The read error
+ * @return SessionEnd::lost
+ */
+static auto connectionLost(const asio::error_code& error) -> SessionEnd {
 	if (error != asio::error::eof) {
 		note("Engine connection error: " + error.message());
 	}
 	return SessionEnd::lost;
 }
 
-std::string frameBatch(const LogBatch& batch) {
-	const auto size = static_cast<std::uint32_t>(batch.ByteSizeLong());
+/**
+ * @brief Serializes a batch behind a 4-byte big-endian length
+ * @param batch  Rows to send
+ * @return The frame, or empty if serialization failed
+ */
+static auto frameBatch(const LogBatch& batch) -> std::string {
+	const auto size = static_cast<u32>(batch.ByteSizeLong());
 	std::string frame(4 + size, '\0');
 	frame[0] = static_cast<char>(size >> 24);
 	frame[1] = static_cast<char>(size >> 16);
 	frame[2] = static_cast<char>(size >> 8);
 	frame[3] = static_cast<char>(size);
-	batch.SerializeToArray(frame.data() + 4, static_cast<int>(size));
+	if (!batch.SerializeToArray(frame.data() + 4, static_cast<int>(size))) {
+		return {};
+	}
 	return frame;
 }
 
-asio::awaitable<SessionEnd> handleEngineConnection(tcp::socket& socket, LogStorage& storage) {
+/**
+ * @brief Reads frames from one engine into storage until it leaves
+ * @param socket   Engine connection
+ * @param storage  Where rows go
+ * @return How the session ended
+ */
+static auto handleEngineConnection(tcp::socket& socket, LogStorage& storage) -> asio::awaitable<SessionEnd> {
 	const auto token = asio::as_tuple(asio::use_awaitable);
+	// Frame loop: 4-byte length, then that many bytes of LogBatch. Length 0
+	// is the engine's goodbye; an absurd length means we've lost framing and
+	// can't resync, so the session is treated as lost. A body that doesn't
+	// decode is dropped with a warning row but the session goes on.
 	for (;;) {
 		std::array<unsigned char, 4> header {};
 		if (auto [ec, read] = co_await asio::async_read(socket, asio::buffer(header), token); ec) {
 			co_return connectionLost(ec);
 		}
-		const std::uint32_t len = (std::uint32_t(header[0]) << 24) | (std::uint32_t(header[1]) << 16) | (std::uint32_t(header[2]) << 8) |
-		                          std::uint32_t(header[3]);
+		const u32 len = (u32(header[0]) << 24) | (u32(header[1]) << 16) | (u32(header[2]) << 8) | u32(header[3]);
 
 		if (len == 0) {
 			co_return SessionEnd::goodbye;
@@ -116,7 +151,9 @@ asio::awaitable<SessionEnd> handleEngineConnection(tcp::socket& socket, LogStora
 	}
 }
 
-}  // namespace
+}
+
+using namespace _detail;
 
 void note(const std::string& message) {
 	std::fwrite(message.data(), 1, message.size(), stdout);
@@ -124,8 +161,20 @@ void note(const std::string& message) {
 	std::fflush(stdout);
 }
 
-/// a connected TUI and its queued frames
+/**
+ * @brief One connected viewer: its socket and the frames waiting to be written
+ *
+ * Lives on handleTuiConnection()'s coroutine frame. The storage callback
+ * pushes frames and cancels the wake timer; the coroutine sleeps on the
+ * timer while the queue is empty.
+ *
+ * @ingroup api_tool_logserver
+ */
 struct TuiSession {
+	/**
+	 * @brief Takes the socket and parks the wake timer at "never"
+	 * @param s  Accepted connection
+	 */
 	explicit TuiSession(tcp::socket s) : socket(std::move(s)), wake(socket.get_executor()) {
 		wake.expires_at(asio::steady_timer::time_point::max());
 	}
@@ -135,8 +184,19 @@ struct TuiSession {
 	bool writing = false;
 	asio::steady_timer wake;
 
-	bool idle() const { return pending.empty() && !writing; }
+	/**
+	 * @brief Tells whether everything queued has been written
+	 * @return True with an empty queue and no write in flight
+	 */
+	[[nodiscard]]
+	auto idle() const -> bool {
+		return pending.empty() && !writing;
+	}
 
+	/**
+	 * @brief Queues a frame and wakes the writer
+	 * @param frame  Framed batch
+	 */
 	void push(std::string frame) {
 		// unbounded so a slow TUI never loses rows
 		pending.push_back(std::move(frame));
@@ -144,9 +204,9 @@ struct TuiSession {
 	}
 };
 
-constexpr std::uint16_t discovery_port = 12802;
+constexpr u16 discovery_port = 12802;
 
-asio::awaitable<void> Server::runDiscovery(std::uint16_t tui_port) {
+auto Server::runDiscovery(u16 tui_port) -> asio::awaitable<void> {
 	auto executor = co_await asio::this_coro::executor;
 	asio::ip::udp::socket socket(executor);
 	asio::error_code ec;
@@ -160,14 +220,14 @@ asio::awaitable<void> Server::runDiscovery(std::uint16_t tui_port) {
 	std::array<char, 64> buffer {};
 	asio::ip::udp::endpoint from;
 	for (;;) {
-		const std::size_t n = co_await socket.async_receive_from(asio::buffer(buffer), from, asio::redirect_error(asio::use_awaitable, ec));
+		const usize n = co_await socket.async_receive_from(asio::buffer(buffer), from, asio::redirect_error(asio::use_awaitable, ec));
 		if (!ec && std::string_view(buffer.data(), n) == "toast-log?") {
 			socket.send_to(asio::buffer(reply), from, 0, ec);
 		}
 	}
 }
 
-asio::awaitable<void> Server::runTuiListener(std::uint16_t port) {
+auto Server::runTuiListener(u16 port) -> asio::awaitable<void> {
 	auto executor = co_await asio::this_coro::executor;
 	auto& context = static_cast<asio::io_context&>(executor.context());
 	tcp::acceptor listener = listen(context, port);
@@ -179,7 +239,7 @@ asio::awaitable<void> Server::runTuiListener(std::uint16_t port) {
 	}
 }
 
-asio::awaitable<void> Server::handleTuiConnection(tcp::socket socket) {
+auto Server::handleTuiConnection(tcp::socket socket) -> asio::awaitable<void> {
 	asio::error_code ignored;
 	const auto peer = socket.remote_endpoint(ignored);
 	const std::string peer_text = endpointText(peer);
@@ -190,17 +250,40 @@ asio::awaitable<void> Server::handleTuiConnection(tcp::socket socket) {
 
 	// send everything logged so far then each new log as its own frame
 	// subscribe and snapshot together so no row is missed or repeated
-	const std::uint64_t subscription = storage.subscribe([&session](const LogData& log) {
+	const u64 subscription = storage.subscribe([&session](const LogData& log) {
 		LogBatch update;
 		*update.add_logs() = log;
 		session.push(frameBatch(update));
 	});
-	const std::string initial = frameBatch(storage.snapshot());
+	// history goes in bounded frames or the TUI drops the connection
+	const LogBatch history = storage.snapshot();
+	std::deque<std::string> initial_frames;
+	{
+		constexpr usize frame_budget = 4 * 1024 * 1024;
+		LogBatch chunk;
+		usize chunk_bytes = 0;
+		for (const auto& log : history.logs()) {
+			const usize bytes = log.ByteSizeLong() + 8;
+			if (chunk.logs_size() > 0 && chunk_bytes + bytes > frame_budget) {
+				initial_frames.push_back(frameBatch(chunk));
+				chunk.Clear();
+				chunk_bytes = 0;
+			}
+			*chunk.add_logs() = log;
+			chunk_bytes += bytes;
+		}
+		initial_frames.push_back(frameBatch(chunk));
+	}
 
+	// Write the history first, then loop: sleep on the wake timer while the
+	// queue is empty (a push() cancels it), otherwise write the oldest frame.
+	// Any write error (viewer closed) throws and ends the session.
 	try {
-		session.writing = true;
-		co_await asio::async_write(session.socket, asio::buffer(initial), asio::use_awaitable);
-		session.writing = false;
+		for (const std::string& frame : initial_frames) {
+			session.writing = true;
+			co_await asio::async_write(session.socket, asio::buffer(frame), asio::use_awaitable);
+			session.writing = false;
+		}
 
 		for (;;) {
 			if (session.pending.empty()) {
@@ -215,16 +298,13 @@ asio::awaitable<void> Server::handleTuiConnection(tcp::socket socket) {
 			co_await asio::async_write(session.socket, asio::buffer(frame), asio::use_awaitable);
 			session.writing = false;
 		}
-	} catch (const std::system_error& e) {
-		note(std::string("TUI connection error: ") + e.code().message());
-	}
+	} catch (const std::system_error& e) { note(std::string("TUI connection error: ") + e.code().message()); }
 
 	storage.unsubscribe(subscription);
 	tui_sessions.erase(&session);
 	note("TUI disconnected: " + peer_text);
 }
 
-/// closes the TUI sockets gracefully so a reset drops nothing
 void Server::closeTuiSessions() {
 	for (TuiSession* session : tui_sessions) {
 		asio::error_code ignored;
@@ -233,8 +313,7 @@ void Server::closeTuiSessions() {
 	}
 }
 
-/// lets the TUIs send what is still queued
-asio::awaitable<void> Server::flushTuiSessions() {
+auto Server::flushTuiSessions() -> asio::awaitable<void> {
 	asio::steady_timer timer(co_await asio::this_coro::executor);
 	const auto deadline = std::chrono::steady_clock::now() + tui_flush_limit;
 	for (;;) {
@@ -251,7 +330,7 @@ asio::awaitable<void> Server::flushTuiSessions() {
 	}
 }
 
-asio::awaitable<void> Server::runEngineListener(std::uint16_t port, bool infinite) {
+auto Server::runEngineListener(u16 port, bool infinite) -> asio::awaitable<void> {
 	auto executor = co_await asio::this_coro::executor;
 	auto& context = static_cast<asio::io_context&>(executor.context());
 	tcp::acceptor listener = listen(context, port);
@@ -270,6 +349,8 @@ asio::awaitable<void> Server::runEngineListener(std::uint16_t port, bool infinit
 
 		const SessionEnd end = co_await handleEngineConnection(socket, storage);
 
+		// Wrap up: record how it ended, let viewers catch up, then close the
+		// CSV and hand it to a detached uploader before maybe exiting.
 		storage.addLog(buildEndLog(end));
 		co_await flushTuiSessions();
 
@@ -285,4 +366,4 @@ asio::awaitable<void> Server::runEngineListener(std::uint16_t port, bool infinit
 	}
 }
 
-}  // namespace log_server
+}    // namespace log_server

@@ -1,0 +1,231 @@
+@page contributing_docs Working on these docs
+
+@tableofcontents
+
+The site you're reading is built from two places. The hand-written pages live in
+`docs/pages/` in toast-engine. The API reference comes from the doc comments in
+`engine/src`, `tools` and `player`, plus the whole toast-editor repo and the
+`src/` folders of toast-curves, toast-discord, toast-fmod, toast-input and toast-steamworks. Everything goes through Doxygen
+in one run. A page can link to a class with `@ref`, and the class can link back
+to the page.
+
+All the tooling is one xmake task, `xmake docs`, which lives in `docs/xmake/`. You
+already have xmake if you can build the engine, so the only extra installs are
+Doxygen and Graphviz.
+
+## Building it locally
+
+On Windows:
+
+```powershell
+winget install DimitriVanHeesch.Doxygen Graphviz.Graphviz
+```
+
+Then, from the toast-engine root:
+
+```powershell
+xmake docs --open build
+```
+
+xmake only reads options that come before the action name, so it's
+`xmake docs --open build` and not `xmake docs build --open`. That catches
+everyone once.
+
+The task looks for the editor next to toast-engine (`../toast-editor`). If
+yours is somewhere else, pass `--editor=<path>` or set `TOAST_EDITOR_DIR`. The official
+extensions are found the same way, next to toast-engine or in the folder
+`TOAST_EXTENSIONS_DIR` names. One you haven't cloned is left out with a warning. A full
+build takes about a minute. The site ends up in `build/docs/html`, and every
+warning is in `build/docs/warnings.log`.
+
+CI runs `xmake docs --strict build`, which turns warnings into errors. The one
+exception is the engine's `tools/` folder: an undocumented item there is counted
+but doesn't fail the build. If CI
+complains, run the same thing locally and read the log. CI also passes
+`-P docs/xmake` so xmake doesn't load the whole engine project (and resolve its
+packages) just to run a docs task. You can do the same if your engine checkout
+isn't configured yet.
+
+When you're only documenting one folder, don't rebuild the whole site. `check`
+runs Doxygen on just those paths and prints their warnings in under a second:
+
+```powershell
+xmake docs check engine/src/toast/world
+```
+
+## Every action
+
+| Command | What it does |
+|---|---|
+| `xmake docs build` | Lint, regenerate the generated pages, run Doxygen, add attribute badges, then check links |
+| `xmake docs lint [files or folders]` | Prose lint on pages and READMEs, plus the code comments |
+| `xmake docs check <paths>` | Doxygen warnings for just these paths |
+| `xmake docs links` | Check every local link in an already-built site |
+| `xmake docs attributes` | Add custom attribute badges to an already-built site |
+| `xmake docs luaapi` | Regenerate the Lua API and xmake reference pages |
+| `xmake docs annotate [names]` | Render screenshot annotations to SVG |
+| `xmake docs examples [names]` | Build the tutorial projects against `TOAST_SDK` |
+| `xmake docs --ref=origin/dev comment-only` | Prove a change only touched comments |
+
+The source for each one is `docs/xmake/modules/docs/<action>.lua`, and they're
+short enough to read in one sitting.
+
+## Where things go
+
+| What | Where |
+|---|---|
+| Getting started, manual, editor, tutorials, architecture | `docs/pages/<section>/*.md` |
+| Group definitions for "API by system" | `docs/pages/groups.dox` |
+| Intros for the generated Lua pages | `docs/pages/scripting/api/<file>.md` |
+| Tutorial source code that CI compiles | `docs/examples/<name>/` |
+| Graphviz files used with `@dotfile` | `docs/diagrams/` |
+| Raw screenshots | `docs/images/raw/` |
+| Annotation specs | `docs/images/annotations/*.lua` |
+| Annotated output (generated, but committed) | `docs/images/out/` |
+| Logos and other static images | `docs/images/static/` |
+| Theme, header, footer | `docs/theme/` |
+
+Every page starts with `@page <id> <Title>`. The id is what other pages use in
+`@ref` and `@subpage`, so pick it once and don't rename it. We use prefixes for
+the sections: `start_`, `manual_`, `editor_`, `tools_`, `scripting_`,
+`tutorial_`, `arch_` and `contributing_`.
+
+## Writing
+
+Read `docs/STYLE.md` before writing anything longer than a paragraph. The short
+version: write like a person who knows the engine and likes the reader. Be
+specific, be honest about rough edges, and skip the filler. The lint runs before
+every build and catches the usual offenders:
+
+```powershell
+xmake docs --stats lint docs/pages/manual/nodes.md
+```
+
+`--stats` prints the word count and sentence-length spread per page. That's a
+decent sanity check on a page that feels monotonous but passes the lint.
+
+## Documenting Lua and xmake code
+
+Doxygen can't parse Lua, so `xmake docs luaapi` does that part. It reads two
+kinds of file.
+
+The script stubs in `engine/assets/lua/*.d.lua` use ordinary LuaLS annotations
+(`---@class`, `---@field`, `---@param`, `---@return`), the same ones your editor
+uses for autocomplete. `types.d.lua` and `events.d.lua` are generated by the
+reflection generator, so document those types in their C++ headers instead.
+
+Build scripts (`xmake/**`, every `xmake.lua`, `docs/xmake/**`) get a `---` block
+above each rule, task, target or global function:
+
+```lua
+--- Builds a Toast Engine extension from the .toast manifest next to this xmake.lua.
+---
+--- Reads the manifest, sets the library name and export macro, and wires in
+--- reflection and the SDK include paths.
+---@value toast.api_macro string Export macro name; defaults to <NAMESPACE>_API.
+---@usage
+--- target("my_extension")
+---     add_rules("toast.extension")
+---     add_files("src/**.cpp")
+rule("toast.extension")
+```
+
+`---@value` documents a `set_values` key the rule reads, and `---@usage` starts
+an example that runs to the end of the block. The result is the
+@ref xmake_reference page.
+
+## Attributes
+
+Doxygen makes badges out of `nodiscard` and `noexcept`, but drops attributes it
+doesn't know. `xmake docs attributes` runs after it and adds ours: whatever you
+write in `[[ToastNode, Icon("Circle")]]` or `[[Reflect, Unit("m")]]` shows up on
+the class or member, and in the "List of all members" table. New attributes work
+without touching the script.
+
+## Diagrams
+
+For structure (who owns what, which module depends on which), use Graphviz:
+
+```
+@dot
+digraph {
+  rankdir=LR; node [shape=box, fontname=Helvetica, fontsize=10];
+  Engine -> Extension [label="loads"];
+}
+@enddot
+```
+
+For anything that happens in an order (a frame, a request and its reply, an
+asset going through its states), use Mermaid. The page carries the source as text and
+`docs/theme/toast.js` draws it, with the copy of Mermaid in `docs/theme`, so it
+works offline too:
+
+```
+@htmlonly
+<pre class="mermaid">
+sequenceDiagram
+  participant App as Editor (C#)
+  participant Ext as Editor extension (C++)
+  App->>Ext: SetSelection
+  Ext-->>App: SelectionChanged
+</pre>
+@endhtmlonly
+```
+
+Doxygen doesn't read these, so a typo only shows up on the page, as "Syntax
+error in text". `xmake docs lint` catches the three that bite most often: write
+`<` and `>` in a label as `#lt;` and `#gt;`, don't use a semicolon in a sequence
+message, and don't put a second colon in a state label. In flowcharts, write a
+question as `{{"Is it loaded?"}}`. The `{ }` diamond grows as tall as its text is wide.
+
+## Screenshots
+
+Capture the editor at 100% display scaling with the default theme, and save the
+untouched capture in `docs/images/raw/`. If it needs red marks, add a spec in
+`docs/images/annotations/`. A spec is a single Lua table:
+
+```lua
+{
+    source = "inspector.png",
+    crop = { 0, 0, 1200, 800 },
+    marks = {
+        { "ellipse", 940, 212, 180, 28, label = "1" },
+        { "arrow", from = { 760, 420 }, to = { 930, 230 } },
+    },
+}
+```
+
+Then render it:
+
+```powershell
+xmake docs annotate            # all of them
+xmake docs annotate inspector  # just one
+```
+
+The output is an SVG with the screenshot embedded and the marks drawn as
+vectors, so they stay sharp when someone zooms in. Coordinates are pixels in the
+raw capture. When the UI moves, you recapture, then nudge a few numbers.
+Nobody redraws arrows by hand. Reference the result from a page with
+`@image html inspector.svg "Caption"`.
+
+## Tutorial code
+
+Every tutorial has a working project in `docs/examples/`. Write the code first.
+Build it and run it. Only then write the page from the code. Never the other
+way around. `xmake docs examples` builds all of them against an engine SDK, and
+CI runs it on Windows and Linux. An example that needs a particular platform or
+tool says so in a `docs-example.lua` next to its `xmake.lua`
+(`{ platforms = { "windows" }, requires = { "nvcc" } }`), and is skipped rather
+than failed when that isn't available.
+
+## Doc comments
+
+`STYLE.md` has the rules for comments in code. A documentation change must not
+change code, and `comment-only` proves it. It compares token streams with every
+comment stripped, for C++, C# and Lua:
+
+```powershell
+xmake docs --ref=origin/dev comment-only
+```
+
+CI runs this on pull requests labeled `docs`.

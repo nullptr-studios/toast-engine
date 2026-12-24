@@ -1,0 +1,166 @@
+~format @int = 7
+
+[Pong type=toast::Node3D]
+m_uid @uid = PongRoot000
+m_local_enabled @bool = true
+m_scripts @array_uid = PongMatch00
+~lua 0:ball = PongBall000
+
+[Camera type=edr::Camera]
+m_uid @uid = PongCamera0
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = 0 -18 0
+fov @float = 45
+
+[Top_Wall type=edr::Cube]
+m_uid @uid = PongWallTp0
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = 0 0 6.25
+scale @vec3 = 21 1 0.5
+color @vec4 = 0.55 0.57 0.62 1
+
+[Bottom_Wall type=edr::Cube]
+m_uid @uid = PongWallBt0
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = 0 0 -6.25
+scale @vec3 = 21 1 0.5
+color @vec4 = 0.55 0.57 0.62 1
+
+[Net type=edr::Cube]
+m_uid @uid = PongNet0000
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = 0 0.6 0
+scale @vec3 = 0.08 0.08 12
+color @vec4 = 0.3 0.31 0.35 1
+
+[Left_Paddle type=edr::Cube]
+m_uid @uid = PongPadL000
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = -9.5 0 0
+scale @vec3 = 0.3 0.6 2.4
+color @vec4 = 0.3 0.75 1 1
+m_scripts @array_uid = PongPaddle0
+
+[Right_Paddle type=edr::Cube]
+m_uid @uid = PongPadR000
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = 9.5 0 0
+scale @vec3 = 0.3 0.6 2.4
+color @vec4 = 1 0.45 0.3 1
+m_scripts @array_uid = PongPaddle0
+~lua 0:up_action = right_up
+~lua 0:down_action = right_down
+~lua 0:ai = true
+~lua 0:ball = PongBall000
+
+[Ball type=pong::Ball]
+m_uid @uid = PongBall000
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+left_paddle @uid = PongPadL000
+right_paddle @uid = PongPadR000
+
+[Look type=edr::Cube]
+m_uid @uid = PongBallLk0
+m_parent @uid = PongBall000
+m_local_enabled @bool = true
+scale @vec3 = 0.4 0.4 0.4
+color @vec4 = 1 1 1 1
+
+[LeftScore type=toast::Node3D]
+m_uid @uid = PongScoreL0
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = -4.8 0 7
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipL100
+m_parent @uid = PongScoreL0
+m_local_enabled @bool = true
+position @vec3 = 1.6 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipL200
+m_parent @uid = PongScoreL0
+m_local_enabled @bool = true
+position @vec3 = 0.8 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipL300
+m_parent @uid = PongScoreL0
+m_local_enabled @bool = true
+position @vec3 = 0 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipL400
+m_parent @uid = PongScoreL0
+m_local_enabled @bool = true
+position @vec3 = -0.8 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipL500
+m_parent @uid = PongScoreL0
+m_local_enabled @bool = true
+position @vec3 = -1.6 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[RightScore type=toast::Node3D]
+m_uid @uid = PongScoreR0
+m_parent @uid = PongRoot000
+m_local_enabled @bool = true
+position @vec3 = 4.8 0 7
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipR100
+m_parent @uid = PongScoreR0
+m_local_enabled @bool = true
+position @vec3 = -1.6 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipR200
+m_parent @uid = PongScoreR0
+m_local_enabled @bool = true
+position @vec3 = -0.8 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipR300
+m_parent @uid = PongScoreR0
+m_local_enabled @bool = true
+position @vec3 = 0 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipR400
+m_parent @uid = PongScoreR0
+m_local_enabled @bool = true
+position @vec3 = 0.8 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1
+
+[Pip type=edr::Cube]
+m_uid @uid = PongPipR500
+m_parent @uid = PongScoreR0
+m_local_enabled @bool = true
+position @vec3 = 1.6 0 0
+scale @vec3 = 0.45 0.45 0.45
+color @vec4 = 0.18 0.18 0.22 1

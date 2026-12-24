@@ -3,6 +3,7 @@
 // Changes will not persist
 // ============================================================
 
+// NOLINTBEGIN
 // clang-format off
 #include "{{ node.slug }}.generated.hpp"
 // clang-format on
@@ -19,3 +20,4 @@ TOAST_API auto NodeTypeInfo<{{ node.qualified_name }}>::get() noexcept -> const 
 }
 
 } // namespace toast
+// NOLINTEND

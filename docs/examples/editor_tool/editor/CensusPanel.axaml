@@ -1,0 +1,116 @@
+<!-- Tutorial 8: the same tool built the way the editor's own panels are. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:editor.Census"
+             xmlns:elements="using:editor.Components.Elements"
+             xmlns:lucide="using:Lucide.Avalonia"
+             x:Class="editor.Census.CensusPanel"
+             x:DataType="local:CensusViewModel"
+             Background="{StaticResource Bg2}"
+             Padding="{StaticResource CompactPanelPadding}">
+
+	<!--! [styles] -->
+	<UserControl.Styles>
+		<!-- a section card: one shade lighter than the panel, fields sit in it as darker holes -->
+		<Style Selector="Border.card">
+			<Setter Property="Background" Value="{StaticResource Bg3}" />
+			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="Padding" Value="6" />
+		</Style>
+		<Style Selector="TextBlock.head">
+			<Setter Property="FontSize" Value="{StaticResource CompactHeadingSize}" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+		</Style>
+		<Style Selector="TextBlock.muted">
+			<Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+		</Style>
+	</UserControl.Styles>
+	<!--! [styles] -->
+
+	<DockPanel>
+		<!--! [header] -->
+		<DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+			<Button DockPanel.Dock="Right"
+			        Classes="compact-control compact-icon"
+			        Command="{Binding RefreshCommand}"
+			        ToolTip.Tip="Count the nodes of the active tab again">
+				<lucide:LucideIcon Kind="RefreshCw" Size="14" StrokeWidth="2.5" />
+			</Button>
+			<TextBlock Classes="compact-text muted" VerticalAlignment="Center"
+			           TextTrimming="CharacterEllipsis" Text="{Binding Summary}" />
+		</DockPanel>
+		<!--! [header] -->
+
+		<!--! [options] -->
+		<Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,6">
+			<StackPanel Spacing="{StaticResource CompactGap}">
+				<elements:LabelValueRow>
+					<TextBlock Classes="compact-text" Text="Include Disabled" VerticalAlignment="Center" />
+					<elements:BoolBox Classes="compact-field" Value="{Binding IncludeDisabled}" />
+				</elements:LabelValueRow>
+				<elements:LabelValueRow>
+					<TextBlock Classes="compact-text" Text="Filter" VerticalAlignment="Center" />
+					<elements:StringBox Classes="compact-field" Wrap="False" Value="{Binding Filter}" />
+				</elements:LabelValueRow>
+			</StackPanel>
+		</Border>
+		<!--! [options] -->
+
+		<!--! [owners] -->
+		<Border DockPanel.Dock="Bottom" Classes="card" Margin="0,6,0,0">
+			<StackPanel Spacing="2">
+				<TextBlock Classes="compact-text head" Text="Trees" />
+				<ItemsControl ItemsSource="{Binding Owners}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="local:OwnerRow">
+							<DockPanel Height="{StaticResource CompactControlHeight}">
+								<TextBlock DockPanel.Dock="Right" Classes="compact-text muted"
+								           VerticalAlignment="Center" Text="{Binding State}" />
+								<TextBlock Classes="compact-text" VerticalAlignment="Center"
+								           TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+							</DockPanel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</StackPanel>
+		</Border>
+		<!--! [owners] -->
+
+		<!--! [rows] -->
+		<Border Classes="card">
+			<Panel>
+				<!-- empty state: say what to do, not just that there's nothing -->
+				<TextBlock Classes="compact-text muted" IsVisible="{Binding !HasTree}"
+				           HorizontalAlignment="Center" VerticalAlignment="Center"
+				           Text="Open a scene tab to count its nodes" />
+				<ScrollViewer IsVisible="{Binding HasTree}">
+					<ItemsControl ItemsSource="{Binding Rows}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="local:CensusRow">
+								<Grid ColumnDefinitions="*,48,Auto" Height="{StaticResource CompactControlHeight}">
+									<!-- a bar behind the name shows the share at a glance -->
+									<ProgressBar Grid.ColumnSpan="2" Minimum="0" Maximum="1" Value="{Binding Share}"
+									             Foreground="{StaticResource Bg4}" Background="Transparent"
+									             MinHeight="0" Height="22" CornerRadius="4" />
+									<TextBlock Classes="compact-text" Margin="6,0" VerticalAlignment="Center"
+									           TextTrimming="CharacterEllipsis" Text="{Binding Type}" />
+									<TextBlock Grid.Column="1" Classes="compact-text" Margin="0,0,6,0"
+									           HorizontalAlignment="Right" VerticalAlignment="Center"
+									           FontFamily="FiraCode Nerd Font,Consolas,monospace" Text="{Binding Count}" />
+									<!-- the row's DataContext is the CensusRow, so reach up to the panel's view model -->
+									<Button Grid.Column="2" Classes="compact-control compact-icon"
+									        Command="{Binding $parent[UserControl].((local:CensusViewModel)DataContext).DisableCommand}"
+									        CommandParameter="{Binding}"
+									        ToolTip.Tip="Disable every node of this type (Ctrl+Z undoes it)">
+										<lucide:LucideIcon Kind="EyeOff" Size="14" StrokeWidth="2.5" />
+									</Button>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+			</Panel>
+		</Border>
+		<!--! [rows] -->
+	</DockPanel>
+</UserControl>

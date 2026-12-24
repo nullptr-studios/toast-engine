@@ -2,12 +2,33 @@
  * @file reflect_node.hpp
  * @author Xein Xein
  * @date 03 Jul 26
+ * @brief Node type descriptions (NodeInfo) and the registry that maps type names to them
+ *
+ * Every reflected node type gets a generated NodeInfo: its fields,
+ * inspector groups, methods, signals, lifecycle hooks, factory and base
+ * type. Each module's generated code calls NodeRegistry::registerNode() for
+ * its types when it loads. The engine's own come from registerEngineTypes().
+ *
+ * @code
+ * const toast::NodeInfo* info = toast::NodeRegistry::reflect("Player");
+ * if (info && info->isA(toast::nodeTypeInfo<toast::Node3D>())) {
+ *     const toast::FieldInfo* hp = info->getField("health");
+ *     hp->set(node, std::any {100.0F});
+ * }
+ * @endcode
+ *
+ * @ingroup api_reflection
+ * @see @ref manual_reflection
  */
 
 #pragma once
 
 #include <array>
+#include <functional>
+#include <optional>
+#include <toast/module.hpp>
 #include <toast/reflect/reflect.hpp>
+#include <toast/types.hpp>
 #include <type_traits>
 #include <unordered_map>
 #include <utility>
@@ -19,64 +40,114 @@ struct NodeInfo;
 
 namespace _detail {
 // hi dante
+/**
+ * @brief Calls @p name on every Lua script attached to @p node, errors are logged, not thrown
+ * @param node  The node
+ * @param name  Function name
+ * @param args  Arguments
+ */
 void TOAST_API callNodeScripts(Node* node, std::string_view name, std::span<const std::any> args) noexcept;
+/**
+ * @brief Sets a variable on the node's scripts
+ * @param node   The node
+ * @param name   Variable name
+ * @param value  Value
+ */
 void TOAST_API setNodeScriptVar(Node* node, std::string_view name, const std::any& value) noexcept;
+/**
+ * @brief Reads a variable from the node's scripts
+ * @param node  The node
+ * @param name  Variable name
+ * @return The value, or empty
+ */
 auto TOAST_API getNodeScriptVar(const Node* node, std::string_view name) noexcept -> std::any;
 
+/**
+ * @brief Calls @p method_name on each type from the root base down to @p info, see the definition below
+ * @return The most derived type's result
+ */
 template<typename R = void, typename... Args>
 auto callMethodChain(const NodeInfo* info, void* obj, std::string_view method_name, const Args&... args) -> R;
 }
 
-/**
- * @brief Bit-flag set describing which lifecycle phases a Node type implements
- *
- * Used by the scheduler to build wave assignments and by the code generator to populate
- * TickFunctions::list. tick_mask is the subset that executes every frame.
- */
-enum class TickFunctionList : uint16_t {
-	none = 0,
-	editor_tick = 1 << 1,
-	init = 1 << 2,
-	destroy = 1 << 3,
-	begin = 1 << 4,
-	end = 1 << 5,
-	on_enable = 1 << 6,
-	on_disable = 1 << 7,
-	early_tick = 1 << 8,
-	tick = 1 << 9,
-	post_physics = 1 << 10,
-	late_tick = 1 << 11,
-	load = 1 << 12,
-	save = 1 << 13,
-	physics_tick = 1 << 14,
-	tick_mask = early_tick | tick | physics_tick | post_physics | late_tick | editor_tick,
-	all = 0xFFFF,
+/// Bit set of lifecycle hooks a node type implements, the world only calls hooks whose bit is set
+enum class TickFunctionList : u16 {
+	none = 0,                     ///< No hooks
+	editor_tick = 1 << 1,         ///< Ticks in the editor while not playing
+	init = 1 << 2,                ///< After creation and field load
+	destroy = 1 << 3,             ///< Before deletion
+	begin = 1 << 4,               ///< When play starts or the node is added during play
+	end = 1 << 5,                 ///< When play stops or the node is removed during play
+	on_enable = 1 << 6,           ///< When it becomes enabled
+	on_disable = 1 << 7,          ///< When it becomes disabled
+	early_tick = 1 << 8,          ///< Each frame, before tick
+	tick = 1 << 9,                ///< Each frame
+	late_fixed_tick = 1 << 10,    ///< Once per frame, after all of that frame's fixed steps (not once per step)
+	late_tick = 1 << 11,          ///< Each frame, after tick
+	load = 1 << 12,               ///< After its fields are deserialized
+	save = 1 << 13,               ///< Before its fields are serialized
+	fixed_tick = 1 << 14,         ///< Each fixed step
+	tick_mask = early_tick | tick | fixed_tick | late_fixed_tick | late_tick | editor_tick,    ///< Every per-frame or per-step hook
+	all = 0xFFFF,                                                                              ///< Everything
 };
 
-// Bitwise operators for TickFunctionList
+/**
+ * @brief Bitwise and
+ * @param lhs  Flags
+ * @param rhs  Flags
+ * @return The intersection
+ */
 constexpr auto operator&(TickFunctionList lhs, TickFunctionList rhs) -> TickFunctionList {
-	return static_cast<TickFunctionList>(static_cast<uint16_t>(lhs) & static_cast<uint16_t>(rhs));
+	return static_cast<TickFunctionList>(static_cast<u16>(lhs) & static_cast<u16>(rhs));
 }
 
+/**
+ * @brief Bitwise or
+ * @param lhs  Flags
+ * @param rhs  Flags
+ * @return The union
+ */
 constexpr auto operator|(TickFunctionList lhs, TickFunctionList rhs) -> TickFunctionList {
-	return static_cast<TickFunctionList>(static_cast<uint16_t>(lhs) | static_cast<uint16_t>(rhs));
+	return static_cast<TickFunctionList>(static_cast<u16>(lhs) | static_cast<u16>(rhs));
 }
 
+/**
+ * @brief In-place and
+ * @param lhs  Flags to change
+ * @param rhs  Mask
+ * @return @p lhs
+ */
 constexpr auto operator&=(TickFunctionList& lhs, TickFunctionList rhs) -> TickFunctionList& {
 	lhs = lhs & rhs;
 	return lhs;
 }
 
+/**
+ * @brief In-place or
+ * @param lhs  Flags to change
+ * @param rhs  Flags to add
+ * @return @p lhs
+ */
 constexpr auto operator|=(TickFunctionList& lhs, TickFunctionList rhs) -> TickFunctionList& {
 	lhs = lhs | rhs;
 	return lhs;
 }
 
-// Helper to check if a flag is set
+/**
+ * @brief Whether every bit of @p flag is set in @p flags
+ * @param flags  Flags
+ * @param flag   Bits to test
+ * @return True if all are set
+ */
 constexpr auto hasFlag(TickFunctionList flags, TickFunctionList flag) -> bool {
 	return (flags & flag) == flag;
 }
 
+/**
+ * @brief Name of a single hook, matching the Lua function name scripts define
+ * @param func  One hook bit
+ * @return The name, or `"none"` for anything that isn't a single hook
+ */
 constexpr auto tickFunctionName(TickFunctionList func) -> std::string_view {
 	switch (func) {
 		case TickFunctionList::load: return "load";
@@ -90,59 +161,46 @@ constexpr auto tickFunctionName(TickFunctionList func) -> std::string_view {
 		case TickFunctionList::on_disable: return "on_disable";
 		case TickFunctionList::early_tick: return "early_tick";
 		case TickFunctionList::tick: return "tick";
-		case TickFunctionList::physics_tick: return "physics_tick";
-		case TickFunctionList::post_physics: return "post_physics";
+		case TickFunctionList::fixed_tick: return "fixed_tick";
+		case TickFunctionList::late_fixed_tick: return "late_fixed_tick";
 		case TickFunctionList::late_tick: return "late_tick";
 		default: return "none";
 	}
 }
 
-/**
- * @brief Set of lifecycle function pointers for one Node type
- *
- * Generated by the reflection tool; one pointer per lifecycle phase. A null pointer means
- * the type does not implement that phase. The list bitfield mirrors the non-null pointers
- * for O(1) phase-presence checks without dereferencing.
- *
- * @note Do not call these directly; go through Node::callTick()
- */
+/// Generated pointers to a type's own lifecycle hooks (not inherited ones), null where the type doesn't define one
 struct TickFunctions {
 	/// void* erases the Node* to avoid a vtable; generated code casts it back before calling
 	using Invoker = void (*)(void*);
 
-	TickFunctionList list;
+	TickFunctionList list;                ///< Which hooks the type defines
 
-	Invoker load = nullptr;
-	Invoker save = nullptr;
-	Invoker editor_tick = nullptr;
-	Invoker init = nullptr;
-	Invoker destroy = nullptr;
-	Invoker begin = nullptr;
-	Invoker end = nullptr;
-	Invoker on_enable = nullptr;
-	Invoker on_disable = nullptr;
-	Invoker early_tick = nullptr;
-	Invoker tick = nullptr;
-	Invoker physics_tick = nullptr;
-	Invoker post_physics = nullptr;
-	Invoker late_tick = nullptr;
+	Invoker load = nullptr;               ///< load()
+	Invoker save = nullptr;               ///< save()
+	Invoker editor_tick = nullptr;        ///< editorTick()
+	Invoker init = nullptr;               ///< init()
+	Invoker destroy = nullptr;            ///< destroy()
+	Invoker begin = nullptr;              ///< begin()
+	Invoker end = nullptr;                ///< end()
+	Invoker on_enable = nullptr;          ///< onEnable()
+	Invoker on_disable = nullptr;         ///< onDisable()
+	Invoker early_tick = nullptr;         ///< earlyTick()
+	Invoker tick = nullptr;               ///< tick()
+	Invoker fixed_tick = nullptr;         ///< fixedTick()
+	Invoker late_fixed_tick = nullptr;    ///< lateFixedTick()
+	Invoker late_tick = nullptr;          ///< lateTick()
 };
 
-/**
- * @brief A named sub-section of fields inside a GroupInfo
- *
- * Corresponds to a nested category in the inspector. Fields inside a subgroup are
- * displayed collapsed under the subgroup label.
- */
+/// A named sub-section inside an inspector group
 struct TOAST_API SubgroupInfo {
-	std::string_view name;
-	std::span<const FieldInfo* const> fields;
+	std::string_view name;                       ///< Subgroup name
+	std::span<const FieldInfo* const> fields;    ///< Fields in it, in declaration order
 
-	/**
-	 * @brief Linear scan for a field by name within this subgroup
-	 * @param field_name The reflected field name to look up
-	 * @return Pointer to the matching FieldInfo, or nullptr if not found
-	 */
+	                                             /**
+																							  * @brief Finds a field in this subgroup
+																							  * @param field_name  Field name
+																							  * @return The field, or null
+																							  */
 	[[nodiscard]]
 	auto getField(std::string_view field_name) const -> const FieldInfo* {
 		for (const auto& f : fields) {
@@ -154,22 +212,17 @@ struct TOAST_API SubgroupInfo {
 	}
 };
 
-/**
- * @brief Top-level category grouping fields and optional SubgroupInfo children
- *
- * Corresponds to a collapsible section in the inspector. Fields with no Group annotation
- * have an empty group name and are placed in a default section by the inspector.
- */
+/// An inspector group: fields that share a `Group` attribute
 struct TOAST_API GroupInfo {
-	std::string_view name;
-	std::span<const FieldInfo* const> fields;
-	std::span<const SubgroupInfo> subgroups;
+	std::string_view name;                       ///< Group name
+	std::span<const FieldInfo* const> fields;    ///< Fields directly in the group
+	std::span<const SubgroupInfo> subgroups;     ///< Nested subgroups
 
-	/**
-	 * @brief Finds a subgroup by name
-	 * @param group_name The subgroup name to look up
-	 * @return Pointer to the matching SubgroupInfo, or nullptr if not found
-	 */
+	                                             /**
+																							  * @brief Finds a subgroup
+																							  * @param group_name  Subgroup name
+																							  * @return The subgroup, or null
+																							  */
 	[[nodiscard]]
 	auto getSubgroup(std::string_view group_name) const -> const SubgroupInfo* {
 		for (const auto& g : subgroups) {
@@ -181,10 +234,9 @@ struct TOAST_API GroupInfo {
 	}
 
 	/**
-	 * @brief Finds a field by name within this group's flat field list
-	 * @param field_name The reflected field name to look up
-	 * @return Pointer to the matching FieldInfo, or nullptr if not found
-	 * @note Does not search inside subgroups; use NodeInfo::getField() for a full search
+	 * @brief Finds a field directly in this group (not in subgroups)
+	 * @param field_name  Field name
+	 * @return The field, or null
 	 */
 	[[nodiscard]]
 	auto getField(std::string_view field_name) const -> const FieldInfo* {
@@ -198,37 +250,36 @@ struct TOAST_API GroupInfo {
 };
 
 /**
- * @brief Complete reflection record for a registered Node type
+ * @brief Everything reflection knows about one node type
  *
- * Populated by the generated Reflect<T> specialization at program startup.
- * base_type chains through C++ inheritance so that field lookups and isA() checks
- * traverse the full type hierarchy without RTTI.
- *
- * @note NodeInfo instances are static globals; comparing two NodeInfo pointers for equality
- *       is a valid way to test for identical types
+ * Lookups (getField, getMethod, getSignal, getGroup) search this type first,
+ * then walk up base_type. All spans point at static generated data that
+ * lives as long as the module that registered the type.
  */
 struct TOAST_API NodeInfo {
-	using Factory = Node* (*)();
-	using Deleter = void (*)(Node*);
+	using Factory = Node* (*)();                 ///< Creates a default instance
+	using Deleter = void (*)(Node*);             ///< Deletes an instance made by the factory
 
-	std::string_view type;
-	const NodeInfo* base_type;
-	std::span<const SignalInfo> signals;
-	std::span<const FieldInfo> all_fields;
-	std::span<const FieldInfo* const> fields;
-	std::span<const GroupInfo> groups;
-	std::span<const FunctionInfo> methods;
+	std::string_view type;                       ///< Type name, such as `"toast::Node3D"`
+	mutable const NodeInfo* base_type;           ///< Base type; filled at registration from base_name when needed
+	std::span<const SignalInfo> signals;         ///< Signals this type declares
+	std::span<const FieldInfo> all_fields;       ///< Every field this type declares, grouped or not
+	std::span<const FieldInfo* const> fields;    ///< Fields not in any group
+	std::span<const GroupInfo> groups;           ///< Inspector groups
+	std::span<const FunctionInfo> methods;       ///< Methods this type declares
 
-	TickFunctions functions;
+	TickFunctions functions;                     ///< Lifecycle hooks
 
-	Factory construct = nullptr;
-	Deleter destroy = nullptr;
+	Factory construct = nullptr;                 ///< Factory; null for abstract types
+	Deleter destroy = nullptr;                   ///< Deleter
 
-	/**
-	 * @brief Finds a signal by name in this type's signals, then walks base_type if not found
-	 * @param signal_name The reflected signal name to look up
-	 * @return Pointer to the matching SignalInfo, or nullptr if the signal is not reflected anywhere in the hierarchy
-	 */
+	std::string_view base_name;                  ///< Base type name, for bases that live in another module
+
+	                                             /**
+																							  * @brief Finds a signal by name here or in a base
+																							  * @param field_name  Signal name
+																							  * @return The signal, or null
+																							  */
 	[[nodiscard]]
 	auto getSignal(std::string_view field_name) const -> const SignalInfo* {
 		for (const auto& f : signals) {
@@ -242,6 +293,12 @@ struct TOAST_API NodeInfo {
 		return nullptr;
 	}
 
+	/**
+	 * @brief Finds a signal declared by a specific type in the chain, for when a base and a derived type use the same name
+	 * @param declaring_type  Exact type name that declares it
+	 * @param signal_name     Signal name
+	 * @return The signal, or null
+	 */
 	[[nodiscard]]
 	auto getSignal(std::string_view declaring_type, std::string_view signal_name) const -> const SignalInfo* {
 		for (const auto* info = this; info != nullptr; info = info->base_type) {
@@ -258,6 +315,10 @@ struct TOAST_API NodeInfo {
 		return nullptr;
 	}
 
+	/**
+	 * @brief Calls `callback(declaring_info, signal)` for every signal, most derived type first
+	 * @param callback  The callback
+	 */
 	template<typename F>
 	void forEachSignal(F&& callback) const {
 		for (const auto* info = this; info != nullptr; info = info->base_type) {
@@ -268,9 +329,9 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Finds a field by name in this type's all_fields, then walks base_type if not found
-	 * @param field_name The reflected field name to look up
-	 * @return Pointer to the matching FieldInfo, or nullptr if the field is not reflected anywhere in the hierarchy
+	 * @brief Finds a field by name here or in a base
+	 * @param field_name  Field name
+	 * @return The field, or null
 	 */
 	[[nodiscard]]
 	auto getField(std::string_view field_name) const -> const FieldInfo* {
@@ -286,9 +347,9 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Finds a reflected function by name in this type, then walks base_type if not found
-	 * @param method_name The reflected function name to look up
-	 * @return Pointer to the matching FunctionInfo, or nullptr if the function is not reflected anywhere in the hierarchy
+	 * @brief Finds a method by name here or in a base
+	 * @param method_name  Method name
+	 * @return The most derived declaration, or null
 	 */
 	[[nodiscard]]
 	auto getMethod(std::string_view method_name) const -> const FunctionInfo* {
@@ -304,9 +365,19 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Walks base->derived calling every inheritance level that defines method_name,
-	 *        then fires Lua scripts
-	 * @returns the most-derived level's return value
+	 * @brief Calls a method the way node hooks are called: every type in the chain, then the node's Lua scripts
+	 *
+	 * Each type from the root base down to this one that declares
+	 * @p method_name gets called, in that order, then every script on the
+	 * node gets the same call. The result is the most derived C++ result.
+	 * A name nobody declares logs a warning and asserts.
+	 *
+	 * @tparam R       Return type
+	 * @tparam Args    Argument types; must match each declaration exactly
+	 * @param obj      The node
+	 * @param method_name  Method name
+	 * @param args     Arguments
+	 * @return The result
 	 */
 	template<typename R = void, typename... Args>
 	auto call(void* obj, std::string_view method_name, Args&&... args) const -> R {
@@ -319,7 +390,6 @@ struct TOAST_API NodeInfo {
 				return R {};
 			}
 		}
-		// Build an any-args array so args are forwarded to Lua scripts as well
 		std::array<std::any, sizeof...(Args)> any_args {std::any(std::decay_t<Args>(args))...};
 		if constexpr (std::is_void_v<R>) {
 			_detail::callMethodChain(this, obj, method_name, std::forward<Args>(args)...);
@@ -332,8 +402,11 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Walks base->derived via dynamic invokers, calling every level that defines method_name
-	 * @returns the most-derived level's return value
+	 * @brief Dynamic version of call(), without the scripts: each declaring type from base to derived
+	 * @param obj          The node
+	 * @param method_name  Method name
+	 * @param args         Arguments
+	 * @return The last (most derived) result, or empty
 	 */
 	[[nodiscard]]
 	auto callAllDynamic(void* obj, std::string_view method_name, std::span<const std::any> args) const -> std::any {
@@ -351,9 +424,9 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Checks whether this type is the same as or a subtype of another
-	 * @param other The NodeInfo to test against
-	 * @return true if this type's inheritance chain passes through other; equivalent to dynamic_cast but without RTTI
+	 * @brief Whether this type is @p other or derives from it
+	 * @param other  Type to test against
+	 * @return True if it is
 	 */
 	[[nodiscard]]
 	auto isA(const NodeInfo* other) const -> bool {
@@ -366,9 +439,9 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Checks whether this type or any base type implements the given lifecycle phase(s)
-	 * @param mask A TickFunctionList bitflag; use tick_mask to check for any per-frame phase
-	 * @return true if any bit in mask is set in functions.list anywhere in the inheritance chain
+	 * @brief Whether this type or a base defines any of the hooks in @p mask
+	 * @param mask  Hooks to look for
+	 * @return True if any is defined
 	 */
 	[[nodiscard]]
 	auto hasFunction(TickFunctionList mask) const -> bool {
@@ -380,21 +453,24 @@ struct TOAST_API NodeInfo {
 		return false;
 	}
 
-	/// FNV-1a hash of the type string; not the same as a Node's runtime UID
+	/**
+	 * @brief A stable 32-bit id for the type: FNV-1a of its name
+	 * @return The id
+	 */
 	[[nodiscard]]
-	constexpr auto id() const -> uint32_t {
-		uint32_t hash = 2166136261u;
+	constexpr auto id() const -> u32 {
+		u32 hash = 2166136261u;
 		for (char c : type) {
-			hash ^= static_cast<uint8_t>(c);
+			hash ^= static_cast<u8>(c);
 			hash *= 16777619u;
 		}
 		return hash;
 	}
 
 	/**
-	 * @brief Finds a group by name, walking base_type if not found
-	 * @param group_name The group name to look up
-	 * @return Pointer to the matching GroupInfo, or nullptr if no such group exists in this type or its bases
+	 * @brief Finds an inspector group here or in a base
+	 * @param group_name  Group name
+	 * @return The group, or null
 	 */
 	[[nodiscard]]
 	auto getGroup(std::string_view group_name) const -> const GroupInfo* {
@@ -410,10 +486,9 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Finds a field by name, walking the full inheritance chain
-	 * @param field_name The reflected field name to look up
-	 * @return Pointer to the matching FieldInfo, or nullptr if not found
-	 * @note Prefer getField() for new code; this is an alias kept for backwards compatibility
+	 * @brief Same as getField()
+	 * @param field_name  Field name
+	 * @return The field, or null
 	 */
 	[[nodiscard]]
 	auto search(std::string_view field_name) const -> const FieldInfo* {
@@ -429,9 +504,8 @@ struct TOAST_API NodeInfo {
 	}
 
 	/**
-	 * @brief Calls fn for each NodeInfo in the inheritance chain, from the root base down to this type
-	 * @param fn Callable taking a const NodeInfo&; called once per type in base-first order
-	 * @note Useful for collecting all fields including inherited ones without duplicates
+	 * @brief Calls `fn(info)` for each type in the chain, root base first and this type last
+	 * @param fn  The callback
 	 */
 	template<typename F>
 	void forEachBaseType(F&& fn) const {
@@ -442,17 +516,32 @@ struct TOAST_API NodeInfo {
 	}
 };
 
+/// Static access to a type's NodeInfo, the generator defines get() for every reflected type
 template<class T>
 struct NodeTypeInfo {
+	/**
+	 * @brief Returns T's info
+	 * @return The info
+	 */
 	[[nodiscard]]
 	static auto get() noexcept -> const NodeInfo*;
 };
 
 namespace _detail {
 
-// Walks base->derived, calling the method at every level where it is defined
+/**
+ * @brief Calls @p method_name on @p obj for each type in @p info's chain that declares it, root base first
+ * @param info         Type to start from
+ * @param obj          The node
+ * @param method_name  Method name
+ * @param args         Arguments
+ * @return The most derived declaring type's result, or a default R
+ */
 template<typename R, typename... Args>
 auto callMethodChain(const NodeInfo* info, void* obj, std::string_view method_name, const Args&... args) -> R {
+	// Recurse to the root first so bases run before derived types, like
+	// constructors. Within one type only the first method with the name is
+	// called; overloads aren't supported here.
 	if constexpr (std::is_void_v<R>) {
 		if (info->base_type) {
 			callMethodChain(info->base_type, obj, method_name, args...);
@@ -481,54 +570,65 @@ auto callMethodChain(const NodeInfo* info, void* obj, std::string_view method_na
 }
 
 /**
- * @brief Global registry mapping fully-qualified type names to NodeInfo pointers
+ * @brief Maps node type names to their NodeInfo
  *
- * The singleton is populated by registerEngineTypes(), which is generated by refgen and called
- * at engine startup. After startup the registry is read-only from user code.
+ * Names are stored without a leading `::`. Types and aliases remember the
+ * module that registered them and are removed when it unloads (order 500,
+ * after worlds and assets let go of instances).
  *
- * @note Do not call registerNode() directly; it is reserved for generated registration functions
- * @see NodeInfo, registerEngineTypes()
+ * @threadsafe
  */
 class TOAST_API NodeRegistry {
 public:
-	NodeRegistry();
-
-	/// Called by the generated registration function; inserts a type into the registry
+	/**
+	 * @brief Registers a type, generated code calls it when a module loads
+	 *
+	 * Resolves base_name to base_type if needed, which only works if the base
+	 * was registered first (an error is logged otherwise). Registering a name
+	 * another module already registered warns and replaces it.
+	 *
+	 * @param info  Static info that outlives the registration
+	 */
 	static void registerNode(const NodeInfo* info);
 
 	/**
-	 * @brief Looks up a Node type by its fully-qualified C++ name
-	 * @param name Fully-qualified class name, e.g. "toast::Node3D"
-	 * @return Pointer to the static NodeInfo, or nullptr if the type was not registered
+	 * @brief Looks a type up by name, following aliases
+	 * @param name  Type name, with or without a leading `::`
+	 * @return The info, or null
 	 */
 	[[nodiscard]]
-	static auto reflect(std::string_view name) -> const NodeInfo* {
-		// remove empty namespace indicator if in global space
-		if (name.starts_with("::")) {
-			name.remove_prefix(2);
-		}
-		auto types = (*instance).types;
-		auto it = (*instance).types.find(name);
-		return it != (*instance).types.end() ? it->second : nullptr;
-	}
+	static auto reflect(std::string_view name) -> const NodeInfo*;
 
-	/// Calls fn(info) for every registered node type
-	template<typename F>
-	static void forEachType(F&& fn) {
-		if (instance) {
-			for (const auto& [key, info] : instance->types) {
-				fn(info);
-			}
-		}
-	}
+	/**
+	 * @brief Makes @p old_name resolve to @p new_name, so scenes saved before a rename still load
+	 * @param old_name  Former type name
+	 * @param new_name  Current type name
+	 */
+	static void registerAlias(std::string_view old_name, std::string_view new_name);
 
-private:
-	std::unordered_map<std::string_view, const NodeInfo*> types;
-	static NodeRegistry* instance;
+	/**
+	 * @brief Calls @p fn for every registered type, sorted by name, runs on a copy, so @p fn may register types
+	 * @param fn  The callback
+	 */
+	static void forEachType(const std::function<void(const NodeInfo*)>& fn);
+
+	/**
+	 * @brief Returns which module registered a type
+	 * @param name  Type name (aliases aren't followed)
+	 * @return The module, or nullopt
+	 */
+	[[nodiscard]]
+	static auto ownerOf(std::string_view name) -> std::optional<ModuleId>;
 };
 
-TOAST_API void registerEngineTypes();
+/// Registers the engine's own node types, generated code that Engine::init calls
+void registerEngineTypes();
 
+/**
+ * @brief Returns T's NodeInfo, defined by the generator for every reflected type
+ * @tparam T  Node type
+ * @return The info
+ */
 template<class T>
 auto nodeTypeInfo() noexcept -> const NodeInfo*;
 

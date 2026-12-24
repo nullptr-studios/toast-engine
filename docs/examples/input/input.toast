@@ -1,0 +1,14 @@
+name = "Mini Input"
+author = "Toast Engine docs"
+id = "com.toast.docs.input"
+namespace = "minput"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Green"
+icon = "keyboard"
+description = "Tutorial 11: named actions over keyboard and mouse, read from C++ and Lua"
+
+[Config]
+order = 10

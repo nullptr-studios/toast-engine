@@ -1,5 +1,21 @@
+/**
+ * @file FieldKind.cs
+ * @author Xein
+ * @date 08 Nov 2026
+ * @brief The value kinds a reflected field can have, mirroring `toast::FieldType`
+ * @ingroup tool_reflect
+ */
+
 namespace ReflectionGenerator.Model;
 
+/**
+ * @brief How the engine stores and the inspector edits a reflected field
+ *
+ * Decided from the C++ type text by ReflectionGenerator.Rules.FieldKinds.Infer().
+ * Arrays (`std::vector<T>`) take the kind of their element.
+ *
+ * @ingroup tool_reflect
+ */
 internal enum FieldKind
 {
 	Bool,
@@ -14,9 +30,21 @@ internal enum FieldKind
 	Quaternion,
 }
 
+/**
+ * @brief Maps FieldKind to the names the engine and the editor use
+ * @ingroup tool_reflect
+ */
 internal static class FieldKindNames
 {
-	// these are the FieldType enumerators in reflect_node.hpp and the field_type values the editor reads
+	/**
+	 * @brief Name of the matching `toast::FieldType` enumerator
+	 *
+	 * The same string is written as `field_type` in reflect.json, which the
+	 * editor reads. Keep it in step with reflect_node.hpp.
+	 *
+	 * @param kind  Kind to name
+	 * @return `bool_t`, `int_t`, `float_t`, `string_t`, `double_t`, `uid_t`, `vec2_t`, `vec3_t`, `vec4_t` or `quaternion_t`
+	 */
 	public static string Name(this FieldKind kind) => kind switch {
 		FieldKind.Bool => "bool_t",
 		FieldKind.Int => "int_t",

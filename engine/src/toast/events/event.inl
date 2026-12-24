@@ -1,91 +1,61 @@
-#pragma once
-#include "event.hpp"
-#include "toast/log.hpp"
+/**
+ * @file event.inl
+ * @brief Template bodies for Event<T>, event::send() and event::hasSubscribers()
+ *
+ * Included at the bottom of event.hpp; don't include it on its own.
+ *
+ * @ingroup api_events
+ */
 
-#include <mutex>
+#pragma once
+
+#include <cassert>
+#include <new>
+#include <toast/events/event.hpp>
 #include <tracy/Tracy.hpp>
-#include <type_traits>
 
 namespace event {
-struct InspectorContent;
-struct InspectorLuaContent;
 
 template<typename T>
-void Event<T>::ensureRegistered() noexcept {
-	static const bool registered = [] {
-		EventSystem::registerEvent<T>();
-		return true;
-	}();
-	(void)registered;
-}
-
-template<typename T>
-auto EventSystem::info() noexcept -> EventInfo& {
-	Event<T>::ensureRegistered();
-	static EventInfo& cached = []() -> EventInfo& {
-		std::shared_lock lock(registration_mutex);
-		return event_data.at(std::type_index(typeid(T)));
-	}();
+auto Event<T>::info() noexcept -> _detail::EventInfo& {
+	static _detail::EventInfo& cached = _detail::eventInfo(_detail::typeName<T>());
 	return cached;
 }
 
 template<typename T>
-auto Event<T>::subscribe(char priority, callback_t&& callback) noexcept -> iterator_t {
-	ensureRegistered();
-
-	auto cb = new callback_t(std::move(callback));
-	auto& g = EventSystem::info<T>();
-	{
-		std::scoped_lock _(g.mutex);
-		g.cached = false;
-		return g.callbacks.emplace(priority, static_cast<void*>(cb));
-	}
-}
-
-template<typename T>
-void Event<T>::unsubscribe(iterator_t it) noexcept {
-	ensureRegistered();
-
-	auto& g = EventSystem::info<T>();
-	{
-		std::scoped_lock _(EventSystem::deletion_mutex);
-		auto deleter = [](void* p) { delete static_cast<std::move_only_function<bool(T&)>*>(p); };
-		EventSystem::deletion_queue.emplace_back((*it).second, deleter);
-	}
-	{
-		std::scoped_lock _(g.mutex);
-		g.cached = false;
-		g.callbacks.erase(it);
-	}
+auto Event<T>::subscribe(i8 priority, callback_t&& callback) noexcept -> _detail::CallbackMap::iterator {
+	auto& g = info();
+	_detail::Callback cb {
+	  .function = new callback_t(std::move(callback)),
+	  .destroy = [](void* p) { delete static_cast<callback_t*>(p); },
+	};
+	std::scoped_lock _(g.mutex);
+	g.cached = false;
+	return g.callbacks.emplace(priority, cb);
 }
 
 template<typename T>
 void Event<T>::notify() noexcept {
 	ZoneScoped;
 
-	ensureRegistered();
-
-	auto& g = EventSystem::info<T>();
+	auto& g = info();
+	// rebuild the flat callback list only when someone (un)subscribed since the last dispatch, then walk
+	// it without the lock so callbacks can subscribe and unsubscribe freely. A callback removed mid-walk
+	// still sits in `processing`; its memory survives because deferDelete() waits for the dispatch to end
 	{
-		// build cached list of all the callbacks in order
-		// locks mutex for the shortest period possible
-		// improves cache locality
 		std::scoped_lock _(g.mutex);
 		if (not g.cached) {
 			g.cached = true;
 			g.processing.clear();
 			for (auto& [priority, callback] : g.callbacks) {
-				g.processing.emplace_back(callback);
+				g.processing.emplace_back(callback.function);
 			}
 		}
 	}
 
-	// disptaches all of the callbacks
-	for (auto& callback : g.processing) {
+	for (void* callback : g.processing) {
 		ZoneScopedN("Callback dispatch");
-
-		bool handled = (*static_cast<callback_t*>(callback))(static_cast<T&>(*this));
-		if (handled) {
+		if ((*static_cast<callback_t*>(callback))(static_cast<T&>(*this))) {
 			return;
 		}
 	}
@@ -94,7 +64,7 @@ void Event<T>::notify() noexcept {
 template<typename T>
   requires std::is_base_of_v<_detail::IEvent, T>
 auto hasSubscribers() noexcept -> bool {
-	auto& g = EventSystem::info<T>();
+	auto& g = _detail::eventInfo(_detail::typeName<T>());
 	std::scoped_lock _(g.mutex);
 	return not g.callbacks.empty();
 }
@@ -103,25 +73,12 @@ template<typename T, typename... Args>
   requires std::is_base_of_v<_detail::IEvent, T>
 void send(Args&&... args) noexcept {
 	ZoneScoped;
+	static_assert(std::is_constructible_v<T, Args...>, "Invalid constructor for event type T");
 
-	static_assert(std::is_constructible_v<T, Args...>, "Invalid Construtor For Type T");
-	if constexpr (
-	    !std::is_same_v<std::decay_t<T>, event::InspectorContent> && !std::is_same_v<std::decay_t<T>, event::InspectorLuaContent>
-	) {
-		// im going to disable this for now
-		// TOAST_TRACE("Events", "Sending event: {}", typeid(T).name());
-	}
-
-	// Allocate and enqueue event
-	{
-		std::scoped_lock _(EventSystem::pool_mutex);
-		void* memory = _detail::allocate(sizeof(T), alignof(T));
-		assert(memory);
-		_detail::IEvent* event = new (memory) T(std::forward<Args>(args)...);
-#ifdef DEBUG
-		// TODO: event->stacktrace = std::stacktrace::current(1);
-#endif
-	}
+	std::scoped_lock _(_detail::queueMutex());
+	void* memory = _detail::allocate(sizeof(T), alignof(T));
+	assert(memory);
+	new (memory) T(std::forward<Args>(args)...);
 }
 
 }

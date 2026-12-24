@@ -1,3 +1,8 @@
+/**
+ * @file time.cpp
+ * @ingroup api_time
+ */
+
 #include "time.hpp"
 
 Time::Time() {
@@ -27,14 +32,14 @@ void Time::tick() noexcept {
 	m_previous = m_now;
 	m_now = clock_t::now();
 
-	std::chrono::duration<double> t = m_now - m_previous;
+	std::chrono::duration<f64> t = m_now - m_previous;
 
-	const double raw = t.count();
+	const f64 raw = t.count();
 	const bool is_paused = m_paused.load(std::memory_order_relaxed);
 
 	// goofy ahh loc
 	// clang-format off
-	const double dt = is_paused ? 0.0 : std::min(raw * m_delta_scale.load(std::memory_order_relaxed), m_max_delta.load(std::memory_order_relaxed));
+	const f64 dt = is_paused ? 0.0 : std::min(raw * m_delta_scale.load(std::memory_order_relaxed), m_max_delta.load(std::memory_order_relaxed));
 	// clang-format on
 
 	// sequence lock write -x
@@ -52,8 +57,8 @@ void Time::renderTick() noexcept {
 	m_previous_render = m_now_render;
 	m_now_render = clock_t::now();
 
-	std::chrono::duration<double> t = m_now_render - m_previous_render;
-	const double render_dt = t.count();
+	std::chrono::duration<f64> t = m_now_render - m_previous_render;
+	const f64 render_dt = t.count();
 
 	m_render_seq.fetch_add(1, std::memory_order_release);
 	m_pub_render_delta.store(render_dt, std::memory_order_relaxed);
@@ -61,34 +66,42 @@ void Time::renderTick() noexcept {
 	m_render_seq.fetch_add(1, std::memory_order_release);
 }
 
-auto Time::delta() noexcept -> double {
+auto Time::delta() noexcept -> f64 {
 	return instance->m_pub_delta.load(std::memory_order_acquire);
 }
 
-auto Time::rawDelta() noexcept -> double {
+auto Time::rawDelta() noexcept -> f64 {
 	return instance->m_pub_raw_delta.load(std::memory_order_acquire);
 }
 
-auto Time::renderDelta() noexcept -> double {
+auto Time::renderDelta() noexcept -> f64 {
 	return instance->m_pub_render_delta.load(std::memory_order_acquire);
 }
 
-auto Time::frame() noexcept -> uint64_t {
+auto Time::frame() noexcept -> u64 {
 	return instance->m_pub_frame.load(std::memory_order_acquire);
 }
 
-auto Time::renderFrame() noexcept -> uint64_t {
+auto Time::renderFrame() noexcept -> u64 {
 	return instance->m_pub_render_frame.load(std::memory_order_acquire);
 }
 
 auto Time::snapshot() noexcept -> TimeSnapshot {
 	TimeSnapshot out;
-	uint32_t s1, s2;
+	u32 s1 = 0;
+	u32 s2 = 0;
 
-	// Read main thread fields consistently
+	// seqlock so retry while the sequence is odd or changed
+	// The writer bumps the counter to odd, stores, bumps to even
+	// A reader that saw the same even value before and after its loads knows nothing was written in between
+	// The writer never waits for readers, which is the point: tick() must not stall on a slow render thread
+	//
+	// `continue` jumps to the loop condition, so s2 is set to something that can't equal s1 first. Without that,
+	// a leftover odd s2 from the previous pass could match this pass's odd s1 and exit with torn values
 	do {
 		s1 = instance->m_sim_seq.load(std::memory_order_acquire);
 		if (s1 & 1) [[unlikely]] {
+			s2 = s1 ^ 1U;
 			continue;
 		}
 		out.delta = instance->m_pub_delta.load(std::memory_order_relaxed);
@@ -99,10 +112,11 @@ auto Time::snapshot() noexcept -> TimeSnapshot {
 		s2 = instance->m_sim_seq.load(std::memory_order_relaxed);
 	} while (s1 != s2);
 
-	// Read render fields consistently
+	// read render fields consistently
 	do {
 		s1 = instance->m_render_seq.load(std::memory_order_acquire);
 		if (s1 & 1) [[unlikely]] {
+			s2 = s1 ^ 1U;
 			continue;
 		}
 		out.render_delta = instance->m_pub_render_delta.load(std::memory_order_relaxed);
@@ -127,34 +141,34 @@ auto Time::paused() noexcept -> bool {
 	return instance->m_paused.load(std::memory_order_relaxed);
 }
 
-auto Time::tps() noexcept -> double {
-	const double d = instance->m_pub_delta.load(std::memory_order_acquire);
+auto Time::tps() noexcept -> f64 {
+	const f64 d = instance->m_pub_delta.load(std::memory_order_acquire);
 	return d > 0.0 ? 1.0 / d : 0.0;
 }
 
-auto Time::fps() noexcept -> double {
-	const double d = instance->m_pub_render_delta.load(std::memory_order_acquire);
+auto Time::fps() noexcept -> f64 {
+	const f64 d = instance->m_pub_render_delta.load(std::memory_order_acquire);
 	return d > 0.0 ? 1.0 / d : 0.0;
 }
 
-auto Time::scale() noexcept -> double {
+auto Time::scale() noexcept -> f64 {
 	return instance->m_delta_scale.load(std::memory_order_relaxed);
 }
 
-void Time::scale(double value) {
+void Time::scale(f64 value) {
 	instance->m_delta_scale.store(value, std::memory_order_relaxed);
 }
 
-auto Time::uptime() noexcept -> double {
-	std::chrono::duration<double> t = clock_t::now() - instance->m_start_time;
+auto Time::uptime() noexcept -> f64 {
+	std::chrono::duration<f64> t = clock_t::now() - instance->m_start_time;
 	return t.count();
 }
 
-auto Time::system() noexcept -> double {
-	std::chrono::duration<double> t = std::chrono::system_clock::now().time_since_epoch();
+auto Time::system() noexcept -> f64 {
+	std::chrono::duration<f64> t = std::chrono::system_clock::now().time_since_epoch();
 	return t.count();
 }
 
-void Time::setMaxDelta(double delta) {
+void Time::setMaxDelta(f64 delta) {
 	instance->m_max_delta.store(delta, std::memory_order_relaxed);
 }

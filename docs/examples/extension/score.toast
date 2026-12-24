@@ -1,0 +1,11 @@
+name = "Score"
+author = "Toast Engine docs"
+id = "com.toast.docs.score"
+namespace = "score"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Yellow"
+icon = "trophy"
+description = "A score keeper: a service, two events, settings and a console command"

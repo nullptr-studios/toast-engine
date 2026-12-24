@@ -1,5 +1,14 @@
--- Test script to send a protobuf payload to the log_server
--- Usage: xmake lua tools/log_server/test.lua
+--[[
+ * @file test.lua
+ * @author Xein
+ * @date 08 Apr 2026
+ * @brief Sends one hand-encoded log record to a log server on 127.0.0.1:8080
+ *
+ * Run it with `xmake lua tools/log_server/test.lua` while the server is up. The
+ * bytes are a protobuf LogData (timestamp, severity INFO, file "src/main.rs", line 42,
+ * sink "stdout", message "starting toast engine...") written out by hand, so
+ * the test doesn't need protoc.
+]]
 
 import("core.base.socket")
 

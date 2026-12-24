@@ -1,9 +1,18 @@
+/**
+ * @file schema.cpp
+ * @ingroup api_assets
+ */
+
 #include "schema.hpp"
 
 namespace assets {
 
 Schema::Schema(std::string_view json_content) {
 	ZoneScoped;
+	// Order matters: definitions are parsed before the top-level properties so that the final pass
+	// can copy a definition's fields into every object field naming it. Definitions themselves are
+	// resolved too, so a definition may use another definition. There's no cycle check: a definition
+	// that contains itself recurses until the stack runs out.
 	try {
 		auto j = json_t::parse(json_content);
 
@@ -93,7 +102,6 @@ auto Schema::toastTypeOf(const std::string& x_type) -> DataType {
 	if (x_type == "object") {
 		return DataType::object_t;
 	}
-	// Anything else is a named struct type
 	return DataType::object_t;
 }
 
@@ -109,8 +117,8 @@ auto Schema::parseDefault(DataType t, bool is_array, const json_t& j_value) -> D
 	}
 	switch (t) {
 		case DataType::bool_t: return DataValue(j_value.is_boolean() ? j_value.get<bool>() : false);
-		case DataType::int_t: return DataValue(j_value.is_number_integer() ? j_value.get<int64_t>() : int64_t {0});
-		case DataType::float_t: return DataValue(j_value.is_number() ? j_value.get<double>() : 0.0);
+		case DataType::int_t: return DataValue(j_value.is_number_integer() ? j_value.get<i64>() : i64 {0});
+		case DataType::float_t: return DataValue(j_value.is_number() ? j_value.get<f64>() : 0.0);
 		case DataType::string_t: return DataValue(j_value.is_string() ? j_value.get<std::string>() : std::string {});
 		case DataType::node_t:
 		case DataType::asset_t: {
@@ -120,11 +128,11 @@ auto Schema::parseDefault(DataType t, bool is_array, const json_t& j_value) -> D
 					return {toast::UID(toast::UID::fromString(s)), t};
 				}
 			}
-			return DataValue(toast::UID(uint64_t {0}), t);
+			return DataValue(toast::UID(u64 {0}), t);
 		}
 		case DataType::vec2_t: {
 			if (j_value.is_array() && j_value.size() >= 2) {
-				return DataValue(glm::vec2 {static_cast<float>(j_value[0].get<double>()), static_cast<float>(j_value[1].get<double>())});
+				return DataValue(glm::vec2 {static_cast<f32>(j_value[0].get<f64>()), static_cast<f32>(j_value[1].get<f64>())});
 			}
 			return DataValue(glm::vec2 {0.f});
 		}
@@ -132,9 +140,9 @@ auto Schema::parseDefault(DataType t, bool is_array, const json_t& j_value) -> D
 			if (j_value.is_array() && j_value.size() >= 3) {
 				return {
 				  glm::vec3 {
-				             static_cast<float>(j_value[0].get<double>()),
-				             static_cast<float>(j_value[1].get<double>()),
-				             static_cast<float>(j_value[2].get<double>())
+				             static_cast<f32>(j_value[0].get<f64>()),
+				             static_cast<f32>(j_value[1].get<f64>()),
+				             static_cast<f32>(j_value[2].get<f64>())
 				  },
 				  DataType::vec3_t
 				};
@@ -145,9 +153,9 @@ auto Schema::parseDefault(DataType t, bool is_array, const json_t& j_value) -> D
 			if (j_value.is_array() && j_value.size() >= 3) {
 				return {
 				  glm::vec3 {
-				             static_cast<float>(j_value[0].get<double>()),
-				             static_cast<float>(j_value[1].get<double>()),
-				             static_cast<float>(j_value[2].get<double>())
+				             static_cast<f32>(j_value[0].get<f64>()),
+				             static_cast<f32>(j_value[1].get<f64>()),
+				             static_cast<f32>(j_value[2].get<f64>())
 				  },
 				  DataType::color3_t
 				};
@@ -158,10 +166,10 @@ auto Schema::parseDefault(DataType t, bool is_array, const json_t& j_value) -> D
 			if (j_value.is_array() && j_value.size() >= 4) {
 				return DataValue(
 				    glm::vec4 {
-				      static_cast<float>(j_value[0].get<double>()),
-				      static_cast<float>(j_value[1].get<double>()),
-				      static_cast<float>(j_value[2].get<double>()),
-				      static_cast<float>(j_value[3].get<double>())
+				      static_cast<f32>(j_value[0].get<f64>()),
+				      static_cast<f32>(j_value[1].get<f64>()),
+				      static_cast<f32>(j_value[2].get<f64>()),
+				      static_cast<f32>(j_value[3].get<f64>())
 				    }
 				);
 			}
@@ -175,6 +183,12 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 	SchemaField field;
 	field.name = name;
 
+	// The type comes from x-toast-type if present, else from the plain JSON Schema `type`. A `[]`
+	// suffix makes it an array of that type, and any name toastTypeOf() doesn't know is treated as a
+	// definition name (struct_type) that resolveStructRefs() fills in later. A plain `"type":
+	// "array"` leaves the element type null until the `items` block at the end of this function.
+	// The remaining keys (description, bounds, enum, x-toast-*) are independent and just copied over.
+
 	// determine type
 	std::string x_type;
 	bool x_type_found = false;
@@ -185,7 +199,6 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 	}
 
 	if (x_type_found) {
-		// Strip "[]" suffix
 		if (x_type.size() > 2 && x_type.ends_with("[]")) {
 			field.is_array = true;
 			x_type = x_type.substr(0, x_type.size() - 2);
@@ -193,13 +206,11 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 
 		field.type = toastTypeOf(x_type);
 
-		// If the x-toast-type is a named struct
 		if (field.type == DataType::object_t && x_type != "object") {
 			field.struct_type = x_type;
 		}
 
 	} else {
-		// Fallback: infer from schema type
 		if (properties.contains("type") && properties["type"].is_string()) {
 			const auto j_type = properties["type"].get<std::string>();
 			if (j_type == "boolean") {
@@ -218,24 +229,21 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 		}
 	}
 
-	// Description
 	if (properties.contains("description") && properties["description"].is_string()) {
 		field.description = properties["description"].get<std::string>();
 	}
 
-	// Numeric constraints
 	if (properties.contains("minimum") && properties["minimum"].is_number()) {
-		field.min = properties["minimum"].get<double>();
+		field.min = properties["minimum"].get<f64>();
 	} else if (properties.contains("exclusiveMinimum") && properties["exclusiveMinimum"].is_number()) {
-		field.min = properties["exclusiveMinimum"].get<double>();
+		field.min = properties["exclusiveMinimum"].get<f64>();
 	}
 	if (properties.contains("maximum") && properties["maximum"].is_number()) {
-		field.max = properties["maximum"].get<double>();
+		field.max = properties["maximum"].get<f64>();
 	} else if (properties.contains("exclusiveMaximum") && properties["exclusiveMaximum"].is_number()) {
-		field.max = properties["exclusiveMaximum"].get<double>();
+		field.max = properties["exclusiveMaximum"].get<f64>();
 	}
 
-	// Enum options
 	if (properties.contains("enum") && properties["enum"].is_array()) {
 		for (const auto& v : properties["enum"]) {
 			if (v.is_string()) {
@@ -244,7 +252,6 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 		}
 	}
 
-	// Reference subtype constraints
 	if (properties.contains("x-toast-asset-type") && properties["x-toast-asset-type"].is_string()) {
 		field.asset_type = properties["x-toast-asset-type"].get<std::string>();
 	}
@@ -252,7 +259,6 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 		field.node_type = properties["x-toast-node-type"].get<std::string>();
 	}
 
-	// Variant gating
 	if (properties.contains("x-toast-variants") && properties["x-toast-variants"].is_array()) {
 		for (const auto& v : properties["x-toast-variants"]) {
 			if (v.is_string()) {
@@ -261,7 +267,6 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 		}
 	}
 
-	// Type switch
 	if (properties.contains("x-toast-type-switch") && properties["x-toast-type-switch"].is_object()) {
 		const auto& sw = properties["x-toast-type-switch"];
 		if (sw.contains("field") && sw["field"].is_string() && sw.contains("cases") && sw["cases"].is_object()) {
@@ -286,19 +291,17 @@ auto Schema::parseOneField(const std::string& name, const json_t& properties) ->
 		}
 	}
 
-	// Default value
+	// The default is parsed against the type decided above. For plain JSON arrays whose element type
+	// only comes from `items` below, that type is still null here, so their default parses to nulls.
 	if (properties.contains("default") && !properties["default"].is_null()) {
 		field.default_value = parseDefault(field.type, field.is_array, properties["default"]);
 	}
 
-	// Inline object children
 	if (field.type == DataType::object_t && field.struct_type.empty() && properties.contains("properties") &&
 	    properties["properties"].is_object()) {
 		parseFields(properties["properties"], field.children);
 	}
 
-	// Array element type
-	// When is_array==true but no x-toast-type was set, try to infer from "items"
 	if (field.is_array && field.type == DataType::null && properties.contains("items") && properties["items"].is_object()) {
 		const auto& items = properties["items"];
 		if (items.contains("x-toast-type") && items["x-toast-type"].is_string()) {

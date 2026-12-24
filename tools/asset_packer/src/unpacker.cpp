@@ -1,30 +1,38 @@
 /**
  * @file unpacker.cpp
- * @author Xein
- * @date 7 Jul 2026
  *
- * Extracts a .pak archive back to the filesystem
+ * Handy for checking what the editor actually shipped. Paths come straight
+ * from the pack's table and aren't checked for `..`, so only unpack packs you
+ * trust.
  *
- * Usage: unpacker <pack> [output_dir]
- *   <pack>        Path to the .pak file
- *   [output_dir]  Output directory (default: ./<pack_stem>/)
+ * @ingroup api_tool_packer
+ * @see @ref tools_packer
  */
 
 #include "console.hpp"
-
-#include <toast_pack/pack.hpp>
 
 #include <filesystem>
 #include <format>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <toast_pack/pack.hpp>
 
 namespace fs = std::filesystem;
 
-namespace {
+namespace _detail {
 
-int run(int argc, char** argv) {
+/**
+ * @brief Extracts the pack named on the command line
+ *
+ * Without `[output_dir]` files go to `./<pack stem>/`. Existing files are
+ * overwritten.
+ *
+ * @param argc  Argument count from main()
+ * @param argv  `unpacker <pack> [output_dir]`
+ * @return 0 on success (also for an empty pack), 1 on a usage error; other errors throw
+ */
+static auto run(int argc, char** argv) -> int {
 	if (argc < 2 || argc > 3) {
 		std::cerr << "Extract a .pak archive to a directory\n\nUsage: unpacker <pack> [output_dir]\n"
 		          << "  <pack>        Path to the .pak file\n"
@@ -56,8 +64,11 @@ int run(int argc, char** argv) {
 
 	fs::create_directories(out_dir);
 
+	// One readEntry() per file, in table order. Entry paths are UTF-8, so they
+	// go through u8string to survive on Windows, where a narrow path would be
+	// read in the ANSI code page. Parent folders are created on demand.
 	console::Progress progress(entries.size());
-	std::size_t done = 0;
+	usize done = 0;
 	for (const auto& entry : entries) {
 		progress.update(done, entry.rel);
 
@@ -86,7 +97,15 @@ int run(int argc, char** argv) {
 
 }
 
-int main(int argc, char** argv) {
+using namespace ::_detail;
+
+/**
+ * @brief Entry point: runs run() and turns any exception into `Error: <message>` and exit code 1
+ * @param argc  Argument count
+ * @param argv  Arguments
+ * @return Process exit code
+ */
+auto main(int argc, char** argv) -> int {
 	console::initUtf8();
 	try {
 		return run(argc, argv);

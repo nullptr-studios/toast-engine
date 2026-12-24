@@ -1,19 +1,22 @@
+/**
+ * @file lua_state.cpp
+ * @ingroup api_scripting
+ */
+
 #include "lua_state.hpp"
 
 #include "asset_proxy.hpp"
+#include "lua_bindings.hpp"
 #include "lua_callback.hpp"
-#include "lua_event.hpp"
+#include "lua_event_proxy.hpp"
 #include "lua_signal.hpp"
 #include "lua_types.hpp"
 #include "lua_util.hpp"
 #include "node_proxy.hpp"
 #include "script_runtime.hpp"
 #include "signal_proxy.hpp"
-#include "toast/physics/layers.hpp"
-#include "toast/physics/raycast.hpp"
-#include "toast/physics/simulator.hpp"
-#include "ui_binds_proxy.hpp"
 
+#include <algorithm>
 #include <glm/common.hpp>
 #include <glm/geometric.hpp>
 #include <glm/vec2.hpp>
@@ -21,27 +24,45 @@
 #include <glm/vec4.hpp>
 #include <iterator>
 #include <lua.hpp>
-#include <luabridge3/LuaBridge/LuaBridge.h>
-#include <toast/assets/asset_registry.hpp>
+#include <optional>
+#include <toast/assets/asset_type.hpp>
 #include <toast/assets/data_schema_codegen.hpp>
-#include <toast/engine.hpp>
+#include <toast/debug/draw.hpp>
 #include <toast/events/defer.hpp>
-#include <toast/input/action.hpp>
-#include <toast/ui/ui_system.hpp>
-#include <toast/voxel/voxel_edit.hpp>
+#include <toast/scripting/luabridge.hpp>
+#include <toast/time.hpp>
 #include <tracy/TracyLua.hpp>
 
 namespace scripting {
 
-namespace {
+namespace _detail {
 
-/// Strip namespace prefix
-auto stripNamespace(std::string_view qualified) noexcept -> std::string_view {
-	const auto pos = qualified.rfind("::");
-	return pos != std::string_view::npos ? qualified.substr(pos + 2) : qualified;
+/**
+ * @brief Runs one of the list-returning built-ins (search, searchType, getChildren) on a node handle
+ *
+ * Handles share the dispatch that `self:` calls use, which reads the arguments straight off the stack and builds the
+ * result table itself, so `handle:getChildren(Node3D)` and `self:getChildren(Node3D)` behave the same.
+ *
+ * @param l    The calling state; the handle is argument 1
+ * @param name The built-in
+ * @return Values pushed
+ */
+static auto dispatchNodeBuiltin(lua_State* l, const char* name) -> int {
+	auto np = luabridge::Stack<NodeProxy>::get(l, 1);
+	if (!np) {
+		luaL_error(l, "%s: call it with ':' on a node", name);
+		return 0;
+	}
+	NodeProxy proxy = std::move(*np);
+	return nodeProxyDispatchMethod(proxy, name, l, 2, lua_gettop(l) - 1);
 }
 
-auto luaPrint(lua_State* state) -> int {
+/**
+ * @brief Lua `print`: joins the arguments with tabs (tostring on each) and logs at info, category "Lua"
+ * @param state Interpreter
+ * @return 0 results
+ */
+static auto luaPrint(lua_State* state) -> int {
 	int nargs = lua_gettop(state);
 	std::string output;
 
@@ -62,7 +83,13 @@ auto luaPrint(lua_State* state) -> int {
 	return 0;
 }
 
-auto luaWarn(lua_State* state) -> int {
+/**
+ * @brief Lua `warn`: like print but logs at warning level, replaces Lua's own `warn`, so `@on`/`@off` control messages
+ * don't apply
+ * @param state Interpreter
+ * @return 0 results
+ */
+static auto luaWarn(lua_State* state) -> int {
 	int nargs = lua_gettop(state);
 	std::string output;
 
@@ -83,95 +110,52 @@ auto luaWarn(lua_State* state) -> int {
 	return 0;
 }
 
-void luaToastTrace(const std::string& msg) {
+/**
+ * @brief `toast.trace(msg)`
+ * @param msg Message
+ */
+static void luaToastTrace(const std::string& msg) {
 	TOAST_TRACE("Lua", "{}", msg);
 }
 
-void luaToastInfo(const std::string& msg) {
+/**
+ * @brief `toast.info(msg)`
+ * @param msg Message
+ */
+static void luaToastInfo(const std::string& msg) {
 	TOAST_INFO("Lua", "{}", msg);
 }
 
-void luaToastWarn(const std::string& msg) {
+/**
+ * @brief `toast.warn(msg)`
+ * @param msg Message
+ */
+static void luaToastWarn(const std::string& msg) {
 	TOAST_WARN("Lua", "{}", msg);
 }
 
-void luaToastError(const std::string& msg) {
+/**
+ * @brief `toast.error(msg)`: logs only, doesn't raise; use Lua's `error()` to abort the call
+ * @param msg Message
+ */
+static void luaToastError(const std::string& msg) {
 	TOAST_ERROR("Lua", "{}", msg);
 }
 
-// Identity of the calling thread and the interpreters it owns right now, one entry per live Lock
-std::atomic<uint64_t> g_next_thread_token {1};                                                               // NOLINT
-thread_local const uint64_t t_thread_token = g_next_thread_token.fetch_add(1, std::memory_order_relaxed);    // NOLINT
-thread_local std::vector<size_t>& t_owned_states = *new std::vector<size_t>();                               // NOLINT
-thread_local int t_non_blocking_depth = 0;                                                                   // NOLINT
+/// Source of per-thread tokens; starts at 1 so 0 can mean "no owner"
+static std::atomic<u64> g_next_thread_token {1};    // NOLINT
+/// This thread's token, stored in Entry::owner while it holds an interpreter
+static thread_local const u64 t_thread_token = g_next_thread_token.fetch_add(1, std::memory_order_relaxed);    // NOLINT
+/// Interpreters this thread holds, in lock order, one entry per nested lock; leaked so it survives thread exit order
+static thread_local std::vector<usize>& t_owned_states = *new std::vector<usize>();    // NOLINT
+/// NonBlockingScope nesting depth on this thread
+static thread_local int t_non_blocking_depth = 0;    // NOLINT
 
-auto inputActionValue(const input::Action& action, lua_State* state) -> luabridge::LuaRef {
-	const input::Value& value = action.value();
-	switch (action.valueType()) {
-		case input::ValueType::axis_0d: return {state, value.as<bool>()};
-		case input::ValueType::axis_1d: return {state, static_cast<lua_Number>(value.as<float>())};
-		case input::ValueType::axis_2d: return {state, value.as<glm::vec2>()};
-	}
-	return {state};
 }
 
-auto inputActionBinds(const input::Action& action, lua_State* state) -> luabridge::LuaRef {
-	const auto& binds = action.binds();
-	lua_createtable(state, static_cast<int>(binds.size()), 0);
-	for (size_t i = 0; i < binds.size(); ++i) {
-		lua_pushinteger(state, static_cast<lua_Integer>(i + 1));
-		if (auto result = luabridge::Stack<input::Bind>::push(state, binds[i]); !result) {
-			lua_pushnil(state);
-		}
-		lua_settable(state, -3);
-	}
-	return luabridge::LuaRef::fromStack(state);
-}
+using namespace _detail;
 
-auto luaHardness(std::string_view name) -> std::optional<physics::Hardness> {
-	if (name.empty()) {
-		return physics::k_hardest;
-	}
-	const std::optional<physics::Hardness> hardness = physics::hardnessFromName(name);
-	if (not hardness.has_value()) {
-		TOAST_WARN("Lua", "Unknown hardness '{}', use soft, medium or hard", name);
-	}
-	return hardness;
-}
-
-void luaDamageArea(
-    const glm::vec3& point, float radius, float energy_density, const glm::vec3& direction, std::string_view hardness
-) {
-	physics::Simulator* simulator = physics::Simulator::current();
-	const std::optional<physics::Hardness> max_hardness = luaHardness(hardness);
-	if (simulator == nullptr || not max_hardness.has_value()) {
-		return;
-	}
-	const float length = glm::length(direction);
-	simulator->damageArea(
-	    physics::AreaDamage {
-	      .point = point,
-	      .fracture_radius = radius,
-	      .energy_density = energy_density,
-	      .direction = length > 1.0e-6f ? direction / length : glm::vec3 {0.0f},
-	      .max_hardness = *max_hardness,
-	    }
-	);
-}
-
-auto luaExplode(const glm::vec3& point, float force, float falloff, std::string_view hardness) -> int {
-	physics::Simulator* simulator = physics::Simulator::current();
-	const std::optional<physics::Hardness> max_hardness = luaHardness(hardness);
-	if (simulator == nullptr || not max_hardness.has_value()) {
-		return 0;
-	}
-	return static_cast<int>(simulator->explode(
-	    physics::ExplosionDamage {.point = point, .force = force, .falloff = falloff, .max_hardness = *max_hardness}
-	));
-}
-}
-
-LuaState::Lock::Lock(Entry* entry, lua_State* state, size_t index) noexcept : m_entry(entry), m_state(state), m_index(index) { }
+LuaState::Lock::Lock(Entry* entry, lua_State* state, usize index) noexcept : m_entry(entry), m_state(state), m_index(index) { }
 
 LuaState::Lock::Lock(Lock&& other) noexcept : m_entry(other.m_entry), m_state(other.m_state), m_index(other.m_index) {
 	other.m_entry = nullptr;
@@ -224,7 +208,7 @@ auto LuaState::get() noexcept -> LuaState& {
 	return *LuaState::instance;
 }
 
-auto LuaState::acquire(size_t index, bool wait) noexcept -> Lock {
+auto LuaState::acquire(usize index, bool wait) noexcept -> Lock {
 	Entry& entry = m_entries[index];
 	if (!entry.mutex.try_lock()) {
 		if (!wait) {
@@ -246,9 +230,8 @@ auto LuaState::acquire(size_t index, bool wait) noexcept -> Lock {
 	return {&entry, entry.state, index};
 }
 
-void LuaState::release(Entry& entry, size_t index) noexcept {
+void LuaState::release(Entry& entry, usize index) noexcept {
 	if (entry.depth == 1) {
-		// Still the owner here, so whatever the destroyers touch is owned
 		drainPending(entry);
 	}
 	for (auto it = t_owned_states.rbegin(); it != t_owned_states.rend(); ++it) {
@@ -279,11 +262,11 @@ void LuaState::drainPending(Entry& entry) noexcept {
 	}
 }
 
-auto LuaState::lock(size_t index) noexcept -> Lock {
+auto LuaState::lock(usize index) noexcept -> Lock {
 	if (index >= m_entries.size()) {
 		return {};
 	}
-	// Waiting is only safe for a thread that owns nothing, and recursion on an owned interpreter never waits
+	// waiting is only safe when the thread owns nothing
 	if ((t_owned_states.empty() && t_non_blocking_depth == 0) || ownedByCurrentThread(index)) {
 		return acquire(index, true);
 	}
@@ -294,26 +277,26 @@ auto LuaState::lock(size_t index) noexcept -> Lock {
 	return result;
 }
 
-auto LuaState::tryLock(size_t index) noexcept -> Lock {
+auto LuaState::tryLock(usize index) noexcept -> Lock {
 	if (index >= m_entries.size()) {
 		return {};
 	}
 	return acquire(index, false);
 }
 
-auto LuaState::indexOf(lua_State* state) noexcept -> std::optional<size_t> {
+auto LuaState::indexOf(lua_State* state) noexcept -> std::optional<usize> {
 	if (state == nullptr || !LuaState::exists()) {
 		return std::nullopt;
 	}
-	// The pool tags the main thread of every interpreter and new coroutines inherit the tag
+	// NOLINTNEXTLINE(bugprone-casting-through-void, cppcoreguidelines-pro-type-cstyle-cast): lua_getextraspace is a macro
 	const auto tag = *static_cast<const uintptr_t*>(lua_getextraspace(state));
 	if (tag == 0 || tag > instance->m_entries.size()) {
 		return std::nullopt;
 	}
-	return static_cast<size_t>(tag - 1);
+	return static_cast<usize>(tag - 1);
 }
 
-auto LuaState::ownedByCurrentThread(size_t index) noexcept -> bool {
+auto LuaState::ownedByCurrentThread(usize index) noexcept -> bool {
 	return std::ranges::find(t_owned_states, index) != t_owned_states.end();
 }
 
@@ -326,22 +309,21 @@ auto LuaState::ownsAnyState() noexcept -> bool {
 	return !t_owned_states.empty();
 }
 
-auto LuaState::lastOwnedIndex() noexcept -> std::optional<size_t> {
+auto LuaState::lastOwnedIndex() noexcept -> std::optional<usize> {
 	if (t_owned_states.empty()) {
 		return std::nullopt;
 	}
 	return t_owned_states.back();
 }
 
-auto LuaState::mainState(size_t index) const noexcept -> lua_State* {
+auto LuaState::mainState(usize index) const noexcept -> lua_State* {
 	return index < m_entries.size() ? m_entries[index].state : nullptr;
 }
 
-void LuaState::retire(size_t index, std::move_only_function<void()> destroyer) noexcept {
+void LuaState::retire(usize index, std::move_only_function<void()> destroyer) noexcept {
 	if (!destroyer || index >= m_entries.size()) {
 		return;
 	}
-	// Free, or already owned by this thread; either way it can run right here
 	if (Lock guard = acquire(index, false)) {
 		destroyer();
 		return;
@@ -352,24 +334,30 @@ void LuaState::retire(size_t index, std::move_only_function<void()> destroyer) n
 	entry.pending_count.fetch_add(1, std::memory_order_release);
 }
 
-void LuaState::retireOrLeak(size_t index, std::move_only_function<void()> destroyer) noexcept {
+void LuaState::retireOrLeak(usize index, std::move_only_function<void()> destroyer) noexcept {
 	if (LuaState::exists()) {
 		LuaState::get().retire(index, std::move(destroyer));
 		return;
 	}
-	// The interpreters are gone and whatever the destroyer holds points into them, so it must never run
+	// interpreters are gone so the destroyer must never run
 	new std::move_only_function<void()>(std::move(destroyer));    // NOLINT(cppcoreguidelines-owning-memory)
 }
 
-auto LuaState::assign(uint64_t group, std::optional<size_t> forced) -> size_t {
+auto LuaState::assign(u64 group, std::optional<usize> forced) -> usize {
 	std::scoped_lock lock(m_placement_mutex);
 
-	// Equally loaded interpreters take turns, because the search starts at a different one every time
+	// least_loaded(has_room) scans every interpreter starting at a rotating offset (m_next_tie), so equal
+	// loads don't all land on interpreter 0. It prefers interpreters where has_room() is true; if the group
+	// has filled every interpreter to k_group_chunk it falls back to plain least-loaded.
+	//
+	// For a group, members stick to placement->index until that interpreter holds k_group_chunk of them.
+	// Keeping a prefab's scripts together means their calls to each other run directly instead of queuing;
+	// the chunk limit stops one huge prefab from serializing on a single interpreter.
 	auto least_loaded = [this](auto&& has_room) {
 		auto search = [this](auto&& usable) {
-			std::optional<size_t> best;
-			for (size_t step = 0; step < m_pool_size; ++step) {
-				const size_t candidate = (m_next_tie + step) % m_pool_size;
+			std::optional<usize> best;
+			for (usize step = 0; step < m_pool_size; ++step) {
+				const usize candidate = (m_next_tie + step) % m_pool_size;
 				if (usable(candidate) && (!best.has_value() || m_loads[candidate] < m_loads[*best])) {
 					best = candidate;
 				}
@@ -380,7 +368,7 @@ auto LuaState::assign(uint64_t group, std::optional<size_t> forced) -> size_t {
 		if (const auto with_room = search(has_room)) {
 			return *with_room;
 		}
-		return *search([](size_t) { return true; });
+		return *search([](usize) { return true; });
 	};
 
 	GroupPlacement* placement = group != 0 ? &m_groups[group] : nullptr;
@@ -388,14 +376,14 @@ auto LuaState::assign(uint64_t group, std::optional<size_t> forced) -> size_t {
 		placement->per_index.assign(m_pool_size, 0);
 	}
 
-	size_t index = 0;
+	usize index = 0;
 	if (forced.has_value() && *forced < m_pool_size) {
 		index = *forced;
 	} else if (placement == nullptr) {
-		index = least_loaded([](size_t) { return true; });
+		index = least_loaded([](usize) { return true; });
 	} else {
 		if (placement->members == 0 || placement->per_index[placement->index] >= k_group_chunk) {
-			placement->index = least_loaded([placement](size_t candidate) { return placement->per_index[candidate] < k_group_chunk; });
+			placement->index = least_loaded([placement](usize candidate) { return placement->per_index[candidate] < k_group_chunk; });
 		}
 		index = placement->index;
 	}
@@ -407,12 +395,12 @@ auto LuaState::assign(uint64_t group, std::optional<size_t> forced) -> size_t {
 	return index;
 }
 
-auto LuaState::loads() const -> std::vector<uint32_t> {
+auto LuaState::loads() const -> std::vector<u32> {
 	std::scoped_lock lock(m_placement_mutex);
 	return m_loads;
 }
 
-void LuaState::unassign(uint64_t group, size_t index) noexcept {
+void LuaState::unassign(u64 group, usize index) noexcept {
 	std::scoped_lock lock(m_placement_mutex);
 	if (index < m_loads.size() && m_loads[index] > 0) {
 		--m_loads[index];
@@ -424,7 +412,6 @@ void LuaState::unassign(uint64_t group, size_t index) noexcept {
 	if (found == m_groups.end()) {
 		return;
 	}
-	// A runtime that is rebuilt (a script reload) gives its place back, so its replacement lands next to the others
 	if (index < found->second.per_index.size() && found->second.per_index[index] > 0) {
 		--found->second.per_index[index];
 	}
@@ -433,8 +420,8 @@ void LuaState::unassign(uint64_t group, size_t index) noexcept {
 	}
 }
 
-auto LuaState::newGroup() noexcept -> uint64_t {
-	static std::atomic<uint64_t> s_next_group {1};    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+auto LuaState::newGroup() noexcept -> u64 {
+	static std::atomic<u64> s_next_group {1};    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 	return s_next_group.fetch_add(1, std::memory_order_relaxed);
 }
 
@@ -442,7 +429,7 @@ auto LuaState::runString(std::string_view lua_code) noexcept -> bool {
 	return runStringOn(0, lua_code, nullptr);
 }
 
-auto LuaState::runStringOn(size_t index, std::string_view lua_code, std::string* error) noexcept -> bool {
+auto LuaState::runStringOn(usize index, std::string_view lua_code, std::string* error) noexcept -> bool {
 	ZoneScoped;
 	Lock guard = lock(index);
 	if (!guard) {
@@ -482,11 +469,11 @@ LuaState::LuaState() : m_pool_size(1 + toast::ThreadPool::workerCount()), m_entr
 	ZoneScoped;
 	LuaState::instance = this;
 
-	for (size_t i = 0; i < m_pool_size; ++i) {
+	for (usize i = 0; i < m_pool_size; ++i) {
 		Entry& entry = m_entries[i];
 		entry.state = luaL_newstate();
 		TOAST_ASSERT(entry.state != nullptr, "Lua", "Failed to create Lua state");
-		// Every coroutine created later inherits this tag, which is how a thread is traced back to its interpreter
+		// NOLINTNEXTLINE(bugprone-casting-through-void, cppcoreguidelines-pro-type-cstyle-cast): lua_getextraspace is a macro
 		*static_cast<uintptr_t*>(lua_getextraspace(entry.state)) = static_cast<uintptr_t>(i + 1);
 		luaL_openlibs(entry.state);
 
@@ -504,7 +491,7 @@ LuaState::LuaState() : m_pool_size(1 + toast::ThreadPool::workerCount()), m_entr
 
 		luabridge::getGlobalNamespace(entry.state).addFunction("print", luaPrint).addFunction("warn", luaWarn);
 
-		// Tracy's lua-side profiling API (tracy.ZoneBegin/ZoneBeginN/ZoneEnd/Message);
+		// tracy lua profiling api
 		// registers no-op stubs when TRACY_ENABLE is off
 		tracy::LuaRegister(entry.state);
 
@@ -516,8 +503,8 @@ LuaState::LuaState() : m_pool_size(1 + toast::ThreadPool::workerCount()), m_entr
 
 LuaState::~LuaState() noexcept {
 	clearAllLuaEventSubscriptions();
-	for (size_t i = 0; i < m_entries.size(); ++i) {
-		// Destroyers queued by threads that never got the interpreter have to run while it still exists
+	for (usize i = 0; i < m_entries.size(); ++i) {
+		// pending destroyers must run before lua_close
 		{ Lock guard = acquire(i, true); }
 		lua_close(m_entries[i].state);
 	}
@@ -529,6 +516,10 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	ZoneScoped;
 	using namespace luabridge;
 
+	// Everything here is mirrored by the hand-written stubs in engine/assets/lua (toast, math, node,
+	// signal, ...). Keep them in sync: the stubs are what the editor's language server sees. Order of the
+	// sections doesn't matter except that bindings::apply() (Node/Asset helpers that need these classes)
+	// and the type markers come last.
 	getGlobalNamespace(state)
 	    .addFunction(
 	        "defer",
@@ -588,33 +579,31 @@ void LuaState::registerApi(lua_State* state) noexcept {
 
 	    // vec2
 	    .beginClass<glm::vec2>("vec2")
-	    .addConstructor<void (*)(float, float)>()
+	    .addConstructor<void (*)(f32, f32)>()
 	    .addProperty("x", &glm::vec2::x)
 	    .addProperty("y", &glm::vec2::y)
-	    // Arithmetic metamethods
 	    .addFunction("__add", [](const glm::vec2& a, const glm::vec2& b) { return a + b; })
 	    .addFunction("__sub", [](const glm::vec2& a, const glm::vec2& b) { return a - b; })
 	    .addFunction(
 	        "__mul",
-	        overload<const glm::vec2&, float>(+[](const glm::vec2& v, float s) { return v * s; }),
+	        overload<const glm::vec2&, f32>(+[](const glm::vec2& v, f32 s) { return v * s; }),
 	        overload<const glm::vec2&, const glm::vec2&>(+[](const glm::vec2& a, const glm::vec2& b) { return a * b; })
 	    )
 	    .addFunction(
 	        "__div",
-	        overload<const glm::vec2&, float>(+[](const glm::vec2& v, float s) { return v / s; }),
+	        overload<const glm::vec2&, f32>(+[](const glm::vec2& v, f32 s) { return v / s; }),
 	        overload<const glm::vec2&, const glm::vec2&>(+[](const glm::vec2& a, const glm::vec2& b) { return a / b; })
 	    )
 	    .addFunction("__unm", [](const glm::vec2& v, const glm::vec2&) { return -v; })
 	    .addFunction("__eq", [](const glm::vec2& a, const glm::vec2& b) { return a == b; })
 	    .addFunction("__len", [](const glm::vec2& v) { return glm::length(v); })
 	    .addFunction("__tostring", [](const glm::vec2& v) -> std::string { return std::format("vec2({}, {})", v.x, v.y); })
-	    // Methods
 	    .addFunction("length", [](const glm::vec2& v) { return glm::length(v); })
 	    .addFunction("length2", [](const glm::vec2& v) { return glm::dot(v, v); })
 	    .addFunction("normalize", [](const glm::vec2& v) { return glm::normalize(v); })
 	    .addFunction("dot", [](const glm::vec2& a, const glm::vec2& b) { return glm::dot(a, b); })
 	    .addFunction("distance", [](const glm::vec2& a, const glm::vec2& b) { return glm::distance(a, b); })
-	    .addFunction("lerp", [](const glm::vec2& a, const glm::vec2& b, float t) { return glm::mix(a, b, t); })
+	    .addFunction("lerp", [](const glm::vec2& a, const glm::vec2& b, f32 t) { return glm::mix(a, b, t); })
 	    .addFunction("reflect", [](const glm::vec2& v, const glm::vec2& n) { return glm::reflect(v, n); })
 	    .addFunction(
 	        "project", [](const glm::vec2& v, const glm::vec2& onto) { return (glm::dot(v, onto) / glm::dot(onto, onto)) * onto; }
@@ -622,14 +611,14 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    .addFunction(
 	        "angle",
 	        [](const glm::vec2& a, const glm::vec2& b) {
-		        float d = glm::dot(glm::normalize(a), glm::normalize(b));
+		        f32 d = glm::dot(glm::normalize(a), glm::normalize(b));
 		        return std::acos(std::clamp(d, -1.0f, 1.0f));
 	        }
 	    )
 	    .addFunction("abs", [](const glm::vec2& v) { return glm::abs(v); })
 	    .addFunction(
 	        "clamp",
-	        overload<const glm::vec2&, float, float>(+[](const glm::vec2& v, float lo, float hi) { return glm::clamp(v, lo, hi); }),
+	        overload<const glm::vec2&, f32, f32>(+[](const glm::vec2& v, f32 lo, f32 hi) { return glm::clamp(v, lo, hi); }),
 	        overload<const glm::vec2&, const glm::vec2&, const glm::vec2&>(
 	            +[](const glm::vec2& v, const glm::vec2& lo, const glm::vec2& hi) { return glm::clamp(v, lo, hi); }
 	        )
@@ -640,38 +629,36 @@ void LuaState::registerApi(lua_State* state) noexcept {
 
 	    // vec3
 	    .beginClass<glm::vec3>("vec3")
-	    .addConstructor<void (*)(float, float, float)>()
+	    .addConstructor<void (*)(f32, f32, f32)>()
 	    .addProperty("x", &glm::vec3::x)
 	    .addProperty("y", &glm::vec3::y)
 	    .addProperty("z", &glm::vec3::z)
 	    .addProperty("r", &glm::vec3::x)
 	    .addProperty("g", &glm::vec3::y)
 	    .addProperty("b", &glm::vec3::z)
-	    // Arithmetic metamethods
 	    .addFunction("__add", [](const glm::vec3& a, const glm::vec3& b) { return a + b; })
 	    .addFunction("__sub", [](const glm::vec3& a, const glm::vec3& b) { return a - b; })
 	    .addFunction(
 	        "__mul",
-	        overload<const glm::vec3&, float>(+[](const glm::vec3& v, float s) { return v * s; }),
+	        overload<const glm::vec3&, f32>(+[](const glm::vec3& v, f32 s) { return v * s; }),
 	        overload<const glm::vec3&, const glm::vec3&>(+[](const glm::vec3& a, const glm::vec3& b) { return a * b; })
 	    )
 	    .addFunction(
 	        "__div",
-	        overload<const glm::vec3&, float>(+[](const glm::vec3& v, float s) { return v / s; }),
+	        overload<const glm::vec3&, f32>(+[](const glm::vec3& v, f32 s) { return v / s; }),
 	        overload<const glm::vec3&, const glm::vec3&>(+[](const glm::vec3& a, const glm::vec3& b) { return a / b; })
 	    )
 	    .addFunction("__unm", [](const glm::vec3& v, const glm::vec3&) { return -v; })
 	    .addFunction("__eq", [](const glm::vec3& a, const glm::vec3& b) { return a == b; })
 	    .addFunction("__len", [](const glm::vec3& v) { return glm::length(v); })
 	    .addFunction("__tostring", [](const glm::vec3& v) -> std::string { return std::format("vec3({}, {}, {})", v.x, v.y, v.z); })
-	    // Methods
 	    .addFunction("length", [](const glm::vec3& v) { return glm::length(v); })
 	    .addFunction("length2", [](const glm::vec3& v) { return glm::dot(v, v); })
 	    .addFunction("normalize", [](const glm::vec3& v) { return glm::normalize(v); })
 	    .addFunction("dot", [](const glm::vec3& a, const glm::vec3& b) { return glm::dot(a, b); })
 	    .addFunction("cross", [](const glm::vec3& a, const glm::vec3& b) { return glm::cross(a, b); })
 	    .addFunction("distance", [](const glm::vec3& a, const glm::vec3& b) { return glm::distance(a, b); })
-	    .addFunction("lerp", [](const glm::vec3& a, const glm::vec3& b, float t) { return glm::mix(a, b, t); })
+	    .addFunction("lerp", [](const glm::vec3& a, const glm::vec3& b, f32 t) { return glm::mix(a, b, t); })
 	    .addFunction("reflect", [](const glm::vec3& v, const glm::vec3& n) { return glm::reflect(v, n); })
 	    .addFunction(
 	        "project", [](const glm::vec3& v, const glm::vec3& onto) { return (glm::dot(v, onto) / glm::dot(onto, onto)) * onto; }
@@ -679,14 +666,14 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    .addFunction(
 	        "angle",
 	        [](const glm::vec3& a, const glm::vec3& b) {
-		        float d = glm::dot(glm::normalize(a), glm::normalize(b));
+		        f32 d = glm::dot(glm::normalize(a), glm::normalize(b));
 		        return std::acos(std::clamp(d, -1.0f, 1.0f));
 	        }
 	    )
 	    .addFunction("abs", [](const glm::vec3& v) { return glm::abs(v); })
 	    .addFunction(
 	        "clamp",
-	        overload<const glm::vec3&, float, float>(+[](const glm::vec3& v, float lo, float hi) { return glm::clamp(v, lo, hi); }),
+	        overload<const glm::vec3&, f32, f32>(+[](const glm::vec3& v, f32 lo, f32 hi) { return glm::clamp(v, lo, hi); }),
 	        overload<const glm::vec3&, const glm::vec3&, const glm::vec3&>(
 	            +[](const glm::vec3& v, const glm::vec3& lo, const glm::vec3& hi) { return glm::clamp(v, lo, hi); }
 	        )
@@ -706,14 +693,14 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    .addFunction("__sub", [](const Vec3FieldProxy& a, const glm::vec3& b) -> glm::vec3 { return glm::vec3(a) - b; })
 	    .addFunction(
 	        "__mul",
-	        overload<const Vec3FieldProxy&, float>(+[](const Vec3FieldProxy& v, float s) -> glm::vec3 { return glm::vec3(v) * s; }),
+	        overload<const Vec3FieldProxy&, f32>(+[](const Vec3FieldProxy& v, f32 s) -> glm::vec3 { return glm::vec3(v) * s; }),
 	        overload<const Vec3FieldProxy&, const glm::vec3&>(+[](const Vec3FieldProxy& a, const glm::vec3& b) -> glm::vec3 {
 		        return glm::vec3(a) * b;
 	        })
 	    )
 	    .addFunction(
 	        "__div",
-	        overload<const Vec3FieldProxy&, float>(+[](const Vec3FieldProxy& v, float s) -> glm::vec3 { return glm::vec3(v) / s; }),
+	        overload<const Vec3FieldProxy&, f32>(+[](const Vec3FieldProxy& v, f32 s) -> glm::vec3 { return glm::vec3(v) / s; }),
 	        overload<const Vec3FieldProxy&, const glm::vec3&>(+[](const Vec3FieldProxy& a, const glm::vec3& b) -> glm::vec3 {
 		        return glm::vec3(a) / b;
 	        })
@@ -728,7 +715,7 @@ void LuaState::registerApi(lua_State* state) noexcept {
 
 	    // vec4
 	    .beginClass<glm::vec4>("vec4")
-	    .addConstructor<void (*)(float, float, float, float)>()
+	    .addConstructor<void (*)(f32, f32, f32, f32)>()
 	    .addProperty("x", &glm::vec4::x)
 	    .addProperty("y", &glm::vec4::y)
 	    .addProperty("z", &glm::vec4::z)
@@ -737,17 +724,16 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    .addProperty("g", &glm::vec4::y)
 	    .addProperty("b", &glm::vec4::z)
 	    .addProperty("a", &glm::vec4::w)
-	    // Arithmetic metamethods
 	    .addFunction("__add", [](const glm::vec4& a, const glm::vec4& b) { return a + b; })
 	    .addFunction("__sub", [](const glm::vec4& a, const glm::vec4& b) { return a - b; })
 	    .addFunction(
 	        "__mul",
-	        overload<const glm::vec4&, float>(+[](const glm::vec4& v, float s) { return v * s; }),
+	        overload<const glm::vec4&, f32>(+[](const glm::vec4& v, f32 s) { return v * s; }),
 	        overload<const glm::vec4&, const glm::vec4&>(+[](const glm::vec4& a, const glm::vec4& b) { return a * b; })
 	    )
 	    .addFunction(
 	        "__div",
-	        overload<const glm::vec4&, float>(+[](const glm::vec4& v, float s) { return v / s; }),
+	        overload<const glm::vec4&, f32>(+[](const glm::vec4& v, f32 s) { return v / s; }),
 	        overload<const glm::vec4&, const glm::vec4&>(+[](const glm::vec4& a, const glm::vec4& b) { return a / b; })
 	    )
 	    .addFunction("__unm", [](const glm::vec4& v, const glm::vec4&) { return -v; })
@@ -756,17 +742,16 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    .addFunction(
 	        "__tostring", [](const glm::vec4& v) -> std::string { return std::format("vec4({}, {}, {}, {})", v.x, v.y, v.z, v.w); }
 	    )
-	    // Methods
 	    .addFunction("length", [](const glm::vec4& v) { return glm::length(v); })
 	    .addFunction("length2", [](const glm::vec4& v) { return glm::dot(v, v); })
 	    .addFunction("normalize", [](const glm::vec4& v) { return glm::normalize(v); })
 	    .addFunction("dot", [](const glm::vec4& a, const glm::vec4& b) { return glm::dot(a, b); })
 	    .addFunction("distance", [](const glm::vec4& a, const glm::vec4& b) { return glm::distance(a, b); })
-	    .addFunction("lerp", [](const glm::vec4& a, const glm::vec4& b, float t) { return glm::mix(a, b, t); })
+	    .addFunction("lerp", [](const glm::vec4& a, const glm::vec4& b, f32 t) { return glm::mix(a, b, t); })
 	    .addFunction("abs", [](const glm::vec4& v) { return glm::abs(v); })
 	    .addFunction(
 	        "clamp",
-	        overload<const glm::vec4&, float, float>(+[](const glm::vec4& v, float lo, float hi) { return glm::clamp(v, lo, hi); }),
+	        overload<const glm::vec4&, f32, f32>(+[](const glm::vec4& v, f32 lo, f32 hi) { return glm::clamp(v, lo, hi); }),
 	        overload<const glm::vec4&, const glm::vec4&, const glm::vec4&>(
 	            +[](const glm::vec4& v, const glm::vec4& lo, const glm::vec4& hi) { return glm::clamp(v, lo, hi); }
 	        )
@@ -782,7 +767,7 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    .addProperty("z", &glm::quat::z)
 	    .addProperty("w", &glm::quat::w)
 	    .addStaticFunction(
-	        "new", +[](float x, float y, float z, float w) { return glm::quat(w, x, y, z); }
+	        "new", +[](f32 x, f32 y, f32 z, f32 w) { return glm::quat(w, x, y, z); }
 	    )
 	    .addStaticFunction(
 	        "identity", +[]() { return glm::quat(1.0f, 0.0f, 0.0f, 0.0f); }
@@ -792,12 +777,12 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    )
 	    .addStaticFunction(
 	        "angleAxis",
-	        +[](float degrees, const glm::vec3& axis) { return glm::angleAxis(glm::radians(degrees), glm::normalize(axis)); }
+	        +[](f32 degrees, const glm::vec3& axis) { return glm::angleAxis(glm::radians(degrees), glm::normalize(axis)); }
 	    )
 	    .addFunction("toEuler", [](const glm::quat& q) { return glm::degrees(glm::eulerAngles(q)); })
 	    .addFunction("normalize", [](const glm::quat& q) { return glm::normalize(q); })
 	    .addFunction("inverse", [](const glm::quat& q) { return glm::inverse(q); })
-	    .addFunction("slerp", [](const glm::quat& a, const glm::quat& b, float t) { return glm::slerp(a, b, t); })
+	    .addFunction("slerp", [](const glm::quat& a, const glm::quat& b, f32 t) { return glm::slerp(a, b, t); })
 	    .addFunction(
 	        "__mul",
 	        overload<const glm::quat&, const glm::quat&>(+[](const glm::quat& a, const glm::quat& b) { return a * b; }),
@@ -811,152 +796,37 @@ void LuaState::registerApi(lua_State* state) noexcept {
 
 	    // colors
 	    .beginClass<Color3>("color3")
-	    .addConstructor<void (*)(float, float, float)>()
+	    .addConstructor<void (*)(f32, f32, f32)>()
 	    .addProperty(
-	        "r", +[](const Color3* c) { return c->rgb.r; }, +[](Color3* c, float v) { c->rgb.r = v; }
+	        "r", +[](const Color3* c) { return c->rgb.r; }, +[](Color3* c, f32 v) { c->rgb.r = v; }
 	    )
 	    .addProperty(
-	        "g", +[](const Color3* c) { return c->rgb.g; }, +[](Color3* c, float v) { c->rgb.g = v; }
+	        "g", +[](const Color3* c) { return c->rgb.g; }, +[](Color3* c, f32 v) { c->rgb.g = v; }
 	    )
 	    .addProperty(
-	        "b", +[](const Color3* c) { return c->rgb.b; }, +[](Color3* c, float v) { c->rgb.b = v; }
+	        "b", +[](const Color3* c) { return c->rgb.b; }, +[](Color3* c, f32 v) { c->rgb.b = v; }
 	    )
 	    .addFunction("vec3", [](const Color3& c) { return c.rgb; })
 	    .addFunction("__tostring", &Color3::toString)
 	    .endClass()
 
 	    .beginClass<Color4>("color4")
-	    .addConstructor<void (*)(float, float, float, float)>()
+	    .addConstructor<void (*)(f32, f32, f32, f32)>()
 	    .addProperty(
-	        "r", +[](const Color4* c) { return c->rgba.r; }, +[](Color4* c, float v) { c->rgba.r = v; }
+	        "r", +[](const Color4* c) { return c->rgba.r; }, +[](Color4* c, f32 v) { c->rgba.r = v; }
 	    )
 	    .addProperty(
-	        "g", +[](const Color4* c) { return c->rgba.g; }, +[](Color4* c, float v) { c->rgba.g = v; }
+	        "g", +[](const Color4* c) { return c->rgba.g; }, +[](Color4* c, f32 v) { c->rgba.g = v; }
 	    )
 	    .addProperty(
-	        "b", +[](const Color4* c) { return c->rgba.b; }, +[](Color4* c, float v) { c->rgba.b = v; }
+	        "b", +[](const Color4* c) { return c->rgba.b; }, +[](Color4* c, f32 v) { c->rgba.b = v; }
 	    )
 	    .addProperty(
-	        "a", +[](const Color4* c) { return c->rgba.a; }, +[](Color4* c, float v) { c->rgba.a = v; }
+	        "a", +[](const Color4* c) { return c->rgba.a; }, +[](Color4* c, f32 v) { c->rgba.a = v; }
 	    )
 	    .addFunction("vec4", [](const Color4& c) { return c.rgba; })
 	    .addFunction("__tostring", &Color4::toString)
 	    .endClass()
-
-	    .beginClass<input::KeyCode>("InputKeyCode")
-	    .addProperty(
-	        "device", +[](const input::KeyCode* key) { return static_cast<lua_Integer>(key->device); }
-	    )
-	    .addProperty(
-	        "kind", +[](const input::KeyCode* key) { return static_cast<lua_Integer>(key->kind); }
-	    )
-	    .addProperty(
-	        "code", +[](const input::KeyCode* key) { return key->code; }
-	    )
-	    .addProperty(
-	        "valid", +[](const input::KeyCode* key) { return key->valid; }
-	    )
-	    .endClass()
-
-	    .beginClass<input::Bind>("InputBind")
-	    .addFunction(
-	        "keycode", +[](const input::Bind& bind) { return bind.keycode(); }
-	    )
-	    .addFunction(
-	        "keycodeString", +[](const input::Bind& bind) { return std::string(bind.keycodeString()); }
-	    )
-	    .endClass()
-
-	    .beginClass<input::Action>("InputAction")
-	    .addFunction(
-	        "uid", +[](const input::Action& action) { return static_cast<lua_Integer>(action.uid().data()); }
-	    )
-	    .addFunction(
-	        "name", +[](const input::Action& action) { return std::string(action.name()); }
-	    )
-	    .addFunction(
-	        "functionName", +[](const input::Action& action) { return std::string(action.functionName()); }
-	    )
-	    .addFunction(
-	        "valueType", +[](const input::Action& action) { return static_cast<lua_Integer>(action.valueType()); }
-	    )
-	    .addFunction("value", inputActionValue)
-	    .addFunction(
-	        "modifiers", +[](const input::Action& action) { return static_cast<lua_Integer>(action.modifiers()); }
-	    )
-	    .addFunction(
-	        "device", +[](const input::Action& action) { return static_cast<lua_Integer>(action.device()); }
-	    )
-	    .addFunction("timeSinceStart", &input::Action::timeSinceStart)
-	    .addFunction("timeSinceTry", &input::Action::timeSinceTry)
-	    .addFunction("remainingCountdown", &input::Action::remainingCountdown)
-	    .addFunction("binds", inputActionBinds)
-	    .addFunction(
-	        "__tostring", +[](const input::Action& action) { return std::format("InputAction({})", action.name()); }
-	    )
-	    .endClass()
-
-	    .beginClass<physics::RayHit>("RayHit")
-	    .addProperty("position", &physics::RayHit::position)
-	    .addProperty("normal", &physics::RayHit::normal)
-	    .addProperty("distance", &physics::RayHit::distance)
-	    .addProperty("palette_index", &physics::RayHit::palette_index)
-	    .addProperty(
-	        "node", +[](const physics::RayHit* hit) { return NodeProxy(hit->node); }
-	    )
-	    .addFunction(
-	        "__tostring",
-	        [](const physics::RayHit& hit) -> std::string {
-		        return std::format(
-		            "RayHit(distance: {}, pos: vec3({}, {}, {}))", hit.distance, hit.position.x, hit.position.y, hit.position.z
-		        );
-	        }
-	    )
-	    .endClass()
-
-	    .beginNamespace("InputEvent")
-	    .addVariable("start", input::ActionEvent::start)
-	    .addVariable("hold", input::ActionEvent::hold)
-	    .addVariable("release", input::ActionEvent::release)
-	    .addVariable("tries", input::ActionEvent::tries)
-	    .addVariable("countdown", input::ActionEvent::countdown)
-	    .addVariable("cancelled", input::ActionEvent::cancelled)
-	    .endNamespace()
-
-	    .beginNamespace("InputDevice")
-	    .addVariable("none", input::Device::none)
-	    .addVariable("keyboard", input::Device::keyboard)
-	    .addVariable("mouse", input::Device::mouse)
-	    .addVariable("controller", input::Device::controller)
-	    .endNamespace()
-
-	    .beginNamespace("InputValueType")
-	    .addVariable("axis0d", input::ValueType::axis_0d)
-	    .addVariable("axis1d", input::ValueType::axis_1d)
-	    .addVariable("axis2d", input::ValueType::axis_2d)
-	    .endNamespace()
-
-	    .beginNamespace("InputModifier")
-	    .addVariable("none", input::ModifierKey::none)
-	    .addVariable("shift", input::ModifierKey::shift)
-	    .addVariable("control", input::ModifierKey::control)
-	    .addVariable("alt", input::ModifierKey::alt)
-	    .endNamespace()
-
-	    .beginNamespace("InputKind")
-	    .addVariable("button", input::InputKind::button)
-	    .addVariable("axis1d", input::InputKind::axis1d)
-	    .addVariable("axis2d", input::InputKind::axis2d)
-	    .addVariable("scroll", input::InputKind::scroll)
-	    .addVariable("cursor", input::InputKind::cursor)
-	    .endNamespace()
-
-	    .beginNamespace("VoxelWrite")
-	    .addVariable("Replace", voxel::WriteMode::replace)
-	    .addVariable("EmptyOnly", voxel::WriteMode::empty_only)
-	    .addVariable("SolidOnly", voxel::WriteMode::solid_only)
-	    .addVariable("Match", voxel::WriteMode::match)
-	    .endNamespace()
 
 	    // AssetProxy
 	    .beginClass<AssetProxy>("Asset")
@@ -976,27 +846,47 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    .addFunction("name", &NodeProxy::name)
 	    .addFunction("uid", [](const NodeProxy& np) { return static_cast<lua_Integer>(np.uid()); })
 	    .addFunction("find", &NodeProxy::find)
-	    .addFunction("search", &NodeProxy::search)
+	    // the list-returning built-ins go through the same dispatch as calls on self (see dispatchNodeBuiltin)
+	    .addFunction(
+	        "search", +[](lua_State* l) -> int { return dispatchNodeBuiltin(l, "search"); }
+	    )
 	    .addFunction("parent", &NodeProxy::parent)
 	    .addFunction("root", &NodeProxy::root)
 	    .addFunction(
-	        "searchType",
-	        overload<const TypeMarker&, lua_State*>(&NodeProxy::searchType),
-	        overload<const std::string&, lua_State*>(&NodeProxy::searchType)
+	        "searchType", +[](lua_State* l) -> int { return dispatchNodeBuiltin(l, "searchType"); }
 	    )
 	    .addFunction(
-	        "getChildren",
-	        overload<lua_State*>(&NodeProxy::getChildren),
-	        overload<const TypeMarker&, lua_State*>(&NodeProxy::getChildren),
-	        overload<const std::string&, lua_State*>(&NodeProxy::getChildren)
+	        "getChildren", +[](lua_State* l) -> int { return dispatchNodeBuiltin(l, "getChildren"); }
 	    )
 	    .addFunction(
 	        "create",
 	        overload<const TypeMarker&, lua_State*>(&NodeProxy::create),
 	        overload<const std::string&, lua_State*>(&NodeProxy::create)
 	    )
-	    .addFunction("addDependsOn", &NodeProxy::addDependsOn)
-	    .addFunction("interactsWith", &NodeProxy::interactsWith)
+	    // take a LuaRef, not a NodeProxy, so a script's self is accepted as well as a handle
+	    .addFunction(
+	        "addDependsOn",
+	        +[](NodeProxy* node, const luabridge::LuaRef& other, lua_State* l) {
+		        const std::optional<NodeProxy> target = toNodeProxy(other);
+		        if (!target) {
+			        luaL_error(l, "addDependsOn: expected a Node argument");
+			        return;
+		        }
+		        node->addDependsOn(*target);
+	        }
+	    )
+	    .addFunction(
+	        "interactsWith",
+	        +[](NodeProxy* node, const luabridge::LuaRef& other, lua_State* l) {
+		        const std::optional<NodeProxy> target = toNodeProxy(other);
+		        if (!target) {
+			        luaL_error(l, "interactsWith: expected a Node argument");
+			        return;
+		        }
+		        node->interactsWith(*target);
+	        }
+	    )
+	    .addFunction("playMode", &NodeProxy::playMode)
 	    .addFunction("call", &NodeProxy::call)
 	    .addIndexMetaMethod(nodeProxyIndex)
 	    .addNewIndexMetaMethod(nodeProxyNewindex)
@@ -1119,43 +1009,34 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    )
 	    .endNamespace()
 
-	    // UIBindsProxy
-	    .beginClass<UIBindsProxy>("UIBinds")
-	    .addIndexMetaMethod(uiBindsProxyIndex)
-	    .addNewIndexMetaMethod(uiBindsProxyNewindex)
-	    .endClass()
-
 	    // TypeMarker
 	    .beginClass<TypeMarker>("_TypeMarker")
 	    .addFunction("__tostring", &TypeMarker::toString)
 	    .endClass()
 
-	    // Time
 	    .beginNamespace("Time")
 	    .addFunction(
-	        "delta", +[]() -> double { return Time::delta(); }
+	        "delta", +[]() -> f64 { return Time::delta(); }
 	    )
 	    .addFunction(
-	        "rawDelta", +[]() -> double { return Time::rawDelta(); }
+	        "rawDelta", +[]() -> f64 { return Time::rawDelta(); }
 	    )
 	    .addFunction(
-	        "renderDelta", +[]() -> double { return Time::renderDelta(); }
+	        "renderDelta", +[]() -> f64 { return Time::renderDelta(); }
 	    )
 	    .addFunction(
-	        "frame", +[]() -> uint64_t { return Time::frame(); }
+	        "frame", +[]() -> u64 { return Time::frame(); }
 	    )
 	    .addFunction(
-	        "uptime", +[]() -> double { return Time::uptime(); }
+	        "uptime", +[]() -> f64 { return Time::uptime(); }
 	    )
 	    .addFunction(
-	        "fps", +[]() -> double { return Time::fps(); }
+	        "fps", +[]() -> f64 { return Time::fps(); }
 	    )
 	    .addFunction(
-	        "tps", +[]() -> double { return Time::tps(); }
+	        "tps", +[]() -> f64 { return Time::tps(); }
 	    )
-	    .addFunction("scale", overload<>(+[]() -> double { return Time::scale(); }), overload<double>(+[](double v) {
-		                 Time::scale(v);
-	                 }))
+	    .addFunction("scale", overload<>(+[]() -> f64 { return Time::scale(); }), overload<f64>(+[](f64 v) { Time::scale(v); }))
 	    .addFunction(
 	        "paused", +[]() -> bool { return Time::paused(); }
 	    )
@@ -1167,179 +1048,253 @@ void LuaState::registerApi(lua_State* state) noexcept {
 	    )
 	    .endNamespace()
 
-	    .beginNamespace("UI")
-	    .addFunction(
-	        "setLanguage",
-	        +[](const std::string& language) {
-		        if (ui::UISystem::exists()) {
-			        ui::UISystem::get().setLanguage(language);
-		        }
-	        }
-	    )
-	    .addFunction(
-	        "language", +[]() -> std::string { return ui::UISystem::exists() ? ui::UISystem::get().language() : std::string(); }
-	    )
-	    .endNamespace()
-
-	    .beginNamespace("Physics")
-	    .addFunction(
-	        "setWind", +[](const glm::vec3& wind) { physics::Simulator::setWind(wind); }
-	    )
-	    .addFunction(
-	        "wind", +[]() -> glm::vec3 { return physics::Simulator::wind(); }
-	    )
-	    .addFunction(
-	        "resetWind", +[]() { physics::Simulator::resetWind(); }
-	    )
-	    .addFunction(
-	        "getLayer", +[](const std::string& name) -> int { return physics::getLayer(name); }
-	    )
-	    .addFunction(
-	        "shootVoxel",
-	        +[](const glm::vec3& origin,
-					    const glm::vec3& direction,
-					    float max_distance,
-					    float energy_density,
-					    float fracture_radius) -> bool {
-		        return toast::Engine::get() &&
-						       toast::Engine::get()->shootVoxel(origin, direction, max_distance, energy_density, fracture_radius);
-	        }
-	    )
-	    .addFunction(
-	        "damageArea",
-	        overload<const glm::vec3&, float, float>(+[](const glm::vec3& point, float radius, float energy_density) {
-		        luaDamageArea(point, radius, energy_density, glm::vec3 {0.0f}, {});
-	        }),
-	        overload<const glm::vec3&, float, float, const glm::vec3&>(
-	            +[](const glm::vec3& point, float radius, float energy_density, const glm::vec3& direction) {
-		            luaDamageArea(point, radius, energy_density, direction, {});
-	            }
-	        ),
-	        overload<const glm::vec3&, float, float, const glm::vec3&, const std::string&>(+[](const glm::vec3& point,
-					                                                                                   float radius,
-					                                                                                   float energy_density,
-					                                                                                   const glm::vec3& direction,
-					                                                                                   const std::string& hardness) {
-		        luaDamageArea(point, radius, energy_density, direction, hardness);
-	        })
-	    )
-	    .addFunction(
-	        "explode",
-	        overload<const glm::vec3&, float>(+[](const glm::vec3& point, float force) -> int {
-		        return luaExplode(point, force, physics::tunables().explosion_falloff, {});
-	        }),
-	        overload<const glm::vec3&, float, float>(+[](const glm::vec3& point, float force, float falloff) -> int {
-		        return luaExplode(point, force, falloff, {});
-	        }),
-	        overload<const glm::vec3&, float, float, const std::string&>(
-	            +[](const glm::vec3& point, float force, float falloff, const std::string& hardness) -> int {
-		            return luaExplode(point, force, falloff, hardness);
-	            }
-	        )
-	    )
-	    .endNamespace()
-
-	    // DEBUG SHI
+	    // every color is optional (white, frustums yellow), as are head size and segments: luabridge
+	    // reads a missing argument as an empty optional. segments 0 leaves it to the renderer
 	    .beginNamespace("Debug")
 	    .addFunction(
 	        "drawLine",
-	        +[](const glm::vec3& start, const glm::vec3& end, const glm::vec4& color = {1.0f, 1.0f, 1.0f, 1.0f}) {
-		        debug::drawLine(start, end, color);
+	        +[](const glm::vec3& start, const glm::vec3& end, std::optional<glm::vec4> color) {
+		        toast::debug::line(start, end, color.value_or(toast::debug::white));
 	        }
 	    )
 	    .addFunction(
 	        "drawBox",
-	        +[](const glm::vec3 min, const glm::vec3 max, const glm::vec4 color = {1.0f, 1.0f, 1.0f, 1.0f}) {
-		        debug::drawBox(min, max, color);
+	        +[](const glm::vec3& min, const glm::vec3& max, std::optional<glm::vec4> color) {
+		        toast::debug::box(min, max, color.value_or(toast::debug::white));
 	        }
 	    )
 	    .addFunction(
 	        "drawSphere",
-	        +[](const glm::vec3& center, float radius, const glm::vec4& color = {1.0f, 1.0f, 1.0f, 1.0f}, int segments = 8) {
-		        debug::drawSphere(center, radius, color, segments);
-	        }
-	    )
-	    .addFunction(
-	        "drawBillboard",
-	        +[](glm::vec3 world_position,
-					    float size,
-					    assets::Handle<assets::Texture>
-					        texture,
-					    glm::vec4 tint = {1.0f, 1.0f, 1.0f, 1.0f}) { debug::drawBillboard(world_position, size, std::move(texture), tint); }
-	    )
-	    .addFunction(
-	        "drawMesh",
-	        +[](const assets::Handle<assets::Mesh>& mesh, const glm::mat4& transform, glm::vec4 tint = {1.0f, 1.0f, 1.0f, 1.0f}) {
-		        debug::drawMesh(mesh, transform, tint);
-	        }
-	    )
-	    .addFunction(
-	        "drawBillboard",
-	        +[](glm::vec3 world_position, float size, toast::UID texture, glm::vec4 tint = glm::vec4 {1.0f, 1.0f, 1.0f, 1.0f}) {
-		        debug::drawBillboard(world_position, size, texture, tint);
-	        }
-	    )
-	    .addFunction(
-	        "drawArrow",
-	        +[](glm::vec3 from, glm::vec3 to, glm::vec4 color = {1.0f, 1.0f, 1.0f, 1.0f}, float head_size = 0.2f) {
-		        debug::drawArrow(from, to, color, head_size);
-	        }
-	    )
-	    .addFunction(
-	        "drawCone",
-	        +[](glm::vec3 apex,
-					    glm::vec3 direction,
-					    float length,
-					    float half_angle_degrees,
-					    glm::vec4 color = {1.0f, 1.0f, 1.0f, 1.0f},
-					    int segments = 24) { debug::drawCone(apex, direction, length, half_angle_degrees, color, segments); }
-	    )
-	    .addFunction(
-	        "drawFrustum",
-	        +[](const toast::Camera& camera, float aspect, glm::vec4 color = {1.0f, 1.0f, 0.0f, 1.0f}, float far_override = 0.0f) {
-		        debug::drawFrustum(camera, aspect, color, far_override);
+	        +[](const glm::vec3& center, f32 radius, std::optional<glm::vec4> color, std::optional<i32> segments) {
+		        toast::debug::sphere(
+		            center,
+		            radius,
+		            color.value_or(toast::debug::white),
+		            {.segments = static_cast<u16>(std::clamp(segments.value_or(0), 0, 512))}
+		        );
 	        }
 	    )
 	    .addFunction(
 	        "drawSolidSphere",
-	        +[](glm::vec3 center, float radius, glm::vec4 color = {1.0f, 1.0f, 1.0f, 1.0f}) {
-		        debug::drawSolidSphere(center, radius, color);
+	        +[](const glm::vec3& center, f32 radius, std::optional<glm::vec4> color) {
+		        toast::debug::sphere(center, radius, color.value_or(toast::debug::white), {.fill = true});
+	        }
+	    )
+	    .addFunction(
+	        "drawArrow",
+	        +[](const glm::vec3& from, const glm::vec3& to, std::optional<glm::vec4> color, std::optional<f32> head_size) {
+		        toast::debug::arrow(from, to, color.value_or(toast::debug::white), head_size.value_or(0.2F));
+	        }
+	    )
+	    .addFunction(
+	        "drawCone",
+	        +[](const glm::vec3& apex,
+					    const glm::vec3& direction,
+					    f32 length,
+					    f32 half_angle_degrees,
+					    std::optional<glm::vec4>
+					        color,
+					    std::optional<i32>
+					        segments) {
+		        toast::debug::cone(
+		            apex,
+		            direction,
+		            length,
+		            half_angle_degrees,
+		            color.value_or(toast::debug::white),
+		            {.segments = static_cast<u16>(std::clamp(segments.value_or(0), 0, 512))}
+		        );
+	        }
+	    )
+	    .addFunction(
+	        "drawFrustum",
+	        // what a camera at `position` facing `rotation` sees; scripts have no matrices
+	        +[](const glm::vec3& position,
+					    const glm::quat& rotation,
+					    f32 fov_degrees,
+					    f32 aspect,
+					    f32 near_plane,
+					    f32 far_plane,
+					    std::optional<glm::vec4>
+					        color) {
+		        toast::debug::frustum(
+		            position, rotation, fov_degrees, aspect, near_plane, far_plane, color.value_or(toast::debug::yellow)
+		        );
 	        }
 	    )
 	    .addFunction(
 	        "drawShapeBox",
-	        +[](const glm::mat4& transform, glm::vec4 color, bool fill) { debug::drawShapeBox(transform, color, fill); }
+	        // an oriented box: `size` is the full extent along each local axis
+	        +[](const glm::vec3& center,
+					    const glm::vec3& size,
+					    std::optional<glm::quat>
+					        rotation,
+					    std::optional<glm::vec4>
+					        color,
+					    std::optional<bool>
+					        fill) {
+		        toast::debug::box(
+		            toast::debug::placement(center, rotation.value_or(glm::quat(1.0F, 0.0F, 0.0F, 0.0F)), size),
+		            color.value_or(toast::debug::white),
+		            {.fill = fill.value_or(false)}
+		        );
+	        }
 	    )
 	    .addFunction(
 	        "drawCapsule",
-	        +[](const glm::mat4& transform, float radius, float height, glm::vec4 color, bool fill) {
-		        debug::drawCapsule(transform, radius, height, color, fill);
+	        // the cylinder part runs along the rotated local Y axis
+	        +[](const glm::vec3& center,
+					    f32 radius,
+					    f32 height,
+					    std::optional<glm::quat>
+					        rotation,
+					    std::optional<glm::vec4>
+					        color,
+					    std::optional<bool>
+					        fill) {
+		        toast::debug::capsule(
+		            toast::debug::placement(center, rotation.value_or(glm::quat(1.0F, 0.0F, 0.0F, 0.0F))),
+		            radius,
+		            height,
+		            color.value_or(toast::debug::white),
+		            {.fill = fill.value_or(false)}
+		        );
+	        }
+	    )
+	    .addFunction(
+	        "drawText",
+	        +[](const glm::vec3& position, const std::string& text, std::optional<glm::vec4> color) {
+		        toast::debug::text(position, text, color.value_or(toast::debug::white));
+	        }
+	    )
+	    .addFunction(
+	        "drawBillboard",
+	        +[](const glm::vec3& position, f32 size, const AssetProxy& texture, std::optional<glm::vec4> tint) {
+		        toast::debug::billboard(position, size, texture.uid(), tint.value_or(toast::debug::white));
+	        }
+	    )
+	    .addFunction(
+	        "drawMesh",
+	        +[](const AssetProxy& mesh,
+					    const glm::vec3& position,
+					    std::optional<glm::quat>
+					        rotation,
+					    std::optional<glm::vec3>
+					        scale,
+					    std::optional<glm::vec4>
+					        tint) {
+		        toast::debug::mesh(
+		            mesh.uid(),
+		            toast::debug::placement(
+		                position, rotation.value_or(glm::quat(1.0F, 0.0F, 0.0F, 0.0F)), scale.value_or(glm::vec3(1.0F))
+		            ),
+		            tint.value_or(toast::debug::white)
+		        );
 	        }
 	    )
 	    .endNamespace();
+
+	bindings::apply(state);
+
 	registerTypeMarkers(state);
 }
 
-void LuaState::registerTypeMarkers(lua_State* state) noexcept {
-	LuaEventRegistry::installDescriptors(state);
-	// Node type markers
-	toast::NodeRegistry::forEachType([&](const toast::NodeInfo* info) {
-		const std::string_view bare = stripNamespace(info->type);
-		const std::string global_name(bare);
-		if (auto r = luabridge::Stack<TypeMarker>::push(state, TypeMarker {TypeMarker::Kind::node, std::string(info->type)}); r) {
-			lua_setglobal(state, global_name.c_str());
+namespace _detail {
+
+/**
+ * @brief Sets a global at a `::`-separated path, creating intermediate tables
+ *
+ * The leading `toast`, `assets` or `scripting` namespace is dropped entirely (so `toast::Node3D` becomes the global
+ * `Node3D`); any other namespace stays as a table (`game::Enemy` becomes `game.Enemy`).
+ * @param state      Interpreter
+ * @param qualified  C++ qualified name
+ * @param push_value Pushes the value and returns true, or returns false to set nothing
+ */
+static void setQualified(lua_State* state, std::string_view qualified, auto&& push_value) {
+	std::vector<std::string_view> parts;
+	usize start = 0;
+	while (true) {
+		const usize sep = qualified.find("::", start);
+		if (sep == std::string_view::npos) {
+			parts.push_back(qualified.substr(start));
+			break;
 		}
+		parts.push_back(qualified.substr(start, sep - start));
+		start = sep + 2;
+	}
+	if (parts.size() > 1 && (parts.front() == "toast" || parts.front() == "assets" || parts.front() == "scripting")) {
+		parts.erase(parts.begin(), parts.end() - 1);
+	}
+
+	lua_pushglobaltable(state);
+	for (usize i = 0; i + 1 < parts.size(); ++i) {
+		const std::string key(parts[i]);
+		lua_getfield(state, -1, key.c_str());
+		if (!lua_istable(state, -1)) {
+			lua_pop(state, 1);
+			lua_newtable(state);
+			lua_pushvalue(state, -1);
+			lua_setfield(state, -3, key.c_str());
+		}
+		lua_remove(state, -2);
+	}
+	if (push_value()) {
+		lua_setfield(state, -2, std::string(parts.back()).c_str());
+	}
+	lua_pop(state, 1);
+}
+
+}
+
+void LuaState::registerTypeMarkers(lua_State* state) noexcept {
+	// Four passes, all idempotent so this can rerun after an extension loads or unloads:
+	//  1. `Events`, rebuilt from scratch.
+	//  2. A node marker per registered node type, at its qualified path, plus the bare `Node` (any node).
+	//  3. An asset marker per asset type that has a Lua name, placed in the C++ type's namespace but under
+	//     the Lua name, plus the bare `Asset` (any asset).
+	//  4. `Schemas.<name>` for each named data schema. These are "data" markers that also carry the schema's
+	//     uid, so the editor's picker lists only data files of that schema. Assignment isn't checked against it.
+	// Markers of unloaded types aren't removed; they stay as stale globals until the interpreter dies.
+	LuaEventRegistry::installDescriptors(state);
+
+	toast::NodeRegistry::forEachType([&](const toast::NodeInfo* info) {
+		setQualified(state, info->type, [&] {
+			return static_cast<bool>(
+			    luabridge::Stack<TypeMarker>::push(state, TypeMarker {TypeMarker::Kind::node, std::string(info->type)})
+			);
+		});
 	});
 	if (auto r = luabridge::Stack<TypeMarker>::push(state, TypeMarker {TypeMarker::Kind::node, ""}); r) {
 		lua_setglobal(state, "Node");
 	}
 
-	// Asset type markers
-	for (const auto& [type_str, lua_name] : assets::AssetRegistry::registeredLuaNames()) {
-		if (auto r = luabridge::Stack<TypeMarker>::push(state, TypeMarker {TypeMarker::Kind::asset, type_str}); r) {
-			lua_setglobal(state, lua_name.c_str());
+	// PlayMode.editor / .play / .simulate, what node:playMode() returns. Plain numbers matching
+	// toast::PlayMode, so they compare with == and work as table keys
+	lua_createtable(state, 0, 3);
+	lua_pushinteger(state, static_cast<lua_Integer>(toast::PlayMode::editor));
+	lua_setfield(state, -2, "editor");
+	lua_pushinteger(state, static_cast<lua_Integer>(toast::PlayMode::play));
+	lua_setfield(state, -2, "play");
+	lua_pushinteger(state, static_cast<lua_Integer>(toast::PlayMode::simulate));
+	lua_setfield(state, -2, "simulate");
+	lua_setglobal(state, "PlayMode");
+
+	assets::forEachType([&](const assets::AssetTypeInfo& info) {
+		if (info.lua_name.empty()) {
+			return;
 		}
-	}
+		std::string qualified(info.cpp_type);
+		if (const usize sep = qualified.rfind("::"); sep != std::string::npos) {
+			qualified = qualified.substr(0, sep + 2) + std::string(info.lua_name);
+		} else {
+			qualified = std::string(info.lua_name);
+		}
+		setQualified(state, qualified, [&] {
+			return static_cast<bool>(
+			    luabridge::Stack<TypeMarker>::push(state, TypeMarker {TypeMarker::Kind::asset, std::string(info.type)})
+			);
+		});
+	});
 	if (auto r = luabridge::Stack<TypeMarker>::push(state, TypeMarker {TypeMarker::Kind::asset, ""}); r) {
 		lua_setglobal(state, "Asset");
 	}
@@ -1348,7 +1303,10 @@ void LuaState::registerTypeMarkers(lua_State* state) noexcept {
 	if (!schema_entries.empty()) {
 		lua_newtable(state);
 		for (const auto& entry : schema_entries) {
-			if (auto r = luabridge::Stack<TypeMarker>::push(state, TypeMarker {TypeMarker::Kind::asset, "data"}); r) {
+			if (auto r = luabridge::Stack<TypeMarker>::push(
+			        state, TypeMarker {TypeMarker::Kind::asset, "data", std::format("{}", entry.uid)}
+			    );
+			    r) {
 				lua_setfield(state, -2, entry.name.c_str());
 			}
 		}
@@ -1356,8 +1314,19 @@ void LuaState::registerTypeMarkers(lua_State* state) noexcept {
 	}
 }
 
+void LuaState::collectGarbage() noexcept {
+	for (usize i = 0; i < m_pool_size; ++i) {
+		Lock guard = lock(i);
+		if (guard) {
+			// twice since finalizers run in the first pass and free in the second
+			lua_gc(guard.state(), LUA_GCCOLLECT, 0);
+			lua_gc(guard.state(), LUA_GCCOLLECT, 0);
+		}
+	}
+}
+
 void LuaState::refreshTypeMarkers() noexcept {
-	for (size_t i = 0; i < m_pool_size; ++i) {
+	for (usize i = 0; i < m_pool_size; ++i) {
 		Lock guard = lock(i);
 		if (guard) {
 			registerTypeMarkers(guard.state());

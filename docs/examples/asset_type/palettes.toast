@@ -1,0 +1,11 @@
+name = "Palettes"
+author = "Toast Engine docs"
+id = "com.toast.docs.palettes"
+namespace = "palettes"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Magenta"
+icon = "palette"
+description = "A color palette asset, imported from Lospec .hex files"

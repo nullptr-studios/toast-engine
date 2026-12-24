@@ -1,0 +1,39 @@
+// The messages the census tool and the engine exchange. Both sides compile this
+// file: protoc makes the C++ classes (xmake's protobuf.cpp rule) and the C# ones
+// (Grpc.Tools in the editor project). They pair up by full name, so the package
+// and message names have to be unique across every loaded extension.
+
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+package proto.events;
+
+// editor -> engine: count the nodes in every tree
+message RequestNodeCensus {
+  bool include_disabled = 1;
+}
+
+message NodeCensusType {
+  string type = 1;
+  uint32 count = 2;
+}
+
+message NodeCensusOwner {
+  string name = 1;
+  bool drawn = 2;        // participates in rendering: the active editor tab, or the game
+  bool advancing = 3;    // game time moves: the World, or a playing tab
+}
+
+// engine -> editor: the answer
+message NodeCensusReport {
+  uint32 request = 1;
+  repeated NodeCensusOwner owners = 2;   // every node tree the engine has
+  string tree = 3;                       // name of the root node that was counted; empty without one
+  uint32 total = 4;
+  repeated NodeCensusType counts = 5;    // most common first (not "types": C# reserves that name)
+}
+
+// editor -> engine: turn every node of one type in the active tab on or off, as one undo step
+message SetTypeEnabled {
+  string type = 1;
+  bool enabled = 2;
+}

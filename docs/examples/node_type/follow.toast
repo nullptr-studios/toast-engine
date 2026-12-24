@@ -1,0 +1,11 @@
+name = "Follow"
+author = "Toast Engine docs"
+id = "com.toast.docs.follow"
+namespace = "follow"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Blue"
+icon = "footprints"
+description = "A node that walks towards another node"

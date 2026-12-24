@@ -1,7 +1,6 @@
 /**
  * @file storage.cpp
- * @author Xein
- * @date 25 Oct 2026
+ * @ingroup api_tool_logserver
  */
 
 #include "storage.hpp"
@@ -12,10 +11,11 @@
 #include <cstdlib>
 #include <ctime>
 #include <optional>
+#include <print>
 #include <span>
 #include <string_view>
-#include <utility>
 #include <system_error>
+#include <utility>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -27,18 +27,29 @@
 
 namespace log_server {
 
-namespace {
+namespace _detail {
 
 namespace fs = std::filesystem;
 
 constexpr std::array<std::string_view, 8> csv_header = {
-	"Timestamp", "Severity", "Filepath", "Line", "Sink", "Message", "Details", "Backtrace",
+  "Timestamp",
+  "Severity",
+  "Filepath",
+  "Line",
+  "Sink",
+  "Message",
+  "Details",
+  "Backtrace",
 };
 
-/// suffixes to try when a name is taken
-constexpr std::uint32_t max_name_attempts = 1000;
+constexpr u32 max_name_attempts = 1000;
 
-std::optional<fs::path> envPath(const char* name) {
+/**
+ * @brief Reads an environment variable as a path, keeping non-ASCII characters on Windows
+ * @param name  Variable name (ASCII)
+ * @return The path, or nullopt when unset or empty
+ */
+static auto envPath(const char* name) -> std::optional<fs::path> {
 #ifdef _WIN32
 	// getenv mangles non ascii names
 	const std::wstring wide_name(name, name + std::char_traits<char>::length(name));
@@ -62,7 +73,12 @@ std::optional<fs::path> envPath(const char* name) {
 #endif
 }
 
-std::string_view severityText(int severity) {
+/**
+ * @brief Severity column text
+ * @param severity  `LogData::Severity` value
+ * @return `TRACE`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` or `UNKNOWN`
+ */
+static auto severityText(int severity) -> std::string_view {
 	switch (severity) {
 		case 0: return "TRACE";
 		case 1: return "INFO";
@@ -73,8 +89,12 @@ std::string_view severityText(int severity) {
 	}
 }
 
-/// quoted only when needed
-void appendField(std::string& out, std::string_view field) {
+/**
+ * @brief Appends one CSV field, quoted RFC 4180 style when it holds a comma, quote or line break
+ * @param out    Buffer to append to
+ * @param field  Raw field text
+ */
+static void appendField(std::string& out, std::string_view field) {
 	if (field.find_first_of(",\"\r\n") == std::string_view::npos) {
 		out.append(field);
 		return;
@@ -89,7 +109,12 @@ void appendField(std::string& out, std::string_view field) {
 	out.push_back('"');
 }
 
-void appendRecord(std::string& out, std::span<const std::string_view> fields) {
+/**
+ * @brief Appends a comma-separated row ending in `\n`
+ * @param out     Buffer to append to
+ * @param fields  Field texts
+ */
+static void appendRecord(std::string& out, std::span<const std::string_view> fields) {
 	bool first = true;
 	for (const auto field : fields) {
 		if (!first) {
@@ -101,11 +126,23 @@ void appendRecord(std::string& out, std::span<const std::string_view> fields) {
 	out.push_back('\n');
 }
 
-void appendLog(std::string& out, const LogData& log) {
+/**
+ * @brief Appends one log as a CSV row, the timestamp is written as raw nanoseconds
+ * @param out  Buffer to append to
+ * @param log  Row to write
+ */
+static void appendLog(std::string& out, const LogData& log) {
 	const std::string timestamp = std::to_string(log.timestamp());
 	const std::string line = std::to_string(log.line_number());
 	const std::array<std::string_view, 8> fields = {
-		timestamp, severityText(log.severity()), log.filepath(), line, log.sink(), log.message(), log.details(), log.backtrace(),
+	  timestamp,
+	  severityText(log.severity()),
+	  log.filepath(),
+	  line,
+	  log.sink(),
+	  log.message(),
+	  log.details(),
+	  log.backtrace(),
 	};
 	appendRecord(out, fields);
 }
@@ -114,10 +151,21 @@ void appendLog(std::string& out, const LogData& log) {
 using NativeFile = HANDLE;
 inline const NativeFile no_file = INVALID_HANDLE_VALUE;
 
-/// creates a file that must not exist
-NativeFile createNewFile(const fs::path& path, std::error_code& ec) {
+/**
+ * @brief Creates a file that must not exist yet, shared for reading so you can tail it while the engine runs
+ * @param path  File to create
+ * @param ec    Set on failure; `file_exists` when the name is taken
+ * @return The handle, or no_file
+ */
+static auto createNewFile(const fs::path& path, std::error_code& ec) -> NativeFile {
 	const HANDLE handle = CreateFileW(
-	    path.c_str(), GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr
+	    path.c_str(),
+	    GENERIC_WRITE,
+	    FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+	    nullptr,
+	    CREATE_NEW,
+	    FILE_ATTRIBUTE_NORMAL,
+	    nullptr
 	);
 	if (handle == INVALID_HANDLE_VALUE) {
 		ec.assign(static_cast<int>(GetLastError()), std::system_category());
@@ -125,9 +173,18 @@ NativeFile createNewFile(const fs::path& path, std::error_code& ec) {
 	return handle;
 }
 
-bool writeSome(NativeFile file, const char* data, std::size_t size, std::size_t& written, std::error_code& ec) {
+/**
+ * @brief Writes part of a buffer, at most 1 GiB per call on Windows
+ * @param file     Open file
+ * @param data     Bytes to write
+ * @param size     Number of bytes available
+ * @param written  Set to the bytes actually written
+ * @param ec       Set on failure
+ * @return True if the write succeeded, even partially
+ */
+static auto writeSome(NativeFile file, const char* data, usize size, usize& written, std::error_code& ec) -> bool {
 	DWORD count = 0;
-	if (!WriteFile(file, data, static_cast<DWORD>(std::min<std::size_t>(size, 1u << 30)), &count, nullptr)) {
+	if (!WriteFile(file, data, static_cast<DWORD>(std::min<usize>(size, 1u << 30)), &count, nullptr)) {
 		ec.assign(static_cast<int>(GetLastError()), std::system_category());
 		return false;
 	}
@@ -135,7 +192,13 @@ bool writeSome(NativeFile file, const char* data, std::size_t size, std::size_t&
 	return true;
 }
 
-bool syncFile(NativeFile file, std::error_code& ec) {
+/**
+ * @brief Flushes the file to disk
+ * @param file  Open file
+ * @param ec    Set on failure
+ * @return True on success
+ */
+static auto syncFile(NativeFile file, std::error_code& ec) -> bool {
 	if (!FlushFileBuffers(file)) {
 		ec.assign(static_cast<int>(GetLastError()), std::system_category());
 		return false;
@@ -143,14 +206,18 @@ bool syncFile(NativeFile file, std::error_code& ec) {
 	return true;
 }
 
-void closeFile(NativeFile file) {
+/**
+ * @brief Closes a file
+ * @param file  Open file
+ */
+static void closeFile(NativeFile file) {
 	CloseHandle(file);
 }
 #else
 using NativeFile = int;
 constexpr NativeFile no_file = -1;
 
-NativeFile createNewFile(const fs::path& path, std::error_code& ec) {
+static auto createNewFile(const fs::path& path, std::error_code& ec) -> NativeFile {
 	const int fd = ::open(path.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0666);
 	if (fd < 0) {
 		ec.assign(errno, std::generic_category());
@@ -158,11 +225,11 @@ NativeFile createNewFile(const fs::path& path, std::error_code& ec) {
 	return fd;
 }
 
-bool writeSome(NativeFile file, const char* data, std::size_t size, std::size_t& written, std::error_code& ec) {
+static auto writeSome(NativeFile file, const char* data, usize size, usize& written, std::error_code& ec) -> bool {
 	for (;;) {
 		const ssize_t count = ::write(file, data, size);
 		if (count >= 0) {
-			written = static_cast<std::size_t>(count);
+			written = static_cast<usize>(count);
 			return true;
 		}
 		if (errno != EINTR) {
@@ -172,7 +239,7 @@ bool writeSome(NativeFile file, const char* data, std::size_t size, std::size_t&
 	}
 }
 
-bool syncFile(NativeFile file, std::error_code& ec) {
+static auto syncFile(NativeFile file, std::error_code& ec) -> bool {
 	if (::fsync(file) != 0) {
 		ec.assign(errno, std::generic_category());
 		return false;
@@ -180,14 +247,24 @@ bool syncFile(NativeFile file, std::error_code& ec) {
 	return true;
 }
 
-void closeFile(NativeFile file) {
+static void closeFile(NativeFile file) {
 	::close(file);
 }
 #endif
 
-/// adds a numeric suffix when the name is taken
-std::expected<std::pair<NativeFile, fs::path>, std::error_code> createUniqueFile(const fs::path& dir, const std::string& stamp) {
-	for (std::uint32_t attempt = 0; attempt < max_name_attempts; ++attempt) {
+/**
+ * @brief Creates `<stamp>.csv` in a folder, or `<stamp>-1.csv`, `<stamp>-2.csv`... if the name is taken
+ *
+ * Exclusive creation makes this safe against two servers starting in the
+ * same second.
+ *
+ * @param dir    Existing folder
+ * @param stamp  Base name from sessionStamp()
+ * @return The open file and its path, or the first error other than "exists"
+ */
+static auto createUniqueFile(const fs::path& dir, const std::string& stamp)
+    -> std::expected<std::pair<NativeFile, fs::path>, std::error_code> {
+	for (u32 attempt = 0; attempt < max_name_attempts; ++attempt) {
 		const std::string name = attempt == 0 ? stamp + ".csv" : stamp + "-" + std::to_string(attempt) + ".csv";
 		fs::path path = dir / name;
 		std::error_code ec;
@@ -202,7 +279,11 @@ std::expected<std::pair<NativeFile, fs::path>, std::error_code> createUniqueFile
 	return std::unexpected(std::make_error_code(std::errc::file_exists));
 }
 
-std::string sessionStamp() {
+/**
+ * @brief Local time as `YYYY-MM-DD_HH-MM-SS`, the session file's base name
+ * @return The stamp
+ */
+static auto sessionStamp() -> std::string {
 	const std::time_t now = std::time(nullptr);
 	std::tm local {};
 #ifdef _WIN32
@@ -211,28 +292,42 @@ std::string sessionStamp() {
 	localtime_r(&now, &local);
 #endif
 	std::array<char, 32> text {};
-	const std::size_t size = std::strftime(text.data(), text.size(), "%Y-%m-%d_%H-%M-%S", &local);
-	return std::string(text.data(), size);
+	const usize size = std::strftime(text.data(), text.size(), "%Y-%m-%d_%H-%M-%S", &local);
+	return {text.data(), size};
 }
 
-void report(const char* what, const std::error_code& ec) {
-	std::fprintf(stderr, "%s: %s\n", what, ec.message().c_str());
+/**
+ * @brief Prints a file error to stderr
+ * @param what  What failed
+ * @param ec    The error
+ */
+static void report(const char* what, const std::error_code& ec) {
+	std::println(stderr, "{}: {}", what, ec.message());
 }
 
-}  // namespace
+}
 
-std::uint64_t nowNanos() {
+using namespace _detail;
+
+auto nowNanos() -> u64 {
 	const auto since_epoch = std::chrono::system_clock::now().time_since_epoch();
 	const auto nanos = std::chrono::duration_cast<std::chrono::nanoseconds>(since_epoch).count();
-	return nanos < 0 ? 0 : static_cast<std::uint64_t>(nanos);
+	return nanos < 0 ? 0 : static_cast<u64>(nanos);
 }
 
-std::string toUtf8(const fs::path& path) {
+// Doxygen can't match `fs::path` here to the header's `std::filesystem::path`, so the definition
+// carries its own copy of the doc.
+/**
+ * @brief Converts a path to UTF-8 text (see storage.hpp)
+ * @param path  Any path
+ * @return UTF-8 text
+ */
+auto toUtf8(const fs::path& path) -> std::string {
 	const auto text = path.u8string();
-	return std::string(text.begin(), text.end());
+	return {text.begin(), text.end()};
 }
 
-std::vector<fs::path> candidateLogDirs() {
+auto candidateLogDirs() -> std::vector<fs::path> {
 	std::vector<fs::path> dirs;
 
 #ifdef _WIN32
@@ -259,7 +354,7 @@ std::vector<fs::path> candidateLogDirs() {
 	return dirs;
 }
 
-LogData serverLog(LogData::Severity severity, std::string message) {
+auto serverLog(LogData::Severity severity, std::string message) -> LogData {
 	LogData log;
 	log.set_timestamp(nowNanos());
 	log.set_severity(severity);
@@ -268,18 +363,27 @@ LogData serverLog(LogData::Severity severity, std::string message) {
 	return log;
 }
 
-/// one session csv
+/**
+ * @brief Owns the open session file and appends CSV rows to it
+ *
+ * Every append is written straight through (no user-space buffering left
+ * over), so a crash of the server loses at most the batch being written.
+ *
+ * @ingroup api_tool_logserver
+ */
 class SessionWriter {
 public:
 	SessionWriter(const SessionWriter&) = delete;
-	SessionWriter& operator=(const SessionWriter&) = delete;
+	auto operator=(const SessionWriter&) -> SessionWriter& = delete;
 
-	~SessionWriter() {
-		closeFile(file);
-	}
+	~SessionWriter() { closeFile(file); }
 
-	/// writes the header
-	static std::expected<std::unique_ptr<SessionWriter>, std::error_code> start(NativeFile file) {
+	/**
+	 * @brief Takes ownership of a new file and writes the CSV header
+	 * @param file  Freshly created file
+	 * @return The writer, or the write error (the file is closed in that case)
+	 */
+	static auto start(NativeFile file) -> std::expected<std::unique_ptr<SessionWriter>, std::error_code> {
 		std::unique_ptr<SessionWriter> writer(new SessionWriter(file));
 		appendRecord(writer->buf, csv_header);
 		if (std::error_code ec = writer->commit()) {
@@ -288,25 +392,46 @@ public:
 		return writer;
 	}
 
-	/// formats in memory then writes once
-	std::error_code append(const LogBatch& batch) {
+	/**
+	 * @brief Writes a batch as CSV rows
+	 * @param batch  Rows to write
+	 * @return The write error, or none
+	 */
+	auto append(const LogBatch& batch) -> std::error_code {
 		for (const auto& log : batch.logs()) {
 			appendLog(buf, log);
 		}
 		return commit();
 	}
 
-	std::error_code finish() {
+	/**
+	 * @brief Flushes the file to disk before it's closed and uploaded
+	 * @return The sync error, or none
+	 */
+	[[nodiscard]]
+	auto finish() const -> std::error_code {
 		std::error_code ec;
 		syncFile(file, ec);
 		return ec;
 	}
 
 private:
-	explicit SessionWriter(NativeFile file) : file(file) {}
+	/**
+	 * @brief Wraps a file; use start()
+	 * @param file  File to own
+	 */
+	explicit SessionWriter(NativeFile file) : file(file) { }
 
-	/// a failed write makes the next one start with a newline
-	std::error_code commit() {
+	/**
+	 * @brief Writes the whole buffer, looping over partial writes, then clears it
+	 *
+	 * If a write fails halfway the file ends in a partial row. The next
+	 * commit then starts with a newline, so that broken row doesn't swallow
+	 * the first row of the next batch.
+	 *
+	 * @return The write error, or none
+	 */
+	auto commit() -> std::error_code {
 		if (buf.empty()) {
 			return {};
 		}
@@ -315,9 +440,9 @@ private:
 		}
 		std::error_code ec;
 		const char* data = buf.data();
-		std::size_t left = buf.size();
+		usize left = buf.size();
 		while (left > 0 && !ec) {
-			std::size_t written = 0;
+			usize written = 0;
 			if (writeSome(file, data, left, written, ec)) {
 				data += written;
 				left -= written;
@@ -329,19 +454,21 @@ private:
 	}
 
 	NativeFile file = no_file;
-	/// rows are formatted here first
 	std::string buf;
-	/// the last write failed
 	bool needs_newline = false;
 };
 
 LogStorage::LogStorage() = default;
 LogStorage::~LogStorage() = default;
 
-std::expected<fs::path, std::string> LogStorage::beginSession() {
+auto LogStorage::beginSession() -> std::expected<fs::path, std::string> {
 	const std::string stamp = sessionStamp();
 	std::optional<std::error_code> last_error;
 
+	// Try each folder in order: make it absolute and tidy (so the "Saving
+	// logs to" line shows a real path), create it, claim a unique file name,
+	// write the header. Any failure moves on to the next folder and is
+	// remembered for the error message if they all fail.
 	for (const auto& candidate : candidateLogDirs()) {
 		std::error_code ec;
 		fs::path dir = fs::absolute(candidate, ec);
@@ -364,10 +491,12 @@ std::expected<fs::path, std::string> LogStorage::beginSession() {
 			last_error = created.error();
 			continue;
 		}
+		// Header written: publish the session under the lock so a signal
+		// handler calling finishSession() sees either all of it or none.
 		auto [file, path] = std::move(*created);
 		auto writer = SessionWriter::start(file);
 		if (!writer) {
-			last_error = writer.error();  // start closed the file
+			last_error = writer.error();    // start closed the file
 			continue;
 		}
 		{
@@ -410,7 +539,7 @@ void LogStorage::addLog(LogData&& log) {
 	addLogs(std::move(batch));
 }
 
-LogBatch LogStorage::snapshot() const {
+auto LogStorage::snapshot() const -> LogBatch {
 	LogBatch batch;
 	batch.mutable_logs()->Reserve(static_cast<int>(logs.size()));
 	for (const auto& log : logs) {
@@ -419,20 +548,22 @@ LogBatch LogStorage::snapshot() const {
 	return batch;
 }
 
-std::uint64_t LogStorage::subscribe(Subscriber subscriber) {
-	const std::uint64_t id = next_subscriber++;
+auto LogStorage::subscribe(Subscriber subscriber) -> u64 {
+	const u64 id = next_subscriber++;
 	subscribers.emplace(id, std::move(subscriber));
 	return id;
 }
 
-void LogStorage::unsubscribe(std::uint64_t id) {
+void LogStorage::unsubscribe(u64 id) {
 	subscribers.erase(id);
 }
 
-std::optional<SessionSummary> LogStorage::finishSession() {
+auto LogStorage::finishSession() -> std::optional<SessionSummary> {
 	std::unique_ptr<SessionWriter> writer;
 	SessionSummary summary;
 	{
+		// Take the writer out under the lock, so a second caller (say the
+		// terminate handler racing a normal shutdown) finds nothing to do.
 		std::scoped_lock lock(session_mutex);
 		writer = std::move(session);
 		summary.path = std::move(session_path);
@@ -455,4 +586,4 @@ std::optional<SessionSummary> LogStorage::finishSession() {
 	return summary;
 }
 
-}  // namespace log_server
+}    // namespace log_server

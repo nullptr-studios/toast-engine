@@ -1,3 +1,8 @@
+/**
+ * @file lua_signal.cpp
+ * @ingroup api_scripting
+ */
+
 #include "lua_signal.hpp"
 
 namespace scripting {

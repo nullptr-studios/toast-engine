@@ -1,3 +1,9 @@
+/**
+ * @file logging.proto
+ * @author Xein
+ * @date 27 Nov 2026
+ */
+
 syntax = "proto3";
 option optimize_for = LITE_RUNTIME;
 package proto.logging;

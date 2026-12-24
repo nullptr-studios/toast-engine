@@ -1,0 +1,19 @@
+# Tutorial 9d: the software renderer with its raster stage on CUDA.
+name = "Docs CUDA Renderer"
+author = "Toast Engine"
+
+id = "com.toast.docs.renderer_cuda"
+
+namespace = "cur"
+
+version = [0, 1, 0]
+
+dependencies = []
+
+[Metadata]
+color = "Green"
+icon = "cpu"
+description = "The software renderer, rasterizing on an NVIDIA GPU with CUDA"
+
+[Config]
+order = 0

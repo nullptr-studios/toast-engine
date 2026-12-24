@@ -1,3 +1,8 @@
+/**
+ * @file node.cpp
+ * @ingroup api_world
+ */
+
 #include "node.hpp"
 
 #include "tree_lock.hpp"
@@ -57,6 +62,7 @@ auto Node::enabled() const noexcept -> bool {
 void Node::enabled(bool value) noexcept {
 	ZoneScoped;
 
+	// nothing changes, and under a disabled ancestor the flag isn't even stored (see the warning in node.hpp)
 	if (m_local_enabled == value) {
 		return;
 	}
@@ -69,6 +75,7 @@ void Node::enabled(bool value) noexcept {
 		m_owner->nodeEnabledChanged(*this);
 	}
 
+	// this node first, then the subtree; a snapshot because onEnable may create or destroy children
 	if (value) {
 		callTick(m_info, TickFunctionList::on_enable);
 	} else {
@@ -204,7 +211,6 @@ void Node::removeDependsOn(Node& other) {
 auto Node::listener() noexcept -> event::Listener& {
 	if (not m_listener) {
 		m_listener = std::make_unique<event::Listener>();
-		// A silenced owner must not receive events from nodes created later
 		m_listener->enabled(m_owner == nullptr || m_owner->receivesEvents());
 		TOAST_TRACE("Node", "Created listener for {} ({})", name(), uid());
 	}
@@ -251,14 +257,14 @@ auto Node::hasTickFunction(TickFunctionList mask) const noexcept -> bool {
 	return m_script_runtime && m_script_runtime->hasTick(mask);
 }
 
-auto Node::scriptVm(TickFunctionList func) const noexcept -> std::optional<size_t> {
+auto Node::scriptVm(TickFunctionList func) const noexcept -> std::optional<usize> {
 	if (m_script_runtime && m_script_runtime->hasTick(func)) {
 		return m_script_runtime->stateIndex();
 	}
 	return luaAffinity();
 }
 
-auto Node::scriptVmAny() const noexcept -> std::optional<size_t> {
+auto Node::scriptVmAny() const noexcept -> std::optional<usize> {
 	if (m_script_runtime && m_script_runtime->instanceCount() > 0) {
 		return m_script_runtime->stateIndex();
 	}
@@ -280,7 +286,7 @@ auto Node::hasCallable(std::string_view callable_name) const noexcept -> bool {
 
 void Node::loadScripts() noexcept {
 	onScriptsReloading();
-	// A runtime that is executing right now must not be freed under its own frames
+	// a running runtime must not be freed under its own frames
 	scripting::ScriptRuntime::retire(std::move(m_script_runtime));
 	m_script_runtime.reset();
 	scripting::ScriptRuntime::bumpPlacementGeneration();
@@ -299,25 +305,31 @@ void Node::reloadScripts() noexcept {
 	ZoneScopedN("Lua reload");    // NOLINT
 	using scripting::LuaVarDesc;
 
+	/// One exported script variable captured before the rebuild
 	struct SavedVar {
-		std::string path;
-		scripting::LuaVarKind kind;
-		bool is_array;
-		std::any value;
+		std::string path;              ///< Variable path inside its script instance
+		scripting::LuaVarKind kind;    ///< Kind it had; a changed kind means the value is dropped
+		bool is_array;                 ///< Whether it was an array; must match too
+		std::any value;                ///< The captured value
 	};
 
+	/// One editor-made connection from a Lua signal, captured before the rebuild
 	struct SavedLuaSignal {
-		std::string signal;
-		UID target;
-		std::string function;
-		bool forwards_args = true;
-		std::vector<signals::ParamBinding> bindings;
+		std::string signal;                             ///< Signal name declared by the script
+		UID target;                                     ///< Target node, looked up again with find(const UID&)
+		std::string function;                           ///< Function called on the target
+		bool forwards_args = true;                      ///< Whether the signal's arguments are passed on
+		std::vector<signals::ParamBinding> bindings;    ///< Fixed argument bindings set in the editor
 	};
 
 	std::vector<std::vector<SavedVar>> saved;
 	std::vector<SavedLuaSignal> editor_signals;
-	const uint8_t reached = m_lifecycle;
+	// remember how far the node got, the replay below brings the new instances to the same point
+	const u8 reached = m_lifecycle;
 
+	// phase 1
+	// wind the old instances down in reverse lifecycle order, and keep the signal connections the editor
+	// made (script-made ones are rebuilt by the scripts themselves when they run init again)
 	if (m_script_runtime) {
 		if ((reached & lifecycle_enabled) != 0 && enabled()) {
 			m_script_runtime->call(TickFunctionList::on_disable);
@@ -344,9 +356,11 @@ void Node::reloadScripts() noexcept {
 		}
 	}
 
+	// phase 2
+	// Snapshot every exported variable per script instance, keyed by path with its kind and arrayness
 	if (m_script_runtime) {
 		saved.resize(m_script_runtime->instanceCount());
-		for (size_t i = 0; i < m_script_runtime->instanceCount(); ++i) {
+		for (usize i = 0; i < m_script_runtime->instanceCount(); ++i) {
 			const scripting::ScriptSchema* schema = m_script_runtime->instanceSchema(i);
 			if (schema == nullptr) {
 				continue;
@@ -360,13 +374,16 @@ void Node::reloadScripts() noexcept {
 		}
 	}
 
+	// phase 3
+	// Rebuild, then copy values back by instance index
+	// A variable only survives if the new script still declares it with the same kind and arrayness,
+	// so a type change in the script resets it to the new default
 	loadScripts();
 
-	// Restore unchanged values
-	size_t preserved = 0;
+	usize preserved = 0;
 	if (m_script_runtime) {
-		const size_t shared = std::min(saved.size(), m_script_runtime->instanceCount());
-		for (size_t i = 0; i < shared; ++i) {
+		const usize shared = std::min(saved.size(), m_script_runtime->instanceCount());
+		for (usize i = 0; i < shared; ++i) {
 			const scripting::ScriptSchema* schema = m_script_runtime->instanceSchema(i);
 			if (schema == nullptr) {
 				continue;
@@ -381,7 +398,8 @@ void Node::reloadScripts() noexcept {
 		}
 	}
 
-	// Connections made in the editor to signals the scripts declare died with the old runtime
+	// phase 4
+	// reconnect editor signals; targets are found by UID, so a target that's gone is dropped silently
 	if (m_script_runtime && m_owner != nullptr) {
 		for (const SavedLuaSignal& saved_signal : editor_signals) {
 			if (Box<Node> target = find(saved_signal.target); target.exists()) {
@@ -392,7 +410,8 @@ void Node::reloadScripts() noexcept {
 		}
 	}
 
-	// Bring the new scripts to the point the node is at
+	// phase 5
+	// replay the lifecycle on the scripts only (the C++ side never left), in forward order
 	if (m_script_runtime) {
 		if ((reached & lifecycle_loaded) != 0) {
 			m_script_runtime->call(TickFunctionList::load);
@@ -423,6 +442,9 @@ void Node::callTick(const NodeInfo* info, TickFunctionList func_type) noexcept {
 #else
 	constexpr bool k_profile_frame_ticks = false;
 #endif
+	// per-frame ticks only get a Tracy zone when TOAST_PROFILE_NODE_TICKS is defined
+	// thousands of zones per frame would swamp the profiler
+	// Lifecycle calls are rare and always get one
 	const bool frame_tick = hasFlag(TickFunctionList::tick_mask, func_type);
 	ZoneNamed(tick_zone, k_profile_frame_ticks || !frame_tick);    // NOLINT
 	if (k_profile_frame_ticks || !frame_tick) {
@@ -431,7 +453,6 @@ void Node::callTick(const NodeInfo* info, TickFunctionList func_type) noexcept {
 
 	callTickNative(info, func_type);
 
-	// After the c++ chain fire Lua scripts at the most-derived level
 	if (info == m_info) {
 		callTickScripts(func_type);
 	}
@@ -452,35 +473,36 @@ void Node::callTickNative(const NodeInfo* info, TickFunctionList func_type) noex
 		return;
 	}
 
-	// Frame-tick functions only run on enabled nodes; lifecycle/enable callbacks always run.
 	if (hasFlag(TickFunctionList::tick_mask, func_type) && not enabled()) {
 		return;
 	}
 
-	// Walk base → derived
+	// walk base to derived
 	if (info->base_type) {
 		callTickNative(info->base_type, func_type);
 	}
 
+	// bookkeeping for reloadScripts(), done once at the most derived level
 	if (info == m_info) {
 		switch (func_type) {
 			case TickFunctionList::load: m_lifecycle |= lifecycle_loaded; break;
 			case TickFunctionList::init: m_lifecycle |= lifecycle_initialized; break;
 			case TickFunctionList::begin: m_lifecycle |= lifecycle_begun; break;
 			case TickFunctionList::on_enable: m_lifecycle |= lifecycle_enabled; break;
-			case TickFunctionList::on_disable: m_lifecycle &= static_cast<uint8_t>(~lifecycle_enabled); break;
-			case TickFunctionList::end: m_lifecycle &= static_cast<uint8_t>(~(lifecycle_begun | lifecycle_enabled)); break;
+			case TickFunctionList::on_disable: m_lifecycle &= static_cast<u8>(~lifecycle_enabled); break;
+			case TickFunctionList::end: m_lifecycle &= static_cast<u8>(~(lifecycle_begun | lifecycle_enabled)); break;
 			case TickFunctionList::destroy: m_lifecycle = 0; break;
 			default: break;
 		}
 	}
 
-	// Everything that assigns scripts builds the runtime itself
 	if (info == m_info && func_type == TickFunctionList::init && !m_script_runtime && !m_scripts.empty()) {
 		TOAST_WARN("Lua", "{} ({}) has scripts but no script runtime, so they will not run", name(), uid());
 	}
 
-	// Call this level's function
+	// pick this level's generated invoker for the stage
+	// The list only has entries for functions this exact class declares, so a level without one is skipped and
+	// the base's version isn't run twice
 	const TickFunctions& funcs = info->functions;
 	TickFunctions::Invoker invoker = nullptr;
 
@@ -506,10 +528,10 @@ void Node::callTickNative(const NodeInfo* info, TickFunctionList func_type) noex
 		invoker = funcs.early_tick;
 	} else if (hasFlag(func_type, TickFunctionList::tick) && hasFlag(funcs.list, TickFunctionList::tick)) {
 		invoker = funcs.tick;
-	} else if (hasFlag(func_type, TickFunctionList::physics_tick) && hasFlag(funcs.list, TickFunctionList::physics_tick)) {
-		invoker = funcs.physics_tick;
-	} else if (hasFlag(func_type, TickFunctionList::post_physics) && hasFlag(funcs.list, TickFunctionList::post_physics)) {
-		invoker = funcs.post_physics;
+	} else if (hasFlag(func_type, TickFunctionList::fixed_tick) && hasFlag(funcs.list, TickFunctionList::fixed_tick)) {
+		invoker = funcs.fixed_tick;
+	} else if (hasFlag(func_type, TickFunctionList::late_fixed_tick) && hasFlag(funcs.list, TickFunctionList::late_fixed_tick)) {
+		invoker = funcs.late_fixed_tick;
 	} else if (hasFlag(func_type, TickFunctionList::late_tick) && hasFlag(funcs.list, TickFunctionList::late_tick)) {
 		invoker = funcs.late_tick;
 	}
@@ -518,6 +540,12 @@ void Node::callTickNative(const NodeInfo* info, TickFunctionList func_type) noex
 		invoker(this);
 	}
 
+	// the lifecycle signals fire once per call, after every level's function has run
+	// The recursion visits the most derived level last, so that's where they go
+	// The base levels skip it
+	if (info != m_info) {
+		return;
+	}
 	switch (func_type) {
 		case TickFunctionList::on_enable: on_enable.fire(this->box()); break;
 		case TickFunctionList::on_disable: on_disable.fire(this->box()); break;
@@ -530,6 +558,8 @@ void Node::callTickNative(const NodeInfo* info, TickFunctionList func_type) noex
 void Node::propagateCallTick(const NodeInfo* info, TickFunctionList func_type) noexcept {
 	ZoneScoped;
 	ZoneNameF("propagateCallTick(%s) %s", tickFunctionName(func_type).data(), name().data());
+	// snapshot before running
+	// children created by this node's own init/begin run their stages themselves
 	std::vector<Box<Node>> children = childrenSnapshot();
 
 	callTick(info, func_type);
@@ -546,8 +576,8 @@ void Node::propagateEnable() noexcept {
 		return;
 	}
 
-	// Instantiation already set every inherited flag, so inheritedEnabled(true) would skip the children entirely.
-	// Snapshot first: a child spawned inside onEnable runs its own propagateEnable and must not get a second call
+	// inherited flags already set so inheritedEnabled skips children
+	// snapshot since a child spawned in onEnable propagates itself
 	std::vector<Box<Node>> children = childrenSnapshot();
 	callTick(info(), TickFunctionList::on_enable);
 	for (auto& child : children) {

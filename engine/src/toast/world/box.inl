@@ -1,6 +1,14 @@
+/**
+ * @file box.inl
+ * @ingroup api_world
+ */
+
 #pragma once
+
 #include "box.hpp"
 #include "toast/log.hpp"
+
+#include <toast/types.hpp>
 
 namespace toast {
 
@@ -211,7 +219,7 @@ auto Box<T>::as() const noexcept -> Box<U> {
 }
 
 template<typename T>
-auto Box<T>::rid() const noexcept -> size_t {
+auto Box<T>::rid() const noexcept -> usize {
 	return control->rid();
 }
 }

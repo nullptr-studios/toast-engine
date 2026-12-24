@@ -1,3 +1,8 @@
+/**
+ * @file tree_lock.cpp
+ * @ingroup api_ticking
+ */
+
 #include "tree_lock.hpp"
 
 #include "node.hpp"
@@ -5,20 +10,25 @@
 
 namespace toast {
 
-namespace {
+namespace _detail {
 
-thread_local int t_held = 0;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+/// Tree locks this thread holds right now; anything above 1 is a re-entrant lock and would deadlock a shared_mutex
+static thread_local int t_held = 0;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 
-void entering() noexcept {
+/// Asserts the thread holds no tree lock yet, then counts the new one
+static void entering() noexcept {
 	TOAST_ASSERT(t_held == 0, "World", "A thread asked for the lock of a node tree while it holds one");
 	++t_held;
 }
 
-void leaving() noexcept {
+/// Counts a released tree lock
+static void leaving() noexcept {
 	--t_held;
 }
 
 }
+
+using namespace _detail;
 
 TreeReadLock::TreeReadLock(const INodeOwner* owner) noexcept : m_owner(owner) {
 	if (m_owner != nullptr) {

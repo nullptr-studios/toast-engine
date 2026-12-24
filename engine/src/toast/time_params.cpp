@@ -1,3 +1,8 @@
+/**
+ * @file time_params.cpp
+ * @ingroup api_time
+ */
+
 #include "time_params.hpp"
 
 namespace toast {

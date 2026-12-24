@@ -1,5 +1,0 @@
-!branch-rules.yml
-!ci-linux-dev.yml
-!ci-linux-main.yml
-!clang-format.yml
-!release-on-merge.yml

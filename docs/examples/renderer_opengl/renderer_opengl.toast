@@ -1,0 +1,19 @@
+# Tutorial 9: a renderer from scratch in OpenGL 3.3.
+name = "Docs OpenGL Renderer"
+author = "Toast Engine"
+
+id = "com.toast.docs.renderer_opengl"
+
+namespace = "glr"
+
+version = [0, 1, 0]
+
+dependencies = []
+
+[Metadata]
+color = "Orange"
+icon = "monitor"
+description = "Draws every Cube node from the first Camera node, in an OpenGL window"
+
+[Config]
+order = 0

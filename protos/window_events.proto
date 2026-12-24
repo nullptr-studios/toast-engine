@@ -1,3 +1,9 @@
+/**
+ * @file window_events.proto
+ * @author Xein
+ * @date 15 Jun 2026
+ */
+
 syntax = "proto3";
 option optimize_for = LITE_RUNTIME;
 package proto.events;
@@ -50,4 +56,9 @@ message WindowDisplayScale {
 
 message WindowMouseLock {
   bool locked = 1;
+}
+
+// The game window (or the editor viewport) gained or lost keyboard focus.
+message WindowFocus {
+  bool focused = 1;
 }

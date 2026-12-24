@@ -1,13 +1,18 @@
+/**
+ * @file asset_proxy.cpp
+ * @ingroup api_scripting
+ */
+
 #include "asset_proxy.hpp"
 
+#include "lua_bindings.hpp"
 #include "lua_types.hpp"
 #include "node_proxy.hpp"
 #include "script_context.hpp"
 
 #include <lua.hpp>
-#include <luabridge3/LuaBridge/LuaBridge.h>
-#include <toast/assets/curve.hpp>
 #include <toast/assets/data.hpp>
+#include <toast/scripting/luabridge.hpp>
 #include <toast/world/node.hpp>
 
 namespace scripting {
@@ -39,9 +44,14 @@ auto AssetProxy::toString() const -> std::string {
 	return std::format("Asset({} #{})", m_handle.path(), m_handle.uid().get());
 }
 
-namespace {
+namespace _detail {
 
-auto camelToSnake(std::string_view name) -> std::string {
+/**
+ * @brief `MeshData` to `mesh_data`; asset type names are the snake_case of their class
+ * @param name CamelCase class name
+ * @return The snake_case name
+ */
+static auto camelToSnake(std::string_view name) -> std::string {
 	std::string result;
 	result.reserve(name.size() + 4);
 	for (char c : name) {
@@ -53,7 +63,12 @@ auto camelToSnake(std::string_view name) -> std::string {
 	return result;
 }
 
-auto expectedTypeFor(std::string_view field_type) -> std::string {
+/**
+ * @brief Asset type name a field like `std::vector<assets::Handle<ns::MeshData>>` expects
+ * @param field_type Reflected type string
+ * @return The asset type, or empty if the field isn't a handle
+ */
+static auto expectedTypeFor(std::string_view field_type) -> std::string {
 	if (field_type.starts_with("std::vector<") && field_type.ends_with('>')) {
 		field_type.remove_prefix(12);
 		field_type.remove_suffix(1);
@@ -75,6 +90,8 @@ auto expectedTypeFor(std::string_view field_type) -> std::string {
 }
 
 }
+
+using namespace _detail;
 
 auto AssetProxy::checkType(std::string_view field_type) const -> std::string {
 	if (m_handle.uid().data() == 0) {
@@ -101,8 +118,8 @@ auto dataValueToLuaRef(lua_State* l, const assets::DataValue& value) -> luabridg
 	switch (value.type()) {
 		case DataType::null: return {l};
 		case DataType::bool_t: return {l, value.as<bool>()};
-		case DataType::int_t: return {l, static_cast<lua_Integer>(value.as<int64_t>())};
-		case DataType::float_t: return {l, static_cast<lua_Number>(value.as<double>())};
+		case DataType::int_t: return {l, static_cast<lua_Integer>(value.as<i64>())};
+		case DataType::float_t: return {l, static_cast<lua_Number>(value.as<f64>())};
 		case DataType::string_t: return {l, value.as<std::string>()};
 		case DataType::vec2_t: return {l, value.as<glm::vec2>()};
 		case DataType::vec3_t: return {l, value.as<glm::vec3>()};
@@ -129,7 +146,7 @@ auto dataValueToLuaRef(lua_State* l, const assets::DataValue& value) -> luabridg
 
 		case DataType::array_t: {
 			lua_createtable(l, static_cast<int>(value.size()), 0);
-			for (size_t i = 0; i < value.size(); ++i) {
+			for (usize i = 0; i < value.size(); ++i) {
 				lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 				dataValueToLuaRef(l, value[i]).push(l);
 				lua_settable(l, -3);
@@ -151,9 +168,16 @@ auto dataValueToLuaRef(lua_State* l, const assets::DataValue& value) -> luabridg
 	return {l};
 }
 
-namespace {
+namespace _detail {
 
-auto dataFieldOrNil(const AssetProxy& proxy, const std::string& name, lua_State* l) -> luabridge::LuaRef {
+/**
+ * @brief Top-level field `name` of a loaded data asset
+ * @param proxy The asset
+ * @param name  Field name
+ * @param l     Interpreter
+ * @return The field, or nil for other asset types and missing fields
+ */
+static auto dataFieldOrNil(const AssetProxy& proxy, const std::string& name, lua_State* l) -> luabridge::LuaRef {
 	if (proxy.type() != "data" || !proxy.hasValue()) {
 		return {l};
 	}
@@ -170,76 +194,20 @@ auto AssetProxy::get(const std::string& name, lua_State* l) const -> luabridge::
 	return dataFieldOrNil(*this, name, l);
 }
 
-namespace {
-
-auto curveOf(const AssetProxy& proxy, lua_State* l) -> const assets::Curve& {
-	if (proxy.type() != "curve" || !proxy.hasValue()) {
-		luaL_error(l, "Asset '%s' (%s) is not a curve", proxy.path().c_str(), proxy.type().c_str());
-	}
-	return static_cast<const assets::Curve&>(proxy.handle().get());
-}
-
-}
-
-// Methods only a curve asset has, found through __index like the fields of a data asset
-// Any other asset gives nil for them
-template<int Method>
-auto curveMethod(lua_State* l) -> int {
-	const auto self = luabridge::Stack<AssetProxy>::get(l, 1);
-	if (!self) {
-		return luaL_error(l, "call it on a curve with a colon: curve:eval1D(t)");
-	}
-	const assets::Curve& curve = curveOf(*self, l);
-	if constexpr (Method == 4) {
-		lua_pushinteger(l, static_cast<lua_Integer>(curve.dimension()));
-		return 1;
-	}
-	const auto t = static_cast<float>(luaL_checknumber(l, 2));
-	if constexpr (Method == 0) {
-		switch (curve.dimension()) {
-			case assets::CurveDimension::d2: return luabridge::push(l, curve.eval2D(t)) ? 1 : 0;
-			case assets::CurveDimension::d3: return luabridge::push(l, curve.eval3D(t)) ? 1 : 0;
-			default: lua_pushnumber(l, curve.eval1D(t)); return 1;
-		}
-	} else if constexpr (Method == 1) {
-		lua_pushnumber(l, curve.eval1D(t));
-		return 1;
-	} else if constexpr (Method == 2) {
-		return luabridge::push(l, curve.eval2D(t)) ? 1 : 0;
-	} else {
-		return luabridge::push(l, curve.eval3D(t)) ? 1 : 0;
-	}
-}
-
-auto curveMethodOrNil(const AssetProxy& proxy, const std::string& name, lua_State* l) -> luabridge::LuaRef {
-	if (proxy.type() != "curve") {
-		return {l};
-	}
-	lua_CFunction function = nullptr;
-	if (name == "eval") {
-		function = curveMethod<0>;
-	} else if (name == "eval1D") {
-		function = curveMethod<1>;
-	} else if (name == "eval2D") {
-		function = curveMethod<2>;
-	} else if (name == "eval3D") {
-		function = curveMethod<3>;
-	} else if (name == "dimension") {
-		function = curveMethod<4>;
-	}
-	if (function == nullptr) {
-		return {l};
-	}
-	lua_pushcfunction(l, function);
-	return luabridge::LuaRef::fromStack(l);
-}
-
 auto assetProxyIndex(AssetProxy& proxy, const luabridge::LuaRef& key, lua_State* l) -> luabridge::LuaRef {
 	if (!key.isString()) {
 		return {l};
 	}
-	if (auto method = curveMethodOrNil(proxy, key.tostring(), l); !method.isNil()) {
-		return method;
+	// class methods win over data fields
+	if (const std::string name = key.tostring();
+	    name == "path" || name == "uid" || name == "hasValue" || name == "type" || name == "get") {
+		return {l};
+	}
+	if (const i32 pushed = bindings::assetIndex(l, proxy.handle(), key.tostring()); pushed > 0) {
+		if (pushed > 1) {
+			lua_pop(l, pushed - 1);
+		}
+		return luabridge::LuaRef::fromStack(l);
 	}
 	return dataFieldOrNil(proxy, key.tostring(), l);
 }

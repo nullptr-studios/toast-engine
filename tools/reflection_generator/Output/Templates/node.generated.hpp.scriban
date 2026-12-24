@@ -11,12 +11,15 @@
 {{ if node.has_asset_handle ~}}
 #include <toast/assets/asset_field_access.hpp>
 {{ end ~}}
-{{ if node.parent_slug != null ~}}
+{{ if node.parent_slug != null && !node.parent_external ~}}
 #include "{{ node.parent_slug }}.generated.hpp"
 {{ end ~}}
 #include <{{ node.source_file }}>
 
 namespace toast {
+{{ if node.namespace_name != null && node.namespace_name != "toast" ~}}
+using namespace ::{{ node.namespace_name }};
+{{ end ~}}
 namespace _detail {
 
 {{ for field in node.all_fields ~}}
@@ -39,7 +42,7 @@ namespace _detail {
 		return (static_cast<{{ node.qualified_name }}*>(obj)->*Accessor<{{ node.slug }}_method_{{ method.name }}_tag>::member)({{ method.argument_names }});
 	}
 
-	inline std::any {{ node.slug }}_method_{{ method.name }}_dyn(void* obj, std::span<const std::any> args) {
+	inline std::any {{ node.slug }}_method_{{ method.name }}_dyn(void* obj, [[maybe_unused]] std::span<const std::any> args) {
 		auto* self = static_cast<{{ node.qualified_name }}*>(obj);
 {{ if method.returns_void ~}}
 		(self->*Accessor<{{ node.slug }}_method_{{ method.name }}_tag>::member)({{ method.dynamic_arguments }});

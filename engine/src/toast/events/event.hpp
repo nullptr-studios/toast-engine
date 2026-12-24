@@ -1,215 +1,281 @@
 /**
- * @file Event.hpp
+ * @file event.hpp
  * @author Dante and Xein
  * @date 15/03/26
+ * @brief Typed, queued events: Event<T>, event::send() and event::pollEvents()
  *
- * @brief Derive your event type as `struct Derived : Event<Derived>`,
- *        call event::send<T>() to enqueue, and event::pollEvents() to dispatch
+ * An event is a plain struct that derives from `Event<Self>`. Anyone can
+ * queue one with event::send() from any thread; the main thread delivers the
+ * whole queue once per frame in event::pollEvents(), in priority order, to the
+ * callbacks registered through a Listener or ThreadListener.
+ *
+ * Event types are keyed by `typeid(T).name()`, not by address, so the same
+ * struct declared in a header shared by two extensions lands in the same
+ * subscriber list even though each DLL has its own copy of the template.
+ *
+ * @ingroup api_events
+ * @see @ref manual_events
  */
+
 #pragma once
 
-#include <any>
 #include <functional>
 #include <map>
-#include <memory>
 #include <mutex>
-#include <shared_mutex>
+#include <string>
+#include <string_view>
 #include <toast/export.hpp>
-#include <toast/lock_profiling.hpp>
-#include <toast/log.hpp>
+#include <toast/types.hpp>
 #include <type_traits>
-#include <typeindex>
+#include <typeinfo>
 #include <vector>
 
+/// Typed events, their listeners and the per-frame dispatch
 namespace event {
 
 /**
- * @brief Dispatches all queued events to their registered callbacks in priority order
- * @note Not thread-safe; call only from the main or game-logic thread
- * @note Events sent during dispatch are deferred and processed on the next call
+ * @brief Delivers every event queued since the last call
+ *
+ * The engine calls this once per frame in Engine::tick(), right after the
+ * window has pumped its OS events and before the extensions' earlyTick(). It
+ * swaps the two queue buffers first, so an event sent from inside a callback
+ * goes into the other buffer and is delivered on the next call, not this one.
+ *
+ * Each event is handed to its type's callbacks from highest priority to
+ * lowest, and stops at the first callback that returns `true`. After
+ * dispatch the event object is destroyed and its memory goes back to the
+ * pool.
+ *
+ * Calling it from inside a callback is allowed (the extension manager does it
+ * to push progress events while it builds). A nested call doesn't swap
+ * buffers; it drains whatever has been sent since the outer call began.
+ *
+ * The `events.dispatch.slow_warning` and `events.dispatch.log` parameters in
+ * EventParams turn on per-event timing here.
+ *
+ * @mainthread
+ * @see @ref manual_events
  */
-void TOAST_API pollEvents() noexcept;
+TOAST_API void pollEvents() noexcept;
 
-/// @internal
+/// Internals shared between the templates and event.cpp, not for extensions
 namespace _detail {
-/// @internal
-/// Event needs to inherit from IEvent so we get the vtable for notify
+
+/**
+ * @brief Type-erased base of every event, so the queue can hold any of them
+ *
+ * Extensions never derive from this directly; derive from Event<T>.
+ */
 struct TOAST_API IEvent {
 	virtual ~IEvent() = default;
 
-#ifdef DEBUG
-	// std::stacktrace stacktrace;
-#endif
+	/// @return Mangled type name of the event, as used for logging (`struct Foo` on MSVC)
+	[[nodiscard]]
+	virtual auto eventName() const noexcept -> std::string_view = 0;
 
 private:
-	friend void TOAST_API event::pollEvents() noexcept;
+	/// Only pollEvents() may deliver an event
+	friend TOAST_API void event::pollEvents() noexcept;
+	/// Runs the callbacks registered for the concrete type
 	virtual void notify() noexcept = 0;
 };
 
-/// @brief allocates memory in the event queue pool
-auto TOAST_API allocate(std::size_t size, std::size_t align) noexcept -> void*;
+/**
+ * @brief One registered callback, with the type erased
+ *
+ * `function` points at a heap-allocated `Event<T>::callback_t`; `destroy`
+ * knows how to delete it. Kept as a raw pair so EventInfo can live in a
+ * non-template registry.
+ */
+struct Callback {
+	void* function = nullptr;            ///< Heap-allocated `callback_t` of the event type
+	void (*destroy)(void*) = nullptr;    ///< Deletes `function` with the right type
+};
+
+/// Callbacks of one event type, ordered from highest priority to lowest; equal priorities keep insertion order
+using CallbackMap = std::multimap<i8, Callback, std::greater<>>;
+
+/**
+ * @brief Subscriber list for one event type, shared by every module
+ *
+ * Lives in the registry in event.cpp, which is never freed, so references
+ * to it stay valid for the life of the process.
+ */
+struct EventInfo {
+	std::mutex mutex;                 ///< Guards `callbacks`, `processing` and `cached`
+	CallbackMap callbacks;            ///< Every subscription, by priority
+	std::vector<void*> processing;    ///< Flattened copy of `callbacks` that notify() walks without the lock
+	bool cached = false;              ///< `processing` matches `callbacks`; cleared on every (un)subscribe
+	std::string name;                 ///< Type name this entry was registered under
+};
+
+/**
+ * @brief Returns the subscriber list for a type name, creating it on first use
+ * @param type_name Value of typeName<T>()
+ * @return A reference that stays valid until the process exits
+ * @threadsafe
+ */
+TOAST_API auto eventInfo(std::string_view type_name) noexcept -> EventInfo&;
+
+/**
+ * @brief Removes one callback and frees it, or queues the free if a dispatch is running
+ * @param info Subscriber list the iterator belongs to
+ * @param it   Iterator returned when the callback was subscribed
+ * @threadsafe Takes `info.mutex`.
+ */
+TOAST_API void unsubscribe(EventInfo& info, CallbackMap::iterator it) noexcept;
+
+/**
+ * @brief Destroys `p` now, or after the current dispatch if one is running on any thread
+ *
+ * A callback that is running might own the object being destroyed (a
+ * Listener deleting itself from inside its own callback, say), so while
+ * pollEvents() is active the delete waits for the next flush. During an
+ * extension unload (UnloadScope) it always runs immediately, because the
+ * code that would run it later is about to disappear.
+ *
+ * @param p       Object to destroy
+ * @param destroy Function that destroys it
+ * @threadsafe
+ */
+TOAST_API void deferDelete(void* p, void (*destroy)(void*)) noexcept;
+
+/**
+ * @brief Allocates room for one event in the current queue buffer and queues it
+ *
+ * The caller must hold queueMutex() and placement-new the event into the
+ * returned memory before releasing it.
+ *
+ * @param size  `sizeof` the event
+ * @param align `alignof` the event
+ * @return Memory owned by the queue buffer; freed after the event is dispatched
+ */
+TOAST_API auto allocate(usize size, usize align) noexcept -> void*;
+
+/// @return The mutex that guards both queue buffers and the active buffer index
+TOAST_API auto queueMutex() noexcept -> std::mutex&;
+
+/**
+ * @brief Returns the key an event type is registered under
+ * @tparam T Event type
+ * @return `typeid(T).name()`, compiler-specific, so an extension built with a different compiler won't share events (the ABI tag
+ * stops that from loading anyway)
+ */
+template<typename T>
+auto typeName() noexcept -> std::string_view {
+	return typeid(T).name();
 }
 
-/// @brief queue's up an event
-/// @note events sent during a PollEvents will be send on the next PollEvents
-/// @param args arguments for the constructor
+}
+
+/**
+ * @brief Queues an event of type `T`, built from `args`, for the next pollEvents()
+ *
+ * The event is constructed in place in a pooled buffer under the queue
+ * mutex, so this is cheap and safe from any thread. Nothing runs until the
+ * main thread next calls pollEvents(); if you're already inside a callback,
+ * that's the next frame.
+ *
+ * @code
+ * struct PlayerDied : event::Event<PlayerDied> {
+ *     toast::UID player;
+ *     explicit PlayerDied(toast::UID p) : player(p) { }
+ * };
+ *
+ * event::send<PlayerDied>(uid);
+ * @endcode
+ *
+ * @tparam T    Event type, derived from Event<T>
+ * @tparam Args Constructor argument types, a `static_assert` fires if T can't be built from them
+ * @param args  Forwarded to T's constructor
+ * @threadsafe
+ * @see @ref manual_events
+ */
 template<typename T, typename... Args>
   requires std::is_base_of_v<_detail::IEvent, T>
 void send(Args&&... args) noexcept;
 
+/**
+ * @brief Tells you whether anything is subscribed to `T` right now
+ *
+ * Use it to skip building an expensive event nobody listens to. ThreadListener
+ * subscriptions count, and so do disabled listeners.
+ *
+ * @tparam T Event type
+ * @return `true` if at least one callback is registered
+ * @threadsafe
+ */
 template<typename T>
   requires std::is_base_of_v<_detail::IEvent, T>
 auto hasSubscribers() noexcept -> bool;
 
-/// @class Event
-/// @brief Base class for all events. Derive your event type as `struct Derived : Event<Derived>`.
-///
-/// @details
-///
-/// Maps callbacks to specific priorities that define the execution order
-/// If a callback returns @c true it consumes the event, preventing further propagation
-///
-/// @internal
-///
-/// We have a multimap<priority, callback> that maps callbacks to their priorities; when we subscribe we return
-/// an iterator to that specific callback to the event::Listener, which is how unsubscribe works; it just
-/// erases that iterator. std::multimap guarantees iterators are never invalidated on insert/erase
-///
-/// To keep it thread safe and leverage cache locality, every subscribe/unsubscribe marks the cache dirty;
-/// on notify we rebuild the processing vector from the map and iterate that; this lets the user safely
-/// add or remove callbacks from within a callback itself
-///
+/**
+ * @brief Base class for an event type, using CRTP
+ *
+ * Derive your event from `Event<YourEvent>` and give it whatever fields and
+ * constructors you like. The constructor of Event itself is private and
+ * befriends `T`, so `struct A : Event<B>` won't compile, which catches the
+ * classic copy-paste mistake.
+ *
+ * Events that a ThreadListener receives are copied, so they must be copy
+ * constructible. Everything else only needs to be constructible from the
+ * arguments you pass to send().
+ *
+ * @code
+ * struct ScoreChanged : event::Event<ScoreChanged> {
+ *     i32 score = 0;
+ *     explicit ScoreChanged(i32 s) : score(s) { }
+ * };
+ *
+ * event::Listener listener;
+ * listener.subscribe<ScoreChanged>([](ScoreChanged& e) { TOAST_INFO("Game", "score {}", e.score); });
+ * event::send<ScoreChanged>(120);
+ * @endcode
+ *
+ * @tparam T The event type itself
+ * @see @ref manual_events
+ */
 template<typename T>
 struct Event : _detail::IEvent {
+	/// Listener registers callbacks through subscribe()
 	friend class Listener;
+	/// ThreadListener registers its receiver through subscribe()
 	friend class ThreadListener;
-	friend struct EventSystem;
+	/// Only the derived event can construct its base
 	friend T;
-	/// @brief callbacks that return 'true' are consumed and do not propogate
+
+	/// Stored callback type, return `true` to consume the event and stop lower priorities
 	using callback_t = std::move_only_function<bool(T&)>;
-	using iterator_t = std::multimap<char, void*, std::greater<>>::iterator;
+
+	/// @return Mangled name of `T`, the same string the registry uses as its key
+	[[nodiscard]]
+	auto eventName() const noexcept -> std::string_view override {
+		return _detail::typeName<T>();
+	}
+
+	/**
+	 * @brief Subscriber list for `T`, looked up once per module and cached in a function-local static
+	 * @return The shared EventInfo; valid for the life of the process
+	 * @threadsafe
+	 */
+	static auto info() noexcept -> _detail::EventInfo&;
 
 private:
 	Event() = default;
 
-	static void ensureRegistered() noexcept;
+	/**
+	 * @brief Adds a callback for `T` at a priority
+	 * @param priority Higher runs first, range is that of i8, -128 to 127
+	 * @param callback Moved onto the heap and owned by the subscriber list
+	 * @return Iterator to pass to _detail::unsubscribe()
+	 * @threadsafe Takes `info().mutex`.
+	 */
+	static auto subscribe(i8 priority, callback_t&& callback) noexcept -> _detail::CallbackMap::iterator;
 
-	/// @brief registers a callback to the event callbacks
-	/// @param priority higher number callbacks first
-	/// @param callback
-	static auto subscribe(char priority, callback_t&& callback) noexcept -> iterator_t;
-
-	/// @brief Removes a previously registered callback
-	/// @param it iterator to the callback the function will remove
-	static void unsubscribe(iterator_t it) noexcept;
-
-	/// @brief executes all of the callbacks in order from highest priority to lowest
+	/// Runs the callbacks for `T` in priority order until one returns `true`
 	void notify() noexcept override;
 };
 
-/**
- * @brief Internal dispatch table for the event system
- *
- * One EventInfo entry exists per registered event type. Do not use this struct directly;
- * go through Listener::subscribe() to register callbacks and event::send() to enqueue events.
- */
-struct TOAST_API EventSystem {
-	/**
-	 * @brief Per-type callback registry
-	 *
-	 * callbacks is a priority-sorted multimap from priority char to type-erased function pointer.
-	 * processing is a flat snapshot rebuilt from callbacks when cached is false; rebuilding
-	 * on-demand lets subscribers add or remove callbacks from within a callback without
-	 * invalidating iteration.
-	 */
-	struct EventInfo {
-		std::mutex mutex;
-		std::multimap<char, void*, std::greater<>> callbacks;
-		std::vector<void*> processing;
-		bool cached = false;
-	};
-
-	/// Dispatch table keyed by event type; one entry per registered event type
-	static std::unordered_map<std::type_index, EventInfo> event_data;
-
-	/// Guards event_data and unsubscribe_map
-	static TOAST_SHARED_LOCKABLE_BASE(std::shared_mutex) registration_mutex;
-
-	/// Unsubscribes a callback of the given type
-	static void unsubscribeAny(std::type_index type, const std::any& iterator);
-
-	template<typename T>
-	static auto info() noexcept -> EventInfo&;
-
-	/// Protects the event queue memory pool during concurrent sends
-	static TOAST_LOCKABLE_BASE(std::mutex) pool_mutex;
-
-	/// Type-erased unsubscribe functions keyed by event type; used by Listener to erase iterators without the concrete type
-	/// Plain pointers: a std::function made in the game DLL would call into it from this map's destructor after unload
-	static std::unordered_map<std::type_index, void (*)(const std::any&)> unsubscribe_map;
-
-	/// Deferred-delete queue; callbacks that unsubscribed during pollEvents are freed here on the next call
-	/// to avoid invalidating the processing vector mid-dispatch
-	static std::vector<std::unique_ptr<void, void (*)(void*)>> deletion_queue;
-
-	/// Protects the event queue memory pool during concurrent sends
-	static TOAST_LOCKABLE_BASE(std::mutex) deletion_mutex;
-
-	template<typename T>
-	static void registerEvent() {
-		static_assert(std::is_base_of_v<Event<T>, T>, "CONTRACT VIOLATION: You Must Inhert as 'struct Derived : Event<Derived>'");
-		std::unique_lock registration_lock(registration_mutex);
-		if (event_data.contains(typeid(T))) {
-			// guard against cross-DLL double-registration; same type can be registered from multiple translation units on Windows
-			return;
-		}
-		TOAST_INFO("Events", "Registering Event Type: {}", typeid(T).name());
-		event_data.emplace( // this is goofy because eventinfo has a mutex inside it
-		    std::piecewise_construct,
-		    std::forward_as_tuple(typeid(T)),
-		    std::forward_as_tuple()
-		);
-
-		EventSystem::unsubscribe_map.emplace(typeid(T), [](const std::any& iter) {
-			auto it = std::any_cast<typename Event<T>::iterator_t>(iter);
-			Event<T>::unsubscribe(it);
-		});
-	}
-};
-
-/**
- * @brief Specialization point that exposes a C++ event type over the C# FFI via protobuf
- *
- * Specialize this template next to your ProtoTraits and use TOAST_PROTO_EVENT() to register it.
- * The specialization must define:
- *   - using Proto: the generated protobuf message type
- *   - using Event: the C++ event type (usually the same as T)
- *   - toProto(const T&): converts a C++ event to its protobuf form for serialization
- *   - fromProto(const Proto&): reconstructs a C++ event from its protobuf form
- *
- * @tparam T The C++ event type; must also satisfy ExposedEvent after specialization
- * @see ExposedEvent, TOAST_PROTO_EVENT
- */
-template<typename T>
-struct ProtoTraits;
-
-/**
- * @brief Satisfied when ProtoTraits<T> is fully specialized with both conversion functions
- *
- * Used as a constraint on registerProtoEvent<T>() and TOAST_PROTO_EVENT(). An event type
- * that satisfies ExposedEvent can be sent from C# and received in C++, and vice versa.
- */
-template<typename T>
-concept ExposedEvent = requires(const T& e, const typename ProtoTraits<T>::Proto& p) {
-	typename ProtoTraits<T>::Proto;
-	typename ProtoTraits<T>::Event;
-	{ ProtoTraits<T>::toProto(e) } -> std::same_as<typename ProtoTraits<T>::Proto>;
-	{ ProtoTraits<T>::fromProto(p) } -> std::same_as<typename ProtoTraits<T>::Event>;
-};
-
-// register all exposed events into a registry
-void registerProtoEvents();
-
 }
 
-#include "event.inl"
+#include <toast/events/event.inl>

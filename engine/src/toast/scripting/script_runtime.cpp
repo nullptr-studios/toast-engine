@@ -1,7 +1,13 @@
+/**
+ * @file script_runtime.cpp
+ * @ingroup api_scripting
+ */
+
 #include "script_runtime.hpp"
 
 #include "asset_proxy.hpp"
-#include "lua_event.hpp"
+#include "lua_bindings.hpp"
+#include "lua_event_proxy.hpp"
 #include "lua_signal.hpp"
 #include "lua_state.hpp"
 #include "lua_types.hpp"
@@ -22,24 +28,36 @@
 
 namespace scripting {
 
-namespace {
+namespace _detail {
 
-auto isCallableProxyKey(std::string_view key, const toast::NodeInfo* info) noexcept -> bool {
-	// Builtin methods
+/**
+ * @brief true if `self.KEY` should resolve to a callable method (a Node built-in or reflected method) rather than a
+ * value
+ * @param key  Key
+ * @param info Node type, may be nullptr
+ * @return Whether to return a method closure
+ */
+static auto isCallableProxyKey(std::string_view key, const toast::NodeInfo* info) noexcept -> bool {
 	if (key == "find" || key == "search" || key == "parent" || key == "root" || key == "searchType" || key == "getChildren" ||
 	    key == "create" || key == "exists" || key == "name" || key == "uid" || key == "addDependsOn" || key == "interactsWith" ||
-	    key == "call" || key == "enabled") {
+	    key == "call" || key == "enabled" || key == "playMode") {
 		return true;
 	}
 	return info != nullptr && info->getMethod(key) != nullptr;
 }
 
+/// Registry name of the metatable for ScriptBinding userdata (holds only `__gc`)
 constexpr const char* k_binding_metatable = "toast.ScriptBinding";
+/// Error raised when a stale `self` is used
 constexpr const char* k_unloaded_instance_message =
     "this script instance was unloaded (the script was reloaded or its node destroyed); stale references to self cannot be used";
 
-/// Pushes a userdata that keeps the binding of an instance alive for as long as Lua references it
-void pushBinding(lua_State* l, const std::shared_ptr<ScriptBinding>& binding) {
+/**
+ * @brief Pushes a userdata holding a shared_ptr copy of the binding; `__gc` releases it
+ * @param l       Interpreter
+ * @param binding Binding to share
+ */
+static void pushBinding(lua_State* l, const std::shared_ptr<ScriptBinding>& binding) {
 	void* memory = lua_newuserdatauv(l, sizeof(std::shared_ptr<ScriptBinding>), 0);
 	new (memory) std::shared_ptr<ScriptBinding>(binding);
 	if (luaL_newmetatable(l, k_binding_metatable) != 0) {
@@ -52,19 +70,32 @@ void pushBinding(lua_State* l, const std::shared_ptr<ScriptBinding>& binding) {
 	lua_setmetatable(l, -2);
 }
 
-/// The binding stored in the userdata at index, or null when that is not a binding
-auto bindingAt(lua_State* l, int index) -> ScriptBinding* {
+/**
+ * @param l     Interpreter
+ * @param index Slot of a binding userdata
+ * @return The binding, or nullptr; doesn't type-check
+ */
+static auto bindingAt(lua_State* l, int index) -> ScriptBinding* {
 	auto* handle = static_cast<std::shared_ptr<ScriptBinding>*>(lua_touserdata(l, index));
 	return handle != nullptr ? handle->get() : nullptr;
 }
 
-/// Like bindingAt(), but null once the instance that created the binding is gone
-auto liveBinding(lua_State* l, int index) -> ScriptBinding* {
+/**
+ * @param l     Interpreter
+ * @param index Slot
+ * @return The binding if it's still alive, else nullptr
+ */
+static auto liveBinding(lua_State* l, int index) -> ScriptBinding* {
 	ScriptBinding* binding = bindingAt(l, index);
 	return binding != nullptr && binding->alive.load(std::memory_order_acquire) ? binding : nullptr;
 }
 
-auto selfMethodDispatch(lua_State* l) -> int {
+/**
+ * @brief C closure for `self:method(...)` on node methods; upvalues are the name and the binding
+ * @param l Interpreter
+ * @return Results pushed
+ */
+static auto selfMethodDispatch(lua_State* l) -> int {
 	const char* name = lua_tostring(l, lua_upvalueindex(1));
 	ScriptBinding* binding = liveBinding(l, lua_upvalueindex(2));
 	if (binding == nullptr || name == nullptr) {
@@ -75,7 +106,12 @@ auto selfMethodDispatch(lua_State* l) -> int {
 	return nodeProxyDispatchMethod(binding->proxy, name, l, args_base, n_args);
 }
 
-auto phaseToLuaName(toast::TickFunctionList phase) noexcept -> const char* {
+/**
+ * @brief Lua function name for a lifecycle phase
+ * @param phase Single phase flag
+ * @return The name, or nullptr for a non-phase
+ */
+static auto phaseToLuaName(toast::TickFunctionList phase) noexcept -> const char* {
 	using F = toast::TickFunctionList;
 	switch (phase) {
 		case F::load: return "load";
@@ -89,18 +125,28 @@ auto phaseToLuaName(toast::TickFunctionList phase) noexcept -> const char* {
 		case F::on_disable: return "onDisable";
 		case F::early_tick: return "earlyTick";
 		case F::tick: return "tick";
-		case F::physics_tick: return "physicsTick";
-		case F::post_physics: return "postPhysics";
+		case F::fixed_tick: return "fixedTick";
+		case F::late_fixed_tick: return "lateFixedTick";
 		case F::late_tick: return "lateTick";
 		default: return nullptr;
 	}
 }
 
-auto isExportableKey(const luabridge::LuaRef& key) -> bool {
+/**
+ * @param key Table key
+ * @return true for string keys not starting with `_`
+ */
+static auto isExportableKey(const luabridge::LuaRef& key) -> bool {
 	return key.isString() && !key.tostring().starts_with('_');
 }
 
-auto classifyLeaf(lua_State* l, const luabridge::LuaRef& v) -> std::optional<LuaVarDesc> {
+/**
+ * @brief Var kind of a single (non-table) value
+ * @param l Interpreter
+ * @param v Value
+ * @return A desc with kind and ref_type filled, or nullopt for an unsupported type
+ */
+static auto classifyLeaf(lua_State* l, const luabridge::LuaRef& v) -> std::optional<LuaVarDesc> {
 	LuaVarDesc d;
 	if (v.isBool()) {
 		d.kind = LuaVarKind::boolean;
@@ -141,6 +187,7 @@ auto classifyLeaf(lua_State* l, const luabridge::LuaRef& v) -> std::optional<Lua
 		const TypeMarker& marker = v.unsafe_cast<TypeMarker>();
 		d.kind = marker.kind == TypeMarker::Kind::node ? LuaVarKind::node_ref : LuaVarKind::asset_ref;
 		d.ref_type = marker.type_name;
+		d.ref_schema = marker.schema;
 		return d;
 	}
 	if (v.isInstance<NodeProxy>()) {
@@ -159,12 +206,22 @@ auto classifyLeaf(lua_State* l, const luabridge::LuaRef& v) -> std::optional<Lua
 	return std::nullopt;
 }
 
-auto declPos(std::string_view src, std::string_view key, size_t from) -> size_t {
-	size_t pos = from;
+/**
+ * @brief Finds where `key = ...` is first written in the source, at or after `from`
+ *
+ * Plain text search: matches `M.key =`, `key =` inside a table constructor, and also a same-named key in an unrelated
+ * table, so the order is a good guess, not a parse.
+ * @param src  Source
+ * @param key  Key
+ * @param from Start offset
+ * @return Offset of the key, or npos
+ */
+static auto declPos(std::string_view src, std::string_view key, usize from) -> usize {
+	usize pos = from;
 	while ((pos = src.find(key, pos)) != std::string_view::npos) {
 		const char before = pos > 0 ? src[pos - 1] : ' ';
 		const bool boundary = std::isalnum(static_cast<unsigned char>(before)) == 0 && before != '_';
-		size_t after = pos + key.size();
+		usize after = pos + key.size();
 		while (after < src.size() && std::isspace(static_cast<unsigned char>(src[after])) != 0) {
 			++after;
 		}
@@ -177,7 +234,11 @@ auto declPos(std::string_view src, std::string_view key, size_t from) -> size_t 
 	return std::string_view::npos;
 }
 
-auto trim(std::string_view text) -> std::string_view {
+/**
+ * @param text Text
+ * @return It without leading and trailing whitespace
+ */
+static auto trim(std::string_view text) -> std::string_view {
 	while (!text.empty() && std::isspace(static_cast<unsigned char>(text.front())) != 0) {
 		text.remove_prefix(1);
 	}
@@ -187,7 +248,12 @@ auto trim(std::string_view text) -> std::string_view {
 	return text;
 }
 
-auto annotationString(std::string_view value) -> std::string {
+/**
+ * @brief Annotation argument with one pair of surrounding quotes removed
+ * @param value Raw argument
+ * @return The text
+ */
+static auto annotationString(std::string_view value) -> std::string {
 	value = trim(value);
 	if (value.size() >= 2 && ((value.front() == '"' && value.back() == '"') || (value.front() == '\'' && value.back() == '\''))) {
 		value.remove_prefix(1);
@@ -196,7 +262,13 @@ auto annotationString(std::string_view value) -> std::string {
 	return std::string(value);
 }
 
-auto parseNumber(std::string_view& text, double& value) -> bool {
+/**
+ * @brief Reads one number from the front of `text` and advances past it
+ * @param text  Input, consumed
+ * @param value Result
+ * @return false if there's no number
+ */
+static auto parseNumber(std::string_view& text, f64& value) -> bool {
 	text = trim(text);
 	if (text.empty()) {
 		return false;
@@ -207,18 +279,27 @@ auto parseNumber(std::string_view& text, double& value) -> bool {
 	if (error != std::errc {} || next == begin) {
 		return false;
 	}
-	text.remove_prefix(static_cast<size_t>(next - begin));
+	text.remove_prefix(static_cast<usize>(next - begin));
 	return true;
 }
 
-auto leadingAnnotations(std::string_view src, size_t declaration_pos) -> std::vector<std::string_view> {
-	const size_t declaration_line = src.rfind('\n', declaration_pos);
-	size_t line_start = declaration_line == std::string_view::npos ? 0 : declaration_line + 1;
+/**
+ * @brief Collects the `---@` lines directly above a declaration
+ *
+ * Walks up line by line, skipping blank lines, and stops at the first line that isn't an annotation (so a plain `--`
+ * comment between them cuts the block off).
+ * @param src             Source
+ * @param declaration_pos Offset inside the declaration line
+ * @return The annotations without `---@`, top to bottom
+ */
+static auto leadingAnnotations(std::string_view src, usize declaration_pos) -> std::vector<std::string_view> {
+	const usize declaration_line = src.rfind('\n', declaration_pos);
+	usize line_start = declaration_line == std::string_view::npos ? 0 : declaration_line + 1;
 	std::vector<std::string_view> annotations;
 	while (line_start > 0) {
-		const size_t line_end = line_start - 1;
-		const size_t previous_newline = line_end == 0 ? std::string_view::npos : src.rfind('\n', line_end - 1);
-		const size_t previous_start = previous_newline == std::string_view::npos ? 0 : previous_newline + 1;
+		const usize line_end = line_start - 1;
+		const usize previous_newline = line_end == 0 ? std::string_view::npos : src.rfind('\n', line_end - 1);
+		const usize previous_start = previous_newline == std::string_view::npos ? 0 : previous_newline + 1;
 		const std::string_view line = trim(src.substr(previous_start, line_end - previous_start));
 
 		if (line.empty()) {
@@ -235,25 +316,39 @@ auto leadingAnnotations(std::string_view src, size_t declaration_pos) -> std::ve
 	return annotations;
 }
 
-auto isIdentifierChar(char c) -> bool {
+/**
+ * @param c Character
+ * @return true for letters, digits and `_`
+ */
+static auto isIdentifierChar(char c) -> bool {
 	return std::isalnum(static_cast<unsigned char>(c)) != 0 || c == '_';
 }
 
-auto functionDeclPos(std::string_view src, std::string_view name) -> size_t {
-	size_t pos = 0;
+/**
+ * @brief Finds where a function is declared, so its `---@param` lines can be read
+ * @param src  Source
+ * @param name Function name
+ * @return Offset of the declaration, or npos
+ */
+static auto functionDeclPos(std::string_view src, std::string_view name) -> usize {
+	// Two spellings are recognized:
+	//   function M:name(  /  function M.name(  /  function name(   -> offset of `function`
+	//   M.name = function(                                         -> offset of the name
+	// Each hit of `name` is checked for identifier boundaries first, so `tick` doesn't match `lateTick`.
+	usize pos = 0;
 	while ((pos = src.find(name, pos)) != std::string_view::npos) {
-		const size_t end = pos + name.size();
+		const usize end = pos + name.size();
 		const char before = pos > 0 ? src[pos - 1] : ' ';
 		if (isIdentifierChar(before) || (end < src.size() && isIdentifierChar(src[end]))) {
 			pos = end;
 			continue;
 		}
-		size_t after = end;
+		usize after = end;
 		while (after < src.size() && (src[after] == ' ' || src[after] == '\t')) {
 			++after;
 		}
 		if (after < src.size() && src[after] == '(') {
-			size_t start = pos;
+			usize start = pos;
 			if (start > 0 && (src[start - 1] == '.' || src[start - 1] == ':')) {
 				--start;
 				while (start > 0 && isIdentifierChar(src[start - 1])) {
@@ -276,15 +371,20 @@ auto functionDeclPos(std::string_view src, std::string_view name) -> size_t {
 	return std::string_view::npos;
 }
 
-void applyFunctionAnnotations(LuaFunctionDesc& function, std::string_view src) {
+/**
+ * @brief Fills parameter_types from `---@param name type` (or `---@type`) lines above the function; others stay "any"
+ * @param function Function to update
+ * @param src      Source
+ */
+static void applyFunctionAnnotations(LuaFunctionDesc& function, std::string_view src) {
 	function.parameter_types.assign(function.parameters.size(), "any");
-	const size_t declaration = functionDeclPos(src, function.name);
+	const usize declaration = functionDeclPos(src, function.name);
 	if (declaration == std::string_view::npos) {
 		return;
 	}
 	for (std::string_view annotation : leadingAnnotations(src, declaration)) {
 		annotation = trim(annotation);
-		const size_t tag_end = annotation.find_first_of(" \t");
+		const usize tag_end = annotation.find_first_of(" \t");
 		if (tag_end == std::string_view::npos) {
 			continue;
 		}
@@ -293,7 +393,7 @@ void applyFunctionAnnotations(LuaFunctionDesc& function, std::string_view src) {
 			continue;
 		}
 		std::string_view rest = trim(annotation.substr(tag_end));
-		const size_t name_end = rest.find_first_of(" \t");
+		const usize name_end = rest.find_first_of(" \t");
 		if (name_end == std::string_view::npos) {
 			continue;
 		}
@@ -307,12 +407,20 @@ void applyFunctionAnnotations(LuaFunctionDesc& function, std::string_view src) {
 			type.remove_suffix(1);
 		}
 		if (const auto it = std::ranges::find(function.parameters, name); it != function.parameters.end() && !type.empty()) {
-			function.parameter_types[static_cast<size_t>(it - function.parameters.begin())] = std::string(type);
+			function.parameter_types[static_cast<usize>(it - function.parameters.begin())] = std::string(type);
 		}
 	}
 }
 
-void applyFieldAnnotations(LuaVarDesc& desc, std::string_view src, size_t declaration_pos, std::string_view script_name) {
+/**
+ * @brief Applies `@name`, `@readonly`, `@hidden`, `@unit`, `@range` and `@enum` to a var; bad ones warn and are
+ * skipped
+ * @param desc            Var to update
+ * @param src             Source
+ * @param declaration_pos Where the var is declared (npos: nothing to do)
+ * @param script_name     Script path for warnings
+ */
+static void applyFieldAnnotations(LuaVarDesc& desc, std::string_view src, usize declaration_pos, std::string_view script_name) {
 	if (declaration_pos == std::string_view::npos) {
 		return;
 	}
@@ -321,7 +429,7 @@ void applyFieldAnnotations(LuaVarDesc& desc, std::string_view src, size_t declar
 
 	for (std::string_view annotation : annotations) {
 		annotation = trim(annotation);
-		const size_t separator = annotation.find_first_of(" \t");
+		const usize separator = annotation.find_first_of(" \t");
 		const std::string_view tag = annotation.substr(0, separator);
 		const std::string_view arguments =
 		    separator == std::string_view::npos ? std::string_view {} : trim(annotation.substr(separator));
@@ -342,8 +450,8 @@ void applyFieldAnnotations(LuaVarDesc& desc, std::string_view src, size_t declar
 			}
 		} else if (tag == "range") {
 			std::string_view rest = arguments;
-			double min = 0.0;
-			double max = 0.0;
+			f64 min = 0.0;
+			f64 max = 0.0;
 			if (!parseNumber(rest, min) || !parseNumber(rest, max) || !trim(rest).empty() || min > max) {
 				TOAST_WARN("Lua", "{}: invalid @range on '{}'; expected two numbers with min <= max", script_name, desc.path);
 				continue;
@@ -358,7 +466,7 @@ void applyFieldAnnotations(LuaVarDesc& desc, std::string_view src, size_t declar
 			std::vector<std::string> options;
 			std::string_view rest = arguments;
 			while (!(rest = trim(rest)).empty()) {
-				const size_t end = rest.find_first_of(" \t");
+				const usize end = rest.find_first_of(" \t");
 				const std::string_view option = rest.substr(0, end);
 				if (std::ranges::find(options, option) == options.end()) {
 					options.emplace_back(option);
@@ -374,11 +482,18 @@ void applyFieldAnnotations(LuaVarDesc& desc, std::string_view src, size_t declar
 	}
 }
 
+/**
+ * @brief Sorts schema entries into source order (Lua table iteration order is random)
+ * @tparam T      Any type with a `name` member
+ * @param entries Entries
+ * @param src     Source
+ * @param from    Offset to search from (the enclosing group's position)
+ */
 template<typename T>
-void sortByDeclaration(std::vector<T>& entries, std::string_view src, size_t from) {
+static void sortByDeclaration(std::vector<T>& entries, std::string_view src, usize from) {
 	std::ranges::stable_sort(entries, [&](const T& a, const T& b) {
-		const size_t pa = declPos(src, a.name, from);
-		const size_t pb = declPos(src, b.name, from);
+		const usize pa = declPos(src, a.name, from);
+		const usize pb = declPos(src, b.name, from);
 		if (pa != pb) {
 			return pa < pb;
 		}
@@ -386,7 +501,14 @@ void sortByDeclaration(std::vector<T>& entries, std::string_view src, size_t fro
 	});
 }
 
-auto scriptInstanceIndex(lua_State* l) -> int {
+/**
+ * @brief `__index` of a script's `self`: runs only for keys the table itself doesn't have
+ *
+ * Node methods come back as closures bound to the binding; everything else goes through nodeProxyIndex().
+ * @param l Interpreter (table at 1, key at 2, binding as upvalue 1)
+ * @return 1
+ */
+static auto scriptInstanceIndex(lua_State* l) -> int {
 	ScriptBinding* binding = liveBinding(l, lua_upvalueindex(1));
 	if (binding == nullptr) {
 		return luaL_error(l, k_unloaded_instance_message);
@@ -406,14 +528,21 @@ auto scriptInstanceIndex(lua_State* l) -> int {
 		return 1;
 	}
 
-	// Not a method so delegate to nodeProxyIndex which handles field reads
 	luabridge::LuaRef key_ref = luabridge::LuaRef::fromStack(l, 2);
 	auto result = nodeProxyIndex(*np, key_ref, l);
 	result.push(l);
 	return 1;
 }
 
-auto scriptInstanceNewindex(lua_State* l) -> int {
+/**
+ * @brief `__newindex` of a script's `self`: reflected fields go to the node, everything else into the table
+ *
+ * Order: reflected field, then extension assign hooks, then a raw set on the table. So `self.speed = 2` on a node with
+ * an `m_speed` field writes the node, not the script.
+ * @param l Interpreter (table, key, value; binding as upvalue 1)
+ * @return 0
+ */
+static auto scriptInstanceNewindex(lua_State* l) -> int {
 	ScriptBinding* binding = liveBinding(l, lua_upvalueindex(1));
 	if (binding == nullptr) {
 		return luaL_error(l, k_unloaded_instance_message);
@@ -423,7 +552,6 @@ auto scriptInstanceNewindex(lua_State* l) -> int {
 	if (lua_type(l, 2) == LUA_TSTRING) {
 		const char* key = lua_tostring(l, 2);
 		if (np->hasField(key)) {
-			// Route the write through the proxy
 			luabridge::LuaRef key_ref = luabridge::LuaRef::fromStack(l, 2);
 			luabridge::LuaRef val_ref = luabridge::LuaRef::fromStack(l, 3);
 			nodeProxyNewindex(*np, key_ref, val_ref, l);
@@ -431,7 +559,13 @@ auto scriptInstanceNewindex(lua_State* l) -> int {
 		}
 	}
 
-	// Not a reflected field
+	if (lua_type(l, 2) == LUA_TSTRING && np->exists()) {
+		const std::string key = lua_tostring(l, 2);
+		if (scripting::bindings::nodeAssign(l, np->box(), key, 3)) {
+			return 0;
+		}
+	}
+
 	lua_pushvalue(l, 2);
 	lua_pushvalue(l, 3);
 	lua_rawset(l, 1);
@@ -440,8 +574,10 @@ auto scriptInstanceNewindex(lua_State* l) -> int {
 
 }
 
+using namespace _detail;
+
 ScriptInstance::ScriptInstance(
-    size_t vm_index, lua_State* l, const assets::Handle<assets::Script>& script, NodeProxy proxy,
+    usize vm_index, lua_State* l, const assets::Handle<assets::Script>& script, NodeProxy proxy,
     std::shared_ptr<RuntimeToken> token
 )
     : m_state(l),
@@ -458,11 +594,10 @@ ScriptInstance::ScriptInstance(
 	ZoneScopedN("Lua load");    // NOLINT
 	ZoneNameF("Lua load %s", m_name.c_str());
 
-	const std::vector<uint8_t>& bytes = script->get();
+	const std::vector<u8>& bytes = script->get();
 	const std::string_view src(reinterpret_cast<const char*>(bytes.data()), bytes.size());
 	const std::string chunk_name = std::format("={}", script.path());
 
-	// Load the source as a Lua chunk
 	int load_status = luaL_loadbufferx(l, src.data(), src.size(), chunk_name.c_str(), nullptr);
 	if (load_status != LUA_OK) {
 		TOAST_ERROR("Lua", "ScriptInstance: failed to load '{}': {}", script.path(), lua_tostring(l, -1));
@@ -470,8 +605,6 @@ ScriptInstance::ScriptInstance(
 		return;
 	}
 
-	// Run the chunk
-	// expect exactly a lua table as a return value
 	int pcall_status = LUA_OK;
 	{
 		const ScriptNodeContextScope load_context(m_binding->proxy.box(), m_token);
@@ -508,7 +641,6 @@ auto nodeOfSelfTable(const luabridge::LuaRef& table) -> NodeProxy {
 	table.push(l);
 	if (lua_getmetatable(l, -1) != 0) {
 		lua_getfield(l, -1, "__index");
-		// The metatable of a self table carries the binding as the first upvalue of its __index closure
 		if (lua_iscfunction(l, -1) != 0 && lua_tocfunction(l, -1) == scriptInstanceIndex && lua_getupvalue(l, -1, 1) != nullptr) {
 			if (const ScriptBinding* binding = liveBinding(l, -1)) {
 				result = binding->proxy;
@@ -519,9 +651,19 @@ auto nodeOfSelfTable(const luabridge::LuaRef& table) -> NodeProxy {
 	return result;
 }
 
+auto toNodeProxy(const luabridge::LuaRef& value) -> std::optional<NodeProxy> {
+	if (value.isInstance<NodeProxy>()) {
+		return value.unsafe_cast<NodeProxy>();
+	}
+	// a script's self is a plain table whose metatable leads back to its node
+	if (NodeProxy owner = nodeOfSelfTable(value); owner.exists()) {
+		return owner;
+	}
+	return std::nullopt;
+}
+
 ScriptInstance::~ScriptInstance() {
 	if (m_binding) {
-		// Closures that Lua keeps alive past this point fail with a clear error instead of reading freed memory
 		m_binding->alive.store(false, std::memory_order_release);
 	}
 	if (m_self) {
@@ -543,8 +685,8 @@ void ScriptInstance::snapshotTickMask() noexcept {
 	  F::on_disable,
 	  F::early_tick,
 	  F::tick,
-	  F::physics_tick,
-	  F::post_physics,
+	  F::fixed_tick,
+	  F::late_fixed_tick,
 	  F::late_tick,
 	};
 	for (F phase : all_phases) {
@@ -558,6 +700,11 @@ void ScriptInstance::snapshotTickMask() noexcept {
 void ScriptInstance::extractSchema(std::string_view src) noexcept {
 	ZoneScopedN("Lua schema");    // NOLINT
 
+	// Two passes. First walk the live table: every function key goes into m_function_names (private ones
+	// too, the tick mask needs `_end`); exported keys become functions, signals, vars, or groups. Tables
+	// nest at most group/subgroup; a table whose element 1 is a value is an array var instead. Second,
+	// use the source text to put everything in declaration order and to read `---@` annotations, since
+	// neither survives in the table.
 	m_schema = {};
 	if (!m_valid) {
 		return;
@@ -621,7 +768,6 @@ void ScriptInstance::extractSchema(std::string_view src) noexcept {
 			continue;
 		}
 
-		// Leaf or array at the top level
 		if (auto desc = classify(key, "", val)) {
 			m_schema.fields.push_back(std::move(*desc));
 			continue;
@@ -630,7 +776,6 @@ void ScriptInstance::extractSchema(std::string_view src) noexcept {
 			continue;    // unsupported leaf
 		}
 
-		// Stringkeyed table = inspector group
 		LuaGroup group;
 		group.name = key;
 		for (luabridge::Iterator git(val); !git.isNil(); ++git) {
@@ -648,8 +793,6 @@ void ScriptInstance::extractSchema(std::string_view src) noexcept {
 				continue;
 			}
 
-			// Nested table inside a group = subgroup
-			// Anything deeper is just not supported
 			LuaSubgroup sub;
 			sub.name = gkey;
 			const std::string sub_prefix = std::format("{}/{}", group.name, sub.name);
@@ -681,12 +824,12 @@ void ScriptInstance::extractSchema(std::string_view src) noexcept {
 		applyFunctionAnnotations(function, src);
 	}
 	for (LuaGroup& group : m_schema.groups) {
-		const size_t group_pos = declPos(src, group.name, 0);
-		const size_t from = group_pos == std::string_view::npos ? 0 : group_pos;
+		const usize group_pos = declPos(src, group.name, 0);
+		const usize from = group_pos == std::string_view::npos ? 0 : group_pos;
 		sortByDeclaration(group.fields, src, from);
 		sortByDeclaration(group.subgroups, src, from);
 		for (LuaSubgroup& sub : group.subgroups) {
-			const size_t sub_pos = declPos(src, sub.name, from);
+			const usize sub_pos = declPos(src, sub.name, from);
 			sortByDeclaration(sub.fields, src, sub_pos == std::string_view::npos ? from : sub_pos);
 		}
 	}
@@ -695,14 +838,14 @@ void ScriptInstance::extractSchema(std::string_view src) noexcept {
 		applyFieldAnnotations(field, src, declPos(src, field.name, 0), m_name);
 	}
 	for (LuaGroup& group : m_schema.groups) {
-		const size_t group_pos = declPos(src, group.name, 0);
-		const size_t group_from = group_pos == std::string_view::npos ? 0 : group_pos;
+		const usize group_pos = declPos(src, group.name, 0);
+		const usize group_from = group_pos == std::string_view::npos ? 0 : group_pos;
 		for (LuaVarDesc& field : group.fields) {
 			applyFieldAnnotations(field, src, declPos(src, field.name, group_from), m_name);
 		}
 		for (LuaSubgroup& subgroup : group.subgroups) {
-			const size_t subgroup_pos = declPos(src, subgroup.name, group_from);
-			const size_t subgroup_from = subgroup_pos == std::string_view::npos ? group_from : subgroup_pos;
+			const usize subgroup_pos = declPos(src, subgroup.name, group_from);
+			const usize subgroup_from = subgroup_pos == std::string_view::npos ? group_from : subgroup_pos;
 			for (LuaVarDesc& field : subgroup.fields) {
 				applyFieldAnnotations(field, src, declPos(src, field.name, subgroup_from), m_name);
 			}
@@ -716,16 +859,13 @@ void ScriptInstance::installMetatable() noexcept {
 	}
 	lua_State* l = m_state;
 
-	// Push self table
 	m_self->push(l);
 	const int self_idx = lua_gettop(l);
 
-	// Create metatable
 	lua_newtable(l);
 	const int mt_idx = lua_gettop(l);
 
 	// __index / __newindex
-	// The closures share the binding, so they stay valid for as long as Lua keeps them, even past this instance
 	pushBinding(l, m_binding);
 	lua_pushcclosure(l, scriptInstanceIndex, 1);
 	lua_setfield(l, mt_idx, "__index");
@@ -783,7 +923,6 @@ void ScriptInstance::callWithLuaStack(std::string_view name, lua_State* l, int a
 		return;
 	}
 	const ScriptNodeContextScope script_node_ctx(m_binding->proxy.box(), m_token);
-	// Only calls functions defined in the Lua table
 	m_self->push(l);
 	lua_pushlstring(l, name.data(), name.size());
 	lua_rawget(l, -2);
@@ -864,7 +1003,6 @@ void ScriptInstance::callWithAnyArgs(std::string_view name, std::span<const std:
 	ZoneScopedN("Lua call");    // NOLINT
 	ZoneNameF("%s %.*s()", m_name.c_str(), static_cast<int>(name.size()), name.data());
 
-	// Push self as receiver, then convert each std::any arg to Lua
 	m_self->push(l);
 	for (const auto& arg : args) {
 		luabridge::LuaRef ref = anyValueToLuaRef(l, arg);
@@ -885,7 +1023,6 @@ auto ScriptInstance::setVar(std::string_view name, const std::any& value) noexce
 	TOAST_LUA_ASSERT_OWNED(m_state);
 	lua_State* l = m_state;
 
-	// Only write to instances that already define this key
 	m_self->push(l);
 	lua_pushlstring(l, name.data(), name.size());
 	lua_rawget(l, -2);
@@ -897,7 +1034,6 @@ auto ScriptInstance::setVar(std::string_view name, const std::any& value) noexce
 		return false;
 	}
 
-	// Rawset self[name] = converted value
 	luabridge::LuaRef ref = anyValueToLuaRef(l, value);
 	lua_pushlstring(l, name.data(), name.size());
 	ref.push(l);
@@ -913,9 +1049,9 @@ auto ScriptInstance::pushByPath(std::string_view path) const noexcept -> bool {
 	lua_State* l = m_state;
 
 	m_self->push(l);
-	size_t start = 0;
+	usize start = 0;
 	while (true) {
-		const size_t slash = path.find('/', start);
+		const usize slash = path.find('/', start);
 		const std::string_view segment = path.substr(start, slash == std::string_view::npos ? std::string_view::npos : slash - start);
 		lua_pushlstring(l, segment.data(), segment.size());
 		lua_rawget(l, -2);
@@ -949,8 +1085,7 @@ auto ScriptInstance::setVarByPath(std::string_view path, const std::any& value) 
 	TOAST_LUA_ASSERT_OWNED(m_state);
 	lua_State* l = m_state;
 
-	// Split off the parent path and descend to the owning table
-	const size_t last_slash = path.rfind('/');
+	const usize last_slash = path.rfind('/');
 	const std::string_view leaf = last_slash == std::string_view::npos ? path : path.substr(last_slash + 1);
 
 	if (last_slash == std::string_view::npos) {
@@ -965,7 +1100,6 @@ auto ScriptInstance::setVarByPath(std::string_view path, const std::any& value) 
 		}
 	}
 
-	// Only overwrite existing keys, same policy as setVar
 	lua_pushlstring(l, leaf.data(), leaf.size());
 	lua_rawget(l, -2);
 	const bool exists = !lua_isnil(l, -1);
@@ -1015,45 +1149,58 @@ auto ScriptInstance::hasFunction(std::string_view fn_name) const noexcept -> boo
 	return is_fn;
 }
 
-namespace {
+namespace _detail {
 
-/// Counts the calls that are running inside a runtime, see ScriptRuntime::executing()
+/// Counts a call into a runtime for its lifetime, so retire() knows not to delete it mid-call
 class ActiveCallScope {
 public:
+	/// @param counter The runtime's m_active_calls; incremented here
 	explicit ActiveCallScope(std::atomic<int>& counter) noexcept : m_counter(counter) { ++m_counter; }
 
+	/// Decrements the counter
 	~ActiveCallScope() { --m_counter; }
 
-	ActiveCallScope(const ActiveCallScope&) = delete;
-	auto operator=(const ActiveCallScope&) -> ActiveCallScope& = delete;
-	ActiveCallScope(ActiveCallScope&&) = delete;
-	auto operator=(ActiveCallScope&&) -> ActiveCallScope& = delete;
+	ActiveCallScope(const ActiveCallScope&) = delete;                       ///< Not copyable
+	auto operator=(const ActiveCallScope&) -> ActiveCallScope& = delete;    ///< Not copyable
+	ActiveCallScope(ActiveCallScope&&) = delete;                            ///< Not movable
+	auto operator=(ActiveCallScope&&) -> ActiveCallScope& = delete;         ///< Not movable
 
 private:
-	std::atomic<int>& m_counter;
+	std::atomic<int>& m_counter;                                            ///< Counter being held up
 };
 
-std::atomic<uint32_t> g_next_runtime_id {0};           // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
-auto& g_retired_runtimes_mutex = *new std::mutex();    // NOLINT
-auto& g_retired_runtimes = *new std::vector<std::unique_ptr<ScriptRuntime>>();    // NOLINT
+/// Source of ScriptRuntime::schemaVersion() values
+static std::atomic<u32> g_next_runtime_id {0};    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+/// Guards g_retired_runtimes, leaked so it outlives static destruction
+static auto& g_retired_runtimes_mutex = *new std::mutex();    // NOLINT
+/// Runtimes retired while still executing; drainRetired() frees them
+static auto& g_retired_runtimes = *new std::vector<std::unique_ptr<ScriptRuntime>>();    // NOLINT
 
-/// Takes the interpreter for a call that came from another node. Empty when the call has to be queued, because the
-/// interpreter is busy or because calls for it are already waiting and this one must not run before them
-auto lockForCall(size_t state_index) -> LuaState::Lock {
+/**
+ * @brief Locks for a fire-and-forget call, refusing when older queued jobs exist so calls stay in order
+ * @param state_index Interpreter
+ * @return The lock, or empty (queue the call instead)
+ */
+static auto lockForCall(usize state_index) -> LuaState::Lock {
 	if (ScriptDispatch::mustQueue(state_index)) {
 		return {};
 	}
 	return LuaState::get().lock(state_index);
 }
 
-// Leaked on purpose, like the other globals that scripts reach during teardown
-auto& g_told_mutex = *new std::mutex();                                 // NOLINT
-auto& g_told_pairs = *new std::set<std::pair<uint64_t, uint64_t>>();    // NOLINT
+// leaked on purpose scripts reach these during teardown
+/// Guards g_told_pairs
+static auto& g_told_mutex = *new std::mutex();    // NOLINT
+/// (caller uid, target uid) pairs already told about queuing, so each is logged once
+static auto& g_told_pairs = *new std::set<std::pair<u64, u64>>();    // NOLINT
 
-/// Said once for a pair of nodes: a script of one called the other while its interpreter was busy, which is what
-/// interactsWith() is for. Only the first few pairs are told, so a scene full of them does not flood the log
-void noteBusyTarget(const toast::Box<toast::Node>& target, std::string_view what) {
-	constexpr size_t k_most_pairs = 32;
+/**
+ * @brief Logs once per caller/target pair (at most 32 pairs) that a call was queued, suggesting interactsWith()
+ * @param target Node being called
+ * @param what   Verb phrase for the message, e.g. "called"
+ */
+static void noteBusyTarget(const toast::Box<toast::Node>& target, std::string_view what) {
+	constexpr usize k_most_pairs = 32;
 	const toast::Box<toast::Node> caller = currentScriptNode();
 	if (!caller.exists() || !target.exists() || caller.rid() == target.rid()) {
 		return;
@@ -1074,8 +1221,12 @@ void noteBusyTarget(const toast::Box<toast::Node>& target, std::string_view what
 	);
 }
 
-/// For the message of a failed read: who asked, when a script of another node did
-auto askedBy(const toast::Box<toast::Node>& target) -> std::string {
+/**
+ * @brief Suffix for "busy" warnings naming the calling script node
+ * @param target Node being read
+ * @return The suffix, or empty when there's no other caller
+ */
+static auto askedBy(const toast::Box<toast::Node>& target) -> std::string {
 	const toast::Box<toast::Node> caller = currentScriptNode();
 	if (!caller.exists() || !target.exists() || caller.rid() == target.rid()) {
 		return {};
@@ -1085,11 +1236,15 @@ auto askedBy(const toast::Box<toast::Node>& target) -> std::string {
 }
 
 ScriptRuntime::ScriptRuntime(
-    toast::Box<toast::Node> node, const std::vector<assets::Handle<assets::Script>>& scripts, uint64_t group,
-    std::optional<size_t> placed
+    toast::Box<toast::Node> node, const std::vector<assets::Handle<assets::Script>>& scripts, u64 group,
+    std::optional<usize> placed
 )
     : m_node(std::move(node)) {
 	ZoneScoped;
+	// Steps: new id and token; pick the interpreter (forced to the one this thread already holds, if any,
+	// so a script spawning a prefab never waits on another interpreter); lock it; load each script
+	// in order and OR their tick masks; finally warn about vars declared by two scripts, since getVar and
+	// setVar always resolve to the first.
 	if (scripts.empty()) {
 		return;
 	}
@@ -1099,7 +1254,7 @@ ScriptRuntime::ScriptRuntime(
 	m_token->id = m_schema_version;
 
 	LuaState& pool = LuaState::get();
-	// A thread that owns an interpreter cannot wait for another one, so the runtime is built on the one it has
+	// a thread owning an interpreter cannot wait so build on its own
 	m_state_index = placed.has_value() ? *placed : pool.assign(group, LuaState::lastOwnedIndex());
 	m_group = group;
 	m_placed = true;
@@ -1122,7 +1277,6 @@ ScriptRuntime::ScriptRuntime(
 		}
 	}
 
-	// Same-named vars across scripts are ambiguous for name-based get/set: first script wins
 	std::unordered_map<std::string_view, std::string_view> seen;
 	for (const auto& inst : m_instances) {
 		for (const LuaVarDesc& field : inst->schema().fields) {
@@ -1143,7 +1297,6 @@ ScriptRuntime::ScriptRuntime(
 
 ScriptRuntime::~ScriptRuntime() {
 	if (m_token) {
-		// Everything C++ kept that calls into these scripts stops working from here on
 		m_token->alive.store(false, std::memory_order_release);
 	}
 	clearLuaEventSubscriptions(this);
@@ -1153,7 +1306,7 @@ ScriptRuntime::~ScriptRuntime() {
 	if (m_instances.empty() || m_lua == nullptr) {
 		return;
 	}
-	// The instances hold registry references and userdata, which only the owner of the interpreter may release
+	// only the interpreter owner may release registry refs and userdata
 	LuaState::retireOrLeak(m_state_index, [instances = std::move(m_instances)]() mutable { instances.clear(); });
 }
 
@@ -1175,7 +1328,6 @@ void ScriptRuntime::retire(std::unique_ptr<ScriptRuntime> runtime) noexcept {
 		runtime.reset();
 		return;
 	}
-	// The call that is still running finishes, but nothing new reaches these scripts any more
 	if (runtime->m_token) {
 		runtime->m_token->alive.store(false, std::memory_order_release);
 	}
@@ -1183,8 +1335,9 @@ void ScriptRuntime::retire(std::unique_ptr<ScriptRuntime> runtime) noexcept {
 	g_retired_runtimes.push_back(std::move(runtime));
 }
 
-namespace {
-std::atomic<uint64_t> g_placement_generation {1};    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+namespace _detail {
+/// See ScriptRuntime::placementGeneration()
+static std::atomic<uint64_t> g_placement_generation {1};    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 }
 
 auto ScriptRuntime::placementGeneration() noexcept -> uint64_t {
@@ -1209,21 +1362,21 @@ void ScriptRuntime::drainRetired() noexcept {
 	finished.clear();
 }
 
-auto ScriptRuntime::instanceSchema(size_t index) const noexcept -> const ScriptSchema* {
+auto ScriptRuntime::instanceSchema(usize index) const noexcept -> const ScriptSchema* {
 	if (index >= m_instances.size() || !m_instances[index] || !m_instances[index]->isValid()) {
 		return nullptr;
 	}
 	return &m_instances[index]->schema();
 }
 
-auto ScriptRuntime::instanceScript(size_t index) const noexcept -> std::string_view {
+auto ScriptRuntime::instanceScript(usize index) const noexcept -> std::string_view {
 	if (index >= m_instances.size() || !m_instances[index]) {
 		return {};
 	}
 	return m_instances[index]->name();
 }
 
-auto ScriptRuntime::getVarByPath(size_t index, std::string_view path) const noexcept -> std::any {
+auto ScriptRuntime::getVarByPath(usize index, std::string_view path) const noexcept -> std::any {
 	if (index >= m_instances.size() || !m_instances[index] || !m_instances[index]->isValid()) {
 		return {};
 	}
@@ -1235,7 +1388,7 @@ auto ScriptRuntime::getVarByPath(size_t index, std::string_view path) const noex
 	return m_instances[index]->getVarByPath(path);
 }
 
-auto ScriptRuntime::setVarByPath(size_t index, std::string_view path, const std::any& value) noexcept -> bool {
+auto ScriptRuntime::setVarByPath(usize index, std::string_view path, const std::any& value) noexcept -> bool {
 	if (index >= m_instances.size() || !m_instances[index] || !m_instances[index]->isValid()) {
 		return false;
 	}
@@ -1291,13 +1444,11 @@ auto ScriptRuntime::hasFunction(std::string_view fn_name) const noexcept -> bool
 	if (m_instances.empty()) {
 		return false;
 	}
-	// What the scripts defined at load needs no interpreter, which keeps lookups across busy interpreters cheap
 	for (const auto& inst : m_instances) {
 		if (inst && inst->isValid() && inst->knowsFunction(fn_name)) {
 			return true;
 		}
 	}
-	// A script can also add functions while it runs, and only the owner of the interpreter can see those
 	LuaState::Lock guard = LuaState::get().lock(m_state_index);
 	if (!guard) {
 		return false;
@@ -1334,9 +1485,9 @@ void ScriptRuntime::callWithLuaStack(std::string_view name, lua_State* l, int ar
 	}
 
 	if (l != m_lua) {
-		// Another interpreter or a coroutine: only plain values can cross, and they are read while the caller owns l
+		// only plain values cross interpreters read while caller owns l
 		std::vector<std::any> args;
-		args.reserve(static_cast<size_t>(n_args));
+		args.reserve(static_cast<usize>(n_args));
 		for (int i = 0; i < n_args; ++i) {
 			luabridge::LuaRef ref = luabridge::LuaRef::fromStack(l, args_base + i);
 			args.push_back(luaRefValueToAny(l, ref));
@@ -1345,7 +1496,6 @@ void ScriptRuntime::callWithLuaStack(std::string_view name, lua_State* l, int ar
 		return;
 	}
 
-	// The caller owns the interpreter of this runtime, so this lock is a recursive one
 	LuaState::Lock guard = LuaState::get().lock(m_state_index);
 	if (!guard) {
 		return;
@@ -1381,7 +1531,7 @@ void ScriptRuntime::callWithAnyArgs(std::string_view name, std::span<const std::
 	}
 	LuaState::Lock guard = lockForCall(m_state_index);
 	if (!guard) {
-		// This thread owns another interpreter and cannot wait for this one, so the call is delivered later
+		// this thread owns another interpreter so deliver the call later
 		noteBusyTarget(m_node, "called");
 		deferToDispatch([name = std::string(name), args = std::vector<std::any>(args.begin(), args.end())](ScriptRuntime& runtime) {
 			runtime.callWithAnyArgs(name, args);
@@ -1406,7 +1556,6 @@ void ScriptRuntime::setVar(std::string_view name, const std::any& value) noexcep
 		deferToDispatch([name = std::string(name), value](ScriptRuntime& runtime) { runtime.setVar(name, value); });
 		return;
 	}
-	// First instance defining the name owns it, matching getVar's resolution order
 	for (auto& inst : m_instances) {
 		if (inst && inst->isValid() && inst->setVar(name, value)) {
 			return;
@@ -1433,8 +1582,6 @@ auto ScriptRuntime::getVar(std::string_view name) const noexcept -> std::any {
 	}
 	return {};
 }
-
-// The signals are plain C++ objects shared with Lua, they need no interpreter
 
 auto ScriptRuntime::luaSignals() const -> std::vector<std::string> {
 	std::vector<std::string> result;

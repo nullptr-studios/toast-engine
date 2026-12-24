@@ -1,0 +1,223 @@
+/**
+@file groups.dox
+@brief Group definitions for the "API by system" tree.
+
+Every source file adds itself to exactly one of the leaf groups below with
+`@ingroup`. Keep this list in step with the manual: each leaf group should map
+to one manual page, so the reference and the prose point at each other.
+*/
+
+/**
+@defgroup api_engine Engine
+@brief The engine runtime: everything in `toast_engine`, what extensions link against.
+*/
+
+/**
+@defgroup api_core Core runtime
+@ingroup api_engine
+@brief Application lifecycle, run modes, the module registry and the engine loop.
+@see @ref manual_application
+*/
+
+/**
+@defgroup api_services Services
+@ingroup api_engine
+@brief The process-wide registry where extensions publish and find each other's interfaces.
+@see @ref manual_services
+*/
+
+/**
+@defgroup api_time Time and threading
+@ingroup api_engine
+@brief Frame time, the fixed-step accumulator, the thread pool, lock profiling.
+@see @ref manual_time
+*/
+
+/**
+@defgroup api_diagnostics Logging, diagnostics and profiling
+@ingroup api_engine
+@brief Log macros, asserts, crash backtraces, Tracy zones and profiler phases.
+@see @ref manual_logging
+*/
+
+/**
+@defgroup api_util Small utilities
+@ingroup api_engine
+@brief Integer aliases, hashing, unique ids, URI handling.
+*/
+
+/**
+@defgroup api_world World and nodes
+@ingroup api_engine
+@brief Nodes, the node tree, owners, boxes, volumes and picking.
+@see @ref manual_nodes
+*/
+
+/**
+@defgroup api_ticking Ticking and the wave executor
+@ingroup api_engine
+@brief How nodes get ticked each frame, in parallel, without stepping on each other.
+@see @ref manual_ticking
+*/
+
+/**
+@defgroup api_events Events
+@ingroup api_engine
+@brief Typed events, listeners, thread listeners, deferred calls and protobuf events.
+@see @ref manual_events
+*/
+
+/**
+@defgroup api_signals Signals
+@ingroup api_engine
+@brief Per-node signals and the bindings that connect them in the editor and in Lua.
+@see @ref manual_signals
+*/
+
+/**
+@defgroup api_assets Assets
+@ingroup api_engine
+@brief Asset types, schemas, data values, binary IO, prefabs and script assets.
+@see @ref manual_assets
+*/
+
+/**
+@defgroup api_reflection Reflection
+@ingroup api_engine
+@brief Runtime type information produced by the reflection generator.
+@see @ref manual_reflection
+*/
+
+/**
+@defgroup api_scripting Lua scripting
+@ingroup api_engine
+@brief The Lua runtime, script dispatch, script variables and the value codec.
+@see @ref scripting_overview
+*/
+
+/**
+@defgroup api_settings Settings and projects
+@ingroup api_engine
+@brief Parameters, settings documents, the registry, project files and baking.
+@see @ref manual_settings
+*/
+
+/**
+@defgroup api_console Console
+@ingroup api_engine
+@brief The in-game developer console: model, layout, line editor and commands.
+@see @ref manual_console
+*/
+
+/**
+@defgroup api_window Window
+@ingroup api_engine
+@brief The OS window, its events and the native handles a renderer needs.
+@see @ref manual_window
+*/
+
+/**
+@defgroup api_debugdraw Debug drawing and gizmos
+@ingroup api_engine
+@brief Immediate-mode debug shapes, gizmos and node handles.
+@see @ref manual_debug_draw
+*/
+
+/**
+@defgroup api_extensions Extensions
+@ingroup api_engine
+@brief Loading, ordering and talking to engine extensions.
+@see @ref manual_extensions
+*/
+
+/**
+@defgroup api_ffi C API
+@ingroup api_engine
+@brief The plain C surface the editor and other non-C++ hosts call into.
+@see @ref arch_ffi
+*/
+
+/**
+@defgroup api_tools Tools
+@brief Build-time and debugging tools that ship with the engine.
+*/
+
+/**
+@defgroup api_tool_packer Asset packer
+@ingroup api_tools
+@brief `toast_pack`, the library and command-line tool that builds pack files.
+@see @ref tools_packer
+*/
+
+/**
+@defgroup api_tool_logserver Log server
+@ingroup api_tools
+@brief The standalone viewer that collects logs from running games and the editor.
+@see @ref tools_log_server
+*/
+
+/**
+@defgroup api_tool_dummy Dummy game
+@ingroup api_tools
+@brief A tiny extension used to test the engine and the SDK layout.
+*/
+
+/**
+@defgroup api_editor Editor
+@brief Toast Editor: the C++ editor extension and the C# desktop app.
+*/
+
+/**
+@defgroup api_editor_sdk Editor SDK (C++)
+@ingroup api_editor
+@brief The interfaces extensions implement or consume to work with the editor.
+@see @ref editor_extensions_cpp
+*/
+
+/**
+@defgroup api_editor_native Editor extension (C++)
+@ingroup api_editor
+@brief The engine-side half of the editor: workspaces, cameras, history, gizmos.
+@see @ref arch_editor
+*/
+
+/**
+@defgroup api_ext Official extensions
+@brief The Toast Extensions we maintain, each one in its own repository.
+@see @ref manual_official_extensions
+*/
+
+/**
+@defgroup api_ext_curves Toast Curves
+@ingroup api_ext
+@brief Curve and spline assets, and the Curve Editor.
+@see @ref manual_ext_curves
+*/
+
+/**
+@defgroup api_ext_fmod FMOD
+@ingroup api_ext
+@brief FMOD Studio banks, events, buses, emitters and music.
+@see @ref manual_ext_fmod
+*/
+
+/**
+@defgroup api_ext_input Toast Input
+@ingroup api_ext
+@brief Actions, binds, triggers, modifiers, devices and haptics.
+@see @ref manual_ext_input
+*/
+
+/**
+@defgroup api_ext_discord Discord
+@ingroup api_ext
+@brief Presence, invites, sign-in, friends, messages, lobbies and voice on the Social SDK.
+@see @ref manual_ext_discord
+*/
+
+/**
+@defgroup api_ext_steamworks Steamworks
+@ingroup api_ext
+@brief Achievements, stats, leaderboards, presence, cloud, overlay, screenshots, timeline, lobbies and networking on Steam.
+@see @ref manual_ext_steamworks
+*/

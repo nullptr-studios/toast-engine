@@ -1,3 +1,8 @@
+/**
+ * @file lua_util.cpp
+ * @ingroup api_scripting
+ */
+
 #include "lua_util.hpp"
 
 #include "scripting_params.hpp"
@@ -6,17 +11,25 @@
 
 namespace scripting {
 
-namespace {
+namespace _detail {
 
-thread_local int t_script_depth = 0;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+/// Script calls currently nested on this thread
+static thread_local int t_script_depth = 0;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 
-auto tracebackHandler(lua_State* state) -> int {
+/**
+ * @brief Message handler for pcallTraceback(): turns the error into "message + stack traceback"
+ * @param state Interpreter with the error object at slot 1
+ * @return 1, the traceback string
+ */
+static auto tracebackHandler(lua_State* state) -> int {
 	const char* msg = lua_tostring(state, 1);
 	luaL_traceback(state, state, msg != nullptr ? msg : "(error object is not a string)", 1);
 	return 1;
 }
 
 }
+
+using namespace _detail;
 
 auto pcallTraceback(lua_State* state, int nargs, int nresults) noexcept -> int {
 	const int handler_index = lua_gettop(state) - nargs;

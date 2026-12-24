@@ -1,0 +1,15 @@
+name = "Dummy Game"
+author = "Xein"
+id = "com.toast.dummy"
+namespace = "dummy"
+version = [1, 0, 0]
+dependencies = []
+
+[Metadata]
+color = "Yellow"
+icon = "gamepad-2"
+description = "The smallest game: used by the engine to test extensions end to end"
+
+[Config]
+order = 0
+after_dependencies = false

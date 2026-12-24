@@ -1,3 +1,8 @@
+/**
+ * @file debugger.cpp
+ * @ingroup api_diagnostics
+ */
+
 #include <cstdlib>
 
 #ifdef _WIN32
@@ -16,17 +21,22 @@
 
 namespace logging {
 
-namespace {
+namespace _detail {
 
-/// how long an answer is reused
-constexpr int64_t k_cache_milliseconds = 250;
+constexpr i64 k_cache_milliseconds = 250;              ///< How long a debugger check is trusted
+static std::atomic<u8> g_opt_out_state {0};            ///< 0 not read yet, 1 breaking allowed, 2 `TOAST_NO_BREAK=1`
+static std::atomic<bool> g_cached_attached {false};    ///< Last debugger check result
+static std::atomic<i64> g_cache_expires_ms {0};        ///< When the cached result expires
 
-/// 0 until read then 1 allows breaking and 2 does not
-std::atomic<uint8_t> g_opt_out_state {0};
-std::atomic<bool> g_cached_attached {false};
-std::atomic<int64_t> g_cache_expires_ms {0};
-
-auto readOptOut() noexcept -> bool {
+/**
+ * @brief Reads `TOAST_NO_BREAK`
+ *
+ * On Windows it uses GetEnvironmentVariableA instead of getenv so it's safe
+ * during static initialization
+ *
+ * @return True when breaking is disabled
+ */
+static auto readOptOut() noexcept -> bool {
 #ifdef _WIN32
 	std::array<char, 4> value {};
 	const DWORD length = GetEnvironmentVariableA("TOAST_NO_BREAK", value.data(), static_cast<DWORD>(value.size()));
@@ -37,8 +47,12 @@ auto readOptOut() noexcept -> bool {
 #endif
 }
 
-auto breakingDisabled() noexcept -> bool {
-	uint8_t state = g_opt_out_state.load(std::memory_order_relaxed);
+/**
+ * @brief Returns the opt-out
+ * @return True when `TOAST_NO_BREAK=1`
+ */
+static auto breakingDisabled() noexcept -> bool {
+	u8 state = g_opt_out_state.load(std::memory_order_relaxed);
 	if (state == 0) {
 		state = readOptOut() ? 2 : 1;
 		g_opt_out_state.store(state, std::memory_order_relaxed);
@@ -46,29 +60,37 @@ auto breakingDisabled() noexcept -> bool {
 	return state == 2;
 }
 
-/// reads the environment on load so handlers never call getenv
+/// Reads the opt-out at load time so the first error doesn't pay for it
 [[maybe_unused]]
 const bool g_opt_out_primed = breakingDisabled();
 
-auto monotonicMilliseconds() noexcept -> int64_t {
+/**
+ * @brief Returns a monotonic clock in milliseconds without touching the C++ runtime
+ * @return Milliseconds since an arbitrary start
+ */
+static auto monotonicMilliseconds() noexcept -> i64 {
 #ifdef _WIN32
-	return static_cast<int64_t>(GetTickCount64());
+	return static_cast<i64>(GetTickCount64());
 #else
 	timespec now {};
 	clock_gettime(CLOCK_MONOTONIC, &now);
-	return (static_cast<int64_t>(now.tv_sec) * 1000) + (static_cast<int64_t>(now.tv_nsec) / 1'000'000);
+	return (static_cast<i64>(now.tv_sec) * 1000) + (static_cast<i64>(now.tv_nsec) / 1'000'000);
 #endif
 }
 
 #ifdef __linux__
-/// @param status start of /proc/self/status
-auto hasTracer(std::string_view status) noexcept -> bool {
+/**
+ * @brief Parses the `TracerPid:` line of `/proc/self/status`
+ * @param status  The file's first bytes
+ * @return True when the pid is nonzero
+ */
+static auto hasTracer(std::string_view status) noexcept -> bool {
 	constexpr std::string_view key = "\nTracerPid:";
-	const std::size_t at = status.find(key);
+	const usize at = status.find(key);
 	if (at == std::string_view::npos) {
 		return false;
 	}
-	for (std::size_t i = at + key.size(); i < status.size(); ++i) {
+	for (usize i = at + key.size(); i < status.size(); ++i) {
 		const char c = status[i];
 		if (c == ' ' || c == '\t') {
 			continue;
@@ -79,8 +101,16 @@ auto hasTracer(std::string_view status) noexcept -> bool {
 }
 #endif
 
-/// asks the OS and is safe to call from a signal handler
-auto queryDebugger() noexcept -> bool {
+/**
+ * @brief Asks the OS whether a debugger is attached right now
+ *
+ * IsDebuggerPresent on Windows, a nonzero `TracerPid` in `/proc/self/status`
+ * on Linux, `P_TRACED` from sysctl on macOS. errno is preserved because this
+ * runs inside log calls.
+ *
+ * @return True if attached
+ */
+static auto queryDebugger() noexcept -> bool {
 #if defined(_WIN32)
 	return IsDebuggerPresent() != FALSE;
 #elif defined(__linux__)
@@ -95,7 +125,7 @@ auto queryDebugger() noexcept -> bool {
 			length = read(fd, buffer.data(), buffer.size());
 		} while (length < 0 && errno == EINTR);
 		close(fd);
-		attached = length > 0 && hasTracer({buffer.data(), static_cast<std::size_t>(length)});
+		attached = length > 0 && hasTracer({buffer.data(), static_cast<usize>(length)});
 	}
 	errno = saved_errno;
 	return attached;
@@ -103,7 +133,7 @@ auto queryDebugger() noexcept -> bool {
 	const int saved_errno = errno;
 	std::array<int, 4> mib = {CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()};
 	kinfo_proc info {};
-	std::size_t size = sizeof(info);
+	usize size = sizeof(info);
 	const bool queried = sysctl(mib.data(), static_cast<u_int>(mib.size()), &info, &size, nullptr, 0) == 0;
 	const bool attached = queried && (info.kp_proc.p_flag & P_TRACED) != 0;
 	errno = saved_errno;
@@ -114,12 +144,14 @@ auto queryDebugger() noexcept -> bool {
 }
 }
 
+using namespace _detail;
+
 auto _detail::debuggerAttached() noexcept -> bool {
 	if (breakingDisabled()) {
 		return false;
 	}
 
-	const int64_t now = monotonicMilliseconds();
+	const i64 now = monotonicMilliseconds();
 	if (now < g_cache_expires_ms.load(std::memory_order_relaxed)) {
 		return g_cached_attached.load(std::memory_order_relaxed);
 	}

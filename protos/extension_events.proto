@@ -1,0 +1,44 @@
+/**
+ * @file extension_events.proto
+ * @author Xein
+ * @date 08 Dec 2026
+ */
+
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+package proto.events;
+
+message ExtensionUpdateAvailable {
+  string id = 1;
+  string name = 2;
+  string current = 3;   // commit checked out
+  string latest = 4;    // commit available
+  string version = 5;
+}
+
+message ExtensionReloadProgress {
+  string extension = 1;
+  int32 stage = 2; // 0 build 1 unload 2 load 3 restore 4 done 5 failed 6 queued
+  float fraction = 3;
+  string message = 4;
+}
+
+// nodes of a loaded tree whose type no loaded module provides
+message MissingNodeTypes {
+  message Missing {
+    string type = 1;
+    string extension = 2;
+    uint32 count = 3;
+  }
+  repeated Missing missing = 1;
+}
+
+message ExtensionsChanged {}
+
+message StartupProgress {
+  string title = 1;
+  uint64 finished = 2;
+  uint64 total = 3;           // 0 when the work has no known size
+  repeated string active = 4; // what is in progress right now
+  bool ended = 5;             // the work is over
+}
