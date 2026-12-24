@@ -42,6 +42,7 @@
 #include <toast/ffi/engine.h>
 #include <toast/reflect/reflect_node.hpp>
 #include <toast/run_mode.hpp>
+#include <toast/scripting/debug/debug_host.hpp>
 #include <toast/scripting/lua_state.hpp>
 #include <toast/scripting/script_dispatch.hpp>
 #include <toast/scripting/script_runtime.hpp>
@@ -312,6 +313,7 @@ void Engine::init() {
 	m->listener.subscribe<_detail::Defer>([](_detail::Defer& e) { e.cb(); });
 
 	m->listener.subscribe<event::ScriptAssetReloaded>([](const event::ScriptAssetReloaded& e) {
+		scripting::debug::scriptReloaded(assets::AssetManager::getURI(e.uid));
 		owners::forEach([&](UID, INodeOwner& owner) { owner.reloadScriptsUsing(e.uid); });
 		World::hotReloadScripts(e.uid);
 		return false;
@@ -400,6 +402,8 @@ void Engine::shutdown() {
 		return;
 	}
 	m->initialized = false;
+	// A script stopped in the debugger would block everything below
+	scripting::debug::stopServer();
 	// The order matters because extension code must stay loaded as long as anything can
 	// still call into it
 	// Save settings first, then drain jobs (a job may run extension code), then destroy
@@ -671,6 +675,8 @@ void Engine::tick() {
 	}
 
 	profile.frame();
+	scripting::debug::tick();
+
 	FrameMark;
 }
 

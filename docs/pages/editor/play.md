@@ -23,6 +23,10 @@ and you fly around with the editor camera watching it from outside. You can flip
 between the two views at any time with the **Editor / Game** camera toggle, in
 any mode.
 
+Breakpoints from your code editor work in Play and Simulate. While a debugger is
+connected, a red **DAP Attached** shows in the title bar, left of the git branch.
+@ref tools_toast_dap has the setup.
+
 Code can tell the three apart. A node's `playMode()` (`self:playMode()` in Lua)
 is `PlayMode.editor` in the tab you're editing, and `PlayMode.play` or
 `PlayMode.simulate` in the copy that runs, depending on which button started it.
@@ -98,7 +102,7 @@ stateDiagram-v2
   Paused --> Playing: Pause again
   Playing --> Editing: F5 / stop square<br/>or close the external window
   Editing --> Editing: F7 recompiles at once
-  Playing --> Playing: F7 waits for pause or stop
+  Playing --> Editing: F7 stops, then recompiles
 </pre>
 @endhtmlonly
 
@@ -164,7 +168,8 @@ press F5 again once the reload is done. How extensions reload is in
 
 Extensions built from a folder on your machine also rebuild on their own when you
 save a C++ file; see @ref editor_manual_settings_extensions. If that happens
-while you're playing, the editor drops out of play mode when the reload lands.
+while you're playing, the editor drops out of play mode when the reload lands. If
+a script is stopped at a breakpoint, the rebuild waits until you continue.
 
 \hood
 The play copy is a `PlayWorkspace`, created by `toast_play_workspace` on the tick

@@ -37,7 +37,7 @@ add_rules("plugin.compile_commands.autoupdate", { outputdir = "." })
 
 includes("xmake/rules")
 
-add_rules("toast.format")
+add_rules("toast.format", "toast.symbols")
 
 includes("engine")
 includes("player")

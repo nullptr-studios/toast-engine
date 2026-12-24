@@ -160,7 +160,7 @@ with "it links against X, which is not active". They still appear in the editor'
 5. Copy the library to `<cache>/extensions/<id>/.loaded/<n>` and load the copy inside a `ModuleScope`. The copy is what
    lets xmake overwrite the real DLL while the old one is still running.
 6. Look up `toast_extension_entry`. Missing means "the library has no toast_extension_entry (TOAST_EXTENSION
-   missing)". A different `extension_abi_version` (currently 2) or `TOAST_ABI_TAG` (compiler plus debug or release)
+   missing)". A different `extension_abi_version` (currently 3) or `TOAST_ABI_TAG` (compiler plus debug or release)
    means "built for abi ... rebuild it". Returning here unloads the library again.
 7. `register_types()`, the reflection generator's `registerModuleTypes()`, so node types exist before `init()` can
    create nodes.

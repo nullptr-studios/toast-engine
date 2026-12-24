@@ -20,6 +20,10 @@ target("player", function ()
 	set_values("csharp.allow_unsafe_blocks", "true")
 	set_values("csharp.satellite_resource_languages", "en")
 
+	if is_mode("debug", "releasedbg") then
+		set_values("csharp.properties", "DefineConstants=TOAST_DEBUGGER")
+	end
+
 	-- one executable with the .NET runtime inside
 	set_values("csharp.self_contained", "true")
 	set_values("csharp.publish_single_file", "true")
@@ -27,10 +31,10 @@ target("player", function ()
 	if is_plat("windows") then
 		set_values("csharp.runtime_identifier", "win-x64")
 		-- no console window
-		set_values("csharp.properties", "DebugType=none", "OutputType=WinExe")
+		add_values("csharp.properties", "DebugType=none", "OutputType=WinExe")
 	else
 		set_values("csharp.runtime_identifier", is_plat("macosx") and "osx-arm64" or "linux-x64")
-		set_values("csharp.properties", "DebugType=none")
+		add_values("csharp.properties", "DebugType=none")
 	end
 
 	-- the rule only publishes on install, a plain build ignores PublishSingleFile

@@ -6,6 +6,7 @@
 #include "node_proxy.hpp"
 
 #include "asset_proxy.hpp"
+#include "debug/debug_block.hpp"
 #include "lua_bindings.hpp"
 #include "lua_event_proxy.hpp"
 #include "lua_state.hpp"
@@ -1421,6 +1422,22 @@ auto nodeProxyIndex(NodeProxy& proxy, const luabridge::LuaRef& key, lua_State* l
 	return {l};
 }
 
+/**
+ * @brief Names the first C++ function a reflected call runs, for the debugger to step into
+ * @param info Type of the node
+ * @param name Method name
+ * @return `Type::method` of the most basic type that declares it
+ */
+static auto firstDeclaration(const toast::NodeInfo& info, std::string_view name) -> std::string {
+	const toast::NodeInfo* first = &info;
+	for (const toast::NodeInfo* type = &info; type != nullptr; type = type->base_type) {
+		if (std::ranges::any_of(type->methods, [&](const toast::FunctionInfo& method) { return method.name == name; })) {
+			first = type;
+		}
+	}
+	return std::format("{}::{}", first->type, name);
+}
+
 auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l, int args_base, int n_args) -> int {
 	TOAST_LUA_ASSERT_OWNED(l);
 	if (!np.exists()) {
@@ -1430,6 +1447,10 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 
 	toast::Node* n = np.box().operator->();
 	const toast::NodeInfo* info = n->info();
+
+	// so C++ reached through a built-in still shows its Lua callers
+	// a step doesn't stop in our own built-ins
+	const debug::CrossingScope crossing(l, debug::CrossingKind::raw, 0, name, false);
 
 	luabridge::LuaRef result(l);    // nil by default
 
@@ -1606,7 +1627,13 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 				args.emplace_back();
 			}
 
-			std::any ret = info->callAllDynamic(n, name, args);
+			std::any ret;
+			{
+				const debug::CrossingScope method(
+				    l, debug::CrossingKind::method, 0, debug::crossingsActive() ? firstDeclaration(*info, name) : std::string {}
+				);
+				ret = info->callAllDynamic(n, name, args);
+			}
 			result = anyReturnToLuaRef(l, ret, fn->return_type);
 
 			if (scripting::ScriptRuntime* rt = n->scriptRuntime()) {

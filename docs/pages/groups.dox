@@ -157,6 +157,12 @@ to one manual page, so the reference and the prose point at each other.
 */
 
 /**
+@defgroup api_tool_dap Debug adapter
+@ingroup api_tools
+@brief toast-dap, which debugs C++ and Lua in one session from any DAP client.
+*/
+
+/**
 @defgroup api_tool_dummy Dummy game
 @ingroup api_tools
 @brief A tiny extension used to test the engine and the SDK layout.

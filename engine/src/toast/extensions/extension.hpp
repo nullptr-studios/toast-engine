@@ -319,7 +319,7 @@ public:
 };
 
 /// Bumped when the Extension vtable or ExtensionEntry layout changes, a library built against another value is refused
-inline constexpr u32 extension_abi_version = 2;
+inline constexpr u32 extension_abi_version = 3;
 
 // the tag adds compiler and debug/release: an MSVC debug build can't share STL types with a release one
 #if defined(_MSC_VER) && !defined(__clang__)

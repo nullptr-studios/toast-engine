@@ -129,11 +129,46 @@ internal static class Program
 		// Normal run
 		// Window (an empty title lets the engine use the project's), start, loop, shut down
 		if (!headless) engine.CreateWindow("");
+#if TOAST_DEBUGGER
+		if (packaged) DebugPackage(engine, project);
+		// not debug.json: the editor may have the same project open
+		else engine.StartDebugServer(Path.Combine(project, ".toast", "cache", "debug-player.json"));
+#endif
 		engine.StartGame();
 		Run(engine, frames, reloadAt);
 		engine.Shutdown();
 		return 0;
 	}
+
+#if TOAST_DEBUGGER
+	/**
+	 * @brief Starts the debug server in a development package
+	 *
+	 * The editor writes `development.json` with the project's `id` next to the game when it builds one (F8). A
+	 * release build has none, and a game without it can't be debugged.
+	 *
+	 * @param engine  Engine after Init()
+	 * @param folder  Folder of the game
+	 */
+	private static void DebugPackage(ToastEngine engine, string folder)
+	{
+		var marker = Path.Combine(folder, "development.json");
+		if (!File.Exists(marker)) return;
+		try
+		{
+			using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(marker));
+			var project = json.RootElement.GetProperty("project").GetString();
+			if (string.IsNullOrEmpty(project)) return;
+			// the game doesn't know where its project is, toast-dap looks here too
+			var data = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create);
+			engine.StartDebugServer(Path.Combine(data, "toast", "debug", $"{Environment.ProcessId}.json"), project);
+		}
+		catch (Exception e) when (e is System.Text.Json.JsonException or IOException or KeyNotFoundException or InvalidOperationException)
+		{
+			Console.Error.WriteLine($"This game can't be debugged, {marker} is broken: {e.Message}");
+		}
+	}
+#endif
 
 	/**
 	 * @brief The main loop

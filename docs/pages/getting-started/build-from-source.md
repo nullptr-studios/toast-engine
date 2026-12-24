@@ -72,7 +72,7 @@ engine but not enough for the editor to do everything:
 | `log_server` | no | yes | The process logs go to. Without it the editor's Logs panel stays empty |
 | `packer`, `unpacker`, `pack_viewer` | no | yes | Asset pak tools. The editor's Build menu refuses to ship a game without `packer` |
 | `player` | no | yes | The C# launcher that runs a game outside the editor |
-| `log_server_checks` | no | yes | The log server's self-tests |
+| `log_server_checks`, `toast_dap_checks`, `debug_checks`, `backtrace_checks` | no | yes | Self-tests of the log server, the debugger and log backtraces. They go to `tests/` |
 
 So use `-a` unless you know you only need the DLL.
 
@@ -82,11 +82,13 @@ extensions can point at it directly:
 
 | Path in the build folder | What's there |
 |---|---|
-| `toast_engine.dll`, `.pdb` | The engine |
+| `toast_engine.dll` | The engine |
 | `TracyClient.dll` | The Tracy profiler client. Most other packages are linked in statically |
 | `reflection_generator.exe`, `log_server.exe`, `packer.exe`, `player.exe` | The tools |
 | `include/` | The public headers, the C API (`toast/ffi/*.h`), and the headers of glm, Tracy, toml++ and nlohmann_json, which appear in our public API |
 | `lib/` | `toast_engine.lib` and `TracyClient.lib`, the import libraries extensions link against |
+| `pdb/` | The debug symbols of the engine and the tools, one `.pdb` each (Windows) |
+| `tests/` | The self-tests, after `xmake build -a`. The SDKs we release leave them out |
 | `xmake/` | The `toast.*` xmake rules every extension uses (@ref tools_xmake) |
 | `assets/` | Engine assets, mounted as `core://` at runtime, including the Lua stubs in `assets/lua/` |
 | `protos/` | The `.proto` files of the engine's events |

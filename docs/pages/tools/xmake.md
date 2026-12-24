@@ -96,6 +96,7 @@ Every rule and what it does to your target, at a glance:
 | Rule | Pulled in by | `on_load` changes | Before the build | After the build |
 |---|---|---|---|---|
 | `toast.extension` | you | `kind = "shared"`, `basename` from the id, the export macro, `TOAST_EXPORT_<NS>`, `src/` include dir, the `lib/` link dir for dependents | nothing | moves `.lib` and `.exp` into `lib/` (Windows); writes the install layout on `xmake install` |
+| `toast.symbols` | `toast.extension`, `toast.tests`, the engine repo's root | `symbols = "debug", "embed"` (Windows, not in `release`) | creates `pdb/`; the linker writes the PDB there | deletes the PDBs older builds left next to the DLL |
 | `toast.sdk` | `toast.extension`, `toast.tests` | C++23, `MD`, `NOMINMAX`, `WIN32_LEAN_AND_MEAN`, `/wd4251 /wd4275 /utf-8`, SDK `include/` and `lib/`, links `toast_engine`, Tracy defines | nothing | copies the SDK's `*.dll` next to binary targets |
 | `toast.public_headers` | `toast.extension` | `include/` as an interface include dir | mirrors public headers into `include/`, prunes the rest | nothing |
 | `toast.reflect` | `toast.extension` | adds `reflect.generated.cpp` to the sources, `generated/<target>` to the include dirs | runs the generator | nothing |
@@ -666,6 +667,8 @@ that folder has the same shape as a downloaded SDK:
 | `com_toast_dummy.dll` | @ref tools_dummy_game "The dummy game" |
 | `include/` | Public headers, FFI headers, third-party headers |
 | `lib/` | `toast_engine.lib` |
+| `pdb/` | Debug symbols, one `.pdb` for each DLL and tool (Windows) |
+| `tests/` | The self-tests, after `xmake build -a` |
 | `reflect/engine.json` | The engine's reflection database |
 | `xmake/` | The rules this page describes |
 | `assets/` | Engine assets, including the Lua stubs |
@@ -676,7 +679,8 @@ the editor expects when you add an SDK in Manage SDKs: it looks for
 `toast_engine.dll` at the top of the folder, and for the packer, the player and
 `log_server.exe` next to it.
 A release SDK is exactly this folder zipped by `xmake/scripts/package_sdk.lua`, minus
-the compiler intermediates.
+the compiler intermediates and `tests/`. The PDBs stay in, so the engine can be debugged
+with a downloaded SDK too.
 
 The engine build also refreshes two files in the repo, not just the build
 folder: `engine/assets/lua/types.d.lua` and `engine/assets/lua/events.d.lua`.
@@ -691,8 +695,9 @@ rather than touching these.
 
 | Path | Contents |
 |---|---|
-| (root) | `toast_engine.dll` with its PDB, the DLLs of every package it uses, and `.clang-format` |
+| (root) | `toast_engine.dll`, the DLLs of every package it uses, and `.clang-format` |
 | `lib/` | The import library and `TracyClient.lib` |
+| `pdb/` | The engine's PDB |
 | `include/` | The public headers, the FFI headers, and glm, Tracy, toml++ and nlohmann/json |
 | `reflect/engine.json` | The engine's reflection database |
 | `xmake/` | The rules, plus `tracy_defines.txt` for `toast.sdk` to replay |

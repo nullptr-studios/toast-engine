@@ -47,6 +47,8 @@ target("toast-engine", function()
 
 	add_files("src/**.cpp")
 	add_files("$(projectdir)/protos/*.proto")
+	add_files("$(projectdir)/tools/toast_dap/src/dap_stream.cpp")
+	add_includedirs("$(projectdir)/tools/toast_dap/src")
 	add_includedirs("src")
 	set_pcxxheader("pch.h")
 
@@ -103,9 +105,10 @@ target("toast-engine", function()
 	end)
 
 	-- Install produces the SDK every extension builds against:
-	--   (root)    toast_engine.dll (+ pdb) and the DLLs of every package it uses, at the top like
+	--   (root)    toast_engine.dll and the DLLs of every package it uses, at the top like
 	--             the build folder, so the editor accepts either as an SDK
 	--   lib/      the import library, plus TracyClient.lib
+	--   pdb/      the engine's debug symbols
 	--   include/  the public header mirror, the FFI C headers, and the headers of
 	--             the packages that appear in our public API (glm, tracy, toml++, json)
 	--   reflect/  engine.json, the engine's reflection database
@@ -119,7 +122,8 @@ target("toast-engine", function()
 		os.mkdir(path.join(sdk, "lib"))
 		os.cp(target:targetfile(), sdk)
 		if target:symbolfile() and os.isfile(target:symbolfile()) then
-			os.cp(target:symbolfile(), sdk)
+			os.mkdir(path.join(sdk, "pdb"))
+			os.cp(target:symbolfile(), path.join(sdk, "pdb"))
 		end
 		-- after_link moved it there
 		local implib = path.join(target:targetdir(), "lib", target:basename() .. ".lib")

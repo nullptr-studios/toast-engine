@@ -5,8 +5,8 @@
 When something goes wrong in Toast Engine you have five tools, and it helps to know
 which one answers which question. The log tells you what happened. The console
 lets you change things while the game runs. Debug drawing shows you where things
-are (@ref start_window_input). Tracy tells you where the time went. A native
-debugger, Visual Studio or whatever you use, handles the rest in C++.
+are (@ref start_window_input). Tracy tells you where the time went. A debugger
+stops the game and lets you look around, in Lua and in C++ (@ref tools_toast_dap).
 
 @htmlonly
 <pre class="mermaid">
@@ -19,7 +19,7 @@ flowchart TD
   D -- yes --> D1["Debug.draw* / toast::debug::*"]
   D -- no --> E{{"Is it slow?"}}
   E -- yes --> E1["Tracy"]
-  E -- no --> F["print() and work inward,<br/>or attach a debugger to the C++"]
+  E -- no --> F["print() and work inward,<br/>or put a breakpoint there"]
 </pre>
 @endhtmlonly
 
@@ -140,8 +140,154 @@ should behave differently in the editor and in play can ask:
 `if self:playMode() == PlayMode.editor then return end`. @ref scripting_debugging
 has the full checklist and the binding errors you'll see.
 
-There's no Lua debugger: no breakpoints, no stepping. What you have instead is
-the log, the console and Tracy, and for gameplay scripts that's usually enough.
+When the log isn't enough, put a breakpoint in the script.
+
+## Breakpoints in Lua and C++ {#start_debugging_breakpoints}
+
+You can stop the game on any line of a script or a C++ file, look at the
+variables, and step from a Lua call into the C++ function behind it. You do it
+from the code editor you already use. The SDK comes with `toast-dap`, a program
+that connects your code editor to the running game.
+
+You need LLVM 23 or newer, which `toast-dap` uses for the C++ half. Get it from
+[LLVM's releases](https://github.com/llvm/llvm-project/releases). Then set up
+your code editor once: @ref start_debugging_clion "CLion",
+@ref start_debugging_vscode "VS Code" or @ref start_debugging_nvim "Neovim".
+
+After that it's the same everywhere:
+
+1. Open the game in Toast Editor, run it with the player
+   (`player C:/games/mygame`), or start a development build of it (F8).
+2. Click next to a line number to put a breakpoint there.
+3. Start "Toast: attach" in your code editor. Toast Editor shows a red **DAP
+   Attached** at the top, and the log says `Debugger attached`.
+4. In Toast Editor, press Play (F5). In the player or a build the game is already running.
+
+You can stay attached while you play, stop and play again. When you disconnect,
+the game goes on without breakpoints and the log says `Debugger detached`.
+
+If the player or a development build is running while Toast Editor has the
+project open, the debugger takes that one. Close it to debug the editor. Release
+builds (Ctrl+F8) can't be debugged.
+
+### CLion {#start_debugging_clion}
+
+CLion needs a plugin for this. Install **LSP4IJ** from **Settings > Plugins**
+and restart.
+
+First tell CLion where `toast-dap` is. Go to **Settings > Build, Execution,
+Deployment > Debugger > Debug Adapter Protocol**, add a server and name it Toast
+Engine. The command is the full path of `toast-dap` in your SDK folder, the one
+the `TOAST_SDK` environment variable points at.
+
+@image html start_debugging_clion_server.svg "Add a server (1), give it a name (2), and put the full path of toast-dap in the command (3)"
+
+In the **Mappings** tab, add the files it can debug: `*.lua`, `*.cpp`, `*.hpp`
+and `*.h`. Without them CLion doesn't let you put breakpoints there.
+
+@image html start_debugging_clion_mappings.svg "Mappings (1), File name patterns (2), and the four patterns (3)"
+
+Now open the folder with the game's `.toast` file. Go to **Run > Edit
+Configurations**, press **+**, pick **Debug Adapter Protocol** and name the
+configuration "Toast: attach".
+
+@image html start_debugging_clion_configuration.svg "Pick the server (1), choose Attach (2) and tick the box that starts the adapter (3). Address and port stay empty. The parameters are hidden in Modify options (4)"
+
+@image html start_debugging_clion_parameters.svg "In Modify options (1), tick DAP parameters (2)"
+
+A **DAP parameters** box appears at the bottom. Click **Edit DAP parameters**
+under it and replace what's there with the folder of your game:
+
+```json
+{ "project": "C:/games/mygame" }
+```
+
+Press OK, and start it with the bug button. The green Run button next to it
+doesn't debug, so `toast-dap` refuses it and says so.
+
+@image html start_debugging_clion_stopped.svg "Stopped in a script: the button that started it (1), the line that runs next (2), the call stack (3), and the variables (4), with everything the node has under self"
+
+### VS Code {#start_debugging_vscode}
+
+Copy the folder
+[`tools/toast_dap/clients/vscode`](https://github.com/nullptr-studios/toast-engine/tree/dev/tools/toast_dap/clients/vscode)
+from the engine's repository to `.vscode/extensions/toast-debug` in your home
+folder, and restart VS Code. It finds `toast-dap` through `TOAST_SDK`. If you
+want another SDK, set `toast.sdk` in VS Code's settings.
+
+Open the folder with the game's `.toast` file and create `.vscode/launch.json`
+in it:
+
+```json
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "toast",
+			"request": "attach",
+			"name": "Toast: attach",
+			"project": "${workspaceFolder}"
+		}
+	]
+}
+```
+
+@image html start_debugging_vscode_launch.svg "Open Run and Debug (1). The configuration (3) shows up next to the green arrow (2), which starts it, and so does F5"
+
+@image html start_debugging_vscode_stopped.svg "Stopped in a script: the line that runs next (1), the variables (2), the call stack (3), and the buttons to continue, step and disconnect (4)"
+
+### Neovim {#start_debugging_nvim}
+
+This uses [nvim-dap](https://github.com/mfussenegger/nvim-dap), so install that
+first. Then put this in your config:
+
+```lua
+local dap = require("dap")
+
+local sdk = assert(os.getenv("TOAST_SDK"), "TOAST_SDK isn't set, pick an SDK in the editor's start window")
+local windows = vim.fn.has("win32") == 1
+
+dap.adapters.toast = {
+	type = "executable",
+	command = vim.fs.joinpath(vim.fs.normalize(sdk), windows and "toast-dap.exe" or "toast-dap"),
+}
+
+for _, language in ipairs({ "lua", "c", "cpp" }) do
+	dap.configurations[language] = dap.configurations[language] or {}
+	table.insert(dap.configurations[language], {
+		type = "toast",
+		request = "attach",
+		name = "Toast: attach",
+		project = "${workspaceFolder}",
+	})
+end
+```
+
+The same code is in the engine's repository as
+`tools/toast_dap/clients/nvim-dap.lua`, if you'd rather `dofile()` it.
+
+Start nvim in the folder with the game's `.toast` file, because that's what
+`${workspaceFolder}` means here. nvim-dap has no key bindings of its own. These
+are the commands you'll want keys for:
+
+| Command | What it does |
+|---|---|
+| `:DapToggleBreakpoint` | Puts a breakpoint on this line, or removes it |
+| `:DapContinue` | Attaches the first time, then continues after each stop |
+| `:DapStepOver` | Runs this line |
+| `:DapStepInto` | Goes into the function this line calls, also from Lua into C++ |
+| `:DapStepOut` | Runs until this function returns |
+| `:DapToggleRepl` | Opens a prompt for expressions such as `self.speed` |
+
+To see all the variables, open them in a floating window:
+
+```lua
+local widgets = require("dap.ui.widgets")
+widgets.centered_float(widgets.scopes)
+```
+
+@ref tools_toast_dap has the rest: what each kind of stop shows, stepping between
+Lua and C++, and what to check when a breakpoint doesn't hit.
 
 ## The console
 
@@ -212,7 +358,8 @@ the **Copy backtrace** button is there for bug reports. Without symbols the
 lines read `module.dll+0x1234`, which is why development builds ship their
 `.pdb` files.
 
-For a native crash, use a native debugger. Attach Visual Studio (or any
+For a native crash, attach a debugger before it happens. The one from
+@ref start_debugging_breakpoints works, and so does a native one: attach Visual Studio (or any
 debugger) to the editor or the player process; your extension's PDB is loaded
 next to the copy of the DLL the engine runs. Build with `TOAST_BREAK_ON_ERROR`
 defined and every `TOAST_ERROR` breaks into the attached debugger right on the
@@ -240,6 +387,7 @@ symbolization on Windows is slow because PDBs load lazily.
 - @ref manual_console covers every console command and adding your own.
 - @ref scripting_debugging covers script errors, the "does nothing" checklist, Lua
   profiling.
+- @ref tools_toast_dap covers the debugger in detail.
 - @ref tools_log_server covers running and configuring the log server.
 
 Next: @ref start_shipping

@@ -188,7 +188,7 @@ loading the DLL. Use the macro exactly once per extension, in one `.cpp`, with t
 fully qualified class name.
 
 \hood
-The struct is plain C so the engine can check `abi_version` (currently 2) and
+The struct is plain C so the engine can check `abi_version` (currently 3) and
 `abi_tag` (`msvc-release`, `clang-debug`...) before trusting anything else in
 the library. A mismatch is refused with "built for abi X (tag), the engine is
 abi Y (tag); rebuild it". The tag includes debug/release because an MSVC debug
@@ -210,8 +210,8 @@ xmake
 ```
 
 Expect `build ok` after ten seconds or so. Under `build/windows/x64/releasedbg/`
-you now have `com_toast_docs_hitches.dll` and its `.pdb`, a `lib/` folder with
-the import library, and `reflect/hitches/` with the reflection data and Lua
+you now have `com_toast_docs_hitches.dll`, a `lib/` folder with the import
+library, a `pdb/` folder with the debug symbols, and `reflect/hitches/` with the reflection data and Lua
 stubs (empty for now; this extension has no reflected types).
 
 Two things trip people up here. Give `-p windows -a x64` explicitly: from Git

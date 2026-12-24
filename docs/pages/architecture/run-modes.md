@@ -30,6 +30,7 @@ the places in the next table.
 |---|---|
 | `ExtensionManager::activate()` | An extension whose manifest has `editor_only = true` (no native library, only editor tools such as a C# extension and assets) gets a module and a do-nothing `Extension` in `editor`, and doesn't load at all in other modes |
 | `Engine::init()` (`engine.cpp`) | Settings writes go to the project layer (`config/`) in `editor`, to the saved layer otherwise |
+| Lua debug server | Starts in `editor` and `dev`. In `packed` only if the game has a `development.json`, which release builds don't, so nobody can debug a shipped game through it (@ref tools_toast_dap) |
 | mafia-voxels' renderer extension | Creates the renderer at load when there's a window or the mode is `editor`; otherwise waits for `windowCreated` |
 | mafia-voxels' debug pass | In `packed`, ImGui doesn't write its `imgui.ini` |
 

@@ -291,6 +291,7 @@ crashes. Put the parentheses back. A few mistakes everyone makes once:
 - @ref scripting_nodes covers finding, creating and calling other nodes.
 - @ref scripting_vars covers every Inspector variable type, arrays and annotations.
 - @ref scripting_events covers events and signals from Lua.
-- @ref scripting_debugging covers reading errors, logging, and Tracy zones from Lua (there are no breakpoints).
+- @ref scripting_debugging covers reading errors, logging, and Tracy zones from Lua.
+- @ref tools_toast_dap covers breakpoints and stepping.
 
 Next: @ref start_cpp_nodes

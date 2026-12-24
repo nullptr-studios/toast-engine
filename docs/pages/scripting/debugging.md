@@ -2,9 +2,11 @@
 
 @tableofcontents
 
-There's no Lua debugger in Toast Engine: no breakpoints, no stepping, no watch window. What you have is a log that
-carries full tracebacks, plus debug drawing. There's also a console that reads and sets any script variable while
-the game runs, and there's Tracy. That covers most of what goes wrong in gameplay scripts, and this page is about using them well.
+You can put breakpoints in scripts and step through them, also into the C++ functions they call. @ref tools_toast_dap
+shows how to set that up in your editor.
+
+For many problems you won't need it. The log carries full tracebacks, the console reads and sets any script variable
+while the game runs, and there's debug drawing and Tracy. This page is about using those well.
 
 ## Reading an error
 
