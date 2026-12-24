@@ -1,0 +1,21 @@
+# Make a game: Pong. A game project that uses two tutorial extensions by folder.
+name = "Pong"
+author = "Toast Engine docs"
+id = "com.game.pong"
+namespace = "pong"
+version = [1, 0, 0]
+# folders are relative to this file; git URLs work here too
+dependencies = [
+	"../renderer_editor",
+	"../input",
+]
+
+[Metadata]
+color = "Yellow"
+icon = "gamepad-2"
+description = "Two paddles, a ball, first to five"
+
+[Config]
+# the game code in lib loads after everything it uses
+order = 100
+after_dependencies = true

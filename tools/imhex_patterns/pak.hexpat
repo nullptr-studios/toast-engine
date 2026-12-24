@@ -1,3 +1,9 @@
+/**
+ * @file pak.hexpat
+ * @author Xein
+ * @date 07 Jul 2026
+ */
+
 #pragma endian little
 
 bitfield EntryFlags {
@@ -21,7 +27,7 @@ struct FileTable {
 };
 
 struct PackHeader {
-    char      magic[6];           // "PACK\0\0"
+    char      magic[6];
     u16       version;            // 2
     u32       file_count;
     u64       file_table_offset;

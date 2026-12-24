@@ -1,3 +1,8 @@
+/**
+ * @file pack.cpp
+ * @ingroup api_assets
+ */
+
 #include "pack.hpp"
 
 namespace assets {
@@ -7,9 +12,8 @@ PackArchive::PackArchive(const std::filesystem::path& path) : m_reader(path) {
 	TOAST_INFO("PackArchive", "Mounted {} ({} entries)", path.string(), m_reader.entryCount());
 }
 
-auto PackArchive::read(std::string_view rel_path) const -> std::optional<std::vector<uint8_t>> {
+auto PackArchive::read(std::string_view rel_path) const -> std::optional<std::vector<u8>> {
 	ZoneScoped;
-	// Normalise to forward slashes before hashing
 	std::string key(rel_path);
 	for (auto& c : key) {
 		if (c == '\\') {
@@ -22,7 +26,6 @@ auto PackArchive::read(std::string_view rel_path) const -> std::optional<std::ve
 		return std::nullopt;
 	}
 
-	// Verify path
 	if (e->rel != key) {
 		TOAST_WARN("PackArchive", "Hash collision for '{}' vs '{}' in {}", key, e->rel, path().string());
 		return std::nullopt;

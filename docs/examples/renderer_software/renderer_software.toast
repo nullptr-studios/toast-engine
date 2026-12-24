@@ -1,0 +1,19 @@
+# Tutorial 9c: a software renderer.
+name = "Docs Software Renderer"
+author = "Toast Engine"
+
+id = "com.toast.docs.renderer_software"
+
+namespace = "swr"
+
+version = [0, 1, 0]
+
+dependencies = []
+
+[Metadata]
+color = "Green"
+icon = "monitor"
+description = "Draws every Cube node from the first Camera node on the CPU"
+
+[Config]
+order = 0

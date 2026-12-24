@@ -1,3 +1,8 @@
+/**
+ * @file backtrace.cpp
+ * @ingroup api_diagnostics
+ */
+
 #include "backtrace.hpp"
 
 #include <cctype>
@@ -14,23 +19,32 @@
 
 namespace logging {
 
-namespace {
+namespace _detail {
 
-constexpr std::size_t k_kept_frames = 16;
+constexpr usize k_kept_frames = 16;    ///< Most lines formatBacktrace() keeps
 
 // dbghelp is not thread safe and Tracy symbolizes heap callstacks through it
 #if defined(_WIN32) && defined(TRACY_ENABLE) && defined(TOAST_TRACK_HEAP) && TOAST_HEAP_CALLSTACK_DEPTH > 0
 #define TOAST_BACKTRACE_AVOID_DBGHELP
 #endif
 
-std::mutex g_cache_mutex;
-std::unordered_map<std::uintptr_t, std::string> g_cache;
-std::uint64_t g_cache_generation = 0;
+static std::mutex g_cache_mutex;                                   ///< Guards the cache, its generation and the loaded-module set
+static std::unordered_map<std::uintptr_t, std::string> g_cache;    ///< Formatted line per address
+static u64 g_cache_generation = 0;                                 ///< A resolve that started before doesn't store a stale line
 #ifdef _WIN32
-std::unordered_set<std::uintptr_t> g_symbol_loaded_modules;
+static std::unordered_set<std::uintptr_t> g_symbol_loaded_modules;    ///< Bases we asked cpptrace to load symbols for
 
-// log backtraces load pdbs that need unloading
-void unloadDbghelpSymbols() noexcept {
+/**
+ * @brief Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten
+ *
+ * Log backtraces load PDBs that need unloading. We don't know which handle
+ * dbghelp was initialized with (cpptrace and Tracy each pick their own), so
+ * after the current process handle we brute-force every small handle value
+ * from 4 to 0x10000. Calls on handles that aren't dbghelp sessions just fail.
+ * It's ugly, and it's the only way we found to get dbghelp to let go of a
+ * extension's PDB before the extension is rebuilt.
+ */
+static void unloadDbghelpSymbols() noexcept {
 	using EnumCallback = BOOL(CALLBACK*)(PCSTR, DWORD64, PVOID);
 	using EnumModules = BOOL(WINAPI*)(HANDLE, EnumCallback, PVOID);
 	using UnloadModule = BOOL(WINAPI*)(HANDLE, DWORD64);
@@ -68,12 +82,18 @@ void unloadDbghelpSymbols() noexcept {
 }
 #endif
 
+/// The loaded library or executable an address belongs to
 struct Module {
-	std::string path;
-	std::uintptr_t base = 0;
+	std::string path;           ///< Full path of the module file
+	std::uintptr_t base = 0;    ///< Load address
 };
 
-auto moduleOf(std::uintptr_t address) -> Module {
+/**
+ * @brief Finds the module containing @p address
+ * @param address  A code address
+ * @return The module, or an empty path if none contains it
+ */
+static auto moduleOf(std::uintptr_t address) -> Module {
 #ifdef _WIN32
 	HMODULE handle = nullptr;
 	if (!GetModuleHandleExA(
@@ -99,7 +119,16 @@ auto moduleOf(std::uintptr_t address) -> Module {
 }
 
 #ifdef _WIN32
-auto loadSymbolsOnce(const Module& module) -> bool {
+/**
+ * @brief Asks cpptrace to load symbols for @p module, once per module base
+ *
+ * An extension DLL loaded after the symbolizer started isn't known to dbghelp
+ * until someone loads it explicitly.
+ *
+ * @param module  The module
+ * @return True if a load was attempted now and didn't throw; false if it was already tried
+ */
+static auto loadSymbolsOnce(const Module& module) -> bool {
 	{
 		std::lock_guard lock(g_cache_mutex);
 		if (!g_symbol_loaded_modules.insert(module.base).second) {
@@ -113,7 +142,12 @@ auto loadSymbolsOnce(const Module& module) -> bool {
 }
 #endif
 
-auto resolveFrame(std::uintptr_t address) -> cpptrace::stacktrace_frame {
+/**
+ * @brief Resolves one address with cpptrace
+ * @param address  The address
+ * @return The frame; empty if nothing resolved
+ */
+static auto resolveFrame(std::uintptr_t address) -> cpptrace::stacktrace_frame {
 	cpptrace::stacktrace resolved = cpptrace::raw_trace {{address}}.resolve();
 	if (resolved.frames.empty()) {
 		return {};
@@ -121,7 +155,18 @@ auto resolveFrame(std::uintptr_t address) -> cpptrace::stacktrace_frame {
 	return std::move(resolved.frames.front());
 }
 
-auto resolveLine(std::uintptr_t address) -> std::string {
+/**
+ * @brief Formats one address as the best line we can get
+ *
+ * In order of preference: `function (file:line)`, `function (module+offset)`,
+ * `module+offset`, and the bare hex address when no module owns it. With
+ * Tracy heap callstacks on Windows we never touch dbghelp (it isn't thread
+ * safe and Tracy uses it too), so only `module+offset` comes out.
+ *
+ * @param address  The address
+ * @return The line
+ */
+static auto resolveLine(std::uintptr_t address) -> std::string {
 	const Module module = moduleOf(address);
 	if (module.path.empty()) {
 		return std::format("{:#x}", address);
@@ -148,8 +193,18 @@ auto resolveLine(std::uintptr_t address) -> std::string {
 #endif
 }
 
-auto cachedLine(std::uintptr_t address) -> std::string {
-	std::uint64_t generation = 0;
+/**
+ * @brief resolveLine() with a cache in front
+ *
+ * The resolve runs without the lock (it can take milliseconds). The result
+ * is only stored if no invalidation happened meanwhile, which the generation
+ * counter tells us.
+ *
+ * @param address  The address
+ * @return The line
+ */
+static auto cachedLine(std::uintptr_t address) -> std::string {
+	u64 generation = 0;
 	{
 		std::lock_guard lock(g_cache_mutex);
 		if (auto it = g_cache.find(address); it != g_cache.end()) {
@@ -167,7 +222,17 @@ auto cachedLine(std::uintptr_t address) -> std::string {
 	return line;
 }
 
-auto isLoggerFrame(std::string_view line) -> bool {
+/**
+ * @brief Returns true for frames inside the logging machinery itself
+ *
+ * Matches `logging::...`, `Logger::...` and the C entry points (`toast_*`
+ * with no `.` or `+`, so a module name like `toast_engine.dll+0x10` isn't
+ * mistaken for one).
+ *
+ * @param line  A formatted frame
+ * @return True if it should be skipped at the top of a trace
+ */
+static auto isLoggerFrame(std::string_view line) -> bool {
 	const std::string_view function = line.substr(0, line.find(' '));
 	if (function.starts_with("logging::") || function.starts_with("Logger::")) {
 		return true;
@@ -177,8 +242,10 @@ auto isLoggerFrame(std::string_view line) -> bool {
 
 }
 
+using namespace _detail;
+
 CPPTRACE_FORCE_NO_INLINE
-auto captureBacktrace(std::size_t skip) noexcept -> RawBacktrace {
+auto captureBacktrace(usize skip) noexcept -> RawBacktrace {
 	RawBacktrace trace;
 #ifdef _WIN32
 	std::array<void*, RawBacktrace::k_capture_depth> addresses {};
@@ -187,17 +254,17 @@ auto captureBacktrace(std::size_t skip) noexcept -> RawBacktrace {
 	for (USHORT i = 0; i < count; ++i) {
 		trace.frames[i] = reinterpret_cast<std::uintptr_t>(addresses[i]) - 1;
 	}
-	trace.count = static_cast<std::uint8_t>(count);
+	trace.count = static_cast<u8>(count);
 #else
-	trace.count = static_cast<std::uint8_t>(cpptrace::safe_generate_raw_trace(trace.frames.data(), trace.frames.size(), skip + 1));
+	trace.count = static_cast<u8>(cpptrace::safe_generate_raw_trace(trace.frames.data(), trace.frames.size(), skip + 1));
 	if (trace.count == 0) {
-		constexpr std::size_t k_max_skip = 8;
-		const std::size_t skipped = std::min(skip, k_max_skip) + 1;    // + this function
+		constexpr usize k_max_skip = 8;
+		const usize skipped = std::min(skip, k_max_skip) + 1;    // + this function
 		std::array<void*, k_max_skip + 1 + RawBacktrace::k_capture_depth> addresses {};
 		const int captured = backtrace(addresses.data(), static_cast<int>(skipped + RawBacktrace::k_capture_depth));
 		for (int i = static_cast<int>(skipped); i < captured; ++i) {
-			// Return addresses point past the call so one back lands inside it like cpptrace does
-			trace.frames[trace.count++] = reinterpret_cast<std::uintptr_t>(addresses[static_cast<std::size_t>(i)]) - 1;
+			// return addresses point past the call so subtract one
+			trace.frames[trace.count++] = reinterpret_cast<std::uintptr_t>(addresses[static_cast<usize>(i)]) - 1;
 		}
 	}
 #endif
@@ -207,10 +274,12 @@ auto captureBacktrace(std::size_t skip) noexcept -> RawBacktrace {
 auto formatBacktrace(const RawBacktrace& trace) -> std::string {
 	std::string text;
 	try {
-		const std::size_t count = std::min<std::size_t>(trace.count, trace.frames.size());
-		std::size_t kept = 0;
+		const usize count = std::min<usize>(trace.count, trace.frames.size());
+		// skip logger frames only while they're at the top
+		// a trace that passes through the logger deeper down stays intact
+		usize kept = 0;
 		bool leading = true;
-		for (std::size_t i = 0; i < count && kept < k_kept_frames; ++i) {
+		for (usize i = 0; i < count && kept < k_kept_frames; ++i) {
 			const std::string line = cachedLine(trace.frames[i]);
 			if (leading && isLoggerFrame(line)) {
 				continue;

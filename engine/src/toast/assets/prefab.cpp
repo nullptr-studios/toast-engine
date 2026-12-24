@@ -1,21 +1,31 @@
+/**
+ * @file prefab.cpp
+ * @ingroup api_assets
+ */
+
 #include "prefab.hpp"
 
+#include <charconv>
 #include <istream>
 #include <iterator>
 #include <sstream>
+#include <toast/assets/assets.hpp>
 #include <toast/scripting/lua_value_codec.hpp>
 #include <toast/scripting/script_runtime.hpp>
 #include <toast/world/node.hpp>
+#include <unordered_map>
 
 using namespace toast;
 
-namespace {
+namespace _detail {
 /**
- * Gets the first value and modifies the view so it contains the rest of them
- * @param delim Character used to separate values
+ * @brief Cuts the next @p delim-separated token off the front of @p view
+ * @param view   Consumed in place
+ * @param delim  Separator, a space by default
+ * @return The token; the rest of the view if there's no separator left
  */
-auto nextValue(std::string_view& view, char delim = ' ') {
-	size_t pos = view.find(delim);
+static auto nextValue(std::string_view& view, char delim = ' ') {
+	usize pos = view.find(delim);
 	if (pos == std::string_view::npos) {
 		std::string_view token = view;
 		view = {};
@@ -27,8 +37,14 @@ auto nextValue(std::string_view& view, char delim = ' ') {
 	return token;
 }
 
+/**
+ * @brief Parses a number with `std::from_chars`
+ * @tparam T    Numeric type
+ * @param view  Text, must not be empty; trailing junk after a valid prefix is accepted
+ * @return The number or nullopt
+ */
 template<typename T>
-auto getValue(std::string_view view) -> std::optional<T> {
+static auto getValue(std::string_view view) -> std::optional<T> {
 	if (view.empty()) {
 		return std::nullopt;
 	}
@@ -42,6 +58,9 @@ auto getValue(std::string_view view) -> std::optional<T> {
 	return std::nullopt;
 }
 
+/// @brief Parses `true`/`1` and `false`/`0`
+/// @param view  Text
+/// @return The bool or nullopt
 template<>
 auto getValue<bool>(std::string_view view) -> std::optional<bool> {
 	if (view == "true" || view == "1") {
@@ -53,29 +72,52 @@ auto getValue<bool>(std::string_view view) -> std::optional<bool> {
 	return std::nullopt;
 }
 
-void writeBytes(std::vector<uint8_t>& buffer, const void* data, size_t size) {
-	const uint8_t* bytes = static_cast<const uint8_t*>(data);
+/// @brief Appends raw bytes
+/// @param buffer  Output
+/// @param data    Source
+/// @param size    Byte count
+static void writeBytes(std::vector<u8>& buffer, const void* data, usize size) {
+	const u8* bytes = static_cast<const u8*>(data);
 	buffer.insert(buffer.end(), bytes, bytes + size);
 }
 
+/// @brief Appends the bytes of a trivially copyable value in host byte order
+/// @tparam T      Value type
+/// @param buffer  Output
+/// @param value   Value
 template<typename T>
-void writeValue(std::vector<uint8_t>& buffer, const T& value) {
+static void writeValue(std::vector<u8>& buffer, const T& value) {
 	writeBytes(buffer, &value, sizeof(T));
 }
 
-void writeString(std::vector<uint8_t>& buffer, const std::string& str) {
-	uint32_t length = static_cast<uint32_t>(str.size());
+/// @brief Appends a `u32` length and the string bytes
+/// @param buffer  Output
+/// @param str     String
+static void writeString(std::vector<u8>& buffer, const std::string& str) {
+	u32 length = static_cast<u32>(str.size());
 	writeValue(buffer, length);
 	writeBytes(buffer, str.data(), length);
 }
 
+/**
+ * @brief Cursor over a binary `.tnode`, short reads return zero values and set #overflowed
+ *
+ * Reading carries on after an overflow (zeros end every count loop quickly), and the Prefab
+ * constructor logs an error at the end if #overflowed is set, so a truncated file loads with empty
+ * fields but never silently.
+ */
 struct BinaryReader {
-	std::span<const uint8_t> data;
-	size_t offset = 0;
+	std::span<const u8> data;    ///< The file
+	usize offset = 0;            ///< Next byte to read
+	bool overflowed = false;     ///< Set by the first read past the end
 
+	                             /// @brief Reads one value
+	/// @tparam T  Trivially copyable type
+	/// @return The value, or `T{}` past the end
 	template<typename T>
 	auto readValue() -> T {
 		if (offset + sizeof(T) > data.size()) {
+			overflowed = true;
 			return T {};
 		}
 		T value;
@@ -84,9 +126,12 @@ struct BinaryReader {
 		return value;
 	}
 
+	/// @brief Reads a `u32`-prefixed string
+	/// @return The string, or empty past the end
 	auto readString() -> std::string {
-		uint32_t length = readValue<uint32_t>();
+		u32 length = readValue<u32>();
 		if (offset + length > data.size()) {
+			overflowed = true;
 			return "";
 		}
 		std::string str(reinterpret_cast<const char*>(data.data() + offset), length);
@@ -95,7 +140,12 @@ struct BinaryReader {
 	}
 };
 
-auto extractInteger(const std::any& value) -> std::string {
+/**
+ * @brief Formats any integer type reflection might hand us (int, u32, u64, char...) as decimal text
+ * @param value  An integer in a `std::any`
+ * @return The text, or "0" for types not listed
+ */
+static auto extractInteger(const std::any& value) -> std::string {
 	const std::type_info& type = value.type();
 	if (type == typeid(int)) {
 		return std::to_string(std::any_cast<int>(value));
@@ -109,11 +159,11 @@ auto extractInteger(const std::any& value) -> std::string {
 	if (type == typeid(unsigned long)) {
 		return std::to_string(std::any_cast<unsigned long>(value));
 	}
-	if (type == typeid(int64_t)) {
-		return std::to_string(std::any_cast<int64_t>(value));
+	if (type == typeid(i64)) {
+		return std::to_string(std::any_cast<i64>(value));
 	}
-	if (type == typeid(uint64_t)) {
-		return std::to_string(std::any_cast<uint64_t>(value));
+	if (type == typeid(u64)) {
+		return std::to_string(std::any_cast<u64>(value));
 	}
 	if (type == typeid(short)) {
 		return std::to_string(std::any_cast<short>(value));
@@ -121,8 +171,8 @@ auto extractInteger(const std::any& value) -> std::string {
 	if (type == typeid(unsigned short)) {
 		return std::to_string(std::any_cast<unsigned short>(value));
 	}
-	if (type == typeid(uint32_t)) {
-		return std::to_string(std::any_cast<uint32_t>(value));
+	if (type == typeid(u32)) {
+		return std::to_string(std::any_cast<u32>(value));
 	}
 	if (type == typeid(char)) {
 		return std::to_string(std::any_cast<char>(value));
@@ -133,7 +183,12 @@ auto extractInteger(const std::any& value) -> std::string {
 	return "0";
 }
 
-auto extractIntegerValue(const std::any& value) -> int64_t {
+/**
+ * @brief Reads any integer type out of a `std::any` as i64, u64 values above INT64_MAX wrap
+ * @param value  An integer in a `std::any`
+ * @return The value, or 0 for types not listed
+ */
+static auto extractIntegerValue(const std::any& value) -> i64 {
 	const std::type_info& type = value.type();
 	if (type == typeid(int)) {
 		return std::any_cast<int>(value);
@@ -147,11 +202,11 @@ auto extractIntegerValue(const std::any& value) -> int64_t {
 	if (type == typeid(unsigned long)) {
 		return std::any_cast<unsigned long>(value);
 	}
-	if (type == typeid(int64_t)) {
-		return std::any_cast<int64_t>(value);
+	if (type == typeid(i64)) {
+		return std::any_cast<i64>(value);
 	}
-	if (type == typeid(uint64_t)) {
-		return static_cast<int64_t>(std::any_cast<uint64_t>(value));
+	if (type == typeid(u64)) {
+		return static_cast<i64>(std::any_cast<u64>(value));
 	}
 	if (type == typeid(short)) {
 		return std::any_cast<short>(value);
@@ -159,8 +214,8 @@ auto extractIntegerValue(const std::any& value) -> int64_t {
 	if (type == typeid(unsigned short)) {
 		return std::any_cast<unsigned short>(value);
 	}
-	if (type == typeid(uint32_t)) {
-		return std::any_cast<uint32_t>(value);
+	if (type == typeid(u32)) {
+		return std::any_cast<u32>(value);
 	}
 	if (type == typeid(char)) {
 		return std::any_cast<char>(value);
@@ -171,7 +226,16 @@ auto extractIntegerValue(const std::any& value) -> int64_t {
 	return 0;
 }
 
-auto removeSpaces(const std::string& text) -> std::string {
+/**
+ * @brief Makes a node name safe for a chunk header: whitespace becomes `_` and a trailing `_` is dropped
+ *
+ * The header is `[name type=...]` split on the first space, so names can't contain spaces.
+ * Instantiation turns `_` back into spaces, which means names with real underscores come back changed.
+ *
+ * @param text  Node name
+ * @return Header-safe name
+ */
+static auto removeSpaces(const std::string& text) -> std::string {
 	std::string result;
 
 	for (char ch : text) {
@@ -191,11 +255,10 @@ auto removeSpaces(const std::string& text) -> std::string {
 	return result;
 }
 
-/**
- * Escapes a string for the .tnode text format.
- * Wraps the result in double quotes, escaping any internal " as \" and \ as \\.
- */
-auto escapeString(const std::string& str) -> std::string {
+/// @brief Quotes a string, escaping `\` and `"`; newlines are written as is
+/// @param str  Raw string
+/// @return Quoted string
+static auto escapeString(const std::string& str) -> std::string {
 	std::string out;
 	out.reserve(str.size() + 2);
 	out += '"';
@@ -212,24 +275,20 @@ auto escapeString(const std::string& str) -> std::string {
 	return out;
 }
 
-/**
- * Unescapes a quoted string from the .tnode text format.
- * Strips surrounding double quotes and resolves \" -> " and \\\\ -> \\.
- * If the string is not quoted, returns it as-is for backward compatibility.
- */
-auto unescapeString(std::string_view str) -> std::string {
-	// Backward compatibility: if not quoted, return raw
+/// @brief Reverses escapeString(), unquoted input is returned unchanged, so old unquoted files still load
+/// @param str  Possibly quoted text
+/// @return Raw string
+static auto unescapeString(std::string_view str) -> std::string {
 	if (str.size() < 2 || str.front() != '"' || str.back() != '"') {
 		return std::string(str);
 	}
 
-	// Strip surrounding quotes
 	str.remove_prefix(1);
 	str.remove_suffix(1);
 
 	std::string out;
 	out.reserve(str.size());
-	for (size_t i = 0; i < str.size(); ++i) {
+	for (usize i = 0; i < str.size(); ++i) {
 		if (str[i] == '\\' && i + 1 < str.size()) {
 			char next = str[i + 1];
 			if (next == '"' || next == '\\') {
@@ -244,10 +303,12 @@ auto unescapeString(std::string_view str) -> std::string {
 }
 
 /**
- * Gets the next whitespace-delimited string token, preserving quoted strings
- * (and their escapes) as a single token.
+ * @brief Cuts the next token off @p view, treating a quoted string (with escapes) as one token
+ * @param view  Consumed in place; leading whitespace is skipped
+ * @return The token including its quotes, or nullopt at the end, on an unterminated quote, or when a
+ *         closing quote is followed by something other than whitespace
  */
-auto nextStringValue(std::string_view& view) -> std::optional<std::string_view> {
+static auto nextStringValue(std::string_view& view) -> std::optional<std::string_view> {
 	while (!view.empty() && std::isspace(static_cast<unsigned char>(view.front()))) {
 		view.remove_prefix(1);
 	}
@@ -259,7 +320,7 @@ auto nextStringValue(std::string_view& view) -> std::optional<std::string_view> 
 		return nextValue(view);
 	}
 
-	for (size_t i = 1; i < view.size(); ++i) {
+	for (usize i = 1; i < view.size(); ++i) {
 		if (view[i] == '\\' && i + 1 < view.size()) {
 			++i;
 			continue;
@@ -277,7 +338,16 @@ auto nextStringValue(std::string_view& view) -> std::optional<std::string_view> 
 	return std::nullopt;
 }
 
-auto encodeBindings(std::span<const signals::ParamBinding> bindings) -> std::string {
+/**
+ * @brief Encodes signal argument bindings for the text format
+ *
+ * Each binding is either `s<index>;` (pass signal argument n through) or `l<length>:<text>` (a
+ * literal). The length prefix means literals can contain any character, `;` and `:` included.
+ *
+ * @param bindings  Bindings in parameter order
+ * @return The encoded string, quoted later by escapeString()
+ */
+static auto encodeBindings(std::span<const signals::ParamBinding> bindings) -> std::string {
 	std::string out;
 	for (const auto& binding : bindings) {
 		if (binding.kind == signals::ParamBinding::Kind::signal_arg) {
@@ -289,14 +359,17 @@ auto encodeBindings(std::span<const signals::ParamBinding> bindings) -> std::str
 	return out;
 }
 
-auto decodeBindings(std::string_view text) -> std::optional<std::vector<signals::ParamBinding>> {
+/// @brief Decodes the format written by encodeBindings()
+/// @param text  Unquoted encoded string
+/// @return The bindings, or nullopt if any part is malformed
+static auto decodeBindings(std::string_view text) -> std::optional<std::vector<signals::ParamBinding>> {
 	std::vector<signals::ParamBinding> out;
-	auto read_number = [&](char terminator) -> std::optional<uint32_t> {
-		const size_t end = text.find(terminator);
+	auto read_number = [&](char terminator) -> std::optional<u32> {
+		const usize end = text.find(terminator);
 		if (end == std::string_view::npos || end == 0) {
 			return std::nullopt;
 		}
-		uint32_t value = 0;
+		u32 value = 0;
 		auto [next, error] = std::from_chars(text.data(), text.data() + end, value);
 		if (error != std::errc {} || next != text.data() + end) {
 			return std::nullopt;
@@ -328,6 +401,8 @@ auto decodeBindings(std::string_view text) -> std::optional<std::vector<signals:
 }
 
 }
+
+using namespace ::_detail;
 
 namespace assets {
 Prefab::Prefab(const Prefab& other)
@@ -370,18 +445,20 @@ auto Prefab::operator=(Prefab&& other) noexcept -> Prefab& {
 
 Prefab::Prefab(std::istream& file) {
 	ZoneScoped;
+	// Pass 1: normalize lines. Trim both ends, drop blanks, and join physical lines ending in `\`
+	// into one logical line (the writer wraps long arrays and signal lists that way). Indentation is
+	// cosmetic only; group nesting comes from the `.`/`..` prefixes, not from whitespace.
 	std::vector<std::string> lines;
 	std::string line;
 	std::string continued_line;
 	bool continuing = false;
 	while (std::getline(file, line)) {
-		// Strip leading/trailing whitespaces and tabs
-		size_t start = line.find_first_not_of(" \t\r\n\v\f");
+		usize start = line.find_first_not_of(" \t\r\n\v\f");
 		if (start == std::string::npos) {
 			continue;
 		}
 
-		size_t end = line.find_last_not_of(" \t\r\n\v\f");
+		usize end = line.find_last_not_of(" \t\r\n\v\f");
 		std::string cleaned = line.substr(start, end - start + 1);
 		if (cleaned.empty()) {
 			continue;
@@ -412,12 +489,14 @@ Prefab::Prefab(std::istream& file) {
 		lines.push_back(std::move(continued_line));
 	}
 
-	for (size_t i = 0; i < lines.size();) {
+	// Pass 2: split into chunks. Everything from a `[` header up to the next `[` is one node and goes
+	// to parseNodeChunk(); lines before the first header are global fields. A chunk that fails to parse
+	// is skipped with a warning, which leaves its children orphaned rather than failing the file.
+	for (usize i = 0; i < lines.size();) {
 		const std::string& current = lines[i];
 
 		if (current.starts_with('[')) {
-			// Find end of node chunk
-			size_t chunk_end = i + 1;
+			usize chunk_end = i + 1;
 			while (chunk_end < lines.size() && !lines[chunk_end].starts_with('[')) {
 				chunk_end++;
 			}
@@ -430,7 +509,6 @@ Prefab::Prefab(std::istream& file) {
 			}
 			i = chunk_end;
 		} else {
-			// Global field
 			auto field = parseField(current);
 			if (field) {
 				global_fields.push_back(std::move(*field));
@@ -448,7 +526,7 @@ Prefab::Prefab(std::istream& file) {
 #endif
 }
 
-auto Prefab::serialize(SaveMode mode) const -> std::vector<uint8_t> {
+auto Prefab::serialize(SaveMode mode) const -> std::vector<u8> {
 	validate();
 	if (mode == SaveMode::game) {
 		return toBinary();
@@ -467,7 +545,6 @@ auto Prefab::toFile() const -> std::string {
 		writeField(field, ss);
 	}
 
-	// A blank line precedes every chunk
 	for (const auto& node : nodes) {
 		ss << "\n";
 		writeNode(node, ss);
@@ -482,7 +559,6 @@ auto Prefab::parseNodeChunk(std::span<const std::string> lines) -> std::optional
 		return std::nullopt;
 	}
 
-	// Parse header: [name type=type]
 	std::string_view header = lines[0];
 	if (!header.starts_with('[') || !header.ends_with(']')) {
 		return std::nullopt;
@@ -490,7 +566,7 @@ auto Prefab::parseNodeChunk(std::span<const std::string> lines) -> std::optional
 	header.remove_prefix(1);
 	header.remove_suffix(1);
 
-	size_t name_end = header.find(' ');
+	usize name_end = header.find(' ');
 	if (name_end == std::string_view::npos) {
 		return std::nullopt;
 	}
@@ -506,19 +582,21 @@ auto Prefab::parseNodeChunk(std::span<const std::string> lines) -> std::optional
 
 	BasicNode node {.name = std::move(name), .type = std::move(type)};
 
-	for (size_t i = 1; i < lines.size();) {
+	// Body lines are classified by prefix, in this order: `.Group` (which swallows lines up to the
+	// next single-dot group or chunk, `..` subgroups included), `~lua`, `~override`, then signal lines
+	// (second token `@signal`), and finally plain field lines. Repeated signal lines with the same name
+	// merge their connections. Overrides for the same target and occurrence collect into one entry.
+	for (usize i = 1; i < lines.size();) {
 		const std::string& current = lines[i];
 
 		if (current.starts_with('.')) {
 			if (current.starts_with("..")) {
-				// Subgroup outside of group? Skip or error
 				TOAST_WARN("ResourceManager", "Subgroup {} found outside of a group in node {}", current, node.name);
 				i++;
 				continue;
 			}
 
-			// Find end of group chunk
-			size_t chunk_end = i + 1;
+			usize chunk_end = i + 1;
 			while (chunk_end < lines.size()) {
 				if (lines[chunk_end].starts_with('[') || (lines[chunk_end].starts_with('.') && !lines[chunk_end].starts_with(".."))) {
 					break;
@@ -540,17 +618,25 @@ auto Prefab::parseNodeChunk(std::span<const std::string> lines) -> std::optional
 		} else if (current.starts_with("~override ")) {
 			// ~override <target uid> <field line>
 			std::string_view rest = std::string_view(current).substr(std::string_view("~override ").size());
-			const size_t uid_end = rest.find(' ');
+			const usize uid_end = rest.find(' ');
 			bool is_array = false;
+			// <uid> or <uid>#<occurrence>
+			std::string_view target_text = uid_end != std::string_view::npos ? rest.substr(0, uid_end) : std::string_view {};
+			u32 occurrence = 0;
+			if (const usize hash = target_text.find('#'); hash != std::string_view::npos) {
+				std::from_chars(target_text.data() + hash + 1, target_text.data() + target_text.size(), occurrence);
+				target_text = target_text.substr(0, hash);
+			}
 			const auto target =
-			    uid_end != std::string_view::npos ? valueFromString(FieldType::uid_t, is_array, rest.substr(0, uid_end)) : std::nullopt;
+			    uid_end != std::string_view::npos ? valueFromString(FieldType::uid_t, is_array, target_text) : std::nullopt;
 			auto field = target.has_value() ? parseField(std::string(rest.substr(uid_end + 1))) : std::nullopt;
 			if (field) {
 				const UID target_uid = std::any_cast<UID>(*target);
-				auto existing =
-				    std::ranges::find_if(node.interior, [&](const InteriorOverride& o) { return o.target.data() == target_uid.data(); });
+				auto existing = std::ranges::find_if(node.interior, [&](const InteriorOverride& o) {
+					return o.target.data() == target_uid.data() && o.occurrence == occurrence;
+				});
 				if (existing == node.interior.end()) {
-					node.interior.push_back({.target = target_uid});
+					node.interior.push_back({.target = target_uid, .occurrence = occurrence});
 					existing = std::prev(node.interior.end());
 				}
 				existing->fields.push_back(std::move(*field));
@@ -559,8 +645,8 @@ auto Prefab::parseNodeChunk(std::span<const std::string> lines) -> std::optional
 			}
 			i++;
 		} else if (
-		    const size_t name_end = current.find(' ');
-		    name_end != std::string::npos && std::string_view(current).substr(name_end + 1).starts_with("@signal ")
+		    const usize signal_name_end = current.find(' ');
+		    signal_name_end != std::string::npos && std::string_view(current).substr(signal_name_end + 1).starts_with("@signal ")
 		) {
 			auto signal = parseSignal(current);
 			if (signal) {
@@ -589,17 +675,15 @@ auto Prefab::parseGroupChunk(std::span<const std::string> lines) -> std::optiona
 		return std::nullopt;
 	}
 
-	// Header: .name
 	std::string_view header = lines[0];
 	header.remove_prefix(1);
 	Group group {.name = std::string {header}};
 
-	for (size_t i = 1; i < lines.size();) {
+	for (usize i = 1; i < lines.size();) {
 		const std::string& current = lines[i];
 
 		if (current.starts_with("..")) {
-			// Find end of subgroup chunk
-			size_t chunk_end = i + 1;
+			usize chunk_end = i + 1;
 			while (chunk_end < lines.size() && !lines[chunk_end].starts_with("..")) {
 				chunk_end++;
 			}
@@ -610,7 +694,6 @@ auto Prefab::parseGroupChunk(std::span<const std::string> lines) -> std::optiona
 			}
 			i = chunk_end;
 		} else if (current.starts_with('.')) {
-			// Should not happen if chunking is correct
 			i++;
 		} else {
 			auto field = parseField(current);
@@ -629,12 +712,11 @@ auto Prefab::parseSubgroupChunk(std::span<const std::string> lines) -> std::opti
 		return std::nullopt;
 	}
 
-	// Header: ..name
 	std::string_view header = lines[0];
 	header.remove_prefix(2);
 	Subgroup subgroup {.name = std::string {header}};
 
-	for (size_t i = 1; i < lines.size(); i++) {
+	for (usize i = 1; i < lines.size(); i++) {
 		auto field = parseField(lines[i]);
 		if (field) {
 			subgroup.fields.push_back(std::move(*field));
@@ -646,8 +728,7 @@ auto Prefab::parseSubgroupChunk(std::span<const std::string> lines) -> std::opti
 
 auto Prefab::parseField(std::string_view line) -> std::optional<Field> {
 #ifndef NDEBUG
-	// Safety check but it should be done before sending this
-	size_t start = line.find_first_not_of(" \t\n\r\v\f");
+	usize start = line.find_first_not_of(" \t\n\r\v\f");
 	if (start == std::string_view::npos) {
 		TOAST_WARN("ResourceManager", "Prefab::parseItem() received a completely empty line");
 		return std::nullopt;
@@ -659,8 +740,7 @@ auto Prefab::parseField(std::string_view line) -> std::optional<Field> {
 	}
 #endif
 
-	// Get name
-	size_t name_end = line.find(' ');
+	usize name_end = line.find(' ');
 	if (name_end == std::string_view::npos || name_end == 0) {
 		TOAST_ERROR("ResourceManager", "Malformed line: Missing space after name");
 		return std::nullopt;
@@ -668,15 +748,14 @@ auto Prefab::parseField(std::string_view line) -> std::optional<Field> {
 	std::string name {line.substr(0, name_end)};
 	line.remove_prefix(name_end);
 
-	// Get type
-	size_t type_start = line.find('@');
+	usize type_start = line.find('@');
 	if (type_start == std::string_view::npos) {
 		TOAST_ERROR("ResourceManager", "Malformed line for {}: Missing '@' character", name);
 		return std::nullopt;
 	}
 	line.remove_prefix(type_start + 1);
 
-	size_t type_end = line.find(' ');
+	usize type_end = line.find(' ');
 	if (type_end == std::string_view::npos || type_end == 0) {
 		TOAST_ERROR("ResourceManager", "Malformed line for {}: Missing space after type", name);
 		return std::nullopt;
@@ -684,23 +763,21 @@ auto Prefab::parseField(std::string_view line) -> std::optional<Field> {
 	std::string_view type_str = line.substr(0, type_end);
 	line.remove_prefix(type_end);
 
-	// Get value
-	size_t value_start = line.find('=');
+	usize value_start = line.find('=');
 	if (value_start == std::string_view::npos) {
 		TOAST_ERROR("ResourceManager", "Malformed line for {}: Missing '=' character", name);
 		return std::nullopt;
 	}
 	line.remove_prefix(value_start + 1);
 
-	// Skip exactly ONE space after =
+	// skip exactly one space so values keep leading spaces
 	if (!line.empty() && (line.front() == ' ')) {
 		line.remove_prefix(1);
 	}
 
-	size_t val_last = line.find_last_not_of(" \t\r\n");
+	usize val_last = line.find_last_not_of(" \t\r\n");
 	std::string_view value_str = (val_last != std::string_view::npos) ? line.substr(0, val_last + 1) : line;
 
-	// Parse data
 	bool is_array = false;
 	auto type = parseType(type_str, is_array);
 	if (!type.has_value()) {
@@ -721,7 +798,7 @@ auto Prefab::parseLuaVarOverride(std::string_view line) -> std::optional<LuaVarO
 	// "~lua <instance>:<schema path> = <value>"
 	line.remove_prefix(5);    // "~lua "
 
-	size_t path_end = line.find(' ');
+	usize path_end = line.find(' ');
 	if (path_end == std::string_view::npos || path_end == 0) {
 		TOAST_ERROR("ResourceManager", "Malformed lua var line: missing space after path");
 		return std::nullopt;
@@ -729,26 +806,26 @@ auto Prefab::parseLuaVarOverride(std::string_view line) -> std::optional<LuaVarO
 	std::string path {line.substr(0, path_end)};
 	line.remove_prefix(path_end);
 
-	size_t value_start = line.find('=');
+	usize value_start = line.find('=');
 	if (value_start == std::string_view::npos) {
 		TOAST_ERROR("ResourceManager", "Malformed lua var line for {}: missing '=' character", path);
 		return std::nullopt;
 	}
 	line.remove_prefix(value_start + 1);
 
-	// Skip exactly ONE space after =
+	// skip exactly one space so values keep leading spaces
 	if (!line.empty() && line.front() == ' ') {
 		line.remove_prefix(1);
 	}
 
-	size_t val_last = line.find_last_not_of(" \t\r\n");
+	usize val_last = line.find_last_not_of(" \t\r\n");
 	std::string_view value_str = (val_last != std::string_view::npos) ? line.substr(0, val_last + 1) : line;
 
 	return LuaVarOverride {.path = std::move(path), .value = std::string(value_str)};
 }
 
 auto Prefab::parseSignal(std::string_view line) -> std::optional<Signal> {
-	const size_t name_end = line.find(' ');
+	const usize name_end = line.find(' ');
 	if (name_end == std::string_view::npos || name_end == 0) {
 		TOAST_ERROR("ResourceManager", "Malformed signal line: missing signal name");
 		return std::nullopt;
@@ -761,7 +838,7 @@ auto Prefab::parseSignal(std::string_view line) -> std::optional<Signal> {
 	}
 	line.remove_prefix(7);
 
-	const size_t value_start = line.find('=');
+	const usize value_start = line.find('=');
 	if (value_start == std::string_view::npos) {
 		TOAST_ERROR("ResourceManager", "Malformed signal line for {}: missing '='", signal.name);
 		return std::nullopt;
@@ -786,7 +863,6 @@ auto Prefab::parseSignal(std::string_view line) -> std::optional<Signal> {
 		}
 		SignalConnection connection {.target = target, .function = unescapeString(*function_token)};
 
-		// A quoted token right after the function holds its bindings, the next connection starts with a UID
 		std::string_view lookahead = line;
 		if (auto bindings_token = nextStringValue(lookahead); bindings_token && bindings_token->starts_with('"')) {
 			if (auto bindings = decodeBindings(unescapeString(*bindings_token))) {
@@ -862,18 +938,18 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 				if (auto b = getValue<int>(token)) {
 					return std::any {b.value()};
 				}
-				// uint32_t fields such as layer masks stringify above INT_MAX, keep their bits
-				if (auto wide = getValue<uint32_t>(token)) {
+				// u32 fields like layer masks pass INT_MAX so keep the bits
+				if (auto wide = getValue<u32>(token)) {
 					return std::any {static_cast<int>(wide.value())};
 				}
 				return std::nullopt;
 			case FieldType::float_t:
-				if (auto b = getValue<float>(token)) {
+				if (auto b = getValue<f32>(token)) {
 					return std::any {b.value()};
 				}
 				return std::nullopt;
 			case FieldType::double_t:
-				if (auto b = getValue<double>(token)) {
+				if (auto b = getValue<f64>(token)) {
 					return std::any {b.value()};
 				}
 				return std::nullopt;
@@ -884,8 +960,8 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 			}
 			case FieldType::vec2_t: {
 				std::string_view view = token;
-				auto x = getValue<float>(nextValue(view));
-				auto y = getValue<float>(nextValue(view));
+				auto x = getValue<f32>(nextValue(view));
+				auto y = getValue<f32>(nextValue(view));
 				if (x and y) {
 					return std::any {
 					  glm::vec2 {*x, *y}
@@ -895,9 +971,9 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 			}
 			case FieldType::vec3_t: {
 				std::string_view view = token;
-				auto x = getValue<float>(nextValue(view));
-				auto y = getValue<float>(nextValue(view));
-				auto z = getValue<float>(nextValue(view));
+				auto x = getValue<f32>(nextValue(view));
+				auto y = getValue<f32>(nextValue(view));
+				auto z = getValue<f32>(nextValue(view));
 				if (x and y and z) {
 					return std::any {
 					  glm::vec3 {*x, *y, *z}
@@ -907,10 +983,10 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 			}
 			case FieldType::vec4_t: {
 				std::string_view view = token;
-				auto x = getValue<float>(nextValue(view));
-				auto y = getValue<float>(nextValue(view));
-				auto z = getValue<float>(nextValue(view));
-				auto w = getValue<float>(nextValue(view));
+				auto x = getValue<f32>(nextValue(view));
+				auto y = getValue<f32>(nextValue(view));
+				auto z = getValue<f32>(nextValue(view));
+				auto w = getValue<f32>(nextValue(view));
 				if (x and y and z and w) {
 					return std::any {
 					  glm::vec4 {*x, *y, *z, *w}
@@ -920,10 +996,10 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 			}
 			case FieldType::quaternion_t: {
 				std::string_view view = token;
-				auto x = getValue<float>(nextValue(view));
-				auto y = getValue<float>(nextValue(view));
-				auto z = getValue<float>(nextValue(view));
-				auto w = getValue<float>(nextValue(view));
+				auto x = getValue<f32>(nextValue(view));
+				auto y = getValue<f32>(nextValue(view));
+				auto z = getValue<f32>(nextValue(view));
+				auto w = getValue<f32>(nextValue(view));
 				if (x and y and z and w) {
 					return std::any {
 					  glm::quat {*w, *x, *y, *z}
@@ -935,7 +1011,11 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 		}
 	};
 
-	// Parse as array
+	// Arrays are flat space-separated token lists. Strings tokenize with quote awareness. Vector types
+	// consume 2, 3 or 4 tokens per element, so `array_vec3 = 0 1 0 1 0 0` is two vectors; a count that
+	// isn't a multiple leaves a short element that fails to parse and fails the whole field. Each
+	// element parses into a std::any first and is then unpacked into the std::vector<T> reflection
+	// expects for that FieldType.
 	if (is_array) {
 		std::string_view remaining = value;
 
@@ -951,7 +1031,7 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 			return std::any {std::move(result)};
 		}
 
-		size_t tokens_per_element = 1;
+		usize tokens_per_element = 1;
 		if (type == FieldType::vec2_t) {
 			tokens_per_element = 2;
 		} else if (type == FieldType::vec3_t) {
@@ -960,10 +1040,10 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 			tokens_per_element = 4;
 		}
 
-		auto slice_next_element_token = [&remaining](size_t token_count) -> std::string_view {
+		auto slice_next_element_token = [&remaining](usize token_count) -> std::string_view {
 			std::string_view full_view = remaining;
-			size_t total_length = 0;
-			for (size_t i = 0; i < token_count; ++i) {
+			usize total_length = 0;
+			for (usize i = 0; i < token_count; ++i) {
 				std::string_view part = nextValue(remaining);
 				total_length += part.size();
 				if (i < token_count - 1) {
@@ -995,8 +1075,8 @@ auto Prefab::valueFromString(FieldType type, bool is_array, std::string_view val
 		switch (type) {
 			case FieldType::bool_t: return convert_to_vector.operator()<bool>();
 			case FieldType::int_t: return convert_to_vector.operator()<int>();
-			case FieldType::float_t: return convert_to_vector.operator()<float>();
-			case FieldType::double_t: return convert_to_vector.operator()<double>();
+			case FieldType::float_t: return convert_to_vector.operator()<f32>();
+			case FieldType::double_t: return convert_to_vector.operator()<f64>();
 			case FieldType::vec2_t: return convert_to_vector.operator()<glm::vec2>();
 			case FieldType::vec3_t: return convert_to_vector.operator()<glm::vec3>();
 			case FieldType::vec4_t: return convert_to_vector.operator()<glm::vec4>();
@@ -1029,7 +1109,11 @@ void Prefab::writeNode(const BasicNode& node, std::stringstream& ss) const {
 		for (const auto& field : entry.fields) {
 			std::stringstream line;
 			writeField(field, line);
-			ss << std::format("~override {} ", entry.target) << line.str();
+			if (entry.occurrence != 0) {
+				ss << std::format("~override {}#{} ", entry.target, entry.occurrence) << line.str();
+			} else {
+				ss << std::format("~override {} ", entry.target) << line.str();
+			}
 		}
 	}
 
@@ -1075,14 +1159,16 @@ void Prefab::writeSignal(const Signal& signal, std::stringstream& ss) const {
 		entries.push_back(std::move(entry));
 	}
 
-	constexpr size_t wrap_column = 90;
-	size_t inline_size = prefix.size();
+	// Measure the line as if written inline; under 90 columns it stays on one line, otherwise each
+	// connection goes on its own `\`-continued line indented four spaces. The reader joins them back.
+	constexpr usize wrap_column = 90;
+	usize inline_size = prefix.size();
 	for (const auto& entry : entries) {
 		inline_size += entry.size() + (inline_size == prefix.size() ? 0 : 1);
 	}
 	if (inline_size < wrap_column) {
 		ss << prefix;
-		for (size_t i = 0; i < entries.size(); ++i) {
+		for (usize i = 0; i < entries.size(); ++i) {
 			if (i != 0) {
 				ss << ' ';
 			}
@@ -1093,7 +1179,7 @@ void Prefab::writeSignal(const Signal& signal, std::stringstream& ss) const {
 	}
 
 	ss << prefix << "\\\n";
-	for (size_t i = 0; i < entries.size(); ++i) {
+	for (usize i = 0; i < entries.size(); ++i) {
 		ss << "    " << entries[i];
 		ss << (i + 1 < entries.size() ? " \\\n" : "\n");
 	}
@@ -1105,8 +1191,8 @@ auto Prefab::stringifyValue(FieldType type, bool is_array, const std::any& value
 			case FieldType::string_t: return std::any_cast<std::string>(value);
 			case FieldType::bool_t: return std::any_cast<bool>(value) ? "true" : "false";
 			case FieldType::int_t: return extractInteger(value);
-			case FieldType::float_t: return std::format("{}", std::any_cast<float>(value));
-			case FieldType::double_t: return std::format("{}", std::any_cast<double>(value));
+			case FieldType::float_t: return std::format("{}", std::any_cast<f32>(value));
+			case FieldType::double_t: return std::format("{}", std::any_cast<f64>(value));
 			case FieldType::uid_t: return std::format("{}", std::any_cast<UID>(value));
 			case FieldType::vec2_t: {
 				auto v = std::any_cast<glm::vec2>(value);
@@ -1135,7 +1221,7 @@ auto Prefab::stringifyValue(FieldType type, bool is_array, const std::any& value
 	auto stringify_array = [&]<typename T>(FieldType type) -> std::string {
 		const auto& vec = std::any_cast<const std::vector<T>&>(value);
 		std::string result;
-		for (size_t i = 0; i < vec.size(); ++i) {
+		for (usize i = 0; i < vec.size(); ++i) {
 			if (type == FieldType::string_t) {
 				result += escapeString(stringify_single(type, vec[i]));
 			} else {
@@ -1151,8 +1237,8 @@ auto Prefab::stringifyValue(FieldType type, bool is_array, const std::any& value
 	switch (type) {
 		case FieldType::bool_t: return stringify_array.operator()<bool>(type);
 		case FieldType::int_t: return stringify_array.operator()<int>(type);
-		case FieldType::float_t: return stringify_array.operator()<float>(type);
-		case FieldType::double_t: return stringify_array.operator()<double>(type);
+		case FieldType::float_t: return stringify_array.operator()<f32>(type);
+		case FieldType::double_t: return stringify_array.operator()<f64>(type);
 		case FieldType::string_t: return stringify_array.operator()<std::string>(type);
 		case FieldType::vec2_t: return stringify_array.operator()<glm::vec2>(type);
 		case FieldType::vec3_t: return stringify_array.operator()<glm::vec3>(type);
@@ -1176,7 +1262,7 @@ void Prefab::writeField(const Field& field, std::stringstream& ss, std::string o
 		return;
 	}
 
-	constexpr size_t wrap_column = 90;
+	constexpr usize wrap_column = 90;
 	if (prefix.size() + value_str.size() < wrap_column) {
 		ss << prefix << value_str << '\n';
 		return;
@@ -1196,7 +1282,7 @@ void Prefab::writeField(const Field& field, std::stringstream& ss, std::string o
 
 	const std::string continuation_offset = offset + "    ";
 	ss << prefix << "\\\n";
-	for (size_t i = 0; i < tokens.size(); ++i) {
+	for (usize i = 0; i < tokens.size(); ++i) {
 		ss << continuation_offset << tokens[i];
 		if (i + 1 < tokens.size()) {
 			ss << " \\\n";
@@ -1206,24 +1292,34 @@ void Prefab::writeField(const Field& field, std::stringstream& ss, std::string o
 	}
 }
 
-auto Prefab::toBinary() const -> std::vector<uint8_t> {
+auto Prefab::toBinary() const -> std::vector<u8> {
 	ZoneScoped;
-	std::vector<uint8_t> buffer;
+	// Layout (version 7), everything in host byte order:
+	//   header (magic, version, node_count, struct padding included)
+	//   u32 global field count, then the global fields
+	//   per node: name, type, u32 + fields, u32 + lua vars (path, value), u32 + signals
+	//   (name, u32 + connections: u64 target, function, u32 + bindings: u8 kind, u32 arg, literal),
+	//   u32 + interior overrides (u64 target, u32 occurrence, u32 + fields), u32 + groups (name,
+	//   u32 + fields, u32 + subgroups (name, u32 + fields)).
+	// A field is name, u8 FieldType, u8 is_array, then the value or a u32 count and the elements.
+	// Strings are u32-length-prefixed. The section order must match Prefab(std::span) exactly, and any
+	// new section needs a format_version bump and a version check on the reading side.
+	std::vector<u8> buffer;
 	_detail::NodeFileBinaryHeader header;
-	header.node_count = static_cast<uint32_t>(nodes.size());
+	header.node_count = static_cast<u32>(nodes.size());
 	writeBytes(buffer, &header, sizeof(header));
 
 	auto write_field = [&](const Field& field) {
 		writeString(buffer, field.name);
-		writeValue(buffer, static_cast<uint8_t>(field.type));
-		writeValue(buffer, static_cast<uint8_t>(field.is_array));
+		writeValue(buffer, static_cast<u8>(field.type));
+		writeValue(buffer, static_cast<u8>(field.is_array));
 
 		auto write_single = [&](FieldType type, const std::any& value) {
 			switch (type) {
 				case FieldType::bool_t: writeValue(buffer, std::any_cast<bool>(value)); break;
 				case FieldType::int_t: writeValue(buffer, static_cast<int>(extractIntegerValue(value))); break;
-				case FieldType::float_t: writeValue(buffer, std::any_cast<float>(value)); break;
-				case FieldType::double_t: writeValue(buffer, std::any_cast<double>(value)); break;
+				case FieldType::float_t: writeValue(buffer, std::any_cast<f32>(value)); break;
+				case FieldType::double_t: writeValue(buffer, std::any_cast<f64>(value)); break;
 				case FieldType::string_t: writeString(buffer, std::any_cast<std::string>(value)); break;
 				case FieldType::vec2_t: writeValue(buffer, std::any_cast<glm::vec2>(value)); break;
 				case FieldType::vec3_t: writeValue(buffer, std::any_cast<glm::vec3>(value)); break;
@@ -1237,23 +1333,23 @@ auto Prefab::toBinary() const -> std::vector<uint8_t> {
 		if (field.is_array) {
 			auto write_array = [&]<typename T>(FieldType type) {
 				const auto& vec = std::any_cast<const std::vector<T>&>(field.value);
-				writeValue(buffer, static_cast<uint32_t>(vec.size()));
+				writeValue(buffer, static_cast<u32>(vec.size()));
 				for (const auto& v : vec) {
 					write_single(type, v);
 				}
 			};
 
 			switch (field.type) {
-				case FieldType::bool_t: write_array.operator()<bool>(field.type); break;
-				case FieldType::int_t: write_array.operator()<int>(field.type); break;
-				case FieldType::float_t: write_array.operator()<float>(field.type); break;
-				case FieldType::double_t: write_array.operator()<double>(field.type); break;
-				case FieldType::string_t: write_array.operator()<std::string>(field.type); break;
-				case FieldType::vec2_t: write_array.operator()<glm::vec2>(field.type); break;
-				case FieldType::vec3_t: write_array.operator()<glm::vec3>(field.type); break;
-				case FieldType::vec4_t: write_array.operator()<glm::vec4>(field.type); break;
-				case FieldType::quaternion_t: write_array.operator()<glm::quat>(field.type); break;
-				case FieldType::uid_t: write_array.operator()<UID>(field.type); break;
+				case FieldType::bool_t: write_array.template operator()<bool>(field.type); break;
+				case FieldType::int_t: write_array.template operator()<int>(field.type); break;
+				case FieldType::float_t: write_array.template operator()<f32>(field.type); break;
+				case FieldType::double_t: write_array.template operator()<f64>(field.type); break;
+				case FieldType::string_t: write_array.template operator()<std::string>(field.type); break;
+				case FieldType::vec2_t: write_array.template operator()<glm::vec2>(field.type); break;
+				case FieldType::vec3_t: write_array.template operator()<glm::vec3>(field.type); break;
+				case FieldType::vec4_t: write_array.template operator()<glm::vec4>(field.type); break;
+				case FieldType::quaternion_t: write_array.template operator()<glm::quat>(field.type); break;
+				case FieldType::uid_t: write_array.template operator()<UID>(field.type); break;
 				default: break;
 			}
 		} else {
@@ -1261,7 +1357,7 @@ auto Prefab::toBinary() const -> std::vector<uint8_t> {
 		}
 	};
 
-	writeValue(buffer, static_cast<uint32_t>(global_fields.size()));
+	writeValue(buffer, static_cast<u32>(global_fields.size()));
 	for (const auto& field : global_fields) {
 		write_field(field);
 	}
@@ -1271,53 +1367,54 @@ auto Prefab::toBinary() const -> std::vector<uint8_t> {
 		writeString(buffer, formatted_name);
 		writeString(buffer, node.type);
 
-		writeValue(buffer, static_cast<uint32_t>(node.fields.size()));
+		writeValue(buffer, static_cast<u32>(node.fields.size()));
 		for (const auto& field : node.fields) {
 			write_field(field);
 		}
 
-		writeValue(buffer, static_cast<uint32_t>(node.lua_vars.size()));
+		writeValue(buffer, static_cast<u32>(node.lua_vars.size()));
 		for (const auto& lua_var : node.lua_vars) {
 			writeString(buffer, lua_var.path);
 			writeString(buffer, lua_var.value);
 		}
 
-		writeValue(buffer, static_cast<uint32_t>(node.signals.size()));
+		writeValue(buffer, static_cast<u32>(node.signals.size()));
 		for (const auto& signal : node.signals) {
 			writeString(buffer, signal.name);
-			writeValue(buffer, static_cast<uint32_t>(signal.connections.size()));
+			writeValue(buffer, static_cast<u32>(signal.connections.size()));
 			for (const auto& connection : signal.connections) {
 				writeValue(buffer, connection.target.data());
 				writeString(buffer, connection.function);
-				writeValue(buffer, static_cast<uint32_t>(connection.bindings.size()));
+				writeValue(buffer, static_cast<u32>(connection.bindings.size()));
 				for (const auto& binding : connection.bindings) {
-					writeValue(buffer, static_cast<uint8_t>(binding.kind));
+					writeValue(buffer, static_cast<u8>(binding.kind));
 					writeValue(buffer, binding.signal_arg);
 					writeString(buffer, binding.literal);
 				}
 			}
 		}
 
-		writeValue(buffer, static_cast<uint32_t>(node.interior.size()));
+		writeValue(buffer, static_cast<u32>(node.interior.size()));
 		for (const auto& entry : node.interior) {
 			writeValue(buffer, entry.target.data());
-			writeValue(buffer, static_cast<uint32_t>(entry.fields.size()));
+			writeValue(buffer, entry.occurrence);
+			writeValue(buffer, static_cast<u32>(entry.fields.size()));
 			for (const auto& field : entry.fields) {
 				write_field(field);
 			}
 		}
 
-		writeValue(buffer, static_cast<uint32_t>(node.groups.size()));
+		writeValue(buffer, static_cast<u32>(node.groups.size()));
 		for (const auto& group : node.groups) {
 			writeString(buffer, group.name);
-			writeValue(buffer, static_cast<uint32_t>(group.fields.size()));
+			writeValue(buffer, static_cast<u32>(group.fields.size()));
 			for (const auto& field : group.fields) {
 				write_field(field);
 			}
-			writeValue(buffer, static_cast<uint32_t>(group.subgroups.size()));
+			writeValue(buffer, static_cast<u32>(group.subgroups.size()));
 			for (const auto& subgroup : group.subgroups) {
 				writeString(buffer, subgroup.name);
-				writeValue(buffer, static_cast<uint32_t>(subgroup.fields.size()));
+				writeValue(buffer, static_cast<u32>(subgroup.fields.size()));
 				for (const auto& field : subgroup.fields) {
 					write_field(field);
 				}
@@ -1328,17 +1425,20 @@ auto Prefab::toBinary() const -> std::vector<uint8_t> {
 	return buffer;
 }
 
-Prefab::Prefab(std::span<const uint8_t> bytes) {
+Prefab::Prefab(std::span<const u8> bytes) {
 	ZoneScoped;
 	BinaryReader reader {bytes};
 	auto header = reader.readValue<_detail::NodeFileBinaryHeader>();
 
-	static constexpr std::array<uint8_t, 6> expected_magic = {'T', 'N', 'O', 'D', 'E', '\0'};
+	static constexpr std::array<u8, 6> expected_magic = {'T', 'N', 'O', 'D', 'E', '\0'};
 	if (header.magic != expected_magic) {
 		TOAST_ERROR("ResourceManager", "Invalid Prefab binary magic");
 		return;
 	}
 
+	// Older files are fine: each section added after version 2 is guarded by a version check below
+	// (lua vars 3, signals 4, interior overrides 5, signal bindings 6, override occurrences 7). Newer
+	// files are refused because we can't know what sits between the sections we understand.
 	if (header.version > _detail::format_version) {
 		TOAST_ERROR(
 		    "ResourceManager",
@@ -1352,15 +1452,15 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 	auto read_field = [&]() -> Field {
 		Field field;
 		field.name = reader.readString();
-		field.type = static_cast<FieldType>(reader.readValue<uint8_t>());
-		field.is_array = static_cast<bool>(reader.readValue<uint8_t>());
+		field.type = static_cast<FieldType>(reader.readValue<u8>());
+		field.is_array = static_cast<bool>(reader.readValue<u8>());
 
 		auto read_single = [&](FieldType type) -> std::any {
 			switch (type) {
 				case FieldType::bool_t: return reader.readValue<bool>();
 				case FieldType::int_t: return reader.readValue<int>();
-				case FieldType::float_t: return reader.readValue<float>();
-				case FieldType::double_t: return reader.readValue<double>();
+				case FieldType::float_t: return reader.readValue<f32>();
+				case FieldType::double_t: return reader.readValue<f64>();
 				case FieldType::string_t: return reader.readString();
 				case FieldType::vec2_t: return reader.readValue<glm::vec2>();
 				case FieldType::vec3_t: return reader.readValue<glm::vec3>();
@@ -1368,7 +1468,7 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 				case FieldType::quaternion_t: return reader.readValue<glm::quat>();
 				case FieldType::uid_t: {
 					UID id;
-					id.value = reader.readValue<uint64_t>();
+					id.value = reader.readValue<u64>();
 					return id;
 				}
 				default: return std::any {};
@@ -1376,12 +1476,12 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 		};
 
 		if (field.is_array) {
-			uint32_t count = reader.readValue<uint32_t>();
+			u32 count = reader.readValue<u32>();
 
 			auto read_array = [&]<typename T>(FieldType type) -> std::any {
 				std::vector<T> vec;
 				vec.reserve(count);
-				for (uint32_t i = 0; i < count; ++i) {
+				for (u32 i = 0; i < count; ++i) {
 					auto val = read_single(type);
 					if (val.has_value()) {
 						vec.push_back(std::any_cast<T>(val));
@@ -1391,16 +1491,16 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 			};
 
 			switch (field.type) {
-				case FieldType::bool_t: field.value = read_array.operator()<bool>(field.type); break;
-				case FieldType::int_t: field.value = read_array.operator()<int>(field.type); break;
-				case FieldType::float_t: field.value = read_array.operator()<float>(field.type); break;
-				case FieldType::double_t: field.value = read_array.operator()<double>(field.type); break;
-				case FieldType::string_t: field.value = read_array.operator()<std::string>(field.type); break;
-				case FieldType::vec2_t: field.value = read_array.operator()<glm::vec2>(field.type); break;
-				case FieldType::vec3_t: field.value = read_array.operator()<glm::vec3>(field.type); break;
-				case FieldType::vec4_t: field.value = read_array.operator()<glm::vec4>(field.type); break;
-				case FieldType::quaternion_t: field.value = read_array.operator()<glm::quat>(field.type); break;
-				case FieldType::uid_t: field.value = read_array.operator()<UID>(field.type); break;
+				case FieldType::bool_t: field.value = read_array.template operator()<bool>(field.type); break;
+				case FieldType::int_t: field.value = read_array.template operator()<int>(field.type); break;
+				case FieldType::float_t: field.value = read_array.template operator()<f32>(field.type); break;
+				case FieldType::double_t: field.value = read_array.template operator()<f64>(field.type); break;
+				case FieldType::string_t: field.value = read_array.template operator()<std::string>(field.type); break;
+				case FieldType::vec2_t: field.value = read_array.template operator()<glm::vec2>(field.type); break;
+				case FieldType::vec3_t: field.value = read_array.template operator()<glm::vec3>(field.type); break;
+				case FieldType::vec4_t: field.value = read_array.template operator()<glm::vec4>(field.type); break;
+				case FieldType::quaternion_t: field.value = read_array.template operator()<glm::quat>(field.type); break;
+				case FieldType::uid_t: field.value = read_array.template operator()<UID>(field.type); break;
 				default: break;
 			}
 		} else {
@@ -1409,24 +1509,24 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 		return field;
 	};
 
-	uint32_t global_field_count = reader.readValue<uint32_t>();
-	for (uint32_t i = 0; i < global_field_count; ++i) {
+	u32 global_field_count = reader.readValue<u32>();
+	for (u32 i = 0; i < global_field_count; ++i) {
 		global_fields.push_back(read_field());
 	}
 
-	for (uint32_t i = 0; i < header.node_count; ++i) {
+	for (u32 i = 0; i < header.node_count; ++i) {
 		BasicNode node;
 		node.name = reader.readString();
 		node.type = reader.readString();
 
-		uint32_t field_count = reader.readValue<uint32_t>();
-		for (uint32_t j = 0; j < field_count; ++j) {
+		u32 field_count = reader.readValue<u32>();
+		for (u32 j = 0; j < field_count; ++j) {
 			node.fields.push_back(read_field());
 		}
 
 		if (header.version >= 3) {
-			uint32_t lua_var_count = reader.readValue<uint32_t>();
-			for (uint32_t j = 0; j < lua_var_count; ++j) {
+			u32 lua_var_count = reader.readValue<u32>();
+			for (u32 j = 0; j < lua_var_count; ++j) {
 				LuaVarOverride lua_var;
 				lua_var.path = reader.readString();
 				lua_var.value = reader.readString();
@@ -1435,23 +1535,23 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 		}
 
 		if (header.version >= 4) {
-			uint32_t signal_count = reader.readValue<uint32_t>();
-			for (uint32_t j = 0; j < signal_count; ++j) {
+			u32 signal_count = reader.readValue<u32>();
+			for (u32 j = 0; j < signal_count; ++j) {
 				Signal signal;
 				signal.name = reader.readString();
-				uint32_t connection_count = reader.readValue<uint32_t>();
+				u32 connection_count = reader.readValue<u32>();
 				signal.connections.reserve(connection_count);
-				for (uint32_t k = 0; k < connection_count; ++k) {
+				for (u32 k = 0; k < connection_count; ++k) {
 					UID target;
-					target.value = reader.readValue<uint64_t>();
+					target.value = reader.readValue<u64>();
 					SignalConnection connection {.target = target, .function = reader.readString()};
 					if (header.version >= 6) {
-						const uint32_t binding_count = reader.readValue<uint32_t>();
+						const u32 binding_count = reader.readValue<u32>();
 						connection.bindings.reserve(binding_count);
-						for (uint32_t b = 0; b < binding_count; ++b) {
+						for (u32 b = 0; b < binding_count; ++b) {
 							signals::ParamBinding binding;
-							binding.kind = static_cast<signals::ParamBinding::Kind>(reader.readValue<uint8_t>());
-							binding.signal_arg = reader.readValue<uint32_t>();
+							binding.kind = static_cast<signals::ParamBinding::Kind>(reader.readValue<u8>());
+							binding.signal_arg = reader.readValue<u32>();
 							binding.literal = reader.readString();
 							connection.bindings.push_back(std::move(binding));
 						}
@@ -1463,32 +1563,35 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 		}
 
 		if (header.version >= 5) {
-			uint32_t interior_count = reader.readValue<uint32_t>();
-			for (uint32_t j = 0; j < interior_count; ++j) {
+			u32 interior_count = reader.readValue<u32>();
+			for (u32 j = 0; j < interior_count; ++j) {
 				InteriorOverride entry;
-				entry.target.value = reader.readValue<uint64_t>();
-				uint32_t override_field_count = reader.readValue<uint32_t>();
-				for (uint32_t k = 0; k < override_field_count; ++k) {
+				entry.target.value = reader.readValue<u64>();
+				if (header.version >= 7) {
+					entry.occurrence = reader.readValue<u32>();
+				}
+				u32 override_field_count = reader.readValue<u32>();
+				for (u32 k = 0; k < override_field_count; ++k) {
 					entry.fields.push_back(read_field());
 				}
 				node.interior.push_back(std::move(entry));
 			}
 		}
 
-		uint32_t group_count = reader.readValue<uint32_t>();
-		for (uint32_t j = 0; j < group_count; ++j) {
+		u32 group_count = reader.readValue<u32>();
+		for (u32 j = 0; j < group_count; ++j) {
 			Group group;
 			group.name = reader.readString();
-			uint32_t g_field_count = reader.readValue<uint32_t>();
-			for (uint32_t k = 0; k < g_field_count; ++k) {
+			u32 g_field_count = reader.readValue<u32>();
+			for (u32 k = 0; k < g_field_count; ++k) {
 				group.fields.push_back(read_field());
 			}
-			uint32_t subgroup_count = reader.readValue<uint32_t>();
-			for (uint32_t k = 0; k < subgroup_count; ++k) {
+			u32 subgroup_count = reader.readValue<u32>();
+			for (u32 k = 0; k < subgroup_count; ++k) {
 				Subgroup subgroup;
 				subgroup.name = reader.readString();
-				uint32_t sg_field_count = reader.readValue<uint32_t>();
-				for (uint32_t l = 0; l < sg_field_count; ++l) {
+				u32 sg_field_count = reader.readValue<u32>();
+				for (u32 l = 0; l < sg_field_count; ++l) {
 					subgroup.fields.push_back(read_field());
 				}
 				group.subgroups.push_back(std::move(subgroup));
@@ -1498,6 +1601,12 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 		nodes.push_back(std::move(node));
 	}
 
+	if (reader.overflowed) {
+		TOAST_ERROR(
+		    "ResourceManager", "Prefab binary is truncated ({} bytes); fields past the end were loaded as zero", bytes.size()
+		);
+	}
+
 #ifndef NDEBUG
 	validate();
 #endif
@@ -1505,7 +1614,13 @@ Prefab::Prefab(std::span<const uint8_t> bytes) {
 
 Prefab::Prefab(const toast::Node& node, toast::UID self_uid, Purpose purpose) : m_self_uid(self_uid), m_purpose(purpose) {
 	ZoneScoped;
-	auto collect = [&](this auto&& self, const toast::Node& n, std::unordered_set<uint64_t>& allowed) -> void {
+	// First collect the UIDs of every node that will get a chunk in this file. Node references and
+	// signal connections pointing anywhere else are dropped while serializing, so the file never
+	// refers to a node it doesn't contain. We descend into plain children but stop at nested
+	// instance roots: the instance root itself is in the file (as a reference chunk), its interior
+	// isn't. When saving a prefab as its own asset, anything flagged recursive or instancing this
+	// very file is left out entirely so the prefab can't contain itself.
+	auto collect = [&](this auto&& self, const toast::Node& n, std::unordered_set<u64>& allowed) -> void {
 		if (purpose == Purpose::asset_definition &&
 		    (n.m_recursive_prefab || (&n != &node && self_uid.data() != 0 && n.sourcePrefab().uid() == self_uid))) {
 			return;
@@ -1524,7 +1639,6 @@ Prefab::Prefab(const toast::Node& node, toast::UID self_uid, Purpose purpose) : 
 	};
 	collect(node, m_allowed_uids);
 
-	// The node passed in becomes the file's root
 	// It is written first and it is the only one that wont have a "parent" property
 	serializeNode(node, true);
 }
@@ -1541,7 +1655,39 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		return;
 	}
 
-	// Unresolved reference
+	// the node's save() hook (C++ and scripts) runs right before its fields are read, so it can copy
+	// runtime state into serialized fields. It's the one mutation serialization allows, hence the cast.
+	const_cast<toast::Node&>(node).callTick(node_info, toast::TickFunctionList::save);
+
+	// Nodes whose type no loaded module provides were built as plain toast::Node and kept the chunk
+	// they were loaded from. Write that chunk back unchanged (fresh m_uid/m_parent only) so opening and
+	// saving a scene without an extension doesn't wipe that extension's data. Their children are real nodes
+	// and are serialized normally, unless the node was itself a reference.
+	if (node.m_missing_chunk) {
+		BasicNode chunk = *node.m_missing_chunk;
+		chunk.name = std::string(node.name());
+		std::erase_if(chunk.fields, [](const Field& f) { return f.name == "m_uid" || f.name == "m_parent"; });
+		chunk.fields.push_back({"m_uid", FieldType::uid_t, false, node.uid()});
+		if (!is_root && node.m_parent.exists()) {
+			chunk.fields.push_back({"m_parent", FieldType::uid_t, false, node.m_parent->uid()});
+		}
+		nodes.push_back(std::move(chunk));
+		const u64 missing_source = node.m_source_prefab.uid().data();
+		const bool missing_reference =
+		    (not is_root && node.isInstanceRoot()) ||
+		    (is_root && m_purpose == Purpose::instance_copy && node.isInstanceRoot() && node.type() != NodeType::world_root) ||
+		    (is_root && node.isInstanceRoot() && m_self_uid.data() != 0 && missing_source != m_self_uid.data());
+		if (missing_reference) {
+			return;
+		}
+		for (const auto& child : node.children()) {
+			serializeNode(*child, false);
+		}
+		return;
+	}
+
+	// Same idea for nested instances whose prefab couldn't be loaded (missing file or a cycle): keep
+	// the reference chunk as it was so the link survives until the file comes back.
 	if (node.m_unresolved_chunk) {
 		BasicNode chunk = *node.m_unresolved_chunk;
 		chunk.name = std::string(node.name());
@@ -1563,15 +1709,18 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		return;
 	}
 
-	const uint64_t source = node.m_source_prefab.uid().data();
+	// A node is written as a reference (only overrides, no children) when it's an instance of another
+	// prefab: any nested instance root below the top, an instance root at the top of a copy (so a
+	// pasted instance stays linked), or an instance root at the top of a save whose source isn't the
+	// file being written (saving a variant of another prefab). For references, `base` is the flattened
+	// source root that values are diffed against.
+	const u64 source = node.m_source_prefab.uid().data();
 
-	// We need to handle other prefabs properly
 	const bool is_reference =
 	    (not is_root && node.isInstanceRoot()) ||
 	    (is_root && m_purpose == Purpose::instance_copy && node.isInstanceRoot() && node.type() != NodeType::world_root) ||
 	    (is_root && node.isInstanceRoot() && m_self_uid.data() != 0 && source != m_self_uid.data());
 
-	// For a reference chunk, only fields that differ from the prefab's root are written
 	std::optional<BasicNode> base;
 	if (is_reference) {
 		base = flattenedRootFields(node.m_source_prefab);
@@ -1582,8 +1731,12 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 	  .type = std::string {node_info->type},
 	};
 
+	// make_field turns one reflected field into a Field, or nothing. Skipped: ReadOnly/NoSerialize,
+	// m_parent on the root, unset node references, and references outside m_allowed_uids (quietly when
+	// they point into a reference's own interior, with a warning otherwise). Node references are
+	// stored as UIDs. On references, fields equal to the base are dropped except the three identity
+	// fields; on normal nodes m_source_prefab is never written.
 	auto make_field = [&](const FieldInfo* f_info) -> std::optional<Field> {
-		// Ignore fields with ReadOnly or NoSerialize attribute
 		if (f_info->hasAttribute("ReadOnly") || f_info->hasAttribute("NoSerialize")) {
 			return {};
 		}
@@ -1591,7 +1744,6 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		const std::string_view fname = f_info->name;
 		std::any value = f_info->get(const_cast<toast::Node*>(&node));
 
-		// Node references are stored as Box<Node> in memory but serialized as UIDs
 		if (auto* box = std::any_cast<Box<toast::Node>>(&value)) {
 			if (is_root && fname == "m_parent") {
 				return std::nullopt;    // the file root is parentless by definition
@@ -1599,7 +1751,7 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 			if (not box->exists()) {
 				return std::nullopt;
 			}
-			uint64_t target = (*box)->uid().data();
+			u64 target = (*box)->uid().data();
 			if (not m_allowed_uids.contains(target)) {
 				if (is_reference) {
 					for (const toast::Node* up = &**box; up; up = up->m_parent.exists() ? &*up->m_parent : nullptr) {
@@ -1639,7 +1791,6 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		};
 	};
 
-	// Groups are matched by name so a group split across base/derived types merges cleanly.
 	auto find_or_add_group = [&out](std::string_view name) -> Group& {
 		for (auto& g : out.groups) {
 			if (g.name == name) {
@@ -1659,6 +1810,10 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		return group.subgroups.back();
 	};
 
+	// Walk the class hierarchy and mirror reflection's grouping. Groups with the same name in
+	// different base classes merge. Afterwards unnamed subgroups fold into their group, empty
+	// subgroups and groups disappear, and an unnamed group with no subgroups folds into the chunk's
+	// top-level fields, so the file only has `.Group` lines that mean something.
 	node_info->forEachBaseType([&](const NodeInfo& info) {
 		for (const FieldInfo* f_info : info.fields) {
 			if (auto field = make_field(f_info)) {
@@ -1699,8 +1854,12 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 	}
 	std::erase_if(out.groups, [](const Group& group) { return group.fields.empty() && group.subgroups.empty(); });
 
+	// Lua script variables: only values that differ from their baseline are written, as
+	// `~lua <script index>:<path>`. The baseline is the script default, except on references where
+	// it's the source prefab's own override (so an instance that resets a value to the script default
+	// still records that it differs from its prefab).
 	if (auto* rt = const_cast<toast::Node&>(node).scriptRuntime()) {
-		for (size_t i = 0; i < rt->instanceCount(); ++i) {
+		for (usize i = 0; i < rt->instanceCount(); ++i) {
 			const scripting::ScriptSchema* schema = rt->instanceSchema(i);
 			if (!schema) {
 				continue;
@@ -1736,6 +1895,10 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		}
 	}
 
+	// Signals: only connections made in the editor are data; ones made by C++ or Lua at runtime are
+	// recreated by that code and must not be saved. Reflected signals come first, then Lua-declared
+	// signals that don't shadow one, then "dormant" signals loaded from the file whose signal doesn't
+	// exist right now (a script that failed, a missing extension), so they round-trip untouched.
 	node_info->forEachSignal([&](const NodeInfo&, const SignalInfo& signal_info) {
 		if (!signal_info.get) {
 			return;
@@ -1766,7 +1929,6 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		}
 	});
 
-	// Lua signals declared by the node's scripts; same format, resolved by name when loading
 	if (auto* runtime = const_cast<toast::Node&>(node).scriptRuntime()) {
 		for (const std::string& name : runtime->luaSignals()) {
 			if (std::ranges::any_of(out.signals, [&](const Signal& s) { return s.name == name; })) {
@@ -1797,7 +1959,12 @@ void Prefab::serializeNode(const toast::Node& node, bool is_root) {
 		}
 	}
 
-	// Interior nodes are not written as chunks so edits made on them travel as overrides
+	for (const Signal& dormant : node.m_dormant_signals) {
+		if (std::ranges::none_of(out.signals, [&](const Signal& s) { return s.name == dormant.name; })) {
+			out.signals.push_back(dormant);
+		}
+	}
+
 	if (is_reference) {
 		collectInteriorOverrides(node, out);
 	}
@@ -1820,8 +1987,8 @@ auto Prefab::fieldEquals(FieldType type, bool is_array, const std::any& a, const
 			switch (t) {
 				case FieldType::bool_t: return std::any_cast<bool>(x) == std::any_cast<bool>(y);
 				case FieldType::int_t: return extractIntegerValue(x) == extractIntegerValue(y);
-				case FieldType::float_t: return std::any_cast<float>(x) == std::any_cast<float>(y);
-				case FieldType::double_t: return std::any_cast<double>(x) == std::any_cast<double>(y);
+				case FieldType::float_t: return std::any_cast<f32>(x) == std::any_cast<f32>(y);
+				case FieldType::double_t: return std::any_cast<f64>(x) == std::any_cast<f64>(y);
 				case FieldType::string_t: return std::any_cast<std::string>(x) == std::any_cast<std::string>(y);
 				case FieldType::uid_t: return std::any_cast<UID>(x).data() == std::any_cast<UID>(y).data();
 				case FieldType::vec2_t: return std::any_cast<glm::vec2>(x) == std::any_cast<glm::vec2>(y);
@@ -1842,7 +2009,7 @@ auto Prefab::fieldEquals(FieldType type, bool is_array, const std::any& a, const
 			if (va.size() != vb.size()) {
 				return false;
 			}
-			for (size_t i = 0; i < va.size(); ++i) {
+			for (usize i = 0; i < va.size(); ++i) {
 				if constexpr (std::is_same_v<T, UID>) {
 					if (va[i].data() != vb[i].data()) {
 						return false;
@@ -1859,8 +2026,8 @@ auto Prefab::fieldEquals(FieldType type, bool is_array, const std::any& a, const
 		switch (type) {
 			case FieldType::bool_t: return vec_eq.operator()<bool>();
 			case FieldType::int_t: return vec_eq.operator()<int>();
-			case FieldType::float_t: return vec_eq.operator()<float>();
-			case FieldType::double_t: return vec_eq.operator()<double>();
+			case FieldType::float_t: return vec_eq.operator()<f32>();
+			case FieldType::double_t: return vec_eq.operator()<f64>();
 			case FieldType::string_t: return vec_eq.operator()<std::string>();
 			case FieldType::uid_t: return vec_eq.operator()<UID>();
 			case FieldType::vec2_t: return vec_eq.operator()<glm::vec2>();
@@ -1882,7 +2049,7 @@ auto Prefab::flattenedRootFields(const Handle<Prefab>& source) const -> std::opt
 		return std::nullopt;
 	}
 
-	auto root_ref = [](const BasicNode& chunk) -> uint64_t {
+	auto root_ref = [](const BasicNode& chunk) -> u64 {
 		if (auto f = chunk.find("m_source_prefab")) {
 			try {
 				return f->as<UID>().data();
@@ -1891,11 +2058,14 @@ auto Prefab::flattenedRootFields(const Handle<Prefab>& source) const -> std::opt
 		return 0;
 	};
 
+	// Start from the source's own root and walk up its m_source_prefab chain. Nearer prefabs win:
+	// a field or `~lua` override is only taken from a parent when nothing below already set it.
+	// `seen` stops the walk on cycles; a parent that fails to load ends it early, which just means
+	// fewer inherited fields to diff against (more gets written, nothing gets lost).
 	BasicNode flat = prefab.nodes[0];
 
-	// Walk up the variant chain
-	std::unordered_set<uint64_t> seen {source.uid().data()};
-	uint64_t parent_uid = root_ref(flat);
+	std::unordered_set<u64> seen {source.uid().data()};
+	u64 parent_uid = root_ref(flat);
 	while (parent_uid != 0 && seen.insert(parent_uid).second) {
 		auto parent = assets::load<assets::Prefab>(toast::UID(parent_uid));
 		if (not parent.hasValue() || parent->nodes.empty()) {
@@ -1933,7 +2103,6 @@ auto Prefab::flattenedRootFields(const Handle<Prefab>& source) const -> std::opt
 }
 
 auto Prefab::interiorBase(const toast::Node& node) const -> std::optional<BasicNode> {
-	// The nearest instance root above holds the file this node was written in
 	const toast::Node* owner = node.m_parent.exists() ? &*node.m_parent : nullptr;
 	while (owner != nullptr && !owner->isInstanceRoot()) {
 		owner = owner->m_parent.exists() ? &*owner->m_parent : nullptr;
@@ -1943,7 +2112,7 @@ auto Prefab::interiorBase(const toast::Node& node) const -> std::optional<BasicN
 	}
 
 	const Prefab& file = owner->m_source_prefab.get();
-	const uint64_t uid = node.uid().data();
+	const u64 uid = node.uid().data();
 	const auto chunk = std::ranges::find_if(file.nodes, [uid](const BasicNode& candidate) {
 		const auto field = candidate.find("m_uid");
 		if (!field) {
@@ -1958,7 +2127,6 @@ auto Prefab::interiorBase(const toast::Node& node) const -> std::optional<BasicN
 	}
 
 	BasicNode base = *chunk;
-	// A nested instance chunk only holds its diffs so the rest comes from its own prefab root
 	if (node.isInstanceRoot()) {
 		if (auto flat = flattenedRootFields(node.m_source_prefab)) {
 			for (const Field& field : flat->fields) {
@@ -1983,7 +2151,6 @@ auto Prefab::interiorBase(const toast::Node& node) const -> std::optional<BasicN
 		}
 	}
 
-	// Overrides the owning file already puts on this node where top level fields win over groups in find
 	for (const BasicNode& candidate : file.nodes) {
 		for (const InteriorOverride& entry : candidate.interior) {
 			if (entry.target.data() != uid) {
@@ -2000,16 +2167,23 @@ auto Prefab::interiorBase(const toast::Node& node) const -> std::optional<BasicN
 
 void Prefab::collectInteriorOverrides(const toast::Node& instance, BasicNode& out) const {
 	ZoneScoped;
+	// Depth-first over the instance's interior. `seen` counts how often each UID came up so far,
+	// which is the occurrence index: the same prefab nested twice inside the instance produces two
+	// nodes with the same UID, and `#n` in the file tells them apart. The visiting order has to match
+	// applyInteriorOverrides() in node_owner.cpp, which searches in the same depth-first order.
+	// Unresolved nested instances have no live fields worth diffing and are skipped (but still counted).
+	std::unordered_map<u64, u32> seen;
+	const Prefab& prefab = *this;    // gcc 15 crashes when a lambda with an explicit `self` uses `this`
 	auto visit = [&](this auto&& self, const toast::Node& node) -> void {
 		for (const auto& child : node.m_children) {
-			// Raw data of an unresolved reference is not ours to diff
+			const u32 occurrence = seen[child->uid().data()]++;
 			if (child->m_unresolved_chunk) {
 				continue;
 			}
 			const NodeInfo* info = child->info();
-			const std::optional<BasicNode> base = info != nullptr ? interiorBase(*child) : std::nullopt;
+			const std::optional<BasicNode> base = info != nullptr ? prefab.interiorBase(*child) : std::nullopt;
 			if (base) {
-				InteriorOverride entry {.target = child->uid()};
+				InteriorOverride entry {.target = child->uid(), .occurrence = occurrence};
 				info->forEachBaseType([&](const NodeInfo& level) {
 					for (const FieldInfo& field : level.all_fields) {
 						if (field.name == "m_uid" || field.name == "m_parent" || field.name == "m_source_prefab" || !field.get ||
@@ -2024,7 +2198,7 @@ void Prefab::collectInteriorOverrides(const toast::Node& instance, BasicNode& ou
 							value = (*box)->uid();
 						}
 						const auto base_field = base->find(field.name);
-						if (base_field && fieldEquals(field.value_type, field.is_array, value, base_field->value)) {
+						if (base_field && prefab.fieldEquals(field.value_type, field.is_array, value, base_field->value)) {
 							continue;
 						}
 						entry.fields.push_back(
@@ -2046,17 +2220,17 @@ void Prefab::collectInteriorOverrides(const toast::Node& instance, BasicNode& ou
 
 auto Prefab::validate() const -> bool {
 	ZoneScoped;
-	std::unordered_set<uint64_t> seen_uids;
+	std::unordered_set<u64> seen_uids;
 	int rootless_count = 0;
 	bool ok = true;
 
-	for (size_t i = 0; i < nodes.size(); ++i) {
+	for (usize i = 0; i < nodes.size(); ++i) {
 		const BasicNode& node = nodes[i];
 
 		// UID uniqueness across chunks
 		if (auto uid_field = node.find("m_uid")) {
 			try {
-				uint64_t id = uid_field->as<UID>().data();
+				u64 id = uid_field->as<UID>().data();
 				if (id != 0 && not seen_uids.insert(id).second) {
 					TOAST_WARN("ResourceManager", "Duplicate chunk UID {} in prefab (chunk '{}')", uid_field->as<UID>(), node.name);
 					ok = false;
@@ -2064,7 +2238,6 @@ auto Prefab::validate() const -> bool {
 			} catch (const std::bad_any_cast&) { }    // NOLINT(bugprone-empty-catch)
 		}
 
-		// Exactly one parentless chunk, and it must come first
 		if (not node.find("m_parent").has_value()) {
 			++rootless_count;
 			if (i != 0) {

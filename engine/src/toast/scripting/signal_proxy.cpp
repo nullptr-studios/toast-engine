@@ -1,7 +1,13 @@
+/**
+ * @file signal_proxy.cpp
+ * @ingroup api_scripting
+ */
+
 #include "signal_proxy.hpp"
 
 #include "asset_proxy.hpp"
 #include "lua_types.hpp"
+#include "script_runtime.hpp"
 #include "toast/world/node.hpp"
 
 #include <any>
@@ -9,13 +15,20 @@
 #include <glm/vec3.hpp>
 #include <glm/vec4.hpp>
 #include <lua.hpp>
-#include <luabridge3/LuaBridge/LuaBridge.h>
 #include <toast/events/signal_types.hpp>
+#include <toast/scripting/luabridge.hpp>
 
 namespace scripting {
-namespace {
+namespace _detail {
 
-auto luaArgument(lua_State* state, int index, const std::type_info& type) -> std::any {
+/**
+ * @brief Converts one Lua argument to the exact C++ type a signal parameter declares
+ * @param state Interpreter
+ * @param index Stack slot
+ * @param type  Declared parameter type
+ * @return The value boxed as `type`, or an empty any if it doesn't convert (the caller then refuses to fire)
+ */
+static auto luaArgument(lua_State* state, int index, const std::type_info& type) -> std::any {
 	if (type == typeid(bool) && lua_isboolean(state, index)) {
 		return static_cast<bool>(lua_toboolean(state, index));
 	}
@@ -23,47 +36,47 @@ auto luaArgument(lua_State* state, int index, const std::type_info& type) -> std
 		if (type == typeid(int)) {
 			return static_cast<int>(lua_tointeger(state, index));
 		}
-		if (type == typeid(int8_t)) {
-			return static_cast<int8_t>(lua_tointeger(state, index));
+		if (type == typeid(i8)) {
+			return static_cast<i8>(lua_tointeger(state, index));
 		}
-		if (type == typeid(int16_t)) {
-			return static_cast<int16_t>(lua_tointeger(state, index));
+		if (type == typeid(i16)) {
+			return static_cast<i16>(lua_tointeger(state, index));
 		}
-		if (type == typeid(int32_t)) {
-			return static_cast<int32_t>(lua_tointeger(state, index));
+		if (type == typeid(i32)) {
+			return static_cast<i32>(lua_tointeger(state, index));
 		}
-		if (type == typeid(int64_t)) {
-			return static_cast<int64_t>(lua_tointeger(state, index));
+		if (type == typeid(i64)) {
+			return static_cast<i64>(lua_tointeger(state, index));
 		}
 		if (type == typeid(unsigned int)) {
 			return static_cast<unsigned int>(lua_tointeger(state, index));
 		}
-		if (type == typeid(uint8_t)) {
-			return static_cast<uint8_t>(lua_tointeger(state, index));
+		if (type == typeid(u8)) {
+			return static_cast<u8>(lua_tointeger(state, index));
 		}
-		if (type == typeid(uint16_t)) {
-			return static_cast<uint16_t>(lua_tointeger(state, index));
+		if (type == typeid(u16)) {
+			return static_cast<u16>(lua_tointeger(state, index));
 		}
-		if (type == typeid(uint32_t)) {
-			return static_cast<uint32_t>(lua_tointeger(state, index));
+		if (type == typeid(u32)) {
+			return static_cast<u32>(lua_tointeger(state, index));
 		}
-		if (type == typeid(uint64_t)) {
-			return static_cast<uint64_t>(lua_tointeger(state, index));
+		if (type == typeid(u64)) {
+			return static_cast<u64>(lua_tointeger(state, index));
 		}
-		if (type == typeid(float)) {
-			return static_cast<float>(lua_tonumber(state, index));
+		if (type == typeid(f32)) {
+			return static_cast<f32>(lua_tonumber(state, index));
 		}
-		if (type == typeid(double)) {
-			return static_cast<double>(lua_tonumber(state, index));
+		if (type == typeid(f64)) {
+			return static_cast<f64>(lua_tonumber(state, index));
 		}
 	}
 	if (type == typeid(std::string) && lua_isstring(state, index)) {
-		size_t length = 0;
+		usize length = 0;
 		const char* value = lua_tolstring(state, index, &length);
 		return std::string(value, length);
 	}
 	if (type == typeid(std::string_view) && lua_isstring(state, index)) {
-		size_t length = 0;
+		usize length = 0;
 		const char* value = lua_tolstring(state, index, &length);
 		return std::string_view(value, length);
 	}
@@ -98,14 +111,18 @@ auto luaArgument(lua_State* state, int index, const std::type_info& type) -> std
 		}
 	}
 	if (type == typeid(toast::Box<toast::Node>)) {
-		if (auto value = luabridge::Stack<NodeProxy>::get(state, index); value && (*value).exists()) {
-			return toast::Box<toast::Node>((*value).box());
+		// a handle, or a script's self
+		if (const std::optional<NodeProxy> value = toNodeProxy(luabridge::LuaRef::fromStack(state, index));
+		    value && value->exists()) {
+			return toast::Box<toast::Node>(value->box());
 		}
 	}
 	return {};
 }
 
 }
+
+using namespace _detail;
 
 auto SignalProxy::connect(
     NodeProxy target, std::string_view function, signals::ConnectionSource source, bool forwards_args,
@@ -155,14 +172,14 @@ auto SignalProxy::fire(lua_State* state) -> bool {
 	if (!m_source.exists() || !m_info || !m_info->fire) {
 		return false;
 	}
-	const std::size_t argument_count = lua_gettop(state) - 1;
+	const usize argument_count = lua_gettop(state) - 1;
 	if (argument_count != m_info->args.size()) {
 		return false;
 	}
 
 	std::vector<std::any> args;
 	args.reserve(m_info->args.size());
-	for (size_t i = 0; i < m_info->args.size(); ++i) {
+	for (usize i = 0; i < m_info->args.size(); ++i) {
 		if (!m_info->args[i]) {
 			return false;
 		}

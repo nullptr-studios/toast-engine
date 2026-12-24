@@ -1,11 +1,34 @@
+/**
+ * @file BarColumn.cs
+ * @author Xein
+ * @date 13 Nov 2026
+ * @brief The generator's progress bar, drawn to match the pack tools' console::Progress
+ * @ingroup tool_reflect
+ */
+
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
 namespace ReflectionGenerator;
 
 // [=====>----] 3/10 path
+/**
+ * @brief A Spectre.Console column that draws `[=====>----] 3/10 path` in one line
+ *
+ * Same layout as the C++ console::Progress: a bar of at most 40 columns, a
+ * counter, then the task description cut from the left to fit.
+ *
+ * @ingroup tool_reflect
+ */
 internal sealed class BarColumn : ProgressColumn
 {
+	/**
+	 * @brief Renders the bar for the current task state
+	 * @param options    Console size and capabilities
+	 * @param task       Task with the value, maximum and description (the current header)
+	 * @param deltaTime  Unused
+	 * @return The markup for the line
+	 */
 	public override IRenderable Render(RenderOptions options, ProgressTask task, TimeSpan deltaTime)
 	{
 		var done = (int)task.Value;

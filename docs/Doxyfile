@@ -1,0 +1,288 @@
+# Doxyfile for the Toast documentation site.
+#
+# Don't run doxygen on this directly. Use the xmake task from the
+# toast-engine root:
+#     xmake docs
+# It sets TOAST_EDITOR_DIR (default ../toast-editor), TOAST_VERSION and the
+# generated-page folder before calling doxygen (see docs/xmake/). Everything
+# not listed here keeps doxygen's default.
+
+#---------------------------------------------------------------------------
+# Project
+#---------------------------------------------------------------------------
+PROJECT_NAME           = "Toast Engine"
+PROJECT_NUMBER         = $(TOAST_VERSION)
+PROJECT_BRIEF          =
+PROJECT_LOGO           = docs/theme/logo.svg
+PROJECT_ICON           = docs/theme/logo.svg
+OUTPUT_DIRECTORY       = build/docs
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = NO
+OUTPUT_LANGUAGE        = English
+
+#---------------------------------------------------------------------------
+# How comments are read
+#---------------------------------------------------------------------------
+BRIEF_MEMBER_DESC      = YES
+REPEAT_BRIEF           = YES
+ALWAYS_DETAILED_SEC    = YES
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = . \
+                         .. \
+                         $(TOAST_EDITOR_DIR)
+STRIP_FROM_INC_PATH    = engine/src \
+                         $(TOAST_EDITOR_DIR)/src \
+                         $(TOAST_EXTENSION_INPUTS) \
+                         tools/asset_packer/pack/include
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = YES
+MULTILINE_CPP_IS_BRIEF = NO
+INHERIT_DOCS           = YES
+TAB_SIZE               = 4
+MARKDOWN_SUPPORT       = YES
+MARKDOWN_STRICT        = YES
+TOC_INCLUDE_HEADINGS   = 3
+MARKDOWN_ID_STYLE      = GITHUB
+AUTOLINK_SUPPORT       = YES
+# "Toast Engine" would link its second word to the toast::Engine class
+AUTOLINK_IGNORE_WORDS  = Engine
+BUILTIN_STL_SUPPORT    = YES
+EXTENSION_MAPPING      = inl=C++ \
+                         dox=C++
+DISTRIBUTE_GROUP_DOC   = YES
+GROUP_NESTED_COMPOUNDS = YES
+SUBGROUPING            = YES
+INLINE_SIMPLE_STRUCTS  = NO
+TYPEDEF_HIDES_STRUCT   = NO
+NUM_PROC_THREADS       = 0
+
+# Small helpers used across the docs. Keep the list short and boring.
+#   \threadsafe        green badge, call from any thread
+#   \mainthread        orange badge, main thread only
+#   \since{3.0}        version badge
+#   \platform{Windows} platform badge
+#   \hood ... \endhood "Under the hood" block for readers who want internals
+#   \luaapi{name}      link to the matching Lua API page
+ALIASES                = "threadsafe=@htmlonly<span class=\"toast-badge threadsafe\">thread-safe</span>@endhtmlonly" \
+                         "mainthread=@htmlonly<span class=\"toast-badge mainthread\">main thread only</span>@endhtmlonly" \
+                         "since{1}=@htmlonly<span class=\"toast-badge since\">since \1</span>@endhtmlonly" \
+                         "platform{1}=@htmlonly<span class=\"toast-badge platform\">\1</span>@endhtmlonly" \
+                         "hood=@htmlonly<div class=\"toast-hood\"><div class=\"toast-hood-title\">Under the hood</div>@endhtmlonly" \
+                         "endhood=@htmlonly</div>@endhtmlonly" \
+                         "luaapi{1}=@ref lua_\1 \"Lua: \1\"" \
+                         "api=@par Public header^^Published to the SDK's include folder. Export macro:"
+
+#---------------------------------------------------------------------------
+# What gets extracted
+#---------------------------------------------------------------------------
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = YES
+EXTRACT_PRIV_VIRTUAL   = YES
+EXTRACT_PACKAGE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_LOCAL_METHODS  = YES
+EXTRACT_ANON_NSPACES   = YES
+RESOLVE_UNNAMED_PARAMS = YES
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+HIDE_FRIEND_COMPOUNDS  = NO
+HIDE_IN_BODY_DOCS      = NO
+INTERNAL_DOCS          = YES
+CASE_SENSE_NAMES       = SYSTEM
+HIDE_SCOPE_NAMES       = NO
+SHOW_HEADERFILE        = YES
+SHOW_INCLUDE_FILES     = YES
+SHOW_GROUPED_MEMB_INC  = YES
+INLINE_INFO            = YES
+SORT_MEMBER_DOCS       = NO
+SORT_BRIEF_DOCS        = NO
+SORT_GROUP_NAMES       = NO
+SORT_BY_SCOPE_NAME     = YES
+GENERATE_TODOLIST      = NO
+GENERATE_TESTLIST      = NO
+GENERATE_BUGLIST       = NO
+GENERATE_DEPRECATEDLIST= YES
+SHOW_USED_FILES        = NO
+SHOW_FILES             = YES
+SHOW_NAMESPACES        = YES
+LAYOUT_FILE            = docs/DoxygenLayout.xml
+
+#---------------------------------------------------------------------------
+# Warnings
+#---------------------------------------------------------------------------
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_UNDOC_ENUM_VAL = YES
+WARN_LAYOUT_FILE       = YES
+WARN_AS_ERROR          = $(TOAST_DOCS_WARN_AS_ERROR)
+WARN_FORMAT            = "$file:$line: $text"
+WARN_LOGFILE           = build/docs/warnings.log
+
+#---------------------------------------------------------------------------
+# Inputs
+#---------------------------------------------------------------------------
+INPUT_ENCODING         = UTF-8
+INPUT                  = docs/pages \
+                         $(TOAST_DOCS_GENERATED) \
+                         engine/src \
+                         player/src \
+                         tools/asset_packer \
+                         tools/reflection_generator \
+                         tools/log_server/src \
+                         $(TOAST_EDITOR_DIR)/src \
+                         $(TOAST_EXTENSION_INPUTS)
+FILE_PATTERNS          = *.h \
+                         *.hpp \
+                         *.inl \
+                         *.cpp \
+                         *.md \
+                         *.dox
+RECURSIVE              = YES
+EXCLUDE_SYMLINKS       = YES
+EXCLUDE_PATTERNS       = */build/* \
+                         */.xmake/* \
+                         */bin/* \
+                         */obj/* \
+                         */node_modules/* \
+                         */tests/* \
+                         */PLAN.md
+EXCLUDE_SYMBOLS        = std::*
+EXAMPLE_PATH           = docs/examples \
+                         engine/assets/lua \
+                         protos \
+                         $(TOAST_EDITOR_DIR)/protos
+EXAMPLE_PATTERNS       = *
+EXAMPLE_RECURSIVE      = YES
+IMAGE_PATH             = docs/images/out \
+                         docs/images/raw \
+                         docs/images/static
+DOTFILE_DIRS           = docs/diagrams
+USE_MDFILE_AS_MAINPAGE = docs/pages/index.md
+IMPLICIT_DIR_DOCS      = NO
+
+#---------------------------------------------------------------------------
+# Source browsing
+#---------------------------------------------------------------------------
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+REFERENCES_LINK_SOURCE = YES
+VERBATIM_HEADERS       = YES
+CLANG_ASSISTED_PARSING = NO
+
+#---------------------------------------------------------------------------
+# Index
+#---------------------------------------------------------------------------
+ALPHABETICAL_INDEX     = YES
+
+#---------------------------------------------------------------------------
+# HTML
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_HEADER            = docs/theme/header.html
+HTML_FOOTER            = docs/theme/footer.html
+HTML_EXTRA_STYLESHEET  = docs/theme/doxygen-awesome.css \
+                         docs/theme/doxygen-awesome-sidebar-only.css \
+                         docs/theme/doxygen-awesome-sidebar-only-darkmode-toggle.css \
+                         docs/theme/toast.css
+HTML_EXTRA_FILES       = docs/theme/doxygen-awesome-darkmode-toggle.js \
+                         docs/theme/doxygen-awesome-fragment-copy-button.js \
+                         docs/theme/doxygen-awesome-paragraph-link.js \
+                         docs/theme/doxygen-awesome-interactive-toc.js \
+                         docs/theme/doxygen-awesome-tabs.js \
+                         docs/theme/toast.js \
+                         docs/theme/mermaid.min.js
+HTML_COLORSTYLE        = LIGHT
+HTML_COLORSTYLE_HUE    = 26
+HTML_COLORSTYLE_SAT    = 180
+HTML_COLORSTYLE_GAMMA  = 90
+HTML_DYNAMIC_MENUS     = YES
+HTML_DYNAMIC_SECTIONS  = NO
+HTML_CODE_FOLDING      = YES
+HTML_COPY_CLIPBOARD    = NO
+HTML_INDEX_NUM_ENTRIES = 1
+GENERATE_TREEVIEW      = YES
+FULL_SIDEBAR           = NO
+DISABLE_INDEX          = NO
+ENUM_VALUES_PER_LINE   = 1
+TREEVIEW_WIDTH         = 300
+EXT_LINKS_IN_WINDOW    = NO
+OBFUSCATE_EMAILS       = YES
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+GENERATE_LATEX         = NO
+GENERATE_XML           = YES
+# the badges for custom attributes need the symbols, not the code listings
+XML_PROGRAMLISTING     = NO
+
+#---------------------------------------------------------------------------
+# Preprocessor
+#---------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           = engine/src
+PREDEFINED             = DOXYGEN \
+                         TOAST_API= \
+                         TOAST_EXTENSION_EXPORT= \
+                         CURVES_API= \
+                         AUDIO_API= \
+                         INPUT_API= \
+                         STEAM_API= \
+                         S_CALLTYPE= \
+                         "STEAM_CALLBACK(owner, name, type)=void name(type*)" \
+                         TOAST_FORCE_INLINE=inline \
+                         "TOAST_LOCKABLE(type,name,desc)=type name" \
+                         "TOAST_SHARED_LOCKABLE(type,name,desc)=type name" \
+                         "TOAST_LOCKABLE_BASE(type)=type" \
+                         "TOAST_SHARED_LOCKABLE_BASE(type)=type" \
+                         _WIN32
+SKIP_FUNCTION_MACROS   = YES
+
+#---------------------------------------------------------------------------
+# External references
+#---------------------------------------------------------------------------
+TAGFILES               = docs/theme/cppreference-doxygen-web.tag.xml=https://en.cppreference.com/w/
+GENERATE_TAGFILE       = build/docs/toast.tag
+ALLEXTERNALS           = NO
+EXTERNAL_GROUPS        = NO
+EXTERNAL_PAGES         = NO
+
+#---------------------------------------------------------------------------
+# Diagrams
+#---------------------------------------------------------------------------
+HIDE_UNDOC_RELATIONS   = NO
+HAVE_DOT               = YES
+DOT_NUM_THREADS        = 0
+DOT_COMMON_ATTR        = "fontname=Helvetica,fontsize=10"
+DOT_EDGE_ATTR          = "labelfontname=Helvetica,labelfontsize=9"
+DOT_NODE_ATTR          = "shape=box,height=0.2,width=0.4"
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+GROUP_GRAPHS           = YES
+UML_LOOK               = NO
+TEMPLATE_RELATIONS     = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+GRAPHICAL_HIERARCHY    = YES
+DIRECTORY_GRAPH        = YES
+DIR_GRAPH_MAX_DEPTH    = 1
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_PATH               = $(TOAST_DOT_PATH)
+DOT_GRAPH_MAX_NODES    = 40
+MAX_DOT_GRAPH_DEPTH    = 2
+GENERATE_LEGEND        = YES
+DOT_CLEANUP            = YES

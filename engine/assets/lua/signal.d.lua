@@ -1,5 +1,19 @@
+--[[
+ * @file signal.d.lua
+ * @author Dante Harper
+ * @date 09 Sep 2026
+ * @brief Signals from Lua: connect a node's function to a signal, fire it, and make new ones.
+ *
+ * `Signal` is both the type of signal fields that come from C++ and the table
+ * with create(). Signal0 to Signal4 are only names for the language server, so
+ * your fire() calls get argument checking. They are all the same object at runtime.
+]]
+
 ---@class Signal
 Signal = {}
+--- Calls `target:function_name(...)` whenever the signal fires. `target` can
+--- also be a script's `self` table. With `forwards_args` false the function is
+--- called with no arguments. Returns false if the connection couldn't be made.
 ---@param target Node
 ---@param function_name string
 ---@param forwards_args? boolean
@@ -11,10 +25,21 @@ function Signal:connect(target, function_name, forwards_args) end
 ---@return boolean
 function Signal:disconnect(target, function_name) end
 
+--- Removes every connection made from Lua. Connections made in C++ or the
+--- editor stay.
 function Signal:clear() end
 
+--- Calls every connected function with the given arguments.
 function Signal:fire() end
 
+--- Makes a new signal. Pass one type name per argument the signal carries
+--- ("number", "string", "Node"...). The names are stored with the signal.
+---@usage
+--- M.hit = Signal.create("number")
+---
+--- function M:takeDamage(amount)
+---     self.hit:fire(amount)
+--- end
 -- the concrete signal type depends on the argument count
 ---@param ... string
 ---@return any

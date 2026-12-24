@@ -1,22 +1,25 @@
+/**
+ * @file node_proxy.cpp
+ * @ingroup api_scripting
+ */
+
 #include "node_proxy.hpp"
 
 #include "asset_proxy.hpp"
-#include "lua_event.hpp"
+#include "lua_bindings.hpp"
+#include "lua_event_proxy.hpp"
 #include "lua_state.hpp"
 #include "lua_types.hpp"
 #include "script_runtime.hpp"
 #include "signal_proxy.hpp"
-#include "toast/physics/raycast.hpp"
-#include "ui_binds_proxy.hpp"
 
 #include <glm/vec2.hpp>
 #include <glm/vec3.hpp>
 #include <glm/vec4.hpp>
 #include <lua.hpp>
-#include <luabridge3/LuaBridge/LuaBridge.h>
-#include <toast/input/action.hpp>
 #include <toast/reflect/reflect.hpp>
-#include <toast/voxel/voxel_edit.hpp>
+#include <toast/scripting/lua.hpp>
+#include <toast/scripting/luabridge.hpp>
 #include <toast/world/node.hpp>
 #include <toast/world/node_3d.hpp>
 
@@ -45,41 +48,113 @@ void Vec3FieldProxy::commit(const glm::vec3& value) {
 	}
 }
 
-auto Vec3FieldProxy::getX() const -> float {
+auto Vec3FieldProxy::getX() const -> f32 {
 	return current().x;
 }
 
-auto Vec3FieldProxy::getY() const -> float {
+auto Vec3FieldProxy::getY() const -> f32 {
 	return current().y;
 }
 
-auto Vec3FieldProxy::getZ() const -> float {
+auto Vec3FieldProxy::getZ() const -> f32 {
 	return current().z;
 }
 
-void Vec3FieldProxy::setX(float value) {
+void Vec3FieldProxy::setX(f32 value) {
 	auto vector = current();
 	vector.x = value;
 	commit(vector);
 }
 
-void Vec3FieldProxy::setY(float value) {
+void Vec3FieldProxy::setY(f32 value) {
 	auto vector = current();
 	vector.y = value;
 	commit(vector);
 }
 
-void Vec3FieldProxy::setZ(float value) {
+void Vec3FieldProxy::setZ(f32 value) {
 	auto vector = current();
 	vector.z = value;
 	commit(vector);
 }
 
-namespace {
+namespace _detail {
 
-auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_type, const char* param_name) -> std::any {
+/**
+ * @brief Strips `const`, `&`, `*` and outer spaces from a reflected parameter type, e.g. `const glm::vec3&` to
+ * `glm::vec3`
+ * @param cpp_type Type spelling
+ * @return The bare type
+ */
+static auto bareType(std::string_view cpp_type) -> std::string {
+	std::string out(cpp_type);
+	for (std::string_view junk : {"const ", "&", "*"}) {
+		for (usize at = out.find(junk); at != std::string::npos; at = out.find(junk)) {
+			out.erase(at, junk.size());
+		}
+	}
+	while (!out.empty() && out.back() == ' ') {
+		out.pop_back();
+	}
+	while (!out.empty() && out.front() == ' ') {
+		out.erase(out.begin());
+	}
+	return out;
+}
+
+/**
+ * @brief Converts one Lua argument to the std::any a reflected method's dynamic invoker expects
+ *
+ * Reflection only gives us the parameter type as a string, so this matches on that string. Raises a Lua error (longjmp)
+ * on a mismatch, naming the parameter.
+ * @param l           Interpreter
+ * @param v           The argument
+ * @param cpp_type    Parameter type spelling from reflection
+ * @param param_name  Parameter name for errors
+ * @param stack_index Slot of `v`, for converters that read the stack
+ * @return The converted value
+ */
+static auto
+    luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_type, const char* param_name, int stack_index)
+        -> std::any {
+	// Order matters here. Exact escape hatches first (LuaRef, lua::Table, lua::Function), then types an extension
+	// registered a converter for, then the engine aliases (f32, i32, ...) by exact name, and only then the
+	// loose substring checks. The substring checks are last because "vec3" also matches "std::vector<glm::vec3>"
+	// and "int" matches "uint32_t"; anything more specific has to win before we get there.
 	if (cpp_type.contains("luabridge::LuaRef")) {
 		return std::any {std::in_place_type<luabridge::LuaRef>, v};
+	}
+
+	if (cpp_type.contains("lua::Table") || cpp_type.contains("lua::Function")) {
+		std::any out;
+		try {
+			if (cpp_type.contains("lua::Table")) {
+				out = toast::lua::Convert<toast::lua::Table>::get(l, stack_index, param_name);
+			} else {
+				out = toast::lua::Convert<toast::lua::Function>::get(l, stack_index, param_name);
+			}
+		} catch (const std::exception& e) { luaL_error(l, "%s", e.what()); }
+		return out;
+	}
+
+	if (const std::string bare = bareType(cpp_type); bindings::converterFor(bare) != nullptr) {
+		v.push(l);
+		std::optional<std::any> converted;
+		const char* failure = nullptr;
+		static thread_local std::string failure_message;
+		try {
+			converted = bindings::getAny(l, -1, bare, param_name);
+		} catch (const std::exception& e) {
+			failure_message = e.what();
+			failure = failure_message.c_str();
+		}
+		lua_pop(l, 1);
+		if (failure != nullptr) {
+			luaL_error(l, "%s", failure);
+		}
+		if (converted) {
+			return *std::move(converted);
+		}
 	}
 
 	if (cpp_type.contains("vector<int>")) {
@@ -92,7 +167,7 @@ auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_
 			luaL_error(l, "argument '%s': expected an array of integers", param_name);
 		}
 		const int length = v.length();
-		values.reserve(static_cast<size_t>(length));
+		values.reserve(static_cast<usize>(length));
 		for (int i = 1; i <= length; ++i) {
 			const luabridge::LuaRef element = v[i];
 			if (!element.isNumber()) {
@@ -103,15 +178,48 @@ auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_
 		return values;
 	}
 
-	const bool is_input_action_event = cpp_type.contains("input::ActionEvent");
-	const bool is_input_action = !is_input_action_event && cpp_type.contains("input::Action");
-	const bool is_input_bind = cpp_type.contains("input::Bind");
-	const bool is_input_keycode = cpp_type.contains("input::KeyCode");
-	const bool is_input_kind = cpp_type.contains("input::InputKind");
-	const bool is_input_device = cpp_type.contains("input::Device");
-	const bool is_input_value_type = cpp_type.contains("input::ValueType");
-	const bool is_input_modifier = cpp_type.contains("input::ModifierKey");
-	const bool is_voxel_write = cpp_type.contains("WriteMode");
+	if (const std::string alias = bareType(cpp_type); alias.size() >= 2 && alias.size() <= 3 && !v.isNil()) {
+		const bool number = v.isNumber();
+		const auto integer = [&] { return number ? v.unsafe_cast<lua_Integer>() : lua_Integer {0}; };
+		if (alias == "f32" || alias == "f64") {
+			if (!number) {
+				luaL_error(l, "argument '%s': expected number", param_name);
+			}
+			if (alias == "f32") {
+				return static_cast<f32>(v.unsafe_cast<lua_Number>());
+			}
+			return static_cast<f64>(v.unsafe_cast<lua_Number>());
+		}
+		if (alias == "i8" || alias == "i16" || alias == "i32" || alias == "i64" || alias == "u8" || alias == "u16" ||
+		    alias == "u32" || alias == "u64") {
+			if (!number) {
+				luaL_error(l, "argument '%s': expected int", param_name);
+			}
+			if (alias == "i8") {
+				return static_cast<i8>(integer());
+			}
+			if (alias == "i16") {
+				return static_cast<i16>(integer());
+			}
+			if (alias == "i32") {
+				return static_cast<i32>(integer());
+			}
+			if (alias == "i64") {
+				return static_cast<i64>(integer());
+			}
+			if (alias == "u8") {
+				return static_cast<u8>(integer());
+			}
+			if (alias == "u16") {
+				return static_cast<u16>(integer());
+			}
+			if (alias == "u32") {
+				return static_cast<u32>(integer());
+			}
+			return static_cast<u64>(integer());
+		}
+	}
+
 	const bool is_bool = cpp_type.contains("bool");
 	const bool is_float = cpp_type.contains("float");
 	const bool is_double = cpp_type.contains("double");
@@ -122,7 +230,6 @@ auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_
 	const bool is_quat = cpp_type.contains("quat");
 	const bool is_box = cpp_type.contains("Box<");
 	const bool is_asset = cpp_type.contains("Handle<");
-	// int must come last so it doesn't match "uint64_t" etc. before float/double
 	const bool is_int = !is_float && !is_double && !is_bool &&
 	                    (cpp_type.contains("int") || cpp_type.contains("long") || cpp_type.contains("short") || cpp_type == "char");
 
@@ -136,7 +243,7 @@ auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_
 		if (!v.isNumber()) {
 			luaL_error(l, "argument '%s': expected number (float)", param_name);
 		}
-		return static_cast<float>(v.unsafe_cast<lua_Number>());
+		return static_cast<f32>(v.unsafe_cast<lua_Number>());
 	}
 	if (is_double) {
 		if (!v.isNumber()) {
@@ -144,60 +251,13 @@ auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_
 		}
 		return v.unsafe_cast<lua_Number>();
 	}
-	if (is_input_action) {
-		if (!v.isInstance<input::Action>()) {
-			luaL_error(l, "argument '%s': expected InputAction", param_name);
-		}
-		return v.unsafe_cast<input::Action>();
-	}
-	if (is_input_bind) {
-		if (!v.isInstance<input::Bind>()) {
-			luaL_error(l, "argument '%s': expected InputBind", param_name);
-		}
-		return v.unsafe_cast<input::Bind>();
-	}
-	if (is_input_keycode) {
-		if (!v.isInstance<input::KeyCode>()) {
-			luaL_error(l, "argument '%s': expected InputKeyCode", param_name);
-		}
-		return v.unsafe_cast<input::KeyCode>();
-	}
-	if (is_input_action_event || is_input_device || is_input_value_type || is_input_modifier || is_input_kind) {
-		if (!v.isNumber()) {
-			luaL_error(l, "argument '%s': expected input enum integer", param_name);
-		}
-		const auto raw = static_cast<uint8_t>(v.unsafe_cast<lua_Integer>());
-		if (is_input_action_event) {
-			return static_cast<input::ActionEvent>(raw);
-		}
-		if (is_input_device) {
-			return static_cast<input::Device>(raw);
-		}
-		if (is_input_value_type) {
-			return static_cast<input::ValueType>(raw);
-		}
-		if (is_input_kind) {
-			return static_cast<input::InputKind>(raw);
-		}
-		return static_cast<input::ModifierKey>(raw);
-	}
-	if (is_voxel_write) {
-		if (!v.isNumber()) {
-			luaL_error(l, "argument '%s': expected a VoxelWrite value", param_name);
-		}
-		const lua_Integer raw = v.unsafe_cast<lua_Integer>();
-		if (raw < 0 || raw > static_cast<lua_Integer>(voxel::WriteMode::match)) {
-			luaL_error(l, "argument '%s': %d is not a VoxelWrite value", param_name, static_cast<int>(raw));
-		}
-		return static_cast<voxel::WriteMode>(raw);
-	}
 	if (is_str) {
 		if (!v.isString()) {
 			luaL_error(l, "argument '%s': expected string", param_name);
 		}
 		if (cpp_type.contains("string_view")) {
 			v.push(l);
-			size_t length = 0;
+			usize length = 0;
 			const char* data = lua_tolstring(l, -1, &length);
 			const std::string_view result(data, length);
 			lua_pop(l, 1);
@@ -241,11 +301,11 @@ auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_
 		return v.unsafe_cast<glm::vec2>();
 	}
 	if (is_box) {
-		if (!v.isInstance<NodeProxy>()) {
+		const std::optional<NodeProxy> node = toNodeProxy(v);
+		if (!node) {
 			luaL_error(l, "argument '%s': expected Node", param_name);
 		}
-		// Store as Box<Node>; the dynamic trampoline downcasts via .as<DerivedType>()
-		const NodeProxy& np = v.unsafe_cast<NodeProxy>();
+		const NodeProxy& np = *node;
 		if (!np.exists()) {
 			luaL_error(l, "argument '%s': Node is dead", param_name);
 		}
@@ -265,19 +325,29 @@ auto luaArgToAny(lua_State* l, const luabridge::LuaRef& v, std::string_view cpp_
 	}
 
 	luaL_error(
-	    l,
-	    "argument '%s': unsupported C++ parameter type '%.*s' — cannot marshal from Lua",
-	    param_name,
-	    static_cast<int>(cpp_type.size()),
-	    cpp_type.data()
+	    l, "argument '%s': unsupported C++ parameter type '%s' — cannot marshal from Lua", param_name, std::string(cpp_type).c_str()
 	);
 	return {};
 }
 
-// Builds a Lua array table when the any holds a std::vector of a supported type
-auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef;
+/**
+ * @brief Converts a std::vector of a known element type to a Lua array table
+ * @param l     Interpreter
+ * @param value Any that may hold a vector
+ * @return The table, or nil if the any isn't one
+ */
+static auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef;
 
-auto anyReturnToLuaRef(lua_State* l, const std::any& val, std::string_view return_type) -> luabridge::LuaRef {
+/**
+ * @brief Converts a reflected method's return value to Lua
+ * @param l           Interpreter
+ * @param val         Returned value
+ * @param return_type Declared type; `"void"` gives nil
+ * @return The Lua value; unknown types give nil and a warning
+ */
+static auto anyReturnToLuaRef(lua_State* l, const std::any& val, std::string_view return_type) -> luabridge::LuaRef {
+	// The any's runtime type decides, not return_type: try every scalar we know, then vectors, then
+	// extension converters. return_type only short-circuits void and shows up in the warning.
 	using LuaRef = luabridge::LuaRef;
 	if (return_type == "void" || !val.has_value()) {
 		return {l};
@@ -288,34 +358,34 @@ auto anyReturnToLuaRef(lua_State* l, const std::any& val, std::string_view retur
 	if (const auto* v = std::any_cast<int>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<int32_t>(&val)) {
+	if (const auto* v = std::any_cast<i32>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<uint32_t>(&val)) {
+	if (const auto* v = std::any_cast<u32>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<int64_t>(&val)) {
+	if (const auto* v = std::any_cast<i64>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<uint64_t>(&val)) {
+	if (const auto* v = std::any_cast<u64>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<int16_t>(&val)) {
+	if (const auto* v = std::any_cast<i16>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<uint16_t>(&val)) {
+	if (const auto* v = std::any_cast<u16>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<int8_t>(&val)) {
+	if (const auto* v = std::any_cast<i8>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<uint8_t>(&val)) {
+	if (const auto* v = std::any_cast<u8>(&val)) {
 		return {l, static_cast<lua_Integer>(*v)};
 	}
-	if (const auto* v = std::any_cast<float>(&val)) {
+	if (const auto* v = std::any_cast<f32>(&val)) {
 		return {l, static_cast<lua_Number>(*v)};
 	}
-	if (const auto* v = std::any_cast<double>(&val)) {
+	if (const auto* v = std::any_cast<f64>(&val)) {
 		return {l, static_cast<lua_Number>(*v)};
 	}
 	if (const auto* v = std::any_cast<std::string>(&val)) {
@@ -339,36 +409,6 @@ auto anyReturnToLuaRef(lua_State* l, const std::any& val, std::string_view retur
 	if (const auto* v = std::any_cast<Color4>(&val)) {
 		return {l, *v};
 	}
-	if (const auto* v = std::any_cast<physics::RayHit>(&val)) {
-		return {l, *v};
-	}
-	if (const auto* v = std::any_cast<std::optional<physics::RayHit>>(&val)) {
-		return v->has_value() ? LuaRef {l, **v} : LuaRef {l};
-	}
-	if (const auto* v = std::any_cast<input::Action>(&val)) {
-		return {l, *v};
-	}
-	if (const auto* v = std::any_cast<input::ActionEvent>(&val)) {
-		return {l, static_cast<lua_Integer>(*v)};
-	}
-	if (const auto* v = std::any_cast<input::Bind>(&val)) {
-		return {l, *v};
-	}
-	if (const auto* v = std::any_cast<input::KeyCode>(&val)) {
-		return {l, *v};
-	}
-	if (const auto* v = std::any_cast<input::Device>(&val)) {
-		return {l, static_cast<lua_Integer>(*v)};
-	}
-	if (const auto* v = std::any_cast<input::ValueType>(&val)) {
-		return {l, static_cast<lua_Integer>(*v)};
-	}
-	if (const auto* v = std::any_cast<input::ModifierKey>(&val)) {
-		return {l, static_cast<lua_Integer>(*v)};
-	}
-	if (const auto* v = std::any_cast<input::InputKind>(&val)) {
-		return {l, static_cast<lua_Integer>(*v)};
-	}
 	if (const auto* v = std::any_cast<toast::Box<toast::Node>>(&val)) {
 		if (!v->exists()) {
 			return {l};
@@ -390,14 +430,28 @@ auto anyReturnToLuaRef(lua_State* l, const std::any& val, std::string_view retur
 	if (LuaRef r = anyVectorToLuaRef(l, val); !r.isNil()) {
 		return r;
 	}
+	if (bindings::pushAny(l, val)) {
+		LuaRef r = LuaRef::fromStack(l, -1);
+		lua_pop(l, 1);
+		return r;
+	}
 	TOAST_WARN("Lua", "anyReturnToLuaRef: unhandled return type '{}', returning nil", return_type);
 	return {l};
 }
 
-auto proxyMethodDispatch(lua_State* l) -> int;
+/**
+ * @brief C closure for `node:someMethod(...)`; the method name is upvalue 1 and the proxy is argument 1
+ * @param l Interpreter
+ * @return Number of results pushed
+ */
+static auto proxyMethodDispatch(lua_State* l) -> int;
 
-// Strips the outer "Box<" ... ">" from a field.type string and returns the inner type name
-auto innerBoxType(std::string_view type) -> std::string_view {
+/**
+ * @brief `toast::Box<toast::Light>` to `Light`
+ * @param type Reflected type string
+ * @return The inner type, or empty if the type isn't a Box
+ */
+static auto innerBoxType(std::string_view type) -> std::string_view {
 	constexpr std::string_view toast_prefix = "toast::";
 	constexpr std::string_view prefix = "Box<";
 	if (type.starts_with(toast_prefix)) {
@@ -414,7 +468,13 @@ auto innerBoxType(std::string_view type) -> std::string_view {
 	return type;
 }
 
-auto lookupField(const toast::NodeInfo* info, std::string_view key) -> const toast::FieldInfo* {
+/**
+ * @brief Finds a reflected field by name, also trying `m_` + key so scripts can write `self.speed` for `m_speed`
+ * @param info Node type
+ * @param key  Field name
+ * @return The field, or nullptr
+ */
+static auto lookupField(const toast::NodeInfo* info, std::string_view key) -> const toast::FieldInfo* {
 	if (const auto* field = info->getField(key)) {
 		return field;
 	}
@@ -425,8 +485,12 @@ auto lookupField(const toast::NodeInfo* info, std::string_view key) -> const toa
 	return nullptr;
 }
 
-// Looks up a NodeInfo by short or fully-qualified name
-auto lookupNodeInfo(std::string_view name) -> const toast::NodeInfo* {
+/**
+ * @brief Reflection entry for a type name, trying it as written and then with `toast::` in front
+ * @param name Type name
+ * @return The entry, or nullptr
+ */
+static auto lookupNodeInfo(std::string_view name) -> const toast::NodeInfo* {
 	if (const auto* info = toast::NodeRegistry::reflect(name)) {
 		return info;
 	}
@@ -435,15 +499,21 @@ auto lookupNodeInfo(std::string_view name) -> const toast::NodeInfo* {
 	return toast::NodeRegistry::reflect(qualified);
 }
 
-// Builds a Lua array table from std::vector<T> stored in a std::any
+/**
+ * @brief Pushes `std::vector<T>` from an any as a 1-based Lua table
+ * @tparam T    Element type; must be pushable by LuaBridge
+ * @param l     Interpreter
+ * @param value Any holding the vector
+ * @return The table, or nil if the any holds something else
+ */
 template<typename T>
-auto pushVecTable(lua_State* l, const std::any& value) -> luabridge::LuaRef {
+static auto pushVecTable(lua_State* l, const std::any& value) -> luabridge::LuaRef {
 	const auto* vec = std::any_cast<std::vector<T>>(&value);
 	if (!vec) {
 		return {l};
 	}
 	lua_createtable(l, static_cast<int>(vec->size()), 0);
-	for (size_t i = 0; i < vec->size(); ++i) {
+	for (usize i = 0; i < vec->size(); ++i) {
 		lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 		if (auto r = luabridge::Stack<T>::push(l, (*vec)[i]); !r) {
 			lua_pushnil(l);
@@ -453,15 +523,22 @@ auto pushVecTable(lua_State* l, const std::any& value) -> luabridge::LuaRef {
 	return luabridge::LuaRef::fromStack(l);
 }
 
-// Rebuilds a std::vector<VecT> any as a table of ColorT
+/**
+ * @brief Pushes a `std::vector<VecT>` color field as a table of color3/color4
+ * @tparam ColorT Color3 or Color4
+ * @tparam VecT   The matching glm vector
+ * @param l       Interpreter
+ * @param value   Any holding the vector
+ * @return The table, or nil on a type mismatch
+ */
 template<typename ColorT, typename VecT>
-auto pushColorTable(lua_State* l, const std::any& value) -> luabridge::LuaRef {
+static auto pushColorTable(lua_State* l, const std::any& value) -> luabridge::LuaRef {
 	const auto* vec = std::any_cast<std::vector<VecT>>(&value);
 	if (!vec) {
 		return {l};
 	}
 	lua_createtable(l, static_cast<int>(vec->size()), 0);
-	for (size_t i = 0; i < vec->size(); ++i) {
+	for (usize i = 0; i < vec->size(); ++i) {
 		lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 		if (auto r = luabridge::Stack<ColorT>::push(l, ColorT((*vec)[i])); !r) {
 			lua_pushnil(l);
@@ -471,7 +548,7 @@ auto pushColorTable(lua_State* l, const std::any& value) -> luabridge::LuaRef {
 	return luabridge::LuaRef::fromStack(l);
 }
 
-auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef {
+static auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef {
 	using luabridge::LuaRef;
 	if (auto r = pushVecTable<bool>(l, value); !r.isNil()) {
 		return r;
@@ -479,10 +556,10 @@ auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef
 	if (auto r = pushVecTable<int>(l, value); !r.isNil()) {
 		return r;
 	}
-	if (auto r = pushVecTable<float>(l, value); !r.isNil()) {
+	if (auto r = pushVecTable<f32>(l, value); !r.isNil()) {
 		return r;
 	}
-	if (auto r = pushVecTable<double>(l, value); !r.isNil()) {
+	if (auto r = pushVecTable<f64>(l, value); !r.isNil()) {
 		return r;
 	}
 	if (auto r = pushVecTable<std::string>(l, value); !r.isNil()) {
@@ -506,15 +583,12 @@ auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef
 	if (auto r = pushVecTable<Color4>(l, value); !r.isNil()) {
 		return r;
 	}
-	if (auto r = pushVecTable<physics::RayHit>(l, value); !r.isNil()) {
-		return r;
-	}
 	if (auto r = pushVecTable<AssetProxy>(l, value); !r.isNil()) {
 		return r;
 	}
 	if (const auto* boxes = std::any_cast<std::vector<toast::Box<toast::Node>>>(&value)) {
 		lua_createtable(l, static_cast<int>(boxes->size()), 0);
-		for (size_t i = 0; i < boxes->size(); ++i) {
+		for (usize i = 0; i < boxes->size(); ++i) {
 			lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 			if (auto r = luabridge::Stack<NodeProxy>::push(l, NodeProxy((*boxes)[i])); !r) {
 				lua_pushnil(l);
@@ -525,7 +599,7 @@ auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef
 	}
 	if (const auto* uids = std::any_cast<std::vector<toast::UID>>(&value)) {
 		lua_createtable(l, static_cast<int>(uids->size()), 0);
-		for (size_t i = 0; i < uids->size(); ++i) {
+		for (usize i = 0; i < uids->size(); ++i) {
 			lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 			if (auto r = luabridge::Stack<AssetProxy>::push(l, AssetProxy((*uids)[i])); !r) {
 				lua_pushnil(l);
@@ -537,8 +611,15 @@ auto anyVectorToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef
 	return {l};
 }
 
-// Handles non-uid array fields for reads
-auto nonUidArrayToLuaRef(lua_State* l, const std::any& value, std::string_view field_type) -> luabridge::LuaRef {
+/**
+ * @brief Array field to Lua, choosing the element type from the field's type string (vectors of UIDs are handled
+ * elsewhere)
+ * @param l          Interpreter
+ * @param value      Field value
+ * @param field_type Reflected type string
+ * @return Table or nil
+ */
+static auto nonUidArrayToLuaRef(lua_State* l, const std::any& value, std::string_view field_type) -> luabridge::LuaRef {
 	if (field_type.contains("string")) {
 		return pushVecTable<std::string>(l, value);
 	}
@@ -555,32 +636,38 @@ auto nonUidArrayToLuaRef(lua_State* l, const std::any& value, std::string_view f
 		return pushVecTable<glm::quat>(l, value);
 	}
 	if (field_type.contains("double")) {
-		return pushVecTable<double>(l, value);
+		return pushVecTable<f64>(l, value);
 	}
 	if (field_type.contains("float")) {
-		return pushVecTable<float>(l, value);
+		return pushVecTable<f32>(l, value);
 	}
 	if (field_type.contains("bool")) {
 		return pushVecTable<bool>(l, value);
 	}
-	// Integer fallback: try common integer types in order
 	if (auto r = pushVecTable<int>(l, value); !r.isNil()) {
 		return r;
 	}
-	if (auto r = pushVecTable<uint32_t>(l, value); !r.isNil()) {
+	if (auto r = pushVecTable<u32>(l, value); !r.isNil()) {
 		return r;
 	}
-	if (auto r = pushVecTable<int64_t>(l, value); !r.isNil()) {
+	if (auto r = pushVecTable<i64>(l, value); !r.isNil()) {
 		return r;
 	}
-	if (auto r = pushVecTable<uint64_t>(l, value); !r.isNil()) {
+	if (auto r = pushVecTable<u64>(l, value); !r.isNil()) {
 		return r;
 	}
 	return {l};
 }
 
-// Converts a Lua table to a std::vector stored in a std::any, dispatching on field.type
-auto luaTableToAny(lua_State* l, const luabridge::LuaRef& table, const toast::FieldInfo& field, const std::string& key)
+/**
+ * @brief Converts a Lua table to the std::vector an array field expects, raising on a bad element
+ * @param l     Interpreter
+ * @param table Source table
+ * @param field Target field
+ * @param key   Field name for errors
+ * @return The vector; integer vector when the type string matched nothing else
+ */
+static auto luaTableToAny(lua_State* l, const luabridge::LuaRef& table, const toast::FieldInfo& field, const std::string& key)
     -> std::any {
 	const std::string_view t = field.type;
 	if (t.contains("string")) {
@@ -645,7 +732,7 @@ auto luaTableToAny(lua_State* l, const luabridge::LuaRef& table, const toast::Fi
 		return v;
 	}
 	if (t.contains("double")) {
-		std::vector<double> v;
+		std::vector<f64> v;
 		for (luabridge::Iterator it(table); !it.isNil(); ++it) {
 			if (!it.value().isNumber()) {
 				luaL_error(l, "Field '%s': expected number elements", key.c_str());
@@ -655,12 +742,12 @@ auto luaTableToAny(lua_State* l, const luabridge::LuaRef& table, const toast::Fi
 		return v;
 	}
 	if (t.contains("float")) {
-		std::vector<float> v;
+		std::vector<f32> v;
 		for (luabridge::Iterator it(table); !it.isNil(); ++it) {
 			if (!it.value().isNumber()) {
 				luaL_error(l, "Field '%s': expected number elements", key.c_str());
 			}
-			v.push_back(static_cast<float>(it.value().unsafe_cast<lua_Number>()));
+			v.push_back(static_cast<f32>(it.value().unsafe_cast<lua_Number>()));
 		}
 		return v;
 	}
@@ -674,7 +761,6 @@ auto luaTableToAny(lua_State* l, const luabridge::LuaRef& table, const toast::Fi
 		}
 		return v;
 	}
-	// Integer fallback
 	std::vector<int> v;
 	for (luabridge::Iterator it(table); !it.isNil(); ++it) {
 		if (!it.value().isNumber()) {
@@ -685,14 +771,23 @@ auto luaTableToAny(lua_State* l, const luabridge::LuaRef& table, const toast::Fi
 	return v;
 }
 
-// Converts a std::any to a LuaRef
-auto anyToLuaRef(lua_State* l, const std::any& value, const toast::FieldInfo& field) -> luabridge::LuaRef {
+/**
+ * @brief Converts a reflected field value to Lua, using the field's metadata (color attribute, node vs asset)
+ * @param l     Interpreter
+ * @param value Value from FieldInfo::get
+ * @param field The field
+ * @return The Lua value, or nil plus a warning when the any doesn't match the field type
+ */
+static auto anyToLuaRef(lua_State* l, const std::any& value, const toast::FieldInfo& field) -> luabridge::LuaRef {
 	using luabridge::LuaRef;
 	using toast::FieldType;
 
+	// Arrays other than UID arrays dispatch on the type string, because value_type isn't reliable for them
+	// (it defaults to int_t for vector element types reflection doesn't classify). Scalars dispatch on
+	// value_type. uid_t is the shared bucket for node and asset references: a Box<Node> any means a node,
+	// a UID any means an asset.
 	// dispatch on field.type since value_type defaults to int_t for unknown vectors
 	if (field.is_array && field.value_type != FieldType::uid_t) {
-		// [[Color]] vec arrays surface as color usertypes
 		if (field.hasAttribute("Color")) {
 			if (field.value_type == FieldType::vec3_t) {
 				return pushColorTable<Color3, glm::vec3>(l, value);
@@ -715,40 +810,40 @@ auto anyToLuaRef(lua_State* l, const std::any& value, const toast::FieldInfo& fi
 			if (const auto* v = std::any_cast<int>(&value)) {
 				return {l, *v};
 			}
-			if (const auto* v = std::any_cast<int32_t>(&value)) {
+			if (const auto* v = std::any_cast<i32>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
-			if (const auto* v = std::any_cast<uint32_t>(&value)) {
+			if (const auto* v = std::any_cast<u32>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
-			if (const auto* v = std::any_cast<int64_t>(&value)) {
+			if (const auto* v = std::any_cast<i64>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
-			if (const auto* v = std::any_cast<uint64_t>(&value)) {
+			if (const auto* v = std::any_cast<u64>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
-			if (const auto* v = std::any_cast<int16_t>(&value)) {
+			if (const auto* v = std::any_cast<i16>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
-			if (const auto* v = std::any_cast<uint16_t>(&value)) {
+			if (const auto* v = std::any_cast<u16>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
-			if (const auto* v = std::any_cast<int8_t>(&value)) {
+			if (const auto* v = std::any_cast<i8>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
-			if (const auto* v = std::any_cast<uint8_t>(&value)) {
+			if (const auto* v = std::any_cast<u8>(&value)) {
 				return {l, static_cast<lua_Integer>(*v)};
 			}
 			break;
 
 		case FieldType::float_t:
-			if (const auto* v = std::any_cast<float>(&value)) {
+			if (const auto* v = std::any_cast<f32>(&value)) {
 				return {l, static_cast<lua_Number>(*v)};
 			}
 			break;
 
 		case FieldType::double_t:
-			if (const auto* v = std::any_cast<double>(&value)) {
+			if (const auto* v = std::any_cast<f64>(&value)) {
 				return {l, static_cast<lua_Number>(*v)};
 			}
 			break;
@@ -796,7 +891,7 @@ auto anyToLuaRef(lua_State* l, const std::any& value, const toast::FieldInfo& fi
 			if (field.is_array) {
 				if (const auto* uids = std::any_cast<std::vector<toast::UID>>(&value)) {
 					lua_createtable(l, static_cast<int>(uids->size()), 0);
-					for (size_t i = 0; i < uids->size(); ++i) {
+					for (usize i = 0; i < uids->size(); ++i) {
 						lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 						auto result = luabridge::Stack<AssetProxy>::push(l, AssetProxy((*uids)[i]));
 						if (!result) {
@@ -809,14 +904,12 @@ auto anyToLuaRef(lua_State* l, const std::any& value, const toast::FieldInfo& fi
 				}
 				break;
 			}
-			// Box<Node>
 			if (const auto* box = std::any_cast<toast::Box<toast::Node>>(&value)) {
 				if (!box->exists()) {
 					return {l};
 				}
 				return {l, NodeProxy(*box)};
 			}
-			// Handle
 			if (const auto* uid = std::any_cast<toast::UID>(&value)) {
 				return {l, AssetProxy(*uid)};
 			}
@@ -828,8 +921,17 @@ auto anyToLuaRef(lua_State* l, const std::any& value, const toast::FieldInfo& fi
 	return {l};
 }
 
-// Converts an array-style Lua table to a std::vector<T> any
-auto luaArrayTableToAny(lua_State* l, const luabridge::LuaRef& table) -> std::any {
+/**
+ * @brief Reads a Lua array table into a typed std::vector, inferring the element type from element 1
+ * @param l     Interpreter
+ * @param table Source table
+ * @return The vector, or an empty any for an empty, keyed or mixed table
+ */
+static auto luaArrayTableToAny(lua_State* l, const luabridge::LuaRef& table) -> std::any {
+	// Element 1 decides the type and every other element has to match it, or the whole conversion is
+	// skipped (an empty any, which callers treat as "not a script value"). Numbers are the exception:
+	// they're collected as f64 and turned into ints only if every one of them was a Lua integer.
+	// A type marker as element 1 means "array of nodes/assets with no entries yet".
 	luabridge::LuaRef first = table[1];
 	if (!first.isValid() || first.isNil()) {
 		return {};
@@ -853,8 +955,7 @@ auto luaArrayTableToAny(lua_State* l, const luabridge::LuaRef& table) -> std::an
 		);
 	}
 	if (first.isNumber()) {
-		// All-integer tables rounds as ints, anything else widens to double
-		std::vector<double> numbers;
+		std::vector<f64> numbers;
 		bool all_int = true;
 		for (luabridge::Iterator it(table); !it.isNil(); ++it) {
 			if (!it.key().isNumber() || !it.value().isNumber()) {
@@ -867,7 +968,7 @@ auto luaArrayTableToAny(lua_State* l, const luabridge::LuaRef& table) -> std::an
 		}
 		if (all_int) {
 			std::vector<int> ints(numbers.size());
-			std::ranges::transform(numbers, ints.begin(), [](double d) { return static_cast<int>(d); });
+			std::ranges::transform(numbers, ints.begin(), [](f64 d) { return static_cast<int>(d); });
 			return ints;
 		}
 		return numbers;
@@ -919,10 +1020,10 @@ auto luaArrayTableToAny(lua_State* l, const luabridge::LuaRef& table) -> std::an
 		}
 		return std::vector<AssetProxy> {};
 	}
-	if (first.isInstance<NodeProxy>()) {
+	if (toNodeProxy(first)) {
 		return collect.template operator()<toast::Box<toast::Node>>(
-		    [](const luabridge::LuaRef& e) { return toast::Box<toast::Node>(e.unsafe_cast<NodeProxy>().box()); },
-		    [](const luabridge::LuaRef& e) { return e.isInstance<NodeProxy>(); }
+		    [](const luabridge::LuaRef& e) { return toast::Box<toast::Node>(toNodeProxy(e)->box()); },
+		    [](const luabridge::LuaRef& e) { return toNodeProxy(e).has_value(); }
 		);
 	}
 	if (first.isInstance<AssetProxy>()) {
@@ -935,6 +1036,8 @@ auto luaArrayTableToAny(lua_State* l, const luabridge::LuaRef& table) -> std::an
 }
 
 }
+
+using namespace _detail;
 
 auto anyValueToLuaRef(lua_State* l, const std::any& value) -> luabridge::LuaRef {
 	// anyReturnToLuaRef handles empty any -> nil, then dispatches on runtime type
@@ -949,7 +1052,6 @@ auto luaRefValueToAny(lua_State* l, const luabridge::LuaRef& v) -> std::any {
 		return v.unsafe_cast<bool>();
 	}
 	if (v.isNumber()) {
-		// Push temporarily so lua_isinteger can inspect the Lua subtype
 		v.push(l);
 		const bool is_int = lua_isinteger(l, -1) != 0;
 		lua_pop(l, 1);
@@ -979,24 +1081,15 @@ auto luaRefValueToAny(lua_State* l, const luabridge::LuaRef& v) -> std::any {
 	if (v.isInstance<Color4>()) {
 		return v.unsafe_cast<Color4>();
 	}
-	if (v.isInstance<NodeProxy>()) {
-		const NodeProxy& np = v.unsafe_cast<NodeProxy>();
-		if (np.exists()) {
-			return toast::Box<toast::Node>(np.box());
+	// before the isTable() branch below: a script's self is a table too
+	if (const std::optional<NodeProxy> np = toNodeProxy(v)) {
+		if (np->exists()) {
+			return toast::Box<toast::Node>(np->box());
 		}
 		return {};
 	}
 	if (v.isInstance<AssetProxy>()) {
 		return v.unsafe_cast<AssetProxy>();
-	}
-	if (v.isInstance<input::Action>()) {
-		return v.unsafe_cast<input::Action>();
-	}
-	if (v.isInstance<input::Bind>()) {
-		return v.unsafe_cast<input::Bind>();
-	}
-	if (v.isInstance<input::KeyCode>()) {
-		return v.unsafe_cast<input::KeyCode>();
 	}
 	if (v.isTable()) {
 		return luaArrayTableToAny(l, v);
@@ -1017,11 +1110,18 @@ auto NodeProxy::name() const -> std::string {
 	return std::string(m_box->name());
 }
 
-auto NodeProxy::uid() const -> uint64_t {
+auto NodeProxy::uid() const -> u64 {
 	if (!m_box.exists()) {
 		return 0;
 	}
 	return m_box->uid().data();
+}
+
+auto NodeProxy::playMode() const -> i32 {
+	if (!m_box.exists()) {
+		return static_cast<i32>(toast::PlayMode::play);
+	}
+	return static_cast<i32>(m_box->playMode());
 }
 
 auto NodeProxy::find(const std::string& query, lua_State* l) -> luabridge::LuaRef {
@@ -1049,9 +1149,14 @@ auto NodeProxy::search(const std::string& query) -> std::vector<NodeProxy> {
 	return out;
 }
 
-namespace {
+namespace _detail {
 
-auto resolveNodeType(std::string_view name) -> const toast::NodeInfo* {
+/**
+ * @brief Reflection entry for a type name, accepting the unqualified last part (`"Node3D"`) as a suffix match
+ * @param name Type name
+ * @return The first match in registry order, or nullptr
+ */
+static auto resolveNodeType(std::string_view name) -> const toast::NodeInfo* {
 	if (const auto* exact = toast::NodeRegistry::reflect(name)) {
 		return exact;
 	}
@@ -1068,7 +1173,12 @@ auto resolveNodeType(std::string_view name) -> const toast::NodeInfo* {
 	return found;
 }
 
-auto toProxies(const std::vector<toast::Box<toast::Node>>& boxes) -> std::vector<NodeProxy> {
+/**
+ * @brief Wraps each box in a NodeProxy
+ * @param boxes Nodes
+ * @return Proxies in the same order
+ */
+static auto toProxies(const std::vector<toast::Box<toast::Node>>& boxes) -> std::vector<NodeProxy> {
 	std::vector<NodeProxy> out;
 	out.reserve(boxes.size());
 	for (const auto& b : boxes) {
@@ -1131,9 +1241,16 @@ auto NodeProxy::getChildren(const std::string& type, lua_State* l) -> std::vecto
 	return toProxies(m_box->childrenOfType(info));
 }
 
-namespace {
+namespace _detail {
 
-auto resolveMarker(const TypeMarker& marker, const char* fn, lua_State* l) -> const toast::NodeInfo* {
+/**
+ * @brief Reflection entry for a node type marker, the bare `Node` marker means toast::Node; raises for asset markers
+ * @param marker The marker
+ * @param fn     Calling function's name for errors
+ * @param l      Interpreter
+ * @return The entry (nullptr only after a raised error)
+ */
+static auto resolveMarker(const TypeMarker& marker, const char* fn, lua_State* l) -> const toast::NodeInfo* {
 	if (marker.kind != TypeMarker::Kind::node) {
 		luaL_error(l, "%s: expected a node type, got an asset type", fn);
 		return nullptr;
@@ -1225,16 +1342,32 @@ auto NodeProxy::call(const std::string& fn_name, lua_State* l) -> luabridge::Lua
 
 auto nodeProxyIndex(NodeProxy& proxy, const luabridge::LuaRef& key, lua_State* l) -> luabridge::LuaRef {
 	TOAST_LUA_ASSERT_OWNED(l);
+	if (!key.isString()) {
+		return {l};
+	}
+
+	// Lookup order, and why:
+	//  1. LuaBridge's own class methods (find, name, uid, ...). We return nil so LuaBridge's lookup, which
+	//     ran first, keeps them; a field named "name" must never shadow node:name().
+	//  2. listener and enabled, which aren't reflected members but every node has.
+	//  3. Reflected field. A plain vec3 comes back as a Vec3FieldProxy so `n.position.z = 1` writes through.
+	//  4. Reflected signal, as a SignalProxy.
+	//  5. Reflected method, as a closure over the name (resolved again at call time).
+	//  6. A function defined by the node's own scripts. hasFunction() may lock the target's interpreter.
+	//  7. Extension hooks from toast::lua::nodeProperty / nodeFallback.
+	const std::string key_str = key.tostring();
+	// class methods first so a field never shadows them
+	if (key_str == "exists" || key_str == "name" || key_str == "uid" || key_str == "find" || key_str == "search" ||
+	    key_str == "parent" || key_str == "root" || key_str == "searchType" || key_str == "getChildren" || key_str == "create" ||
+	    key_str == "addDependsOn" || key_str == "interactsWith" || key_str == "call" || key_str == "playMode") {
+		return {l};
+	}
+
 	if (!proxy.exists()) {
 		luaL_error(l, "__index: node reference is dead");
 		return {l};
 	}
 
-	if (!key.isString()) {
-		return {l};
-	}
-
-	const std::string key_str = key.tostring();
 	toast::Node* n = proxy.box().operator->();
 	if (key_str == "listener") {
 		return {l, ListenerProxy(proxy.box())};
@@ -1278,13 +1411,11 @@ auto nodeProxyIndex(NodeProxy& proxy, const luabridge::LuaRef& key, lua_State* l
 		return luabridge::LuaRef::fromStack(l);
 	}
 
-	if (key_str == "ui_binds") {
-		return {l, UIBindsProxy(proxy.box())};
-	}
-
-	// self.<bind> sugar
-	if (uiBindsHas(n, key_str)) {
-		return uiBindsGet(n, key_str, l);
+	if (const i32 pushed = bindings::nodeIndex(l, proxy.box(), key_str); pushed > 0) {
+		if (pushed > 1) {
+			lua_pop(l, pushed - 1);
+		}
+		return luabridge::LuaRef::fromStack(l);
 	}
 
 	return {l};
@@ -1293,7 +1424,7 @@ auto nodeProxyIndex(NodeProxy& proxy, const luabridge::LuaRef& key, lua_State* l
 auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l, int args_base, int n_args) -> int {
 	TOAST_LUA_ASSERT_OWNED(l);
 	if (!np.exists()) {
-		luaL_error(l, "method '%.*s': node reference is dead", static_cast<int>(name.size()), name.data());
+		luaL_error(l, "method '%s': node reference is dead", std::string(name).c_str());
 		return 0;
 	}
 
@@ -1302,7 +1433,9 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 
 	luabridge::LuaRef result(l);    // nil by default
 
-	// Handle built-in NodeProxy methods by name
+	// Two halves. First the built-ins, matched by name: these exist on every node and their arguments are
+	// read straight off the stack (string or TypeMarker for the type-taking ones). `call` just shifts the
+	// arguments by one and recurses with the real name.
 	if (name == "find") {
 		const char* q = n_args >= 1 ? lua_tostring(l, args_base) : nullptr;
 		if (!q) {
@@ -1321,7 +1454,7 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 		}
 		auto nodes = np.search(q);
 		lua_createtable(l, static_cast<int>(nodes.size()), 0);
-		for (size_t i = 0; i < nodes.size(); ++i) {
+		for (usize i = 0; i < nodes.size(); ++i) {
 			lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 			if (auto r = luabridge::Stack<NodeProxy>::push(l, nodes[i]); !r) {
 				lua_pushnil(l);
@@ -1355,7 +1488,7 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 			return 0;
 		}
 		lua_createtable(l, static_cast<int>(nodes.size()), 0);
-		for (size_t i = 0; i < nodes.size(); ++i) {
+		for (usize i = 0; i < nodes.size(); ++i) {
 			lua_pushinteger(l, static_cast<lua_Integer>(i + 1));
 			if (auto r = luabridge::Stack<NodeProxy>::push(l, nodes[i]); !r) {
 				lua_pushnil(l);
@@ -1392,26 +1525,28 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 		lua_pushinteger(l, static_cast<lua_Integer>(np.uid()));
 		return 1;
 	}
+	if (name == "playMode") {
+		lua_pushinteger(l, np.playMode());
+		return 1;
+	}
 	if (name == "addDependsOn") {
-		if (n_args < 1 || !lua_isuserdata(l, args_base)) {
+		const std::optional<NodeProxy> other_result =
+		    n_args < 1 ? std::nullopt : toNodeProxy(luabridge::LuaRef::fromStack(l, args_base));
+		if (!other_result) {
 			luaL_error(l, "addDependsOn: expected a Node argument");
 			return 0;
 		}
-		auto other_result = luabridge::Stack<NodeProxy>::get(l, args_base);
-		if (other_result) {
-			np.addDependsOn(*other_result);
-		}
+		np.addDependsOn(*other_result);
 		return 0;
 	}
 	if (name == "interactsWith") {
-		if (n_args < 1 || !lua_isuserdata(l, args_base)) {
+		const std::optional<NodeProxy> other_result =
+		    n_args < 1 ? std::nullopt : toNodeProxy(luabridge::LuaRef::fromStack(l, args_base));
+		if (!other_result) {
 			luaL_error(l, "interactsWith: expected a Node argument");
 			return 0;
 		}
-		auto other_result = luabridge::Stack<NodeProxy>::get(l, args_base);
-		if (other_result) {
-			np.interactsWith(*other_result);
-		}
+		np.interactsWith(*other_result);
 		return 0;
 	}
 	if (name == "enabled") {
@@ -1435,11 +1570,15 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 		return nodeProxyDispatchMethod(np, method_name, l, args_base + 1, n_args - 1);
 	}
 
-	// Reflected C++ method
+	// Second half: user methods. A reflected method runs its whole C++ chain (base to derived, via
+	// callAllDynamic) and its return value is what Lua gets. Parameters with a default value may be left
+	// out or passed as nil; they're sent as an empty any and the invoker substitutes the default. After the
+	// C++ chain, script functions with the same name run too, so a script can extend a C++ method. If no
+	// reflected method matched, only the scripts run and Lua gets nil: script function results are never
+	// returned across nodes (they may even run later, see ScriptRuntime::callWithLuaStack).
 	bool called_scripts = false;
 	if (info) {
 		if (const toast::FunctionInfo* fn = info->getMethod(name); fn && fn->invoke_dynamic) {
-			// Validate arg count against required parameters
 			const auto& params = fn->parameters;
 			int required = 0;
 			for (const auto& p : params) {
@@ -1448,19 +1587,11 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 				}
 			}
 			if (n_args < required) {
-				luaL_error(
-				    l,
-				    "method '%.*s': expected at least %d argument(s), got %d",
-				    static_cast<int>(name.size()),
-				    name.data(),
-				    required,
-				    n_args
-				);
+				luaL_error(l, "method '%s': expected at least %d argument(s), got %d", std::string(name).c_str(), required, n_args);
 				return 0;
 			}
 			const int effective = std::min(n_args, static_cast<int>(params.size()));
 
-			// Marshal Lua args to std::any
 			std::vector<std::any> args;
 			args.reserve(params.size());
 			for (int i = 0; i < effective; ++i) {
@@ -1469,9 +1600,8 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 					args.emplace_back();
 					continue;
 				}
-				args.push_back(luaArgToAny(l, v, params[i].type, std::string(params[i].name).c_str()));
+				args.push_back(luaArgToAny(l, v, params[i].type, std::string(params[i].name).c_str(), args_base + i));
 			}
-			// Missing trailing arguments stay empty and the generated invoker fills in their C++ defaults
 			for (int i = effective; std::cmp_less(i, params.size()); ++i) {
 				args.emplace_back();
 			}
@@ -1495,8 +1625,9 @@ auto nodeProxyDispatchMethod(NodeProxy& np, std::string_view name, lua_State* l,
 	return 1;
 }
 
-namespace {
-auto proxyMethodDispatch(lua_State* l) -> int {
+namespace _detail {
+// Definition of the closure declared above; reads the name from upvalue 1 and the proxy from slot 1.
+static auto proxyMethodDispatch(lua_State* l) -> int {
 	const char* name = lua_tostring(l, lua_upvalueindex(1));
 	auto np_result = luabridge::Stack<NodeProxy>::get(l, 1);
 	if (!np_result) {
@@ -1504,7 +1635,6 @@ auto proxyMethodDispatch(lua_State* l) -> int {
 		return 0;
 	}
 	NodeProxy np = std::move(*np_result);
-	// Stack: [NodeProxy_userdata(1), arg1(2), arg2(3), ...]
 	int n_args = lua_gettop(l) - 1;
 	int args_base = 2;
 	return nodeProxyDispatchMethod(np, name, l, args_base, n_args);
@@ -1533,21 +1663,35 @@ auto nodeProxyNewindex(NodeProxy& proxy, const luabridge::LuaRef& key, const lua
 		return {l};
 	}
 
+	// Unknown key: give extension assign hooks a chance, otherwise it's an error. Scripts can't add new keys to
+	// another node; on `self` the same miss lands in the script table instead (see scriptInstanceNewindex).
 	const toast::FieldInfo* f = lookupField(info, key_str);
 	if (!f) {
-		// self.<bind> = value sugar
-		if (uiBindsSet(n, key_str, value, l)) {
+		value.push(l);
+		const bool handled = bindings::nodeAssign(l, proxy.box(), key_str, lua_gettop(l));
+		lua_pop(l, 1);
+		if (handled) {
 			return {l};
 		}
 		luaL_error(l, "__newindex: no reflected field '%s' on %s", key_str.c_str(), info->type.data());
 		return {l};
 	}
 
+	// ReadOnly fields are owned by their C++ code (computed or set by the engine); the inspector grays them
+	// out and scripts get the same rule
+	if (f->hasAttribute("ReadOnly")) {
+		luaL_error(l, "Field '%s' on %s is ReadOnly", key_str.c_str(), info->type.data());
+		return {l};
+	}
+
+	// Build the std::any the field setter wants, validating the Lua value against the field type first.
+	// luaL_error longjmps out, so each failing branch never reaches f->set. Colors and vectors are
+	// interchangeable both ways, and a vec4 is accepted for a quat (x, y, z, w order). For uid_t fields we
+	// also check the referenced type: a Box<Light> field refuses a plain Node3D, and a Handle<Texture>
+	// field refuses a data asset.
 	using toast::FieldType;
 	std::any any_value;
 
-	// Non-uid arrays go through luaTableToAny
-	// uid arrays are handled inside the uid_t case below since they need AssetProxy validation.
 	if (f->is_array && f->value_type != FieldType::uid_t) {
 		if (!value.isTable()) {
 			luaL_error(l, "Field '%s' expects a table", key_str.c_str());
@@ -1576,7 +1720,7 @@ auto nodeProxyNewindex(NodeProxy& proxy, const luabridge::LuaRef& key, const lua
 			if (!value.isNumber()) {
 				luaL_error(l, "Field '%s' expects float", key_str.c_str());
 			}
-			any_value = static_cast<float>(value.unsafe_cast<lua_Number>());
+			any_value = static_cast<f32>(value.unsafe_cast<lua_Number>());
 			break;
 
 		case FieldType::double_t:
@@ -1635,15 +1779,19 @@ auto nodeProxyNewindex(NodeProxy& proxy, const luabridge::LuaRef& key, const lua
 		case FieldType::uid_t: {
 			const std::string_view type_str = f->type;
 
-			if (f->isNodeReference()) {
-				if (!value.isInstance<NodeProxy>()) {
+			if (f->isNodeReference() && value.isNil()) {
+				// `self.target = nil` clears the reference
+				any_value = toast::Box<toast::Node>();
+
+			} else if (f->isNodeReference()) {
+				const std::optional<NodeProxy> node = toNodeProxy(value);
+				if (!node) {
 					luaL_error(l, "Field '%s' expects Node", key_str.c_str());
 				}
-				const NodeProxy& other = value.unsafe_cast<NodeProxy>();
+				const NodeProxy& other = *node;
 				if (!other.exists()) {
 					luaL_error(l, "Field '%s': assigned Node is dead", key_str.c_str());
 				}
-				// Validate derived type
 				const std::string_view inner = innerBoxType(type_str);
 				if (!inner.empty()) {
 					const toast::NodeInfo* target = lookupNodeInfo(inner);
@@ -1657,8 +1805,12 @@ auto nodeProxyNewindex(NodeProxy& proxy, const luabridge::LuaRef& key, const lua
 						);
 					}
 				}
-				// FieldAccess specialisation narrows back to Box<Derived>
+				// FieldAccess specialization narrows back to Box<Derived>
 				any_value = toast::Box<toast::Node>(other.box());
+
+			} else if (!f->is_array && value.isNil() && (type_str.starts_with("assets::Handle<") || type_str.starts_with("Handle<"))) {
+				// `self.texture = nil` clears the handle
+				any_value = toast::UID();
 
 			} else if (!f->is_array && (type_str.starts_with("assets::Handle<") || type_str.starts_with("Handle<"))) {
 				if (!value.isInstance<AssetProxy>()) {

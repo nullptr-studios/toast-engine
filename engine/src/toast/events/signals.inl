@@ -1,9 +1,21 @@
+/**
+ * @file signals.inl
+ * @brief Template bodies for signals::Signal
+ *
+ * Needs the full toast::Node, so node.hpp includes it at its very end;
+ * everywhere else signals.hpp pulls it in directly.
+ *
+ * @ingroup api_signals
+ */
+
 #pragma once
+
 #include "signals.hpp"
 
 #include <array>
 #include <cstdint>
 #include <toast/events/signal_bindings.hpp>
+#include <toast/types.hpp>
 #include <toast/world/node.hpp>
 #include <tracy/Tracy.hpp>
 
@@ -37,6 +49,9 @@ inline auto Signal<Args...>::connect(
     const std::vector<ParamBinding>& bindings
 ) -> bool {
 	callback_t wrapper;
+	// bound path: resolve the bindings against the target's signature once, here, so a bad literal or
+	// index fails the connect instead of every fire. The wrapper boxes the arguments into std::any and
+	// lets invokeBound() reorder and coerce them. DynamicArgs signals have no fixed arity, so any index is allowed.
 	if (!bindings.empty()) {
 		constexpr bool dynamic = std::is_same_v<std::tuple<Args...>, std::tuple<DynamicArgs>>;
 		auto resolved = resolveBindings(node, identifier, bindings, dynamic ? SIZE_MAX : sizeof...(Args));
@@ -69,6 +84,11 @@ inline auto Signal<Args...>::connect(
 		});
 		return true;
 	}
+	// unbound paths, picked at compile time:
+	// - DynamicArgs (Lua signals): hand the values to the target's scripts, or call with nothing
+	// - typed and forwarding: Node::call with the real arguments
+	// - typed, not forwarding: Node::call with no arguments
+	// all three capture a Box, so the call is skipped by fire() once the target is gone
 	if constexpr (std::is_same_v<std::tuple<Args...>, std::tuple<DynamicArgs>>) {
 		wrapper =
 		    [iden = std::string(identifier), box = toast::Box<toast::Node>(node), forwards_args](const DynamicArgs& args) mutable {
@@ -128,7 +148,8 @@ inline auto Signal<Args...>::connections() const -> std::vector<ConnectionInfo> 
 template<typename... Args>
 inline void Signal<Args...>::fire(const Args&... args) {
 	ZoneScoped;
-	// Handlers may connect, disconnect or fire this signal again
+	// walk a snapshot without the lock so callbacks can connect, disconnect or fire again;
+	// dead targets are only noted here and pruned from the live list afterwards
 	const auto current = snapshot();
 	bool has_dead = false;
 	for (const auto& listener : *current) {
@@ -201,7 +222,8 @@ inline auto Signal<Args...>::fire(void* signal, std::span<const std::any> args) 
 	if (!signal || args.size() != sizeof...(Args)) {
 		return false;
 	}
-	return [&]<size_t... I>(std::index_sequence<I...>) {
+	// check every slot holds exactly its argument type before firing, so a mismatch fires nothing
+	return [&]<usize... I>(std::index_sequence<I...>) {
 		if ((std::any_cast<std::decay_t<Args>>(&args[I]) && ...)) {
 			(static_cast<NodeType*>(signal)->*MemberPtr).fire(*std::any_cast<std::decay_t<Args>>(&args[I])...);
 			return true;

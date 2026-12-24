@@ -1,7 +1,11 @@
-#include "lua_event.hpp"
+/**
+ * @file lua_event.cpp
+ * @ingroup api_scripting
+ */
 
 #include "asset_proxy.hpp"
 #include "lua_callback.hpp"
+#include "lua_event_proxy.hpp"
 #include "lua_state.hpp"
 #include "lua_util.hpp"
 #include "node_proxy.hpp"
@@ -12,18 +16,23 @@
 #include <glm/vec3.hpp>
 #include <glm/vec4.hpp>
 #include <iterator>
-#include <toast/input/action.hpp>
-#include <toast/physics/contact_events.hpp>
-#include <toast/physics/simulator.hpp>
+#include <toast/module_registry.hpp>
 #include <toast/world/node.hpp>
 
 namespace scripting {
 
 namespace _detail {
-namespace {
 
+/**
+ * @brief Copies a LuaBridge userdata of type T out of a stack slot
+ * @tparam T    Registered class type
+ * @param state Interpreter
+ * @param index Slot
+ * @param out   Result
+ * @return false if the slot holds something else
+ */
 template<typename T>
-auto readUserdata(lua_State* state, int index, T& out) -> bool {
+static auto readUserdata(lua_State* state, int index, T& out) -> bool {
 	auto result = luabridge::Stack<T>::get(state, index);
 	if (!result) {
 		return false;
@@ -32,39 +41,38 @@ auto readUserdata(lua_State* state, int index, T& out) -> bool {
 	return true;
 }
 
+/**
+ * @brief Pushes a copy of `value` as LuaBridge userdata, or nil if the push fails
+ * @tparam T    Registered class type
+ * @param state Interpreter
+ * @param value Value to copy
+ */
 template<typename T>
-void pushUserdata(lua_State* state, const T& value) {
+static void pushUserdata(lua_State* state, const T& value) {
 	if (!luabridge::Stack<T>::push(state, value)) {
 		lua_pushnil(state);
 	}
 }
 
 // glm::ivec support
-// Casted to float Vec on lua since ints more or less doesnt exist
+// Casted to f32 Vec on lua since ints more or less doesnt exist
+/**
+ * @brief Reads a float vector userdata and rounds it into an integer vector
+ * @tparam Float glm float vector type
+ * @tparam Int   matching glm integer vector type
+ * @param state  Interpreter
+ * @param index  Slot
+ * @param out    Result
+ * @return false if the slot isn't a Float
+ */
 template<typename Float, typename Int>
-auto readIntVector(lua_State* state, int index, Int& out) -> bool {
+static auto readIntVector(lua_State* state, int index, Int& out) -> bool {
 	Float value {};
 	if (!readUserdata(state, index, value)) {
 		return false;
 	}
 	out = Int(glm::round(value));
 	return true;
-}
-
-auto packId(uint32_t slot, uint32_t generation) -> int64_t {
-	return static_cast<int64_t>((static_cast<uint64_t>(generation) << 32U) | slot);
-}
-
-void pushBodyShape(lua_State* state, const physics::BodyShapeKey& key) {
-	lua_createtable(state, 0, 3);
-	pushEventPrimitive(state, physics::Simulator::nodeFor(key.body));
-	lua_setfield(state, -2, "node");
-	pushEventPrimitive(state, packId(key.body.slot, key.body.generation));
-	lua_setfield(state, -2, "body");
-	pushEventPrimitive(state, packId(key.shape.slot, key.shape.generation));
-	lua_setfield(state, -2, "shape");
-}
-
 }
 
 auto readEventPrimitive(lua_State* state, int index, bool& out) -> bool {
@@ -75,19 +83,19 @@ auto readEventPrimitive(lua_State* state, int index, bool& out) -> bool {
 	return true;
 }
 
-auto readEventPrimitive(lua_State* state, int index, int64_t& out) -> bool {
+auto readEventPrimitive(lua_State* state, int index, i64& out) -> bool {
 	if (!lua_isinteger(state, index)) {
 		return false;
 	}
-	out = static_cast<int64_t>(lua_tointeger(state, index));
+	out = static_cast<i64>(lua_tointeger(state, index));
 	return true;
 }
 
-auto readEventPrimitive(lua_State* state, int index, double& out) -> bool {
+auto readEventPrimitive(lua_State* state, int index, f64& out) -> bool {
 	if (!lua_isnumber(state, index)) {
 		return false;
 	}
-	out = static_cast<double>(lua_tonumber(state, index));
+	out = static_cast<f64>(lua_tonumber(state, index));
 	return true;
 }
 
@@ -95,16 +103,15 @@ auto readEventPrimitive(lua_State* state, int index, std::string& out) -> bool {
 	if (lua_type(state, index) != LUA_TSTRING) {
 		return false;
 	}
-	size_t length = 0;
+	usize length = 0;
 	const char* text = lua_tolstring(state, index, &length);
 	out.assign(text, length);
 	return true;
 }
 
 auto readEventPrimitive(lua_State* state, int index, toast::UID& out) -> bool {
-	// Integers are accepted so node:uid() or asset:uid() can be passed
 	if (lua_isinteger(state, index)) {
-		out = toast::UID(static_cast<uint64_t>(lua_tointeger(state, index)));
+		out = toast::UID(static_cast<u64>(lua_tointeger(state, index)));
 		return true;
 	}
 	std::string text;
@@ -121,7 +128,6 @@ auto readEventPrimitive(lua_State* state, int index, toast::Box<toast::Node>& ou
 		out = {};
 		return true;
 	}
-	// A script's `self` is a table bound to its node, accept it like signals do
 	if (lua_istable(state, index)) {
 		const NodeProxy node = nodeOfSelfTable(luabridge::LuaRef::fromStack(state, index));
 		if (!node.exists()) {
@@ -197,11 +203,11 @@ void pushEventPrimitive(lua_State* state, bool value) {
 	lua_pushboolean(state, value ? 1 : 0);
 }
 
-void pushEventPrimitive(lua_State* state, int64_t value) {
+void pushEventPrimitive(lua_State* state, i64 value) {
 	lua_pushinteger(state, static_cast<lua_Integer>(value));
 }
 
-void pushEventPrimitive(lua_State* state, double value) {
+void pushEventPrimitive(lua_State* state, f64 value) {
 	lua_pushnumber(state, static_cast<lua_Number>(value));
 }
 
@@ -261,37 +267,6 @@ void pushEventPrimitive(lua_State* state, const assets::HandleBase& value) {
 	pushUserdata(state, AssetProxy(value));
 }
 
-void pushEventPrimitive(lua_State* state, const input::Action& value) {
-	pushUserdata(state, value);
-}
-
-void pushEventPrimitive(lua_State* state, const physics::BroadPhasePair& value) {
-	lua_createtable(state, 0, 2);
-	pushBodyShape(state, value.a);
-	lua_setfield(state, -2, "a");
-	pushBodyShape(state, value.b);
-	lua_setfield(state, -2, "b");
-}
-
-void pushEventPrimitive(lua_State* state, const event::ContactEventData& value) {
-	lua_createtable(state, 0, 3);
-	pushEventPrimitive(state, value.pair);
-	lua_setfield(state, -2, "pair");
-	pushEventPrimitive(state, value.normal);
-	lua_setfield(state, -2, "normal");
-	lua_createtable(state, value.contact_count, 0);
-	for (uint8_t i = 0; i < value.contact_count; ++i) {
-		const physics::ContactPoint& point = value.contacts[i];
-		lua_createtable(state, 0, 2);
-		pushEventPrimitive(state, point.position);
-		lua_setfield(state, -2, "position");
-		pushEventPrimitive(state, static_cast<double>(point.penetration));
-		lua_setfield(state, -2, "penetration");
-		lua_rawseti(state, -2, i + 1);
-	}
-	lua_setfield(state, -2, "contacts");
-}
-
 void pushEventTable(lua_State* state, int field_count) {
 	lua_createtable(state, 0, field_count);
 }
@@ -305,7 +280,7 @@ auto pushEventField(lua_State* state, int table, std::string_view field) -> int 
 	return lua_gettop(state);
 }
 
-auto pushEventElement(lua_State* state, int table, int64_t i) -> int {
+auto pushEventElement(lua_State* state, int table, i64 i) -> int {
 	lua_rawgeti(state, table, static_cast<lua_Integer>(i));
 	return lua_gettop(state);
 }
@@ -314,61 +289,83 @@ void popEventValue(lua_State* state) {
 	lua_pop(state, 1);
 }
 
-auto eventArrayLength(lua_State* state, int index) -> int64_t {
+auto eventArrayLength(lua_State* state, int index) -> i64 {
 	if (!lua_istable(state, index)) {
 		return -1;
 	}
-	return static_cast<int64_t>(lua_rawlen(state, index));
+	return static_cast<i64>(lua_rawlen(state, index));
 }
 
-void pushEventArray(lua_State* state, size_t size) {
+void pushEventArray(lua_State* state, usize size) {
 	lua_createtable(state, static_cast<int>(size), 0);
 }
 
-void setEventArrayElement(lua_State* state, int64_t i) {
+void setEventArrayElement(lua_State* state, i64 i) {
 	lua_rawseti(state, -2, static_cast<lua_Integer>(i));
 }
 
 }
 
-namespace {
-std::mutex g_registry_mutex;
-// Leaked on purpose don't even ask
-auto& g_bindings = *new std::unordered_map<std::string, std::shared_ptr<LuaEventBinding>>();
+namespace _detail {
+/// Guards g_bindings
+static std::mutex g_registry_mutex;
+/// Every registered event binding by name, leaked on purpose so it outlives static destructors in extensions
+static auto& g_bindings = *new std::unordered_map<std::string, std::shared_ptr<LuaEventBinding>>();
 
+/**
+ * @brief One `listener:subscribe` call from a script
+ *
+ * The engine listener only holds a weak_ptr to it, so erasing it from g_subscriptions is enough to stop
+ * calls even if an event is mid-delivery on another thread (`live` covers that window).
+ */
 struct Subscription {
-	std::atomic<bool> live {true};
-	void* runtime = nullptr;                ///< key of the runtime that owns the listener node
-	std::shared_ptr<RuntimeToken> token;    ///< dies with that runtime
-	toast::Box<toast::Node> node;
-	size_t state_index = 0;                 ///< interpreter of the runtime, where named methods live
-	std::string event_name;
-	std::string listener_name;
-	std::string method;
-	LuaCallback function;    ///< closures carry their own interpreter, released through its retire queue
+	std::atomic<bool> live {true};          ///< Cleared on unsubscribe; checked before every call
+	void* runtime = nullptr;                ///< Owning ScriptRuntime, as a key only
+	std::shared_ptr<RuntimeToken> token;    ///< Runtime liveness; dies on reload or destroy
+	toast::Box<toast::Node> node;           ///< Node whose listener holds the subscription
+	usize state_index = 0;                  ///< Interpreter of the runtime
+	std::string event_name;                 ///< Event registry name
+	std::string listener_name;              ///< Unique `__lua_event_N` name on the node's listener
+	std::string method;                     ///< Script method to call, when subscribed by name
+	LuaCallback function;                   ///< Function to call, when subscribed with a function
 };
 
-std::mutex g_subscription_mutex;
-std::unordered_map<void*, std::vector<std::shared_ptr<Subscription>>> g_subscriptions;
-std::atomic<uint64_t> g_next_subscription {0};
+/// Guards g_subscriptions
+static std::mutex g_subscription_mutex;
+/// Live subscriptions grouped by ScriptRuntime pointer
+static std::unordered_map<void*, std::vector<std::shared_ptr<Subscription>>> g_subscriptions;
+/// Counter for unique listener names
+static std::atomic<u64> g_next_subscription {0};
 
-auto subscriptionUsable(const Subscription& sub) -> bool {
+/**
+ * @param sub Subscription
+ * @return true if it's still live, its node exists and its runtime hasn't been torn down
+ */
+static auto subscriptionUsable(const Subscription& sub) -> bool {
 	return sub.live.load() && sub.node.exists() && (sub.token == nullptr || sub.token->alive.load(std::memory_order_acquire));
 }
 
-auto invoke(const std::weak_ptr<Subscription>& weak, const LuaEventBinding::Pusher& push) -> bool {
+/**
+ * @brief Delivers one event to one Lua subscription; runs on whatever thread sent the event
+ *
+ * Neither kind ever queues: an event's "consumed" answer is needed right now. Function subscriptions go through
+ * LuaCallback::invokeWithArgument() and are skipped silently when the interpreter is busy; method subscriptions lock()
+ * the interpreter and skip with a warning when they can't.
+ * @param weak The subscription
+ * @param push Pushes the event table
+ * @return true if the handler returned true (consumed)
+ */
+static auto invoke(const std::weak_ptr<Subscription>& weak, const LuaEventBinding::Pusher& push) -> bool {
 	const auto sub = weak.lock();
 	if (!sub || !subscriptionUsable(*sub)) {
 		return false;
 	}
 	if (sub->function) {
-		// The closure owns its interpreter; the event only exists for the duration of this call
 		return sub->function.invokeWithArgument(push).value_or(false);
 	}
 
 	auto guard = LuaState::get().lock(sub->state_index);
 	if (!guard) {
-		// This thread owns another interpreter and cannot wait for this one, and the event only exists during this call
 		TOAST_WARN("Lua", "Event '{}': its interpreter is busy; the call to '{}' was skipped", sub->event_name, sub->method);
 		return false;
 	}
@@ -387,7 +384,16 @@ auto invoke(const std::weak_ptr<Subscription>& weak, const LuaEventBinding::Push
 	return consumed;
 }
 
-void eraseSubscriptions(void* runtime, std::string_view event_name, const std::string* method) {
+/**
+ * @brief Removes a runtime's subscriptions to one event, optionally only those calling one method
+ *
+ * Collects under the lock, then unsubscribes from the node listeners after releasing it, so a listener callback that
+ * subscribes again can't deadlock.
+ * @param runtime    ScriptRuntime key
+ * @param event_name Event
+ * @param method     Method filter, or nullptr for all
+ */
+static void eraseSubscriptions(void* runtime, std::string_view event_name, const std::string* method) {
 	std::vector<std::shared_ptr<Subscription>> removed;
 	{
 		std::scoped_lock lock(g_subscription_mutex);
@@ -420,8 +426,19 @@ void eraseSubscriptions(void* runtime, std::string_view event_name, const std::s
 }
 }
 
+using namespace _detail;
+
 void LuaEventRegistry::registerBinding(std::shared_ptr<LuaEventBinding> binding) {
 	std::scoped_lock lock(g_registry_mutex);
+	static bool hooked = false;
+	if (!hooked) {
+		hooked = true;
+		toast::modules::onUnload("lua events", 22, [](toast::ModuleId id) {
+			std::scoped_lock l(g_registry_mutex);
+			std::erase_if(g_bindings, [&](const auto& pair) { return pair.second->module == id; });
+		});
+	}
+	binding->module = toast::currentModule();
 	g_bindings.insert_or_assign(binding->name, std::move(binding));
 }
 
@@ -476,7 +493,6 @@ void ListenerProxy::subscribe(const LuaEventDescriptor& descriptor, const luabri
 	if (callback.isString()) {
 		sub->method = callback.tostring();
 	} else {
-		// A closure lives on the interpreter of the script that wrote it, which is not necessarily the node's
 		sub->function = LuaCallback::capture(callback, "event callback");
 		if (!sub->function) {
 			luaL_error(state, "listener.subscribe: the callback does not belong to a script interpreter");
@@ -515,7 +531,6 @@ void clearLuaEventSubscriptions(void* runtime) noexcept {
 		removed = std::move(found->second);
 		g_subscriptions.erase(found);
 	}
-	// Dropping the last reference releases the Lua function through the interpreter, whichever thread that is
 	for (auto& sub : removed) {
 		sub->live.store(false);
 		if (sub->node.exists()) {

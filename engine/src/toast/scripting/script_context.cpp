@@ -1,12 +1,20 @@
+/**
+ * @file script_context.cpp
+ * @ingroup api_scripting
+ */
+
 #include "script_context.hpp"
 
 #include <toast/world/node.hpp>
 
 namespace scripting {
 
-namespace {
-thread_local ScriptContext t_current_script;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+namespace _detail {
+/// The context of the innermost script call on this thread
+static thread_local ScriptContext t_current_script;    // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 }
+
+using namespace _detail;
 
 auto currentScriptNode() -> toast::Box<toast::Node> {
 	return t_current_script.node;

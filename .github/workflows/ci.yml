@@ -1,0 +1,130 @@
+name: ci
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  # build formats in place so ci only checks
+  TOAST_NO_FORMAT: "1"
+  TRACY_NO_INVARIANT_CHECK: "1"
+
+jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Pick the build matrix for the target branch
+        id: matrix
+        shell: bash
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          dev='{"name":"windows msvc debug","os":"windows","toolchain":"","mode":"debug"}'
+          dev+=',{"name":"linux gcc debug","os":"linux","toolchain":"gcc","mode":"debug"}'
+          if [[ "${BASE_REF}" == "main" ]]; then
+            main=',{"name":"windows msvc release","os":"windows","toolchain":"","mode":"release"}'
+            for mode in debug release; do
+              main+=",{\"name\":\"windows clang ${mode}\",\"os\":\"windows\",\"toolchain\":\"clang-cl\",\"mode\":\"${mode}\"}"
+              main+=",{\"name\":\"windows gcc ${mode}\",\"os\":\"windows\",\"toolchain\":\"mingw\",\"mode\":\"${mode}\"}"
+              main+=",{\"name\":\"linux clang ${mode}\",\"os\":\"linux\",\"toolchain\":\"clang\",\"mode\":\"${mode}\"}"
+            done
+            main+=',{"name":"linux gcc release","os":"linux","toolchain":"gcc","mode":"release"}'
+            dev+="${main}"
+          fi
+          echo "matrix={\"include\":[${dev}]}" >> "${GITHUB_OUTPUT}"
+
+  format:
+    name: clang-format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.head_ref }}
+          fetch-depth: 1
+
+      # install-llvm-action has no LLVM 23, the PyPI builds do
+      - name: Install clang-format
+        run: pipx install clang-format==23.1.8
+
+      - name: Check formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          find engine tools -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.inl' \) \
+            -not -path '*/external/*' -not -path '*/generated/*' -not -path '*/build/*' -print0 \
+            | xargs -0 clang-format --dry-run -Werror --style=file:.clang-format
+
+  clang-tidy:
+    name: clang-tidy
+    runs-on: [self-hosted, windows]
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.head_ref }}
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup-toast
+        with:
+          clang-tidy: "true"
+
+      # tidy config has msvc flags so run on the msvc build
+      - name: Build
+        run: |
+          xmake f -y -m debug
+          xmake build -a
+
+      - name: clang-tidy
+        # only our own sources, the generated protobuf and reflection code is not ours to fix
+        shell: bash
+        run: xmake check clang.tidy -f 'engine/src/**.cpp;tools/**.cpp'
+
+  build-test:
+    name: ${{ matrix.name }}
+    needs: plan
+    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.head_ref }}
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup-toast
+        with:
+          cache-key: ${{ matrix.toolchain }}-${{ matrix.mode }}
+
+      - name: Configure
+        # -v on Linux makes xmake install packages one at a time. In parallel, two copies of one
+        # package (libx11 and libx11#1) share an install folder and delete each other's files
+        run: ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh --retry' || '' }} xmake f -y ${{ runner.os == 'Linux' && '-v' || '' }} -m ${{ matrix.mode }} ${{ matrix.toolchain != '' && format('--toolchain={0}', matrix.toolchain) || '' }}
+
+      - name: Build
+        run: ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake build -a
+
+      - name: Test
+        run: xmake test

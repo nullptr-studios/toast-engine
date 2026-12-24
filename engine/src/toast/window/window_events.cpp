@@ -1,3 +1,8 @@
+/**
+ * @file window_events.cpp
+ * @ingroup api_window
+ */
+
 #include "window_events.hpp"
 
 #include "window_events.pb.h"
@@ -5,6 +10,9 @@
 #include <toast/events/proto_event.hpp>
 
 namespace event {
+
+/// @cond PROTO_TRAITS
+// One ProtoTraits specialization per window event: plain field copies, documented once in proto_event.hpp.
 
 template<>
 struct ProtoTraits<ExitApplication> {
@@ -42,7 +50,7 @@ struct ProtoTraits<WindowDrop> {
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		auto* files = p.mutable_paths();
-		files->Reserve(e.files.size());
+		files->Reserve(static_cast<int>(e.files.size()));
 		files->Assign(e.files.begin(), e.files.end());
 		return p;
 	}
@@ -191,5 +199,23 @@ struct ProtoTraits<WindowMouseLock> {
 };
 
 TOAST_PROTO_EVENT(WindowMouseLock);
+
+// the editor sends this when its viewport gains or loses focus, so input extensions can release held keys
+template<>
+struct ProtoTraits<WindowFocus> {
+	using Proto = proto::events::WindowFocus;
+	using Event = WindowFocus;
+
+	static auto toProto(const Event& e) -> Proto {
+		Proto p;
+		p.set_focused(e.focused);
+		return p;
+	}
+
+	static auto fromProto(const Proto& p) -> Event { return Event {p.focused()}; }
+};
+
+TOAST_PROTO_EVENT(WindowFocus);
+/// @endcond
 
 }

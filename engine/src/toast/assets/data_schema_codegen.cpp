@@ -1,3 +1,8 @@
+/**
+ * @file data_schema_codegen.cpp
+ * @ingroup api_assets
+ */
+
 #include "data_schema_codegen.hpp"
 
 #include "asset_manager.hpp"
@@ -9,10 +14,15 @@
 
 namespace assets {
 
-namespace {
+namespace _detail {
 
+/**
+ * @brief Converts `snake_case`, `kebab-case`, spaced or dotted text to PascalCase
+ * @param raw  Input; separators are `_`, `-`, space and `.`
+ * @return The converted name, only the first letter of each word changes case
+ */
 // bro i feel like ive coded this function in 10 different places now -x
-auto pascalCase(std::string_view raw) -> std::string {
+static auto pascalCase(std::string_view raw) -> std::string {
 	std::string result;
 	bool cap_next = true;
 	for (char c : raw) {
@@ -30,7 +40,12 @@ auto pascalCase(std::string_view raw) -> std::string {
 	return result;
 }
 
-auto rootNameFromPath(std::string_view path) -> std::string {
+/**
+ * @brief Derives a schema's Lua name from its virtual path
+ * @param path  E.g. `assets://data/enemy_stats.schema.json`
+ * @return `EnemyStats`, or `Unnamed` if nothing is left
+ */
+static auto rootNameFromPath(std::string_view path) -> std::string {
 	auto slash = path.find_last_of("/\\");
 	std::string_view filename = slash == std::string_view::npos ? path : path.substr(slash + 1);
 	constexpr std::string_view suffix = ".schema.json";
@@ -43,22 +58,41 @@ auto rootNameFromPath(std::string_view path) -> std::string {
 	return name.empty() ? "Unnamed" : name;
 }
 
+/**
+ * @brief Writes the LuaLS classes for one schema
+ *
+ * Nested object fields are emitted as their own classes before the class that uses them, named
+ * `<root>.<Field>` (or `<root>.<Definition>` for struct refs, emitted once per schema).
+ */
 class Emitter {
 public:
+	/// @param root_name  Class name of the schema itself, e.g. `Schemas.EnemyStats`
 	explicit Emitter(std::string root_name) : m_root_name(std::move(root_name)) { }
 
+	/// @brief Emits the root class, deriving from `Asset`, and every nested class it needs
+	/// @param fields  The schema's top-level fields
 	void emitRoot(const std::vector<SchemaField>& fields) { emitClass(m_root_name, fields, "Asset"); }
 
+	/// @brief Returns everything emitted so far
+	/// @return LuaLS annotation text
 	[[nodiscard]]
 	auto text() const -> std::string {
 		return m_out.str();
 	}
 
 private:
-	std::string m_root_name;
-	std::ostringstream m_out;
-	std::unordered_set<std::string> m_emitted_classes;
+	std::string m_root_name;                              ///< Prefix for nested class names
+	std::ostringstream m_out;                             ///< Output text
+	std::unordered_set<std::string> m_emitted_classes;    ///< Nested classes already written
 
+	                                                      /**
+																												 * @brief Returns the LuaLS type of a field, emitting nested classes as a side effect
+																												 *
+																												 * Type switches become a union of every case's type; enums become a union of string literals.
+																												 *
+																												 * @param field  The field
+																												 * @return E.g. `number`, `"easy"|"hard"`, `Schemas.Enemy.Drop[]`
+																												 */
 	auto luaTypeOf(const SchemaField& field) -> std::string {
 		std::string base;
 
@@ -74,7 +108,7 @@ private:
 				}
 			}
 			base = parts.empty() ? "any" : parts.front();
-			for (size_t i = 1; i < parts.size(); ++i) {
+			for (usize i = 1; i < parts.size(); ++i) {
 				base += "|" + parts[i];
 			}
 		} else {
@@ -97,9 +131,12 @@ private:
 		return field.is_array ? base + "[]" : base;
 	}
 
+	/// @brief Joins enum options into a LuaLS string-literal union
+	/// @param options  Enum values
+	/// @return E.g. `"easy"|"hard"`
 	static auto enumUnion(const std::vector<std::string>& options) -> std::string {
 		std::string result;
-		for (size_t i = 0; i < options.size(); ++i) {
+		for (usize i = 0; i < options.size(); ++i) {
 			if (i > 0) {
 				result += '|';
 			}
@@ -108,6 +145,9 @@ private:
 		return result;
 	}
 
+	/// @brief Emits the class for an object field once and returns its name
+	/// @param field  An object field
+	/// @return The nested class name
 	auto emitStruct(const SchemaField& field) -> std::string {
 		const std::string local_name = pascalCase(field.struct_type.empty() ? field.name : field.struct_type);
 		const std::string class_name = m_root_name + '.' + local_name;
@@ -117,8 +157,15 @@ private:
 		return class_name;
 	}
 
+	/**
+	 * @brief Writes one LuaLS class block with a field annotation per field
+	 * @param class_name  Class to declare
+	 * @param fields      Its fields
+	 * @param base        Base class, or empty
+	 */
 	void emitClass(const std::string& class_name, const std::vector<SchemaField>& fields, std::string_view base) {
-		// Resolve field types first
+		// Resolve every field type first: luaTypeOf() emits nested classes into m_out, and they must
+		// land before this class's header rather than in the middle of its field list.
 		std::vector<std::pair<const SchemaField*, std::string>> resolved;
 		resolved.reserve(fields.size());
 		for (const auto& f : fields) {
@@ -143,6 +190,8 @@ private:
 
 }
 
+using namespace _detail;
+
 auto namedSchemaEntries() -> std::vector<NamedSchemaEntry> {
 	std::vector<NamedSchemaEntry> entries;
 	if (!AssetManager::isInitialized()) {
@@ -158,6 +207,8 @@ auto namedSchemaEntries() -> std::vector<NamedSchemaEntry> {
 		entries.push_back({uid, rootNameFromPath(AssetManager::getURI(uid)), std::move(handle)});
 	}
 
+	// Two schemas with the same file name in different folders would collide in the Schemas table,
+	// so every name that appears more than once gets its UID appended. Unique names stay clean.
 	std::unordered_map<std::string, int> name_counts;
 	for (const auto& e : entries) {
 		++name_counts[e.name];

@@ -1,10 +1,20 @@
+/**
+ * @file profiler_sections.cpp
+ * @ingroup api_diagnostics
+ */
+
 #include "profiler_sections.hpp"
 
 namespace toast {
 
-namespace {
+namespace _detail {
+/**
+ * @brief Section name for a mode
+ * @param mode  The mode
+ * @return `"Editor"`, `"Play"`, `"Simulate"`, or `""` for none
+ */
 [[maybe_unused]]
-auto label(ProfilerSections::Mode mode) -> const char* {
+static auto label(ProfilerSections::Mode mode) -> const char* {
 	switch (mode) {
 		case ProfilerSections::Mode::editor: return "Editor";
 		case ProfilerSections::Mode::play: return "Play";
@@ -14,10 +24,17 @@ auto label(ProfilerSections::Mode mode) -> const char* {
 	return "";
 }
 
-auto hasWorld(ProfilerSections::Mode mode) -> bool {
+/**
+ * @brief Whether a mode gets a nested world section
+ * @param mode  The mode
+ * @return True for play and simulate
+ */
+static auto hasWorld(ProfilerSections::Mode mode) -> bool {
 	return mode == ProfilerSections::Mode::play || mode == ProfilerSections::Mode::simulate;
 }
 }
+
+using namespace _detail;
 
 ProfilerSections::~ProfilerSections() {
 	leaveAll();
@@ -35,12 +52,18 @@ void ProfilerSections::update(Mode mode, std::string_view world) {
 		world = {};
 	}
 
+	// Section ids belong to a Tracy connection
+	// When nobody's connected the old ids are meaningless, so we forget them and reopen
+	// both sections on the next frame a profiler is attached
 	const bool connected = TracyIsConnected;
 	if (!connected) {
 		m_world_id = 0;
 		m_mode_id = 0;
 	}
 
+	// Sections nest
+	// A mode change closes both, while a world change only closes the inner one
+	// Then reopen whatever is missing
 	if (mode != m_mode) {
 		leaveAll();
 	} else if (world != m_world) {

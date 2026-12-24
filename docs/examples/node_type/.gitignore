@@ -1,0 +1,4 @@
+build/
+.xmake/
+include/
+compile_commands.json

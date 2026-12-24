@@ -1,3 +1,0 @@
-[submodule "tools/kenzo"]
-	path = tools/kenzo
-	url = git@github.com:ynks/kenzo.git

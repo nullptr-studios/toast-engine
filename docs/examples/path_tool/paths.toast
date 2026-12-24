@@ -1,0 +1,11 @@
+name = "Paths"
+author = "Toast Engine docs"
+id = "com.toast.docs.paths"
+namespace = "paths"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Orange"
+icon = "route"
+description = "A Path node and a viewport tool that moves its points"

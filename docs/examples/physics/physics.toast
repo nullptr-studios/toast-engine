@@ -1,0 +1,14 @@
+name = "Mini Physics"
+author = "Toast Engine docs"
+id = "com.toast.docs.physics"
+namespace = "minphys"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Red"
+icon = "atom"
+description = "Tutorial 12: falling boxes with a fixed step, a sweep-and-prune broadphase and the wave executor"
+
+[Config]
+order = 0

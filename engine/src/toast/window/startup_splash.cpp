@@ -1,22 +1,26 @@
+/**
+ * @file startup_splash.cpp
+ * @ingroup api_window
+ */
+
 #include "startup_splash.hpp"
 
 namespace toast {
 
-namespace {
+namespace _detail {
 
-constexpr int k_width = 640;
-constexpr int k_height = 220;
-/// SDL_RenderDebugText glyphs are 8 pixels
-constexpr float k_scale = 2.0f;
-constexpr size_t k_listed_items = 3;
-/// Work shorter than this never opens the window
-constexpr uint64_t k_open_delay_ms = 250;
-/// One more dot each step, up to three, then back to none
-constexpr uint64_t k_dot_step_ms = 350;
-/// One sweep of the indeterminate bar
-constexpr uint64_t k_sweep_ms = 1400;
+/// @todo This should prob be as settings
+constexpr int k_width = 640;                 ///< Window width
+constexpr int k_height = 220;                ///< Window height
+constexpr float k_scale = 2.0f;              ///< Render scale, so the 8px debug font is readable
+constexpr size_t k_listed_items = 3;         ///< Active items listed before "+N more"
+constexpr uint64_t k_open_delay_ms = 250;    ///< Work must be active this long before the window opens
+constexpr uint64_t k_dot_step_ms = 350;      ///< Time per step of the title's dot animation
+constexpr uint64_t k_sweep_ms = 1400;        ///< Period of the indeterminate bar's sweep
 
 }
+
+using namespace _detail;
 
 StartupSplash::~StartupSplash() {
 	if (m_renderer != nullptr) {
@@ -31,6 +35,11 @@ StartupSplash::~StartupSplash() {
 }
 
 void StartupSplash::update(std::string_view title, size_t finished, size_t total, std::span<const std::string> active) {
+	// Lazy open
+	// The delay timer starts at the first update with active work and resets whenever the work list
+	// goes empty, so short bursts never open a window
+	// We take our own reference on SDL video (the game window may not exist yet) and release it in the destructor
+	// If the renderer fails we keep the window and just skip drawing
 	if (m_window == nullptr) {
 		if (active.empty()) {
 			m_first_active = 0;
@@ -78,10 +87,15 @@ void StartupSplash::draw(std::string_view title, size_t finished, size_t total, 
 	SDL_SetRenderDrawColor(m_renderer, 22, 22, 26, 255);
 	SDL_RenderClear(m_renderer);
 
-	constexpr float margin = 16.0f;
-	constexpr float logical_width = static_cast<float>(k_width) / k_scale;
+	// Layout is in logical units (half the pixel size because of k_scale)
+	// - heading at y17
+	// - bar at y48
+	// - count at y64
+	// - item list from y80 down
+	// The heading pads the dots with spaces so its width doesn't jitter
+	constexpr f32 margin = 16.0f;
+	constexpr f32 logical_width = static_cast<f32>(k_width) / k_scale;
 
-	// Padded to three so the title does not shift as the dots cycle
 	const size_t dots = (now / k_dot_step_ms) % 4;
 	const std::string heading = std::format("{}{}{}", title, std::string(dots, '.'), std::string(3 - dots, ' '));
 	SDL_SetRenderDrawColor(m_renderer, 160, 160, 170, 255);
@@ -96,7 +110,8 @@ void StartupSplash::draw(std::string_view title, size_t finished, size_t total, 
 		const SDL_FRect fill {track.x, track.y, track.w * fraction, track.h};
 		SDL_RenderFillRect(m_renderer, &fill);
 	} else {
-		// The count is unknown ahead, a block sweeping the track shows it is still going
+		// Unknown total
+		// a quarter-width block slides from fully off the left to fully off the right, clipped to the track
 		const float block = track.w * 0.25f;
 		const float phase = static_cast<float>(now % k_sweep_ms) / static_cast<float>(k_sweep_ms);
 		const float left = track.x - block + ((track.w + block) * phase);

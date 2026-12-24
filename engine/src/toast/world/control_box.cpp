@@ -1,3 +1,8 @@
+/**
+ * @file control_box.cpp
+ * @ingroup api_world
+ */
+
 #include "control_box.hpp"
 
 #include "node.hpp"

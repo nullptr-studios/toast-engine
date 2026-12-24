@@ -2,9 +2,12 @@
  * @file thread_pool.hpp
  * @author Xein
  * @date 6 Nov 2025
- * @brief Thread pool implementation for parallel task execution
+ * @brief The engine's worker pool, with a normal queue and a low-priority queue
+ * @ingroup api_time
  */
+
 #pragma once
+
 #include <atomic>
 #include <cassert>
 #include <condition_variable>
@@ -15,6 +18,7 @@
 #include <thread>
 #include <toast/export.hpp>
 #include <toast/lock_profiling.hpp>
+#include <toast/types.hpp>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -22,145 +26,191 @@
 namespace toast {
 
 /**
- * @class ThreadPool
- * @brief A simple thread pool for executing jobs asynchronously
+ * @brief A fixed set of worker threads that run jobs pushed from anywhere
  *
- * The ThreadPool manages a fixed number of worker threads that process
- * jobs from a queue. Jobs are executed in FIFO order, though completion
- * order is not guaranteed due to parallel execution.
+ * The engine creates one at startup with one worker per hardware thread
+ * (`std::thread::hardware_concurrency()`, at least 1) and every API here is
+ * static, so you never hold a pointer to it.
  *
- * @par Usage Example:
+ * There are two FIFO queues. Normal jobs (push()) always go first. Low-priority
+ * jobs (lpPush()) only run when the normal queue is empty, and at most half
+ * the workers (at least one) run low-priority jobs at the same time, so a
+ * flood of background work (asset imports, baking) can't starve frame work.
+ *
+ * If you push before the pool exists or after it's gone, the job runs inline
+ * on your thread. Jobs aren't tagged with a module, so an extension must not leave
+ * jobs queued when it unloads; the engine waits for both queues to drain in
+ * Engine::shutdown(), but not on a single extension's hot reload.
+ *
+ * Every job runs inside a Tracy zone named `ThreadPool::job()`, and the
+ * number of busy workers is plotted as `ThreadPool::active threads`.
+ *
  * @code
- * ThreadPool pool = ThreadPool::create(); // Create pool with THREAD_COUNT workers
- *
- * pool.queueJob([]() {
- *     // Do some heavy work...
- * });
- *
- * pool.waitIdle(); // Block until all jobs are done
- * pool.destroy();
+ * auto future = toast::ThreadPool::push([path] { return loadHeightmap(path); });
+ * // ... later, on the main thread
+ * Heightmap map = future.get();
  * @endcode
  *
- * @note The pool should be destroyed before the program exits to ensure
- *       all worker threads are properly joined.
- *
- * @see World (uses ThreadPool for async scene loading)
+ * @threadsafe
+ * @see @ref manual_time
  */
 class TOAST_API ThreadPool {
 public:
 	/**
-	 * @brief Initializes the pool and returns a pointer with ownership
-	 *
-	 * Remember to terminate the pool properly before it gets discarded:
-	 * @code
-	 * pool.waitIdle();
-	 * pool.destroy();
-	 * @endcode
+	 * @brief Creates the pool and its workers; the engine calls this once; asserts on a second call
+	 * @return The owning pointer, destroying it waits for all jobs, then joins the workers
 	 */
 	static auto create() noexcept -> std::unique_ptr<ThreadPool>;
 
 	/**
-	 * @brief Queues a job for execution by a worker thread
+	 * @brief Queues @p job on the normal queue and returns its future
 	 *
-	 * The job will be executed as soon as a worker thread becomes available.
-	 * Jobs are processed in FIFO order. The thread pool uses move_only funcions.
+	 * An exception thrown by the job lands in the future, not on the worker
 	 *
-	 * @param job The function to execute (moved into the queue)
-	 *
-	 * @par Example:
-	 * @code
-	 * pool.queueJob([data = std::move(myData)]() {
-	 *     processData(data);
-	 * });
-	 * @endcode
+	 * @tparam T   Callable with no arguments
+	 * @param job  The work
+	 * @return A future for the job's result
+	 * @threadsafe
 	 */
 	template<typename T>
 	static auto push(T&& job) -> std::future<std::invoke_result_t<T>>;
 
-	/// Queues a job with no std::future the caller synchronizes completion itself same queue and workers as push()
+	/**
+	 * @brief Queues @p job on the normal queue with no future
+	 *
+	 * Cheaper than push() since there's no packaged_task. An exception thrown
+	 * by the job escapes on the worker and terminates the process, so catch
+	 * inside.
+	 *
+	 * @param job  The work
+	 * @threadsafe
+	 */
 	static void pushRaw(std::move_only_function<void()>&& job);
 
+	/**
+	 * @brief Queues @p job on the low-priority queue and returns its future
+	 * @tparam T   Callable with no arguments
+	 * @param job  The work
+	 * @return A future for the job's result
+	 * @threadsafe
+	 */
 	template<typename T>
 	static auto lpPush(T&& job) -> std::future<std::invoke_result_t<T>>;
 
+	/**
+	 * @brief Queues @p job on the low-priority queue with no future
+	 * @param job  The work
+	 * @threadsafe
+	 */
 	static void lpPushRaw(std::move_only_function<void()>&& job);
 
 	/**
-	 * @brief Destroys the thread pool and waits for all workers to finish.
+	 * @brief Stops the workers once both queues are empty and joins them
 	 *
-	 * Signals all worker threads to stop and joins them. Any jobs still
-	 * in the queue will NOT be executed.
-	 *
-	 * @warning This method blocks until all worker threads have terminated.
+	 * Queued jobs still run first. Called by the destructor.
 	 */
 	void destroy();
 
 	/**
-	 * @brief Checks if the pool has pending or in-flight jobs.
-	 *
-	 * Returns true if there are jobs in the queue OR if any worker
-	 * is currently executing a job.
-	 *
-	 * @return true if any work is pending or in progress.
+	 * @brief Returns whether any job is queued or running
+	 * @return True while busy
+	 * @deprecated Polling this races with new pushes; use waitIdle()
 	 */
 	[[nodiscard]] [[deprecated("Use waitIdle() instead")]]
 	auto busy() -> bool;
 
 	/**
-	 * @brief Blocks the calling thread until all queued and active jobs complete.
+	 * @brief Blocks until both queues are empty and no job is running
 	 *
-	 * More efficient than spinning on busy(); uses a condition variable
-	 * to sleep until the pool drains completely.
+	 * Main-thread (or other non-worker) only.
+	 *
+	 * @warning Calling it from inside a job is a misuse and deadlocks: the calling worker counts as a
+	 *          running job, so the pool never becomes idle. It isn't guarded against; if a job needs to
+	 *          wait for other work, have it push a continuation instead.
 	 */
 	void waitIdle();
 
-	/// Blocks until no low-priority job is queued or running; no-op on a worker thread or without a pool
+	/**
+	 * @brief Blocks until the low-priority queue is empty and none of its jobs is running
+	 *
+	 * Returns at once when called from a worker or with no pool
+	 */
 	static void waitLowPriorityIdle();
 
-	static auto workerCount() -> size_t;
+	/**
+	 * @brief Returns the number of workers
+	 * @return Worker count, or 0 with no pool
+	 */
+	static auto workerCount() -> usize;
 
-	/** @returns how many workers are waiting for a job right now */
+	/**
+	 * @brief Returns how many workers are currently waiting for work
+	 *
+	 * A hint for deciding whether splitting work is worth it; it can be stale
+	 * by the time you act on it.
+	 *
+	 * @return Idle worker count
+	 */
 	[[nodiscard]]
-	static auto idleWorkers() noexcept -> size_t;
+	static auto idleWorkers() noexcept -> usize;
 
-	/** @returns true when the calling thread is one of the pool's workers */
+	/**
+	 * @brief Returns true when called from one of the pool's workers
+	 * @return Whether this thread is a worker
+	 */
 	[[nodiscard]]
 	static auto onWorkerThread() noexcept -> bool;
 
-	// No copy and move constructors
 	ThreadPool(ThreadPool&) = delete;
 	ThreadPool(ThreadPool&&) = delete;
 	auto operator=(const ThreadPool&) -> ThreadPool& = delete;
 	auto operator=(ThreadPool&&) -> ThreadPool& = delete;
 
+	/// Waits for every queued job, then stops and joins the workers
 	~ThreadPool() {
 		waitIdle();
 		destroy();
 	}
 
 private:
+	/// Spawns the workers
 	ThreadPool();
-	inline static ThreadPool* instance = nullptr;
+	inline static ThreadPool* instance = nullptr;    ///< The pool the static API uses
+	/**
+	 * @brief Returns the instance; asserts if there is none
+	 * @return The pool
+	 */
 	static auto get() noexcept -> ThreadPool&;
 
+	/// A worker's main loop: wait, take one job, run it, report back
 	void threadLoop();
+	/**
+	 * @brief Puts @p job on a queue and wakes one worker, or runs it inline with no pool
+	 * @param job           The work
+	 * @param low_priority  Which queue
+	 */
 	static void enqueue(std::move_only_function<void()>&& job, bool low_priority);
+	/**
+	 * @brief Returns whether a low-priority job may start now
+	 * @return True if one is queued and fewer than half the workers run low-priority jobs
+	 */
 	[[nodiscard]]
 	auto lowPriorityRunnable() const -> bool;
 
+	/// Pool state, everything except the atomics is guarded by `queue_mutex`
 	struct {
-		std::atomic<int> active_jobs = 0;                               ///< Number of jobs currently executing
-		int active_low_jobs = 0;                                        ///< Low priority jobs currently executing
-		std::queue<std::move_only_function<void()>> low_jobs;           ///< Pending low priority jobs
-		std::atomic<int> idle_workers = 0;                              ///< Number of workers waiting for a job
-		bool should_stop = false;                                       ///< Flag to signal workers to stop
+		std::atomic<int> active_jobs = 0;                               ///< Jobs running right now, both queues
+		int active_low_jobs = 0;                                        ///< Low-priority jobs running right now
+		std::queue<std::move_only_function<void()>> low_jobs;           ///< Low-priority queue
+		std::atomic<int> idle_workers = 0;                              ///< Workers blocked waiting for work
+		bool should_stop = false;                                       ///< Set by destroy()
 
-		TOAST_LOCKABLE(std::mutex, queue_mutex, "Thread pool jobs");    ///< Mutex protecting the job queue
-		ConditionVariable job_available;                                ///< Notified when a job is enqueued or stop is requested
-		ConditionVariable all_done;                                     ///< Notified when activeJobs hits 0 and queue is empty
-		std::vector<std::jthread> workers;                              ///< Worker threads (auto-join on destruction)
-		std::queue<std::move_only_function<void()>> jobs;               ///< Pending job queue
-	} m;
+		TOAST_LOCKABLE(std::mutex, queue_mutex, "Thread pool jobs");    ///< Guards the queues and counters
+		ConditionVariable job_available;                                ///< Signalled when a job is queued
+		ConditionVariable all_done;                                     ///< Signalled when the pool may have gone idle
+		std::vector<std::jthread> workers;                              ///< The worker threads
+		std::queue<std::move_only_function<void()>> jobs;               ///< Normal queue
+	} m;                                                              ///< The pool's state
 };
 
 template<typename T>

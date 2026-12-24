@@ -1,0 +1,14 @@
+name = "Node Census"
+author = "Toast Engine docs"
+id = "com.toast.docs.census"
+namespace = "census"
+version = [0, 1, 0]
+dependencies = []
+
+[Metadata]
+color = "Cyan"
+icon = "list-tree"
+description = "Tutorial 7: an editor tool window that asks the engine how many nodes of each type every tree holds"
+
+[Config]
+order = 0

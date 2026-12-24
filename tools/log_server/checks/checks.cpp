@@ -1,18 +1,20 @@
 /**
  * @file checks.cpp
- * @author Xein
- * @date 25 Oct 2026
- * @brief Checks for the upload path
+ * @ingroup api_tool_logserver
+ *
+ * Each `CHECK(name) { ... }` registers itself; main() runs them in file
+ * order and prints `ok` or `FAIL` per check. Upload checks talk to a
+ * FakeHttp server on 127.0.0.1 and point `KENZO_REMOTE_URL` at it, so
+ * nothing leaves the machine. Session checks redirect `APPDATA` (or
+ * `XDG_DATA_HOME`) to a temp folder.
  */
 
-#include "storage.hpp"
 #include "remote_config.hpp"
+#include "storage.hpp"
 #include "upload.hpp"
 
-#include <asio.hpp>
-#include <zlib.h>
-
 #include <array>
+#include <asio.hpp>
 #include <atomic>
 #include <chrono>
 #include <cstdio>
@@ -23,36 +25,57 @@
 #include <functional>
 #include <iterator>
 #include <mutex>
+#include <print>
 #include <stdexcept>
 #include <string>
 #include <thread>
 #include <vector>
+#include <zlib.h>
 
 namespace fs = std::filesystem;
 
-namespace {
+namespace _detail {
 
 struct Check {
 	const char* name;
 	std::function<void()> run;
 };
 
-std::vector<Check>& registry() {
+/**
+ * @brief Every check, in registration (file) order
+ * @return The function-local list, so static initialization order doesn't matter
+ */
+static auto registry() -> std::vector<Check>& {
 	static std::vector<Check> checks;
 	return checks;
 }
 
 struct Register {
+	/**
+	 * @brief Registers a check
+	 * @param name  Check name
+	 * @param run   Check body
+	 */
 	Register(const char* name, std::function<void()> run) { registry().push_back({name, std::move(run)}); }
 };
 
-void check(bool condition, const char* message) {
+/**
+ * @brief Fails the current check with @p message unless @p condition holds
+ * @param condition  What must be true
+ * @param message    Failure text
+ */
+static void check(bool condition, const char* message) {
 	if (!condition) {
 		throw std::runtime_error(message);
 	}
 }
 
-void setEnv(const char* name, const std::string& value) {
+/**
+ * @brief Sets an environment variable for this process, an empty value clears it on Windows
+ * @param name   Variable name
+ * @param value  New value
+ */
+static void setEnv(const char* name, const std::string& value) {
 #ifdef _WIN32
 	_putenv_s(name, value.c_str());
 #else
@@ -60,11 +83,12 @@ void setEnv(const char* name, const std::string& value) {
 #endif
 }
 
-/// fresh directory for the session csv
 struct TempConfigDir {
 	fs::path root;
+
 	TempConfigDir() {
-		root = fs::temp_directory_path() / ("log_server_checks_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+		root = fs::temp_directory_path() /
+		       ("log_server_checks_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
 		fs::create_directories(root);
 #ifdef _WIN32
 		setEnv("APPDATA", root.string());
@@ -72,18 +96,19 @@ struct TempConfigDir {
 		setEnv("XDG_DATA_HOME", root.string());
 #endif
 	}
+
 	~TempConfigDir() {
 		std::error_code ec;
 		fs::remove_all(root, ec);
 	}
 };
 
-#define CHECK(name) \
-	void name(); \
+#define CHECK(name)                            \
+	void name();                                 \
 	const Register register_##name(#name, name); \
 	void name()
 
-CHECK(finish_session_returns_summary_once) {
+CHECK(finishSessionReturnsSummaryOnce) {
 	TempConfigDir dir;
 	log_server::LogStorage storage;
 	const auto path = storage.beginSession();
@@ -103,12 +128,12 @@ CHECK(finish_session_returns_summary_once) {
 	check(!storage.finishSession().has_value(), "second finishSession returns nothing");
 }
 
-CHECK(finish_session_without_begin_returns_nothing) {
+CHECK(finishSessionWithoutBeginReturnsNothing) {
 	log_server::LogStorage storage;
 	check(!storage.finishSession().has_value(), "no session, no summary");
 }
 
-CHECK(finish_session_concurrent_yields_one_summary) {
+CHECK(finishSessionConcurrentYieldsOneSummary) {
 	TempConfigDir dir;
 	log_server::LogStorage storage;
 	check(storage.beginSession().has_value(), "beginSession opens a file");
@@ -116,6 +141,7 @@ CHECK(finish_session_concurrent_yields_one_summary) {
 
 	std::atomic<int> winners = 0;
 	std::vector<std::thread> threads;
+	threads.reserve(8);
 	for (int i = 0; i < 8; ++i) {
 		threads.emplace_back([&] {
 			if (storage.finishSession().has_value()) {
@@ -129,22 +155,51 @@ CHECK(finish_session_concurrent_yields_one_summary) {
 	check(winners == 1, "exactly one thread gets the summary");
 }
 
-/// one thread http server for the checks
+/**
+ * @brief Minimal blocking HTTP/1.1 server on a random 127.0.0.1 port, one connection at a time
+ *
+ * Understands just enough for curl: reads headers, answers
+ * `Expect: 100-continue`, reads a Content-Length or chunked body, calls
+ * the handler, records the request and closes the connection.
+ *
+ * @code
+ * FakeHttp server([](const FakeHttp::Request&) -> FakeHttp::Reply { return {200, "{}"}; });
+ * setEnv("KENZO_REMOTE_URL", server.url());
+ * @endcode
+ *
+ * @ingroup api_tool_logserver
+ */
 class FakeHttp {
 public:
 	struct Request {
+		/**
+		 * @var method
+		 * HTTP verb, e.g. `POST`.
+		 * @var target
+		 * Request path, e.g. `/kenzo/token`.
+		 * @var headers
+		 * Raw header block including the request line.
+		 */
 		std::string method, target, headers, body;
 	};
+
 	struct Reply {
 		int status = 200;
 		std::string body;
 	};
+
 	using Handler = std::function<Reply(const Request&)>;
 
+	/**
+	 * @brief Binds a random local port and starts serving on a background thread
+	 * @param handler  Reply logic
+	 */
 	explicit FakeHttp(Handler handler)
-	    : handler(std::move(handler)), acceptor(context, asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), 0)) {
+	    : handler(std::move(handler)),
+	      acceptor(context, asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), 0)) {
 		worker = std::thread([this] { serve(); });
 	}
+
 	~FakeHttp() {
 		stopping = true;
 		asio::error_code ec;
@@ -152,9 +207,30 @@ public:
 		worker.join();
 	}
 
-	[[nodiscard]] std::uint16_t port() const { return acceptor.local_endpoint().port(); }
-	[[nodiscard]] std::string url() const { return "http://127.0.0.1:" + std::to_string(port()); }
-	[[nodiscard]] std::vector<Request> requests() {
+	/**
+	 * @brief The port the OS picked
+	 * @return Local port
+	 */
+	[[nodiscard]]
+	auto port() const -> u16 {
+		return acceptor.local_endpoint().port();
+	}
+
+	/**
+	 * @brief Base URL to put in `KENZO_REMOTE_URL`
+	 * @return `http://127.0.0.1:<port>`
+	 */
+	[[nodiscard]]
+	auto url() const -> std::string {
+		return "http://127.0.0.1:" + std::to_string(port());
+	}
+
+	/**
+	 * @brief Copies the requests handled so far
+	 * @return Requests in arrival order
+	 */
+	[[nodiscard]]
+	auto requests() -> std::vector<Request> {
 		std::scoped_lock lock(mutex);
 		return seen;
 	}
@@ -172,7 +248,14 @@ private:
 		}
 	}
 
+	/**
+	 * @brief Handles one request on an accepted connection
+	 * @param socket  The connection; shut down when done
+	 */
 	void handle(asio::ip::tcp::socket& socket) {
+		// Read up to the end of the headers (read_until may read past it; the
+		// extra bytes are the start of the body), then split out the request
+		// line.
 		asio::error_code ec;
 		asio::streambuf buffer;
 		asio::read_until(socket, buffer, "\r\n\r\n", ec);
@@ -180,43 +263,48 @@ private:
 			return;
 		}
 		std::string all(asio::buffers_begin(buffer.data()), asio::buffers_end(buffer.data()));
-		const std::size_t head_end = all.find("\r\n\r\n") + 4;
+		const usize head_end = all.find("\r\n\r\n") + 4;
 		Request request;
 		request.headers = all.substr(0, head_end);
-		const std::size_t line_end = request.headers.find("\r\n");
+		const usize line_end = request.headers.find("\r\n");
 		const std::string line = request.headers.substr(0, line_end);
 		request.method = line.substr(0, line.find(' '));
 		request.target = line.substr(line.find(' ') + 1, line.rfind(' ') - line.find(' ') - 1);
 		request.body = all.substr(head_end);
 
+		// Header names are case-insensitive, so look them up in a lowercase
+		// copy. Answer 100-continue if asked, then read the rest of the body
+		// by Content-Length, or until the terminating chunk when chunked.
 		std::string lower = request.headers;
 		for (char& c : lower) {
 			c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
 		}
-		if (lower.find("expect: 100-continue") != std::string::npos) {
+		if (lower.contains("expect: 100-continue")) {
 			asio::write(socket, asio::buffer(std::string("HTTP/1.1 100 Continue\r\n\r\n")), ec);
 		}
-		const bool chunked = lower.find("transfer-encoding: chunked") != std::string::npos;
-		std::size_t length = 0;
+		const bool chunked = lower.contains("transfer-encoding: chunked");
+		usize length = 0;
 		if (const auto at = lower.find("content-length:"); at != std::string::npos) {
-			length = static_cast<std::size_t>(std::stoull(lower.substr(at + 15)));
+			length = static_cast<usize>(std::stoull(lower.substr(at + 15)));
 		}
 		std::array<char, 65536> chunk {};
 		const auto complete = [&] { return chunked ? request.body.ends_with("0\r\n\r\n") : request.body.size() >= length; };
 		while (!complete()) {
-			const std::size_t got = socket.read_some(asio::buffer(chunk), ec);
+			const usize got = socket.read_some(asio::buffer(chunk), ec);
 			if (ec) {
 				break;
 			}
 			request.body.append(chunk.data(), got);
 		}
+		// Ask the handler, record the request, reply and close.
 		const Reply reply = handler(request);
 		{
 			std::scoped_lock lock(mutex);
 			seen.push_back(request);
 		}
-		const std::string out = "HTTP/1.1 " + std::to_string(reply.status) + " X\r\nContent-Type: application/json\r\nContent-Length: " +
-		                        std::to_string(reply.body.size()) + "\r\nConnection: close\r\n\r\n" + reply.body;
+		const std::string out = "HTTP/1.1 " + std::to_string(reply.status) +
+		                        " X\r\nContent-Type: application/json\r\nContent-Length: " + std::to_string(reply.body.size()) +
+		                        "\r\nConnection: close\r\n\r\n" + reply.body;
 		asio::write(socket, asio::buffer(out), ec);
 		socket.shutdown(asio::ip::tcp::socket::shutdown_both, ec);
 	}
@@ -230,12 +318,22 @@ private:
 	std::vector<Request> seen;
 };
 
-std::string readAll(const fs::path& path) {
+/**
+ * @brief Reads a whole file as bytes
+ * @param path  File to read
+ * @return Its contents; empty if it can't be opened
+ */
+static auto readAll(const fs::path& path) -> std::string {
 	std::ifstream in(path, std::ios::binary);
-	return std::string(std::istreambuf_iterator<char>(in), {});
+	return {std::istreambuf_iterator<char>(in), {}};
 }
 
-std::string gunzip(const std::string& data) {
+/**
+ * @brief Decompresses gzip data, failing the check if the stream is broken
+ * @param data  gzip bytes
+ * @return The original bytes
+ */
+static auto gunzip(const std::string& data) -> std::string {
 	z_stream stream {};
 	check(inflateInit2(&stream, 15 + 16) == Z_OK, "inflateInit2");
 	stream.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(data.data()));
@@ -254,13 +352,24 @@ std::string gunzip(const std::string& data) {
 	return out;
 }
 
-fs::path tempFile(const char* name, const std::string& content) {
+/**
+ * @brief Writes a temp file named `log_server_checks_<name>`
+ * @param name     File name suffix
+ * @param content  Bytes to write
+ * @return Its path; the caller deletes it
+ */
+static auto tempFile(const char* name, const std::string& content) -> fs::path {
 	const fs::path path = fs::temp_directory_path() / (std::string("log_server_checks_") + name);
 	std::ofstream(path, std::ios::binary) << content;
 	return path;
 }
 
-log_server::UploadJob sampleJob(const fs::path& csv) {
+/**
+ * @brief An upload job for a CSV with fixed metadata and a non-ASCII user name
+ * @param csv  Existing file
+ * @return The job
+ */
+static auto sampleJob(const fs::path& csv) -> log_server::UploadJob {
 	log_server::UploadJob job;
 	job.csv = csv;
 	job.host = "devbox";
@@ -271,7 +380,7 @@ log_server::UploadJob sampleJob(const fs::path& csv) {
 	return job;
 }
 
-CHECK(gzip_round_trips_big_and_empty_files) {
+CHECK(gzipRoundTripsBigAndEmptyFiles) {
 	std::string big;
 	for (int i = 0; i < 200000; ++i) {
 		big += "1792684753419544000,INFO,engine.cpp," + std::to_string(i) + ",Engine,line\n";
@@ -290,12 +399,16 @@ CHECK(gzip_round_trips_big_and_empty_files) {
 	fs::remove(empty, ec);
 }
 
-CHECK(format_utc_has_millisecond_precision) {
+CHECK(formatUtcHasMillisecondPrecision) {
 	using namespace std::chrono;
-	check(log_server::formatUtc(system_clock::time_point(duration_cast<system_clock::duration>(milliseconds(1500)))) == "1970-01-01 00:00:01.500Z", "epoch plus 1.5 s");
+	check(
+	    log_server::formatUtc(system_clock::time_point(duration_cast<system_clock::duration>(milliseconds(1500)))) ==
+	        "1970-01-01 00:00:01.500Z",
+	    "epoch plus 1.5 s"
+	);
 }
 
-CHECK(upload_posts_token_fields_and_gzip) {
+CHECK(uploadPostsTokenFieldsAndGzip) {
 	const fs::path csv = tempFile("up.csv", "a,b,c\n1,2,3\n");
 	FakeHttp server([](const FakeHttp::Request& request) -> FakeHttp::Reply {
 		if (request.method == "GET" && request.target == "/kenzo/token") {
@@ -311,20 +424,26 @@ CHECK(upload_posts_token_fields_and_gzip) {
 	check(seen[0].target == "/kenzo/token", "token route");
 	const auto& post = seen[1];
 	check(post.method == "POST" && post.target == "/api/collections/logs/records", "records route");
-	check(post.headers.find("Authorization: Bearer T") != std::string::npos, "bearer header");
-	for (const char* field : {"name=\"host\"", "name=\"user\"", "name=\"started\"", "name=\"duration_s\"", "name=\"size\"", "name=\"file\"; filename=\""}) {
-		check(post.body.find(field) != std::string::npos, field);
+	check(post.headers.contains("Authorization: Bearer T"), "bearer header");
+	for (const char* field :
+	     {"name=\"host\"",
+	      "name=\"user\"",
+	      "name=\"started\"",
+	      "name=\"duration_s\"",
+	      "name=\"size\"",
+	      R"(name="file"; filename=")"}) {
+		check(post.body.contains(field), field);
 	}
-	check(post.body.find(".csv.gz\"") != std::string::npos, "file is named .csv.gz");
-	check(post.body.find("zo\xC3\xAB") != std::string::npos, "non-ASCII user survives");
-	check(post.body.find("\x1f\x8b") != std::string::npos, "gzip magic in body");
+	check(post.body.contains(".csv.gz\""), "file is named .csv.gz");
+	check(post.body.contains("zo\xC3\xAB"), "non-ASCII user survives");
+	check(post.body.contains("\x1f\x8b"), "gzip magic in body");
 	check(!fs::exists(fs::path(csv).concat(".gz.tmp")), "temp file removed");
 	std::error_code ec;
 	fs::remove(csv, ec);
 }
 
-CHECK(upload_to_a_closed_port_returns_quickly_and_cleans_up) {
-	std::uint16_t port = 0;
+CHECK(uploadToAClosedPortReturnsQuicklyAndCleansUp) {
+	u16 port = 0;
 	{
 		asio::io_context context;
 		asio::ip::tcp::acceptor probe(context, asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), 0));
@@ -340,7 +459,7 @@ CHECK(upload_to_a_closed_port_returns_quickly_and_cleans_up) {
 	fs::remove(csv, ec);
 }
 
-CHECK(upload_survives_server_errors) {
+CHECK(uploadSurvivesServerErrors) {
 	FakeHttp server([](const FakeHttp::Request&) -> FakeHttp::Reply { return {500, "boom"}; });
 	setEnv("KENZO_REMOTE_URL", server.url());
 	const fs::path csv = tempFile("err.csv", "a,b\n");
@@ -351,7 +470,7 @@ CHECK(upload_survives_server_errors) {
 	fs::remove(csv, ec);
 }
 
-CHECK(an_upload_that_takes_too_long_is_dropped) {
+CHECK(anUploadThatTakesTooLongIsDropped) {
 	// takes the request and never answers
 	FakeHttp server([](const FakeHttp::Request& request) -> FakeHttp::Reply {
 		if (request.target == "/kenzo/token") {
@@ -375,16 +494,18 @@ CHECK(an_upload_that_takes_too_long_is_dropped) {
 	fs::remove(csv, ec);
 }
 
-CHECK(host_and_user_names_are_never_empty) {
+CHECK(hostAndUserNamesAreNeverEmpty) {
 	check(!log_server::hostName().empty(), "host name");
 	check(!log_server::userName().empty(), "user name");
 }
 
-CHECK(upload_args_round_trip_with_spaces_and_unicode) {
+CHECK(uploadArgsRoundTripWithSpacesAndUnicode) {
 	const fs::path csv = tempFile("args.csv", "a\n");
 	auto job = sampleJob(csv);
-	job.user = "Ana Mar\xC3\xAD" "a";
-	job.host = "caf\xC3\xA9" " box";
+	job.user = "Ana Mar\xC3\xAD"
+	           "a";
+	job.host = "caf\xC3\xA9"
+	           " box";
 	const auto parsed = log_server::parseUploadArgs(log_server::uploadArgs(job));
 	check(parsed.has_value(), "parses");
 	check(parsed->csv == job.csv && parsed->host == job.host && parsed->user == job.user, "strings survive");
@@ -393,7 +514,7 @@ CHECK(upload_args_round_trip_with_spaces_and_unicode) {
 	fs::remove(csv, ec);
 }
 
-CHECK(upload_args_reject_incomplete_input) {
+CHECK(uploadArgsRejectIncompleteInput) {
 	check(!log_server::parseUploadArgs({}).has_value(), "empty");
 	check(!log_server::parseUploadArgs({"--other"}).has_value(), "not an upload");
 	check(!log_server::parseUploadArgs({"--upload"}).has_value(), "missing csv");
@@ -401,7 +522,7 @@ CHECK(upload_args_reject_incomplete_input) {
 	check(!log_server::parseUploadArgs({"--upload", "x.csv", "--duration", "abc"}).has_value(), "bad number");
 }
 
-CHECK(spawn_uploader_respects_opt_out_and_empty_files) {
+CHECK(spawnUploaderRespectsOptOutAndEmptyFiles) {
 	const fs::path csv = tempFile("spawn.csv", "a,b\n");
 	log_server::SessionSummary summary;
 	summary.path = csv;
@@ -434,14 +555,16 @@ CHECK(spawn_uploader_respects_opt_out_and_empty_files) {
 	log_server::spawnUploader(summary);
 	check(spawned.size() == 1, "a real session spawns once");
 	const auto job = log_server::parseUploadArgs(spawned[0]);
-	check(job.has_value() && job->csv == csv && job->duration_s == 5 && job->size == summary.size, "arguments describe the session");
+	check(
+	    job.has_value() && job->csv == csv && job->duration_s == 5 && job->size == summary.size, "arguments describe the session"
+	);
 
 	log_server::g_spawn_override = nullptr;
 	std::error_code ec;
 	fs::remove(csv, ec);
 }
 
-CHECK(the_built_in_server_is_used_unless_overridden) {
+CHECK(theBuiltInServerIsUsedUnlessOverridden) {
 	setEnv("KENZO_REMOTE_URL", "");
 	check(log_server::remoteBaseUrl() == "http://kenzo.nullptr.es:8080", "the built-in server");
 	setEnv("KENZO_REMOTE_URL", "http://127.0.0.1:9/");
@@ -449,7 +572,7 @@ CHECK(the_built_in_server_is_used_unless_overridden) {
 	setEnv("KENZO_REMOTE_URL", "");
 }
 
-CHECK(finish_and_upload_spawns_once_even_when_called_twice) {
+CHECK(finishAndUploadSpawnsOnceEvenWhenCalledTwice) {
 	TempConfigDir dir;
 	setEnv("KENZO_NO_UPLOAD", "");
 	setEnv("KENZO_REMOTE_URL", "http://127.0.0.1:1");
@@ -467,19 +590,25 @@ CHECK(finish_and_upload_spawns_once_even_when_called_twice) {
 	check(spawns == 1, "one uploader for one session");
 }
 
-}  // namespace
+}
 
-int main() {
+using namespace ::_detail;
+
+/**
+ * @brief Runs every check, printing `ok <name>` or `FAIL <name>: <reason>`, then a total
+ * @return 0 if all passed, 1 otherwise
+ */
+auto main() -> int {
 	int failed = 0;
 	for (const auto& entry : registry()) {
 		try {
 			entry.run();
-			std::printf("ok   %s\n", entry.name);
+			std::println("ok   {}", entry.name);
 		} catch (const std::exception& e) {
-			std::printf("FAIL %s: %s\n", entry.name, e.what());
+			std::println("FAIL {}: {}", entry.name, e.what());
 			++failed;
 		}
 	}
-	std::printf("%zu checks, %d failed\n", registry().size(), failed);
+	std::println("{} checks, {} failed", registry().size(), failed);
 	return failed == 0 ? 0 : 1;
 }

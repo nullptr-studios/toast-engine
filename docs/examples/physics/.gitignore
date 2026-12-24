@@ -1,0 +1,13 @@
+build/
+out/
+.xmake/
+
+# include is mirrored from src by the build
+include/
+
+.vs/
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+*.user

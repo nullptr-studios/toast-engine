@@ -1,3 +1,8 @@
+/**
+ * @file lua_value_codec.cpp
+ * @ingroup api_scripting
+ */
+
 #include "lua_value_codec.hpp"
 
 #include "asset_proxy.hpp"
@@ -9,12 +14,17 @@
 
 namespace scripting {
 
-namespace {
+namespace _detail {
 
-auto parseFloats(std::string_view text) -> std::vector<float> {
-	std::vector<float> out;
+/**
+ * @brief Reads every float it can from `text`, stopping at the first token that isn't one
+ * @param text Space-separated numbers
+ * @return The numbers read
+ */
+static auto parseFloats(std::string_view text) -> std::vector<f32> {
+	std::vector<f32> out;
 	std::istringstream ss {std::string(text)};
-	float f = 0.0f;
+	f32 f = 0.0f;
 	while (ss >> f) {
 		out.push_back(f);
 	}
@@ -23,15 +33,20 @@ auto parseFloats(std::string_view text) -> std::vector<float> {
 
 }
 
+using namespace _detail;
+
 auto stringifyLuaValue(const LuaVarDesc& desc, const std::any& value) -> std::string {
 	if (!value.has_value()) {
 		return "";
 	}
 
+	// Arrays: the any holds a std::vector of the element type luaRefValueToAny() produced. We don't trust
+	// desc.kind here, we probe each vector type in turn, because an integer array that later got a float
+	// in it comes back as vector<f64>. Elements are joined with spaces; strings are the exception (below).
 	if (desc.is_array) {
 		auto join = [](const auto& vec, auto&& to_text, char sep = ' ') {
 			std::string out;
-			for (size_t i = 0; i < vec.size(); ++i) {
+			for (usize i = 0; i < vec.size(); ++i) {
 				if (i > 0) {
 					out += sep;
 				}
@@ -41,7 +56,7 @@ auto stringifyLuaValue(const LuaVarDesc& desc, const std::any& value) -> std::st
 		};
 		if (const auto* v = std::any_cast<std::vector<bool>>(&value)) {
 			std::string out;
-			for (size_t i = 0; i < v->size(); ++i) {
+			for (usize i = 0; i < v->size(); ++i) {
 				out += (i > 0 ? " " : "");
 				out += (*v)[i] ? "true" : "false";
 			}
@@ -50,8 +65,8 @@ auto stringifyLuaValue(const LuaVarDesc& desc, const std::any& value) -> std::st
 		if (const auto* v = std::any_cast<std::vector<int>>(&value)) {
 			return join(*v, [](int e) { return std::format("{}", e); });
 		}
-		if (const auto* v = std::any_cast<std::vector<double>>(&value)) {
-			return join(*v, [](double e) { return std::format("{}", e); });
+		if (const auto* v = std::any_cast<std::vector<f64>>(&value)) {
+			return join(*v, [](f64 e) { return std::format("{}", e); });
 		}
 		if (const auto* v = std::any_cast<std::vector<std::string>>(&value)) {
 			// terminator, not separator
@@ -88,6 +103,8 @@ auto stringifyLuaValue(const LuaVarDesc& desc, const std::any& value) -> std::st
 		return "";
 	}
 
+	// Scalars: dispatch on the declared kind. Integer and number accept either int or f64 since a
+	// script can assign 3 to a var declared as 3.0 and the other way round.
 	switch (desc.kind) {
 		case LuaVarKind::boolean:
 			if (const auto* v = std::any_cast<bool>(&value)) {
@@ -98,12 +115,12 @@ auto stringifyLuaValue(const LuaVarDesc& desc, const std::any& value) -> std::st
 			if (const auto* v = std::any_cast<int>(&value)) {
 				return std::format("{}", *v);
 			}
-			if (const auto* v = std::any_cast<double>(&value)) {
+			if (const auto* v = std::any_cast<f64>(&value)) {
 				return std::format("{}", *v);
 			}
 			break;
 		case LuaVarKind::number:
-			if (const auto* v = std::any_cast<double>(&value)) {
+			if (const auto* v = std::any_cast<f64>(&value)) {
 				return std::format("{}", *v);
 			}
 			if (const auto* v = std::any_cast<int>(&value)) {
@@ -157,21 +174,24 @@ auto stringifyLuaValue(const LuaVarDesc& desc, const std::any& value) -> std::st
 auto parseLuaValue(const LuaVarDesc& desc, std::string_view text, const NodeResolver& find_node) -> std::any {
 	auto parse_uid = [](std::string_view s) { return s.empty() ? toast::UID {0} : toast::UID::fromString(std::string(s)); };
 
+	// Arrays. Numeric kinds read one flat float list and regroup it by stride (2 for vec2, 4 for color4);
+	// a trailing partial group is dropped. Token kinds (bool, node, asset) split on spaces, skipping empty
+	// pieces. Strings split on the \x1f terminator and keep empty elements.
 	if (desc.is_array) {
-		const std::vector<float> floats = parseFloats(text);
-		auto group = [&](size_t stride, auto&& make) {
+		const std::vector<f32> floats = parseFloats(text);
+		auto group = [&](usize stride, auto&& make) {
 			using T = decltype(make(0));
 			std::vector<T> out;
-			for (size_t i = 0; i + stride <= floats.size(); i += stride) {
+			for (usize i = 0; i + stride <= floats.size(); i += stride) {
 				out.push_back(make(i));
 			}
 			return std::any {std::move(out)};
 		};
 		auto tokens = [&](char sep) {
 			std::vector<std::string> out;
-			size_t start = 0;
+			usize start = 0;
 			while (start <= text.size()) {
-				const size_t end = text.find(sep, start);
+				const usize end = text.find(sep, start);
 				const auto piece = text.substr(start, end == std::string_view::npos ? std::string_view::npos : end - start);
 				if (!piece.empty() || sep == '\x1f') {
 					out.emplace_back(piece);
@@ -195,15 +215,15 @@ auto parseLuaValue(const LuaVarDesc& desc, std::string_view text, const NodeReso
 			case LuaVarKind::integer: {
 				std::vector<int> out;
 				out.reserve(floats.size());
-				for (float f : floats) {
+				for (f32 f : floats) {
 					out.push_back(static_cast<int>(f));
 				}
 				return out;
 			}
 			case LuaVarKind::number: {
-				std::vector<double> out;
+				std::vector<f64> out;
 				out.reserve(floats.size());
-				for (float f : floats) {
+				for (f32 f : floats) {
 					out.push_back(f);
 				}
 				return out;
@@ -213,7 +233,7 @@ auto parseLuaValue(const LuaVarDesc& desc, std::string_view text, const NodeReso
 				std::vector<std::string> out;
 				std::string_view rest = text;
 				while (!rest.empty()) {
-					const size_t end = rest.find('\x1f');
+					const usize end = rest.find('\x1f');
 					if (end == std::string_view::npos) {
 						out.emplace_back(rest);    // tolerate a missing final terminator
 						break;
@@ -223,14 +243,14 @@ auto parseLuaValue(const LuaVarDesc& desc, std::string_view text, const NodeReso
 				}
 				return std::any {std::move(out)};
 			}
-			case LuaVarKind::vec2: return group(2, [&](size_t i) { return glm::vec2(floats[i], floats[i + 1]); });
-			case LuaVarKind::vec3: return group(3, [&](size_t i) { return glm::vec3(floats[i], floats[i + 1], floats[i + 2]); });
+			case LuaVarKind::vec2: return group(2, [&](usize i) { return glm::vec2(floats[i], floats[i + 1]); });
+			case LuaVarKind::vec3: return group(3, [&](usize i) { return glm::vec3(floats[i], floats[i + 1], floats[i + 2]); });
 			case LuaVarKind::vec4:
-				return group(4, [&](size_t i) { return glm::vec4(floats[i], floats[i + 1], floats[i + 2], floats[i + 3]); });
+				return group(4, [&](usize i) { return glm::vec4(floats[i], floats[i + 1], floats[i + 2], floats[i + 3]); });
 			case LuaVarKind::color3:
-				return group(3, [&](size_t i) { return scripting::Color3(floats[i], floats[i + 1], floats[i + 2]); });
+				return group(3, [&](usize i) { return scripting::Color3(floats[i], floats[i + 1], floats[i + 2]); });
 			case LuaVarKind::color4:
-				return group(4, [&](size_t i) { return scripting::Color4(floats[i], floats[i + 1], floats[i + 2], floats[i + 3]); });
+				return group(4, [&](usize i) { return scripting::Color4(floats[i], floats[i + 1], floats[i + 2], floats[i + 3]); });
 			case LuaVarKind::node_ref: {
 				std::vector<toast::Box<toast::Node>> out;
 				for (const auto& t : tokens(' ')) {
@@ -250,6 +270,9 @@ auto parseLuaValue(const LuaVarDesc& desc, std::string_view text, const NodeReso
 		return {};
 	}
 
+	// Scalars. Anything short (two floats for a vec3) gives an empty any so the caller can warn
+	// instead of writing a half-parsed value. Note that integer goes through from_chars, so "1.5" fails
+	// rather than truncating.
 	switch (desc.kind) {
 		case LuaVarKind::boolean: return text == "true";
 		case LuaVarKind::integer: {
@@ -258,8 +281,8 @@ auto parseLuaValue(const LuaVarDesc& desc, std::string_view text, const NodeReso
 			return ec == std::errc {} ? std::any {v} : std::any {};
 		}
 		case LuaVarKind::number: {
-			const std::vector<float> f = parseFloats(text);
-			return f.empty() ? std::any {} : std::any {static_cast<double>(f[0])};
+			const std::vector<f32> f = parseFloats(text);
+			return f.empty() ? std::any {} : std::any {static_cast<f64>(f[0])};
 		}
 		case LuaVarKind::string: return std::string(text);
 		case LuaVarKind::vec2: {

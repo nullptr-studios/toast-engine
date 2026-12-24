@@ -1,17 +1,31 @@
+/**
+ * @file sdl_window.cpp
+ * @ingroup api_window
+ */
+
 #include "sdl_window.hpp"
 
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_video.h>
 #include <SDL3/SDL_vulkan.h>
-#include <toast/console/console.hpp>
+#include <toast/settings/console/console.hpp>
 
-namespace {
+namespace _detail {
 
-void forwardUtf8(std::string_view text) {
-	for (size_t i = 0; i < text.size();) {
+/**
+ * @brief Decodes SDL's UTF-8 text input and sends one `WindowChar` per code point
+ *
+ * Invalid sequences (overlongs, surrogates, out of range, truncated) are
+ * skipped one byte at a time with a warning, so a bad IME can't inject
+ * garbage code points into text fields.
+ *
+ * @param text  UTF-8 from `SDL_EVENT_TEXT_INPUT`
+ */
+static void forwardUtf8(std::string_view text) {
+	for (usize i = 0; i < text.size();) {
 		const auto lead = static_cast<unsigned char>(text[i]);
-		uint32_t codepoint = 0;
-		size_t length = 0;
+		u32 codepoint = 0;
+		usize length = 0;
 		if (lead <= 0x7f) {
 			codepoint = lead;
 			length = 1;
@@ -27,7 +41,7 @@ void forwardUtf8(std::string_view text) {
 		}
 
 		bool valid = length > 0 && i + length <= text.size();
-		for (size_t j = 1; valid && j < length; j++) {
+		for (usize j = 1; valid && j < length; j++) {
 			const auto byte = static_cast<unsigned char>(text[i + j]);
 			valid = (byte & 0xc0u) == 0x80u;
 			codepoint = (codepoint << 6) | (byte & 0x3fu);
@@ -54,6 +68,8 @@ void forwardUtf8(std::string_view text) {
 
 }
 
+using namespace ::_detail;
+
 namespace toast {
 
 auto SDLWindow::queryDisplayHdr(SDL_Window* window) -> DisplayHdr {
@@ -63,7 +79,6 @@ auto SDLWindow::queryDisplayHdr(SDL_Window* window) -> DisplayHdr {
 	  .sdr_white = SDL_GetFloatProperty(props, SDL_PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT, 1.0f),
 	  .headroom = SDL_GetFloatProperty(props, SDL_PROP_WINDOW_HDR_HEADROOM_FLOAT, 1.0f),
 	};
-	// A hidden window reports no HDR until shown, its display already knows; the levels are read again once it shows
 	if ((SDL_GetWindowFlags(window) & SDL_WINDOW_HIDDEN) != 0) {
 		if (const SDL_DisplayID display = SDL_GetDisplayForWindow(window); display != 0) {
 			hdr.enabled = SDL_GetBooleanProperty(SDL_GetDisplayProperties(display), SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN, false);
@@ -72,7 +87,7 @@ auto SDLWindow::queryDisplayHdr(SDL_Window* window) -> DisplayHdr {
 	return hdr;
 }
 
-SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, uint64_t flags) {
+SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, u64 flags) {
 	ZoneScoped;
 	const bool sdl_initialized = SDL_Init(SDL_INIT_VIDEO);
 	TOAST_ASSERT(sdl_initialized, "Window", "SDL cannot be initialized");
@@ -84,6 +99,7 @@ SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, uint64_
 
 	type = WindowType::sdl;
 
+	// The effective lock is "game wants it and the overlay doesn't own the cursor", recomputed whenever either side changes
 	// subscribe window to events
 	m.event_listener.subscribe<event::ExitApplication>([this] { m.should_close = true; });
 	m.event_listener.subscribe<event::WindowClose>([this](const event::WindowClose& e) {
@@ -115,7 +131,6 @@ SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, uint64_
 	}
 	TOAST_ASSERT(m.sdl_window, "Window", "SDL Window couldn't be created: {}", SDL_GetError());
 
-	// Let the UI know the starting dpi ratio
 	event::send<event::WindowDisplayScale>(SDL_GetWindowDisplayScale(m.sdl_window.get()));
 }
 
@@ -130,8 +145,7 @@ auto SDLWindow::nativeHandle() const -> void* {
 void SDLWindow::pollEvents() {
 	ZoneScoped;
 
-	// Motion is coalesced into one position per poll since every listener hit tests it
-	// Flushed before any other event so a click still lands where the cursor was
+	// flush before other events so a click lands where the cursor was
 	std::optional<glm::vec2> pending_mouse;
 	const auto flush_mouse = [&pending_mouse] {
 		if (pending_mouse) {
@@ -140,6 +154,9 @@ void SDLWindow::pollEvents() {
 		}
 	};
 
+	// Text input follows the console
+	// start it when the console opens (only if nobody else already started it, so we don't stop theirs later)
+	// and stop it when the console closes
 	{
 		const bool console_open = toast::console::Console::get().isOpen();
 		SDL_Window* window = m.sdl_window.get();
@@ -155,7 +172,11 @@ void SDLWindow::pollEvents() {
 	for (SDL_Event event; SDL_PollEvent(&event);) {
 		ZoneScopedN("SDLWindow::event");
 
-		// Quit carries no window id
+		// Only our window's events matter (reading windowID through the window member works for key and mouse events too,
+		// since SDL puts it at the same offset)
+		// Motion is coalesced
+		// We keep the latest position and send it only when another event arrives or the loop ends,
+		// so a 1000 Hz mouse costs one event per frame
 		if (event.type != SDL_EVENT_QUIT && event.window.windowID != window_id) {
 			continue;
 		}
@@ -165,13 +186,11 @@ void SDLWindow::pollEvents() {
 
 		switch (event.type) {
 			case SDL_EVENT_QUIT: {
-				// This event is for exiting the whole application, usually mapped to Alt+F4 or Cmd+Q
 				event::send<event::ExitApplication>();
 				break;
 			}
 
 			case SDL_EVENT_WINDOW_CLOSE_REQUESTED: {
-				// This event is for closing only one window, usually mapped to Ctrl+W or Cmd+W
 				event::send<event::WindowClose>(event.window.windowID);
 				break;
 			}
@@ -203,9 +222,8 @@ void SDLWindow::pollEvents() {
 			}
 
 			case SDL_EVENT_MOUSE_MOTION: {
-				// Mouse comes in window coordinates
-				// the renderer and UI work in pixels
-				const float density = SDL_GetWindowPixelDensity(m.sdl_window.get());
+				// mouse is in window coords but renderer and ui use pixels
+				const f32 density = SDL_GetWindowPixelDensity(m.sdl_window.get());
 				if (m.cursor_locked) {
 					m.virtual_mouse_position += glm::vec2 {event.motion.xrel, event.motion.yrel} * density;
 					pending_mouse = m.virtual_mouse_position;
@@ -287,13 +305,19 @@ void SDLWindow::applyMouseLock(bool locked) {
 		return;
 	}
 
+	// Locking
+	// Start the virtual cursor at the real one, so the position stream doesn't jump
+	//
+	// Freeing
+	// Warp the real cursor to where the virtual one ended up (clamped to the window,
+	// converted back from pixels to window coordinates)
 	m.cursor_locked = locked;
 	SDL_SetWindowRelativeMouseMode(m.sdl_window.get(), locked);
 
-	const float density = SDL_GetWindowPixelDensity(m.sdl_window.get());
+	const f32 density = SDL_GetWindowPixelDensity(m.sdl_window.get());
 	if (locked) {
-		float x = 0.0f;
-		float y = 0.0f;
+		f32 x = 0.0f;
+		f32 y = 0.0f;
 		SDL_GetMouseState(&x, &y);
 		m.virtual_mouse_position = glm::vec2 {x, y} * density;
 		return;
@@ -306,7 +330,7 @@ void SDLWindow::applyMouseLock(bool locked) {
 	const glm::vec2 cursor = glm::clamp(
 	    m.virtual_mouse_position / (density > 0.0f ? density : 1.0f),
 	    glm::vec2 {0.0f},
-	    glm::vec2 {static_cast<float>(width), static_cast<float>(height)}
+	    glm::vec2 {static_cast<f32>(width), static_cast<f32>(height)}
 	);
 	SDL_WarpMouseInWindow(m.sdl_window.get(), cursor.x, cursor.y);
 }

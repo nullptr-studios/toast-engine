@@ -1,0 +1,19 @@
+# Tutorial 9a: the same renderer in Vulkan.
+name = "Docs Vulkan Renderer"
+author = "Toast Engine"
+
+id = "com.toast.docs.renderer_vulkan"
+
+namespace = "vkr"
+
+version = [0, 1, 0]
+
+dependencies = []
+
+[Metadata]
+color = "Red"
+icon = "monitor"
+description = "Draws every Cube node from the first Camera node, with Vulkan on the engine's window"
+
+[Config]
+order = 0

@@ -1,0 +1,222 @@
+name: docs
+
+# Builds the documentation site (engine + editor) and checks it. Pull requests and
+# pushes to dev stop there.
+#
+# A merge to main publishes it: release.yml calls this workflow once the new tag
+# exists (so the site shows the right version), and the site is pushed to the docs
+# branch, which GitHub Pages serves at docs.nullptr.es.
+#
+# The site reads the toast-editor repository too. Both settings are optional:
+#   vars.TOAST_EDITOR_REPO      owner/name of the editor repo, default nullptr-studios/toast-editor
+#   secrets.TOAST_EDITOR_TOKEN  a fine-grained token with read access to it (only if it's private)
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Tag or branch to build
+        type: string
+        required: true
+      publish:
+        description: Push the site to the docs branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.workflow }}-${{ github.ref }}
+  # half a publish is worse than a late one
+  cancel-in-progress: ${{ !inputs.publish }}
+
+env:
+  DOXYGEN_VERSION: "1.18.0"
+
+jobs:
+  site:
+    name: build site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout engine
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0 # the docs task reads the latest tag for the version number
+
+      - name: Checkout editor
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.TOAST_EDITOR_REPO || 'nullptr-studios/toast-editor' }}
+          ref: ${{ github.base_ref || github.ref_name }}
+          token: ${{ secrets.TOAST_EDITOR_TOKEN || github.token }}
+          path: toast-editor
+        continue-on-error: true
+        id: editor
+
+      - name: Fall back to the editor's main branch
+        if: steps.editor.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.TOAST_EDITOR_REPO || 'nullptr-studios/toast-editor' }}
+          token: ${{ secrets.TOAST_EDITOR_TOKEN || github.token }}
+          path: toast-editor
+
+      - name: Checkout toast-curves
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-curves
+          path: toast-curves
+
+      - name: Checkout toast-discord
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-discord
+          path: toast-discord
+
+      - name: Checkout toast-fmod
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-fmod
+          path: toast-fmod
+
+      - name: Checkout toast-input
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-input
+          path: toast-input
+
+      - name: Checkout toast-steamworks
+        uses: actions/checkout@v4
+        with:
+          repository: nullptr-studios/toast-steamworks
+          path: toast-steamworks
+
+      - name: Setup xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      - name: Install doxygen and graphviz
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq graphviz fonts-dejavu-core
+          curl -fsSL "https://www.doxygen.nl/files/doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz" -o doxygen.tgz
+          tar -xzf doxygen.tgz
+          echo "$PWD/doxygen-${DOXYGEN_VERSION}/bin" >> "$GITHUB_PATH"
+
+      - name: Check doc changes are comment-only
+        if: github.event_name == 'pull_request' && !inputs.publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          # only PRs labelled "docs" promise not to touch code
+          if [[ "${{ contains(github.event.pull_request.labels.*.name, 'docs') }}" == "true" ]]; then
+            xmake docs -P docs/xmake --ref="origin/${{ github.base_ref }}" comment-only
+          else
+            echo "not a docs PR, skipping"
+          fi
+
+      - name: Build
+        # -P keeps xmake from loading the engine project (and its packages) just to run the docs task
+        run: xmake docs -P docs/xmake --strict --editor="${{ github.workspace }}/toast-editor" build
+
+      - name: Upload warnings log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doxygen-warnings
+          path: build/docs/warnings.log
+          if-no-files-found: ignore
+
+      - name: Upload site
+        if: inputs.publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/docs/html
+
+  examples:
+    name: build tutorial examples (${{ matrix.os }})
+    runs-on: ${{ matrix.os == 'windows' && fromJSON('["self-hosted","windows"]') || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows, linux]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: ./.github/actions/setup-toast
+        with:
+          cache-key: gcc-release
+
+      - name: Build the engine SDK
+        # -v on Linux makes xmake install packages one at a time. In parallel, two copies of one
+        # package (libx11 and libx11#1) share an install folder and delete each other's files
+        run: |
+          ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh --retry' || '' }} xmake f -y ${{ runner.os == 'Linux' && '-v' || '' }} -m release
+          ${{ runner.os == 'Linux' && 'bash .github/scripts/logged.sh' || '' }} xmake build -a
+          xmake install -o build/sdk toast-engine
+          xmake install -o build/sdk reflection_generator
+
+      - name: Build every example
+        shell: bash
+        env:
+          TOAST_SDK: ${{ github.workspace }}/build/sdk
+        run: bash .github/scripts/logged.sh xmake docs -P docs/xmake --os=${{ matrix.os }} examples
+
+  deploy:
+    name: publish
+    if: inputs.publish
+    needs: [site, examples]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the docs branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs
+          path: docs-branch
+
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - name: Push to the docs branch
+        shell: bash
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+          test -f site/index.html
+
+          find docs-branch -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r site/. docs-branch/
+          touch docs-branch/.nojekyll
+          # everything on the branch gets replaced, and without this file pages drops the domain
+          echo "docs.nullptr.es" > docs-branch/CNAME
+
+          cd docs-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Docs unchanged, nothing to publish."
+            exit 0
+          fi
+          git commit -q -m "Update docs for ${REF}"
+          git push origin HEAD:docs

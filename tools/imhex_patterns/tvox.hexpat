@@ -1,3 +1,9 @@
+/**
+ * @file tvox.hexpat
+ * @author Xein
+ * @date 28 Sep 2026
+ */
+
 #pragma endian little
 
 enum BrickTag : u8 {
@@ -22,8 +28,7 @@ struct VoxelFileHeader {
 };
 
 struct Brick {
-    // palette ids, x->y->z order
-    // 8x8x8 size
+    // palette ids in x y z order
     u8 materials[512];
 };
 

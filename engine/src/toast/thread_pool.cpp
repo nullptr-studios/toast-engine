@@ -1,3 +1,8 @@
+/**
+ * @file thread_pool.cpp
+ * @ingroup api_time
+ */
+
 #include "thread_pool.hpp"
 
 #include <tracy/Tracy.hpp>
@@ -5,11 +10,10 @@
 namespace toast {
 
 ThreadPool::ThreadPool() {
-	// Leave 4 threads for the OS
-	size_t hardware_thread_count = std::max<size_t>(std::thread::hardware_concurrency(), 1);
-	// size_t target_thread_num = hardware_thread_count > 4 ? hardware_thread_count - 4 : 1;
-	size_t target_thread_num = hardware_thread_count;
-	for (size_t i = 0; i < target_thread_num; ++i) {
+	usize hardware_thread_count = std::max<usize>(std::thread::hardware_concurrency(), 1);
+	// usize target_thread_num = hardware_thread_count > 4 ? hardware_thread_count - 4 : 1;
+	usize target_thread_num = hardware_thread_count;
+	for (usize i = 0; i < target_thread_num; ++i) {
 		m.workers.emplace_back(&ThreadPool::threadLoop, this);
 	}
 	TOAST_INFO("ThreadPool", "Created thread pool with {0} workers", target_thread_num);
@@ -24,11 +28,15 @@ void ThreadPool::lpPushRaw(std::move_only_function<void()>&& job) {
 }
 
 auto ThreadPool::lowPriorityRunnable() const -> bool {
-	const int limit = static_cast<int>(std::max<size_t>(m.workers.size() / 2, 1));
+	const int limit = static_cast<int>(std::max<usize>(m.workers.size() / 2, 1));
 	return !m.low_jobs.empty() && m.active_low_jobs < limit;
 }
 
 void ThreadPool::enqueue(std::move_only_function<void()>&& job, bool low_priority) {
+	if (instance == nullptr) {
+		job();
+		return;
+	}
 	auto& o = get();
 
 	{
@@ -53,6 +61,9 @@ void ThreadPool::destroy() {
 	}
 
 	m.workers.clear();
+	if (instance == this) {
+		instance = nullptr;
+	}
 	TOAST_INFO("ThreadPool", "Destroyed thread pool");
 }
 
@@ -66,9 +77,12 @@ void ThreadPool::waitIdle() {
 	m.all_done.wait(lock, [this] { return m.jobs.empty() && m.low_jobs.empty() && m.active_jobs == 0; });
 }
 
-namespace {
-thread_local bool t_thread_pool_worker = false;
+namespace _detail {
+/// Set to true at the top of threadLoop(), so onWorkerThread() can tell workers apart
+static thread_local bool t_thread_pool_worker = false;
 }
+
+using namespace _detail;
 
 void ThreadPool::waitLowPriorityIdle() {
 	if (!instance || onWorkerThread()) {
@@ -82,12 +96,12 @@ auto ThreadPool::onWorkerThread() noexcept -> bool {
 	return t_thread_pool_worker;
 }
 
-auto ThreadPool::workerCount() -> size_t {
+auto ThreadPool::workerCount() -> usize {
 	return instance ? instance->m.workers.size() : 0;
 }
 
-auto ThreadPool::idleWorkers() noexcept -> size_t {
-	return instance ? static_cast<size_t>(std::max(0, instance->m.idle_workers.load(std::memory_order_acquire))) : 0;
+auto ThreadPool::idleWorkers() noexcept -> usize {
+	return instance ? static_cast<usize>(std::max(0, instance->m.idle_workers.load(std::memory_order_acquire))) : 0;
 }
 
 void ThreadPool::threadLoop() {
@@ -98,6 +112,17 @@ void ThreadPool::threadLoop() {
 	tracy::SetThreadName(name.c_str());
 #endif
 
+	// Each pass:
+	// - sleep until there's something this worker may run
+	// - take exactly one job under the lock
+	// - run it without the lock
+	// - update the counters and wake whoever waits on them
+	//
+	// Normal jobs always win:
+	// a low-priority job is only taken when the normal queue is empty and fewer than half
+	// the workers are already on low-priority work
+	//
+	// On stop, workers keep draining until both queues are empty, so destroy() never drops queued work
 	while (true) {
 		std::move_only_function<void()> job;
 		bool is_low = false;
@@ -108,7 +133,7 @@ void ThreadPool::threadLoop() {
 			m.idle_workers.fetch_add(1, std::memory_order_release);
 			m.job_available.wait(lock, [this] { return !m.jobs.empty() || lowPriorityRunnable() || m.should_stop; });
 			m.idle_workers.fetch_sub(1, std::memory_order_release);
-			if (m.should_stop) {
+			if (m.should_stop && m.jobs.empty() && m.low_jobs.empty()) {
 				return;
 			}
 			// move out of queue rather than copy; normal jobs take precedence
@@ -122,7 +147,7 @@ void ThreadPool::threadLoop() {
 				++m.active_low_jobs;
 			}
 			int active = ++m.active_jobs;
-			TracyPlot("ThreadPool::active threads", static_cast<int64_t>(active));
+			TracyPlot("ThreadPool::active threads", static_cast<i64>(active));
 		}
 
 		{
@@ -130,11 +155,14 @@ void ThreadPool::threadLoop() {
 			job();
 		}
 
-		// Bookkeeping under the lock so a freed low-priority slot is never missed by sleeping workers
+		// Bookkeeping after the job
+		// A finished low-priority job frees a low-priority slot, so wake a sleeper if more
+		// are queued (they may have been held back by the half-the-workers limit)
+		// all_done is broadcast both for waitLowPriorityIdle() and for waitIdle()
 		{
 			std::unique_lock lock(m.queue_mutex);
 			int active = --m.active_jobs;
-			TracyPlot("ThreadPool::active threads", static_cast<int64_t>(active));
+			TracyPlot("ThreadPool::active threads", static_cast<i64>(active));
 			if (is_low) {
 				--m.active_low_jobs;
 				if (!m.low_jobs.empty()) {
@@ -160,4 +188,5 @@ auto ThreadPool::get() noexcept -> ThreadPool& {
 	assert(instance && "ThreadPool doesn't exist");
 	return *instance;
 }
-}    // namespace toast
+
+}

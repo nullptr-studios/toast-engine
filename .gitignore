@@ -1,42 +1,21 @@
-# Cache files
-.cache/
-logs/
+.xmake/
+build/
+[Oo]bj/
+[Tt]arget/
+
+# MacOS Cache
 .DS_Store
 
-# IDE files
-.vscode
-.vs
-.idea
+# Documentation
+html/
 
-# Build files
-**[Bb]uild**
-**[Bb]in
-**[Oo]bj**
-**[Tt]arget**
-!**/CrashTarget.cs
-!**/BuildInfo.cs
-!editor/LuaEditor/Graph/GraphBuilder.cs
-[Oo]ut
-engine/include/
-vcpkg_installed/
+# IDEs
+.idea/
+.vs/
+.vscode/
+.cache/
 
-!engine/src/**
-
-# Generated
-engine/generated
-engine/assets/engine_reflect.json
-engine/assets/lua/types.d.lua
-engine/assets/lua/events.d.lua
-
+# generated Lua and xmake reference pages (xmake docs build)
+docs/.generated/
 compile_commands.json
-CMakeUserPresets.json
-**.sln
-vsxmake**/
-vs**/
-*.user
-
-# exclusions
-!/tests/**
-!/toast/src/**
-
-**/imgui.ini
+engine/include

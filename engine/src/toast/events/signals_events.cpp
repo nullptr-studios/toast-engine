@@ -1,17 +1,38 @@
-#include <generated/signals.pb.h>
+/**
+ * @file signals_events.cpp
+ * @ingroup api_signals
+ */
+
+#include "signals.pb.h"
+
 #include <toast/events/proto_event.hpp>
 #include <toast/events/signals_events.hpp>
 
 namespace event {
 
+/**
+ * @brief Maps a connection source to the proto enum, the numeric values line up, so it's a cast
+ * @param source C++ value
+ * @return Proto value
+ */
 static auto toProtoSource(signals::ConnectionSource source) -> proto::events::SignalConnectionSource {
 	return static_cast<proto::events::SignalConnectionSource>(source);
 }
 
+/**
+ * @brief Inverse of toProtoSource(), an out-of-range value from the wire isn't checked
+ * @param source Proto value
+ * @return C++ value
+ */
 static auto fromProtoSource(proto::events::SignalConnectionSource source) -> signals::ConnectionSource {
 	return static_cast<signals::ConnectionSource>(source);
 }
 
+/**
+ * @brief Writes a binding into the proto `oneof`
+ * @param binding C++ binding
+ * @param out     Message to fill
+ */
 static void toProtoBinding(const signals::ParamBinding& binding, proto::events::ParamBinding& out) {
 	if (binding.kind == signals::ParamBinding::Kind::signal_arg) {
 		out.set_signal_arg(binding.signal_arg);
@@ -20,6 +41,11 @@ static void toProtoBinding(const signals::ParamBinding& binding, proto::events::
 	}
 }
 
+/**
+ * @brief Reads a binding from the proto `oneof`; an unset `oneof` reads as signal argument 0
+ * @param in Message
+ * @return C++ binding
+ */
 static auto fromProtoBinding(const proto::events::ParamBinding& in) -> signals::ParamBinding {
 	signals::ParamBinding binding;
 	if (in.has_literal()) {
@@ -31,17 +57,28 @@ static auto fromProtoBinding(const proto::events::ParamBinding& in) -> signals::
 	return binding;
 }
 
+/// Conversion between this event and the `proto.events` message of the same name
 template<>
 struct ProtoTraits<RequestSignalState> {
+	/// Message generated from signals.proto
 	using Proto = proto::events::RequestSignalState;
+	/// The C++ event
 	using Event = RequestSignalState;
 
+	/**
+	 * @param e Event to convert
+	 * @return The message; UIDs become strings
+	 */
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		p.set_node(e.node);
 		return p;
 	}
 
+	/**
+	 * @param p Parsed message
+	 * @return The event; a malformed UID string becomes UID 0 and logs an error
+	 */
 	static auto fromProto(const Proto& p) -> Event {
 		Event e;
 		e.node = toast::UID::fromString(p.node());
@@ -49,13 +86,21 @@ struct ProtoTraits<RequestSignalState> {
 	}
 };
 
+/// Makes the event above reachable from the C API under its message name
 TOAST_PROTO_EVENT(RequestSignalState);
 
+/// Conversion between this event and the `proto.events` message of the same name
 template<>
 struct ProtoTraits<SignalState> {
+	/// Message generated from signals.proto
 	using Proto = proto::events::SignalState;
+	/// The C++ event
 	using Event = SignalState;
 
+	/**
+	 * @param e Event to convert
+	 * @return The message; UIDs become strings
+	 */
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		p.set_node(e.node);
@@ -83,6 +128,10 @@ struct ProtoTraits<SignalState> {
 		return p;
 	}
 
+	/**
+	 * @param p Parsed message
+	 * @return The event; a malformed UID string becomes UID 0 and logs an error
+	 */
 	static auto fromProto(const Proto& p) -> Event {
 		Event e;
 		e.node = toast::UID::fromString(p.node());
@@ -113,13 +162,21 @@ struct ProtoTraits<SignalState> {
 	}
 };
 
+/// Makes the event above reachable from the C API under its message name
 TOAST_PROTO_EVENT(SignalState);
 
+/// Conversion between this event and the `proto.events` message of the same name
 template<>
 struct ProtoTraits<RequestSignalCallables> {
+	/// Message generated from signals.proto
 	using Proto = proto::events::RequestSignalCallables;
+	/// The C++ event
 	using Event = RequestSignalCallables;
 
+	/**
+	 * @param e Event to convert
+	 * @return The message; UIDs become strings
+	 */
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		p.set_request(e.request);
@@ -130,6 +187,10 @@ struct ProtoTraits<RequestSignalCallables> {
 		return p;
 	}
 
+	/**
+	 * @param p Parsed message
+	 * @return The event; a malformed UID string becomes UID 0 and logs an error
+	 */
 	static auto fromProto(const Proto& p) -> Event {
 		Event e;
 		e.request = p.request();
@@ -141,13 +202,21 @@ struct ProtoTraits<RequestSignalCallables> {
 	}
 };
 
+/// Makes the event above reachable from the C API under its message name
 TOAST_PROTO_EVENT(RequestSignalCallables);
 
+/// Conversion between this event and the `proto.events` message of the same name
 template<>
 struct ProtoTraits<SignalCallables> {
+	/// Message generated from signals.proto
 	using Proto = proto::events::SignalCallables;
+	/// The C++ event
 	using Event = SignalCallables;
 
+	/**
+	 * @param e Event to convert
+	 * @return The message; UIDs become strings
+	 */
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		p.set_request(e.request);
@@ -172,6 +241,10 @@ struct ProtoTraits<SignalCallables> {
 		return p;
 	}
 
+	/**
+	 * @param p Parsed message
+	 * @return The event; a malformed UID string becomes UID 0 and logs an error
+	 */
 	static auto fromProto(const Proto& p) -> Event {
 		Event e;
 		e.request = p.request();
@@ -195,13 +268,21 @@ struct ProtoTraits<SignalCallables> {
 	}
 };
 
+/// Makes the event above reachable from the C API under its message name
 TOAST_PROTO_EVENT(SignalCallables);
 
+/// Conversion between this event and the `proto.events` message of the same name
 template<>
 struct ProtoTraits<AddSignalConnection> {
+	/// Message generated from signals.proto
 	using Proto = proto::events::AddSignalConnection;
+	/// The C++ event
 	using Event = AddSignalConnection;
 
+	/**
+	 * @param e Event to convert
+	 * @return The message; UIDs become strings
+	 */
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		p.set_source_node(e.source_node);
@@ -216,6 +297,10 @@ struct ProtoTraits<AddSignalConnection> {
 		return p;
 	}
 
+	/**
+	 * @param p Parsed message
+	 * @return The event; a malformed UID string becomes UID 0 and logs an error
+	 */
 	static auto fromProto(const Proto& p) -> Event {
 		Event e;
 		e.source_node = toast::UID::fromString(p.source_node());
@@ -231,13 +316,21 @@ struct ProtoTraits<AddSignalConnection> {
 	}
 };
 
+/// Makes the event above reachable from the C API under its message name
 TOAST_PROTO_EVENT(AddSignalConnection);
 
+/// Conversion between this event and the `proto.events` message of the same name
 template<>
 struct ProtoTraits<RemoveSignalConnection> {
+	/// Message generated from signals.proto
 	using Proto = proto::events::RemoveSignalConnection;
+	/// The C++ event
 	using Event = RemoveSignalConnection;
 
+	/**
+	 * @param e Event to convert
+	 * @return The message; UIDs become strings
+	 */
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		p.set_source_node(e.source_node);
@@ -248,6 +341,10 @@ struct ProtoTraits<RemoveSignalConnection> {
 		return p;
 	}
 
+	/**
+	 * @param p Parsed message
+	 * @return The event; a malformed UID string becomes UID 0 and logs an error
+	 */
 	static auto fromProto(const Proto& p) -> Event {
 		Event e;
 		e.source_node = toast::UID::fromString(p.source_node());
@@ -259,13 +356,21 @@ struct ProtoTraits<RemoveSignalConnection> {
 	}
 };
 
+/// Makes the event above reachable from the C API under its message name
 TOAST_PROTO_EVENT(RemoveSignalConnection);
 
+/// Conversion between this event and the `proto.events` message of the same name
 template<>
 struct ProtoTraits<ClearEditorSignalConnections> {
+	/// Message generated from signals.proto
 	using Proto = proto::events::ClearEditorSignalConnections;
+	/// The C++ event
 	using Event = ClearEditorSignalConnections;
 
+	/**
+	 * @param e Event to convert
+	 * @return The message; UIDs become strings
+	 */
 	static auto toProto(const Event& e) -> Proto {
 		Proto p;
 		p.set_source_node(e.source_node);
@@ -274,6 +379,10 @@ struct ProtoTraits<ClearEditorSignalConnections> {
 		return p;
 	}
 
+	/**
+	 * @param p Parsed message
+	 * @return The event; a malformed UID string becomes UID 0 and logs an error
+	 */
 	static auto fromProto(const Proto& p) -> Event {
 		Event e;
 		e.source_node = toast::UID::fromString(p.source_node());
@@ -283,6 +392,7 @@ struct ProtoTraits<ClearEditorSignalConnections> {
 	}
 };
 
+/// Makes the event above reachable from the C API under its message name
 TOAST_PROTO_EVENT(ClearEditorSignalConnections);
 
 }
