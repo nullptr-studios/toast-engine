@@ -1,0 +1,5 @@
+<map id="toast::ModuleId" name="toast::ModuleId">
+<area shape="rect" id="Node000001" title="Identifies the engine itself or one loaded extension." alt="" coords="5,106,128,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="15,5,118,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,47,69,106,64,105,64,50"/>
+</map>

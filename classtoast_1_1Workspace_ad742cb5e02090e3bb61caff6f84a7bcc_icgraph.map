@@ -1,0 +1,17 @@
+<map id="toast::Workspace::gizmoOrientation" name="toast::Workspace::gizmoOrientation">
+<area shape="rect" id="Node000001" title="Returns the gizmo&#39;s axes as a rotation." alt="" coords="616,88,870,116"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="319,5,568,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="684,83,567,48,517,36,517,31,569,43,689,82"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" title="Steps the selection by one snap step along the last handle grabbed." alt="" coords="332,57,555,85"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="598,87,556,85,555,80,603,87"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="330,178,557,223"/>
+<area shape="poly" id="edge5_Node000001_Node000013" title=" " alt="" coords="694,121,569,168,530,180,529,175,567,163,689,122"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="329,109,558,154"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="598,116,558,123,557,117,603,115"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,57,271,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="340,38,224,59,223,54,345,35"/>
+<area shape="poly" id="edge4_Node000012_Node000003" title=" " alt="" coords="313,72,271,74,270,69,318,70"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#ae91de8b7ec06e7305e33b761e852bae6" title="Fills a draw list with this frame&#39;s gizmo and size dots." alt="" coords="30,187,246,214"/>
+<area shape="poly" id="edge6_Node000013_Node000014" title=" " alt="" coords="312,201,246,203,246,198,317,200"/>
+<area shape="poly" id="edge8_Node000016_Node000003" title=" " alt="" coords="312,107,212,88,212,83,317,105"/>
+</map>

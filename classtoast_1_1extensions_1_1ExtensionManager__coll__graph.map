@@ -1,0 +1,36 @@
+<map id="toast::extensions::ExtensionManager" name="toast::extensions::ExtensionManager">
+<area shape="rect" id="Node000001" title="Owns every extension of the open project, from git checkout to loaded library." alt="" coords="811,411,953,455"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="455,18,600,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="616,44,661,49,706,59,750,77,789,104,819,139,842,180,859,223,870,267,882,349,884,411,879,409,877,349,865,268,853,224,837,182,814,143,785,108,748,82,705,65,660,54,617,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="31,53,134,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="148,61,456,50,453,54,150,66"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="445,129,611,156"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="147,82,184,90,446,129,442,133,183,95,150,87"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="626,149,668,158,711,171,752,191,789,216,810,238,827,263,854,316,871,368,880,411,875,409,866,370,849,318,823,266,805,242,785,220,749,195,709,176,667,163,627,154"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1extensions_1_1Paths.html" title="Where the manager reads and writes." alt="" coords="457,201,598,246"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="614,233,702,258,747,277,789,302,816,326,840,355,873,411,868,410,836,358,813,330,785,306,745,282,701,263,615,239"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,203,160,231"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="174,216,459,221,455,225,176,221"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="434,279,622,323"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="637,323,713,345,788,373,851,410,845,410,786,378,711,350,637,328"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="16,333,149,360"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="158,327,183,322,314,309,435,303,431,306,314,314,184,328,161,331"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="447,358,609,420"/>
+<area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="118,366,151,381,184,392,252,403,322,406,388,404,448,400,444,402,388,409,322,411,252,408,183,397,149,386,120,371"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="624,398,813,424,808,425,625,404"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="451,444,604,489"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="619,460,787,446,813,445,808,446,787,451,620,465"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="28,461,137,488"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="151,472,393,470,453,469,448,471,393,475,153,477"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="424,513,632,558"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="646,522,716,508,786,488,819,472,847,457,852,455,821,477,788,493,718,514,648,527"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="18,589,147,616"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="161,584,183,580,425,546,423,550,184,585,163,589"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="417,582,639,644"/>
+<area shape="poly" id="edge16_Node000014_Node000013" title=" " alt="" coords="118,622,150,638,184,650,242,660,287,662,392,649,433,644,428,645,393,655,288,668,241,666,183,655,148,643,118,627"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="654,598,722,579,755,566,786,549,812,528,834,503,867,458,871,455,838,507,815,532,788,554,757,571,723,585,655,603"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="503,669,552,696"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="568,682,616,680,673,672,732,655,760,642,785,625,805,607,821,586,847,539,864,493,875,458,879,454,869,495,852,542,826,589,809,611,789,630,763,647,734,660,675,678,617,685,568,687"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="477,722,579,750"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="594,744,641,746,691,743,741,730,764,719,785,705,812,679,833,648,849,613,860,577,874,509,879,458,882,454,879,509,866,579,854,615,837,650,816,682,789,710,767,724,743,735,692,748,641,752,594,749"/>
+</map>

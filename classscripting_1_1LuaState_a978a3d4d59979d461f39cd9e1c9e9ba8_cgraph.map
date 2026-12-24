@@ -1,0 +1,16 @@
+<map id="scripting::LuaState::~LuaState" name="scripting::LuaState::~LuaState">
+<area shape="rect" id="Node000001" title="Drops every event subscription, runs pending destroyers and closes every interpreter." alt="" coords="5,75,148,119"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a80edf18f5b2009a7096f8a4834d98a38" title="Locks an entry and records ownership on this thread; runs pending destroyers on the outermost lock." alt="" coords="222,17,364,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,76,209,61,204,64,149,81"/>
+<area shape="rect" id="Node000007" href="$namespacescripting.html#a74ed9ce52148058d701275eae0cc9c30" title="Drops every Lua event subscription in the process, called when the interpreter pool shuts down." alt="" coords="196,121,390,166"/>
+<area shape="poly" id="edge3_Node000001_Node000007" title=" " alt="" coords="147,110,183,118,178,120,148,115"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a1455b0c92a2e8516e632c8373aa6cafb" title="Runs queued destroyers until none are left (a destroyer may queue more)." alt="" coords="466,5,609,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="364,34,454,31,449,33,365,39"/>
+<area shape="poly" id="edge4_Node000007_Node000007" title=" " alt="" coords="252,120,250,111,257,102,271,97,293,95,316,97,332,106,326,106,315,102,293,100,273,102,260,107,255,113,256,122"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1LuaEventRegistry.html#ad139a6f5c26b1fa2dea617c697cb35ee" title=" " alt="" coords="438,75,637,119"/>
+<area shape="poly" id="edge5_Node000007_Node000008" title=" " alt="" coords="390,122,425,118,420,120,391,128"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1LuaCallback.html#ac983faf8667508a339cb5ba1b721c8f1" title="Empty callback; operator bool is false and every call returns false/nullopt." alt="" coords="456,144,620,189"/>
+<area shape="poly" id="edge6_Node000007_Node000009" title=" " alt="" coords="390,150,443,157,438,158,391,155"/>
+<area shape="rect" id="Node000191" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/make_move_iterator.html#" title=" " alt="" coords="446,212,630,240"/>
+<area shape="poly" id="edge7_Node000007_Node000191" title=" " alt="" coords="347,164,439,198,463,208,458,208,437,204,346,169"/>
+</map>

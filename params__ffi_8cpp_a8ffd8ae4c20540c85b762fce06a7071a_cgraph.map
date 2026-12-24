@@ -1,0 +1,6 @@
+<map id="toast_settings_active_path" name="toast_settings_active_path">
+<area shape="rect" id="Node000001" title="Returns the folder of the layer that edits currently go to." alt="" coords="5,29,202,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="61,29,55,20,60,11,77,5,104,3,132,5,150,14,144,14,131,10,103,8,78,10,63,15,60,20,66,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="250,29,451,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,41,237,43,232,43,202,46"/>
+</map>

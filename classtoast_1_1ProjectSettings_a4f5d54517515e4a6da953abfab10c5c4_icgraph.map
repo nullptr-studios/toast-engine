@@ -1,0 +1,7 @@
+<map id="toast::ProjectSettings::maxTickRate" name="toast::ProjectSettings::maxTickRate">
+<area shape="rect" id="Node000001" title="Shortcut for params::projectParams().max_tick_rate." alt="" coords="208,29,368,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="319,13,308,10,288,8,269,10,257,15,252,21,253,30,249,27,247,19,254,10,268,5,288,3,310,5,324,14"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html#ae14be3f20060d18ef56663da722aaf38" title="Returns the frame cap the host loop should keep to." alt="" coords="5,38,160,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="190,52,160,54,160,49,195,51"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="116,23,105,19,82,16,61,18,50,23,47,29,52,37,47,37,41,29,46,19,60,13,83,11,107,14,121,22"/>
+</map>

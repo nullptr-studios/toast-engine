@@ -1,0 +1,10 @@
+<map id="toast_log_invalidate_backtraces" name="toast_log_invalidate_backtraces">
+<area shape="rect" id="Node000001" title="Forgets cached backtrace symbols." alt="" coords="5,29,159,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="38,28,37,19,44,10,60,5,82,3,107,5,123,14,118,15,105,10,82,8,61,10,48,15,42,21,44,29"/>
+<area shape="rect" id="Node000002" href="$namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="207,29,414,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,49,194,51,188,52,159,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="267,27,265,19,273,10,288,5,310,3,335,5,351,14,346,14,334,10,310,8,289,10,276,15,270,21,272,30"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="462,29,635,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="414,49,449,52,444,52,414,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="504,27,502,19,510,10,525,5,549,3,574,5,591,15,586,14,573,10,549,8,526,10,513,15,507,21,508,30"/>
+</map>

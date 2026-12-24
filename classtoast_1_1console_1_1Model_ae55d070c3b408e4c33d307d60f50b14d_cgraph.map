@@ -1,0 +1,16 @@
+<map id="toast::console::Model::pinnedLines" name="toast::console::Model::pinnedLines">
+<area shape="rect" id="Node000001" title="Formats every pin as label = value." alt="" coords="5,48,166,92"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#ac724e89c2bcb92a55d212b8773bf871d" title="Reads a pin&#39;s current label and value." alt="" coords="214,48,374,92"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,67,201,69,195,71,166,72"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="712,5,806,33"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="159,44,213,33,348,18,482,11,603,11,699,16,694,16,603,16,482,17,348,23,214,38,161,49"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="422,131,610,158"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="164,90,214,102,313,119,409,134,404,134,312,124,213,107,164,95"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="374,59,699,25,695,27,375,64"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="658,93,860,121"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="374,73,611,93,646,98,640,98,610,98,374,79"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="363,90,461,125,455,125,362,95"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="544,128,714,41,719,40,546,133"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="610,127,647,124,652,124,611,133"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="478,129,472,122,477,112,492,106,516,104,542,107,558,116,553,115,541,112,516,109,493,111,480,116,477,121,483,131"/>
+</map>

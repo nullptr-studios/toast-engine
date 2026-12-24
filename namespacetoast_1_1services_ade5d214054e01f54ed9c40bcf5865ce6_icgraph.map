@@ -1,0 +1,106 @@
+<map id="toast::services::get" name="toast::services::get">
+<area shape="rect" id="Node000001" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="1166,1180,1311,1208"/>
+<area shape="poly" id="edge27_Node000001_Node000001" title=" " alt="" coords="1277,1165,1264,1161,1238,1159,1214,1161,1201,1165,1197,1171,1203,1180,1198,1179,1192,1171,1197,1161,1213,1155,1238,1153,1266,1156,1282,1165"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo.html#a0f30e42eeeb9bf16577e680915941af3" title="Whether a provider exists and is showing gizmos." alt="" coords="930,29,1080,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1233,1163,1222,936,1199,589,1182,414,1163,258,1141,140,1128,101,1116,77,1099,63,1081,54,1080,49,1102,59,1120,73,1133,99,1146,139,1168,258,1188,413,1204,589,1227,935,1238,1165"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#aaff4f167bd56ff870bb3e63ceab3efd2" title="Points the viewport at the editor camera, or the game camera, if this is the active workspace." alt="" coords="896,724,1114,768"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="1232,1163,1221,1098,1201,1010,1167,913,1143,866,1116,824,1086,794,1054,771,1053,766,1089,790,1120,820,1148,864,1172,911,1206,1008,1227,1097,1236,1166"/>
+<area shape="rect" id="Node000014" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="348,818,518,863"/>
+<area shape="poly" id="edge30_Node000001_Node000014" title=" " alt="" coords="1231,1163,1221,1111,1200,1043,1185,1008,1166,975,1144,944,1116,919,1071,895,1007,877,930,863,843,854,666,844,519,842,517,837,667,838,844,848,930,858,1008,872,1073,890,1119,914,1148,941,1171,972,1190,1006,1205,1041,1226,1110,1236,1166"/>
+<area shape="rect" id="Node000016" href="$classeditor_1_1EditorExtension.html#a828e8be663e005dc3db2466b7ec84710" title="Detaches every workspace from the viewport: owner, secondary owner, camera override,..." alt="" coords="920,1062,1090,1107"/>
+<area shape="poly" id="edge8_Node000001_Node000016" title=" " alt="" coords="1202,1171,1163,1147,1117,1122,1088,1110,1088,1105,1119,1117,1166,1142,1208,1171"/>
+<area shape="rect" id="Node000019" href="$namespacetoast_1_1gizmo.html#a58aa3c31df15ab36113642cac9f183fa" title="Shows a custom gizmo, see IGizmos::custom()." alt="" coords="926,1155,1084,1182"/>
+<area shape="poly" id="edge11_Node000001_Node000019" title=" " alt="" coords="1148,1185,1085,1180,1084,1174,1153,1184"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#a9b22dbe6816de181f30d35d489606361" title="Draws the gizmo; the extension calls it each tick when not playing." alt="" coords="612,1364,827,1392"/>
+<area shape="poly" id="edge19_Node000001_Node000023" title=" " alt="" coords="1148,1198,1079,1205,1003,1214,938,1228,912,1237,894,1247,882,1258,876,1271,871,1298,866,1326,858,1340,846,1353,825,1366,823,1361,843,1349,854,1337,861,1324,865,1297,870,1269,878,1255,891,1242,910,1232,936,1223,1003,1209,1078,1200,1153,1196"/>
+<area shape="rect" id="Node000024" href="$namespacetoast_1_1debug.html#a334b39b4c68fb78fceb7944e2c088bfe" title="Returns whether anything provides debug drawing right now." alt="" coords="924,1280,1086,1308"/>
+<area shape="poly" id="edge20_Node000001_Node000024" title=" " alt="" coords="1188,1215,1041,1282,1039,1277,1193,1213"/>
+<area shape="rect" id="Node000026" href="$classtoast_1_1Workspace.html#a207d83b9eedec388016c02cc0b8cf525" title="Returns whether an extension gizmo is under the pointer and wants the press." alt="" coords="330,154,536,199"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="1234,1164,1230,987,1215,721,1200,582,1179,454,1151,347,1134,305,1115,273,1089,242,1059,215,1026,193,991,175,914,149,832,136,749,132,668,136,594,145,531,156,528,152,593,140,668,131,749,127,833,131,915,144,993,170,1029,188,1063,211,1093,238,1120,270,1139,303,1156,345,1184,453,1205,582,1220,721,1236,987,1239,1166"/>
+<area shape="rect" id="Node000027" href="$namespacetoast_1_1gizmo.html#a8736a620df9b81d277afa0e72b0a8153" title="Shows a clickable icon, see IGizmos::icon()." alt="" coords="936,1356,1074,1384"/>
+<area shape="poly" id="edge28_Node000001_Node000027" title=" " alt="" coords="1219,1219,1176,1271,1119,1321,1084,1342,1049,1358,1046,1353,1082,1337,1116,1317,1172,1267,1215,1222"/>
+<area shape="rect" id="Node000028" href="$classtoast_1_1Workspace.html#aa60c8a987a10436babe8a129b6376f21" title="Updates the preview, draws the ruler and sends RulerChanged if labels moved." alt="" coords="906,1457,1104,1485"/>
+<area shape="poly" id="edge31_Node000001_Node000028" title=" " alt="" coords="1233,1221,1220,1271,1198,1330,1165,1390,1144,1417,1119,1441,1088,1459,1086,1454,1116,1437,1140,1414,1161,1387,1193,1327,1215,1269,1229,1225"/>
+<area shape="rect" id="Node000029" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="637,1492,802,1520"/>
+<area shape="poly" id="edge43_Node000001_Node000029" title=" " alt="" coords="1230,1221,1216,1263,1192,1310,1160,1358,1119,1397,1089,1415,1061,1425,1009,1430,956,1432,926,1437,894,1448,870,1465,846,1482,804,1495,802,1490,843,1477,867,1460,891,1443,925,1432,955,1426,1009,1425,1060,1420,1087,1411,1116,1393,1156,1354,1188,1308,1211,1261,1226,1224"/>
+<area shape="rect" id="Node000031" href="$classeditor_1_1EditorExtension.html#a7c1de392cfdfccb4fbe535d1f0283404" title="Sends the renderer&#39;s debug view names as ViewportDebugViews, empty with no viewport." alt="" coords="920,929,1090,974"/>
+<area shape="poly" id="edge33_Node000001_Node000031" title=" " alt="" coords="1224,1165,1208,1129,1184,1084,1154,1039,1116,999,1081,977,1081,971,1119,994,1158,1035,1189,1082,1213,1127,1229,1166"/>
+<area shape="rect" id="Node000032" href="$classeditor_1_1EditorExtension.html#a4950f4d844566280abdac2769cf5eb6b" title="Tells the renderer what to draw this frame." alt="" coords="635,929,804,974"/>
+<area shape="poly" id="edge41_Node000001_Node000032" title=" " alt="" coords="1219,1166,1178,1109,1149,1078,1116,1052,1072,1036,991,1015,805,972,804,966,993,1009,1074,1031,1119,1048,1153,1074,1182,1105,1224,1167"/>
+<area shape="rect" id="Node000034" href="$classtoast_1_1FlyCamera.html#a96f3292bf6ee8cf7767f09a0dcdc9ab7" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="919,1559,1091,1586"/>
+<area shape="poly" id="edge36_Node000001_Node000034" title=" " alt="" coords="1237,1221,1231,1289,1212,1375,1197,1420,1177,1464,1151,1506,1119,1543,1091,1561,1089,1556,1116,1538,1147,1503,1172,1462,1192,1418,1207,1373,1226,1288,1234,1225"/>
+<area shape="rect" id="Node000035" href="$classtoast_1_1FlyCamera.html#a995bc6dc74f2fd6540b5d41c6394f179" title="Starts or stops with the setting, then moves and pushes the camera." alt="" coords="637,1555,802,1582"/>
+<area shape="poly" id="edge42_Node000001_Node000035" title=" " alt="" coords="1236,1221,1228,1282,1209,1357,1193,1396,1174,1434,1149,1469,1119,1499,1074,1515,993,1532,803,1561,802,1555,992,1526,1073,1510,1116,1494,1145,1465,1169,1431,1188,1394,1203,1355,1223,1281,1233,1225"/>
+<area shape="rect" id="Node000036" href="$classtoast_1_1FlyCamera.html#a2b002b4a0abb4271c2d8c7398baeaefe" title="Hands the camera back to the game and lets go of WASD, does nothing when it isn&#39;t flying." alt="" coords="920,1611,1090,1638"/>
+<area shape="poly" id="edge38_Node000001_Node000036" title=" " alt="" coords="1239,1221,1237,1299,1221,1400,1206,1454,1185,1507,1156,1557,1119,1600,1091,1617,1089,1612,1116,1596,1152,1554,1180,1505,1201,1453,1216,1399,1231,1298,1236,1225"/>
+<area shape="rect" id="Node000038" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="906,452,1104,496"/>
+<area shape="poly" id="edge44_Node000001_Node000038" title=" " alt="" coords="1229,1164,1189,973,1156,843,1115,712,1063,590,1019,499,1019,494,1068,588,1120,710,1161,841,1194,972,1234,1166"/>
+<area shape="rect" id="Node000054" href="$editor__extension_8cpp.html#ae935d3980f36a9f98716a6e34e41a6bf" title="Looks up the renderer&#39;s viewport on every call, since a renderer can come and go." alt="" coords="919,1663,1091,1690"/>
+<area shape="poly" id="edge58_Node000001_Node000054" title=" " alt="" coords="1235,1221,1221,1320,1197,1448,1181,1513,1163,1571,1142,1619,1120,1652,1092,1669,1090,1664,1116,1648,1138,1616,1158,1569,1176,1511,1192,1447,1216,1319,1232,1225"/>
+<area shape="rect" id="Node000055" href="$classtoast_1_1Workspace.html#a494f5affeb72e1dd235fce5b3ce5a0ef" title="Asks the renderer&#39;s viewport for its size." alt="" coords="892,283,1118,310"/>
+<area shape="poly" id="edge59_Node000001_Node000055" title=" " alt="" coords="1235,1164,1233,1045,1218,863,1204,758,1182,650,1153,543,1115,440,1094,401,1068,365,1022,313,1021,308,1072,362,1099,398,1120,438,1158,541,1187,649,1209,757,1224,862,1238,1045,1240,1166"/>
+<area shape="rect" id="Node000056" href="$classtoast_1_1Workspace.html#a11eedd2cd8fcf5bd1895aa8cf82ba915" title="Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees t..." alt="" coords="934,1714,1076,1759"/>
+<area shape="poly" id="edge66_Node000001_Node000056" title=" " alt="" coords="1236,1221,1223,1329,1199,1473,1183,1545,1165,1611,1144,1666,1120,1704,1100,1719,1077,1729,1076,1724,1097,1714,1116,1700,1139,1664,1160,1610,1178,1544,1194,1472,1218,1329,1232,1225"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1044,15,1031,10,1005,8,981,10,967,15,964,20,970,29,965,29,959,20,964,11,980,5,1005,3,1032,5,1049,13"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,513,271,541"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="945,717,897,697,844,679,765,661,698,653,581,650,524,649,464,645,396,636,318,616,273,601,230,581,164,544,162,539,232,576,275,596,319,611,397,630,464,640,524,644,581,644,698,647,766,656,845,674,899,692,950,716"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="632,689,808,734"/>
+<area shape="poly" id="edge5_Node000003_Node000013" title=" " alt="" coords="878,732,809,724,807,719,883,730"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="626,758,813,803"/>
+<area shape="poly" id="edge7_Node000003_Node000015" title=" " alt="" coords="878,762,815,771,813,767,882,760"/>
+<area shape="poly" id="edge6_Node000013_Node000014" title=" " alt="" coords="615,739,596,748,527,784,469,819,465,816,524,779,594,743,619,736"/>
+<area shape="rect" id="Node000017" href="$classeditor_1_1EditorExtension.html#ad6c6140a975c6673995806ddc9faa9f1" title="Saves every editing workspace to the reload stash, then removes them all." alt="" coords="635,1068,804,1112"/>
+<area shape="poly" id="edge9_Node000016_Node000017" title=" " alt="" coords="902,1087,806,1091,804,1086,907,1085"/>
+<area shape="rect" id="Node000018" href="$classeditor_1_1EditorExtension.html#af72fa512f4b340886c951fa581588700" title="Clears the viewport and withdraws the host so extensions drop their registrations; the context is unu..." alt="" coords="635,998,804,1043"/>
+<area shape="poly" id="edge10_Node000016_Node000018" title=" " alt="" coords="903,1063,805,1042,804,1037,908,1061"/>
+<area shape="poly" id="edge12_Node000019_Node000019" title=" " alt="" coords="1043,1140,1031,1136,1005,1133,981,1135,967,1140,964,1145,970,1155,965,1154,959,1146,964,1136,980,1130,1005,1128,1032,1131,1049,1139"/>
+<area shape="rect" id="Node000020" href="$namespacetoast_1_1gizmo.html#aa15d611e49a091d9e217ee4fc77859ef" title="Shows a rotate gizmo." alt="" coords="645,1160,794,1188"/>
+<area shape="poly" id="edge13_Node000019_Node000020" title=" " alt="" coords="908,1171,795,1175,794,1170,913,1169"/>
+<area shape="rect" id="Node000021" href="$namespacetoast_1_1gizmo.html#a083049c1a6b99e22a849dbe4c9f65363" title="Shows a scale gizmo." alt="" coords="648,1236,792,1264"/>
+<area shape="poly" id="edge15_Node000019_Node000021" title=" " alt="" coords="937,1188,893,1203,772,1238,770,1233,892,1198,941,1186"/>
+<area shape="rect" id="Node000022" href="$namespacetoast_1_1gizmo.html#a1dc4a31b7dc4d2322cf1652b38e14faa" title="Shows a move gizmo." alt="" coords="636,1312,804,1340"/>
+<area shape="poly" id="edge17_Node000019_Node000022" title=" " alt="" coords="910,1190,894,1203,878,1220,870,1238,862,1258,846,1277,812,1299,776,1314,774,1309,810,1294,843,1273,858,1255,865,1236,874,1217,891,1198,914,1187"/>
+<area shape="poly" id="edge14_Node000020_Node000020" title=" " alt="" coords="768,1146,752,1141,720,1139,690,1141,673,1146,669,1151,676,1160,671,1159,664,1151,670,1141,689,1135,720,1133,754,1136,773,1145"/>
+<area shape="poly" id="edge16_Node000021_Node000021" title=" " alt="" coords="768,1222,752,1217,720,1215,690,1217,673,1222,669,1227,676,1236,671,1235,664,1227,670,1217,689,1211,720,1209,754,1212,773,1221"/>
+<area shape="poly" id="edge18_Node000022_Node000022" title=" " alt="" coords="768,1297,752,1293,720,1291,690,1293,673,1298,669,1303,676,1312,671,1311,664,1303,670,1293,689,1287,720,1285,754,1288,773,1297"/>
+<area shape="poly" id="edge21_Node000024_Node000023" title=" " alt="" coords="912,1314,894,1323,870,1338,845,1354,808,1366,806,1361,843,1349,867,1334,891,1318,916,1311"/>
+<area shape="poly" id="edge22_Node000024_Node000024" title=" " alt="" coords="1043,1265,1031,1261,1005,1259,981,1261,967,1265,964,1271,970,1280,965,1279,959,1271,964,1261,980,1255,1005,1253,1032,1256,1049,1265"/>
+<area shape="rect" id="Node000025" href="$namespacetoast_1_1debug.html#a9213184510d83ff93f3b6a3859856fea" title="Runs the registered drawers, called by the debug&#45;draw provider, usually once a frame." alt="" coords="627,1440,812,1468"/>
+<area shape="poly" id="edge23_Node000024_Node000025" title=" " alt="" coords="912,1309,894,1323,877,1342,870,1362,863,1383,846,1405,813,1427,778,1442,776,1437,811,1422,843,1401,858,1381,865,1360,873,1339,891,1318,907,1312"/>
+<area shape="poly" id="edge24_Node000025_Node000025" title=" " alt="" coords="768,1425,752,1421,720,1419,690,1421,673,1426,669,1431,676,1440,671,1439,664,1431,670,1421,689,1415,720,1413,754,1416,773,1425"/>
+<area shape="poly" id="edge26_Node000026_Node000004" title=" " alt="" coords="396,212,321,296,220,421,152,514,147,512,216,418,317,292,399,207"/>
+<area shape="poly" id="edge29_Node000027_Node000027" title=" " alt="" coords="1043,1341,1031,1337,1005,1335,981,1337,967,1341,964,1347,970,1356,965,1355,959,1347,964,1337,980,1331,1005,1329,1032,1332,1049,1341"/>
+<area shape="poly" id="edge32_Node000028_Node000029" title=" " alt="" coords="887,1486,803,1498,802,1493,893,1484"/>
+<area shape="poly" id="edge34_Node000031_Node000014" title=" " alt="" coords="903,930,844,919,519,858,517,853,845,914,908,928"/>
+<area shape="poly" id="edge35_Node000031_Node000032" title=" " alt="" coords="902,952,806,954,804,949,907,950"/>
+<area shape="poly" id="edge37_Node000034_Node000035" title=" " alt="" coords="901,1571,803,1572,803,1567,907,1571"/>
+<area shape="poly" id="edge39_Node000036_Node000035" title=" " alt="" coords="913,1607,794,1586,794,1580,919,1607"/>
+<area shape="rect" id="Node000037" href="$classtoast_1_1FlyCamera.html#aa6045b5b11fb8eaad343a22f813cd4ee" title="Clears the camera override if it was flying." alt="" coords="649,1606,790,1651"/>
+<area shape="poly" id="edge40_Node000036_Node000037" title=" " alt="" coords="902,1626,791,1630,790,1625,907,1626"/>
+<area shape="rect" id="Node000039" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="595,485,844,513"/>
+<area shape="poly" id="edge45_Node000038_Node000039" title=" " alt="" coords="888,485,846,490,844,486,892,483"/>
+<area shape="rect" id="Node000040" href="$classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" title="Steps the selection by one snap step along the last handle grabbed." alt="" coords="321,575,544,602"/>
+<area shape="poly" id="edge47_Node000038_Node000040" title=" " alt="" coords="945,505,899,528,845,546,768,563,689,575,546,588,544,583,688,570,767,558,844,541,897,523,949,502"/>
+<area shape="rect" id="Node000041" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="319,376,546,420"/>
+<area shape="poly" id="edge49_Node000038_Node000041" title=" " alt="" coords="888,462,595,426,548,418,546,414,595,421,893,459"/>
+<area shape="rect" id="Node000043" href="$classtoast_1_1Workspace.html#a88b398b8eda1b1b3c037738631423c37" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="612,384,828,412"/>
+<area shape="poly" id="edge50_Node000038_Node000043" title=" " alt="" coords="904,448,844,432,778,415,777,410,845,427,909,446"/>
+<area shape="rect" id="Node000044" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="319,445,547,490"/>
+<area shape="poly" id="edge55_Node000038_Node000044" title=" " alt="" coords="930,503,890,517,845,527,775,537,720,541,664,538,594,527,536,512,485,493,483,488,538,507,596,522,665,532,720,535,774,532,844,522,889,512,934,500"/>
+<area shape="rect" id="Node000047" href="$classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="319,306,547,351"/>
+<area shape="poly" id="edge56_Node000038_Node000047" title=" " alt="" coords="962,442,908,406,876,389,843,375,768,354,691,340,615,333,549,329,546,325,616,327,692,335,770,349,845,370,879,384,911,402,967,441"/>
+<area shape="rect" id="Node000048" href="$classtoast_1_1Workspace.html#abd714c25470ba4826abdbfd959b7693e" title="Builds a world ray through a viewport pixel." alt="" coords="614,283,825,310"/>
+<area shape="poly" id="edge57_Node000038_Node000048" title=" " alt="" coords="973,440,917,384,881,355,843,331,801,313,799,308,846,326,884,351,920,380,978,439"/>
+<area shape="poly" id="edge46_Node000039_Node000004" title=" " alt="" coords="578,508,272,523,270,518,582,504"/>
+<area shape="poly" id="edge48_Node000040_Node000004" title=" " alt="" coords="346,573,209,544,207,539,350,569"/>
+<area shape="poly" id="edge51_Node000043_Node000041" title=" " alt="" coords="593,399,548,400,546,396,598,396"/>
+<area shape="poly" id="edge52_Node000043_Node000044" title=" " alt="" coords="642,418,530,446,526,442,646,414"/>
+<area shape="poly" id="edge53_Node000043_Node000047" title=" " alt="" coords="642,381,529,354,527,349,647,378"/>
+<area shape="poly" id="edge54_Node000047_Node000004" title=" " alt="" coords="327,360,320,365,267,402,219,444,153,514,148,512,215,440,264,398,317,361,331,356"/>
+<area shape="poly" id="edge60_Node000055_Node000039" title=" " alt="" coords="974,323,918,371,846,425,748,487,744,483,843,421,914,367,977,319"/>
+<area shape="poly" id="edge61_Node000055_Node000041" title=" " alt="" coords="965,275,893,240,846,221,796,206,744,197,692,196,642,206,597,229,582,243,574,259,571,293,569,329,563,347,549,365,533,377,529,373,545,361,558,345,564,328,566,292,569,257,578,240,593,225,640,201,691,191,744,192,797,201,848,216,895,235,970,274"/>
+<area shape="poly" id="edge62_Node000055_Node000043" title=" " alt="" coords="947,318,763,386,760,381,951,314"/>
+<area shape="poly" id="edge63_Node000055_Node000044" title=" " alt="" coords="956,277,881,253,835,242,786,234,736,231,686,236,639,249,597,273,580,290,572,308,570,328,571,349,571,392,564,413,549,434,534,446,530,443,545,431,559,411,566,391,566,349,565,328,567,307,576,287,593,269,637,244,685,231,736,226,787,229,836,236,883,248,960,275"/>
+<area shape="poly" id="edge64_Node000055_Node000047" title=" " alt="" coords="978,272,921,222,884,197,843,179,775,159,719,151,663,157,596,179,573,196,536,231,458,307,454,305,532,227,570,192,594,174,662,152,719,145,776,153,845,174,886,193,924,218,983,271"/>
+<area shape="poly" id="edge65_Node000055_Node000048" title=" " alt="" coords="875,298,827,299,824,294,879,295"/>
+</map>

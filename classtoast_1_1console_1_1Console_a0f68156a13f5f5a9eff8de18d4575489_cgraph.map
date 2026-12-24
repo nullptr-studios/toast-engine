@@ -1,0 +1,11 @@
+<map id="toast::console::Console::onChar" name="toast::console::Console::onChar">
+<area shape="rect" id="Node000001" title="Types one character, if the console is open." alt="" coords="5,75,178,119"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#adfbd595e5801abd8eb474d46e8e63da9" title="Recomputes completions for the current line and selects the first." alt="" coords="226,75,398,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,94,213,96,208,98,179,100"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="458,5,619,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,72,446,56,451,54,388,77"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1console_1_1LineEditor.html#a785ef92d2e20402d1e3f2ae633dbd8de" title="Returns the cursor." alt="" coords="446,75,631,119"/>
+<area shape="poly" id="edge3_Node000002_Node000012" title=" " alt="" coords="398,94,433,97,428,97,399,100"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="446,144,631,189"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="388,117,451,139,446,139,387,123"/>
+</map>

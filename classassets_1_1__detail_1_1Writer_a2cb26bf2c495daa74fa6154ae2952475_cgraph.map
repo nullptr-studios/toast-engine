@@ -1,0 +1,5 @@
+<map id="assets::_detail::Writer::writeArray" name="assets::_detail::Writer::writeArray">
+<area shape="rect" id="Node000001" title="Appends a u32 count and the elements&#39; raw bytes." alt="" coords="5,5,169,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1__detail_1_1Writer.html#a63b6af45335aeea98901d2652ec1b2bc" title="Appends the raw bytes of value." alt="" coords="217,5,380,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,25,204,27,198,28,169,30"/>
+</map>

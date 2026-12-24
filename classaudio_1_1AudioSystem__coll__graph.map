@@ -1,0 +1,40 @@
+<map id="audio::AudioSystem" name="audio::AudioSystem">
+<area shape="rect" id="Node000001" title="Wraps the FMOD Studio system, and is the only code that owns banks and event instances." alt="" coords="855,468,1006,496"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="898,450,909,444,931,441,950,444,963,450,967,459,961,470,958,466,961,459,959,453,949,449,931,447,911,449,901,455"/>
+<area shape="rect" id="Node000002" href="$structaudio_1_1AudioSystemConfig.html" title=" " alt="" coords="439,163,631,190"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="646,172,755,178,801,187,833,201,862,230,885,265,903,304,915,343,928,416,932,469,927,467,923,417,910,344,898,305,881,268,858,234,829,205,799,192,755,184,647,177"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="56,124,106,152"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="118,122,250,84,339,65,438,53,541,50,593,54,645,62,695,74,743,91,790,114,833,143,852,166,870,203,899,299,919,397,930,469,925,466,914,398,894,300,865,205,848,169,829,147,787,118,741,96,693,79,644,67,593,59,541,56,438,58,340,71,251,89,122,126"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="119,145,181,156,315,168,440,174,436,178,315,174,180,162,122,150"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="38,203,124,230"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="138,215,257,213,394,203,478,189,473,193,395,208,258,218,141,220"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="441,216,629,244"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="644,227,754,234,800,243,832,257,858,280,878,307,894,336,907,367,923,425,930,469,926,467,918,426,902,369,890,339,874,310,854,283,830,262,799,248,753,240,645,232"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="469,272,600,300"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="615,284,739,291,794,300,832,314,853,330,871,349,898,392,917,434,928,469,923,467,912,436,894,395,866,353,849,334,830,319,793,305,738,296,617,289"/>
+<area shape="rect" id="Node000008" href="$classevent_1_1Listener.html" title="Owns a set of event subscriptions and removes them all when destroyed." alt="" coords="476,328,594,356"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="609,341,735,348,792,357,832,369,863,390,889,417,924,468,919,467,885,420,860,394,830,374,791,362,734,354,611,346"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="24,328,138,356"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="153,339,477,340,474,344,155,344"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="489,403,580,430"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="596,425,675,438,857,469,852,471,675,444,597,430"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="425,455,644,517"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="659,514,675,516,753,524,787,522,830,516,866,506,902,495,897,497,868,512,832,521,788,528,753,529,675,521,660,519"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="5,506,157,551"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="170,515,180,514,426,492,423,497,181,519,173,520"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="425,540,644,602"/>
+<area shape="poly" id="edge15_Node000014_Node000012" title=" " alt="" coords="140,555,181,567,243,576,307,580,427,580,422,583,306,586,243,581,180,572,142,560"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="484,627,586,654"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="601,646,654,647,713,643,773,632,830,609,862,584,888,552,921,498,925,495,892,556,866,588,832,613,775,637,713,649,654,653,602,651"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="660,578,745,573,789,566,830,554,855,542,879,526,914,497,919,495,882,530,858,546,832,559,790,571,746,579,661,584"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="443,679,627,706"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="615,707,667,712,723,710,779,700,805,690,830,677,852,658,871,636,899,584,916,534,925,498,929,494,921,535,904,586,875,639,856,662,832,681,807,695,780,705,723,716,666,717,615,712"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="17,739,145,766"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="115,728,146,713,180,701,248,688,317,682,445,684,440,686,317,687,248,693,181,706,148,718,118,733"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="419,730,651,775"/>
+<area shape="poly" id="edge19_Node000017_Node000016" title=" " alt="" coords="160,750,419,750,417,755,161,755"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="420,804,650,848"/>
+<area shape="poly" id="edge21_Node000018_Node000016" title=" " alt="" coords="116,772,148,790,181,803,241,816,303,824,422,831,417,832,303,829,241,821,180,808,145,794,115,778"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="644,775,691,779,740,776,787,765,829,743,858,718,880,686,897,651,909,614,923,545,927,498,931,494,928,546,914,616,902,653,884,689,862,721,833,748,789,770,741,781,691,784,644,780"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="656,848,701,849,747,845,790,833,829,810,848,788,864,753,893,660,913,564,925,498,929,494,919,565,898,661,869,755,852,791,833,814,792,837,748,850,701,855,656,853"/>
+</map>

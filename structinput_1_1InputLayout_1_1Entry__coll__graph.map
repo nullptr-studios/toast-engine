@@ -1,0 +1,11 @@
+<map id="input::InputLayout::Entry" name="input::InputLayout::Entry">
+<area shape="rect" id="Node000001" title="An action in the layout." alt="" coords="67,229,206,274"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="13,106,100,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,145,126,228,121,229,71,149"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="57,46,59,106,54,105,56,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="124,106,309,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="203,146,152,230,148,227,198,148"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="152,5,281,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="218,46,219,106,214,105,215,51"/>
+</map>

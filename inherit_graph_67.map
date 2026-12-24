@@ -1,3 +1,41 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classeditor_1_1Assets_1_1Curve.html" title=" " alt="" coords="5,5,153,33"/>
+<area shape="rect" id="Node000000" href="$classeditor_1_1__detail_1_1Node.html" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree." alt="" coords="5,84,159,112"/>
+<area shape="rect" id="Node000001" href="$classaudio_1_1AudioContext.html" title="Loads its banks when its scene loads and unloads them when it&#39;s destroyed." alt="" coords="207,57,360,85"/>
+<area shape="poly" id="edge28_Node000000_Node000001" title=" " alt="" coords="173,83,209,80,204,83,175,88"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioEmitter.html" title="Plays an event that isn&#39;t anywhere in particular, such as UI or narration." alt="" coords="208,109,358,137"/>
+<area shape="poly" id="edge29_Node000000_Node000003" title=" " alt="" coords="173,107,210,113,205,115,175,112"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1MusicPlayer.html" title="Plays the tracks of a list, several at once if you ask for it." alt="" coords="211,161,356,189"/>
+<area shape="poly" id="edge30_Node000000_Node000004" title=" " alt="" coords="140,115,160,122,208,146,241,160,236,161,206,151,158,127,142,120"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1IController.html" title="Remembers the device the player used last, hidden from the editor&#39;s node list." alt="" coords="218,5,348,33"/>
+<area shape="poly" id="edge31_Node000000_Node000005" title=" " alt="" coords="128,75,206,43,242,32,238,35,208,48,131,80"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node3D.html" title="A node that exists in the world with a position, rotation and scale." alt="" coords="226,213,340,241"/>
+<area shape="poly" id="edge33_Node000000_Node000007" title=" " alt="" coords="151,117,160,123,177,142,185,162,193,180,208,198,230,213,225,213,205,203,188,183,180,163,173,145,157,126,152,122"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1PlayerController.html" title="Child node that calls its parent&#39;s functions when the player does something." alt="" coords="416,5,583,33"/>
+<area shape="poly" id="edge32_Node000005_Node000006" title=" " alt="" coords="363,17,417,18,412,20,364,22"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioEmitterBase.html" title="Plays one event from a place in the world." alt="" coords="408,161,590,189"/>
+<area shape="poly" id="edge34_Node000007_Node000008" title=" " alt="" coords="355,207,441,189,436,190,356,213"/>
+<area shape="rect" id="Node000013" href="$classaudio_1_1AudioListener.html" title="The place 3D sound is heard from, usually a child of the camera." alt="" coords="422,213,576,241"/>
+<area shape="poly" id="edge39_Node000007_Node000013" title=" " alt="" coords="355,225,424,227,419,228,356,230"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Volume.html" title="Abstract base for a region of space that contributes settings to whatever is inside or near it." alt="" coords="444,265,555,293"/>
+<area shape="poly" id="edge40_Node000007_Node000014" title=" " alt="" coords="355,242,446,266,440,266,355,247"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioBoxEmitter.html" title="Plays an event from the closest point of a box to the listener, such as a waterfall or a wall of mach..." alt="" coords="652,161,827,189"/>
+<area shape="poly" id="edge35_Node000008_Node000009" title=" " alt="" coords="605,173,654,175,649,176,606,178"/>
+<area shape="rect" id="Node000010" href="$classaudio_1_1AudioCapsuleEmitter.html" title="Plays an event from the closest point of a capsule to the listener, such as a stretch of river or a p..." alt="" coords="638,213,841,241"/>
+<area shape="poly" id="edge36_Node000008_Node000010" title=" " alt="" coords="581,190,675,213,669,213,581,196"/>
+<area shape="rect" id="Node000011" href="$classaudio_1_1AudioEmitter3D.html" title="Plays an event from the node&#39;s own position." alt="" coords="655,57,824,85"/>
+<area shape="poly" id="edge37_Node000008_Node000011" title=" " alt="" coords="534,150,582,122,637,95,677,85,672,86,639,100,584,127,536,155"/>
+<area shape="rect" id="Node000012" href="$classaudio_1_1AudioSphereEmitter.html" title="Plays an event from the closest point of a sphere to the listener, such as a bonfire or a crowd." alt="" coords="642,109,837,137"/>
+<area shape="poly" id="edge38_Node000008_Node000012" title=" " alt="" coords="581,155,674,137,669,138,582,160"/>
+<area shape="rect" id="Node000015" href="$classaudio_1_1AudioVolume.html" title="A volume that knows which listeners are inside it." alt="" coords="664,265,815,293"/>
+<area shape="poly" id="edge41_Node000014_Node000015" title=" " alt="" coords="570,277,666,279,661,279,570,282"/>
+<area shape="rect" id="Node000016" href="$classaudio_1_1AmbienceVolume.html" title="Plays random events at random spots of its box while a listener is inside, such as birds in a forest." alt="" coords="889,239,1068,266"/>
+<area shape="poly" id="edge42_Node000015_Node000016" title=" " alt="" coords="830,266,886,263,891,262,831,272"/>
+<area shape="rect" id="Node000017" href="$classaudio_1_1SnapshotVolume.html" title="Fades a snapshot in while a listener is inside, for a muffled cave or an underwater mix." alt="" coords="891,291,1066,318"/>
+<area shape="poly" id="edge43_Node000015_Node000017" title=" " alt="" coords="831,286,893,295,888,295,830,291"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree." alt="" coords="34,136,130,164"/>
+<area shape="poly" id="edge44_Node000002_Node000001" title=" " alt="" coords="140,128,158,121,206,95,240,84,236,87,208,100,160,126,143,132"/>
+<area shape="poly" id="edge45_Node000002_Node000003" title=" " alt="" coords="144,139,210,132,206,135,146,144"/>
+<area shape="poly" id="edge46_Node000002_Node000004" title=" " alt="" coords="145,155,213,165,208,167,146,160"/>
+<area shape="poly" id="edge47_Node000002_Node000005" title=" " alt="" coords="143,130,157,121,173,103,180,84,188,64,205,44,229,32,225,35,208,48,193,66,185,85,177,105,160,125,146,134"/>
+<area shape="poly" id="edge48_Node000002_Node000007" title=" " alt="" coords="131,167,208,198,243,212,237,213,206,203,131,173"/>
 </map>

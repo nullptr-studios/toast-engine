@@ -1,0 +1,9 @@
+<map id="event::ProtoTraits&lt; SignalState &gt;::toProto" name="event::ProtoTraits&lt; SignalState &gt;::toProto">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,60,186,104"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#abac50a5e5dbcbc7c905f4a8d80af9b84" title="Writes a binding into the proto oneof." alt="" coords="234,29,396,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,63,221,59,216,61,187,68"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#a50a0f63c701259121926242e6589d9d8" title="Maps a connection source to the proto enum, the numeric values line up, so it&#39;s a cast." alt="" coords="236,105,394,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="186,95,223,103,218,103,186,100"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="277,28,271,20,276,11,291,5,315,3,341,5,356,14,351,14,339,10,315,8,292,10,280,15,276,20,282,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="277,104,271,96,276,87,291,81,315,79,341,81,356,90,351,90,339,86,315,84,292,86,280,91,276,96,282,106"/>
+</map>

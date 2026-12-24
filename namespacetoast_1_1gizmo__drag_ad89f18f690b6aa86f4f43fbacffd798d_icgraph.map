@@ -1,0 +1,8 @@
+<map id="toast::gizmo_drag::scaleAxisFactor" name="toast::gizmo_drag::scaleAxisFactor">
+<area shape="rect" id="Node000001" title="Returns the unsnapped factor a scale drag along an axis has reached." alt="" coords="589,29,735,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="699,14,686,10,662,8,640,10,627,15,621,21,622,30,618,27,616,19,624,10,639,5,662,3,688,5,704,15"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="313,29,541,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="571,52,542,54,541,49,576,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="5,38,265,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="294,52,265,54,265,49,299,52"/>
+</map>

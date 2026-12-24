@@ -1,0 +1,9 @@
+<map id="audio::setVcaVolume" name="audio::setVcaVolume">
+<area shape="rect" id="Node000001" title="Sets the volume of a VCA." alt="" coords="5,44,164,72"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="226,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,45,213,40,208,41,165,50"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="212,74,392,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,66,199,73,193,74,164,72"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="440,65,591,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="392,85,427,88,422,88,392,90"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::Node3D::markDependantsDirty" name="toast::Node3D::markDependantsDirty">
+<area shape="rect" id="Node000001" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="5,5,240,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="288,14,426,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="240,25,275,28,270,28,240,30"/>
+</map>

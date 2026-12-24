@@ -1,0 +1,9 @@
+<map id="discord::presence::set" name="discord::presence::set">
+<area shape="rect" id="Node000001" title="Shows a presence, replacing the previous one." alt="" coords="228,44,391,72"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="345,28,333,25,309,23,287,25,274,29,271,35,277,44,272,43,266,35,271,25,286,19,309,17,335,20,350,29"/>
+<area shape="rect" id="Node000002" href="$discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2" title="Starts the client, which the extension already does for you." alt="" coords="39,5,146,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="211,42,146,31,146,26,216,40"/>
+<area shape="rect" id="Node000003" href="$toast-discord_2src_2discord_2ffi_8cpp.html#a91336036af0359f50725af4b1f5d28f9" title="Shows a presence, to see how it looks before writing code." alt="" coords="5,81,180,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="215,74,177,83,176,78,210,75"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="128,66,117,62,92,60,70,62,58,67,55,72,60,81,55,81,49,72,54,63,69,57,93,55,118,57,133,66"/>
+</map>

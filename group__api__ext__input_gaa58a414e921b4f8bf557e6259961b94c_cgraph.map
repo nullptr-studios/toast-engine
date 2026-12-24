@@ -1,0 +1,8 @@
+<map id="input::hapticBackends" name="input::hapticBackends">
+<area shape="rect" id="Node000001" title="Lists the backends, controller first." alt="" coords="5,29,170,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="51,29,45,20,50,11,64,5,88,3,112,5,127,14,122,14,111,10,87,8,66,10,54,15,51,20,56,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="218,21,378,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,41,205,43,199,43,170,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="426,21,586,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="378,41,413,43,408,43,378,46"/>
+</map>

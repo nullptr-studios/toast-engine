@@ -1,0 +1,30 @@
+<map id="toast::console::Console::attach" name="toast::console::Console::attach">
+<area shape="rect" id="Node000001" title="Subscribes to WindowKey and WindowChar at priority 127, so the console sees input before anything els..." alt="" coords="5,95,178,139"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#a0f68156a13f5f5a9eff8de18d4575489" title="Types one character, if the console is open." alt="" coords="234,5,406,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,92,248,54,245,58,152,96"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1console_1_1Console.html#a173961bacf10a68338d3c746bf1b29e1" title="Handles a key event." alt="" coords="234,95,406,139"/>
+<area shape="poly" id="edge3_Node000001_Node000015" title=" " alt="" coords="177,115,220,115,216,119,179,119"/>
+<area shape="rect" id="Node000053" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="226,334,414,362"/>
+<area shape="poly" id="edge9_Node000001_Node000053" title=" " alt="" coords="116,138,296,322,292,324,114,142"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#adfbd595e5801abd8eb474d46e8e63da9" title="Recomputes completions for the current line and selects the first." alt="" coords="688,65,861,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="406,32,518,43,641,58,676,66,670,67,640,64,518,48,407,37"/>
+<area shape="poly" id="edge8_Node000015_Node000003" title=" " alt="" coords="399,92,462,80,571,73,676,78,671,80,571,79,462,85,401,97"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1console_1_1Console.html#ac575722d38a535e18790e9a82233386e" title="Handles a key while open, caller holds the lock." alt="" coords="465,95,637,139"/>
+<area shape="poly" id="edge4_Node000015_Node000016" title=" " alt="" coords="405,114,452,116,447,118,407,120"/>
+<area shape="rect" id="Node000052" href="$classtoast_1_1console_1_1Console.html#a51fe51a016003839e24c32ce8a4e29b8" title="Opens the console without a key press." alt="" coords="465,164,637,209"/>
+<area shape="poly" id="edge6_Node000015_Node000052" title=" " alt="" coords="396,137,462,158,457,160,397,143"/>
+<area shape="poly" id="edge5_Node000016_Node000003" title=" " alt="" coords="637,103,675,100,670,102,639,108"/>
+<area shape="poly" id="edge7_Node000052_Node000003" title=" " alt="" coords="611,161,639,149,717,116,712,118,641,154,613,166"/>
+<area shape="rect" id="Node000054" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="462,256,640,284"/>
+<area shape="poly" id="edge10_Node000053_Node000054" title=" " alt="" coords="358,331,461,294,489,288,484,290,463,300,360,336"/>
+<area shape="rect" id="Node000055" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="502,308,601,336"/>
+<area shape="poly" id="edge12_Node000053_Node000055" title=" " alt="" coords="414,335,489,329,484,330,415,340"/>
+<area shape="rect" id="Node000056" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="706,410,843,438"/>
+<area shape="poly" id="edge13_Node000053_Node000056" title=" " alt="" coords="415,359,641,396,694,408,689,408,640,401,414,364"/>
+<area shape="rect" id="Node000060" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="505,410,597,438"/>
+<area shape="poly" id="edge14_Node000053_Node000060" title=" " alt="" coords="365,359,495,404,489,405,364,365"/>
+<area shape="rect" id="Node000061" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="464,462,638,490"/>
+<area shape="poly" id="edge15_Node000053_Node000061" title=" " alt="" coords="338,360,392,402,427,426,463,447,481,457,476,456,461,451,424,430,389,407,337,365"/>
+<area shape="poly" id="edge11_Node000054_Node000054" title=" " alt="" coords="513,255,507,248,512,238,527,232,551,230,577,232,593,241,588,241,576,237,551,235,528,237,515,242,512,247,518,257"/>
+<area shape="poly" id="edge16_Node000061_Node000056" title=" " alt="" coords="614,459,694,442,700,441,614,464"/>
+</map>

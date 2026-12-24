@@ -1,0 +1,6 @@
+<map id="toast::Workspace::gizmoSnapping" name="toast::Workspace::gizmoSnapping">
+<area shape="rect" id="Node000001" title="Returns whether a snap setting is in effect right now." alt="" coords="5,38,247,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo__drag.html#a18ddeb8b2e32ff3fcf00b67cb3aff284" title="Returns whether snapping is in effect for a drag." alt="" coords="295,29,441,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,49,282,52,277,52,247,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="322,27,320,19,328,10,344,5,368,3,394,5,411,14,406,14,393,10,368,8,345,10,331,15,325,21,327,30"/>
+</map>

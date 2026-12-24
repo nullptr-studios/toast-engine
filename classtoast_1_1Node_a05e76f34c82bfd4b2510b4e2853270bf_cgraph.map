@@ -1,0 +1,7 @@
+<map id="toast::Node::searchType" name="toast::Node::searchType">
+<area shape="rect" id="Node000001" title="Returns every descendant that is, or derives from, a reflected type." alt="" coords="5,32,183,60"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="231,5,369,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,32,218,30,212,31,184,37"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a006e7b2bb1f1513845392d80cceb5d3e" title="Returns the node&#39;s role in its tree." alt="" coords="233,57,366,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,54,221,61,215,61,183,59"/>
+</map>

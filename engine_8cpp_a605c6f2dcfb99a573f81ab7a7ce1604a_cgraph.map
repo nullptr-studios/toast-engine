@@ -1,0 +1,5 @@
+<map id="toast::window::destroyVulkanSurface" name="toast::window::destroyVulkanSurface">
+<area shape="rect" id="Node000001" title="Destroys a surface from createVulkanSurface()." alt="" coords="5,5,217,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/bit_cast.html#" title=" " alt="" coords="265,14,365,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,25,252,28,246,28,217,30"/>
+</map>

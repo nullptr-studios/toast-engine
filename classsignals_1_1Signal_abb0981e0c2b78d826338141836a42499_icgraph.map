@@ -1,0 +1,17 @@
+<map id="signals::Signal::snapshot" name="signals::Signal::snapshot">
+<area shape="rect" id="Node000001" title=" " alt="" coords="485,116,667,144"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#af2a3db9a64f2dea1bce04eb1f64b3b47" title=" " alt="" coords="236,25,437,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,111,375,56,376,51,526,109"/>
+<area shape="rect" id="Node000004" href="$classsignals_1_1Signal.html#a9be6ba0969c61ae1bc925cc9ddfa5986" title="Calls every live connection, in connection order, on this thread." alt="" coords="264,116,408,144"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="467,130,409,132,409,127,472,129"/>
+<area shape="rect" id="Node000008" href="$classsignals_1_1Signal.html#ac81daf45f424f245b3582360c610ad7b" title="Shares other&#39;s current connection list." alt="" coords="255,168,418,196"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="496,147,404,170,403,165,491,148"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#aa64293913ab744e9c011ebcae5a917d3" title="Type&#45;erased connect&#45;by&#45;name for NodeInfo, used by the editor and Lua." alt="" coords="9,5,184,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="217,31,185,29,183,24,222,28"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioEmitter.html#a2c6563a37ce20694810ca6ad525b29d9" title="Pauses or resumes the event." alt="" coords="21,57,172,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="251,113,172,98,172,92,255,111"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioEmitterBase.html#acc15acd5c0c67641b56f6e00770c5bcc" title="Pauses or resumes the event." alt="" coords="5,126,188,171"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="247,138,189,144,188,139,252,136"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1MusicPlayer.html#a86aa68a69ef0bfe23e33563a892a9536" title="Pauses or resumes every playing track." alt="" coords="24,196,169,240"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="255,150,237,159,213,172,189,186,162,197,160,192,186,181,210,167,235,154,260,148"/>
+</map>

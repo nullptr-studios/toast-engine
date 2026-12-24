@@ -1,0 +1,7 @@
+<map id="steam::lobby::setJoinable" name="steam::lobby::setJoinable">
+<area shape="rect" id="Node000001" title="Opens or closes the lobby to new members, only the owner can." alt="" coords="5,29,191,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="60,29,54,20,59,11,74,5,98,3,124,5,139,14,134,14,123,10,98,8,75,10,62,15,59,20,65,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="239,29,398,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,41,226,43,220,43,191,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="280,28,274,20,279,11,294,5,318,3,344,5,360,14,354,14,343,10,318,8,295,10,283,15,280,20,285,30"/>
+</map>

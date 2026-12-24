@@ -1,0 +1,13 @@
+<map id="input::HapticsSystem::findBackend" name="input::HapticsSystem::findBackend">
+<area shape="rect" id="Node000001" title="Finds a backend." alt="" coords="422,109,582,154"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a794d770148739996bde10012341ac325" title="Adds a backend, logging an error if its name is empty or taken." alt="" coords="214,5,374,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="446,102,373,65,349,53,349,48,375,60,451,101"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a855a43d1ae494d247d90fb2a9774446d" title="Turns a request for a device into a real one." alt="" coords="214,75,374,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="404,116,375,113,374,108,409,115"/>
+<area shape="rect" id="Node000022" href="$classinput_1_1HapticsSystem.html#a1b1ff0d4775df4f783652a6372b8a352" title="Stops every effect and every motor, when the project closes." alt="" coords="214,144,374,189"/>
+<area shape="poly" id="edge4_Node000001_Node000022" title=" " alt="" coords="404,148,375,156,374,150,409,147"/>
+<area shape="rect" id="Node000023" href="$classinput_1_1HapticsSystem.html#a1a94640ebcc10e63c933d6b1e232d9a9" title="Advances and mixes the effects, once a frame." alt="" coords="214,213,374,258"/>
+<area shape="poly" id="edge5_Node000001_Node000023" title=" " alt="" coords="451,161,375,203,350,215,348,210,373,199,446,162"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="5,75,166,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="196,98,167,100,165,94,201,96"/>
+</map>

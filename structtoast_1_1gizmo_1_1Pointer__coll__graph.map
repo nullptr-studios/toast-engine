@@ -1,0 +1,7 @@
+<map id="toast::gizmo::Pointer" name="toast::gizmo::Pointer">
+<area shape="rect" id="Node000001" title="Pointer state the host feeds in, in viewport pixels." alt="" coords="5,128,162,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="22,5,71,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="43,46,45,76,51,103,69,127,64,128,46,105,39,76,41,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="95,5,147,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="115,47,90,129,85,127,110,49"/>
+</map>

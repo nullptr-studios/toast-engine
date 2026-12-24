@@ -1,0 +1,14 @@
+<map id="logging::_detail::unloadDbghelpSymbols" name="logging::_detail::unloadDbghelpSymbols">
+<area shape="rect" id="Node000001" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="462,99,635,143"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="586,83,573,80,549,77,526,79,513,84,507,90,508,100,504,97,502,89,510,80,525,74,549,72,574,75,591,84"/>
+<area shape="rect" id="Node000002" href="$namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="207,99,414,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="444,121,415,124,414,118,449,121"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="346,83,334,80,310,77,289,79,276,84,270,90,272,99,267,97,265,89,273,80,288,74,310,72,335,75,351,83"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1Library.html#ad932a97768dd53d2a2cefd5067a09699" title="Copies a library and its neighbors into shadow and loads the copy." alt="" coords="11,5,153,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="237,94,139,53,139,48,242,91"/>
+<area shape="rect" id="Node000016" href="$logger_8cpp.html#a13a3418fed2f5700d10dabf88c6114ab" title="Forgets cached backtrace symbols." alt="" coords="5,99,159,143"/>
+<area shape="poly" id="edge4_Node000002_Node000016" title=" " alt="" coords="188,122,160,124,159,118,193,120"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="11,168,153,213"/>
+<area shape="poly" id="edge6_Node000002_Node000017" title=" " alt="" coords="223,148,154,171,152,166,218,149"/>
+<area shape="poly" id="edge5_Node000016_Node000016" title=" " alt="" coords="118,84,105,80,82,77,61,79,48,84,42,90,44,98,38,98,37,89,44,80,60,74,82,72,107,75,123,83"/>
+</map>

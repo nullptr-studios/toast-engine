@@ -1,10 +1,17 @@
 <map id="event::WorkspacePause" name="event::WorkspacePause">
-<area shape="rect" id="Node000001" title=" " alt="" coords="39,260,214,288"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,248,211"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,224,129,261,124,259,125,228"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="42,5,201,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,47,129,183,123,182,120,50"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="142,82,284,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="149,40,200,81,195,83,149,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="194,120,140,184,136,181,190,123"/>
+<area shape="rect" id="Node000001" title="App to engine: pause or resume a play session." alt="" coords="222,307,397,335"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,248,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,239,287,306,282,308,163,245"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="30,5,189,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="100,45,94,89,94,133,107,173,122,206,117,206,102,175,89,134,88,88,99,50"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="104,106,245,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="126,43,168,105,163,106,126,48"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="230,5,290,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="273,45,286,77,293,113,292,150,286,168,276,185,254,198,219,208,217,204,252,194,273,181,281,166,286,150,288,114,281,78,272,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="237,47,188,107,184,104,240,43"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="136,146,130,159,125,183,126,207,121,205,119,183,125,157,139,142"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="272,207,346,234"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="311,248,311,308,307,305,307,252"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="370,207,419,234"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="388,248,367,285,337,309,334,304,363,282,383,250"/>
 </map>

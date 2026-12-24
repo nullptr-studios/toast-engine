@@ -1,0 +1,7 @@
+<map id="toast::TickScheduler::~TickScheduler" name="toast::TickScheduler::~TickScheduler">
+<area shape="rect" id="Node000001" title="Stops latestGraphviz() from pointing at this scheduler." alt="" coords="5,40,159,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#a356dd3d2fa442a1b823f7b28e952a43f" title="Guards latestScheduler()." alt="" coords="207,5,360,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,47,194,43,189,44,160,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#a7c06e1266c484459a653766333bfc83b" title="The scheduler that ran compute() last, cleared by its destructor." alt="" coords="207,75,360,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,73,194,81,189,82,159,78"/>
+</map>

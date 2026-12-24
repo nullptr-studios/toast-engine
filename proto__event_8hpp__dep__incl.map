@@ -1,0 +1,13 @@
+<map id="engine/src/toast/events/proto_event.hpp" name="engine/src/toast/events/proto_event.hpp">
+<area shape="rect" id="Node000001" title="Exposing a C++ event to the editor (and any other C host) as a protobuf message." alt="" coords="413,5,587,50"/>
+<area shape="rect" id="Node000002" href="$proto__event_8cpp.html" title="Listeners created through the C API are plain event::Listener objects kept in a map by handle,..." alt="" coords="5,98,179,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,54,180,102,179,97,398,49"/>
+<area shape="rect" id="Node000003" href="$signals__events_8cpp.html" title=" " alt="" coords="203,98,376,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="438,56,341,100,339,95,433,57"/>
+<area shape="rect" id="Node000004" href="$extension__events_8cpp.html" title=" " alt="" coords="400,98,600,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="502,64,502,99,498,96,498,67"/>
+<area shape="rect" id="Node000005" href="$window__events_8cpp.html" title=" " alt="" coords="624,98,803,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="566,54,665,98,660,97,564,59"/>
+<area shape="rect" id="Node000006" href="$workspace__events_8cpp.html" title="Each ProtoTraits&lt;T&gt; specialization maps one C++ event to its message in protos/workspace_events...." alt="" coords="827,98,984,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="602,48,815,95,829,101,824,101,814,101,602,54"/>
+</map>

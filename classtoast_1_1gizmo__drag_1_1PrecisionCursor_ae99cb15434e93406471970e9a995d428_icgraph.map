@@ -1,0 +1,12 @@
+<map id="toast::gizmo_drag::PrecisionCursor::current" name="toast::gizmo_drag::PrecisionCursor::current">
+<area shape="rect" id="Node000001" title="Returns the cursor the drag follows now." alt="" coords="548,93,724,138"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1gizmo__drag_1_1PrecisionCursor.html#a770527fbfda0be7bddc5f4dda0031ad7" title="Turns precision on or off, re&#45;anchoring at the current position." alt="" coords="303,60,500,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="530,101,500,99,500,93,535,100"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1gizmo__drag_1_1PrecisionCursor.html#a55cfd6bfb66511098379ed039b3f876b" title="Moves the real cursor and returns the one the drag follows." alt="" coords="42,126,218,171"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="533,125,218,145,218,140,533,119"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="5,5,255,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,56,254,47,205,36,204,31,255,42,302,55"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a3480ab4a3174c234b61556eb0914f669" title="Tracks Shift and Ctrl, and re&#45;applies a drag when either changes." alt="" coords="29,57,231,102"/>
+<area shape="poly" id="edge3_Node000002_Node000013" title=" " alt="" coords="284,81,232,83,231,78,290,80"/>
+<area shape="poly" id="edge4_Node000002_Node000014" title=" " alt="" coords="295,108,219,130,217,124,290,109"/>
+</map>

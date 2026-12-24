@@ -1,0 +1,9 @@
+<map id="toast::extensions::Library::unload" name="toast::extensions::Library::unload">
+<area shape="rect" id="Node000001" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="5,29,147,74"/>
+<area shape="rect" id="Node000002" href="$namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="195,29,402,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,49,182,51,177,52,147,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="256,27,254,19,262,10,276,5,298,3,322,5,338,14,333,14,321,10,298,8,278,10,265,15,260,21,261,30"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="450,29,623,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="402,49,437,52,432,52,402,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="492,27,490,19,498,10,513,5,537,3,562,5,579,15,574,14,561,10,537,8,514,10,501,15,495,21,496,30"/>
+</map>

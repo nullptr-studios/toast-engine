@@ -1,0 +1,12 @@
+<map id="assets::AssetManager::tryLoadBytes" name="assets::AssetManager::tryLoadBytes">
+<area shape="rect" id="Node000001" title="Reads a file by virtual path, quietly returning nullopt if it&#39;s missing." alt="" coords="5,57,170,102"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/exists.html#" title=" " alt="" coords="218,5,382,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,54,236,36,231,39,170,59"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#aeaf4409049d17e7017afec9f04ec2066" title="Reads a whole file, logs failures." alt="" coords="218,57,382,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,77,205,78,200,80,170,82"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="218,126,382,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,99,217,120,212,121,158,105"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1uri.html#ae82fd3b69bb2d34c9108dca210a10a5e" title="Turns a URI into a path." alt="" coords="430,135,565,162"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="382,146,417,148,412,149,382,151"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="463,133,458,126,462,116,476,110,498,108,521,111,535,120,530,119,520,116,498,113,477,115,466,120,463,125,468,135"/>
+</map>

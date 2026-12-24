@@ -1,0 +1,17 @@
+<map id="toast::INodeOwner::name" name="toast::INodeOwner::name">
+<area shape="rect" id="Node000001" title="Returns a label for logs and tools." alt="" coords="811,52,999,80"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1PlayWorkspace.html#ab9c6fd1d58bbc7392fe0f8f3c9918e50" title="Returns the tab name." alt="" coords="602,9,763,54"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="795,49,764,46,764,41,800,49"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a40dddacaed8a358688f80c3eebdace0f" title="Returns base, or base 2, base 3, ... if a child of parent already has the name." alt="" coords="608,78,758,123"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="795,83,759,91,758,86,800,82"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a7351a8ad0e60cfe34d6f2be7cb8294e4" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="319,5,554,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="609,72,553,54,495,36,495,31,555,49,615,72"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,56,271,84"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="590,98,271,80,271,75,593,93"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="352,108,520,152"/>
+<area shape="poly" id="edge6_Node000003_Node000015" title=" " alt="" coords="589,112,521,122,521,117,595,111"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1WorkspaceAccess.html#aa19affc5d8d0336031ea739f4266cafc" title="Returns base, or base with a number added, so no child of parent has that name yet." alt="" coords="347,177,526,222"/>
+<area shape="poly" id="edge8_Node000003_Node000018" title=" " alt="" coords="630,130,555,167,522,179,520,174,553,162,624,131"/>
+<area shape="poly" id="edge4_Node000004_Node000006" title=" " alt="" coords="334,38,225,58,223,53,338,35"/>
+<area shape="poly" id="edge7_Node000015_Node000006" title=" " alt="" coords="335,111,210,87,210,82,339,109"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="event::SetEditorCameraSettings::SetEditorCameraSettings" name="event::SetEditorCameraSettings::SetEditorCameraSettings">
+<area shape="rect" id="Node000001" title="Builds the event." alt="" coords="283,40,512,85"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1SetEditorCameraSettings.html#ab281590eaf06019484ce5c8b0af7cf80" title="Builds the event from the proto&#39;s integer mode and projection." alt="" coords="5,5,235,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,46,235,45,235,39,270,46"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1SetEditorCameraSettings.html#a197df74dd774d2efa3c9fdf5b424800e" title="Builds the event from the proto&#39;s integer mode, with the default lens." alt="" coords="5,75,235,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="265,79,235,85,235,80,270,78"/>
+</map>

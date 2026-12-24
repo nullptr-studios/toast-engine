@@ -1,0 +1,11 @@
+<map id="assets::AssetManager::registerDatabase" name="assets::AssetManager::registerDatabase">
+<area shape="rect" id="Node000001" title="Registers a project asset database as a URI scheme, e.g." alt="" coords="5,36,170,80"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="250,5,375,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,41,237,32,232,33,171,46"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#aa2644554019f6e0a060892d12e76fbb6" title="Registers (or replaces) a scheme backed by a folder." alt="" coords="218,81,407,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,213,78,207,78,170,74"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="278,80,272,72,277,63,290,57,312,55,336,57,350,66,345,66,334,62,312,60,292,62,280,67,278,72,283,82"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1uri.html#a02272cd8dde6cb6c9b7d02e57436d2db" title="Returns a folder scheme&#39;s root." alt="" coords="455,81,568,109"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="407,93,442,95,437,95,407,98"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="477,80,472,72,476,63,490,57,512,55,535,57,549,67,544,66,534,62,512,60,491,62,480,67,477,72,482,82"/>
+</map>

@@ -1,0 +1,27 @@
+<map id="toast&#45;fmod/src/audio/audio_system.hpp" name="toast&#45;fmod/src/audio/audio_system.hpp">
+<area shape="rect" id="Node000001" title="AudioSystem, the owner of the FMOD Studio system and every playing instance." alt="" coords="1063,5,1219,50"/>
+<area shape="rect" id="Node000002" href="$audio__data_8cpp.html" title=" " alt="" coords="5,106,176,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1045,29,885,35,670,45,430,66,307,81,188,101,155,109,154,103,187,95,307,76,429,60,670,40,884,30,1050,29"/>
+<area shape="rect" id="Node000003" href="$audio__extension_8cpp.html" title=" " alt="" coords="200,106,360,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1045,31,914,39,745,50,558,70,371,101,340,109,339,103,370,95,557,65,744,45,914,33,1050,30"/>
+<area shape="rect" id="Node000004" href="$audio__facade_8cpp.html" title=" " alt="" coords="383,106,539,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1045,34,820,57,685,76,551,101,521,109,520,103,550,95,684,70,819,52,1050,34"/>
+<area shape="rect" id="Node000005" href="$audio__system_8cpp.html" title=" " alt="" coords="563,106,719,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1050,40,898,66,731,101,703,109,702,103,730,95,897,61,1045,41"/>
+<area shape="rect" id="Node000006" href="$audio__ambience__volume_8cpp.html" title=" " alt="" coords="743,98,918,160"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1061,55,919,102,918,97,1056,56"/>
+<area shape="rect" id="Node000007" href="$audio__context_8cpp.html" title=" " alt="" coords="942,106,1130,151"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1110,60,1060,109,1058,104,1105,62"/>
+<area shape="rect" id="Node000008" href="$audio__emitter_8cpp.html" title=" " alt="" coords="1154,106,1339,151"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1176,58,1226,107,1221,105,1174,63"/>
+<area shape="rect" id="Node000009" href="$audio__emitter__base_8cpp.html" title=" " alt="" coords="1363,98,1522,160"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1222,53,1365,102,1360,101,1221,58"/>
+<area shape="rect" id="Node000010" href="$audio__listener_8cpp.html" title=" " alt="" coords="1547,106,1733,151"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1235,40,1377,64,1535,95,1569,106,1564,106,1534,101,1376,69,1235,45"/>
+<area shape="rect" id="Node000011" href="$audio__snapshot__volume_8cpp.html" title=" " alt="" coords="1757,98,1928,160"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1235,32,1468,53,1607,71,1746,95,1759,101,1754,100,1745,101,1607,76,1468,58,1235,37"/>
+<area shape="rect" id="Node000012" href="$audio__volume_8cpp.html" title=" " alt="" coords="1952,106,2139,151"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1235,29,1373,35,1549,47,1745,66,1940,95,1978,106,1973,106,1939,101,1744,72,1549,52,1373,40,1235,34"/>
+<area shape="rect" id="Node000013" href="$music__player_8cpp.html" title=" " alt="" coords="2162,106,2344,151"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1235,26,1407,29,1635,39,1892,60,2023,76,2151,95,2188,106,2183,106,2150,101,2022,81,1892,65,1635,45,1407,35,1235,31"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="assets::AssetManager::openFile" name="assets::AssetManager::openFile">
+<area shape="rect" id="Node000001" title="Reads a whole file, logs failures." alt="" coords="647,65,812,110"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#ae478332c19462ef54256e25ae967ef73" title="Reads a file by virtual path, logging a warning that it bypassed the asset system." alt="" coords="223,5,387,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="634,61,599,56,489,41,388,33,387,28,489,36,600,50,640,61"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a6ed5a36465e5266bee9aa3c19a7e34d3" title="Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures." alt="" coords="435,65,599,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="629,88,600,90,599,85,635,87"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1AssetManager.html#a429a1d7540ca3c1e871d00bc53a333c1" title="Reads a file by virtual path, quietly returning nullopt if it&#39;s missing." alt="" coords="435,135,599,179"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="647,115,589,137,587,131,642,116"/>
+<area shape="poly" id="edge8_Node000003_Node000002" title=" " alt="" coords="419,61,387,53,386,48,424,60"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1AssetManager.html#a50291c7e9e5ae099fcdca733b267659c" title="Reloads everything in the pending set, then sends the matching events." alt="" coords="5,79,175,123"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="418,93,176,101,175,96,420,88"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1AssetManager.html#a991890cd450725d5426da953133cca5c" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="223,125,387,170"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="424,114,387,127,386,122,419,115"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1AssetManager.html#afc51a03457051a48061100ea254bb4aa" title="Returns the cached asset or loads it." alt="" coords="8,160,172,205"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="443,117,437,124,423,140,415,156,406,171,388,185,335,203,278,210,223,209,173,203,173,198,223,204,278,205,333,198,386,180,402,168,410,153,418,137,433,120,438,119"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="205,127,175,122,175,117,210,126"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="204,164,173,172,172,166,210,163"/>
+</map>

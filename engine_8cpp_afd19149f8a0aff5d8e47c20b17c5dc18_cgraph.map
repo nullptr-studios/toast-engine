@@ -1,0 +1,6 @@
+<map id="toast_set_load_mode" name="toast_set_load_mode">
+<area shape="rect" id="Node000001" title="Picks where assets load from: 1 for game mode (databases and paks), anything else for editor mode (so..." alt="" coords="5,29,166,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="49,29,43,20,48,11,62,5,86,3,110,5,125,14,120,14,109,10,85,8,64,10,52,15,49,20,54,29"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#ab6b9c30ca793d35f28c0e679646df789" title="Switches between editor files and packaged game files." alt="" coords="214,21,378,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,41,201,43,195,43,166,46"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="toast::WorkspaceAccess::destroyTree" name="toast::WorkspaceAccess::destroyTree">
+<area shape="rect" id="Node000001" title="Runs disable/end/destroy on a subtree and frees it." alt="" coords="5,92,184,136"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a4fbc4b0521510c0037e4e5ff0f4857f7" title="Runs disable/end/destroy on a subtree and frees it, doesn&#39;t unlink it from its parent." alt="" coords="232,57,422,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,98,219,95,213,96,185,103"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1WorkspaceAccess.html#ad16fdd5d166172f903936478a67a0076" title="Returns the root node of the scene." alt="" coords="238,126,416,171"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="184,124,225,133,220,133,184,130"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="470,5,685,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="421,54,469,42,503,36,498,38,471,47,422,59"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1INodeOwner.html#a1832650eb165dcb42f1c94df72fd4f1f" title="Frees control blocks whose node is gone and that no Box references." alt="" coords="502,57,653,102"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="422,77,490,79,484,80,423,82"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#a31dec7a07937b3e8e4c21b208d1df7a4" title="Marks a control block dead after its node was deleted, the block is freed later by reapTombstones()." alt="" coords="502,126,653,171"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="411,100,490,124,485,124,410,105"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="audio::AudioEmitter::onEnable" name="audio::AudioEmitter::onEnable">
+<area shape="rect" id="Node000001" title="Lifecycle: plays if m_play_on_enable is on, but not in a scene that&#39;s being edited." alt="" coords="5,88,156,133"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aa3cb3efd8b2995f499fa25e7154ce422" title="Returns the owner that allocated this node: the World, or an editor workspace." alt="" coords="207,66,351,94"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,96,194,92,189,95,157,101"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioEmitter.html#a0a13331709d4c8677e01dc0d62176afe" title="Starts the event, or restarts it if it&#39;s already playing." alt="" coords="204,117,354,162"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,119,191,125,186,127,156,124"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="416,5,568,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="332,114,352,103,376,81,400,60,409,58,413,56,404,65,380,85,356,107,335,119"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="402,74,582,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="354,119,420,105,415,107,355,124"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Node.html#aed7afc30ec9f981478931f186551dbbb" title="Reads a reflected field, or a script variable when no field has that name." alt="" coords="430,126,555,154"/>
+<area shape="poly" id="edge5_Node000003_Node000012" title=" " alt="" coords="354,137,416,139,411,140,355,142"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="630,151,772,179"/>
+<area shape="poly" id="edge7_Node000003_Node000014" title=" " alt="" coords="354,155,402,162,513,168,617,169,612,170,513,174,402,168,355,160"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="430,227,554,255"/>
+<area shape="poly" id="edge8_Node000003_Node000016" title=" " alt="" coords="317,160,403,207,434,222,429,221,401,211,316,165"/>
+<area shape="poly" id="edge6_Node000012_Node000014" title=" " alt="" coords="555,145,618,154,612,155,555,150"/>
+</map>

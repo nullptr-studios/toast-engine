@@ -1,0 +1,14 @@
+<map id="toast::console::Console::refresh" name="toast::console::Console::refresh">
+<area shape="rect" id="Node000001" title="Recomputes completions for the current line and selects the first." alt="" coords="5,104,178,149"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="238,35,398,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,101,230,83,226,86,168,106"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1console_1_1LineEditor.html#a785ef92d2e20402d1e3f2ae633dbd8de" title="Returns the cursor." alt="" coords="226,104,411,149"/>
+<area shape="poly" id="edge5_Node000001_Node000011" title=" " alt="" coords="178,124,213,126,208,127,179,129"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="226,173,411,218"/>
+<area shape="poly" id="edge6_Node000001_Node000012" title=" " alt="" coords="167,147,231,168,226,169,167,152"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#af606ec6224e3375f73e60e8f898a9630" title="Completes the argument of hide from the current pins." alt="" coords="459,5,619,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="398,44,446,40,441,41,400,49"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="667,44,742,72"/>
+<area shape="poly" id="edge4_Node000002_Node000010" title=" " alt="" coords="399,58,459,60,619,60,654,61,649,62,619,65,459,65,399,63"/>
+<area shape="poly" id="edge3_Node000003_Node000010" title=" " alt="" coords="620,40,655,49,649,49,620,45"/>
+</map>

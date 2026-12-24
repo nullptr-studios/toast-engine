@@ -1,4 +1,8 @@
 <map id="toast::Node::children" name="toast::Node::children">
-<area shape="rect" id="Node000001" title="The ordered list of direct children." alt="" coords="5,29,162,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="108,14,100,10,83,8,68,10,59,14,57,20,61,29,56,28,52,20,55,11,66,5,84,3,102,5,113,14"/>
+<area shape="rect" id="Node000001" title="Returns the children without locking." alt="" coords="276,32,432,60"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="393,16,380,13,354,11,329,13,315,17,312,23,318,32,313,31,307,23,312,13,328,7,354,5,382,8,398,17"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a0dd1acd99d9f31eaa7c8a04e0f510bcc" title="Runs a stage on this node, then on each child recursively, serially." alt="" coords="5,5,228,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="257,36,228,34,228,29,263,35"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#ad868d04a499c53cc76a9ccf3c4ef13f6" title="Fires onEnable down an already&#45;enabled subtree." alt="" coords="9,57,224,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="257,56,224,62,224,57,262,56"/>
 </map>

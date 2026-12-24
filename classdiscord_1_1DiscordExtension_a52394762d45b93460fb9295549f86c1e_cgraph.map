@@ -1,0 +1,7 @@
+<map id="discord::DiscordExtension::init" name="discord::DiscordExtension::init">
+<area shape="rect" id="Node000001" title="Called once, right after the library loads, register things here." alt="" coords="5,28,195,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="263,5,400,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,35,251,29,245,31,196,40"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ExtensionContext.html#aa483c65992fa3283af9dd0b8a5822521" title=" " alt="" coords="243,57,420,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,59,230,66,224,66,195,65"/>
+</map>

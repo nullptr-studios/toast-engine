@@ -1,0 +1,8 @@
+<map id="toast::Node::create" name="toast::Node::create">
+<area shape="rect" id="Node000001" title="Creates a new child of the given reflected type and brings it fully to life right away." alt="" coords="5,32,151,60"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="45,32,40,23,44,14,57,7,78,5,101,8,114,16,109,17,99,13,78,11,58,13,48,17,45,23,50,31"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="199,5,337,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="151,33,186,30,181,32,152,38"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a006e7b2bb1f1513845392d80cceb5d3e" title="Returns the node&#39;s role in its tree." alt="" coords="201,57,334,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="151,53,188,60,183,60,151,58"/>
+</map>

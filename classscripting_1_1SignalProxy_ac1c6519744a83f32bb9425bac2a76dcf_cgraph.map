@@ -1,0 +1,11 @@
+<map id="scripting::SignalProxy::disconnectSelf" name="scripting::SignalProxy::disconnectSelf">
+<area shape="rect" id="Node000001" title="Removes a connection to the signal&#39;s own node." alt="" coords="5,40,168,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1SignalProxy.html#a997938fe554fd7f1e4fbee017741111b" title="Removes one connection, note the argument order differs from LuaSignal::disconnect()." alt="" coords="216,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,46,203,43,198,44,169,52"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="219,75,375,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,73,206,81,200,82,168,78"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="447,14,592,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="378,25,434,27,429,28,379,30"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="426,83,613,111"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="375,94,413,97,408,97,375,100"/>
+</map>

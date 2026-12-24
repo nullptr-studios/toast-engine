@@ -1,0 +1,5 @@
+<map id="input::PlayerController::setMouseLocked" name="input::PlayerController::setMouseLocked">
+<area shape="rect" id="Node000001" title="Locks the mouse in the window and hides it, or lets it go." alt="" coords="253,5,420,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1PlayerController.html#a244b8f38413086358afb54bb1ff06138" title="Lets go of the mouse if this controller locked it." alt="" coords="5,14,205,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,28,205,30,205,25,240,27"/>
+</map>

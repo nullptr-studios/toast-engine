@@ -1,0 +1,12 @@
+<map id="editor::_detail::UID::fromString" name="editor::_detail::UID::fromString">
+<area shape="rect" id="Node000001" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="262,97,405,142"/>
+<area shape="rect" id="Node000002" href="$editor__extension_8cpp.html#ade72144d310cac6efd55674a9a6e94b6" title="Writes a prefab asset in game format for a build." alt="" coords="42,29,177,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,91,213,72,172,60,172,55,215,67,270,90"/>
+<area shape="rect" id="Node000003" href="$editor__extension_8cpp.html#a495f878bdaee129786540b4bae2df6f7" title="Opens a scene or prefab asset in a new workspace whose handle is the asset UID." alt="" coords="24,105,195,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="244,120,195,122,195,117,249,118"/>
+<area shape="rect" id="Node000004" href="$editor__extension_8cpp.html#a4aecad10222a4263dd3ad1ff6a39899a" title="Opens an asset&#39;s workspace from another text file, such as an autosave to recover." alt="" coords="5,181,214,209"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="254,147,154,183,152,178,248,147"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="146,15,134,10,109,8,86,10,73,15,70,20,76,28,71,29,65,20,70,11,85,5,110,3,136,5,151,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="146,91,134,86,109,84,86,86,73,91,70,96,76,105,71,105,65,96,70,87,85,81,110,79,136,81,151,89"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="146,166,134,162,109,160,86,162,73,167,70,172,76,181,71,180,65,172,70,163,85,157,110,155,136,157,152,166"/>
+</map>

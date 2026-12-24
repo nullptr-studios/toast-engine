@@ -1,0 +1,6 @@
+<map id="toast::gizmo_layout::accumulateAngle" name="toast::gizmo_layout::accumulateAngle">
+<area shape="rect" id="Node000001" title="Adds one frame of a rotate drag to the angle swept so far, unwrapping across +&#45;180 degrees." alt="" coords="5,29,156,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="45,28,44,19,50,10,62,5,81,3,100,5,113,13,108,14,98,10,80,8,64,10,54,14,49,21,51,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/remainder.html#" title=" " alt="" coords="204,38,320,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="156,49,191,51,185,52,156,54"/>
+</map>

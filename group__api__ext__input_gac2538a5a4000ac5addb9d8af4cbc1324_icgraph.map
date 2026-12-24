@@ -1,0 +1,9 @@
+<map id="input::setHapticsMultiplier" name="input::setHapticsMultiplier">
+<area shape="rect" id="Node000001" title="Scales every effect, on top of the player&#39;s strength setting." alt="" coords="374,29,567,57"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="503,14,493,10,471,8,450,10,438,15,436,20,441,30,436,28,430,20,435,11,449,5,471,3,494,5,509,14"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="213,29,326,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,43,327,46,327,41,361,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="299,14,290,10,269,8,250,10,240,15,237,20,242,30,237,28,232,20,236,11,249,5,269,3,291,5,304,14"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="194,43,165,46,165,41,199,43"/>
+</map>

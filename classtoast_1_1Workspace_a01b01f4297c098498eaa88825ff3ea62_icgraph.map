@@ -1,0 +1,7 @@
+<map id="toast::Workspace::findPrefabInstance" name="toast::Workspace::findPrefabInstance">
+<area shape="rect" id="Node000001" title="Finds an instance of a prefab, by instance UID first and then by source prefab." alt="" coords="440,5,647,50"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a4950f4d844566280abdac2769cf5eb6b" title="Tells the renderer what to draw this frame." alt="" coords="223,5,392,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="422,28,393,30,393,25,427,28"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1EditorExtension.html#ad70ebb448017f672e769b4a1dc0e8568" title="Pushes the active workspace&#39;s state to the viewport, or flies the debug camera when none is open." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,28,175,30,175,25,210,27"/>
+</map>

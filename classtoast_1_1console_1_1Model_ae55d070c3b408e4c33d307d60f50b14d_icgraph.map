@@ -1,0 +1,9 @@
+<map id="toast::console::Model::pinnedLines" name="toast::console::Model::pinnedLines">
+<area shape="rect" id="Node000001" title="Formats every pin as label = value." alt="" coords="446,40,606,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="226,5,398,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="428,47,398,44,398,39,433,47"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1console_1_1Console.html#a217ee41f5ab520cfe59c774cf65a5f4c" title="Re&#45;reads pinned values, at most every 100 ms, the engine calls it every frame &#160;&lt;span class=&quot;toast&#45;bad..." alt="" coords="226,75,398,119"/>
+<area shape="poly" id="edge3_Node000001_Node000006" title=" " alt="" coords="433,77,399,86,398,80,428,78"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#ac575722d38a535e18790e9a82233386e" title="Handles a key while open, caller holds the lock." alt="" coords="5,5,178,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="208,28,178,30,178,25,213,27"/>
+</map>

@@ -1,11 +1,13 @@
-<map id="engine/src/toast/world/editor_params.hpp" name="engine/src/toast/world/editor_params.hpp">
-<area shape="rect" id="Node000001" title="How someone likes the editor to behave." alt="" coords="100,5,265,50"/>
-<area shape="rect" id="Node000002" href="$editor__camera_8hpp.html" title=" " alt="" coords="100,98,265,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,63,185,99,180,97,182,68"/>
-<area shape="rect" id="Node000003" href="$fly__camera_8hpp.html" title="The editor&#39;s fly camera." alt="" coords="5,191,171,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="148,155,112,192,108,189,151,151"/>
-<area shape="rect" id="Node000004" href="$workspace_8hpp_source.html" title=" " alt="" coords="195,191,360,235"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="217,151,258,190,252,191,215,156"/>
-<area shape="rect" id="Node000005" href="$play__workspace_8hpp.html" title="Ticking clone of a Workspace used by the editor&#39;s play mode." alt="" coords="195,283,360,328"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="279,249,280,285,275,282,275,253"/>
+<map id="src/editor/editor_params.hpp" name="src/editor/editor_params.hpp">
+<area shape="rect" id="Node000001" title="The editor&#39;s user settings (the editor.* group in Preferences)." alt="" coords="342,5,550,33"/>
+<area shape="rect" id="Node000002" href="$editor__camera_8hpp.html" title="The editor viewport camera: free fly and orbit around the origin, driven by events from the app." alt="" coords="226,81,434,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="415,41,352,83,350,78,410,43"/>
+<area shape="rect" id="Node000014" href="$editor__params_8cpp.html" title=" " alt="" coords="459,81,666,109"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="481,39,544,81,539,80,479,44"/>
+<area shape="rect" id="Node000003" href="$editor__camera_8cpp.html" title="Axes: Z is up, yaw 0 looks along +Y, positive yaw turns left." alt="" coords="5,157,213,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,115,149,159,148,154,274,113"/>
+<area shape="rect" id="Node000004" href="$fly__camera_8hpp.html" title="A free&#45;fly debug camera for a running game window, switched by the renderer.editor_camera setting." alt="" coords="237,157,424,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="332,123,332,158,328,155,328,126"/>
+<area shape="rect" id="Node000007" href="$workspace_8hpp.html" title="Workspace: one open scene or prefab tab in the editor, as an engine node owner." alt="" coords="448,157,632,184"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="382,112,505,156,500,156,381,117"/>
 </map>

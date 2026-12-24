@@ -1,0 +1,7 @@
+<map id="toast::params::Files::load" name="toast::params::Files::load">
+<area shape="rect" id="Node000001" title="Reads a group&#39;s project and saved files into the params&#39; layers." alt="" coords="203,40,352,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Files.html#afb0c6b17f824d0c8c131e4dec8ac3ee8" title="Loads the groups created since the last call." alt="" coords="5,5,155,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,47,155,43,155,38,190,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Files.html#a83d473fa8cfcc5b95e6c5e39f2367f33" title="Drops every runtime value and re&#45;reads every live group from disk." alt="" coords="5,75,155,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,79,156,86,155,81,190,78"/>
+</map>

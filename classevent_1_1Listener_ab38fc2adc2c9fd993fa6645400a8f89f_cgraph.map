@@ -1,0 +1,21 @@
+<map id="event::Listener::subscribe" name="event::Listener::subscribe">
+<area shape="rect" id="Node000001" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="5,132,194,160"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="242,29,420,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,129,176,99,241,67,264,61,260,64,243,72,178,104,126,134"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="281,81,380,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="165,129,268,108,264,111,167,134"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="468,184,604,212"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="194,147,303,155,420,169,468,180,463,180,420,174,302,160,194,152"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="285,183,377,210"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="166,158,271,182,267,184,166,163"/>
+<area shape="rect" id="Node000009" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="244,235,418,262"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="124,158,178,188,243,219,265,230,259,229,241,224,176,193,124,163"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="295,28,290,20,294,11,308,5,331,3,355,5,370,14,364,14,354,10,331,8,310,10,298,15,295,20,300,29"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a1f76784899b13861827601d355b2c0e8" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="655,145,836,173"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="604,183,650,177,655,176,605,188"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#a3865902eeeb9839103d3f3e25ab5b622" title="Returns the key an event type is registered under." alt="" coords="652,221,839,249"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="605,207,652,218,646,218,604,213"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="709,144,704,136,708,127,723,121,746,119,770,121,785,130,780,130,769,126,745,124,724,126,712,131,709,136,714,146"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="709,220,704,212,708,203,723,197,746,195,770,197,785,206,780,206,769,202,745,200,724,202,712,207,709,212,714,222"/>
+<area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="389,231,460,216,465,216,390,237"/>
+</map>

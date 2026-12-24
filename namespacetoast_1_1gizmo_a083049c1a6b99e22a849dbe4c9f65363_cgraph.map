@@ -1,0 +1,15 @@
+<map id="toast::gizmo::scale" name="toast::gizmo::scale">
+<area shape="rect" id="Node000001" title="Shows a scale gizmo." alt="" coords="5,68,150,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="41,68,35,59,40,49,54,43,78,41,103,44,117,52,112,53,101,49,77,47,55,49,43,53,40,59,46,67"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo.html#a58aa3c31df15ab36113642cac9f183fa" title="Shows a custom gizmo, see IGizmos::custom()." alt="" coords="211,29,369,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,66,198,59,193,61,150,71"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1gizmo.html#ae946b49cd3210af139b3734e0caab456" title="Builds the standard scale gizmo: three axis handles ending in boxes (0&#45;2) and a center box for unifor..." alt="" coords="198,105,382,133"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="150,92,195,102,190,102,150,97"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="253,28,247,20,252,11,267,5,290,3,315,5,330,14,325,14,313,10,290,8,268,10,256,15,253,20,258,29"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="458,29,603,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="369,41,445,43,440,44,369,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="489,28,483,20,488,11,504,5,531,3,559,5,576,14,570,14,558,10,531,8,506,10,492,15,488,20,494,30"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="253,104,247,96,252,87,267,81,290,79,315,81,330,90,325,90,313,86,290,84,268,86,256,91,253,96,258,106"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1gizmo_1_1Primitive.html#ad84b9c6968a779701d2a4c5cb1fd0b21" title="A box." alt="" coords="430,105,631,133"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="383,117,417,119,412,119,383,122"/>
+</map>

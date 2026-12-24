@@ -1,0 +1,12 @@
+<map id="toast::params::Param::apply" name="toast::params::Param::apply">
+<area shape="rect" id="Node000001" title="Clamps a value, writes it into the field and runs the callbacks if it changed." alt="" coords="5,99,166,143"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a9f09a881be351ec544e18ad9d9b2cc50" title="Runs every onChangeValue() callback with the current value, does nothing if there are none." alt="" coords="214,29,406,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,96,223,78,218,81,161,101"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1ParamBase.html#a87c43946a9db43a05592d86160e80e80" title="Stores the value snapshot() returns." alt="" coords="214,99,406,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="166,118,201,120,196,122,167,124"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1Param.html#ac4cbd5e397d6a6f8009dac5f39ea8b7f" title="Reads the field and converts it to a Value." alt="" coords="230,168,390,213"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="160,141,223,162,218,163,160,147"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#aba26654d06a7ec392a70bb79b4bcc6ad" title="Reads the field and converts it to a Value." alt="" coords="454,29,646,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="406,49,441,51,436,52,407,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="505,27,503,19,511,10,527,5,550,3,576,5,593,14,588,14,575,10,550,8,528,10,514,15,508,21,509,30"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="editor::_detail::UID::UID" name="editor::_detail::UID::UID">
+<area shape="rect" id="Node000001" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="440,152,615,180"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a56e85d3ba1a58e901d97f5378c9c49ad" title="Rebuilds the workspaces saved by beforeReload() and restores the active one." alt="" coords="223,5,392,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="497,142,449,105,391,65,369,53,369,48,393,60,453,100,502,142"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1EditorExtension.html#a5efc1dcc5b108f9c837f95744ee4767f" title="Final teardown: forgets the workspaces (the engine removes the owners) and frees the host; the contex..." alt="" coords="223,75,392,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="464,148,381,123,381,117,469,147"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1EditorExtension.html#a307bf6e033c697b3f345bfed85e4b9dd" title="Closes a workspace: removes the owner (which destroys it) and clears the active handle if it was acti..." alt="" coords="223,144,392,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="422,167,393,169,392,164,427,166"/>
+<area shape="rect" id="Node000005" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="5,169,175,214"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="465,186,392,204,336,208,279,209,176,204,175,199,279,204,336,203,392,198,470,184"/>
+<area shape="rect" id="Node000006" href="$classeditor_1_1EditorExtension.html#a4950f4d844566280abdac2769cf5eb6b" title="Tells the renderer what to draw this frame." alt="" coords="223,264,392,309"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="492,188,393,247,357,266,355,261,391,243,487,189"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="205,179,176,184,174,179,210,177"/>
+<area shape="rect" id="Node000007" href="$classeditor_1_1EditorExtension.html#ad70ebb448017f672e769b4a1dc0e8568" title="Pushes the active workspace&#39;s state to the viewport, or flies the debug camera when none is open." alt="" coords="5,264,175,309"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="205,287,175,289,175,284,210,286"/>
+</map>

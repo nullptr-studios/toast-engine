@@ -1,0 +1,10 @@
+<map id="scripting::_detail::pushEvent" name="scripting::_detail::pushEvent">
+<area shape="rect" id="Node000001" title="Pushes an event as a table with one key per field, what a Lua subscriber receives." alt="" coords="483,29,612,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="580,14,569,10,548,8,528,10,516,15,511,21,512,30,508,27,506,19,513,10,527,5,548,3,571,5,586,15"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="240,38,435,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="465,52,435,54,435,49,470,52"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="372,22,361,19,337,16,316,18,304,23,301,29,306,38,301,36,295,29,300,19,314,13,337,11,362,14,377,23"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#a138583bad6fce3c61e54dcbb271c097b" title="Registers InputEvent and PlayHapticDirect, whose fields the generator can&#39;t read." alt="" coords="5,38,192,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="222,52,192,54,192,49,227,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="138,23,125,19,98,16,74,18,60,23,56,29,63,37,57,37,51,29,56,19,72,13,99,11,126,14,143,22"/>
+</map>

@@ -1,0 +1,27 @@
+<map id="toast::params::ParamBase::type" name="toast::params::ParamBase::type">
+<area shape="rect" id="Node000001" title="Returns the value Typed." alt="" coords="482,204,674,249"/>
+<area shape="rect" id="Node000002" href="$model_8cpp.html#ac5788eb2006ce950f9f2e72abb2bf2a5" title="Completes the arguments of set." alt="" coords="248,5,412,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="552,191,502,128,469,94,433,65,413,53,412,48,435,60,473,90,506,124,557,192"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#a159b04fc659fe318fec45c6189041d7b" title="Runs one console line." alt="" coords="250,75,410,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="533,195,486,164,433,134,407,123,406,117,435,129,489,160,538,194"/>
+<area shape="rect" id="Node000008" href="$params__ffi_8cpp.html#a3e380cee3816d0ec1cd55ddccbd9b15d" title="Returns the asset type an asset&#45;reference setting takes, declared in toast/ffi/settings...." alt="" coords="259,144,400,189"/>
+<area shape="poly" id="edge4_Node000001_Node000008" title=" " alt="" coords="465,200,401,186,401,181,471,199"/>
+<area shape="rect" id="Node000009" href="$params__ffi_8cpp.html#a1bdaed08bb265313ba326f5143f815ac" title="Fills out with the descriptor of the param at index, declared in toast/ffi/settings...." alt="" coords="241,212,419,240"/>
+<area shape="poly" id="edge5_Node000001_Node000009" title=" " alt="" coords="464,227,420,229,419,224,469,226"/>
+<area shape="rect" id="Node000010" href="$params__ffi_8cpp.html#a6ec5390c8a9a32afb50330f7e5fb9134" title="Returns a setting&#39;s current value as text, in the same format the config files use." alt="" coords="243,288,417,316"/>
+<area shape="poly" id="edge6_Node000001_Node000010" title=" " alt="" coords="486,255,379,290,377,285,491,253"/>
+<area shape="rect" id="Node000013" href="$params__ffi_8cpp.html#a1703e362a51ae0b714611b61e901563f" title="Returns whether a setting differs from its default." alt="" coords="226,364,434,392"/>
+<area shape="poly" id="edge10_Node000001_Node000013" title=" " alt="" coords="538,257,435,330,365,366,363,361,433,325,533,259"/>
+<area shape="rect" id="Node000014" href="$params__ffi_8cpp.html#a9badd67015f025c7fa79f096c75e19f0" title="Parses text and writes it to the setting, works for every type, vectors included." alt="" coords="243,440,416,468"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="557,260,506,334,473,372,436,406,404,427,371,442,369,437,401,422,432,402,469,368,502,330,553,263"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="5,75,178,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="232,99,179,99,177,95,236,95"/>
+<area shape="poly" id="edge7_Node000010_Node000010" title=" " alt="" coords="369,273,356,270,330,267,305,269,291,274,288,279,294,288,289,288,283,280,288,270,304,264,330,262,358,264,374,273"/>
+<area shape="rect" id="Node000011" href="$settings_8h.html#a1a0e47dedfce5da88825f7264f9419aa" title="Writes an integer setting, also works on float settings." alt="" coords="9,364,174,392"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="251,322,226,332,130,366,127,362,225,326,256,320"/>
+<area shape="poly" id="edge9_Node000011_Node000011" title=" " alt="" coords="131,350,118,346,91,343,67,345,53,350,50,355,56,364,50,364,44,356,49,346,65,340,92,338,119,340,136,348"/>
+<area shape="poly" id="edge12_Node000013_Node000011" title=" " alt="" coords="207,379,175,381,174,376,212,378"/>
+<area shape="poly" id="edge11_Node000013_Node000013" title=" " alt="" coords="369,349,356,346,330,343,305,345,291,350,288,355,294,365,289,363,283,356,288,346,304,340,330,338,358,340,374,349"/>
+<area shape="poly" id="edge14_Node000014_Node000011" title=" " alt="" coords="267,437,137,395,138,390,271,434"/>
+<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="369,425,356,422,330,419,305,421,291,426,288,431,294,441,289,439,283,432,288,422,304,416,330,414,358,416,374,426"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::INodeOwner::registerInteraction" name="toast::INodeOwner::registerInteraction">
+<area shape="rect" id="Node000001" title="Records that two nodes (first, second) touch each other&#39;s Lua, the default ignores it." alt="" coords="245,5,395,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#ae37c89e7fd2eaeed46bea58784bb8ad5" title="Tells the scheduler that this node calls into other&#39;s Lua during its ticks." alt="" coords="5,14,197,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,28,197,30,197,25,232,27"/>
+</map>

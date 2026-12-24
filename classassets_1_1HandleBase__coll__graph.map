@@ -1,7 +1,21 @@
 <map id="assets::HandleBase" name="assets::HandleBase">
-<area shape="rect" id="Node000001" title="Base class for type&#45;erased asset handles." alt="" coords="44,106,194,134"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class for all engine assets." alt="" coords="5,5,113,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,45,90,81,109,106,104,106,86,83,68,49"/>
-<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html" title=" " alt="" coords="137,5,224,33"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,46,153,83,134,107,130,103,149,81,167,49"/>
+<area shape="rect" id="Node000001" title="Untyped, reference&#45;counting pointer to a loaded asset, plus its UID and virtual path." alt="" coords="790,128,939,156"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="481,16,588,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="604,30,684,41,726,51,767,65,815,95,852,129,847,128,812,99,765,70,725,56,683,46,604,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,16,211,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="226,28,482,28,479,32,227,33"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="492,72,578,100"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="593,89,676,98,767,113,819,128,813,128,765,118,675,104,594,94"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="57,72,159,100"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="174,84,493,84,490,89,175,89"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="492,131,578,159"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="593,142,792,142,787,143,594,147"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="39,124,177,169"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="192,143,492,143,490,148,193,149"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="442,196,628,241"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="643,214,705,208,765,194,807,176,841,158,846,156,809,180,767,199,705,213,644,220"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="44,204,172,232"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="187,216,442,216,440,221,188,221"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="472,264,598,292"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="613,277,689,269,728,259,765,244,793,224,818,200,852,158,857,155,822,204,797,228,767,248,730,264,690,274,614,283"/>
 </map>

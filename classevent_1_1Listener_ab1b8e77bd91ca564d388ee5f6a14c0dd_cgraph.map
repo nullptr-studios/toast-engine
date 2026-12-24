@@ -1,0 +1,18 @@
+<map id="event::Listener::subscribe" name="event::Listener::subscribe">
+<area shape="rect" id="Node000001" title="Subscribes to TEvent without a label (it&#39;s stored as &quot;unnamed&quot;)." alt="" coords="5,81,194,109"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="518,5,617,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,78,503,27,501,32,190,83"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="242,107,430,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,103,229,108,224,110,195,108"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="360,104,412,74,477,43,505,36,500,38,479,48,415,79,362,108"/>
+<area shape="rect" id="Node000004" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="478,81,656,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="430,108,465,106,460,107,431,113"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="704,184,841,212"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="430,131,657,169,701,180,696,180,656,174,430,136"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="521,183,613,210"/>
+<area shape="poly" id="edge7_Node000003_Node000009" title=" " alt="" coords="381,132,511,177,505,178,380,138"/>
+<area shape="rect" id="Node000010" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="480,235,654,262"/>
+<area shape="poly" id="edge8_Node000003_Node000010" title=" " alt="" coords="354,132,408,175,443,199,479,219,497,229,492,229,477,224,440,203,405,180,353,137"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="532,80,526,72,531,63,545,57,567,55,591,57,606,66,601,66,590,62,567,60,546,62,534,67,531,72,537,82"/>
+<area shape="poly" id="edge9_Node000010_Node000005" title=" " alt="" coords="626,231,696,216,701,216,626,237"/>
+</map>

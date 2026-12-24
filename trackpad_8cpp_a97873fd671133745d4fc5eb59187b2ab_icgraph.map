@@ -1,0 +1,11 @@
+<map id="toast_trackpad_destroy" name="toast_trackpad_destroy">
+<area shape="rect" id="Node000001" title="Stops tracking and unhooks the window after its last tracker, from any thread." alt="" coords="451,60,625,88"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="576,44,564,41,538,39,514,41,501,45,498,51,504,60,499,58,492,51,497,41,513,35,538,33,565,36,581,45"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga8b59532dd8f75995ac71c72bf75ae7e8" title="Destroys every tracker, before the library unloads." alt="" coords="213,29,403,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="433,60,403,59,403,53,438,60"/>
+<area shape="rect" id="Node000004" href="$trackpad_8cpp.html#a06ebb8e2a931302e3d912a1ee0cc4fc0" title="Our hook in the window&#39;s messages." alt="" coords="222,81,394,126"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="438,87,394,95,394,90,433,87"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="344,14,333,10,308,8,285,10,272,15,269,20,274,30,269,28,263,20,268,11,283,5,308,3,334,5,350,14"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputExtension.html#aa29be53ff33c5692655b56924c4ecde0" title="Called last, just before the instance is deleted and the library freed." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="195,44,166,46,165,41,200,42"/>
+</map>

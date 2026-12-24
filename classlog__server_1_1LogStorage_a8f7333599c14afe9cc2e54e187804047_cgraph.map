@@ -1,0 +1,9 @@
+<map id="log_server::LogStorage::finishSession" name="log_server::LogStorage::finishSession">
+<area shape="rect" id="Node000001" title="Syncs and closes the session file." alt="" coords="5,49,176,94"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/duration/duration_cast.html#" title=" " alt="" coords="224,5,413,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,49,242,36,238,38,177,54"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/file_size.html#" title=" " alt="" coords="229,57,408,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,69,216,70,211,72,177,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="246,109,391,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,91,233,108,228,109,176,96"/>
+</map>

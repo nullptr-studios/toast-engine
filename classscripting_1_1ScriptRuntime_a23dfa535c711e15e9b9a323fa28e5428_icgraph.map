@@ -1,0 +1,7 @@
+<map id="scripting::ScriptRuntime::placementGeneration" name="scripting::ScriptRuntime::placementGeneration">
+<area shape="rect" id="Node000001" title=" " alt="" coords="408,5,585,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it." alt="" coords="207,5,360,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="390,28,360,30,360,25,395,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="5,5,159,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="189,28,159,30,159,25,194,27"/>
+</map>

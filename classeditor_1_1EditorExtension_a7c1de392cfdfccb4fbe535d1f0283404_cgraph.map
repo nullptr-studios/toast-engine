@@ -1,0 +1,17 @@
+<map id="editor::EditorExtension::sendDebugViews" name="editor::EditorExtension::sendDebugViews">
+<area shape="rect" id="Node000001" title="Sends the renderer&#39;s debug view names as ViewportDebugViews, empty with no viewport." alt="" coords="5,60,175,104"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="223,29,368,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,63,210,58,205,61,176,68"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="247,105,344,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="175,95,234,107,229,109,175,100"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="260,28,254,20,259,11,273,5,295,3,320,5,334,14,329,14,318,10,295,8,274,10,262,15,260,20,265,29"/>
+<area shape="poly" id="edge9_Node000003_Node000003" title=" " alt="" coords="260,104,254,96,259,87,273,81,295,79,320,81,334,90,329,90,318,86,295,84,274,86,262,91,260,96,265,106"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="430,53,601,81"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="344,105,442,84,437,86,345,110"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="466,105,565,133"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="344,117,453,119,448,120,345,122"/>
+<area shape="rect" id="Node000006" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="416,181,615,209"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="339,131,461,176,456,176,338,136"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="478,52,472,44,477,35,492,29,516,27,542,29,557,38,552,38,540,34,516,32,493,34,480,39,477,44,483,54"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="478,180,472,172,477,163,492,157,516,155,542,157,557,166,552,166,540,162,516,160,493,162,480,167,477,172,483,182"/>
+</map>

@@ -1,0 +1,25 @@
+<map id="scripting::ScriptInstance::operator=" name="scripting::ScriptInstance::operator=">
+<area shape="rect" id="Node000001" title="Not movable." alt="" coords="5,245,183,290"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="231,245,408,290"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,265,217,266,213,269,184,270"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="458,5,635,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="329,244,376,160,412,111,454,67,473,56,469,60,458,71,416,114,380,163,333,247"/>
+<area shape="rect" id="Node000020" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="685,44,779,72"/>
+<area shape="poly" id="edge4_Node000002_Node000020" title=" " alt="" coords="332,243,379,177,414,141,455,111,494,96,550,83,672,65,667,67,551,88,495,101,457,115,418,145,384,180,336,247"/>
+<area shape="rect" id="Node000205" href="$classassets_1_1Handle.html#a665d032c8bfc123000da80e346bf6fc6" title="Returns the asset as T, undefined if empty." alt="" coords="474,124,620,152"/>
+<area shape="poly" id="edge5_Node000002_Node000205" title=" " alt="" coords="342,243,392,202,455,161,471,157,466,159,457,166,395,206,346,247"/>
+<area shape="rect" id="Node000046" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="472,176,621,221"/>
+<area shape="poly" id="edge6_Node000002_Node000046" title=" " alt="" coords="394,242,460,224,455,227,396,247"/>
+<area shape="rect" id="Node000206" href="$classscripting_1_1ScriptInstance.html#af765d4cd1d80fbe7e4c47a99ae99bbde" title="Sets __index/__newindex on self so missing keys fall through to the node." alt="" coords="458,245,635,290"/>
+<area shape="poly" id="edge7_Node000002_Node000206" title=" " alt="" coords="407,265,445,267,440,269,409,270"/>
+<area shape="rect" id="Node000117" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="478,314,615,342"/>
+<area shape="poly" id="edge8_Node000002_Node000117" title=" " alt="" coords="406,288,480,309,474,310,406,293"/>
+<area shape="rect" id="Node000048" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="472,365,621,410"/>
+<area shape="poly" id="edge9_Node000002_Node000048" title=" " alt="" coords="353,288,402,319,457,351,470,359,465,359,455,355,399,324,353,293"/>
+<area shape="rect" id="Node000142" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="456,458,637,486"/>
+<area shape="poly" id="edge10_Node000002_Node000142" title=" " alt="" coords="337,288,388,352,422,387,458,420,502,451,497,450,454,424,418,391,384,355,336,293"/>
+<area shape="rect" id="Node000211" href="$classscripting_1_1ScriptInstance.html#a3f635871e26f6d1bb6ccdda65a1847b0" title="Sets m_tick_mask from the lifecycle function names present at load." alt="" coords="458,509,635,554"/>
+<area shape="poly" id="edge12_Node000002_Node000211" title=" " alt="" coords="329,288,348,333,375,388,412,445,433,471,458,495,463,501,458,500,454,499,429,475,407,448,370,390,343,335,327,293"/>
+<area shape="poly" id="edge3_Node000003_Node000020" title=" " alt="" coords="635,40,672,47,667,49,636,45"/>
+<area shape="poly" id="edge11_Node000142_Node000142" title=" " alt="" coords="514,456,509,449,513,439,526,433,547,431,569,434,582,443,577,442,567,439,547,436,528,438,517,443,515,449,519,458"/>
+</map>

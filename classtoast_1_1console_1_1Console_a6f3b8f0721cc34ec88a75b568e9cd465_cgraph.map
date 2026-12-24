@@ -1,0 +1,56 @@
+<map id="toast::console::Console::execute" name="toast::console::Console::execute">
+<area shape="rect" id="Node000001" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="5,802,178,846"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#a159b04fc659fe318fec45c6189041d7b" title="Runs one console line." alt="" coords="252,304,412,349"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,800,311,362,316,364,106,803"/>
+<area shape="rect" id="Node000021" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="260,767,405,812"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="177,809,247,801,242,804,179,814"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1console_1_1Model.html#ae55d070c3b408e4c33d307d60f50b14d" title="Formats every pin as label = value." alt="" coords="252,663,412,708"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="131,799,280,714,277,718,134,803"/>
+<area shape="rect" id="Node000024" href="$classtoast_1_1console_1_1Console.html#adfbd595e5801abd8eb474d46e8e63da9" title="Recomputes completions for the current line and selects the first." alt="" coords="246,836,418,881"/>
+<area shape="poly" id="edge28_Node000001_Node000024" title=" " alt="" coords="178,834,233,843,228,845,179,839"/>
+<area shape="rect" id="Node000030" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="490,947,676,992"/>
+<area shape="poly" id="edge34_Node000001_Node000030" title=" " alt="" coords="130,844,176,869,227,891,335,919,478,950,473,950,334,924,225,896,174,874,130,850"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1console_1_1LineEditor.html#ab40454a9203ac654f868d218959e6c1d" title="Replaces the whole line and puts the cursor at the end." alt="" coords="226,956,439,983"/>
+<area shape="poly" id="edge32_Node000001_Node000031" title=" " alt="" coords="114,844,164,891,194,914,227,935,257,950,251,950,224,940,191,919,161,895,113,849"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a0808f0a509a9e52cee494ef3dca8fcd3" title="Checks whether a value has the right type and shape and is finite." alt="" coords="487,398,679,442"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,347,509,391,504,393,395,352"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1console_1_1Model.html#a166271f8eb5b9914f8de64b0be1c2b5b" title="Runs set on a render pass path, printing or toggling the pass." alt="" coords="741,83,902,128"/>
+<area shape="poly" id="edge4_Node000002_Node000010" title=" " alt="" coords="335,303,348,244,375,166,395,126,420,88,450,54,486,26,522,10,561,3,601,5,640,12,715,40,777,74,772,75,713,45,639,18,600,10,561,9,524,15,488,30,453,57,424,91,400,129,380,168,353,246,340,305"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="1018,508,1111,535"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="407,302,467,288,536,279,609,278,680,290,736,308,790,332,892,389,977,448,1038,497,1032,497,973,452,889,393,788,337,734,313,679,295,608,283,536,284,468,293,410,306"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="964,688,1165,715"/>
+<area shape="poly" id="edge7_Node000002_Node000013" title=" " alt="" coords="339,347,357,404,386,475,406,513,429,550,457,583,489,611,541,644,599,670,659,688,721,701,782,709,842,713,951,713,945,714,842,718,782,714,720,706,658,694,597,675,539,649,485,616,453,587,425,553,401,516,381,478,352,405,338,352"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="540,40,626,67"/>
+<area shape="poly" id="edge8_Node000002_Node000014" title=" " alt="" coords="339,303,358,255,388,194,431,131,456,102,485,77,504,66,527,60,523,63,506,71,489,81,460,106,435,134,393,197,362,258,344,305"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1console_1_1Model.html#a72df3bea4042d54a1189f50228c0fd18" title="Runs hide." alt="" coords="503,467,663,512"/>
+<area shape="poly" id="edge9_Node000002_Node000015" title=" " alt="" coords="356,347,414,399,450,428,488,453,500,460,494,461,486,457,447,432,411,403,356,352"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="727,624,916,651"/>
+<area shape="poly" id="edge18_Node000002_Node000016" title=" " alt="" coords="345,347,369,386,401,432,441,480,489,522,545,556,605,582,666,602,724,619,719,620,664,608,603,587,542,560,485,526,438,484,397,435,365,388,345,352"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1params_1_1ParamBase.html#a7f4b4ad1ab771dbf43d1cf58d223569b" title="Says whether the field is a std::vector." alt="" coords="487,115,679,160"/>
+<area shape="poly" id="edge15_Node000002_Node000018" title=" " alt="" coords="348,303,405,238,443,202,486,170,497,165,493,169,488,174,447,206,409,241,353,306"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1params_1_1ParamBase.html#a90ac73a1b53fa4f1cd590c5f0fcc96b4" title="Returns the names of an integer param&#39;s values." alt="" coords="487,184,679,229"/>
+<area shape="poly" id="edge17_Node000002_Node000019" title=" " alt="" coords="375,302,486,246,516,234,512,237,488,251,378,306"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1params_1_1ParamBase.html#a871af2b0a4ccc4db7c42e3aff084d0fb" title="Returns the value Typed." alt="" coords="487,304,679,349"/>
+<area shape="poly" id="edge19_Node000002_Node000020" title=" " alt="" coords="412,324,474,325,469,328,414,329"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="538,397,536,388,544,379,560,373,583,371,609,374,626,382,621,383,608,379,583,376,561,378,547,383,541,389,543,398"/>
+<area shape="poly" id="edge5_Node000010_Node000012" title=" " alt="" coords="839,126,918,247,995,384,1051,494,1046,493,990,386,913,250,838,131"/>
+<area shape="poly" id="edge10_Node000015_Node000012" title=" " alt="" coords="663,492,1004,516,1000,519,664,497"/>
+<area shape="poly" id="edge11_Node000015_Node000016" title=" " alt="" coords="621,510,788,615,782,616,620,515"/>
+<area shape="poly" id="edge12_Node000016_Node000012" title=" " alt="" coords="852,621,1017,543,1022,541,854,625"/>
+<area shape="poly" id="edge13_Node000016_Node000013" title=" " alt="" coords="877,649,997,683,992,683,877,654"/>
+<area shape="poly" id="edge14_Node000016_Node000016" title=" " alt="" coords="781,622,774,615,779,605,795,599,822,597,849,599,866,608,861,608,848,605,821,602,797,604,783,609,780,614,786,624"/>
+<area shape="poly" id="edge16_Node000018_Node000018" title=" " alt="" coords="538,114,536,105,544,96,560,90,583,88,609,91,626,99,621,101,608,96,583,94,561,96,547,100,541,106,543,115"/>
+<area shape="poly" id="edge26_Node000022_Node000012" title=" " alt="" coords="409,660,486,639,775,574,1005,531,1000,533,776,579,488,644,411,665"/>
+<area shape="poly" id="edge27_Node000022_Node000016" title=" " alt="" coords="412,675,714,647,710,650,414,680"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1console_1_1Model.html#ac724e89c2bcb92a55d212b8773bf871d" title="Reads a pin&#39;s current label and value." alt="" coords="503,739,663,784"/>
+<area shape="poly" id="edge22_Node000022_Node000023" title=" " alt="" coords="408,706,495,733,490,735,409,711"/>
+<area shape="poly" id="edge23_Node000023_Node000012" title=" " alt="" coords="663,746,721,734,785,715,852,691,914,660,952,634,987,604,1040,549,1045,546,991,608,956,638,917,665,854,696,787,721,722,739,664,751"/>
+<area shape="poly" id="edge24_Node000023_Node000013" title=" " alt="" coords="664,772,720,778,783,780,850,778,915,768,975,748,1025,724,1030,723,977,752,916,773,850,783,783,786,720,783,664,777"/>
+<area shape="poly" id="edge25_Node000023_Node000016" title=" " alt="" coords="627,736,777,660,782,658,629,741"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="503,808,663,853"/>
+<area shape="poly" id="edge29_Node000024_Node000025" title=" " alt="" coords="419,847,491,841,485,842,420,852"/>
+<area shape="rect" id="Node000029" href="$classtoast_1_1console_1_1LineEditor.html#a785ef92d2e20402d1e3f2ae633dbd8de" title="Returns the cursor." alt="" coords="490,878,676,922"/>
+<area shape="poly" id="edge30_Node000024_Node000029" title=" " alt="" coords="419,870,478,882,472,883,419,876"/>
+<area shape="poly" id="edge31_Node000024_Node000030" title=" " alt="" coords="400,879,440,898,465,915,488,933,501,941,496,940,486,937,461,920,438,902,399,884"/>
+<area shape="poly" id="edge33_Node000031_Node000030" title=" " alt="" coords="440,967,477,969,472,970,440,972"/>
+</map>

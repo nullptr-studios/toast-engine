@@ -1,0 +1,5 @@
+<map id="toast::FlyCamera::sendMovement" name="toast::FlyCamera::sendMovement">
+<area shape="rect" id="Node000001" title="Sends the held key state as EditorCameraMoveState." alt="" coords="266,5,508,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1FlyCamera.html#a19aaad429f1374b92e8b16c99cbbad67" title="Subscribes to window input, does nothing until the setting is on." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,19,218,22,218,17,253,19"/>
+</map>

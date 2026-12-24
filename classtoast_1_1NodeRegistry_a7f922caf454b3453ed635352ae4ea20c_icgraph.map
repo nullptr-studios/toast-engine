@@ -1,0 +1,17 @@
+<map id="toast::NodeRegistry::forEachType" name="toast::NodeRegistry::forEachType">
+<area shape="rect" id="Node000001" title="Calls fn for every registered type, sorted by name, runs on a copy, so fn may register types." alt="" coords="420,140,570,185"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a59aba25c5c59c6c55ebb43188469d7f6" title="Installs Events, the type markers, Node, Asset and Schemas." alt="" coords="211,93,372,138"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="402,142,373,137,372,132,407,141"/>
+<area shape="rect" id="Node000161" href="$namespacescripting_1_1__detail.html#ae6eb2a36fe92ecc78709c51beacf4339" title="Reflection entry for a type name, accepting the unqualified last part (&quot;Node3D&quot;) as a suffix match." alt="" coords="221,187,362,231"/>
+<area shape="poly" id="edge5_Node000001_Node000161" title=" " alt="" coords="402,184,363,195,361,190,407,182"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a807b197acc8a7fe9cd79f5fcc20b57f7" title="Rebuilds Events, the node/asset type markers and Schemas everywhere, after extensions load or unload." alt="" coords="5,29,163,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="200,89,159,77,158,72,205,87"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="13,99,155,143"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="193,119,156,122,154,117,198,117"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="116,15,105,10,84,8,65,10,53,15,48,21,49,29,44,29,43,19,50,10,63,5,84,3,107,5,121,13"/>
+<area shape="poly" id="edge7_Node000161_Node000161" title=" " alt="" coords="322,171,312,168,291,165,272,167,261,172,256,178,257,187,252,185,251,177,258,168,271,162,291,160,313,162,328,171"/>
+<area shape="rect" id="Node000162" href="$classscripting_1_1NodeProxy.html#a29d0254855d8d864c2ef96e9b515d741" title="node:getChildren(&quot;Node3D&quot;): direct children of a type" alt="" coords="6,180,162,225"/>
+<area shape="poly" id="edge6_Node000161_Node000162" title=" " alt="" coords="203,207,163,207,162,202,208,205"/>
+<area shape="rect" id="Node000163" href="$classscripting_1_1NodeProxy.html#a55d60fa4f2cacf7c125b98adc28455eb" title="node:searchType(&quot;Light&quot;): every descendant of that type or a subtype" alt="" coords="6,249,162,294"/>
+<area shape="poly" id="edge8_Node000161_Node000163" title=" " alt="" coords="208,234,161,251,159,246,203,236"/>
+</map>

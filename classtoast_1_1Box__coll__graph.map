@@ -1,0 +1,9 @@
+<map id="toast::Box&lt; T &gt;" name="toast::Box&lt; T &gt;">
+<area shape="rect" id="Node000001" title="Handle to a node that knows when the node is gone." alt="" coords="104,224,230,251"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="74,123,260,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,165,169,224,164,222,165,168"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,174,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,60,160,122,155,123,113,65"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree." alt="" coords="197,14,294,42"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="238,54,229,79,216,101,189,124,186,120,211,97,225,77,235,58"/>
+</map>

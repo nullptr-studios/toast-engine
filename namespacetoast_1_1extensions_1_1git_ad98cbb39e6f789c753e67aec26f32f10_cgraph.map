@@ -1,0 +1,6 @@
+<map id="toast::extensions::git::clone" name="toast::extensions::git::clone">
+<area shape="rect" id="Node000001" title="git clone &#45;&#45;quiet url folder, creating the parent folder" alt="" coords="5,29,147,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="37,28,36,19,43,10,56,5,76,3,98,5,112,13,107,14,96,10,76,8,57,10,46,15,41,21,42,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="195,29,361,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="147,49,182,51,176,52,147,54"/>
+</map>

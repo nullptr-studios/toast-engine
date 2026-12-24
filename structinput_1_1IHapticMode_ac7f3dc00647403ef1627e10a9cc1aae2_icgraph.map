@@ -1,0 +1,8 @@
+<map id="input::IHapticMode::play" name="input::IHapticMode::play">
+<area shape="rect" id="Node000001" title="An effect starts, does nothing by default." alt="" coords="422,29,566,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="525,13,514,10,494,8,476,10,464,15,460,21,460,30,456,27,454,19,461,10,474,5,494,3,516,5,530,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="214,29,374,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="404,52,375,54,374,49,409,52"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="5,29,166,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,52,166,54,166,49,201,51"/>
+</map>

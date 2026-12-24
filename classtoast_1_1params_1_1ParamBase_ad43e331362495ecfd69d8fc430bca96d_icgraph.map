@@ -1,0 +1,22 @@
+<map id="toast::params::ParamBase::snapshot" name="toast::params::ParamBase::snapshot">
+<area shape="rect" id="Node000001" title="Returns a copy of the last value written to the field." alt="" coords="726,132,919,177"/>
+<area shape="rect" id="Node000002" href="$params__ffi_8cpp.html#abe8540b6f14e6338b36424778d19735b" title="Returns what a param will be once the queue is applied: the newest pending write, or its snapshot." alt="" coords="504,98,660,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="708,135,660,128,660,123,714,134"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#aba26654d06a7ec392a70bb79b4bcc6ad" title="Reads the field and converts it to a Value." alt="" coords="486,173,678,218"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="708,174,679,182,678,176,713,173"/>
+<area shape="poly" id="edge12_Node000003_Node000003" title=" " alt="" coords="620,158,607,154,582,152,560,154,546,159,540,165,541,174,537,171,535,163,543,154,559,149,582,147,608,149,625,158"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1ParamBase.html#a0808f0a509a9e52cee494ef3dca8fcd3" title="Checks whether a value has the right type and shape and is finite." alt="" coords="246,29,438,74"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="525,165,484,139,461,116,436,95,404,77,404,72,440,91,464,112,488,135,530,165"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1params_1_1ParamBase.html#a90fd56d9f827075f3e5ca95c70af4efc" title="Sets or clears one layer&#39;s value and resolves which value is in effect." alt="" coords="5,29,198,74"/>
+<area shape="poly" id="edge11_Node000003_Node000010" title=" " alt="" coords="513,167,437,140,196,77,196,72,439,134,519,167"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1params_1_1ParamBase.html#a98fd8010a35120505b9ebde43ab51b2b" title="Clamps a value, writes it into the field and runs the callbacks if it changed." alt="" coords="246,173,438,218"/>
+<area shape="poly" id="edge7_Node000003_Node000017" title=" " alt="" coords="468,196,439,198,438,193,473,195"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1params_1_1ParamBase.html#a9f09a881be351ec544e18ad9d9b2cc50" title="Runs every onChangeValue() callback with the current value, does nothing if there are none." alt="" coords="246,243,438,287"/>
+<area shape="poly" id="edge9_Node000003_Node000019" title=" " alt="" coords="491,222,423,245,421,239,486,223"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1params_1_1ParamBase.html#a595e76ae43487994d6ac48a4e9fcd01b" title="Queues a new value for one layer; it lands at the start of the next frame." alt="" coords="246,312,438,357"/>
+<area shape="poly" id="edge10_Node000003_Node000021" title=" " alt="" coords="545,227,496,267,439,302,414,314,412,309,437,297,493,262,540,229"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="380,15,367,10,342,8,319,10,305,15,300,21,301,29,296,28,295,19,302,10,318,5,342,3,368,5,385,14"/>
+<area shape="poly" id="edge5_Node000004_Node000010" title=" " alt="" coords="228,62,199,63,197,58,232,59"/>
+<area shape="poly" id="edge6_Node000010_Node000004" title=" " alt="" coords="212,40,248,41,243,44,214,45"/>
+<area shape="poly" id="edge8_Node000017_Node000017" title=" " alt="" coords="380,158,367,154,342,152,319,154,305,159,300,165,301,174,296,172,295,163,302,154,318,149,342,147,368,149,385,158"/>
+</map>

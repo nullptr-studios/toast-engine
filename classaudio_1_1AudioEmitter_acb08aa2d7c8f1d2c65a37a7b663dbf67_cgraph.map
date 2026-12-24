@@ -1,0 +1,9 @@
+<map id="audio::AudioEmitter::isPlaying" name="audio::AudioEmitter::isPlaying">
+<area shape="rect" id="Node000001" title="Tells whether the event is starting or playing, from any AudioEmitter." alt="" coords="5,36,156,81"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="218,5,370,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,45,206,40,200,42,157,50"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="204,74,384,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,66,191,73,185,73,156,71"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="432,65,583,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="384,85,419,88,414,88,384,90"/>
+</map>

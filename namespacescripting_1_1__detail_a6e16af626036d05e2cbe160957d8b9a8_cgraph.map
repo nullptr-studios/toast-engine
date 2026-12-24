@@ -1,0 +1,34 @@
+<map id="scripting::_detail::readEventValue" name="scripting::_detail::readEventValue">
+<area shape="rect" id="Node000001" title="Reads one named field of the payload table." alt="" coords="5,149,137,194"/>
+<area shape="poly" id="edge20_Node000001_Node000001" title=" " alt="" coords="36,149,35,139,41,130,53,125,71,123,90,125,103,132,98,135,89,130,71,128,55,130,44,134,40,141,41,149"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#af360e2dd347e69c96801448a8a41045e" title="Pops one value." alt="" coords="388,29,517,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,147,184,111,281,81,374,63,371,66,282,86,186,115,112,151"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#af052992f945ce9569384b22a770d6dc9" title="Pushes table[field]." alt="" coords="186,149,315,194"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="136,169,172,170,168,173,139,174"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a2b3f413eaf31a4e08d2d9b11173977cc" title="Reads the value at a stack slot into any supported event field type." alt="" coords="185,277,316,322"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="104,192,208,267,203,269,104,197"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="414,28,413,19,419,10,433,5,453,3,474,5,489,13,484,14,473,10,453,8,434,10,422,15,418,21,419,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="215,148,214,139,220,130,232,125,250,123,270,125,283,133,277,135,268,130,250,128,234,130,224,134,220,141,221,149"/>
+<area shape="poly" id="edge11_Node000004_Node000002" title=" " alt="" coords="267,275,314,205,327,171,332,142,341,114,362,85,376,75,373,80,366,88,346,116,338,143,332,173,318,208,272,278"/>
+<area shape="poly" id="edge16_Node000004_Node000004" title=" " alt="" coords="215,276,214,267,220,258,232,253,250,251,270,253,283,261,277,262,268,258,250,256,234,258,224,262,220,269,221,277"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#a0700e2e08a5d76fafae34d57e177bb41" title=" " alt="" coords="380,123,525,167"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="266,275,307,227,333,201,362,177,373,173,369,177,366,182,337,205,310,230,270,279"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="368,191,538,219"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="282,275,320,251,363,228,381,223,377,226,365,233,322,255,285,279"/>
+<area shape="rect" id="Node000049" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="378,243,527,287"/>
+<area shape="poly" id="edge9_Node000004_Node000049" title=" " alt="" coords="315,286,365,279,360,282,318,291"/>
+<area shape="rect" id="Node000051" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="378,312,527,357"/>
+<area shape="poly" id="edge10_Node000004_Node000051" title=" " alt="" coords="316,308,365,318,360,320,317,313"/>
+<area shape="rect" id="Node000191" href="$namespacescripting_1_1__detail.html#a11f824b1f5076ef436ff4dad1a515e0e" title="Pushes table[i] (raw)." alt="" coords="377,405,528,450"/>
+<area shape="poly" id="edge12_Node000004_Node000191" title=" " alt="" coords="288,320,406,396,401,398,287,325"/>
+<area shape="rect" id="Node000192" href="$namespacescripting_1_1__detail.html#a9cc6be7d552db98b693876dde88fd0b3" title="Reads an Asset (or nil for none) and checks it against the field&#39;s handle type." alt="" coords="382,499,523,543"/>
+<area shape="poly" id="edge14_Node000004_Node000192" title=" " alt="" coords="264,320,306,387,334,425,366,460,401,490,395,490,362,464,330,428,302,390,263,325"/>
+<area shape="rect" id="Node000193" href="$namespacescripting_1_1__detail.html#a1a5529f7620d671ba73ba81fed9c85fe" title="Reads a boolean (no truthiness)." alt="" coords="376,592,530,637"/>
+<area shape="poly" id="edge17_Node000004_Node000193" title=" " alt="" coords="258,320,273,368,295,428,325,494,366,554,397,583,392,583,362,557,321,496,290,431,268,370,256,325"/>
+<area shape="rect" id="Node000053" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="364,660,541,688"/>
+<area shape="poly" id="edge19_Node000004_Node000053" title=" " alt="" coords="253,320,260,386,276,474,290,521,309,567,334,610,366,647,370,653,365,651,362,651,330,613,304,569,285,522,271,475,254,387,251,325"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="414,121,413,113,419,104,433,98,453,96,474,98,489,106,484,108,473,104,453,101,434,103,422,108,418,114,419,123"/>
+<area shape="poly" id="edge13_Node000191_Node000191" title=" " alt="" coords="414,404,413,395,419,386,433,381,453,379,474,381,489,390,484,390,473,386,453,384,434,386,422,391,418,397,419,406"/>
+<area shape="poly" id="edge15_Node000192_Node000192" title=" " alt="" coords="414,497,413,489,419,480,433,474,453,472,474,474,489,483,483,483,473,480,453,477,434,479,422,484,418,490,419,499"/>
+<area shape="poly" id="edge18_Node000193_Node000193" title=" " alt="" coords="414,590,413,582,419,573,433,567,453,565,474,568,489,577,484,576,473,573,453,571,434,573,422,577,418,583,419,593"/>
+</map>

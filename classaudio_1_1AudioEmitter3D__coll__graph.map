@@ -1,0 +1,23 @@
+<map id="audio::AudioEmitter3D" name="audio::AudioEmitter3D">
+<area shape="rect" id="Node000001" title="Plays an event from the node&#39;s own position." alt="" coords="864,421,1032,449"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitterBase.html" title="Plays one event from a place in the world." alt="" coords="632,421,814,449"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="829,432,866,434,860,435,830,438"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html" title="A node that exists in the world with a position, rotation and scale." alt="" coords="321,192,436,219"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="435,223,466,235,541,269,572,287,610,314,670,370,713,421,708,420,666,374,606,318,569,292,538,274,464,240,436,228"/>
+<area shape="rect" id="Node000061" title=" " alt="" coords="5,100,58,127"/>
+<area shape="poly" id="edge11_Node000002_Node000061" title=" " alt="" coords="39,85,54,54,66,40,80,29,129,8,172,4,216,12,268,28,328,49,378,70,420,92,457,117,527,178,610,262,646,304,676,348,717,421,712,420,672,351,641,307,606,266,523,182,454,121,417,96,375,74,326,54,267,33,215,17,172,9,131,13,83,33,70,44,59,57,44,86"/>
+<area shape="poly" id="edge3_Node000003_Node000061" title=" " alt="" coords="38,140,56,179,68,197,83,210,113,225,146,234,180,238,214,238,280,231,337,218,333,222,281,236,215,244,180,243,145,239,112,230,80,214,64,200,51,182,39,145"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="7,284,56,311"/>
+<area shape="poly" id="edge8_Node000002_Node000015" title=" " alt="" coords="70,305,82,307,197,318,347,327,495,339,559,348,609,360,664,388,708,421,702,421,661,393,607,365,558,353,495,344,346,332,197,324,81,312,73,310"/>
+<area shape="poly" id="edge4_Node000003_Node000015" title=" " alt="" coords="71,300,115,302,165,300,218,290,266,270,274,263,278,254,282,245,290,235,325,218,322,222,293,240,286,248,283,257,278,266,269,274,219,295,166,305,115,307,74,305"/>
+<area shape="rect" id="Node000066" title=" " alt="" coords="303,383,454,428"/>
+<area shape="poly" id="edge5_Node000002_Node000066" title=" " alt="" coords="469,411,634,426,629,428,469,416"/>
+<area shape="rect" id="Node000067" href="$classsignals_1_1Signal.html" title=" " alt="" coords="292,452,465,479"/>
+<area shape="poly" id="edge6_Node000002_Node000067" title=" " alt="" coords="480,461,608,452,649,449,644,450,608,457,481,466"/>
+<area shape="rect" id="Node000068" href="$classassets_1_1Handle.html" title=" " alt="" coords="294,503,462,548"/>
+<area shape="poly" id="edge7_Node000002_Node000068" title=" " alt="" coords="477,516,542,507,607,491,657,470,697,450,702,448,659,475,609,496,543,512,478,521"/>
+<area shape="rect" id="Node000069" title=" " alt="" coords="353,650,404,678"/>
+<area shape="poly" id="edge9_Node000002_Node000069" title=" " alt="" coords="419,667,461,669,510,667,560,656,607,635,630,616,651,592,683,539,704,487,717,451,720,447,710,489,688,541,655,595,634,619,609,639,562,662,511,672,461,675,419,672"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="327,706,430,734"/>
+<area shape="poly" id="edge10_Node000002_Node000017" title=" " alt="" coords="445,729,485,731,527,728,569,718,606,699,636,672,660,640,678,605,693,568,711,498,719,451,722,447,716,499,698,569,683,607,664,643,640,676,610,703,571,723,528,734,485,736,445,734"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::ThreadPool::threadLoop" name="toast::ThreadPool::threadLoop">
+<area shape="rect" id="Node000001" title="A worker&#39;s main loop: wait, take one job, run it, report back." alt="" coords="5,28,149,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="226,5,320,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,36,213,28,208,30,150,41"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ThreadPool.html#aa703c3742a293a85e30773efe6695e2a" title="Returns whether a low&#45;priority job may start now." alt="" coords="197,57,349,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,58,184,65,178,66,149,63"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="397,65,475,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="349,77,384,79,379,79,349,82"/>
+</map>

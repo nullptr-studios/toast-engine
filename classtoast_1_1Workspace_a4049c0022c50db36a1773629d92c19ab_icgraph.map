@@ -1,0 +1,5 @@
+<map id="toast::Workspace::detachNode" name="toast::Workspace::detachNode">
+<area shape="rect" id="Node000001" title="Unlinks a node from its parent without destroying it." alt="" coords="232,14,451,42"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#a0bb68bf5e8b6eae778a50249b952fc5e" title="Takes a node out of its parent&#39;s children without destroying it." alt="" coords="5,5,184,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,184,30,184,25,219,27"/>
+</map>

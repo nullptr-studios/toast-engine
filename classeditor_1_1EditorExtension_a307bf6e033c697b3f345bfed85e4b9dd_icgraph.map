@@ -1,0 +1,5 @@
+<map id="editor::EditorExtension::destroyWorkspace" name="editor::EditorExtension::destroyWorkspace">
+<area shape="rect" id="Node000001" title="Closes a workspace: removes the owner (which destroys it) and clears the active handle if it was acti..." alt="" coords="223,5,392,50"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,28,175,30,175,25,210,27"/>
+</map>

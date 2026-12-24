@@ -1,0 +1,9 @@
+<map id="audio::AudioEmitterBase::update3DState" name="audio::AudioEmitterBase::update3DState">
+<area shape="rect" id="Node000001" title="Sends position, velocity and direction to FMOD, using the candidate closest to any listener." alt="" coords="466,40,648,85"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitterBase.html#aaaaecea7eb7f12364a531246a8e63dd2" title="Lifecycle: moves the playing instance after everything else moved." alt="" coords="236,5,418,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="448,46,419,44,419,39,453,46"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioEmitterBase.html#a235636c6e255ac828d463cb1e3223ac1" title="Starts the event, stopping the instance this node was already playing." alt="" coords="236,75,418,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="453,78,419,86,418,81,448,79"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioEmitterBase.html#a2acbb4692645629e2e69a22d057178e0" title="Lifecycle: plays if m_play_on_enable is on, but not in a scene that&#39;s being edited." alt="" coords="5,75,188,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="218,97,188,100,188,94,223,97"/>
+</map>

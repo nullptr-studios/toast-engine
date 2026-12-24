@@ -1,0 +1,9 @@
+<map id="discord::_detail::saveToken" name="discord::_detail::saveToken">
+<area shape="rect" id="Node000001" title="Writes the token to saved://discord/token, encrypted with the Windows user&#39;s key on Windows." alt="" coords="5,74,202,102"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="269,5,435,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,71,256,50,251,53,164,76"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/permissions.html#" title=" " alt="" coords="250,74,454,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,85,237,87,232,88,203,90"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/remove.html#" title=" " alt="" coords="264,126,440,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,99,270,121,265,123,173,105"/>
+</map>

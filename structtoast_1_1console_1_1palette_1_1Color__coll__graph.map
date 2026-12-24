@@ -1,0 +1,5 @@
+<map id="toast::console::palette::Color" name="toast::console::palette::Color">
+<area shape="rect" id="Node000001" title="An 8&#45;bit sRGB color without alpha." alt="" coords="5,151,172,195"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="41,5,136,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,47,91,151,86,150,86,50"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast_settings_last_error" name="toast_settings_last_error">
+<area shape="rect" id="Node000001" title="Returns why the last toast_settings_set_text() on this thread failed." alt="" coords="430,29,574,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="533,13,522,10,502,8,483,10,472,15,467,21,468,30,464,27,462,19,469,10,482,5,502,3,524,5,538,14"/>
+<area shape="rect" id="Node000002" href="$settings_8h.html#a1a0e47dedfce5da88825f7264f9419aa" title="Writes an integer setting, also works on float settings." alt="" coords="218,38,382,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="412,52,383,54,382,49,418,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="333,22,322,19,300,16,279,18,267,23,265,29,270,38,265,36,259,29,264,19,278,13,300,11,324,14,338,23"/>
+<area shape="rect" id="Node000003" href="$params__ffi_8cpp.html#a1832d61e107c97497ca4185ec0f7caed" title="Writes an integer setting to the authoring layer and waits briefly for it to apply,..." alt="" coords="5,38,170,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="200,52,170,54,170,49,205,51"/>
+</map>

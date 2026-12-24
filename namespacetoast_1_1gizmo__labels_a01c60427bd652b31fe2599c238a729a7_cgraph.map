@@ -1,0 +1,8 @@
+<map id="toast::gizmo_labels::roundTo" name="toast::gizmo_labels::roundTo">
+<area shape="rect" id="Node000001" title="Rounds to a number of decimals, half away from zero, without a negative zero." alt="" coords="5,29,154,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="47,28,46,19,52,10,63,5,80,3,97,5,110,13,104,14,96,10,79,8,64,10,55,14,51,21,52,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/pow.html#" title=" " alt="" coords="207,11,283,39"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,37,194,33,189,34,155,42"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/round.html#" title=" " alt="" coords="202,63,288,91"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,60,189,68,184,68,154,66"/>
+</map>

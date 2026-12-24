@@ -1,0 +1,14 @@
+<map id="scripting::_detail::toProxies" name="scripting::_detail::toProxies">
+<area shape="rect" id="Node000001" title="Wraps each box in a NodeProxy." alt="" coords="210,144,339,189"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="303,129,293,125,274,123,257,125,246,129,241,135,243,144,238,142,236,134,243,125,255,119,274,117,295,120,309,128"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#a29d0254855d8d864c2ef96e9b515d741" title="node:getChildren(&quot;Node3D&quot;): direct children of a type" alt="" coords="5,5,162,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="240,133,204,99,160,65,142,53,141,48,163,60,207,95,245,133"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#a9fd57b5b1fde3ec11b97a03b94786ff9" title="node:getChildren(Node3D)" alt="" coords="5,75,162,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,139,147,123,147,117,199,137"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1NodeProxy.html#a530f6a54574c642a5fb28a4c5ac767ac" title="node:getChildren(): direct children" alt="" coords="5,144,162,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="192,168,163,169,161,164,196,165"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1NodeProxy.html#a55d60fa4f2cacf7c125b98adc28455eb" title="node:searchType(&quot;Light&quot;): every descendant of that type or a subtype" alt="" coords="5,213,162,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="194,196,148,215,146,210,199,193"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1NodeProxy.html#aaac24d371eba8e85fe18aefce582355a" title="node:searchType(Node3D) with a type marker" alt="" coords="5,283,162,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="245,198,207,238,163,273,143,284,140,280,160,268,204,234,241,201"/>
+</map>

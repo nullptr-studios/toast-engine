@@ -1,0 +1,10 @@
+<map id="scripting::_detail::isIdentifierChar" name="scripting::_detail::isIdentifierChar">
+<area shape="rect" id="Node000001" title=" " alt="" coords="434,29,563,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="526,13,516,10,499,8,482,10,472,14,468,21,468,30,464,27,463,19,469,10,481,5,499,3,518,5,531,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a95d9c68b361e3f7998bc8fc189d54657" title="Finds where a function is declared, so its &#45;&#45;&#45;@param lines can be read." alt="" coords="252,29,386,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="415,52,386,54,386,49,421,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="346,13,337,10,319,8,302,10,292,14,288,21,289,30,284,27,283,19,289,10,301,5,319,3,338,5,351,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a7985073966e16a583492d6e590591e4f" title="Fills parameter_types from &#45;&#45;&#45;@param name type (or &#45;&#45;&#45;@type) lines above the function; others stay &quot;a..." alt="" coords="5,29,204,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,52,204,54,204,49,239,51"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="138,14,126,10,104,8,85,10,72,15,67,21,69,30,63,28,62,19,69,10,83,5,105,3,128,5,143,14"/>
+</map>

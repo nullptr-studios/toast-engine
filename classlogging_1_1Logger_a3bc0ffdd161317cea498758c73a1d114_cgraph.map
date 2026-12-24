@@ -1,0 +1,17 @@
+<map id="logging::Logger::flushSync" name="logging::Logger::flushSync">
+<area shape="rect" id="Node000001" title="Sends batches until target records are out or deadline passes, caller holds send_mutex." alt="" coords="5,151,197,178"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="260,73,432,118"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,148,252,121,248,124,153,153"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="274,142,419,187"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="197,162,261,164,256,165,198,167"/>
+<area shape="rect" id="Node000017" href="$classlogging_1_1Logger.html#a4172626f9ec5a0aede198a771b1e2454" title="Writes one length&#45;prefixed frame, caller holds send_mutex." alt="" coords="245,211,448,238"/>
+<area shape="poly" id="edge8_Node000001_Node000017" title=" " alt="" coords="161,176,274,205,269,207,160,182"/>
+<area shape="rect" id="Node000003" href="$namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9" title="Symbolizes trace into at most 16 lines, skipping leading logger frames." alt="" coords="496,29,682,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="432,74,509,60,504,62,434,79"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/make_move_iterator.html#" title=" " alt="" coords="497,81,681,109"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="433,93,484,95,479,96,433,98"/>
+<area shape="rect" id="Node000014" href="$namespacelogging_1_1__detail.html#a75de03d1752bb2b5678fc3563465e569" title="Makes text safe to put in a protobuf string field." alt="" coords="499,157,679,202"/>
+<area shape="poly" id="edge5_Node000002_Node000014" title=" " alt="" coords="414,115,449,127,512,151,506,151,447,132,414,121"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="547,28,541,20,546,11,563,5,589,3,618,5,635,14,629,14,616,10,589,8,564,10,550,15,546,20,553,29"/>
+<area shape="poly" id="edge6_Node000014_Node000014" title=" " alt="" coords="543,155,542,147,549,138,565,132,589,130,615,133,633,142,627,141,614,138,589,135,566,137,552,142,547,148,548,158"/>
+</map>

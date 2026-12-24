@@ -1,7 +1,7 @@
-<map id="engine/src/toast/params/cook.hpp" name="engine/src/toast/params/cook.hpp">
-<area shape="rect" id="Node000001" title="Turns a project&#39;s config files into the BSON a." alt="" coords="28,5,206,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,95,126"/>
+<map id="engine/src/toast/settings/cook.hpp" name="engine/src/toast/settings/cook.hpp">
+<area shape="rect" id="Node000001" title="Turning a project&#39;s TOML config files into the BSON files that go into configs.pak." alt="" coords="26,5,207,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/filesystem.html" title=" " alt="" coords="5,98,95,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,49,72,88,68,84,97,52"/>
-<area shape="rect" id="Node000003" href="$export_8hpp.html" title=" " alt="" coords="119,98,248,126"/>
+<area shape="rect" id="Node000003" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="119,98,248,126"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,48,166,86,160,86,133,53"/>
 </map>

@@ -1,5 +1,17 @@
 <map id="event::UpdateHierarchyData::HierarchyElement" name="event::UpdateHierarchyData::HierarchyElement">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,128,213,173"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title=" " alt="" coords="66,5,152,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,47,112,129,106,127,107,50"/>
+<area shape="rect" id="Node000001" title="One node and its children." alt="" coords="674,132,881,176"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="421,21,507,49"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,40,585,52,651,73,703,100,749,131,744,131,701,104,649,78,584,57,522,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="23,21,126,49"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="141,33,421,33,419,38,142,38"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="421,100,507,128"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="522,119,676,140,671,141,522,124"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,92,144,136"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="159,111,421,112,419,116,159,117"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="439,179,488,206"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="504,193,572,194,650,188,708,177,713,176,650,193,572,199,504,198"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="379,231,549,293"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="564,247,607,237,649,224,699,201,742,177,747,176,702,206,651,229,608,243,565,252"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="10,248,139,276"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="154,259,379,259,378,265,154,265"/>
 </map>

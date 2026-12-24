@@ -1,0 +1,8 @@
+<map id="toast::gizmo_drag::PrecisionCursor::update" name="toast::gizmo_drag::PrecisionCursor::update">
+<area shape="rect" id="Node000001" title="Moves the real cursor and returns the one the drag follows." alt="" coords="5,5,181,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1gizmo__drag_1_1PrecisionCursor.html#ae99cb15434e93406471970e9a995d428" title="Returns the cursor the drag follows now." alt="" coords="474,5,650,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,21,229,20,426,20,461,23,456,23,426,25,229,25,181,26"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1gizmo__drag_1_1PrecisionCursor.html#a770527fbfda0be7bddc5f4dda0031ad7" title="Turns precision on or off, re&#45;anchoring at the current position." alt="" coords="229,35,426,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,36,216,42,210,43,181,41"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="426,42,456,41,461,40,427,47"/>
+</map>

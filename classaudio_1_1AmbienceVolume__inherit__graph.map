@@ -1,0 +1,7 @@
+<map id="audio::AmbienceVolume" name="audio::AmbienceVolume">
+<area shape="rect" id="Node000001" title="Plays random events at random spots of its box while a listener is inside, such as birds in a forest." alt="" coords="5,157,185,184"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioVolume.html" title="A volume that knows which listeners are inside it." alt="" coords="19,81,171,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,123,97,157,93,155,93,126"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html" title="Abstract base for a region of space that contributes settings to whatever is inside or near it." alt="" coords="39,5,151,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,46,98,81,92,80,94,51"/>
+</map>

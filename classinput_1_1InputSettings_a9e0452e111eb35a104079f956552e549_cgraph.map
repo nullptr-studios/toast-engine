@@ -1,0 +1,7 @@
+<map id="input::InputSettings::load" name="input::InputSettings::load">
+<area shape="rect" id="Node000001" title="Loader for the asset manager." alt="" coords="5,24,154,68"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="214,5,350,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,33,201,29,196,31,155,39"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Data.html#ab4cd9468832780a3c7dde82f47357eca" title="Returns the schema this asset was loaded with." alt="" coords="202,57,363,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,52,189,59,183,59,154,58"/>
+</map>

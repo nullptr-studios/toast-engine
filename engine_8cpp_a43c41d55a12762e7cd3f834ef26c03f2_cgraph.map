@@ -1,0 +1,14 @@
+<map id="toast_asset_import" name="toast_asset_import">
+<area shape="rect" id="Node000001" title="Runs an asset type&#39;s importer on a source file." alt="" coords="5,74,152,102"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="43,74,38,65,42,55,56,49,79,47,103,50,117,58,112,59,101,55,78,52,57,54,46,59,43,65,48,73"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="200,5,366,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,71,192,53,188,56,129,76"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="236,74,330,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,85,223,87,218,89,152,90"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1uri.html#a8584101f40116f60d76f17bf594592c8" title="Turns a path back into a URI, using the folder that contains it most closely." alt="" coords="210,150,356,178"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="119,100,231,142,227,145,118,105"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="250,148,245,141,249,131,262,125,283,123,305,126,319,135,313,134,304,131,283,128,263,130,253,135,250,141,255,150"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1uri.html#a02272cd8dde6cb6c9b7d02e57436d2db" title="Returns a folder scheme&#39;s root." alt="" coords="414,150,527,178"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="356,161,401,164,396,164,356,166"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="438,148,433,141,437,131,450,125,471,123,493,126,506,135,501,134,491,131,471,128,451,130,441,135,438,141,443,151"/>
+</map>

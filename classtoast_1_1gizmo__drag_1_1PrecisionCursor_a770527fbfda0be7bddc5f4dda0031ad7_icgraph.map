@@ -1,0 +1,14 @@
+<map id="toast::gizmo_drag::PrecisionCursor::setPrecise" name="toast::gizmo_drag::PrecisionCursor::setPrecise">
+<area shape="rect" id="Node000001" title="Turns precision on or off, re&#45;anchoring at the current position." alt="" coords="616,57,813,102"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="319,5,568,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="601,53,567,47,517,36,517,31,569,42,607,53"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a3480ab4a3174c234b61556eb0914f669" title="Tracks Shift and Ctrl, and re&#45;applies a drag when either changes." alt="" coords="342,57,544,102"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="598,79,545,82,545,77,603,79"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1gizmo__drag_1_1PrecisionCursor.html#a55cfd6bfb66511098379ed039b3f876b" title="Moves the real cursor and returns the one the drag follows." alt="" coords="356,126,531,171"/>
+<area shape="poly" id="edge5_Node000001_Node000013" title=" " alt="" coords="612,106,532,129,531,124,607,106"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,36,271,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,34,272,39,270,34,306,32"/>
+<area shape="poly" id="edge4_Node000012_Node000003" title=" " alt="" coords="324,69,271,65,271,60,329,67"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="24,126,252,171"/>
+<area shape="poly" id="edge6_Node000013_Node000014" title=" " alt="" coords="337,149,253,151,253,146,343,148"/>
+</map>

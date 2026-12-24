@@ -1,0 +1,8 @@
+<map id="toast_extensions_check_updates" name="toast_extensions_check_updates">
+<area shape="rect" id="Node000001" title="Fetches every git&#45;sourced extension and reports available updates through extension events; it&#39;s slow..." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="55,28,53,19,60,10,74,5,94,3,116,5,130,13,125,14,114,10,94,8,75,10,63,15,59,21,60,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="231,38,366,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,49,218,51,212,52,183,54"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="414,38,572,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="366,49,401,52,396,52,366,54"/>
+</map>

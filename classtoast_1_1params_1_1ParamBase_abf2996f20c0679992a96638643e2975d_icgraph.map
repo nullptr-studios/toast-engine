@@ -1,0 +1,11 @@
+<map id="toast::params::ParamBase::kind" name="toast::params::ParamBase::kind">
+<area shape="rect" id="Node000001" title="Returns the display and storage kind." alt="" coords="467,75,659,119"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#a76cd12b9e51a9f4c8c8d267414e50b08" title="Applies every queued write, then runs pending restore, save and per&#45;group save requests." alt="" coords="236,5,410,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="467,70,403,53,403,48,472,70"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1ParamBase.html#a83edbb67fbb7ebddff7c80de40f03a8b" title="Builds the full id from the Sub prefixes around the anchor and joins the enclosing group." alt="" coords="227,75,419,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="449,97,420,100,419,94,454,97"/>
+<area shape="rect" id="Node000005" href="$params__ffi_8cpp.html#a1bdaed08bb265313ba326f5143f815ac" title="Fills out with the descriptor of the param at index, declared in toast/ffi/settings...." alt="" coords="234,143,412,171"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="459,123,382,145,381,140,454,124"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Registry.html#a93767ed648a9505e77cd6ff7a54bb341" title="Blocks until one full applyPending() pass that started after this call has finished." alt="" coords="5,5,179,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="218,29,180,30,178,25,223,27"/>
+</map>

@@ -1,0 +1,35 @@
+<map id="logging::captureBacktrace" name="logging::captureBacktrace">
+<area shape="rect" id="Node000001" title="Captures the calling thread&#39;s stack." alt="" coords="469,272,660,300"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="605,257,592,253,565,251,539,253,525,257,522,263,528,272,523,271,517,263,522,253,538,247,565,245,593,248,610,257"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1diagnostics.html#af6c3379b2cef16f658efa05890fa32dd" title="Captures the calling thread&#39;s stack." alt="" coords="251,180,394,224"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="505,267,389,227,389,222,510,266"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning." alt="" coords="248,272,397,300"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="451,287,398,288,397,283,456,285"/>
+<area shape="rect" id="Node000011" href="$namespacelogging.html#ad056346234b0083926239a49efd834a3" title="Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them." alt="" coords="224,412,421,440"/>
+<area shape="poly" id="edge19_Node000001_Node000011" title=" " alt="" coords="528,307,350,414,347,409,523,309"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="359,165,346,161,322,158,301,160,287,165,282,171,283,180,278,178,277,169,284,160,300,155,322,153,347,155,364,164"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="360,257,348,253,322,251,298,253,285,257,282,263,288,272,282,271,276,263,281,253,297,247,322,245,350,248,366,256"/>
+<area shape="rect" id="Node000004" href="$namespacelogging_1_1__detail.html#a22e8673d93d865ef096d9ce79fbc745c" title="Same as the other overload, with a details block the log viewer shows under the message." alt="" coords="16,5,165,33"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="258,266,239,255,222,238,206,212,199,187,199,139,200,116,198,93,190,71,174,48,160,36,158,31,178,44,195,68,203,92,205,116,204,140,204,187,211,210,226,235,242,250,263,264"/>
+<area shape="rect" id="Node000005" href="$logger_8cpp.html#aabc0ed774acf46ccb4a29f0dc5d42218" title="Logs at critical level and flushes, doesn&#39;t abort; that&#39;s up to the caller." alt="" coords="38,81,143,109"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="261,266,241,255,222,238,210,223,203,208,198,178,193,151,186,137,174,124,159,114,144,106,142,101,162,109,177,120,190,134,198,149,203,177,209,206,215,220,226,235,244,250,266,265"/>
+<area shape="rect" id="Node000006" href="$logger_8cpp.html#af418f770149fb4922ce6d77fba266acc" title="Logs at error level and flushes to the log server before returning (up to 500 ms)." alt="" coords="44,157,137,185"/>
+<area shape="poly" id="edge9_Node000003_Node000006" title=" " alt="" coords="273,266,222,239,198,219,174,200,138,185,136,180,177,196,202,214,225,234,278,264"/>
+<area shape="rect" id="Node000007" href="$logger_8cpp.html#ae558fe8882a783f6310d19057824df24" title="Logs at info level." alt="" coords="47,233,134,261"/>
+<area shape="poly" id="edge11_Node000003_Node000007" title=" " alt="" coords="230,273,135,257,133,252,235,269"/>
+<area shape="rect" id="Node000008" href="$logger_8cpp.html#a8396a46d17907d1f505a401a649cf3ea" title="Logs at trace level." alt="" coords="43,309,138,337"/>
+<area shape="poly" id="edge13_Node000003_Node000008" title=" " alt="" coords="230,302,139,318,137,313,234,298"/>
+<area shape="rect" id="Node000009" href="$logger_8cpp.html#accc840e445ec8d5d83e960aa14162fa8" title="Logs at trace level with an extra details block (shown expanded in the viewer)." alt="" coords="18,385,163,413"/>
+<area shape="poly" id="edge15_Node000003_Node000009" title=" " alt="" coords="278,309,122,387,120,382,279,304"/>
+<area shape="rect" id="Node000010" href="$logger_8cpp.html#a49d5ccc9e31f54bf1f89707f3e1de7ee" title="Logs at warning level." alt="" coords="44,461,137,489"/>
+<area shape="poly" id="edge17_Node000003_Node000010" title=" " alt="" coords="296,309,226,378,202,403,177,427,121,463,118,459,174,422,199,399,222,375,292,312"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="129,67,116,62,90,60,66,62,53,67,50,72,56,80,51,82,44,72,50,63,65,57,91,55,118,57,134,65"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="129,143,116,138,90,136,66,138,53,143,50,148,56,156,51,158,44,148,50,139,65,133,91,131,118,133,134,141"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="129,219,116,214,90,212,66,214,53,219,50,224,56,232,51,233,44,224,50,215,65,209,91,207,118,209,134,217"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="129,295,116,290,90,288,66,290,53,295,50,300,56,308,51,309,44,300,50,291,65,285,91,283,118,285,134,293"/>
+<area shape="poly" id="edge16_Node000009_Node000009" title=" " alt="" coords="129,371,116,366,90,364,66,366,53,371,50,376,56,384,51,385,44,376,50,367,65,361,91,359,118,361,134,369"/>
+<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="129,447,116,442,90,440,66,442,53,447,50,452,56,460,51,461,44,452,50,443,65,437,91,435,118,437,134,445"/>
+<area shape="poly" id="edge21_Node000011_Node000011" title=" " alt="" coords="360,397,348,393,322,391,298,393,285,397,282,403,288,412,282,411,276,403,281,393,297,387,322,385,350,388,366,397"/>
+<area shape="rect" id="Node000012" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="5,513,176,541"/>
+<area shape="poly" id="edge20_Node000011_Node000012" title=" " alt="" coords="286,446,234,477,177,503,143,515,141,510,175,498,232,472,281,448"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="input::Haptic::onReloaded" name="input::Haptic::onReloaded">
+<area shape="rect" id="Node000001" title="Reads the fields again after the file changed." alt="" coords="5,108,195,136"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Haptic.html#a0da0006c4a32031b5e8aca605ead98cd" title="Copies the keys into the members, logging what&#39;s wrong with a curve." alt="" coords="243,108,422,136"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,119,230,121,224,123,195,124"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="516,5,605,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="355,105,406,75,469,43,503,34,498,36,471,48,408,79,357,110"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#ab90569429a7bd8e3d7b30b85d8db1f40" title="Reads a curve table inside the effect." alt="" coords="470,81,650,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="422,109,457,107,452,108,423,114"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="521,133,599,161"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="423,129,508,141,503,141,423,135"/>
+<area shape="rect" id="Node000008" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="478,209,642,237"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="366,134,516,202,511,203,365,139"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="521,80,515,72,520,63,535,57,560,55,587,57,603,66,598,66,586,62,560,60,536,62,523,67,520,72,526,82"/>
+<area shape="poly" id="edge7_Node000008_Node000008" title=" " alt="" coords="521,208,515,200,520,191,535,185,560,183,587,185,603,194,598,194,586,190,560,188,536,190,523,195,520,200,526,210"/>
+</map>

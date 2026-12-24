@@ -1,0 +1,10 @@
+<map id="scripting::_detail::luaArgument" name="scripting::_detail::luaArgument">
+<area shape="rect" id="Node000001" title="Converts one Lua argument to the exact C++ type a signal parameter declares." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="32,28,31,19,37,10,50,5,70,3,91,5,105,13,100,14,90,10,70,8,52,10,41,15,36,21,37,29"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="183,38,352,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="135,49,170,51,164,52,135,54"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="233,36,228,29,232,19,246,13,267,11,291,14,305,23,299,22,289,19,267,16,247,18,236,23,233,29,238,38"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#ad16c6748a7988545ba49c3db828524b7" title="The node behind a script&#39;s self table." alt="" coords="400,38,591,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="352,49,387,52,382,52,352,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="456,36,450,29,455,19,471,13,496,11,522,14,538,23,533,22,521,19,496,16,472,18,459,23,456,29,461,38"/>
+</map>

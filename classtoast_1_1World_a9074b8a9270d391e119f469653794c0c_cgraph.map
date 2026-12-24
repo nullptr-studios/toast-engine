@@ -1,0 +1,57 @@
+<map id="toast::World::tick" name="toast::World::tick">
+<area shape="rect" id="Node000001" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="5,568,137,596"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="711,444,957,489"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,594,221,619,287,630,358,639,434,643,512,641,589,630,662,609,705,588,744,559,777,528,804,502,808,499,781,532,747,563,708,592,664,614,590,635,512,646,434,648,358,644,286,636,220,624,120,599"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1World.html#a6c6f854368070a39369eaed85d3f1b11" title="Frees every node queued by destroyNode() and scrubs them from the dependency graph,..." alt="" coords="196,208,387,253"/>
+<area shape="poly" id="edge5_Node000001_Node000019" title=" " alt="" coords="76,567,117,479,148,420,182,362,220,309,261,262,259,267,225,312,187,365,153,423,122,481,81,569"/>
+<area shape="rect" id="Node000027" href="$classtoast_1_1World.html#ad46e9eab256d14c6d6a718b6f4375881" title="Moves finished async loads into the cache, and makes the first one the root if there&#39;s none." alt="" coords="185,375,398,403"/>
+<area shape="poly" id="edge13_Node000001_Node000027" title=" " alt="" coords="82,567,125,518,183,460,255,409,252,414,186,464,128,521,86,569"/>
+<area shape="rect" id="Node000029" href="$classtoast_1_1World.html#ad873fe5ac3b83028a476053b0c67cd81" title="Attaches finished async spawns to their parents, dropping those whose parent died meanwhile." alt="" coords="200,475,383,519"/>
+<area shape="poly" id="edge17_Node000001_Node000029" title=" " alt="" coords="108,566,219,523,216,528,111,570"/>
+<area shape="rect" id="Node000037" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="215,709,368,754"/>
+<area shape="poly" id="edge24_Node000001_Node000037" title=" " alt="" coords="93,594,246,699,242,702,93,599"/>
+<area shape="rect" id="Node000228" href="$classtoast_1_1INodeOwner.html#a005907f8a1e71f5fd8aaaa618946e97e" title="Recomputes the world transform of every Node3D under root, parents first." alt="" coords="216,873,366,918"/>
+<area shape="poly" id="edge28_Node000001_Node000228" title=" " alt="" coords="80,594,125,669,187,765,263,861,257,862,182,768,121,672,80,599"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="1005,397,1158,442"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="955,441,992,436,987,438,957,446"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="1006,491,1156,535"/>
+<area shape="poly" id="edge3_Node000002_Node000018" title=" " alt="" coords="956,487,994,496,988,496,956,492"/>
+<area shape="poly" id="edge4_Node000018_Node000018" title=" " alt="" coords="1034,489,1033,481,1041,472,1057,466,1081,464,1108,467,1126,475,1120,476,1107,472,1081,469,1058,471,1044,476,1038,482,1039,491"/>
+<area shape="poly" id="edge6_Node000019_Node000002" title=" " alt="" coords="387,235,543,252,614,266,665,283,711,314,753,353,787,393,813,431,808,430,782,396,749,357,708,318,662,287,613,271,543,258,388,240"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="488,74,622,102"/>
+<area shape="poly" id="edge7_Node000019_Node000020" title=" " alt="" coords="314,206,371,158,407,133,445,112,475,102,471,106,447,117,410,138,374,162,318,209"/>
+<area shape="rect" id="Node000021" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="447,126,662,154"/>
+<area shape="poly" id="edge8_Node000019_Node000021" title=" " alt="" coords="339,205,445,162,472,156,468,160,447,168,342,209"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1INodeOwner.html#a1832650eb165dcb42f1c94df72fd4f1f" title="Frees control blocks whose node is gone and that no Box references." alt="" coords="480,177,630,222"/>
+<area shape="poly" id="edge9_Node000019_Node000023" title=" " alt="" coords="386,217,466,209,462,212,389,221"/>
+<area shape="rect" id="Node000024" href="$classtoast_1_1INodeOwner.html#a31dec7a07937b3e8e4c21b208d1df7a4" title="Marks a control block dead after its node was deleted, the block is freed later by reapTombstones()." alt="" coords="480,5,630,50"/>
+<area shape="poly" id="edge10_Node000019_Node000024" title=" " alt="" coords="305,206,361,135,400,95,445,60,467,50,463,54,447,65,404,99,365,138,310,209"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="488,296,621,324"/>
+<area shape="poly" id="edge11_Node000019_Node000025" title=" " alt="" coords="364,251,447,276,492,291,488,293,445,281,366,256"/>
+<area shape="rect" id="Node000026" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/swap.html#" title=" " alt="" coords="513,348,596,376"/>
+<area shape="poly" id="edge12_Node000019_Node000026" title=" " alt="" coords="319,250,377,293,447,333,500,352,495,354,445,338,374,297,320,256"/>
+<area shape="poly" id="edge14_Node000027_Node000025" title=" " alt="" coords="331,372,445,334,479,327,474,330,447,340,334,377"/>
+<area shape="poly" id="edge16_Node000027_Node000026" title=" " alt="" coords="397,376,500,366,496,370,399,381"/>
+<area shape="rect" id="Node000028" href="$classtoast_1_1World.html#a0ff40001fd328c6cdc2c42603c9f98ab" title="Makes a cached or global tree the scene root." alt="" coords="476,400,633,428"/>
+<area shape="poly" id="edge15_Node000027_Node000028" title=" " alt="" coords="397,397,463,404,458,407,399,402"/>
+<area shape="poly" id="edge22_Node000029_Node000025" title=" " alt="" coords="326,472,362,445,396,413,410,392,417,372,426,353,444,335,475,321,471,325,448,339,431,356,422,374,415,394,400,416,365,449,330,476"/>
+<area shape="poly" id="edge23_Node000029_Node000026" title=" " alt="" coords="317,472,373,429,408,406,445,387,500,370,496,374,447,391,411,411,376,433,320,476"/>
+<area shape="rect" id="Node000030" href="$classtoast_1_1World.html#a1c6123c31cd2f4e80eae20a40b54f604" title="Finds a node by UID, depth&#45;first, not entering nested prefab instances below scope." alt="" coords="472,572,637,600"/>
+<area shape="poly" id="edge18_Node000029_Node000030" title=" " alt="" coords="342,517,447,558,473,567,467,569,445,564,342,523"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1INodeOwner.html#a8d483a87c9bf701ec803ac0bb792b300" title="Gives a node a new random UID." alt="" coords="480,504,630,549"/>
+<area shape="poly" id="edge19_Node000029_Node000031" title=" " alt="" coords="383,505,467,515,462,517,384,510"/>
+<area shape="rect" id="Node000032" href="$classtoast_1_1World.html#a55cf590ebd6e6fa2b4fab65a8b3ef6db" title="Reparents a node under a node of the scene." alt="" coords="459,452,650,480"/>
+<area shape="poly" id="edge20_Node000029_Node000032" title=" " alt="" coords="382,484,446,478,441,481,385,489"/>
+<area shape="poly" id="edge21_Node000032_Node000002" title=" " alt="" coords="650,464,698,465,693,467,652,469"/>
+<area shape="rect" id="Node000038" href="$classscripting_1_1ScriptDispatch.html#ac9d818c9acc76d9a0a9b047873f18b20" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="465,675,644,719"/>
+<area shape="poly" id="edge25_Node000037_Node000038" title=" " alt="" coords="368,719,452,710,447,712,369,724"/>
+<area shape="rect" id="Node000223" href="$classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it." alt="" coords="478,744,631,789"/>
+<area shape="poly" id="edge26_Node000037_Node000223" title=" " alt="" coords="368,739,465,753,460,755,369,744"/>
+<area shape="rect" id="Node000225" href="$classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" title="Runs one wave through runJobs() and waits for it." alt="" coords="478,813,631,858"/>
+<area shape="poly" id="edge27_Node000037_Node000225" title=" " alt="" coords="340,752,447,799,467,808,461,808,445,803,340,757"/>
+<area shape="rect" id="Node000036" href="$node_8hpp.html#a762f455ff9d0f194c202c5a00bc9f616" title="Casts a node to a reflected type, checking with the type&#39;s NodeInfo instead of RTTI." alt="" coords="506,958,603,986"/>
+<area shape="poly" id="edge29_Node000228_Node000036" title=" " alt="" coords="367,915,494,954,489,954,367,920"/>
+<area shape="rect" id="Node000229" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="446,882,663,910"/>
+<area shape="poly" id="edge31_Node000228_Node000229" title=" " alt="" coords="367,893,433,895,428,896,367,898"/>
+<area shape="poly" id="edge30_Node000036_Node000036" title=" " alt="" coords="510,956,503,949,508,939,526,933,555,931,585,934,604,943,598,942,584,939,555,936,527,938,512,943,508,949,515,958"/>
+</map>

@@ -1,0 +1,20 @@
+<map id="toast::console::Console::accept" name="toast::console::Console::accept">
+<area shape="rect" id="Node000001" title="Accepts or cycles completions (Tab), caller holds the lock." alt="" coords="5,116,178,161"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#a5c53864144b725ad2935b1f3e6c4f179" title="Puts a completion entry into the line, adding a space after variables and functions." alt="" coords="226,56,398,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,113,214,104,210,107,177,118"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="707,91,893,135"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="178,133,693,114,692,119,179,138"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1console_1_1Console.html#adfbd595e5801abd8eb474d46e8e63da9" title="Recomputes completions for the current line and selects the first." alt="" coords="226,201,398,246"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="151,159,240,194,236,196,151,164"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1LineEditor.html#a946e14a975e8030adbf7ef415afc56a2" title="Replaces a byte range and puts the cursor after the inserted text." alt="" coords="460,5,645,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="397,58,447,49,442,51,399,63"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1console_1_1LineEditor.html#ab40454a9203ac654f868d218959e6c1d" title="Replaces the whole line and puts the cursor at the end." alt="" coords="446,74,659,102"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="398,79,433,82,428,84,399,84"/>
+<area shape="poly" id="edge3_Node000003_Node000006" title=" " alt="" coords="624,48,660,60,725,85,720,85,658,65,624,53"/>
+<area shape="poly" id="edge5_Node000007_Node000006" title=" " alt="" coords="660,96,694,102,689,102,660,101"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="398,207,522,185,659,154,715,141,720,140,660,160,523,190,399,213"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="472,227,633,271"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="398,230,460,239,454,239,399,235"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1console_1_1LineEditor.html#a785ef92d2e20402d1e3f2ae633dbd8de" title="Returns the cursor." alt="" coords="460,296,645,341"/>
+<area shape="poly" id="edge8_Node000008_Node000017" title=" " alt="" coords="361,244,447,281,467,291,461,290,445,286,360,249"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="scripting::LuaGroup" name="scripting::LuaGroup">
+<area shape="rect" id="Node000001" title="A top&#45;level table of vars, drawn as a collapsible section." alt="" coords="662,74,809,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="415,14,502,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,34,639,57,691,73,686,73,637,62,517,39"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,25,416,25,414,30,160,30"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="378,65,539,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="555,85,664,87,659,88,555,90"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="10,110,139,138"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="154,114,378,93,377,98,155,119"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="378,135,539,179"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="135,139,168,146,277,156,380,160,375,160,277,161,167,151,135,145"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="554,135,637,115,689,103,694,102,639,121,555,141"/>
+</map>

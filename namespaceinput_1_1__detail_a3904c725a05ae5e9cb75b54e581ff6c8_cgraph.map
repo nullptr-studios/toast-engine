@@ -1,0 +1,8 @@
+<map id="input::_detail::haptics" name="input::_detail::haptics">
+<area shape="rect" id="Node000001" title="Returns the haptics system for a call that needs it, logging an error if it isn&#39;t running." alt="" coords="5,29,167,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="50,29,44,20,49,11,63,5,86,3,111,5,125,14,120,14,109,10,86,8,64,10,52,15,50,20,55,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="215,21,375,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,41,201,43,196,43,167,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="423,21,583,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="375,41,410,43,405,43,375,46"/>
+</map>

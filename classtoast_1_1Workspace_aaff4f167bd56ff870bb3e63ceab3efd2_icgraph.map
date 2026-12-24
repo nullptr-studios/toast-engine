@@ -1,0 +1,22 @@
+<map id="toast::Workspace::applyActiveCamera" name="toast::Workspace::applyActiveCamera">
+<area shape="rect" id="Node000001" title="Points the viewport at the editor camera, or the game camera, if this is the active workspace." alt="" coords="579,101,797,146"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,109,531,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="561,124,532,126,531,121,566,123"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="310,213,486,258"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="617,151,459,215,458,210,612,152"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="305,20,492,64"/>
+<area shape="poly" id="edge9_Node000001_Node000013" title=" " alt="" coords="589,97,481,67,481,62,594,96"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,107,192,88,192,83,305,105"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="332,105,264,79,240,63,217,48,183,36,182,31,219,43,243,59,267,74,337,103"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="248,124,219,126,217,121,253,122"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="301,142,193,163,191,158,305,139"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,213,218,241"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="352,145,291,175,219,203,177,215,176,210,217,198,289,170,356,143"/>
+<area shape="rect" id="Node000012" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="27,265,196,310"/>
+<area shape="poly" id="edge8_Node000011_Node000012" title=" " alt="" coords="292,254,197,274,196,269,297,253"/>
+<area shape="poly" id="edge10_Node000013_Node000007" title=" " alt="" coords="287,35,219,30,217,25,292,32"/>
+</map>

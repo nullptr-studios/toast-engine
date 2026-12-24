@@ -1,0 +1,7 @@
+<map id="toast::World::drainDestroyQueue" name="toast::World::drainDestroyQueue">
+<area shape="rect" id="Node000001" title="Frees every node queued by destroyNode() and scrubs them from the dependency graph,..." alt="" coords="209,24,400,68"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="17,5,149,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,33,149,30,149,24,196,32"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a992d98105709ad722f0f30bf1a879a42" title="Waits for running loads, then destroys the root and global trees." alt="" coords="5,57,161,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="191,59,161,65,161,60,196,58"/>
+</map>

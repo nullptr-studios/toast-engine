@@ -1,0 +1,10 @@
+<map id="scripting::LuaState::registerTypeMarkers" name="scripting::LuaState::registerTypeMarkers">
+<area shape="rect" id="Node000001" title="Installs Events, the type markers, Node, Asset and Schemas." alt="" coords="401,64,562,109"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a807b197acc8a7fe9cd79f5fcc20b57f7" title="Rebuilds Events, the node/asset type markers and Schemas everywhere, after extensions load or unload." alt="" coords="196,29,353,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,70,353,68,353,62,388,70"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="203,99,346,143"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="388,102,346,112,345,107,383,103"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="304,14,294,10,274,8,256,10,245,15,240,21,241,30,236,28,235,19,241,10,255,5,274,3,295,5,310,14"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,99,148,143"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="185,121,148,124,148,118,190,121"/>
+</map>

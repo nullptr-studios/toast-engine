@@ -1,0 +1,13 @@
+<map id="scripting::clearAllLuaEventSubscriptions" name="scripting::clearAllLuaEventSubscriptions">
+<area shape="rect" id="Node000001" title="Drops every Lua event subscription in the process, called when the interpreter pool shuts down." alt="" coords="5,75,200,119"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="56,74,54,65,62,56,78,50,103,48,129,51,146,59,141,60,128,56,102,53,80,55,65,60,60,66,61,74"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaEventRegistry.html#ad139a6f5c26b1fa2dea617c697cb35ee" title=" " alt="" coords="248,5,447,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="183,71,254,54,249,56,185,77"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaCallback.html#ac983faf8667508a339cb5ba1b721c8f1" title="Empty callback; operator bool is false and every call returns false/nullopt." alt="" coords="265,75,430,119"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="200,94,252,96,247,98,201,100"/>
+<area shape="rect" id="Node000187" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/make_move_iterator.html#" title=" " alt="" coords="255,143,440,171"/>
+<area shape="poly" id="edge6_Node000001_Node000187" title=" " alt="" coords="197,117,276,139,271,139,196,123"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaCallback.html#a8049cbbce9b6e6bc18e74f57b7c7fb5f" title="Captures a Lua function value." alt="" coords="495,75,659,119"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="430,103,482,106,477,106,430,108"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="492,89,445,91,445,85,497,88"/>
+</map>

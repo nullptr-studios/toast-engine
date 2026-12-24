@@ -1,0 +1,5 @@
+<map id="input::PlayerController::setLayout" name="input::PlayerController::setLayout">
+<area shape="rect" id="Node000001" title="Switches to another layout." alt="" coords="221,5,388,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc" title="Applies the defaults and starts listening." alt="" coords="5,5,173,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,28,173,30,173,25,207,27"/>
+</map>

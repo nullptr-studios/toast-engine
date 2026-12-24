@@ -1,0 +1,7 @@
+<map id="curves::Curve" name="curves::Curve">
+<area shape="rect" id="Node000001" title="A curve asset." alt="" coords="76,81,186,109"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="5,5,113,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,42,121,80,116,81,81,47"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1ISaveable.html" title="An asset that can be written back to its file, AssetManager::save() requires it." alt="" coords="137,5,272,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,43,146,83,142,78,178,45"/>
+</map>

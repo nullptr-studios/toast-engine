@@ -1,0 +1,14 @@
+<map id="steam::Settings" name="steam::Settings">
+<area shape="rect" id="Node000001" title=" " alt="" coords="195,340,318,368"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="27,200,185,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,253,244,339,239,340,141,257"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="5,5,196,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,47,108,200,103,200,100,51"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Group.html" title="Base for a struct of settings, the name is the file name and the first part of each param path." alt="" coords="121,82,280,127"/>
+<area shape="poly" id="edge4_Node000013_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
+<area shape="poly" id="edge3_Node000002_Node000013" title=" " alt="" coords="172,141,126,201,121,198,175,137"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="209,208,304,236"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="259,250,259,340,254,338,254,253"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="328,208,377,236"/>
+<area shape="poly" id="edge6_Node000001_Node000015" title=" " alt="" coords="347,249,335,285,314,318,284,342,282,337,311,314,330,283,343,253"/>
+</map>

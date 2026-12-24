@@ -1,0 +1,12 @@
+<map id="input::ScaleModifier::apply" name="input::ScaleModifier::apply">
+<area shape="rect" id="Node000001" title="Changes the value in place." alt="" coords="5,60,156,104"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="204,68,302,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,79,190,81,185,82,157,84"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="223,67,218,59,222,50,234,43,253,41,273,44,286,53,281,52,272,49,253,47,235,49,226,53,223,59,228,68"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="350,29,529,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,69,352,61,357,60,303,74"/>
+<area shape="rect" id="Node000038" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="357,105,522,133"/>
+<area shape="poly" id="edge5_Node000002_Node000038" title=" " alt="" coords="303,89,355,102,350,102,302,94"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="407,28,402,20,406,11,419,5,440,3,462,5,475,14,470,14,460,10,440,8,420,10,410,15,407,20,412,30"/>
+<area shape="poly" id="edge6_Node000038_Node000038" title=" " alt="" coords="407,104,402,96,406,87,419,81,440,79,462,81,475,91,470,90,460,86,440,84,420,86,410,91,407,96,412,106"/>
+</map>

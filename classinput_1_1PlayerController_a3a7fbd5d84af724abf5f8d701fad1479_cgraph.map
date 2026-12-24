@@ -1,0 +1,17 @@
+<map id="input::PlayerController::setMouseLocked" name="input::PlayerController::setMouseLocked">
+<area shape="rect" id="Node000001" title="Locks the mouse in the window and hides it, or lets it go." alt="" coords="5,60,173,104"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a80dc9b4b0c1421f7f69798d19446b7cc" title="Asks the owner whether this node takes part in rendering, runtime input or gameplay ticks." alt="" coords="221,29,414,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,65,219,59,214,61,174,70"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="269,105,366,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="173,93,256,108,251,110,173,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="278,28,272,20,277,11,292,5,317,3,344,5,360,14,355,14,343,10,317,8,294,10,280,15,277,20,283,29"/>
+<area shape="poly" id="edge9_Node000003_Node000003" title=" " alt="" coords="278,104,272,96,277,87,292,81,317,79,344,81,360,90,355,90,343,86,317,84,294,86,280,91,277,96,283,105"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="476,53,647,81"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="366,106,481,84,476,85,367,111"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="512,105,611,133"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="366,117,499,119,494,120,367,122"/>
+<area shape="rect" id="Node000006" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="462,181,661,209"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="365,131,503,176,498,177,364,136"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="520,52,513,44,519,35,535,29,562,27,590,29,607,38,602,38,589,34,562,32,536,34,522,39,519,44,525,54"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="520,180,513,172,519,163,535,157,562,155,590,157,607,166,602,166,589,162,562,160,536,162,522,167,519,172,525,182"/>
+</map>

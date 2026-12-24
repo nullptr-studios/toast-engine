@@ -1,0 +1,18 @@
+<map id="assets::Prefab::collectInteriorOverrides" name="assets::Prefab::collectInteriorOverrides">
+<area shape="rect" id="Node000001" title="Adds ~override entries for every interior node of instance whose fields differ from interiorBase()." alt="" coords="5,76,217,120"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="63,75,61,65,70,56,86,51,111,49,138,51,156,60,151,61,137,57,111,54,87,56,72,61,66,67,68,75"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="541,5,648,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,72,214,56,264,43,333,32,403,24,528,19,523,21,404,29,334,37,265,48,216,61,170,77"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a97a3c8d0ee6799757aa81357ecec3875" title="Compares two field values of the same type; used to skip fields that match the base prefab." alt="" coords="269,57,461,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="216,84,256,82,251,84,218,89"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a46ad27aa13729802a43a7067845dcaad" title="Returns the effective saved values of a node inside a nested instance." alt="" coords="265,109,465,137"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="217,106,252,111,247,112,217,111"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="513,161,676,189"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="171,118,217,133,265,146,386,163,500,173,495,174,385,169,264,151,215,139,170,123"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="429,54,528,34,523,35,430,59"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="520,57,670,85"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="461,69,507,71,501,72,461,74"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="524,109,665,137"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="465,121,511,123,506,123,465,126"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="430,135,518,157,513,157,429,140"/>
+</map>

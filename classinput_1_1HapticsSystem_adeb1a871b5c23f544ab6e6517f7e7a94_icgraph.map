@@ -1,0 +1,10 @@
+<map id="input::HapticsSystem::strength" name="input::HapticsSystem::strength">
+<area shape="rect" id="Node000001" title="Returns the factor every effect is scaled by." alt="" coords="422,45,582,90"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#ac45a56eb0b4274bd4f6ca525e4d5ebbd" title="Describes an effect to its mode." alt="" coords="214,15,374,59"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="404,54,375,52,375,46,409,54"/>
+<area shape="rect" id="Node000021" href="$classinput_1_1HapticsSystem.html#a1a94640ebcc10e63c933d6b1e232d9a9" title="Advances and mixes the effects, once a frame." alt="" coords="5,75,166,119"/>
+<area shape="poly" id="edge4_Node000001_Node000021" title=" " alt="" coords="406,77,166,94,166,89,407,72"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="5,5,166,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,33,167,34,166,29,201,32"/>
+<area shape="poly" id="edge3_Node000002_Node000021" title=" " alt="" coords="202,63,166,77,165,71,197,65"/>
+</map>

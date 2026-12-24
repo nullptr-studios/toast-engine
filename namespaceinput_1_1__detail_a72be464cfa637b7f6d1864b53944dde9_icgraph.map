@@ -1,0 +1,10 @@
+<map id="input::_detail::destroy" name="input::_detail::destroy">
+<area shape="rect" id="Node000001" title="Closes a window, from its own thread or by asking it to." alt="" coords="412,38,575,66"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="530,22,518,19,494,16,471,18,458,23,455,29,461,38,456,36,450,29,455,19,470,13,494,11,520,14,535,23"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#ab6fe7181d5654257574c0af60039e169" title="Removes SDL&#39;s window classes that point into this library." alt="" coords="184,29,364,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="394,52,365,54,364,49,399,52"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="305,13,294,10,274,8,255,10,243,15,239,21,240,30,235,27,233,19,240,10,254,5,274,3,296,5,310,14"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga10f654f0b4ac92cc14a2e2d86bb06061" title="Quits SDL and removes the windows and window classes it leaves behind on Windows." alt="" coords="5,38,136,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="166,52,136,54,136,49,171,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="104,23,93,19,70,16,49,18,38,23,35,29,40,37,35,38,30,29,34,19,48,13,71,11,95,14,109,22"/>
+</map>

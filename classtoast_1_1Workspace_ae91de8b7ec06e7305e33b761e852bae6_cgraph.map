@@ -1,0 +1,30 @@
+<map id="toast::Workspace::buildGizmo" name="toast::Workspace::buildGizmo">
+<area shape="rect" id="Node000001" title="Fills a draw list with this frame&#39;s gizmo and size dots." alt="" coords="5,187,221,215"/>
+<area shape="rect" id="Node000002" href="$structeditor_1_1GizmoDrawList.html#ab5203eaf2395684b6d503bd7b2c16c8f" title="Empties all three vectors, keeping their capacity." alt="" coords="299,144,466,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,185,286,177,281,180,222,189"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="269,213,496,258"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,212,256,218,251,220,222,217"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="914,22,1004,49"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="479,211,494,199,507,183,513,166,516,131,519,96,527,79,542,63,584,37,630,20,679,9,728,4,822,7,902,21,897,22,822,12,728,10,680,14,632,25,587,42,546,67,531,82,524,97,521,131,518,167,512,185,498,203,482,215"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#aa8abf03aba11604ace702506f7b278f6" title="Asks the focused node&#39;s type for its size handle dots." alt="" coords="579,273,763,318"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="493,256,566,273,561,274,493,261"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#ad742cb5e02090e3bb61caff6f84a7bcc" title="Returns the gizmo&#39;s axes as a rotation." alt="" coords="544,342,798,369"/>
+<area shape="poly" id="edge5_Node000003_Node000010" title=" " alt="" coords="416,256,475,293,545,328,567,337,562,337,543,333,472,298,415,261"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#a131ba9dc990a34c8600636f8a4c73506" title="Returns where the gizmo sits." alt="" coords="849,75,1069,103"/>
+<area shape="poly" id="edge6_Node000003_Node000011" title=" " alt="" coords="477,210,494,199,504,188,510,177,516,152,523,128,530,117,543,107,583,85,627,71,672,61,718,57,807,59,885,71,880,72,807,64,719,62,673,67,628,76,585,90,545,111,534,121,528,131,521,154,515,178,509,191,498,203,480,215"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a88b398b8eda1b1b3c037738631423c37" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="563,120,779,148"/>
+<area shape="poly" id="edge7_Node000003_Node000012" title=" " alt="" coords="467,210,495,199,518,181,543,164,581,152,577,154,545,169,521,185,497,203,470,215"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="860,131,1058,175"/>
+<area shape="poly" id="edge15_Node000003_Node000013" title=" " alt="" coords="496,214,544,206,847,166,842,169,544,211,497,219"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#a494f5affeb72e1dd235fce5b3ce5a0ef" title="Asks the renderer&#39;s viewport for its size." alt="" coords="846,207,1072,235"/>
+<area shape="poly" id="edge16_Node000003_Node000015" title=" " alt="" coords="496,230,833,223,828,225,497,235"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a06e866e3545facec978f2e9a33f48a18" title="Returns whether a snap setting is in effect right now." alt="" coords="550,394,792,421"/>
+<area shape="poly" id="edge12_Node000003_Node000016" title=" " alt="" coords="402,256,462,318,502,351,545,378,563,388,558,388,543,383,499,355,459,322,401,261"/>
+<area shape="rect" id="Node000018" href="$namespacetoast_1_1gizmo__layout.html#a0e372a42726e6834f450c24985adc90f" title="Tells size handles from transform handles." alt="" coords="596,469,746,514"/>
+<area shape="poly" id="edge13_Node000003_Node000018" title=" " alt="" coords="398,256,457,340,499,388,546,431,596,463,590,462,542,435,495,391,453,343,396,261"/>
+<area shape="poly" id="edge8_Node000012_Node000004" title=" " alt="" coords="703,117,768,90,846,61,902,48,897,50,847,66,770,95,705,122"/>
+<area shape="poly" id="edge9_Node000012_Node000011" title=" " alt="" coords="763,117,854,105,849,107,764,122"/>
+<area shape="poly" id="edge10_Node000012_Node000013" title=" " alt="" coords="779,139,847,145,841,146,780,144"/>
+<area shape="poly" id="edge11_Node000012_Node000015" title=" " alt="" coords="719,146,847,185,898,202,893,202,846,190,719,151"/>
+<area shape="poly" id="edge14_Node000018_Node000018" title=" " alt="" coords="617,467,615,459,624,450,643,444,671,443,702,445,722,454,717,453,701,450,671,448,644,450,627,455,620,461,622,470"/>
+</map>

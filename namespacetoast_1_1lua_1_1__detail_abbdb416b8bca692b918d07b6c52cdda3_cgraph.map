@@ -1,0 +1,18 @@
+<map id="toast::lua::_detail::objectNewIndex" name="toast::lua::_detail::objectNewIndex">
+<area shape="rect" id="Node000001" title="__newindex for objects: property setter, then the newIndex fallback, else an error" alt="" coords="5,83,140,128"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="37,82,36,73,42,64,54,58,73,56,92,59,105,67,100,68,90,64,72,62,56,63,45,68,41,74,42,83"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#adae839d1ecf2b03d71603586512ef8ca" title="Pushes a closure of thunk() over the record." alt="" coords="188,52,322,97"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="140,91,175,88,170,89,141,97"/>
+<area shape="rect" id="Node000019" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="735,83,869,128"/>
+<area shape="poly" id="edge11_Node000001_Node000019" title=" " alt="" coords="140,105,188,107,437,109,687,107,722,108,716,108,687,112,437,115,188,112,140,111"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="220,50,218,42,224,33,237,28,255,26,274,28,288,37,282,36,273,33,255,31,238,33,228,37,224,43,224,53"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="552,52,687,97"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="289,49,326,29,369,13,407,5,437,3,467,5,505,13,540,25,574,44,569,44,538,30,504,18,467,11,437,8,408,11,371,18,328,34,291,54"/>
+<area shape="rect" id="Node000184" href="$namespacetoast_1_1lua_1_1__detail.html#abc86b8217e81331e5a39e8e85697e2ed" title="The C function behind every bound function: calls the record and turns C++ exceptions into Lua errors..." alt="" coords="370,52,504,97"/>
+<area shape="poly" id="edge8_Node000002_Node000184" title=" " alt="" coords="322,72,357,74,352,75,323,77"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="585,50,583,42,589,33,601,28,620,26,639,28,652,37,647,36,637,33,619,31,603,33,592,37,588,43,589,53"/>
+<area shape="poly" id="edge6_Node000003_Node000019" title=" " alt="" coords="687,83,722,91,717,91,687,89"/>
+<area shape="poly" id="edge7_Node000019_Node000019" title=" " alt="" coords="767,81,765,73,771,64,784,58,802,56,821,59,835,68,829,67,820,64,802,62,785,63,775,68,771,74,771,84"/>
+<area shape="poly" id="edge9_Node000184_Node000003" title=" " alt="" coords="505,72,540,74,534,75,505,77"/>
+<area shape="poly" id="edge10_Node000184_Node000184" title=" " alt="" coords="402,50,401,42,407,33,419,28,437,26,457,28,470,37,465,36,455,33,437,31,420,33,410,37,406,43,407,53"/>
+</map>

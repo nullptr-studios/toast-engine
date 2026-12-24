@@ -1,0 +1,11 @@
+<map id="toast::extensions::git::clone" name="toast::extensions::git::clone">
+<area shape="rect" id="Node000001" title="git clone &#45;&#45;quiet url folder, creating the parent folder" alt="" coords="523,64,664,109"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="626,48,615,45,594,43,574,45,562,49,557,55,558,65,554,62,552,54,559,45,573,39,594,37,617,40,632,49"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a566c69f3d2c132dc484af1c814c1a515" title="Clones a url into a staging folder, reads its manifest and moves it to extensions/&lt;id&gt;/src." alt="" coords="292,64,475,109"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="505,87,476,89,475,84,510,86"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa84bf8afc661661f86e3ed8a11db5aa7" title="Goes back to the git checkout (cloning again if needed) and recompiles." alt="" coords="5,29,244,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="274,72,244,70,244,65,279,72"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="25,99,224,143"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="274,101,225,110,224,105,279,100"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="165,15,151,10,124,8,100,10,85,15,79,21,81,29,75,28,74,19,82,10,99,5,125,3,152,5,171,14"/>
+</map>

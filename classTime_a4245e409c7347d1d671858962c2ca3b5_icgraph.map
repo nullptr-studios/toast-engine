@@ -1,0 +1,7 @@
+<map id="Time::Time" name="Time::Time">
+<area shape="rect" id="Node000001" title="Starts every clock at now and registers the instance; only the Engine creates one,..." alt="" coords="395,5,490,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="189,5,347,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="377,19,348,22,348,17,382,19"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="5,5,141,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="170,19,141,22,141,17,176,19"/>
+</map>

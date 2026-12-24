@@ -1,0 +1,25 @@
+<map id="scripting::scriptingParams" name="scripting::scriptingParams">
+<area shape="rect" id="Node000001" title="Returns the process&#45;wide scripting settings." alt="" coords="502,114,691,142"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="637,99,624,95,597,92,571,94,557,99,554,105,560,114,555,113,549,105,554,95,570,89,597,87,625,90,642,98"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDispatch.html#ac9d818c9acc76d9a0a9b047873f18b20" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="264,75,444,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="484,115,444,111,443,106,489,113"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="29,5,182,50"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="555,106,508,85,453,65,383,49,311,39,184,31,182,26,311,34,384,44,455,60,510,80,560,106"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="286,143,422,171"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="484,142,423,151,421,146,489,140"/>
+<area shape="rect" id="Node000020" href="$classscripting_1_1ScriptDepthGuard.html#a2d17b616cab4ad9f88276867afd9779f" title="Enters one level if there&#39;s room, otherwise marks the guard as refused." alt="" coords="254,264,454,309"/>
+<area shape="poly" id="edge7_Node000001_Node000020" title=" " alt="" coords="564,149,391,266,388,261,559,151"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,71,183,52,182,47,259,69"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="29,75,182,119"/>
+<area shape="poly" id="edge3_Node000002_Node000012" title=" " alt="" coords="247,99,184,99,182,95,251,95"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="36,143,175,171"/>
+<area shape="poly" id="edge4_Node000002_Node000019" title=" " alt="" coords="247,124,167,145,165,140,251,120"/>
+<area shape="rect" id="Node000021" href="$classscripting_1_1ScriptDepthGuard.html#ab80090dcf3efd83f5e61d79fb0c36a6b" title="Not copyable." alt="" coords="5,195,206,239"/>
+<area shape="poly" id="edge8_Node000020_Node000021" title=" " alt="" coords="254,260,188,243,188,237,259,258"/>
+<area shape="rect" id="Node000022" href="$classscripting_1_1ScriptDepthGuard.html#ac16abd9da848e8a83a63546cd4841c13" title="Not movable." alt="" coords="5,264,206,309"/>
+<area shape="poly" id="edge9_Node000020_Node000022" title=" " alt="" coords="236,287,207,289,205,284,241,285"/>
+<area shape="rect" id="Node000023" href="$classscripting_1_1ScriptDepthGuard.html#a83abc1a271736bb4a7e4af96cc2a921f" title="Not copyable." alt="" coords="5,333,206,378"/>
+<area shape="poly" id="edge10_Node000020_Node000023" title=" " alt="" coords="254,315,189,335,187,330,259,312"/>
+<area shape="rect" id="Node000024" href="$classscripting_1_1ScriptDepthGuard.html#ad6e92f701c67767d08b8e35c7cf41b29" title="Not movable." alt="" coords="5,403,206,447"/>
+<area shape="poly" id="edge11_Node000020_Node000024" title=" " alt="" coords="316,317,265,358,207,393,181,405,179,400,204,388,262,353,311,320"/>
+</map>

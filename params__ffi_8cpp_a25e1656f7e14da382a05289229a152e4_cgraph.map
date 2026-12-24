@@ -1,0 +1,8 @@
+<map id="toast_settings_get_unit" name="toast_settings_get_unit">
+<area shape="rect" id="Node000001" title="Returns a setting&#39;s unit label, declared in toast/ffi/settings.h." alt="" coords="5,60,179,88"/>
+<area shape="rect" id="Node000002" href="$settings_8h.html#aead737a8d07b5479e8ab9ab1ccbc3408" title="Returns the unit label, such as &quot;Hz&quot; or &quot;s&quot;." alt="" coords="236,29,410,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,60,223,56,218,57,179,65"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a7b4579806df389a34bc43f9c9348ac1a" title="Returns the display unit." alt="" coords="227,81,419,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="179,82,214,89,208,89,179,88"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="283,28,277,20,282,11,298,5,323,3,350,5,366,14,361,14,349,10,323,8,299,10,286,15,282,20,288,30"/>
+</map>

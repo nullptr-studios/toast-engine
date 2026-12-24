@@ -1,0 +1,5 @@
+<map id="input::InputFrame::button" name="input::InputFrame::button">
+<area shape="rect" id="Node000001" title="Writes a button." alt="" coords="5,5,150,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFrame.html#af0e493b0c91fbf46b41714596b5e50df" title="Writes a sample, replacing one already there." alt="" coords="198,14,362,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,25,185,27,179,28,150,30"/>
+</map>

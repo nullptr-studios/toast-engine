@@ -1,0 +1,5 @@
+<map id="toast::_detail::InterpreterSets::unite" name="toast::_detail::InterpreterSets::unite">
+<area shape="rect" id="Node000001" title="Merges the sets of two interpreters." alt="" coords="5,5,189,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1__detail_1_1InterpreterSets.html#a020fa60e324fa3da1e76368c863f7f35" title="Returns the representative of an interpreter&#39;s set, compressing the path on the way." alt="" coords="237,5,420,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,25,224,27,218,28,189,30"/>
+</map>

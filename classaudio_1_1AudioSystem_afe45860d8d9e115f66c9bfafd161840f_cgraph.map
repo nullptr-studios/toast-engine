@@ -1,0 +1,13 @@
+<map id="audio::AudioSystem::AudioSystem" name="audio::AudioSystem::AudioSystem">
+<area shape="rect" id="Node000001" title="Starts FMOD and tries to load the master banks." alt="" coords="5,92,157,136"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a3c319c90d80712c1b54d3fc75e55e4bf" title="Finds and loads the strings bank and then the master bank." alt="" coords="205,92,356,136"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,111,192,113,187,115,158,116"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Handle.html#a665d032c8bfc123000da80e346bf6fc6" title="Returns the asset as T, undefined if empty." alt="" coords="406,5,553,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,89,403,42,420,38,415,40,405,47,319,93"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="405,57,554,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="356,98,392,94,387,96,357,103"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#ac21055b61ce4b8a6851ad55cad4111ed" title="Loads a bank from memory, logs an error when FMOD refuses it." alt="" coords="404,126,555,171"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="356,124,391,132,386,133,357,130"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="405,196,554,240"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="321,134,405,181,417,189,412,188,403,186,320,139"/>
+</map>

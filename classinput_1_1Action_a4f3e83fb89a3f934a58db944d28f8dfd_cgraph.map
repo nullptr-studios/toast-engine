@@ -1,0 +1,29 @@
+<map id="input::Action::fromAsset" name="input::Action::fromAsset">
+<area shape="rect" id="Node000001" title="Builds an action from its asset." alt="" coords="5,207,184,234"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="55,207,49,198,54,188,70,182,95,180,121,183,137,190,132,192,120,188,94,185,71,187,58,192,55,197,61,206"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Action.html#a4b8f5597fc79ad2f130c645c7b8d87f5" title="Makes an empty action, fromAsset() makes the useful ones." alt="" coords="245,5,397,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,205,119,172,148,129,185,83,230,44,244,38,240,42,233,48,189,87,152,132,124,175,105,208"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Action.html#a7f1cf7cdf883f007ed41ad024bf6ac55" title="Returns the binds, to show them in a controls menu." alt="" coords="248,81,394,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,204,163,166,230,125,261,113,257,117,233,130,166,170,115,208"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Bind.html#a935dd38f61ee68e176fe32198dc8d1f2" title="Reads a [[bind]] table." alt="" coords="240,207,402,234"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="183,218,227,219,222,222,185,223"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1IModifier.html#acdbe9742e20f86685a804dda3573a918" title="Makes the modifier a table describes." alt="" coords="458,132,647,160"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="127,204,175,185,231,169,339,152,445,146,440,148,340,157,232,174,177,190,130,208"/>
+<area shape="rect" id="Node000018" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="253,259,389,286"/>
+<area shape="poly" id="edge13_Node000001_Node000018" title=" " alt="" coords="158,232,245,253,240,256,158,238"/>
+<area shape="rect" id="Node000019" href="$classinput_1_1Action.html#a73a1564fa7c1ef8886ac80664ddc3c96" title="Returns the shift, control and alt keys held this frame." alt="" coords="235,311,407,338"/>
+<area shape="poly" id="edge14_Node000001_Node000019" title=" " alt="" coords="118,232,170,264,233,295,253,305,248,305,231,300,167,268,118,238"/>
+<area shape="rect" id="Node000020" href="$namespaceinput_1_1__detail.html#ab53931aeb357c5214a6b2055a28f18db" title="Returns the released value of a type." alt="" coords="232,387,410,414"/>
+<area shape="poly" id="edge15_Node000001_Node000020" title=" " alt="" coords="109,232,162,286,233,348,280,379,275,379,230,352,159,290,108,237"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="282,81,276,72,281,63,296,57,321,55,347,57,363,65,358,67,346,62,321,60,297,62,284,67,281,72,287,81"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="282,206,276,198,281,188,296,182,321,180,347,183,363,191,358,192,346,188,321,185,297,187,284,192,281,197,287,206"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1Bind.html#a1183dbb7c50ad1fbb0c678d8535f4d0e" title="Makes an empty bind that never fires, fromToml() makes the useful ones." alt="" coords="488,184,617,212"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="401,210,476,205,471,206,402,215"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="360,204,457,170,487,163,482,166,459,175,362,209"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1ITrigger.html#a40c24837fc1e08e3d04a8725bf96e3aa" title="Makes the trigger a table describes." alt="" coords="462,236,643,264"/>
+<area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="401,228,450,236,444,237,402,233"/>
+<area shape="rect" id="Node000009" href="$group__api__ext__input.html#ga870b9fdc7134848d5aad7fbf1623a6c6" title="Resolves a keycode name like controller/left_stick." alt="" coords="476,312,629,340"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="377,232,411,245,436,258,459,273,514,304,508,304,457,277,433,263,409,250,377,238"/>
+<area shape="poly" id="edge11_Node000009_Node000009" title=" " alt="" coords="513,311,507,303,512,293,527,287,553,285,580,288,596,297,591,296,579,293,553,291,528,293,515,297,512,303,518,312"/>
+<area shape="poly" id="edge16_Node000020_Node000020" title=" " alt="" coords="282,385,276,378,281,368,296,362,321,360,347,363,363,372,358,371,346,368,321,365,297,367,284,372,281,377,287,387"/>
+</map>

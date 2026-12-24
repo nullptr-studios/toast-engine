@@ -1,0 +1,9 @@
+<map id="toast::ProjectSettings::version" name="toast::ProjectSettings::version">
+<area shape="rect" id="Node000001" title="Returns the version as text." alt="" coords="397,29,557,74"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="510,14,498,10,477,8,458,10,446,15,441,21,442,30,438,27,436,19,443,10,457,5,477,3,500,5,515,15"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ProjectSettings.html#a33c26eb47e8da3b93ba79c645fd7561f" title="Reads name and version from project.toast.bson in a baked configs.pak." alt="" coords="189,29,349,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="379,52,350,54,349,49,384,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="299,13,288,10,269,8,251,10,240,15,235,21,236,30,231,27,230,19,236,10,249,5,269,3,290,5,304,14"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="5,38,141,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="171,52,141,54,141,49,176,51"/>
+</map>

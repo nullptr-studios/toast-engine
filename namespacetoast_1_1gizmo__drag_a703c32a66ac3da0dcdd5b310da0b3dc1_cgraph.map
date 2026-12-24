@@ -1,0 +1,6 @@
+<map id="toast::gizmo_drag::snapped" name="toast::gizmo_drag::snapped">
+<area shape="rect" id="Node000001" title="Rounds a value to the nearest snap step." alt="" coords="5,29,152,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="46,28,45,19,51,10,62,5,79,3,96,5,108,13,103,14,95,10,78,8,64,10,54,14,51,21,52,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/round.html#" title=" " alt="" coords="200,38,286,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,49,187,51,181,52,152,54"/>
+</map>

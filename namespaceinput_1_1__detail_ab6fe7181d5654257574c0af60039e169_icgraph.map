@@ -1,0 +1,9 @@
+<map id="input::_detail::unregisterOwnClasses" name="input::_detail::unregisterOwnClasses">
+<area shape="rect" id="Node000001" title="Removes SDL&#39;s window classes that point into this library." alt="" coords="391,29,571,74"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="512,13,501,10,481,8,462,10,451,15,446,21,447,30,442,27,441,19,447,10,461,5,481,3,503,5,517,14"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga10f654f0b4ac92cc14a2e2d86bb06061" title="Quits SDL and removes the windows and window classes it leaves behind on Windows." alt="" coords="213,38,343,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="373,52,343,54,343,49,378,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="309,22,299,19,278,16,258,18,247,23,244,29,249,38,244,36,239,29,243,19,257,13,278,11,301,14,314,23"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputExtension.html#aa29be53ff33c5692655b56924c4ecde0" title="Called last, just before the instance is deleted and the library freed." alt="" coords="5,29,165,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="194,52,165,54,165,49,200,51"/>
+</map>

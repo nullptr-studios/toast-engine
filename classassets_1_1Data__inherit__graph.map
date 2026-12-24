@@ -1,37 +1,27 @@
 <map id="assets::Data" name="assets::Data">
-<area shape="rect" id="Node000001" title=" " alt="" coords="189,344,291,372"/>
-<area shape="rect" id="Node000004" href="$classassets_1_1Action.html" title="Asset representing one input action loaded from a .taction file." alt="" coords="383,5,495,33"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="239,328,244,269,258,193,271,152,288,113,310,76,337,44,358,30,385,22,381,26,361,35,341,48,314,79,292,115,276,154,263,194,249,270,244,329"/>
-<area shape="rect" id="Node000005" href="$classassets_1_1AudioBus.html" title=" " alt="" coords="373,57,505,85"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="241,327,249,278,266,215,294,151,313,122,337,96,354,85,375,78,371,81,356,89,341,100,318,125,298,154,271,217,254,279,246,329"/>
-<area shape="rect" id="Node000006" href="$classassets_1_1AudioEvent.html" title=" " alt="" coords="366,109,512,137"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="244,328,255,288,273,239,300,190,317,167,337,148,368,133,364,136,341,152,321,171,304,193,278,241,260,290,249,330"/>
-<area shape="rect" id="Node000007" href="$classassets_1_1AudioPort.html" title=" " alt="" coords="372,161,506,189"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="249,328,282,263,307,229,337,200,373,184,369,188,341,204,311,232,286,266,254,331"/>
-<area shape="rect" id="Node000008" href="$classassets_1_1AudioSnapshot.html" title=" " alt="" coords="355,213,523,241"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="257,329,292,289,314,269,338,252,368,240,364,243,340,256,317,273,296,293,262,333"/>
-<area shape="rect" id="Node000009" href="$classassets_1_1AudioVca.html" title=" " alt="" coords="373,265,505,293"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="276,334,338,303,378,292,374,295,340,308,279,338"/>
-<area shape="rect" id="Node000010" href="$classassets_1_1ColorScheme.html" title=" " alt="" coords="360,317,518,345"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="305,347,362,340,358,343,308,351"/>
-<area shape="rect" id="Node000011" href="$classassets_1_1DestructionMaterial.html" title=" " alt="" coords="339,369,539,397"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="306,364,341,369,336,371,307,369"/>
-<area shape="rect" id="Node000012" href="$classassets_1_1Haptic.html" title="Asset representing a single haptic effect loaded from a .thaptic file." alt="" coords="382,421,496,449"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="279,377,340,406,385,422,380,423,338,411,279,382"/>
-<area shape="rect" id="Node000013" href="$classassets_1_1InputLayout.html" title="Asset representing an input layout loaded from a .tlayout file." alt="" coords="365,473,513,501"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="260,381,295,422,317,442,340,458,368,472,363,473,338,463,314,446,292,426,259,387"/>
-<area shape="rect" id="Node000014" href="$classassets_1_1InputSettings.html" title=" " alt="" coords="360,525,518,553"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="252,384,287,449,311,482,341,510,364,525,359,525,337,515,307,486,282,452,251,389"/>
-<area shape="rect" id="Node000015" href="$classassets_1_1Material.html" title="Shader&#45;driven material asset." alt="" coords="376,577,502,605"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="247,384,260,426,278,473,305,522,321,543,341,562,358,573,379,583,373,583,355,578,337,567,317,547,300,525,273,476,255,427,246,389"/>
-<area shape="rect" id="Node000017" href="$classassets_1_1PhysicsMaterial.html" title=" " alt="" coords="352,629,526,657"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="245,385,254,436,271,498,299,561,318,589,341,614,360,629,355,628,337,619,314,593,294,563,266,500,249,438,243,390"/>
-<area shape="rect" id="Node000018" href="$classassets_1_1PostProcessProfile.html" title=" " alt="" coords="344,681,534,709"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="243,385,249,446,264,521,276,561,292,599,314,635,341,667,359,681,354,680,337,670,310,638,288,602,271,563,258,522,244,446,241,389"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class for all engine assets." alt="" coords="19,317,127,345"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,340,191,348,186,351,143,345"/>
-<area shape="rect" id="Node000003" href="$classassets_1_1ISaveable.html" title="Inherit from this class to allow an asset to be saved." alt="" coords="5,369,141,397"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,368,190,364,186,367,158,373"/>
-<area shape="rect" id="Node000016" href="$classassets_1_1MaterialInstance.html" title="Mirrors a parent Material&#39;s parameters, overriding only the values it sets." alt="" coords="587,577,768,605"/>
-<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="517,589,589,591,584,592,518,594"/>
+<area shape="rect" id="Node000001" title="A TOML asset whose keys and types come from a Schema." alt="" coords="189,213,291,241"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioObject.html" title="An FMOD object&#39;s kind, name, path and GUID, read from a TOML file." alt="" coords="341,109,485,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,201,299,173,338,148,368,136,363,139,340,152,302,178,269,205"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1ActionAsset.html" title="An input action as it&#39;s saved: names, type, binds and modifiers." alt="" coords="344,161,483,189"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="302,206,367,189,362,191,304,211"/>
+<area shape="rect" id="Node000011" href="$classinput_1_1Haptic.html" title="A haptic effect: a mode, a duration, a priority, and the mode&#39;s own keys." alt="" coords="361,213,465,241"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="306,225,363,227,358,228,307,230"/>
+<area shape="rect" id="Node000012" href="$classinput_1_1InputLayout.html" title="The actions a PlayerController lets through, split in layers." alt="" coords="344,265,483,293"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="303,243,367,265,362,265,303,249"/>
+<area shape="rect" id="Node000013" href="$classinput_1_1InputSettings.html" title="A table of input tuning values for your own code to read." alt="" coords="339,317,487,345"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="268,249,302,277,340,302,368,317,363,316,338,307,299,281,266,254"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="19,187,127,214"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,209,191,218,186,220,142,214"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1ISaveable.html" title="An asset that can be written back to its file, AssetManager::save() requires it." alt="" coords="5,239,141,266"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,237,191,234,186,236,157,242"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioBus.html" title="A bus of the FMOD Studio mixer, written when its strings bank is imported." alt="" coords="553,5,680,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="444,98,486,70,534,43,568,32,563,35,536,48,489,75,447,102"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioEvent.html" title="An event of the FMOD Studio project, written when its strings bank is imported." alt="" coords="547,57,686,85"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="484,102,562,85,557,87,486,107"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioPort.html" title="A port of the FMOD Studio mixer, such as a controller speaker, written when its strings bank is impor..." alt="" coords="552,109,681,137"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="500,121,555,123,549,124,501,126"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioSnapshot.html" title="A snapshot of the FMOD Studio mixer, written when its strings bank is imported." alt="" coords="535,161,698,189"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="485,139,562,160,557,161,485,144"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioVca.html" title="A VCA of the FMOD Studio mixer, written when its strings bank is imported." alt="" coords="553,213,680,241"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="477,141,489,148,504,161,513,174,522,186,537,198,563,213,558,213,534,203,518,190,509,177,500,164,486,152,477,147"/>
 </map>

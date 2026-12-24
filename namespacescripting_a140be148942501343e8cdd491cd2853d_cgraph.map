@@ -1,0 +1,13 @@
+<map id="scripting::parseLuaValue" name="scripting::parseLuaValue">
+<area shape="rect" id="Node000001" title="Parses override text back into a value setScriptVar() accepts." alt="" coords="5,84,186,112"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="57,84,52,75,57,65,71,59,96,57,121,60,137,68,132,69,120,65,95,63,73,65,60,69,57,75,63,83"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="254,5,377,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,81,233,43,257,37,252,40,235,48,134,86"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/from_chars.html#" title=" " alt="" coords="254,57,376,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,84,242,79,237,82,187,89"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="234,109,397,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="185,106,221,111,216,113,186,111"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#afd6702aca094c29ea968de0ecc171100" title="Reads every float it can from text, stopping at the first token that isn&#39;t one." alt="" coords="251,185,380,230"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="126,110,258,176,253,179,125,115"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="274,183,272,175,279,166,294,160,315,158,339,161,355,170,350,169,338,166,315,163,295,165,282,170,277,176,278,186"/>
+</map>

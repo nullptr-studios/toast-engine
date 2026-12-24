@@ -1,0 +1,5 @@
+<map id="audio::AudioContext::addBank" name="audio::AudioContext::addBank">
+<area shape="rect" id="Node000001" title="Adds a bank to the list, call reload() to load it." alt="" coords="5,5,159,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="207,14,348,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,25,194,27,189,28,159,30"/>
+</map>

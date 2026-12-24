@@ -1,0 +1,6 @@
+<map id="scripting::_detail::lookupNodeInfo" name="scripting::_detail::lookupNodeInfo">
+<area shape="rect" id="Node000001" title="Reflection entry for a type name, trying it as written and then with toast:: in front." alt="" coords="5,29,137,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="34,28,33,19,40,10,52,5,71,3,91,5,105,13,100,14,90,10,71,8,54,10,43,15,39,21,40,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1NodeRegistry.html#aadae75ae8709fbd9daddf1c2f38453db" title="Looks a type up by name, following aliases." alt="" coords="185,29,335,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="137,49,172,51,167,52,137,54"/>
+</map>

@@ -1,12 +1,30 @@
 <map id="event::RulerChanged" name="event::RulerChanged">
-<area shape="rect" id="Node000001" title="Measurements the viewport ruler holds, label is in viewport pixels." alt="" coords="147,284,304,311"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,230,211"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,218,214,282,208,284,141,223"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="32,5,192,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,47,120,183,114,182,111,50"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="134,82,275,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="140,40,191,81,186,83,140,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="185,120,131,184,127,181,181,124"/>
-<area shape="rect" id="Node000005" href="$structevent_1_1RulerSegment.html" title=" " alt="" coords="254,183,413,211"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="311,220,241,285,239,281,306,221"/>
+<area shape="rect" id="Node000001" title="Engine to app: the ruler&#39;s segments moved or changed, so the overlay redraws its distance labels." alt="" coords="994,272,1152,300"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="593,80,817,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="799,109,886,136,930,154,972,177,1001,199,1027,224,1064,272,1059,271,1023,228,997,203,969,181,928,159,884,141,799,114"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,10,264,7,362,9,467,17,570,34,629,54,681,79,675,80,627,59,568,39,466,22,362,14,264,13,182,15"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="229,44,370,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,34,230,44,226,47,181,39"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,76,115,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="129,94,229,106,324,109,421,108,595,102,590,104,421,114,324,114,228,111,131,99"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,83,204,72,230,69,226,73,205,77,132,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="385,63,595,82,590,85,386,68"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="668,183,742,210"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="758,198,858,210,915,221,971,235,1012,251,1049,272,1044,271,1010,256,970,240,914,226,857,215,758,203"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="634,234,776,279"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="792,261,997,279,991,280,792,266"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="235,168,364,196"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="379,186,471,197,570,214,637,233,632,234,568,219,470,202,380,191"/>
+<area shape="rect" id="Node000009" href="$structevent_1_1RulerSegment.html" title="One measured segment of the ruler, in world space plus where its label goes on screen." alt="" coords="626,303,784,330"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="800,314,883,311,970,304,1013,300,1008,301,971,309,883,317,800,320"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="273,247,326,274"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="341,261,445,271,569,287,639,302,634,302,569,292,444,277,342,266"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="273,303,326,330"/>
+<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="341,314,628,315,623,318,341,319"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="275,380,324,408"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="339,393,426,394,545,391,680,382,817,364,878,350,938,333,1034,301,1039,300,940,338,879,356,818,369,681,388,545,396,426,399,340,398"/>
+<area shape="poly" id="edge13_Node000009_Node000012" title=" " alt="" coords="339,385,568,344,645,330,640,332,570,349,340,390"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="680,464,730,492"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="746,483,794,489,852,490,913,481,942,472,969,458,990,442,1008,422,1036,378,1055,333,1066,302,1070,298,1060,335,1041,380,1012,426,993,446,972,462,944,476,914,486,853,495,794,494,746,489"/>
 </map>

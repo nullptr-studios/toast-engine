@@ -1,4 +1,5 @@
 <map id="scripting::ScriptInstance::setVar" name="scripting::ScriptInstance::setVar">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,183,74"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="121,14,111,10,94,8,78,10,68,14,64,21,65,30,60,28,58,19,64,10,76,5,94,3,113,5,126,14"/>
+<area shape="rect" id="Node000001" title="Overwrites a top&#45;level key, only if it already exists in the table." alt="" coords="231,5,408,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a82d2cd379d50d6f37ff7c585dfbbab96" title="Not copyable." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,183,30,183,25,218,27"/>
 </map>

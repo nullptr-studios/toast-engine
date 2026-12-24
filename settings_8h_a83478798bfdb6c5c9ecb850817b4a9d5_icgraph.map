@@ -1,0 +1,6 @@
+<map id="toast_settings_get_desc" name="toast_settings_get_desc">
+<area shape="rect" id="Node000001" title="Fills out with the description of setting index." alt="" coords="232,29,410,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="358,14,346,10,321,8,297,10,284,15,281,20,287,30,282,28,276,20,281,11,296,5,321,3,347,5,363,14"/>
+<area shape="rect" id="Node000002" href="$params__ffi_8cpp.html#a1bdaed08bb265313ba326f5143f815ac" title="Fills out with the descriptor of the param at index, declared in toast/ffi/settings...." alt="" coords="5,29,184,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,43,184,46,184,41,218,43"/>
+</map>

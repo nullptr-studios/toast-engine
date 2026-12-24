@@ -1,0 +1,16 @@
+<map id="toast::EditorCameraController::copyViewFrom" name="toast::EditorCameraController::copyViewFrom">
+<area shape="rect" id="Node000001" title="Copies position, angles, speed and mode from another controller." alt="" coords="5,96,221,141"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="269,96,484,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,116,256,118,251,120,222,121"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#ab7a9f7d678bcfc6ec1a4322649902813" title="Turns the camera, or orbits it in orbit mode." alt="" coords="795,7,1011,52"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,94,459,54,494,36,531,22,594,9,659,3,722,4,783,10,777,11,722,9,659,9,595,14,533,27,496,40,462,59,406,98"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1EditorCameraController.html#acb762b1c43071f67e13f3315949b69ea" title="Slides the camera on its view plane; in orbit mode it orbits instead." alt="" coords="532,36,747,81"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="477,93,527,84,521,86,478,98"/>
+<area shape="rect" id="Node000007" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="546,105,734,133"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="484,116,533,118,528,119,485,121"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1EditorCameraController.html#a0e99754312a1e47c363cd59d6c388e74" title="Recomputes orbit radius, yaw and elevation from the current position." alt="" coords="532,156,747,201"/>
+<area shape="poly" id="edge6_Node000002_Node000016" title=" " alt="" coords="477,139,527,152,521,153,477,144"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1EditorCameraController.html#a80b0218f35fed9f9072c956b31547969" title="Zooms like a scroll wheel step: moves along the view, or scales the orbit radius in orbit mode." alt="" coords="532,226,747,270"/>
+<area shape="poly" id="edge7_Node000002_Node000019" title=" " alt="" coords="410,139,467,175,533,211,549,220,544,219,531,216,464,180,409,144"/>
+<area shape="poly" id="edge4_Node000005_Node000003" title=" " alt="" coords="747,44,783,43,777,44,748,49"/>
+</map>

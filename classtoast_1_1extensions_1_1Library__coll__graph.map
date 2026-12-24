@@ -1,0 +1,7 @@
+<map id="toast::extensions::Library" name="toast::extensions::Library">
+<area shape="rect" id="Node000001" title="An owned handle to a loaded shared library, unloads on destruction." alt="" coords="30,106,172,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,66,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="48,45,68,81,86,105,80,106,64,83,47,50"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="90,5,245,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,45,140,83,122,107,119,103,136,81,155,49"/>
+</map>

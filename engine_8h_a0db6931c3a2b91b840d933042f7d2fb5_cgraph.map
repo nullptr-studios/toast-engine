@@ -1,0 +1,8 @@
+<map id="toast_start_game" name="toast_start_game">
+<area shape="rect" id="Node000001" title="Loads the start scene from the gameplay.init_scene setting." alt="" coords="5,29,141,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="41,29,36,20,40,11,53,5,73,3,95,5,108,14,103,14,93,10,73,8,54,10,44,15,41,20,46,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="189,29,324,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,41,176,43,171,43,141,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="372,29,530,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="324,41,359,43,354,43,324,46"/>
+</map>

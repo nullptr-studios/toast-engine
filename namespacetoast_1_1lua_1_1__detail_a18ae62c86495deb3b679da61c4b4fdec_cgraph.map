@@ -1,0 +1,6 @@
+<map id="toast::lua::_detail::pushAsset" name="toast::lua::_detail::pushAsset">
+<area shape="rect" id="Node000001" title="Pushes an Asset, or nil for UID 0." alt="" coords="5,29,140,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="33,28,32,19,39,10,52,5,73,3,94,5,109,13,104,14,93,10,72,8,54,10,42,15,37,21,38,29"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="188,38,365,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="140,49,175,51,169,52,140,54"/>
+</map>

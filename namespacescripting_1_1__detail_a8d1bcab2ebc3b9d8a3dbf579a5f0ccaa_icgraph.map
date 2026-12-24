@@ -1,0 +1,8 @@
+<map id="scripting::_detail::luaArgument" name="scripting::_detail::luaArgument">
+<area shape="rect" id="Node000001" title="Converts one Lua argument to the exact C++ type a signal parameter declares." alt="" coords="406,29,535,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="500,13,490,10,471,8,453,10,442,15,437,21,438,30,434,27,432,19,438,10,451,5,471,3,491,5,505,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1SignalProxy.html#a3004c17bcb49548c595d3433fe8c5c4b" title="signal:fire(...) from Lua" alt="" coords="196,29,358,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="388,52,359,54,358,49,393,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="177,52,148,54,148,49,183,51"/>
+</map>

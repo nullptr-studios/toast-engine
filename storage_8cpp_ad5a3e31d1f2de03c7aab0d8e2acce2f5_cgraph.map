@@ -1,0 +1,7 @@
+<map id="log_server::_detail::createUniqueFile" name="log_server::_detail::createUniqueFile">
+<area shape="rect" id="Node000001" title="Creates &lt;stamp&gt;.csv in a folder, or &lt;stamp&gt;&#45;1.csv, &lt;stamp&gt;&#45;2.csv... if the name is taken." alt="" coords="5,24,147,68"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="204,5,310,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,33,191,28,186,30,147,38"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/error/unexpected.html#" title=" " alt="" coords="195,57,320,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,53,182,60,177,61,147,58"/>
+</map>

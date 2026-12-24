@@ -1,0 +1,7 @@
+<map id="toast::_detail::Candidate" name="toast::_detail::Candidate">
+<area shape="rect" id="Node000001" title="The best handle found so far, with how far from the cursor it is on screen." alt="" coords="22,106,202,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,115,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,45,85,81,102,105,97,105,80,83,67,50"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="139,5,189,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,46,137,83,122,107,119,104,132,81,150,49"/>
+</map>

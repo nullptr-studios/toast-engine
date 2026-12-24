@@ -1,0 +1,7 @@
+<map id="audio::MusicPlayer::stop" name="audio::MusicPlayer::stop">
+<area shape="rect" id="Node000001" title="Stops every track." alt="" coords="198,40,342,85"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1MusicPlayer.html#a123c719df849fa3d152aba003f71fd1a" title="Lifecycle: cuts every track." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,47,150,43,150,38,185,46"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1MusicPlayer.html#afd8935bb112836986e67738d97f0d2f5" title="Lifecycle: stops every track, letting them fade out." alt="" coords="5,75,150,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,79,150,87,149,81,185,77"/>
+</map>

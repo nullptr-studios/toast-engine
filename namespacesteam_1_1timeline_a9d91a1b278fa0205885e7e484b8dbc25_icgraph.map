@@ -1,0 +1,6 @@
+<map id="steam::timeline::start" name="steam::timeline::start">
+<area shape="rect" id="Node000001" title="Starts an event that finish() ends." alt="" coords="260,29,422,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="379,14,367,10,341,8,317,10,303,15,300,20,306,30,301,28,295,20,300,11,315,5,341,3,368,5,384,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,43,212,46,212,41,247,43"/>
+</map>

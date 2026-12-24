@@ -1,0 +1,29 @@
+<map id="logging::Logger::log" name="logging::Logger::log">
+<area shape="rect" id="Node000001" title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning." alt="" coords="5,164,155,192"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="42,164,36,155,41,145,56,139,80,137,106,140,121,148,116,150,104,145,80,143,57,145,45,149,42,155,47,163"/>
+<area shape="rect" id="Node000002" href="$namespacelogging.html#ae9a1309f136c7dac59aada924c2b3707" title="Captures the calling thread&#39;s stack." alt="" coords="203,29,394,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,162,136,116,167,90,201,68,219,61,215,65,204,72,171,94,140,120,95,165"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/duration/duration_cast.html#" title=" " alt="" coords="204,81,393,109"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="108,161,202,119,228,112,224,115,204,124,111,166"/>
+<area shape="rect" id="Node000005" href="$classlogging_1_1Logger.html#a7a674469be18ed094b0828d04a7b1b7d" title="Sends everything queued so far, giving up after 500 ms &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;s..." alt="" coords="218,133,378,161"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="154,165,205,159,200,162,156,170"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/system_clock/now.html#" title=" " alt="" coords="224,185,373,230"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="154,185,211,194,206,196,156,190"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1ThreadPool.html#a4840f2494b2a12987c7817e1a945f4b4" title="Queues job on the normal queue and returns its future." alt="" coords="211,253,386,281"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="105,190,151,215,204,239,224,248,218,249,202,244,148,219,105,195"/>
+<area shape="rect" id="Node000012" href="$namespacelogging_1_1__detail.html#a75de03d1752bb2b5678fc3563465e569" title="Makes text safe to put in a protobuf string field." alt="" coords="208,329,388,374"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="95,190,143,237,204,290,246,320,241,321,201,295,139,241,94,195"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="260,29,255,20,260,11,274,5,298,3,324,5,339,13,334,15,323,10,298,8,276,10,263,15,260,20,266,29"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="521,29,595,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="394,41,508,42,503,44,395,46"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="486,124,631,168"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="378,144,472,145,467,147,379,149"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1ThreadPool.html#a5420527d175c9056050ab2a6123ab374" title="Puts job on a queue and wakes one worker, or runs it inline with no pool." alt="" coords="486,193,630,238"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="371,250,474,232,468,233,372,255"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="508,261,608,289"/>
+<area shape="poly" id="edge11_Node000008_Node000011" title=" " alt="" coords="386,267,496,273,490,274,386,273"/>
+<area shape="poly" id="edge13_Node000012_Node000012" title=" " alt="" coords="257,327,255,319,262,310,277,304,298,302,322,305,338,314,332,313,321,310,298,307,278,309,265,314,260,320,261,330"/>
+<area shape="rect" id="Node000013" href="$namespacelogging_1_1__detail.html#a66941d84c1c7d67773cc4b2383131bff" title="Checks the UTF&#45;8 sequence at the start of text against the strict RFC 3629 table." alt="" coords="442,337,674,365"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="389,349,429,351,424,351,389,354"/>
+<area shape="poly" id="edge15_Node000013_Node000013" title=" " alt="" coords="514,336,507,328,513,319,530,313,558,311,589,313,607,322,601,322,587,318,558,316,531,318,516,323,512,328,519,338"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="assets::DataValue::as" name="assets::DataValue::as">
+<area shape="rect" id="Node000001" title="Returns the stored value as T, asserting on a mismatch." alt="" coords="436,83,597,111"/>
+<area shape="rect" id="Node000002" href="$data_8cpp.html#a2393343d4588127aea6f3d309b22970b" title="Clamps one value to its field&#39;s bounds." alt="" coords="198,40,388,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="418,83,389,80,388,74,423,82"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioObject.html#a1819c21496a0b05b63a2d25d8c97a1c7" title="Reads one string of the file." alt="" coords="221,109,365,154"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="418,113,366,123,365,118,423,111"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioObject.html#a595957777308b073b049e317c10f6dc3" title="Returns the id FMOD finds the object by, which survives a rename in FMOD Studio." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="207,103,196,99,172,82,148,65,129,53,128,48,151,60,175,78,199,95,212,102"/>
+<area shape="rect" id="Node000010" href="$classaudio_1_1AudioObject.html#a0678831b757cbb7ee199dac101c7b7ca" title="Returns what the object is." alt="" coords="5,75,150,119"/>
+<area shape="poly" id="edge4_Node000003_Node000010" title=" " alt="" coords="203,119,150,111,150,106,207,116"/>
+<area shape="rect" id="Node000011" href="$classaudio_1_1AudioObject.html#ab27d7aecca537f54fb6086a8d22cfa13" title="Returns the last part of the path." alt="" coords="5,144,150,189"/>
+<area shape="poly" id="edge5_Node000003_Node000011" title=" " alt="" coords="203,147,151,157,149,152,207,145"/>
+<area shape="rect" id="Node000012" href="$classaudio_1_1AudioObject.html#adafdaa67594c5a41b11ab1a2461db32a" title="Returns the FMOD path when the strings bank was imported." alt="" coords="5,213,150,258"/>
+<area shape="poly" id="edge6_Node000003_Node000012" title=" " alt="" coords="234,161,127,215,125,210,229,161"/>
+</map>

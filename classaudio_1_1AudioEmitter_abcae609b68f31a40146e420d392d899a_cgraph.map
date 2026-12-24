@@ -1,0 +1,11 @@
+<map id="audio::AudioEmitter::pitch" name="audio::AudioEmitter::pitch">
+<area shape="rect" id="Node000001" title="Sets the pitch, of the playing event too." alt="" coords="5,57,156,102"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="249,5,338,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,56,237,34,232,37,157,61"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="218,57,370,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,77,205,78,200,80,157,82"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="204,125,384,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="156,98,230,120,225,121,156,103"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="432,117,583,162"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="384,137,419,139,414,139,384,142"/>
+</map>

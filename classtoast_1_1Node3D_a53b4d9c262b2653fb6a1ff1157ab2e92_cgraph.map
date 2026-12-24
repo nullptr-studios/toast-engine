@@ -1,0 +1,7 @@
+<map id="toast::Node3D::syncTransform" name="toast::Node3D::syncTransform">
+<area shape="rect" id="Node000001" title="Reconciles local and world values with the matrices." alt="" coords="5,14,223,42"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#ae3768f92df364e834c6ca9a8e0c8aab5" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="271,5,505,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,25,258,28,252,28,223,30"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="553,14,691,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="505,25,540,28,535,28,505,30"/>
+</map>

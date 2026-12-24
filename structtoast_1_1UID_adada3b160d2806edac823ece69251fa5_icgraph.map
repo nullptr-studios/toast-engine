@@ -1,0 +1,10 @@
+<map id="toast::UID::make" name="toast::UID::make">
+<area shape="rect" id="Node000001" title="Generates a new id." alt="" coords="195,57,325,85"/>
+<area shape="rect" id="Node000002" href="$owners_8cpp.html#a4985d59a1f65f1e7d757276e75417cd2" title="Hands an owner to the engine, which ticks it from the next frame on." alt="" coords="5,5,147,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,54,128,36,127,31,196,51"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="8,57,144,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,72,144,74,143,69,181,70"/>
+<area shape="rect" id="Node000004" href="$toast-input_2src_2input_2ffi_8cpp.html#a6bfdd1fdf3e64e364627601cb9baf6cf" title="Plays an effect that isn&#39;t saved yet, for the Haptics Editor&#39;s test button." alt="" coords="6,133,146,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,92,113,135,111,130,207,91"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="106,118,96,114,76,112,57,114,47,119,44,124,49,133,44,133,39,124,43,115,56,109,76,107,98,109,111,118"/>
+</map>

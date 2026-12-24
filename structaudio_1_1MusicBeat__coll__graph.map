@@ -1,0 +1,17 @@
+<map id="audio::MusicBeat" name="audio::MusicBeat">
+<area shape="rect" id="Node000001" title="Sent on every beat of a track that has a tempo marker in FMOD Studio." alt="" coords="248,397,381,424"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="42,207,243,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,244,305,395,300,397,163,248"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="73,50,66,89,66,111,70,133,81,154,96,174,128,205,123,207,92,178,77,157,65,135,60,112,61,89,74,45"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="80,106,221,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="102,43,144,105,139,106,102,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="206,5,265,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,45,261,77,268,113,267,150,262,168,252,184,238,199,222,208,218,204,235,194,248,181,257,166,261,149,262,113,256,78,247,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="213,47,164,107,160,104,216,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="146,147,147,158,145,207,140,206,142,157,145,152"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="267,207,362,234"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="317,248,317,397,312,395,312,251"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="428,207,478,234"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="457,248,458,278,454,311,444,345,426,374,406,391,382,401,381,396,403,386,422,371,439,343,449,310,453,278,454,252"/>
+</map>

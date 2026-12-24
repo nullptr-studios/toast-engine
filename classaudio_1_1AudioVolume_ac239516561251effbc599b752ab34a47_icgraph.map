@@ -1,0 +1,5 @@
+<map id="audio::AudioVolume::setListeners" name="audio::AudioVolume::setListeners">
+<area shape="rect" id="Node000001" title="Replaces the listeners to evaluate, AudioSystem calls it when they change." alt="" coords="205,5,356,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a97207e3a4a10b432754439b6e2461701" title="Adds a volume and gives it the current listeners." alt="" coords="5,5,157,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,28,157,30,157,25,192,27"/>
+</map>

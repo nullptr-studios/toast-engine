@@ -1,0 +1,8 @@
+<map id="assets::AssetManager::activeDatabasePath" name="assets::AssetManager::activeDatabasePath">
+<area shape="rect" id="Node000001" title="Returns the database the manifest reads: db_path, else cache://assets.db in editor mode." alt="" coords="430,5,594,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="218,5,382,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="412,28,382,30,382,25,417,28"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="5,5,170,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="200,37,170,39,170,34,205,37"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="185,16,220,19,215,19,185,21"/>
+</map>

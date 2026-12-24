@@ -1,0 +1,7 @@
+<map id="events_count" name="events_count">
+<area shape="rect" id="Node000001" title="Returns how many events are reachable from C." alt="" coords="5,29,114,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="28,29,24,20,27,11,40,5,60,3,81,5,93,14,88,14,79,10,59,8,41,10,31,15,29,20,34,29"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="162,29,313,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="114,41,149,43,143,43,114,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="206,28,201,20,205,11,218,5,237,3,259,5,271,14,266,14,257,10,237,8,219,10,209,15,207,20,211,30"/>
+</map>

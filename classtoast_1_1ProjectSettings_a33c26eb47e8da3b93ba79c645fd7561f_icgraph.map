@@ -1,0 +1,6 @@
+<map id="toast::ProjectSettings::fromPack" name="toast::ProjectSettings::fromPack">
+<area shape="rect" id="Node000001" title="Reads name and version from project.toast.bson in a baked configs.pak." alt="" coords="189,29,349,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="299,13,288,10,269,8,251,10,240,15,235,21,236,30,231,27,230,19,236,10,249,5,269,3,290,5,304,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="5,38,141,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="171,52,141,54,141,49,176,51"/>
+</map>

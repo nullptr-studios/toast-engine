@@ -1,0 +1,19 @@
+<map id="input::HapticsSystem::Playback" name="input::HapticsSystem::Playback">
+<area shape="rect" id="Node000001" title="An effect that&#39;s playing." alt="" coords="170,424,331,468"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Handle.html" title=" " alt="" coords="16,284,181,328"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,338,186,398,218,423,213,423,182,402,125,343"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html" title="Untyped, reference&#45;counting pointer to a loaded asset, plus its UID and virtual path." alt="" coords="5,106,155,134"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="55,148,45,164,36,184,33,197,36,210,55,249,81,282,75,284,51,252,31,212,28,197,31,182,41,161,57,143"/>
+<area shape="rect" id="Node000014" href="$classassets_1_1Handle.html" title="Typed handle to an asset of class T." alt="" coords="45,183,200,211"/>
+<area shape="poly" id="edge5_Node000014_Node000003" title=" " alt="" coords="95,144,118,182,113,183,95,150"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="66,5,152,33"/>
+<area shape="poly" id="edge3_Node000003_Node000009" title=" " alt="" coords="87,49,86,58,81,83,81,106,76,105,76,82,80,56,89,44"/>
+<area shape="rect" id="Node000015" href="$structinput_1_1HapticTarget.html" title="Which device an effect plays on, the defaults mean the one in the player&#39;s hands." alt="" coords="178,106,323,134"/>
+<area shape="poly" id="edge7_Node000015_Node000009" title=" " alt="" coords="134,41,185,80,226,105,221,106,182,84,135,46"/>
+<area shape="poly" id="edge4_Node000002_Node000014" title=" " alt="" coords="106,222,103,235,99,260,99,284,94,283,94,259,98,234,104,227"/>
+<area shape="poly" id="edge6_Node000001_Node000015" title=" " alt="" coords="253,148,253,424,248,422,248,150"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="204,5,298,33"/>
+<area shape="poly" id="edge8_Node000015_Node000016" title=" " alt="" coords="252,46,253,106,248,105,250,51"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="288,292,338,320"/>
+<area shape="poly" id="edge9_Node000001_Node000017" title=" " alt="" coords="304,333,263,425,258,421,299,335"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="_detail::TreeNode" name="_detail::TreeNode">
+<area shape="rect" id="Node000001" title=" " alt="" coords="148,291,282,318"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="58,173,220,218"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,228,208,290,203,290,161,233"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,139,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="70,46,73,97,78,123,88,148,108,172,103,173,83,150,73,125,68,98,69,51"/>
+<area shape="rect" id="Node000004" href="$structpack_1_1Entry.html" title="One file in a pack: where its bytes are and how they&#39;re stored." alt="" coords="253,182,347,209"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="286,221,253,268,230,292,227,288,249,265,281,224"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="189,5,291,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="235,46,233,97,236,123,244,148,258,165,277,181,271,181,254,169,240,150,231,124,228,97,233,51"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="316,5,402,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="357,46,349,97,332,150,312,183,308,179,327,148,343,96,354,50"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="426,5,520,33"/>
+<area shape="poly" id="edge6_Node000004_Node000008" title=" " alt="" coords="462,45,431,99,410,126,386,151,360,169,334,183,331,179,357,165,382,147,406,123,427,96,458,48"/>
+</map>

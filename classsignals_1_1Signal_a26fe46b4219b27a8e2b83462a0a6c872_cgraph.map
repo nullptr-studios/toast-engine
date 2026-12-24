@@ -1,0 +1,10 @@
+<map id="signals::Signal::connect" name="signals::Signal::connect">
+<area shape="rect" id="Node000001" title="Connects a C++ callable whose lifetime is tied to node." alt="" coords="5,32,180,60"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="54,32,49,23,54,13,68,7,93,5,118,8,134,16,128,17,117,13,92,11,70,13,57,17,54,23,60,31"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="262,5,362,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="180,33,250,26,245,28,181,38"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#a3ccf6cc4430b05cd56946923c4488f56" title="Copies the list, applies edit to the copy and publishes it, all under the lock." alt="" coords="228,57,396,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="180,53,215,60,209,60,180,59"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="444,57,580,85"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="396,69,431,71,426,71,396,74"/>
+</map>

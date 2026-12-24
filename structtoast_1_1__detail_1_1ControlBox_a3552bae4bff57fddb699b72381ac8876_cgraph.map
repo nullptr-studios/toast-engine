@@ -1,0 +1,5 @@
+<map id="toast::_detail::ControlBox::get" name="toast::_detail::ControlBox::get">
+<area shape="rect" id="Node000001" title="Returns the block of a node." alt="" coords="5,14,221,42"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1ControlBox.html#ae5c89cfc65bf858f8067263761b19900" title="Binds a new block to a freshly allocated node and points the node&#39;s own Box at it." alt="" coords="269,5,455,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,25,256,28,250,28,221,30"/>
+</map>

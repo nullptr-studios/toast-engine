@@ -1,0 +1,11 @@
+<map id="toast::Workspace::findPrefabInstance" name="toast::Workspace::findPrefabInstance">
+<area shape="rect" id="Node000001" title="Finds an instance of a prefab, by instance UID first and then by source prefab." alt="" coords="5,24,213,68"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="293,5,427,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,32,279,27,274,29,214,37"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery())." alt="" coords="261,57,459,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,54,248,59,243,60,213,59"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1INodeOwner.html#ab7b00c69bf5605b272ead4e4814b4b80" title="Resolves a name path the way Node::find() does." alt="" coords="507,14,657,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="452,54,494,50,489,51,453,59"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1INodeOwner.html#ac940cecd673b7773893ac15853dd8823" title="Splits a node query into its root keyword and name segments." alt="" coords="507,84,657,128"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="453,83,494,92,489,92,452,88"/>
+</map>

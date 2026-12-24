@@ -1,0 +1,5 @@
+<map id="toast::Node3D::refreshTransformParent" name="toast::Node3D::refreshTransformParent">
+<area shape="rect" id="Node000001" title="Finds the nearest Node3D ancestor again and moves the tick dependency to it." alt="" coords="197,5,430,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#a497a95970b5ecf040765b59637507141" title="Finds the transform parent and registers the tick dependency on it; runs before any derived init()." alt="" coords="5,14,149,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,28,149,30,149,25,184,27"/>
+</map>

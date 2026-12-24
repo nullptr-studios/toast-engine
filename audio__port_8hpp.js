@@ -1,4 +1,4 @@
 var audio__port_8hpp =
 [
-    [ "assets::AudioPort", "classassets_1_1AudioPort.html", null ]
+    [ "audio::AudioPort", "classaudio_1_1AudioPort.html", "classaudio_1_1AudioPort" ]
 ];

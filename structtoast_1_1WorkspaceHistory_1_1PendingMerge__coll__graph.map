@@ -1,0 +1,21 @@
+<map id="toast::WorkspaceHistory::PendingMerge" name="toast::WorkspaceHistory::PendingMerge">
+<area shape="rect" id="Node000001" title="A merge waiting for the user to resolve conflicts." alt="" coords="686,183,866,227"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="444,7,518,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="533,19,598,28,632,38,663,53,699,82,728,116,767,183,762,181,723,120,695,86,661,58,630,43,597,33,534,24"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="456,63,506,91"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="521,75,589,82,627,91,663,104,691,120,717,140,758,183,753,182,714,144,688,125,661,109,626,96,588,87,522,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="397,137,565,182"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="580,172,688,191,683,192,581,178"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,182,162,210"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="176,185,398,165,395,169,178,190"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="393,207,568,251"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="156,211,186,215,293,224,396,229,391,231,293,230,185,221,157,216"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="584,232,662,229,688,227,683,228,662,234,584,238"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="410,276,552,321"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="567,285,614,276,661,262,701,245,736,229,741,227,703,250,663,267,616,281,568,290"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="19,322,148,350"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="163,326,410,302,409,308,164,331"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="392,345,570,407"/>
+<area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="125,354,155,366,186,375,238,383,292,386,394,385,389,386,292,391,238,388,185,380,153,371,125,359"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="584,346,623,330,661,310,714,269,754,229,759,227,717,273,663,315,626,335,586,351"/>
+</map>

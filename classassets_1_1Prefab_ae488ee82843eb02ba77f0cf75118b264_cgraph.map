@@ -1,0 +1,25 @@
+<map id="assets::Prefab::writeNode" name="assets::Prefab::writeNode">
+<area shape="rect" id="Node000001" title="Writes a chunk in text form." alt="" coords="5,118,194,146"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="1212,237,1305,265"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,118,377,101,483,95,589,92,840,92,934,86,1009,78,1045,78,1081,84,1121,96,1165,118,1194,139,1217,167,1248,224,1244,221,1213,170,1190,143,1163,122,1119,101,1080,89,1044,84,1009,83,934,91,840,97,589,97,483,100,377,106,195,123"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a0f8a7396bc37b236a42e3da16d9738d2" title="Writes one field line; arrays longer than 90 columns are split one element per continuation line." alt="" coords="746,206,932,234"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,141,732,205,730,210,194,146"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Prefab.html#a76c95a1407348f96e0b2b6af376bd20c" title="Writes a .Group block, fields indented four spaces." alt="" coords="242,232,435,259"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="131,144,295,223,291,226,130,149"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1Prefab.html#a5eab133d60a05f1717425eb854b6d687" title="Writes a signal line wrapped at 90 columns, or nothing for a signal without connections." alt="" coords="494,30,688,58"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="128,116,180,93,241,73,363,53,480,45,475,47,363,58,242,79,182,98,131,120"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="932,224,1199,246,1194,246,932,229"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#aa79fa1e6cdac1b8d43240967d205aed4" title="Formats a field value the way the text format writes it." alt="" coords="985,258,1159,302"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="896,232,972,254,967,254,895,237"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#ad7702a30d5affbd148da6960f76b7646" title="Returns the text type name, e.g." alt="" coords="980,156,1164,183"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="905,203,987,188,993,187,906,208"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="1159,264,1194,261,1199,260,1160,269"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="1039,154,1034,147,1038,137,1051,131,1072,129,1094,131,1107,141,1102,140,1092,137,1072,134,1053,136,1042,141,1039,146,1044,156"/>
+<area shape="poly" id="edge9_Node000008_Node000002" title=" " alt="" coords="375,257,484,293,614,324,747,340,812,344,863,345,980,343,1033,347,1074,355,1115,356,1163,343,1186,330,1206,313,1238,279,1243,276,1210,317,1189,334,1165,348,1115,361,1074,360,1032,353,980,348,863,350,812,350,746,345,613,329,482,299,375,262"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="435,238,734,225,729,226,435,243"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1Prefab.html#a7137b65bc4905f3fba7cf4ea94df8db3" title="Writes a ..Subgroup block, fields indented eight spaces." alt="" coords="483,257,698,285"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="435,252,470,258,465,259,436,258"/>
+<area shape="poly" id="edge12_Node000009_Node000002" title=" " alt="" coords="637,282,734,308,867,330,940,336,1015,336,1091,329,1163,312,1199,295,1229,276,1234,274,1202,300,1165,317,1092,334,1016,342,940,341,866,336,733,313,636,288"/>
+<area shape="poly" id="edge13_Node000009_Node000003" title=" " alt="" coords="661,254,750,238,756,237,662,259"/>
+<area shape="poly" id="edge15_Node000010_Node000002" title=" " alt="" coords="651,27,756,10,820,4,889,3,961,8,1032,20,1101,41,1166,74,1200,105,1226,145,1243,186,1253,223,1249,221,1238,188,1221,148,1196,109,1162,78,1099,46,1031,25,960,13,889,8,821,10,757,15,653,32"/>
+</map>

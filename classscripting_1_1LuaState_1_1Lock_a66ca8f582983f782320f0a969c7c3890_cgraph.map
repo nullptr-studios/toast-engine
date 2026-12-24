@@ -1,0 +1,9 @@
+<map id="scripting::LuaState::Lock::operator=" name="scripting::LuaState::Lock::operator=">
+<area shape="rect" id="Node000001" title="Not copyable." alt="" coords="5,29,148,74"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState_1_1Lock.html#a707843dc28f41081f49448efbcde3feb" title="Holds nothing; converts to false." alt="" coords="196,29,338,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,49,183,51,178,52,148,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="230,27,229,19,235,10,248,5,267,3,287,5,301,14,296,13,286,10,267,8,249,10,238,15,234,21,235,30"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState_1_1Lock.html#a5191fbe24c467aa4ed9aa90b8943dc6d" title="Releases the current interpreter, then takes the other&#39;s." alt="" coords="386,29,528,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="339,58,373,61,368,61,339,63"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="383,43,354,45,353,40,388,43"/>
+</map>

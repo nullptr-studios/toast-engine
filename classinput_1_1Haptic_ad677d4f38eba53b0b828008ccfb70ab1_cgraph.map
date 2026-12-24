@@ -1,0 +1,7 @@
+<map id="input::Haptic::load" name="input::Haptic::load">
+<area shape="rect" id="Node000001" title="Loader for the asset manager." alt="" coords="5,32,146,60"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="206,5,342,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,34,194,30,188,31,147,39"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Data.html#ab4cd9468832780a3c7dde82f47357eca" title="Returns the schema this asset was loaded with." alt="" coords="194,57,355,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,52,181,59,175,59,146,57"/>
+</map>

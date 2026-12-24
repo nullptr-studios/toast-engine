@@ -1,0 +1,58 @@
+<map id="input::_detail::valueOf" name="input::_detail::valueOf">
+<area shape="rect" id="Node000001" title="Reads an action as one number." alt="" coords="641,1006,807,1034"/>
+<area shape="poly" id="edge33_Node000001_Node000001" title=" " alt="" coords="753,990,744,987,724,984,706,986,695,991,693,997,698,1006,692,1005,688,997,692,987,704,981,724,979,745,982,758,991"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="495,740,593,768"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="702,993,554,771,556,766,707,993"/>
+<area shape="rect" id="Node000039" href="$group__api__ext__input.html#ga7b630072691e3f8ebf9058f888a03fc8" title="Returns an action&#39;s value as one number." alt="" coords="280,1319,378,1347"/>
+<area shape="poly" id="edge32_Node000001_Node000039" title=" " alt="" coords="707,1045,666,1102,606,1171,533,1242,491,1275,448,1303,414,1319,379,1328,378,1323,412,1314,446,1299,488,1270,529,1238,602,1167,662,1098,702,1048"/>
+<area shape="poly" id="edge30_Node000002_Node000002" title=" " alt="" coords="573,726,564,721,544,719,526,721,516,726,513,731,518,740,513,740,508,732,512,722,524,716,544,714,566,716,578,725"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1DeadzoneModifier.html#a36700d0642e4ff0ba425a1dcc0f093a2" title="Changes the value in place." alt="" coords="239,219,420,263"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="538,724,529,625,512,491,499,423,484,362,466,311,445,277,421,259,419,254,449,274,471,309,489,360,504,422,517,490,535,624,543,726"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1ExponentialModifier.html#ad32cd2bb3ef9c90509cc3aec511805d5" title="Changes the value in place." alt="" coords="233,288,426,333"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="537,724,526,638,507,525,480,417,463,375,445,347,427,332,425,326,449,343,468,373,485,415,512,524,531,637,542,725"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1IModifier.html#aa1e5a2c487a1cb089c2b4f80a5e56f5f" title="Changes the value in place." alt="" coords="248,356,411,384"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="536,725,524,648,504,550,478,457,462,421,445,398,429,386,412,378,411,373,432,381,449,394,467,419,483,455,510,548,529,647,542,726"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1InvertModifier.html#ae37602a17efa19f75e2e7e2980e26a5b" title="Changes the value in place." alt="" coords="253,408,406,453"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="539,724,533,670,518,601,506,564,490,529,470,496,445,467,427,453,407,444,406,439,429,449,449,463,474,493,495,526,511,562,523,599,538,669,544,726"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1KeyModifier.html#a18e526baf4938392dd0245d5a8bbd4d3" title="Changes the value in place." alt="" coords="260,477,399,522"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="536,725,526,684,509,633,482,581,465,557,445,536,423,522,400,512,398,507,426,517,449,532,469,554,487,578,514,631,531,682,541,726"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1ScaleByDeltaTimeModifier.html#a1addee43bd36c165a5213d6e0c316b46" title="Changes the value in place." alt="" coords="212,547,447,591"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="529,726,498,665,474,633,445,606,429,595,427,589,449,602,478,630,502,663,535,726"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1ScaleModifier.html#a806cab2b5047d9b1dab770a67eb73434" title="Changes the value in place." alt="" coords="254,616,404,661"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="517,730,485,702,446,675,406,658,404,653,448,671,488,698,522,729"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1SmoothModifier.html#abafb6240a222fa026dd5181f7fec1d04" title="Changes the value in place." alt="" coords="247,685,412,730"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="477,742,413,728,412,723,482,739"/>
+<area shape="rect" id="Node000011" href="$namespaceinput_1_1__detail.html#ab3d72e331a42ae6036e601fc6f13de42" title="Applies an axis trigger&#39;s [min, max] threshold." alt="" coords="240,779,418,823"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="478,770,420,784,418,779,482,767"/>
+<area shape="rect" id="Node000014" href="$classinput_1_1InputFrame.html#a549cb54614861e7d14491576a2f90979" title="Writes one number, for axis1d and scroll codes." alt="" coords="244,847,415,875"/>
+<area shape="poly" id="edge12_Node000002_Node000014" title=" " alt="" coords="518,781,489,811,448,838,417,850,414,845,446,833,486,807,522,777"/>
+<area shape="rect" id="Node000017" href="$classinput_1_1InputFrame.html#a9b33c6043c4af0918dbc4f3c66ed8236" title="Writes a vector, for axis2d and cursor codes." alt="" coords="257,899,402,943"/>
+<area shape="poly" id="edge13_Node000002_Node000017" title=" " alt="" coords="531,780,499,837,476,865,449,889,426,901,403,910,400,906,424,896,445,884,472,861,495,834,528,784"/>
+<area shape="rect" id="Node000018" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="273,991,386,1019"/>
+<area shape="poly" id="edge14_Node000002_Node000018" title=" " alt="" coords="538,781,527,822,509,868,483,916,449,958,420,979,388,993,385,988,417,974,445,954,479,913,504,866,522,820,535,785"/>
+<area shape="rect" id="Node000020" href="$classinput_1_1HoldTrigger.html#aad944c5d2e119aca93d78e3795575347" title="Reads the thresholds (0.5), value, send_start and send_release (false), and countdown (0 seconds)." alt="" coords="16,1035,153,1079"/>
+<area shape="poly" id="edge16_Node000002_Node000020" title=" " alt="" coords="544,781,540,838,526,907,514,942,497,976,476,1006,449,1032,415,1054,377,1069,338,1078,298,1083,220,1083,154,1075,152,1070,221,1078,298,1078,337,1073,376,1064,412,1049,445,1028,472,1003,492,973,509,940,521,905,535,837,541,786"/>
+<area shape="rect" id="Node000021" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="247,1167,412,1195"/>
+<area shape="poly" id="edge17_Node000002_Node000021" title=" " alt="" coords="540,781,528,863,507,964,481,1061,465,1099,449,1127,419,1152,385,1169,382,1164,416,1148,445,1123,461,1097,476,1059,502,963,523,862,537,786"/>
+<area shape="rect" id="Node000026" href="$classinput_1_1PulseTrigger.html#a5f883d14801dccbd8b100f713e9e84ab" title="Reads the options of hold plus rate (1.0), the seconds between pulses." alt="" coords="14,1105,155,1150"/>
+<area shape="poly" id="edge23_Node000002_Node000026" title=" " alt="" coords="540,781,529,857,509,949,482,1035,466,1068,449,1090,427,1102,397,1112,320,1124,234,1130,156,1131,155,1126,234,1125,320,1119,396,1107,425,1097,445,1086,462,1065,477,1033,504,948,524,856,537,786"/>
+<area shape="rect" id="Node000030" href="$classinput_1_1ReleaseTrigger.html#aa491a8d300b2488db926a511c3b6c4ca" title="Reads threshold (0.5) and value." alt="" coords="5,1177,164,1222"/>
+<area shape="poly" id="edge24_Node000002_Node000030" title=" " alt="" coords="543,781,536,881,520,1009,507,1074,492,1131,472,1178,449,1208,414,1230,376,1244,336,1251,295,1252,215,1243,148,1225,148,1220,216,1238,295,1247,336,1245,375,1239,412,1225,445,1204,468,1175,486,1130,502,1072,514,1009,531,880,540,786"/>
+<area shape="rect" id="Node000033" href="$classinput_1_1StartTrigger.html#a7e52f593796691a142493d3a7327d265" title="Reads threshold (0.5), value and countdown (0 seconds)." alt="" coords="16,1251,153,1295"/>
+<area shape="poly" id="edge27_Node000002_Node000033" title=" " alt="" coords="543,781,538,890,522,1033,510,1104,494,1169,474,1221,462,1241,449,1256,416,1279,379,1295,341,1304,300,1309,222,1306,154,1295,154,1289,222,1301,300,1303,340,1299,378,1290,413,1274,445,1252,458,1238,469,1219,489,1167,505,1103,517,1032,533,889,540,786"/>
+<area shape="rect" id="Node000034" href="$classinput_1_1DeviceRegistry.html#aced37e6dce4e100bcf39c75dbca58119" title="Reads a keycode from this frame." alt="" coords="249,5,410,50"/>
+<area shape="poly" id="edge25_Node000002_Node000034" title=" " alt="" coords="540,724,537,586,525,388,513,286,496,193,474,116,460,87,445,64,429,50,411,41,409,36,432,46,449,61,465,84,479,114,501,192,518,285,530,387,543,586,545,726"/>
+<area shape="rect" id="Node000036" href="$trackpad_8cpp.html#a0cc0a2a57836ebe308d11dc8c0654e75" title="Reads the touchpad&#39;s scroll direction from the registry." alt="" coords="244,75,415,119"/>
+<area shape="poly" id="edge26_Node000002_Node000036" title=" " alt="" coords="540,724,535,598,521,421,508,330,492,247,471,179,459,153,445,133,431,121,417,112,415,107,434,117,449,130,463,151,476,178,497,246,514,329,526,420,540,598,545,725"/>
+<area shape="rect" id="Node000037" href="$namespaceinput_1_1__detail.html#a8203b4f7378a6d972fad6a464632b665" title="Parses a whole number." alt="" coords="257,167,402,195"/>
+<area shape="poly" id="edge28_Node000002_Node000037" title=" " alt="" coords="539,725,533,612,518,456,505,377,489,306,469,247,458,225,445,208,425,194,403,186,401,181,428,189,449,204,462,222,474,245,494,304,510,376,523,455,538,611,544,726"/>
+<area shape="poly" id="edge31_Node000002_Node000039" title=" " alt="" coords="540,781,498,1027,493,1070,493,1108,497,1175,496,1206,489,1237,474,1269,449,1303,434,1315,416,1325,379,1334,378,1329,414,1320,431,1311,445,1299,470,1266,484,1236,491,1206,492,1175,488,1108,488,1069,492,1026,536,785"/>
+<area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="363,764,351,760,329,757,309,759,297,764,292,770,293,779,288,778,287,769,294,760,308,754,329,752,353,755,368,763"/>
+<area shape="poly" id="edge15_Node000018_Node000018" title=" " alt="" coords="365,976,353,972,329,970,307,972,295,977,292,982,297,991,292,991,286,982,291,973,306,967,329,965,355,967,370,975"/>
+<area shape="poly" id="edge18_Node000021_Node000020" title=" " alt="" coords="287,1160,162,1095,137,1082,136,1077,165,1091,291,1158"/>
+<area shape="poly" id="edge19_Node000021_Node000021" title=" " alt="" coords="364,1152,353,1148,329,1146,307,1148,295,1153,292,1158,297,1167,292,1166,286,1158,291,1149,306,1143,329,1141,355,1143,370,1152"/>
+<area shape="poly" id="edge20_Node000021_Node000026" title=" " alt="" coords="245,1165,156,1146,155,1140,250,1162"/>
+<area shape="poly" id="edge21_Node000021_Node000030" title=" " alt="" coords="229,1190,165,1196,163,1191,234,1187"/>
+<area shape="poly" id="edge22_Node000021_Node000033" title=" " alt="" coords="275,1203,147,1253,145,1248,278,1199"/>
+<area shape="poly" id="edge29_Node000037_Node000037" title=" " alt="" coords="365,153,353,148,329,146,307,148,295,153,292,158,297,166,292,167,286,158,291,149,306,143,329,141,355,143,370,151"/>
+</map>

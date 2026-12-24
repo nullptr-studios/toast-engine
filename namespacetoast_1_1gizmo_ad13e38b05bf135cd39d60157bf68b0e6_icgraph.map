@@ -1,0 +1,31 @@
+<map id="toast::gizmo::nodeHandlesFor" name="toast::gizmo::nodeHandlesFor">
+<area shape="rect" id="Node000001" title="Finds the handles for node." alt="" coords="1161,238,1376,266"/>
+<area shape="poly" id="edge18_Node000001_Node000001" title=" " alt="" coords="1312,222,1298,219,1268,216,1240,218,1225,223,1221,229,1228,238,1223,236,1216,229,1222,219,1239,213,1268,211,1299,214,1318,223"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#aa8abf03aba11604ace702506f7b278f6" title="Asks the focused node&#39;s type for its size handle dots." alt="" coords="628,5,812,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1240,226,1184,179,1149,153,1111,131,1036,99,956,74,880,56,812,43,812,38,881,51,958,69,1037,94,1114,127,1152,149,1188,175,1245,227"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a3ccace297cb3233acdb89c5fd2e0b082" title="Hands a size drag step to the node type&#39;s INodeHandles::drag." alt="" coords="893,259,1112,303"/>
+<area shape="poly" id="edge5_Node000001_Node000016" title=" " alt="" coords="1143,266,1112,272,1112,266,1148,265"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="319,268,547,313"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="1230,272,1175,299,1113,318,1038,330,961,337,807,338,665,328,547,313,547,308,665,323,807,333,961,332,1037,325,1112,313,1173,294,1225,274"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="595,226,844,254"/>
+<area shape="poly" id="edge7_Node000001_Node000020" title=" " alt="" coords="1143,247,1113,249,845,244,845,239,1113,244,1148,247"/>
+<area shape="rect" id="Node000021" href="$workspace_8cpp.html#a803197f4d229dc1fe7d6db7a1f2848d4" title="Finds the field a drag changes, for the history entry." alt="" coords="936,378,1069,406"/>
+<area shape="poly" id="edge9_Node000001_Node000021" title=" " alt="" coords="1242,275,1184,320,1114,362,1066,380,1065,375,1112,357,1181,316,1237,276"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1Workspace.html#a131ba9dc990a34c8600636f8a4c73506" title="Returns where the gizmo sits." alt="" coords="892,140,1113,168"/>
+<area shape="poly" id="edge10_Node000001_Node000022" title=" " alt="" coords="1211,232,1042,171,1043,166,1217,232"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="319,135,546,179"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="671,57,613,94,548,125,517,137,515,132,546,120,610,89,667,60"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="319,65,547,110"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="610,51,544,67,542,62,615,49"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,142,271,170"/>
+<area shape="poly" id="edge4_Node000006_Node000007" title=" " alt="" coords="317,116,202,144,200,139,320,112"/>
+<area shape="poly" id="edge6_Node000016_Node000017" title=" " alt="" coords="875,284,548,291,547,286,881,282"/>
+<area shape="poly" id="edge8_Node000020_Node000007" title=" " alt="" coords="577,227,318,194,205,173,205,168,319,189,582,224"/>
+<area shape="poly" id="edge11_Node000022_Node000003" title=" " alt="" coords="874,163,844,166,720,168,595,166,548,165,547,160,595,161,720,163,844,161,880,162"/>
+<area shape="poly" id="edge16_Node000022_Node000006" title=" " alt="" coords="939,136,844,116,689,98,548,91,547,86,690,93,845,110,944,135"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#a88b398b8eda1b1b3c037738631423c37" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="612,124,828,152"/>
+<area shape="poly" id="edge12_Node000022_Node000023" title=" " alt="" coords="874,148,829,147,828,142,879,147"/>
+<area shape="poly" id="edge13_Node000023_Node000003" title=" " alt="" coords="593,147,548,152,546,147,599,146"/>
+<area shape="poly" id="edge15_Node000023_Node000006" title=" " alt="" coords="620,122,548,111,547,105,625,121"/>
+<area shape="poly" id="edge14_Node000023_Node000017" title=" " alt="" coords="681,159,478,270,476,265,676,160"/>
+</map>

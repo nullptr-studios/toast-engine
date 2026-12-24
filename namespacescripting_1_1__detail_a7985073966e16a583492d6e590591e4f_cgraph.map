@@ -1,0 +1,22 @@
+<map id="scripting::_detail::applyFunctionAnnotations" name="scripting::_detail::applyFunctionAnnotations">
+<area shape="rect" id="Node000001" title="Fills parameter_types from &#45;&#45;&#45;@param name type (or &#45;&#45;&#45;@type) lines above the function; others stay &quot;a..." alt="" coords="5,112,204,156"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="61,111,60,101,67,92,82,87,105,85,129,87,145,96,140,97,128,93,104,90,84,92,71,97,65,103,67,111"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="267,5,392,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="137,109,189,75,251,42,267,37,262,40,253,47,192,80,140,113"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a95d9c68b361e3f7998bc8fc189d54657" title="Finds where a function is declared, so its &#45;&#45;&#45;@param lines can be read." alt="" coords="262,81,396,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="203,118,249,113,244,116,205,123"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#add6c1f10fb99f6bdd436d15409a4fdf1" title=" " alt="" coords="466,153,595,198"/>
+<area shape="poly" id="edge13_Node000001_Node000005" title=" " alt="" coords="204,141,452,165,449,170,204,146"/>
+<area shape="rect" id="Node000006" href="$namespacescripting_1_1__detail.html#a081e94c1ac7c103a2236079b757202fb" title="Collects the &#45;&#45;&#45;@ lines directly above a declaration." alt="" coords="252,225,407,270"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="151,154,272,216,268,219,150,159"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="291,79,289,71,296,62,309,56,329,54,351,57,365,65,360,65,349,62,329,59,311,61,299,66,295,72,296,81"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a08bfd594cea313ca90e2aa02aa6dd401" title=" " alt="" coords="466,60,595,104"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="396,93,452,90,447,91,397,99"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="394,123,454,147,449,147,394,129"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="492,58,490,49,497,41,510,35,530,33,552,35,566,44,561,44,550,40,530,38,512,40,500,45,495,51,496,60"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="492,151,490,143,497,134,510,128,530,126,552,129,566,137,561,137,550,134,530,131,512,133,500,138,495,144,496,154"/>
+<area shape="poly" id="edge12_Node000006_Node000005" title=" " alt="" coords="393,222,449,204,454,203,395,227"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="291,223,289,215,296,206,309,200,329,198,351,201,365,210,360,209,349,206,329,203,311,205,299,210,295,216,295,226"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/reverse.html#" title=" " alt="" coords="455,233,605,261"/>
+<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="407,245,442,247,437,247,407,250"/>
+</map>

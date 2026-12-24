@@ -1,0 +1,6 @@
+<map id="steam::timeline::startPhase" name="steam::timeline::startPhase">
+<area shape="rect" id="Node000001" title="Starts a phase, a match or a chapter, and ends the one before." alt="" coords="260,29,461,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="402,14,389,10,360,8,334,10,319,15,316,20,322,30,317,28,310,20,316,11,333,5,360,3,390,5,407,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,43,212,46,212,41,246,43"/>
+</map>

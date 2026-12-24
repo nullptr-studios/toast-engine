@@ -1,0 +1,48 @@
+<map id="toast::NodeRegistry::reflect" name="toast::NodeRegistry::reflect">
+<area shape="rect" id="Node000001" title="Looks a type up by name, following aliases." alt="" coords="694,400,845,444"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a2d50071a606920e11cb59953e7c4ec0a" title="Reflection entry for a type name, trying it as written and then with toast:: in front." alt="" coords="493,46,624,91"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="753,384,710,281,680,220,644,161,615,124,586,94,586,89,618,120,649,158,684,217,715,279,758,385"/>
+<area shape="rect" id="Node000160" href="$classtoast_1_1INodeOwner.html#a0c177f9ba648e5d916519bc7e8c358e8" title="Allocates a node from a prefab chunk: type, name, fields and scripts." alt="" coords="238,81,388,126"/>
+<area shape="poly" id="edge5_Node000001_Node000160" title=" " alt="" coords="735,388,681,335,606,268,518,199,470,168,422,140,390,126,388,121,424,135,473,163,521,195,610,264,685,331,740,388"/>
+<area shape="rect" id="Node000161" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="484,314,634,359"/>
+<area shape="poly" id="edge6_Node000001_Node000161" title=" " alt="" coords="696,394,616,362,616,357,701,393"/>
+<area shape="rect" id="Node000167" href="$classtoast_1_1Node.html#a4a5799012ee2710788c332a887d48cff" title="Looks the type up again by name and swaps m_info if a module reload replaced it." alt="" coords="471,489,646,517"/>
+<area shape="poly" id="edge16_Node000001_Node000167" title=" " alt="" coords="693,451,598,491,595,486,698,449"/>
+<area shape="rect" id="Node000169" href="$namespacescripting_1_1__detail.html#a9790ab40fefbe0398e731f2042d84f10" title="Reflection entry for a node type marker, the bare Node marker means toast::Node; raises for asset mar..." alt="" coords="494,588,623,632"/>
+<area shape="poly" id="edge18_Node000001_Node000169" title=" " alt="" coords="734,453,587,589,584,585,730,456"/>
+<area shape="rect" id="Node000173" href="$namespacescripting_1_1__detail.html#ae6eb2a36fe92ecc78709c51beacf4339" title="Reflection entry for a type name, accepting the unqualified last part (&quot;Node3D&quot;) as a suffix match." alt="" coords="488,772,629,816"/>
+<area shape="poly" id="edge23_Node000001_Node000173" title=" " alt="" coords="751,456,649,646,575,773,571,769,644,643,747,459"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="591,32,580,27,559,25,539,27,527,31,522,37,523,46,518,45,517,36,524,27,538,22,559,20,582,22,597,30"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="204,29,423,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="476,62,425,57,422,52,480,59"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="352,15,339,10,313,8,289,10,276,15,272,20,278,28,273,29,267,20,272,11,288,5,313,3,341,5,357,13"/>
+<area shape="poly" id="edge12_Node000161_Node000160" title=" " alt="" coords="532,301,470,205,440,162,421,140,390,122,388,117,425,136,444,159,474,202,538,301"/>
+<area shape="rect" id="Node000162" href="$classtoast_1_1WorkspaceAccess.html#ac0b0489ff3bf563df5efe0be73e53711" title="Allocates a node that belongs to the workspace but sits in no tree." alt="" coords="224,150,402,195"/>
+<area shape="poly" id="edge7_Node000161_Node000162" title=" " alt="" coords="527,302,481,255,452,231,422,209,400,198,398,193,424,205,455,226,484,251,532,302"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1INodeOwner.html#a00a3d01ac6f3617d210919bd78ef9b20" title="Allocates the plain (non&#45;instance) nodes of a prefab on the thread pool and builds their scripts." alt="" coords="238,220,388,264"/>
+<area shape="poly" id="edge8_Node000161_Node000009" title=" " alt="" coords="484,309,422,286,376,267,374,262,424,281,489,307"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="5,250,156,295"/>
+<area shape="poly" id="edge11_Node000161_Node000010" title=" " alt="" coords="466,326,157,285,155,280,470,322"/>
+<area shape="rect" id="Node000163" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="229,340,398,384"/>
+<area shape="poly" id="edge13_Node000161_Node000163" title=" " alt="" coords="466,347,399,356,397,351,471,344"/>
+<area shape="rect" id="Node000165" href="$classtoast_1_1Workspace.html#aa072f61e2d63f28581f50ed97cdf26bf" title="Replaces a node with one of another type, keeping UID, name, children and, optionally,..." alt="" coords="205,408,422,436"/>
+<area shape="poly" id="edge14_Node000161_Node000165" title=" " alt="" coords="496,367,424,399,387,410,384,405,422,394,500,364"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="207,460,420,488"/>
+<area shape="poly" id="edge15_Node000161_Node000014" title=" " alt="" coords="524,372,481,413,424,450,393,462,391,457,422,445,478,408,527,368"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="221,256,158,265,155,260,225,252"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="117,236,104,231,80,229,59,231,45,235,40,242,41,249,36,250,35,240,42,231,58,226,81,224,106,226,122,234"/>
+<area shape="rect" id="Node000168" href="$classtoast_1_1World.html#ad16a66b6bb01415bcf352684f236a92d" title="Refreshes the NodeInfo of every node in the root and cached trees after a module reload." alt="" coords="227,512,400,540"/>
+<area shape="poly" id="edge17_Node000167_Node000168" title=" " alt="" coords="453,514,402,520,400,515,458,512"/>
+<area shape="poly" id="edge21_Node000169_Node000169" title=" " alt="" coords="591,572,580,568,559,566,539,568,527,573,522,579,523,588,518,586,517,577,524,568,538,563,559,561,582,563,597,572"/>
+<area shape="rect" id="Node000170" href="$classscripting_1_1NodeProxy.html#a3332fc67118f71ae1bb2f01e139f65a3" title="node:create(Node3D)" alt="" coords="235,564,392,608"/>
+<area shape="poly" id="edge19_Node000169_Node000170" title=" " alt="" coords="476,603,392,596,391,591,481,601"/>
+<area shape="rect" id="Node000171" href="$classscripting_1_1NodeProxy.html#a9fd57b5b1fde3ec11b97a03b94786ff9" title="node:getChildren(Node3D)" alt="" coords="235,633,392,678"/>
+<area shape="poly" id="edge20_Node000169_Node000171" title=" " alt="" coords="476,626,393,643,391,638,481,623"/>
+<area shape="rect" id="Node000172" href="$classscripting_1_1NodeProxy.html#aaac24d371eba8e85fe18aefce582355a" title="node:searchType(Node3D) with a type marker" alt="" coords="235,702,392,747"/>
+<area shape="poly" id="edge22_Node000169_Node000172" title=" " alt="" coords="513,640,470,669,424,692,393,705,391,700,422,687,468,664,508,642"/>
+<area shape="poly" id="edge25_Node000173_Node000173" title=" " alt="" coords="591,756,580,752,559,750,539,752,527,757,522,763,523,772,519,769,517,761,524,752,538,747,559,745,582,747,597,757"/>
+<area shape="rect" id="Node000174" href="$classscripting_1_1NodeProxy.html#a29d0254855d8d864c2ef96e9b515d741" title="node:getChildren(&quot;Node3D&quot;): direct children of a type" alt="" coords="235,772,392,816"/>
+<area shape="poly" id="edge24_Node000173_Node000174" title=" " alt="" coords="470,794,392,796,392,791,475,793"/>
+<area shape="rect" id="Node000175" href="$classscripting_1_1NodeProxy.html#a55d60fa4f2cacf7c125b98adc28455eb" title="node:searchType(&quot;Light&quot;): every descendant of that type or a subtype" alt="" coords="235,841,392,886"/>
+<area shape="poly" id="edge26_Node000173_Node000175" title=" " alt="" coords="476,817,392,844,391,839,470,818"/>
+</map>

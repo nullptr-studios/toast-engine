@@ -1,0 +1,7 @@
+<map id="toast::Workspace::gizmoEndDrag" name="toast::Workspace::gizmoEndDrag">
+<area shape="rect" id="Node000001" title="Ends a drag and closes its history step with the final value." alt="" coords="5,32,242,60"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/exchange.html#" title=" " alt="" coords="290,5,402,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,29,277,27,272,28,242,34"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="299,57,392,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="242,57,287,64,281,64,242,62"/>
+</map>

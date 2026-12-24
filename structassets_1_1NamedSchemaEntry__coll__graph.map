@@ -1,15 +1,20 @@
 <map id="assets::NamedSchemaEntry" name="assets::NamedSchemaEntry">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,401,210,429"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title=" " alt="" coords="44,5,131,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,46,89,119,89,307,95,359,106,401,101,400,90,360,84,307,84,118,86,51"/>
-<area shape="rect" id="Node000004" href="$classassets_1_1HandleBase.html" title="Base class for type&#45;erased asset handles." alt="" coords="129,106,278,134"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="110,41,155,80,187,105,182,106,151,84,111,46"/>
-<area shape="rect" id="Node000003" href="$classassets_1_1Handle.html" title=" " alt="" coords="123,284,297,328"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,339,122,403,118,399,176,340"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="199,146,195,183,198,237,207,284,202,283,192,238,190,183,197,151"/>
-<area shape="rect" id="Node000006" href="$classassets_1_1Handle.html" title="Type&#45;safe smart pointer for assets." alt="" coords="204,183,360,211"/>
-<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="228,142,271,182,266,183,228,147"/>
-<area shape="rect" id="Node000005" href="$classassets_1_1Asset.html" title="Base class for all engine assets." alt="" coords="155,5,262,33"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="208,46,207,106,202,105,206,51"/>
-<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="267,222,227,285,223,281,263,225"/>
+<area shape="rect" id="Node000001" title="A loaded schema with the name Lua and the stubs know it by." alt="" coords="84,519,289,547"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="202,123,288,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="302,152,333,165,359,183,379,206,386,236,386,425,384,444,376,462,351,489,315,508,275,521,274,516,313,503,347,485,372,459,379,443,381,425,381,236,374,209,356,187,330,169,303,157"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1HandleBase.html" title="Untyped, reference&#45;counting pointer to a loaded asset, plus its UID and virtual path." alt="" coords="118,224,268,251"/>
+<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="233,162,202,224,198,222,230,166"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="194,14,296,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,55,248,123,243,122,244,60"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="31,123,118,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="69,163,64,236,64,425,66,441,72,456,93,481,122,501,153,518,147,519,119,506,90,485,68,459,61,443,59,425,59,236,68,168"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="101,158,180,222,175,224,101,163"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="75,63,77,123,72,123,74,68"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Handle.html" title=" " alt="" coords="99,401,274,446"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="189,460,189,520,184,518,184,463"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="181,263,172,301,170,328,172,354,182,401,177,400,166,355,164,328,167,300,179,268"/>
+<area shape="rect" id="Node000014" href="$classassets_1_1Handle.html" title="Typed handle to an asset of class T." alt="" coords="181,301,336,328"/>
+<area shape="poly" id="edge10_Node000014_Node000007" title=" " alt="" coords="215,261,250,300,245,301,214,266"/>
+<area shape="poly" id="edge9_Node000006_Node000014" title=" " alt="" coords="237,338,227,354,199,402,195,399,223,351,233,342"/>
 </map>

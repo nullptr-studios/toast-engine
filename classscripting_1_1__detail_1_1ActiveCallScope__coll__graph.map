@@ -1,0 +1,7 @@
+<map id="scripting::_detail::ActiveCallScope" name="scripting::_detail::ActiveCallScope">
+<area shape="rect" id="Node000001" title="Counts a call into a runtime for its lifetime, so retire() knows not to delete it mid&#45;call." alt="" coords="9,207,143,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,147,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,148,79,207,73,205,74,151"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="10,5,142,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,46,79,106,73,105,75,51"/>
+</map>

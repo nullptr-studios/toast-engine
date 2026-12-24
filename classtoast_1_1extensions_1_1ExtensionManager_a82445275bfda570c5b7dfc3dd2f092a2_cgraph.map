@@ -1,0 +1,10 @@
+<map id="toast::extensions::ExtensionManager::writeReflection" name="toast::extensions::ExtensionManager::writeReflection">
+<area shape="rect" id="Node000001" title="Copies the extension&#39;s reflect.json into the cache and replaces its node types in type_index...." alt="" coords="5,57,254,102"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="79,56,78,47,86,38,104,32,130,30,158,33,176,41,171,42,157,38,129,35,105,37,89,42,83,48,85,57"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/copy_file.html#" title=" " alt="" coords="302,5,485,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,54,317,36,312,38,231,59"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="310,57,476,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="254,77,297,79,292,80,254,82"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/exists.html#" title=" " alt="" coords="311,125,476,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="231,99,317,121,312,122,230,105"/>
+</map>

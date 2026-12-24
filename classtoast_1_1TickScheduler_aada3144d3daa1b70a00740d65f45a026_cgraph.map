@@ -1,0 +1,27 @@
+<map id="toast::TickScheduler::runLifecycle" name="toast::TickScheduler::runLifecycle">
+<area shape="rect" id="Node000001" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="5,244,159,289"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDispatch.html#ac9d818c9acc76d9a0a9b047873f18b20" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="207,184,386,229"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,243,202,232,197,235,160,247"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="458,29,600,74"/>
+<area shape="poly" id="edge10_Node000001_Node000003" title=" " alt="" coords="96,242,140,185,171,155,205,129,264,101,326,80,387,66,445,58,440,61,388,71,327,85,266,106,208,134,174,159,144,189,100,245"/>
+<area shape="rect" id="Node000135" href="$classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" title=" " alt="" coords="458,99,600,143"/>
+<area shape="poly" id="edge13_Node000001_Node000135" title=" " alt="" coords="104,242,148,204,176,185,206,169,265,148,327,134,444,122,440,124,328,139,267,154,208,174,179,189,152,208,108,245"/>
+<area shape="rect" id="Node000188" href="$namespacescripting.html#abe6a80b36873b6e5457a828c803c94aa" title="Returns the process&#45;wide scripting settings." alt="" coords="434,295,623,323"/>
+<area shape="poly" id="edge14_Node000001_Node000188" title=" " alt="" coords="159,271,420,296,417,301,159,276"/>
+<area shape="rect" id="Node000190" href="$classtoast_1_1ThreadPool.html#ae516937b2d95ad5ce9713f62b1b0c2cd" title="Returns the number of workers." alt="" coords="457,347,600,391"/>
+<area shape="poly" id="edge15_Node000001_Node000190" title=" " alt="" coords="159,284,207,296,444,349,440,353,206,301,159,289"/>
+<area shape="rect" id="Node000134" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="234,354,359,382"/>
+<area shape="poly" id="edge11_Node000001_Node000134" title=" " alt="" coords="121,287,208,333,239,348,234,348,206,338,120,292"/>
+<area shape="rect" id="Node000191" href="$classtoast_1_1ThreadPool.html#aae3141110c30bd3f89e280ad238346f2" title="Returns true when called from one of the pool&#39;s workers." alt="" coords="225,405,368,450"/>
+<area shape="poly" id="edge12_Node000001_Node000191" title=" " alt="" coords="101,286,147,339,176,366,208,391,217,398,212,397,205,395,173,370,143,342,100,291"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="317,182,367,133,399,107,433,84,446,80,441,83,435,89,402,111,370,137,320,186"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="443,167,614,195"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="386,194,430,191,425,193,387,199"/>
+<area shape="poly" id="edge5_Node000002_Node000135" title=" " alt="" coords="358,181,454,148,449,151,360,186"/>
+<area shape="poly" id="edge6_Node000002_Node000188" title=" " alt="" coords="349,226,484,288,478,289,348,232"/>
+<area shape="rect" id="Node000189" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="442,219,615,247"/>
+<area shape="poly" id="edge8_Node000002_Node000189" title=" " alt="" coords="386,214,429,221,424,222,387,219"/>
+<area shape="poly" id="edge9_Node000002_Node000190" title=" " alt="" coords="320,226,381,286,436,332,446,340,440,339,432,337,377,290,319,231"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="484,28,483,19,491,10,506,5,529,3,554,5,570,14,565,15,552,10,529,8,507,10,494,15,488,21,489,30"/>
+<area shape="poly" id="edge7_Node000188_Node000188" title=" " alt="" coords="489,294,482,286,488,277,503,271,529,269,556,271,572,280,567,280,555,276,529,274,504,276,491,281,488,286,494,295"/>
+</map>

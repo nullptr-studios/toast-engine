@@ -1,0 +1,9 @@
+<map id="logging::Logger::~Logger" name="logging::Logger::~Logger">
+<area shape="rect" id="Node000001" title="Stops the logger: flushes what&#39;s left, sends the goodbye frame and closes the socket." alt="" coords="5,32,190,60"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#a0db6943ec22cebfe51c9283d6508a07a" title="Claims the drain slot, flushes synchronously, sends the goodbye frame and closes the socket." alt="" coords="238,32,395,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,43,224,45,219,46,190,48"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#a3bc0ffdd161317cea498758c73a1d114" title="Sends batches until target records are out or deadline passes, caller holds send_mutex." alt="" coords="443,5,634,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,34,430,32,425,33,395,39"/>
+<area shape="rect" id="Node000020" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/yield.html#" title=" " alt="" coords="458,57,620,85"/>
+<area shape="poly" id="edge3_Node000002_Node000020" title=" " alt="" coords="395,52,445,60,439,60,395,57"/>
+</map>

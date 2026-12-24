@@ -1,0 +1,11 @@
+<map id="assets::AssetManager::createAsset" name="assets::AssetManager::createAsset">
+<area shape="rect" id="Node000001" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="435,40,599,85"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a50291c7e9e5ae099fcdca733b267659c" title="Reloads everything in the pending set, then sends the matching events." alt="" coords="218,5,387,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="417,47,387,44,387,39,422,46"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#afc51a03457051a48061100ea254bb4aa" title="Returns the cached asset or loads it." alt="" coords="220,75,384,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="417,79,385,86,384,81,422,78"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1AssetManager.html#a6998c32f3ba1a397ffab6956b5c51728" title="Resolves uri through the manifest and loads it." alt="" coords="5,40,170,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="202,82,170,78,170,73,207,81"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1AssetManager.html#a4d007c760dc434758decfa7a89c98182" title="Loads every asset whose virtual path contains query." alt="" coords="5,109,170,154"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="202,113,171,121,170,116,207,112"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="event::ProtoTraits&lt; AddSignalConnection &gt;::fromProto" name="event::ProtoTraits&lt; AddSignalConnection &gt;::fromProto">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,39,180,101"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#a7830099ae22a06285f7ee599fb259fc6" title="Reads a binding from the proto oneof; an unset oneof reads as signal argument 0." alt="" coords="228,29,408,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,57,215,55,210,56,180,62"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="236,81,400,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="180,77,223,84,218,84,180,82"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="279,28,273,20,278,11,293,5,318,3,344,5,360,14,355,14,343,10,318,8,294,10,281,15,278,20,284,30"/>
+</map>

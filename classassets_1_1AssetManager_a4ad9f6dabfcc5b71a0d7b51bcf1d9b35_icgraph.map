@@ -1,0 +1,5 @@
+<map id="assets::AssetManager::clearDatabases" name="assets::AssetManager::clearDatabases">
+<area shape="rect" id="Node000001" title="Unregisters every scheme added by registerDatabase(), used when project settings reload." alt="" coords="254,5,418,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a172f7a2ac76708196ccfcc4de99d6e60" title="Re&#45;reads the project file and re&#45;registers its asset databases." alt="" coords="5,5,206,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,28,206,30,206,25,241,27"/>
+</map>

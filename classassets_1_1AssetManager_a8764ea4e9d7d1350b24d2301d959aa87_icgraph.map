@@ -1,0 +1,43 @@
+<map id="assets::AssetManager::isInitialized" name="assets::AssetManager::isInitialized">
+<area shape="rect" id="Node000001" title="Tells you whether get() is safe to call." alt="" coords="805,467,970,512"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab1d7dfeb206291118109194c894022e4" title="Loads an entry&#39;s library, checks its ABI, registers its types, mounts its assets and calls init()." alt="" coords="546,259,749,304"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="866,453,822,385,791,349,756,318,737,307,737,302,759,314,795,345,826,382,871,454"/>
+<area shape="rect" id="Node000011" href="$node__command_8cpp.html#a0ecc957419bb5e66b892c866f21c6370" title="Looks an asset up by URI and checks its type." alt="" coords="566,328,730,373"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="850,456,807,422,756,388,730,376,730,370,759,383,811,417,855,457"/>
+<area shape="rect" id="Node000012" href="$node__command_8cpp.html#a66a03961f1f3314ad64ae042d42c5e99" title="Completes an asset URI one level at a time." alt="" coords="543,397,752,424"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="817,461,757,440,714,428,714,422,758,435,823,460"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="538,166,757,210"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="876,451,861,401,837,340,802,278,780,250,756,225,740,213,740,208,759,221,784,246,806,275,841,338,866,400,881,453"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="580,449,715,476"/>
+<area shape="poly" id="edge20_Node000001_Node000016" title=" " alt="" coords="788,479,716,473,716,468,793,478"/>
+<area shape="rect" id="Node000017" href="$asset__manager_8cpp.html#acf784577cfe163f6a6ad03416081cdde" title="Tells you whether the AssetManager exists, i.e." alt="" coords="586,501,709,528"/>
+<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="788,500,710,511,709,506,793,499"/>
+<area shape="rect" id="Node000018" href="$data__schema__codegen_8cpp.html#a6767e0c35b9f1671bec06b5f849d7a9a" title="Loads every schema asset in the manifest and names it." alt="" coords="541,553,754,580"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="821,517,758,543,714,555,713,550,757,537,816,519"/>
+<area shape="rect" id="Node000019" href="$asset__manager_8cpp.html#a23f9e232d6837421b497e975d65a9b0b" title="Puts prefab into the cache as the loaded copy of uid." alt="" coords="567,605,728,632"/>
+<area shape="poly" id="edge23_Node000001_Node000019" title=" " alt="" coords="855,521,811,561,759,594,726,607,725,602,756,590,808,557,851,524"/>
+<area shape="rect" id="Node000020" href="$asset__manager_8cpp.html#aedc6a82fe444b592082d1ab830630fd0" title="Writes raw bytes to a virtual path, creating folders as needed." alt="" coords="578,657,717,684"/>
+<area shape="poly" id="edge24_Node000001_Node000020" title=" " alt="" coords="868,524,823,589,793,620,759,646,718,663,717,658,756,642,789,616,819,585,863,527"/>
+<area shape="rect" id="Node000021" href="$asset__manager_8cpp.html#a827301b638a5f2e8b3cf43634913ff5c" title="Reads a file by virtual path without logging a miss." alt="" coords="569,709,726,736"/>
+<area shape="poly" id="edge25_Node000001_Node000021" title=" " alt="" coords="875,524,858,567,833,614,800,660,759,698,728,714,726,709,756,694,796,656,829,611,854,565,871,528"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="685,244,672,240,648,238,625,240,611,244,606,250,607,259,602,258,601,249,608,240,624,234,648,232,674,235,691,243"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6cc98f784bc24adbf8dae285d9393465" title="Loads and initializes every inactive, enabled extension, in order, then sends ExtensionsChanged." alt="" coords="262,352,482,397"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="557,310,539,319,437,354,435,349,537,313,561,308"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="264,259,480,304"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="528,282,481,284,479,279,533,280"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="261,166,483,210"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="571,254,489,225,454,214,453,208,491,220,576,252"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="414,338,399,333,372,331,347,333,331,338,325,344,327,352,321,351,320,342,328,333,346,328,372,326,401,328,419,337"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,171,206,216"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="302,346,252,318,183,266,131,219,130,213,187,262,255,314,308,344"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="148,157,133,152,105,150,80,152,65,156,59,162,60,170,55,171,53,161,62,152,79,146,106,144,134,147,153,155"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="414,245,399,240,372,238,347,240,331,244,325,250,327,259,321,258,320,249,328,240,346,234,372,232,401,235,419,243"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="414,151,399,147,372,144,347,146,331,151,325,157,327,166,321,165,320,155,328,147,346,141,372,139,401,141,419,150"/>
+<area shape="poly" id="edge18_Node000013_Node000005" title=" " alt="" coords="621,153,597,124,566,92,530,61,489,38,425,16,371,8,318,15,255,38,211,66,173,102,143,140,122,172,117,170,139,137,169,98,207,61,253,34,317,10,371,3,426,11,491,34,533,57,570,88,601,121,626,153"/>
+<area shape="poly" id="edge17_Node000013_Node000006" title=" " alt="" coords="557,217,539,225,437,261,435,256,537,220,561,214"/>
+<area shape="poly" id="edge19_Node000013_Node000010" title=" " alt="" coords="520,189,484,190,482,186,525,187"/>
+<area shape="poly" id="edge14_Node000013_Node000013" title=" " alt="" coords="685,151,672,147,648,144,625,146,611,151,606,157,607,166,602,164,601,156,608,147,624,141,648,139,674,142,691,150"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a25dab13dbc10cb13877080349ede6284" title="Deactivates every extension in reverse order: unload(), destroy(), module cleanup,..." alt="" coords="254,72,490,117"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="571,160,489,132,454,120,453,115,491,127,576,159"/>
+<area shape="poly" id="edge16_Node000014_Node000014" title=" " alt="" coords="414,58,399,53,372,51,347,53,331,58,325,64,327,72,321,71,320,62,328,53,346,48,372,46,401,48,419,56"/>
+</map>

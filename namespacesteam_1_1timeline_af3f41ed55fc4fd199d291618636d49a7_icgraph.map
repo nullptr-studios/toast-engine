@@ -1,0 +1,6 @@
+<map id="steam::timeline::remove" name="steam::timeline::remove">
+<area shape="rect" id="Node000001" title="Removes an event." alt="" coords="260,29,442,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="391,14,378,10,351,8,326,10,312,15,308,20,314,30,309,28,303,20,308,11,324,5,351,3,379,5,396,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,43,212,46,212,41,247,43"/>
+</map>

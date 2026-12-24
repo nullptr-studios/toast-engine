@@ -1,0 +1,11 @@
+<map id="toast::ProfilerSections" name="toast::ProfilerSections">
+<area shape="rect" id="Node000001" title="Keeps two nested Tracy sections open (mode, then world) and swaps them when either changes." alt="" coords="48,222,212,250"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,63,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="38,140,47,170,62,197,76,210,94,221,89,222,73,214,58,200,42,172,36,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="87,99,173,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,141,133,222,127,221,128,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="61,5,199,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="131,63,133,100,127,98,129,68"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="198,99,300,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="240,139,224,172,201,200,165,224,163,219,198,196,220,169,236,142"/>
+</map>

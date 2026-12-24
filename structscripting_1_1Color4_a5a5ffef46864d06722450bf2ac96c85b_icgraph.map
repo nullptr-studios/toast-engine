@@ -1,0 +1,15 @@
+<map id="scripting::Color4::Color4" name="scripting::Color4::Color4">
+<area shape="rect" id="Node000001" title="Transparent black." alt="" coords="501,72,636,117"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#aa9174e62d9333011168bc7805072ec87" title="Converts a reflected field value to Lua, using the field&#39;s metadata (color attribute,..." alt="" coords="284,29,413,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="483,79,413,67,414,62,489,78"/>
+<area shape="rect" id="Node000160" href="$namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" title="Converts a data asset value into a Lua value." alt="" coords="244,122,453,150"/>
+<area shape="poly" id="edge5_Node000001_Node000160" title=" " alt="" coords="489,109,426,124,425,119,483,110"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="383,14,371,10,348,8,328,10,315,15,310,21,311,30,306,28,305,19,312,10,327,5,348,3,372,5,388,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="5,38,196,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="266,53,197,54,196,49,271,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="142,23,128,19,100,16,75,18,60,23,57,29,63,37,58,38,51,29,57,19,74,13,101,11,130,14,147,22"/>
+<area shape="poly" id="edge8_Node000160_Node000160" title=" " alt="" coords="384,106,373,103,348,100,325,102,313,107,310,113,315,122,310,120,304,113,309,103,324,97,348,95,374,98,390,107"/>
+<area shape="rect" id="Node000161" href="$namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" title="Top&#45;level field name of a loaded data asset." alt="" coords="36,113,165,158"/>
+<area shape="poly" id="edge6_Node000160_Node000161" title=" " alt="" coords="226,136,166,138,166,133,231,135"/>
+<area shape="poly" id="edge7_Node000161_Node000161" title=" " alt="" coords="139,98,126,94,100,92,77,94,63,99,57,105,59,113,53,112,52,103,60,94,76,89,101,87,127,89,145,98"/>
+</map>

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['copy_0',['Copy',['../classrenderer_1_1AsyncComputeTask.html#a3afb16747aa671312a84d0f47c4cdd5e',1,'renderer::AsyncComputeTask']]]
+  ['datatype_0',['DataType',['../data__value_8hpp.html#a8ce08057e46be2d86ee53444c2bbbefe',1,'assets']]],
+  ['dragkind_1',['DragKind',['../namespacetoast_1_1gizmo.html#af2cc0ee3cee4229b55514762767f740b',1,'toast::gizmo']]]
 ];

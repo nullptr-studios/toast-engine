@@ -1,0 +1,8 @@
+<map id="steam::cloud::quota" name="steam::cloud::quota">
+<area shape="rect" id="Node000001" title=" " alt="" coords="260,32,410,60"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="372,16,360,13,335,11,311,13,298,17,295,23,301,32,296,31,290,23,295,13,310,7,335,5,361,8,377,17"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,5,212,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,35,212,34,212,29,247,35"/>
+<area shape="rect" id="Node000003" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a69eed000dd5610a750ea49ffdd567edb" title=" " alt="" coords="18,57,199,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="241,56,200,64,199,58,247,56"/>
+</map>

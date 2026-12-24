@@ -1,8 +1,11 @@
 <map id="toast::World::loadNode" name="toast::World::loadNode">
-<area shape="rect" id="Node000001" title="Begins asynchronous loading of a prefab into the cache." alt="" coords="237,44,406,72"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#ac27d4d5140a79069209fe3fb86fe0fac" title="Begins asynchronous loading of a prefab into the cache." alt="" coords="12,5,182,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,41,181,36,181,31,225,40"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57" title="Creates the World, then loads and activates the init_scene from project settings." alt="" coords="5,81,189,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,74,185,83,184,78,219,75"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="134,66,122,62,97,60,74,62,61,67,58,72,64,81,58,81,52,72,57,63,72,57,97,55,123,57,139,66"/>
+<area shape="rect" id="Node000001" title="Loads a prefab as a new tree, asynchronously." alt="" coords="237,84,406,112"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="29,5,165,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="270,79,188,48,150,36,150,31,190,43,275,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#ac27d4d5140a79069209fe3fb86fe0fac" title="Loads a prefab by URI, logs a warning and does nothing when the URI doesn&#39;t resolve." alt="" coords="12,57,182,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,87,183,84,182,79,224,85"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57" title="Loads the project&#39;s start scene, the gameplay.init_scene setting." alt="" coords="5,109,189,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,110,190,115,189,110,224,108"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1World.html#a2dc00aff3cd712501e57c940a3b4f0fa" title="Becomes the global instance and subscribes to the world events." alt="" coords="25,161,169,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="274,117,190,151,150,163,149,158,188,146,268,118"/>
 </map>

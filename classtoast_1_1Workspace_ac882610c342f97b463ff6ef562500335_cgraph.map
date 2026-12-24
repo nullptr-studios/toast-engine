@@ -1,0 +1,13 @@
+<map id="toast::Workspace::ridOf" name="toast::Workspace::ridOf">
+<area shape="rect" id="Node000001" title="Looks up a node&#39;s render id." alt="" coords="5,57,179,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="259,5,393,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,54,248,36,243,38,158,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery())." alt="" coords="227,57,425,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,69,214,71,208,72,179,74"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Box.html#a3487793d8c563021195d00ae1a13a1f1" title="Returns the runtime id, the control block address." alt="" coords="270,109,382,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="158,83,257,106,252,108,157,88"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1INodeOwner.html#ab7b00c69bf5605b272ead4e4814b4b80" title="Resolves a name path the way Node::find() does." alt="" coords="473,14,623,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="418,54,460,50,455,51,419,59"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1INodeOwner.html#ac940cecd673b7773893ac15853dd8823" title="Splits a node query into its root keyword and name segments." alt="" coords="473,84,623,128"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="419,83,460,92,455,92,418,88"/>
+</map>

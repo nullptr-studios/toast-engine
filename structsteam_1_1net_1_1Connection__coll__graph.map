@@ -1,0 +1,9 @@
+<map id="steam::net::Connection" name="steam::net::Connection">
+<area shape="rect" id="Node000001" title="State of the connection to a peer." alt="" coords="49,106,222,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,55,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="37,45,46,65,57,80,73,93,94,105,88,106,70,98,53,84,41,67,36,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="88,5,182,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="137,47,138,106,133,104,133,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="206,5,256,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,44,179,84,152,108,150,103,175,80,208,46"/>
+</map>

@@ -1,0 +1,20 @@
+<map id="toast::Node::inheritedEnabled" name="toast::Node::inheritedEnabled">
+<area shape="rect" id="Node000001" title="Updates the flag inherited from the parent and fires enable callbacks if the effective state changed." alt="" coords="5,162,220,190"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#adc2d3fe54c251acad1658f3cadd18683" title="Runs one lifecycle or tick function: the C++ chain, then the scripts." alt="" coords="299,110,453,138"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,159,290,140,285,142,187,164"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Node.html#ac36bc21f37d1f46f50f0f24d725a51c5" title="Copies the children under the tree read lock." alt="" coords="268,187,484,215"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="220,183,255,189,250,189,220,189"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#aaeadb828aba412e3ff50a487cd039e35" title="Runs the C++ functions for one stage, base type first, and fires the matching signal." alt="" coords="532,59,730,87"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="449,107,546,90,540,91,450,112"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="784,9,914,36"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="391,107,449,62,488,39,531,21,592,8,655,3,715,4,771,10,766,11,715,9,655,9,593,14,533,26,491,43,452,67,394,112"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="778,85,920,112"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="453,117,766,102,761,104,454,122"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Node.html#ac40cfe2a7942860cb60882f18032cfeb" title="Runs the script side of one stage, tick phases are skipped while disabled." alt="" coords="532,161,730,188"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="449,136,546,157,540,157,449,141"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="594,58,588,50,593,41,607,35,631,33,657,35,672,44,667,44,655,40,631,38,609,40,596,45,593,50,599,60"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="693,56,774,40,769,41,694,61"/>
+<area shape="poly" id="edge5_Node000003_Node000008" title=" " alt="" coords="730,82,766,88,760,89,730,87"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="562,213,700,240"/>
+<area shape="poly" id="edge10_Node000011_Node000005" title=" " alt="" coords="484,209,549,218,544,218,484,214"/>
+</map>

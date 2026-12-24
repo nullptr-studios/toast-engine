@@ -1,0 +1,34 @@
+<map id="toast::extensions::parseDependency" name="toast::extensions::parseDependency">
+<area shape="rect" id="Node000001" title="Parses one dependencies string." alt="" coords="884,155,1025,199"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="983,139,973,136,954,133,937,135,926,140,921,146,922,156,918,153,916,145,922,136,935,130,954,128,975,130,989,139"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions.html#a8b3c91f500a2242e235d762d267161ef" title="Builds an ExtensionManifest from a parsed TOML table and validates it." alt="" coords="689,196,836,241"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="871,195,837,205,835,200,865,196"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa57c3d573c30d12e2e6ee01c0a871637" title="Predicts which extensions the next startup will build, without cloning, building or loading." alt="" coords="264,136,442,181"/>
+<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="865,163,835,162,730,157,624,155,443,157,442,152,624,150,730,151,836,157,871,163"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="254,205,452,250"/>
+<area shape="poly" id="edge23_Node000001_Node000006" title=" " alt="" coords="915,208,862,247,797,287,721,323,642,349,602,358,570,362,538,360,499,349,460,330,424,304,372,253,374,248,428,300,463,325,501,344,539,355,570,357,601,353,641,344,719,318,794,282,859,242,910,210"/>
+<area shape="rect" id="Node000015" href="$namespacetoast_1_1extensions.html#af8adfaa031296a95cfcb065aeba1740e" title="Reads the project file&#39;s dependencies, plus the implicit lib/ game extension." alt="" coords="500,52,641,97"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="901,147,870,132,835,118,785,104,735,94,642,82,642,76,735,89,787,99,837,113,872,127,907,147"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="792,180,782,177,762,175,745,177,734,181,729,187,730,197,726,194,724,186,731,177,743,171,763,169,783,172,797,181"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions.html#a04a6218349c13352517beba8a2d0f178" title="Finds and parses the manifest of a folder, logging what&#39;s wrong if it can&#39;t." alt="" coords="500,196,641,241"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="671,219,642,221,642,216,677,218"/>
+<area shape="rect" id="Node000014" href="$namespacetoast_1_1extensions.html#a74794426d373b89bac9520c049084375" title="Parses manifest text that isn&#39;t on disk, such as one read from configs.pak in a shipped game." alt="" coords="500,289,641,334"/>
+<area shape="poly" id="edge12_Node000002_Node000014" title=" " alt="" coords="704,247,619,291,618,286,699,249"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="600,180,590,177,571,175,553,177,542,181,538,187,538,197,534,194,532,186,539,177,552,171,571,169,591,172,605,181"/>
+<area shape="poly" id="edge4_Node000003_Node000009" title=" " alt="" coords="482,195,436,184,436,179,488,195"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="482,222,453,226,452,221,487,222"/>
+<area shape="poly" id="edge5_Node000009_Node000009" title=" " alt="" coords="387,121,375,117,353,115,333,117,320,121,315,127,316,136,311,134,310,126,317,117,331,111,353,109,377,112,392,121"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,29,193,74"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="256,197,252,195,235,175,226,156,218,137,204,116,178,95,153,77,152,72,182,90,208,113,223,134,231,154,239,172,255,191,262,197"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,151,206,195"/>
+<area shape="poly" id="edge10_Node000006_Node000008" title=" " alt="" coords="236,203,207,198,206,193,241,202"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="145,15,131,10,105,8,82,10,68,15,62,21,64,29,58,29,57,19,65,10,81,5,106,3,132,5,149,13"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="145,136,131,132,105,129,82,131,68,136,62,142,64,150,58,150,57,141,65,132,81,126,106,124,132,127,150,135"/>
+<area shape="poly" id="edge14_Node000014_Node000006" title=" " alt="" coords="494,283,412,253,413,248,499,283"/>
+<area shape="poly" id="edge13_Node000014_Node000014" title=" " alt="" coords="600,273,590,270,571,268,553,270,542,275,538,281,538,290,534,287,532,279,539,270,552,265,571,263,591,265,605,274"/>
+<area shape="poly" id="edge19_Node000015_Node000009" title=" " alt="" coords="494,104,414,138,412,133,499,102"/>
+<area shape="poly" id="edge22_Node000015_Node000006" title=" " alt="" coords="545,107,504,154,453,195,431,207,429,202,451,191,501,150,540,110"/>
+<area shape="poly" id="edge18_Node000015_Node000007" title=" " alt="" coords="482,60,452,58,316,52,194,52,192,47,316,47,452,53,487,59"/>
+<area shape="poly" id="edge21_Node000015_Node000008" title=" " alt="" coords="482,74,374,81,313,89,254,102,195,125,144,152,141,148,193,120,253,97,312,84,373,76,487,71"/>
+<area shape="poly" id="edge20_Node000015_Node000015" title=" " alt="" coords="600,36,590,33,571,31,553,33,542,37,538,43,539,53,534,50,532,42,539,33,552,27,571,25,591,28,605,36"/>
+</map>

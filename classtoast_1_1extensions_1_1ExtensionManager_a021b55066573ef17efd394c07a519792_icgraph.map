@@ -1,0 +1,10 @@
+<map id="toast::extensions::ExtensionManager::loadProject" name="toast::extensions::ExtensionManager::loadProject">
+<area shape="rect" id="Node000001" title="Calls load() on every active extension that hasn&#39;t had it yet, called once the project&#39;s world exists..." alt="" coords="254,76,477,121"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="406,61,392,57,365,55,341,57,326,61,320,67,321,77,316,74,315,66,323,57,340,51,365,49,393,52,412,61"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,29,193,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,76,193,70,193,65,241,75"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,123,206,167"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="235,122,207,130,206,124,241,121"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="147,15,132,10,105,8,81,10,66,15,60,21,61,29,56,29,55,19,63,10,80,5,106,3,134,5,152,13"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="146,108,132,104,105,101,81,103,66,108,60,114,61,123,56,121,55,112,63,104,80,98,106,96,134,98,152,107"/>
+</map>

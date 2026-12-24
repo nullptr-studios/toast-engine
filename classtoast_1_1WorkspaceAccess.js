@@ -1,0 +1,25 @@
+var classtoast_1_1WorkspaceAccess =
+[
+    [ "WorkspaceAccess", "classtoast_1_1WorkspaceAccess.html#a7208722ea1b68726550b3cc7d0993cb0", null ],
+    [ "handle", "classtoast_1_1WorkspaceAccess.html#a2e2dd6359d1fad17d900c0729c8fe49c", null ],
+    [ "owner", "classtoast_1_1WorkspaceAccess.html#a5bb0c79e56fa653bcb7a680c8d170809", null ],
+    [ "root", "classtoast_1_1WorkspaceAccess.html#ad16fdd5d166172f903936478a67a0076", null ],
+    [ "focused", "classtoast_1_1WorkspaceAccess.html#ae4ae57036c4e8c68b0d74f8250edaa87", null ],
+    [ "select", "classtoast_1_1WorkspaceAccess.html#ae5166bccc6572c5bf119a4d7874efe42", null ],
+    [ "find", "classtoast_1_1WorkspaceAccess.html#a30b392d95de4b55561176739ad3d55ee", null ],
+    [ "mouse", "classtoast_1_1WorkspaceAccess.html#ac0b1dd14b4b5c1ca7fc1f0015214fc6d", null ],
+    [ "mouseRay", "classtoast_1_1WorkspaceAccess.html#a4379e20382bcdeda6e3a00d69d1b8d6a", null ],
+    [ "translateSnap", "classtoast_1_1WorkspaceAccess.html#aa01bac9cd05acf193f8430f5a347db23", null ],
+    [ "record", "classtoast_1_1WorkspaceAccess.html#a7d1fa9bfaccc36f7ecaec5043d990d71", null ],
+    [ "createNode", "classtoast_1_1WorkspaceAccess.html#a1bc7f8c5978dcfc494669d506808ec07", null ],
+    [ "allocateNode", "classtoast_1_1WorkspaceAccess.html#ac0b0489ff3bf563df5efe0be73e53711", null ],
+    [ "duplicateNode", "classtoast_1_1WorkspaceAccess.html#aca6eda7d4a817556a6f588206f8d1ce1", null ],
+    [ "retypeNode", "classtoast_1_1WorkspaceAccess.html#a861d62fb1a965e546ec2b2abf103903e", null ],
+    [ "promoteNode", "classtoast_1_1WorkspaceAccess.html#a520f46da77962ea5eb42e7c53df3e052", null ],
+    [ "reparent", "classtoast_1_1WorkspaceAccess.html#a852a8013ef5674ea01f204836b648a3d", null ],
+    [ "detach", "classtoast_1_1WorkspaceAccess.html#a0bb68bf5e8b6eae778a50249b952fc5e", null ],
+    [ "destroyTree", "classtoast_1_1WorkspaceAccess.html#aef89f5a6d65b75b782cb3f84ab818be2", null ],
+    [ "uniqueChildName", "classtoast_1_1WorkspaceAccess.html#aa19affc5d8d0336031ea739f4266cafc", null ],
+    [ "refreshHierarchy", "classtoast_1_1WorkspaceAccess.html#ae295948ef857af2149fee048b13b2575", null ],
+    [ "m_workspace", "classtoast_1_1WorkspaceAccess.html#ab758186d12994a8c4a595f4e9e83de2e", null ]
+];

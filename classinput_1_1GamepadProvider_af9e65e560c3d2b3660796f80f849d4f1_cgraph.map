@@ -1,0 +1,43 @@
+<map id="input::GamepadProvider::poll" name="input::GamepadProvider::poll">
+<area shape="rect" id="Node000001" title="Reads the hardware, once a frame before the actions." alt="" coords="5,307,185,351"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1GamepadProvider.html#ab5da9a9594cdafd1354932ee90a3f0c6" title="Returns the pad being read." alt="" coords="250,5,430,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,305,114,255,140,189,178,120,203,88,231,60,239,56,236,61,234,64,207,92,183,123,145,191,119,257,104,307"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputFrame.html#ab67adb2098a42c13d46b488cd0c2f6fa" title="Says the player is using this device, which makes it the last input device." alt="" coords="268,75,412,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,306,122,267,150,220,187,172,231,130,255,117,252,121,234,134,191,175,155,223,127,270,108,307"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputFrame.html#a549cb54614861e7d14491576a2f90979" title="Writes one number, for axis1d and scroll codes." alt="" coords="254,212,426,240"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="128,304,177,276,232,249,254,243,250,247,234,254,179,280,132,308"/>
+<area shape="rect" id="Node000043" href="$classinput_1_1InputFrame.html#a9b33c6043c4af0918dbc4f3c66ed8236" title="Writes a vector, for axis2d and cursor codes." alt="" coords="268,264,412,309"/>
+<area shape="poly" id="edge7_Node000001_Node000043" title=" " alt="" coords="184,311,254,300,250,303,187,316"/>
+<area shape="rect" id="Node000044" href="$namespaceinput_1_1__detail.html#a54985450d35fcbbd2257d3156a3503e5" title="Reads an axis." alt="" coords="251,356,428,384"/>
+<area shape="poly" id="edge10_Node000001_Node000044" title=" " alt="" coords="184,342,241,352,237,355,186,347"/>
+<area shape="rect" id="Node000045" href="$classinput_1_1InputFrame.html#a551f20cb85a18fb4ace0cc8036978bb3" title="Writes a button." alt="" coords="268,144,412,189"/>
+<area shape="poly" id="edge12_Node000001_Node000045" title=" " alt="" coords="113,305,163,252,196,223,231,199,255,189,251,192,234,203,199,228,167,256,117,308"/>
+<area shape="rect" id="Node000046" href="$classinput_1_1InputFrame.html#a6df5fd9d41783b04e481b4acbf021fc5" title="Says whether there&#39;s a device to read, every frame starts as connected." alt="" coords="268,408,412,453"/>
+<area shape="poly" id="edge14_Node000001_Node000046" title=" " alt="" coords="139,349,234,393,256,403,251,404,232,398,140,355"/>
+<area shape="rect" id="Node000047" href="$namespaceinput_1_1__detail.html#acd768fc26cdf89d304d46e4555ebcf3c" title="Returns the name input::lastDeviceName() gives a pad." alt="" coords="233,500,447,528"/>
+<area shape="poly" id="edge15_Node000001_Node000047" title=" " alt="" coords="115,349,167,405,199,435,234,463,288,493,283,495,231,467,196,439,163,409,115,354"/>
+<area shape="rect" id="Node000048" href="$classinput_1_1GamepadProvider.html#aee29468232a9c1b57259aa9661b59aef" title="Updates SDL, opens and closes pads, and sends GamepadChanged." alt="" coords="250,552,430,597"/>
+<area shape="poly" id="edge17_Node000001_Node000048" title=" " alt="" coords="105,349,125,391,153,441,189,493,234,538,242,544,236,544,231,542,185,496,148,444,121,393,105,354"/>
+<area shape="rect" id="Node000055" href="$classinput_1_1GamepadProvider.html#a66d2f5d61a20b963a02c20b13fc9210a" title="Starts SDL&#39;s gamepad subsystem, logging a warning if it can&#39;t." alt="" coords="250,621,430,666"/>
+<area shape="poly" id="edge24_Node000001_Node000055" title=" " alt="" coords="101,349,118,404,143,472,181,545,206,578,234,607,240,613,235,612,231,611,202,581,177,548,138,475,113,405,101,355"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputFrame.html#af0e493b0c91fbf46b41714596b5e50df" title="Writes a sample, replacing one already there." alt="" coords="513,196,677,224"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="425,218,500,215,495,218,427,223"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="546,272,644,300"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="401,238,534,270,529,273,402,243"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="551,272,545,264,550,254,567,248,595,246,625,248,643,257,637,258,624,254,595,251,568,253,554,258,550,263,557,272"/>
+<area shape="poly" id="edge8_Node000043_Node000005" title=" " alt="" coords="409,261,494,234,526,227,521,230,496,240,412,266"/>
+<area shape="poly" id="edge9_Node000043_Node000006" title=" " alt="" coords="412,284,533,285,528,288,413,289"/>
+<area shape="poly" id="edge11_Node000044_Node000044" title=" " alt="" coords="298,356,291,348,297,338,313,332,340,330,368,332,386,341,380,342,367,338,340,335,314,337,300,342,297,347,303,356"/>
+<area shape="poly" id="edge13_Node000045_Node000005" title=" " alt="" coords="412,176,500,192,495,195,413,181"/>
+<area shape="poly" id="edge16_Node000047_Node000047" title=" " alt="" coords="298,500,291,492,297,482,313,476,340,474,368,476,386,485,380,485,367,482,340,479,314,481,300,486,297,491,303,500"/>
+<area shape="rect" id="Node000020" href="$classinput_1_1DeviceRegistry.html#a2522242c4b133ee2fd476781b6ba74d8" title="Returns the registry in use." alt="" coords="514,581,676,626"/>
+<area shape="poly" id="edge18_Node000048_Node000020" title=" " alt="" coords="430,582,502,592,497,593,430,587"/>
+<area shape="rect" id="Node000049" href="$classinput_1_1DeviceRegistry.html#a2550e62aacd4ef480c96772d90d8ccf0" title="Asks the filters about a pad." alt="" coords="514,651,676,695"/>
+<area shape="poly" id="edge19_Node000048_Node000049" title=" " alt="" coords="419,595,448,607,472,621,496,636,511,645,506,644,494,641,470,626,446,611,418,600"/>
+<area shape="rect" id="Node000051" href="$namespaceinput_1_1__detail.html#a89c6d77feb1c590480971daeffd988ca" title="Collects what filters and GamepadChanged need." alt="" coords="495,454,695,482"/>
+<area shape="poly" id="edge20_Node000048_Node000051" title=" " alt="" coords="423,549,446,537,460,526,469,515,478,503,494,492,507,489,511,486,496,497,482,507,473,518,463,530,448,542,425,554"/>
+<area shape="rect" id="Node000052" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="546,530,644,558"/>
+<area shape="poly" id="edge22_Node000048_Node000052" title=" " alt="" coords="429,561,534,551,529,552,430,566"/>
+<area shape="poly" id="edge21_Node000051_Node000051" title=" " alt="" coords="551,453,545,445,550,435,567,429,595,427,625,430,643,438,637,439,624,435,595,432,568,434,554,439,550,445,557,454"/>
+<area shape="poly" id="edge23_Node000052_Node000052" title=" " alt="" coords="551,529,545,521,550,511,567,505,595,503,625,506,643,515,637,514,624,511,595,508,568,510,554,515,550,521,557,530"/>
+</map>

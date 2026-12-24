@@ -1,0 +1,7 @@
+<map id="scripting::LuaEventRegistry::descriptors" name="scripting::LuaEventRegistry::descriptors">
+<area shape="rect" id="Node000001" title=" " alt="" coords="462,5,661,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaEventRegistry.html#a34b058e1da31d021857ee96de2e4f930" title="Rebuilds the global Events table on one interpreter." alt="" coords="215,5,414,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="444,28,415,30,414,25,449,28"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a59aba25c5c59c6c55ebb43188469d7f6" title="Installs Events, the type markers, Node, Asset and Schemas." alt="" coords="5,5,167,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,28,167,30,167,25,202,27"/>
+</map>

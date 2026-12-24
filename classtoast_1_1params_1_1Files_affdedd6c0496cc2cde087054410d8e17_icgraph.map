@@ -1,0 +1,7 @@
+<map id="toast::params::Files::save" name="toast::params::Files::save">
+<area shape="rect" id="Node000001" title="Writes one layer of a group." alt="" coords="203,40,352,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Files.html#ac2781b13289f0f3d485963c41891e8ef" title="Saves every dirty group and layer." alt="" coords="5,5,155,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,47,155,43,155,38,190,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Files.html#a2902b8ed84cce5c3060aedc57fc5e82d" title="Saves the dirty layers of one group." alt="" coords="5,75,155,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,79,156,86,155,81,190,78"/>
+</map>

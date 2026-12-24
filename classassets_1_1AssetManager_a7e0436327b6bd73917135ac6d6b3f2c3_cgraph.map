@@ -1,0 +1,10 @@
+<map id="assets::AssetManager::pollModifiedAssets" name="assets::AssetManager::pollModifiedAssets">
+<area shape="rect" id="Node000001" title="Compares the file timestamps of loaded, reloadable assets with the ones last seen." alt="" coords="5,40,170,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/last_write_time.html#" title=" " alt="" coords="225,5,374,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,46,212,42,207,43,171,52"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="218,75,382,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,73,205,81,200,81,170,78"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1uri.html#ae82fd3b69bb2d34c9108dca210a10a5e" title="Turns a URI into a path." alt="" coords="430,83,565,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="382,94,417,97,412,97,382,100"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="463,81,458,74,462,65,476,59,498,57,521,59,535,68,530,67,520,64,498,62,477,64,466,68,463,74,468,84"/>
+</map>

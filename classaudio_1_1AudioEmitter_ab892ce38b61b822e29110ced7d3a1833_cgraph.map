@@ -1,0 +1,7 @@
+<map id="audio::AudioEmitter::updateInspectorMessages" name="audio::AudioEmitter::updateInspectorMessages">
+<area shape="rect" id="Node000001" title="Flags a missing event (id 10)." alt="" coords="5,40,205,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a3f5418e3ee4c9ab0524ce7b707952c64" title="Shows a message in the inspector, replacing any message with the same id." alt="" coords="266,5,454,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,46,253,42,248,43,206,51"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#afe05752a3572bacbdf0284462d3c2373" title="Removes a message added with addInspectorMessage(), matched by id." alt="" coords="253,75,467,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,73,240,80,235,81,205,79"/>
+</map>

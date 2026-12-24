@@ -1,0 +1,7 @@
+<map id="toast::lua::_detail::registerStructFields" name="toast::lua::_detail::registerStructFields">
+<area shape="rect" id="Node000001" title="Records a struct&#39;s fields so the generic Convert pushes and reads it as a table." alt="" coords="188,29,343,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="295,13,284,10,265,8,248,10,237,15,232,21,233,30,228,27,227,19,233,10,246,5,265,3,286,5,300,14"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f" title="Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it)." alt="" coords="5,29,140,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,52,140,54,140,49,175,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="102,14,92,10,72,8,55,10,44,15,39,21,40,29,35,28,34,19,40,10,53,5,73,3,93,5,107,13"/>
+</map>

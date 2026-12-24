@@ -1,0 +1,5 @@
+<map id="assets::registerCoreAssetTypes" name="assets::registerCoreAssetTypes">
+<area shape="rect" id="Node000001" title="Registers schema, script and data, owned by the engine module." alt="" coords="5,5,193,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="241,14,377,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,25,228,27,222,28,193,30"/>
+</map>

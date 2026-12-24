@@ -1,0 +1,8 @@
+<map id="input::IHapticBackend::activeDevice" name="input::IHapticBackend::activeDevice">
+<area shape="rect" id="Node000001" title="Returns the device to use when nobody asks for a specific one." alt="" coords="422,29,585,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="536,14,525,10,504,8,484,10,472,15,467,21,468,30,464,27,462,19,469,10,483,5,504,3,527,5,542,15"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a855a43d1ae494d247d90fb2a9774446d" title="Turns a request for a device into a real one." alt="" coords="214,29,374,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="404,52,375,54,375,49,409,52"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="5,29,166,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="196,52,166,54,166,49,201,51"/>
+</map>

@@ -1,0 +1,28 @@
+<map id="scripting::AssetProxy::handle" name="scripting::AssetProxy::handle">
+<area shape="rect" id="Node000001" title=" " alt="" coords="688,206,847,251"/>
+<area shape="poly" id="edge16_Node000001_Node000001" title=" " alt="" coords="801,191,789,187,767,185,748,187,735,192,730,198,731,207,727,204,725,196,732,187,746,182,768,180,791,182,806,191"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#a013b20a6279d7fb2d009a6dc52d52b38" title="Adds asset:name(...) for assets of one type." alt="" coords="466,155,640,183"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="671,203,605,186,605,181,676,202"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="474,206,632,251"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="670,229,633,231,632,226,676,228"/>
+<area shape="rect" id="Node000171" href="$classscripting_1_1AssetProxy.html#a7f4d517c68835eae63473405d872ce24" title="Wraps an existing handle." alt="" coords="474,276,632,320"/>
+<area shape="poly" id="edge15_Node000001_Node000171" title=" " alt="" coords="685,256,625,278,624,273,679,257"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="588,140,577,136,553,134,531,136,519,140,516,146,521,155,516,154,510,146,515,136,530,130,553,128,578,131,594,140"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="5,76,161,120"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="466,196,464,196,450,174,443,153,443,110,444,90,441,71,433,53,416,36,381,17,342,9,301,10,260,17,220,30,183,45,122,77,118,73,180,40,218,25,259,12,301,4,343,4,383,12,420,32,437,50,446,69,449,90,448,110,448,152,454,172,468,192,471,197"/>
+<area shape="rect" id="Node000165" href="$namespacescripting_1_1__detail.html#aa9174e62d9333011168bc7805072ec87" title="Converts a reflected field value to Lua, using the field&#39;s metadata (color attribute,..." alt="" coords="249,70,378,115"/>
+<area shape="poly" id="edge6_Node000003_Node000165" title=" " alt="" coords="469,198,464,196,448,179,440,162,432,145,416,130,378,110,378,105,420,125,436,142,445,159,453,176,468,192,474,198"/>
+<area shape="rect" id="Node000166" href="$namespacescripting_1_1__detail.html#ab8fead7e88a9777da0b586407c8fc873" title="Converts a std::vector of a known element type to a Lua array table." alt="" coords="237,164,390,208"/>
+<area shape="poly" id="edge8_Node000003_Node000166" title=" " alt="" coords="456,213,391,202,390,197,461,211"/>
+<area shape="rect" id="Node000167" href="$namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" title="Converts a data asset value into a Lua value." alt="" coords="209,256,418,284"/>
+<area shape="poly" id="edge11_Node000003_Node000167" title=" " alt="" coords="456,246,398,258,397,253,461,244"/>
+<area shape="rect" id="Node000170" href="$namespacescripting_1_1__detail.html#a9165c1450f5bd5a9037fa53fa8ebbfaf" title="Pushes an Asset." alt="" coords="235,308,392,352"/>
+<area shape="poly" id="edge13_Node000003_Node000170" title=" " alt="" coords="479,257,467,266,444,282,419,298,392,310,390,305,417,293,441,277,465,261,474,259"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="242,377,384,422"/>
+<area shape="poly" id="edge14_Node000003_Node000012" title=" " alt="" coords="471,259,468,265,451,290,445,315,439,341,431,354,420,367,386,387,384,382,416,363,427,351,434,339,440,314,446,288,464,262,467,262"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="119,62,107,57,83,54,62,56,48,61,43,67,44,75,39,75,38,66,45,57,60,51,83,49,108,52,124,59"/>
+<area shape="poly" id="edge7_Node000165_Node000165" title=" " alt="" coords="349,56,337,51,313,49,292,51,279,56,273,62,275,70,269,69,268,60,275,51,291,46,313,44,338,46,355,55"/>
+<area shape="poly" id="edge9_Node000166_Node000004" title=" " alt="" coords="236,159,144,124,143,118,241,156"/>
+<area shape="poly" id="edge10_Node000166_Node000166" title=" " alt="" coords="349,149,337,145,313,142,292,144,279,149,273,155,274,164,269,162,268,154,275,145,291,139,313,137,338,140,355,148"/>
+<area shape="poly" id="edge12_Node000167_Node000167" title=" " alt="" coords="351,241,339,237,313,235,289,237,276,242,273,247,279,256,274,255,268,247,273,238,288,232,313,230,340,232,357,241"/>
+</map>

@@ -1,0 +1,38 @@
+<map id="assets::AssetManager::resolveVirtualPath" name="assets::AssetManager::resolveVirtualPath">
+<area shape="rect" id="Node000001" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="860,261,1024,306"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a66363782eabb6aef8f4703ad9359ee86" title="Returns the database the manifest reads: db_path, else cache://assets.db in editor mode." alt="" coords="647,5,812,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="923,246,880,161,848,114,810,71,786,53,786,48,813,67,852,110,884,159,929,248"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="435,31,599,75"/>
+<area shape="poly" id="edge15_Node000001_Node000003" title=" " alt="" coords="919,247,876,183,845,150,810,122,759,96,704,78,650,66,601,59,599,54,651,61,706,73,761,91,813,117,849,146,880,180,925,248"/>
+<area shape="rect" id="Node000031" href="$classassets_1_1AssetManager.html#afc51a03457051a48061100ea254bb4aa" title="Returns the cached asset or loads it." alt="" coords="220,236,384,281"/>
+<area shape="poly" id="edge3_Node000001_Node000031" title=" " alt="" coords="905,250,863,217,811,187,709,151,666,140,625,135,583,134,540,139,436,166,404,180,375,198,328,237,324,234,372,194,402,175,434,161,539,134,583,129,625,129,667,135,710,146,813,183,866,212,910,250"/>
+<area shape="rect" id="Node000034" href="$classassets_1_1AssetManager.html#ae478332c19462ef54256e25ae967ef73" title="Reads a file by virtual path, logging a warning that it bypassed the asset system." alt="" coords="435,176,599,221"/>
+<area shape="poly" id="edge6_Node000001_Node000034" title=" " alt="" coords="893,253,854,234,811,217,757,205,702,199,600,196,599,191,702,193,758,200,812,212,857,229,898,253"/>
+<area shape="rect" id="Node000035" href="$classassets_1_1AssetManager.html#a7e0436327b6bd73917135ac6d6b3f2c3" title="Compares the file timestamps of loaded, reloadable assets with the ones last seen." alt="" coords="647,227,812,271"/>
+<area shape="poly" id="edge7_Node000001_Node000035" title=" " alt="" coords="842,268,812,265,812,260,847,267"/>
+<area shape="rect" id="Node000036" href="$classassets_1_1AssetManager.html#a6ed5a36465e5266bee9aa3c19a7e34d3" title="Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures." alt="" coords="647,296,812,341"/>
+<area shape="poly" id="edge8_Node000001_Node000036" title=" " alt="" coords="842,300,813,307,811,302,847,299"/>
+<area shape="rect" id="Node000039" href="$classassets_1_1AssetManager.html#aad40eae6704faebcb774b05f09c2339b" title="Caches prefab under uid and forgets any pending reload of it." alt="" coords="647,365,812,410"/>
+<area shape="poly" id="edge16_Node000001_Node000039" title=" " alt="" coords="890,313,813,355,787,367,785,362,810,351,885,315"/>
+<area shape="rect" id="Node000040" href="$classassets_1_1AssetManager.html#a0e1fe13a63a5fc20a4547cbc3fa8a946" title="Serializes a cached asset in editor format and writes it over its file." alt="" coords="647,435,812,479"/>
+<area shape="poly" id="edge17_Node000001_Node000040" title=" " alt="" coords="917,317,872,373,844,400,813,425,793,437,791,432,810,420,840,396,868,369,913,320"/>
+<area shape="rect" id="Node000042" href="$classassets_1_1AssetManager.html#a713fed4eaef85e28e547889751852cd7" title="Writes bytes to a virtual path on disk, doesn&#39;t touch the cache or manifest." alt="" coords="647,504,812,549"/>
+<area shape="poly" id="edge19_Node000001_Node000042" title=" " alt="" coords="928,318,910,360,885,406,852,453,813,494,796,506,794,501,810,490,848,449,880,403,906,358,924,321"/>
+<area shape="rect" id="Node000043" href="$classassets_1_1AssetManager.html#a429a1d7540ca3c1e871d00bc53a333c1" title="Reads a file by virtual path, quietly returning nullopt if it&#39;s missing." alt="" coords="647,573,812,618"/>
+<area shape="poly" id="edge20_Node000001_Node000043" title=" " alt="" coords="934,319,920,375,895,439,860,505,838,535,813,563,797,575,795,570,810,559,834,532,856,502,890,437,914,373,930,323"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="630,40,601,46,599,41,634,38"/>
+<area shape="rect" id="Node000032" href="$classassets_1_1AssetManager.html#a6998c32f3ba1a397ffab6956b5c51728" title="Resolves uri through the manifest and loads it." alt="" coords="5,201,170,246"/>
+<area shape="poly" id="edge4_Node000031_Node000032" title=" " alt="" coords="202,244,171,239,169,235,207,241"/>
+<area shape="rect" id="Node000033" href="$classassets_1_1AssetManager.html#a4d007c760dc434758decfa7a89c98182" title="Loads every asset whose virtual path contains query." alt="" coords="5,271,170,315"/>
+<area shape="poly" id="edge5_Node000031_Node000033" title=" " alt="" coords="202,276,171,282,169,277,207,272"/>
+<area shape="poly" id="edge13_Node000036_Node000031" title=" " alt="" coords="634,292,599,286,487,272,386,264,385,259,488,266,600,281,640,291"/>
+<area shape="poly" id="edge14_Node000036_Node000034" title=" " alt="" coords="652,288,646,286,621,264,598,242,568,224,568,219,601,238,625,260,649,282,658,288"/>
+<area shape="rect" id="Node000037" href="$classassets_1_1AssetManager.html#a50291c7e9e5ae099fcdca733b267659c" title="Reloads everything in the pending set, then sends the matching events." alt="" coords="218,331,387,375"/>
+<area shape="poly" id="edge9_Node000036_Node000037" title=" " alt="" coords="639,346,600,356,489,363,388,361,387,356,489,358,599,350,644,344"/>
+<area shape="rect" id="Node000038" href="$classassets_1_1AssetManager.html#a991890cd450725d5426da953133cca5c" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="435,296,599,341"/>
+<area shape="poly" id="edge10_Node000036_Node000038" title=" " alt="" coords="629,319,600,321,599,316,635,318"/>
+<area shape="poly" id="edge12_Node000038_Node000031" title=" " alt="" coords="418,292,385,284,385,279,423,291"/>
+<area shape="poly" id="edge11_Node000038_Node000037" title=" " alt="" coords="417,335,388,342,386,337,422,333"/>
+<area shape="rect" id="Node000041" href="$classassets_1_1AssetManager.html#a80398cd3da9804b3b361efe99fab6f87" title="Resolves uri and calls save(toast::UID)." alt="" coords="435,435,599,479"/>
+<area shape="poly" id="edge18_Node000040_Node000041" title=" " alt="" coords="629,457,600,460,599,454,635,457"/>
+</map>

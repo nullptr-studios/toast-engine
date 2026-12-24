@@ -1,0 +1,11 @@
+<map id="signals::Signal::Signal" name="signals::Signal::Signal">
+<area shape="rect" id="Node000001" title="Creates a signal with no connections." alt="" coords="243,84,406,112"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#ad2d34135fdb72f3aac8e922ac60da04a" title="Replaces this signal&#39;s connections with other&#39;s." alt="" coords="5,5,195,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="274,78,194,48,156,36,155,31,196,43,279,77"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#a1613df0c7d77df8558ae6bdd429e27f5" title="Same as copy assignment." alt="" coords="5,57,195,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,87,195,85,195,80,230,86"/>
+<area shape="rect" id="Node000004" href="$classsignals_1_1Signal.html#ac81daf45f424f245b3582360c610ad7b" title="Shares other&#39;s current connection list." alt="" coords="18,109,182,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="225,110,183,117,182,111,230,108"/>
+<area shape="rect" id="Node000005" href="$classsignals_1_1Signal.html#a5602925fd0dcd4503d5198b29d44f517" title="Same as the copy: shares the list, other keeps it too." alt="" coords="18,161,182,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="278,118,196,151,156,163,155,158,194,146,272,119"/>
+</map>

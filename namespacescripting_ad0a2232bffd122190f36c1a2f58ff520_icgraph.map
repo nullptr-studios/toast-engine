@@ -1,0 +1,26 @@
+<map id="scripting::nodeProxyDispatchMethod" name="scripting::nodeProxyDispatchMethod">
+<area shape="rect" id="Node000001" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="668,131,880,175"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="812,115,799,112,774,109,752,111,738,116,732,122,733,132,729,129,727,121,735,112,750,106,774,104,800,107,817,116"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#a0dc0573ddb7827b5bb939118a2e4908c" title="node:call(&quot;name&quot;, ...): calls a reflected method or script function by name" alt="" coords="227,5,383,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="671,126,620,114,384,51,384,46,621,109,676,126"/>
+<area shape="rect" id="Node000132" href="$namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle." alt="" coords="225,99,385,143"/>
+<area shape="poly" id="edge3_Node000001_Node000132" title=" " alt="" coords="650,139,620,138,385,126,385,121,621,133,656,138"/>
+<area shape="rect" id="Node000133" href="$namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="448,172,620,217"/>
+<area shape="poly" id="edge7_Node000001_Node000133" title=" " alt="" coords="650,174,621,182,620,177,656,173"/>
+<area shape="rect" id="Node000157" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="454,265,614,310"/>
+<area shape="poly" id="edge14_Node000001_Node000157" title=" " alt="" coords="722,183,577,267,575,262,717,184"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="12,99,155,143"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="223,58,211,65,133,100,130,96,209,60,227,54"/>
+<area shape="poly" id="edge5_Node000132_Node000003" title=" " alt="" coords="207,122,156,124,154,118,212,120"/>
+<area shape="poly" id="edge4_Node000132_Node000132" title=" " alt="" coords="339,84,327,80,305,77,284,79,271,84,266,90,268,99,263,97,261,89,268,80,283,74,305,72,329,75,345,83"/>
+<area shape="poly" id="edge13_Node000133_Node000133" title=" " alt="" coords="570,157,558,153,534,151,513,153,500,157,494,163,495,173,491,170,489,162,496,153,512,147,534,145,559,148,575,157"/>
+<area shape="rect" id="Node000134" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="210,191,400,219"/>
+<area shape="poly" id="edge8_Node000133_Node000134" title=" " alt="" coords="430,199,401,203,400,198,435,199"/>
+<area shape="poly" id="edge10_Node000134_Node000003" title=" " alt="" coords="250,186,144,147,145,141,254,184"/>
+<area shape="poly" id="edge9_Node000134_Node000134" title=" " alt="" coords="341,176,329,172,305,170,282,172,269,177,266,182,272,191,267,190,261,182,266,173,281,167,305,165,331,167,346,176"/>
+<area shape="rect" id="Node000135" href="$namespacescripting_1_1__detail.html#a61e3ff876becbc8d0f0cfdc4777883f6" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="5,212,162,257"/>
+<area shape="poly" id="edge11_Node000134_Node000135" title=" " alt="" coords="192,221,163,227,162,221,197,219"/>
+<area shape="poly" id="edge12_Node000135_Node000135" title=" " alt="" coords="118,198,106,193,83,191,63,193,50,197,45,203,46,212,41,211,40,202,47,193,62,187,84,185,108,188,123,196"/>
+<area shape="poly" id="edge15_Node000157_Node000135" title=" " alt="" coords="438,279,162,246,162,241,440,274"/>
+<area shape="poly" id="edge16_Node000157_Node000157" title=" " alt="" coords="570,250,558,246,534,244,513,246,500,251,494,257,495,266,491,263,489,255,496,246,512,241,534,239,559,241,575,251"/>
+</map>

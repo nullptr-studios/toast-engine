@@ -1,0 +1,10 @@
+<map id="scripting::LuaCallback::Shared::~Shared" name="scripting::LuaCallback::Shared::~Shared">
+<area shape="rect" id="Node000001" title="Releases the registry reference on the owning interpreter, whichever thread drops the last copy." alt="" coords="5,60,170,105"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a2bef9ed3033e322f60872f4a31e16b44" title="retire() if the pool exists; after shutdown, leaks the destroyer so it never touches a closed state" alt="" coords="218,60,360,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,80,205,82,199,83,170,85"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="422,29,565,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,69,405,65,410,64,361,74"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="408,98,579,126"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="360,90,395,97,390,97,360,95"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="455,27,453,19,460,10,473,5,494,3,516,5,530,14,525,13,514,10,494,8,475,10,463,15,458,21,459,30"/>
+</map>

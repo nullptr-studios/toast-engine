@@ -1,0 +1,22 @@
+<map id="scripting::Vec3FieldProxy::current" name="scripting::Vec3FieldProxy::current">
+<area shape="rect" id="Node000001" title=" " alt="" coords="428,179,612,223"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1Vec3FieldProxy.html#a85aa5506d4cf44bda84b6a35109d99f1" title=" " alt="" coords="196,5,380,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="489,167,441,116,411,89,379,65,359,53,358,48,381,60,414,84,445,112,495,167"/>
+<area shape="rect" id="Node000160" href="$classscripting_1_1Vec3FieldProxy.html#a98a8f1d745545f345fd9d96418209736" title=" " alt="" coords="196,75,380,119"/>
+<area shape="poly" id="edge3_Node000001_Node000160" title=" " alt="" coords="460,172,379,134,352,123,351,117,381,129,465,171"/>
+<area shape="rect" id="Node000161" href="$classscripting_1_1Vec3FieldProxy.html#a96e8d3ee375debf5656c72a51b464d49" title=" " alt="" coords="196,144,380,189"/>
+<area shape="poly" id="edge5_Node000001_Node000161" title=" " alt="" coords="410,186,381,183,380,178,415,184"/>
+<area shape="rect" id="Node000162" href="$classscripting_1_1Vec3FieldProxy.html#a10b862780d70cb7aa7d5fafba2166a6f" title="Writes x back to the node field." alt="" coords="196,213,380,258"/>
+<area shape="poly" id="edge7_Node000001_Node000162" title=" " alt="" coords="410,218,381,224,380,219,415,216"/>
+<area shape="rect" id="Node000163" href="$classscripting_1_1Vec3FieldProxy.html#a17d3e58dea2862e122a3d34f5e1cffb2" title="Writes y back to the node field." alt="" coords="196,283,380,327"/>
+<area shape="poly" id="edge9_Node000001_Node000163" title=" " alt="" coords="465,230,381,273,352,285,351,280,379,268,460,232"/>
+<area shape="rect" id="Node000164" href="$classscripting_1_1Vec3FieldProxy.html#af3a0b7f35a8e1502036d52a7c30e42a2" title="Writes z back to the node field." alt="" coords="196,352,380,397"/>
+<area shape="poly" id="edge11_Node000001_Node000164" title=" " alt="" coords="494,234,445,290,414,318,381,342,360,354,358,349,379,337,411,313,441,286,490,236"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,179,148,223"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="201,60,197,64,165,92,136,123,94,180,90,177,132,119,161,88,194,60,205,56"/>
+<area shape="poly" id="edge4_Node000160_Node000003" title=" " alt="" coords="206,128,197,134,115,180,111,176,194,129,210,124"/>
+<area shape="poly" id="edge6_Node000161_Node000003" title=" " alt="" coords="178,185,149,192,146,187,183,182"/>
+<area shape="poly" id="edge8_Node000162_Node000003" title=" " alt="" coords="178,219,148,215,147,210,183,217"/>
+<area shape="poly" id="edge10_Node000163_Node000003" title=" " alt="" coords="206,276,194,273,113,226,113,221,197,268,211,276"/>
+<area shape="poly" id="edge12_Node000164_Node000003" title=" " alt="" coords="200,344,194,342,161,314,132,283,91,226,93,221,136,279,165,310,197,338,206,345"/>
+</map>

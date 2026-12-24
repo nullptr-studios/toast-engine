@@ -1,0 +1,37 @@
+<map id="assets::Prefab::Prefab" name="assets::Prefab::Prefab">
+<area shape="rect" id="Node000001" title="Snapshots a live node tree." alt="" coords="5,205,169,233"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="519,5,642,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,203,269,133,474,49,516,36,512,40,476,54,271,138,120,207"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#acb9cdfc2e6effa702d5339da335d066f" title="Appends the chunk for node and, unless it&#39;s a reference, recurses into its children." alt="" coords="217,243,427,270"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,230,218,238,213,241,170,235"/>
+<area shape="poly" id="edge11_Node000003_Node000002" title=" " alt="" coords="332,241,425,118,446,81,456,65,473,49,507,34,502,37,477,53,460,68,450,83,429,121,336,244"/>
+<area shape="poly" id="edge18_Node000003_Node000003" title=" " alt="" coords="281,242,275,234,280,224,296,218,322,216,349,219,366,227,361,228,348,224,322,221,297,223,284,228,281,233,287,242"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="975,268,1082,296"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="339,240,380,204,425,159,438,140,446,123,455,107,474,93,530,71,578,68,627,77,687,93,734,107,781,126,869,171,944,217,1000,259,994,258,941,222,866,175,779,131,732,112,686,98,626,82,578,73,531,77,476,98,459,110,450,125,442,143,429,162,383,208,343,244"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="508,107,653,134"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="347,240,403,199,474,157,538,137,533,140,476,162,406,203,350,244"/>
+<area shape="poly" id="edge17_Node000003_Node000005" title=" " alt="" coords="330,240,388,187,429,158,474,133,495,126,491,129,476,138,432,162,391,191,334,244"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/back_inserter.html#" title=" " alt="" coords="512,159,649,186"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="355,240,474,195,502,189,498,192,476,200,358,244"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#a84021b3f405e0baaf7569bd8077809d5" title="Adds ~override entries for every interior node of instance whose fields differ from interiorBase()." alt="" coords="475,234,686,279"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="426,254,462,255,457,258,428,259"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Prefab.html#a97a3c8d0ee6799757aa81357ecec3875" title="Compares two field values of the same type; used to skip fields that match the base prefab." alt="" coords="734,293,927,321"/>
+<area shape="poly" id="edge12_Node000003_Node000008" title=" " alt="" coords="375,268,475,289,601,300,721,306,716,308,601,306,475,294,376,274"/>
+<area shape="rect" id="Node000028" href="$classassets_1_1Prefab.html#ad9ef2bfe22c14fa1a2e3583ab50fc432" title="Returns the root chunk of source with every field inherited along its m_source_prefab chain." alt="" coords="491,354,670,399"/>
+<area shape="poly" id="edge13_Node000003_Node000028" title=" " alt="" coords="349,268,476,333,507,348,502,348,474,338,349,274"/>
+<area shape="rect" id="Node000031" href="$structscripting_1_1ScriptSchema.html#ae0321d5910bd2f2182df742367a2dd77" title="Calls fn for every var: top&#45;level fields, then each group&#39;s fields and subgroups." alt="" coords="494,424,668,468"/>
+<area shape="poly" id="edge14_Node000003_Node000031" title=" " alt="" coords="334,268,391,336,431,375,476,409,487,417,482,416,474,413,428,379,387,339,333,273"/>
+<area shape="rect" id="Node000032" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="784,529,877,557"/>
+<area shape="poly" id="edge15_Node000003_Node000032" title=" " alt="" coords="329,268,348,312,379,370,422,429,447,456,476,478,499,489,529,499,607,515,771,538,766,538,606,520,528,504,497,494,474,483,444,460,417,433,374,372,344,314,328,274"/>
+<area shape="rect" id="Node000033" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/move.html#" title=" " alt="" coords="512,543,650,570"/>
+<area shape="poly" id="edge16_Node000003_Node000033" title=" " alt="" coords="328,268,346,318,375,386,418,459,446,493,477,522,500,538,495,538,473,527,442,497,414,463,370,389,341,320,326,273"/>
+<area shape="rect" id="Node000034" href="$namespacescripting.html#a082c0227a662f38a95572f1239e00286" title="Writes a script var value as override text." alt="" coords="482,619,679,646"/>
+<area shape="poly" id="edge19_Node000003_Node000034" title=" " alt="" coords="327,268,343,326,372,408,392,453,416,498,444,541,477,580,498,597,522,613,517,612,495,601,473,584,440,545,411,501,387,455,367,410,338,328,325,273"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="687,260,961,277,956,279,687,265"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="533,233,532,224,540,215,556,209,581,208,608,210,625,219,620,219,606,215,581,213,557,215,543,220,537,226,538,235"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="687,275,746,289,741,290,687,281"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="926,292,962,290,957,291,928,297"/>
+<area shape="poly" id="edge20_Node000034_Node000004" title=" " alt="" coords="680,637,740,634,806,623,869,602,898,586,925,566,951,539,972,507,989,472,1002,436,1017,366,1024,313,1028,309,1023,367,1007,437,994,474,977,509,955,542,928,571,901,590,871,607,807,628,741,639,680,642"/>
+<area shape="poly" id="edge21_Node000034_Node000032" title=" " alt="" coords="621,616,772,563,777,562,622,621"/>
+<area shape="poly" id="edge22_Node000034_Node000034" title=" " alt="" coords="538,617,531,610,537,600,553,594,581,592,610,594,627,604,622,603,609,600,581,597,555,599,540,604,537,609,543,619"/>
+</map>

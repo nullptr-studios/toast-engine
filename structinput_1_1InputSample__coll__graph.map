@@ -1,0 +1,9 @@
+<map id="input::InputSample" name="input::InputSample">
+<area shape="rect" id="Node000001" title="What one keycode reads this frame, before any trigger looks at it." alt="" coords="36,128,180,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,56,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="35,46,44,76,58,103,85,127,80,128,53,106,39,78,33,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="82,5,134,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,47,110,128,105,127,106,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="163,5,212,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,47,176,78,161,106,133,130,131,125,156,103,171,76,181,50"/>
+</map>

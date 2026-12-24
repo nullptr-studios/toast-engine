@@ -1,0 +1,5 @@
+<map id="editor::ViewportSharedHandles" name="editor::ViewportSharedHandles">
+<area shape="rect" id="Node000001" title="OS handles for one shared slot, filled by IViewport::exportSharedSlot()." alt="" coords="5,151,229,178"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="69,5,165,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,47,120,151,114,149,115,50"/>
+</map>

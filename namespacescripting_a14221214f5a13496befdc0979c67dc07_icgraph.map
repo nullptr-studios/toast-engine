@@ -1,0 +1,6 @@
+<map id="scripting::clearLuaEventSubscriptions" name="scripting::clearLuaEventSubscriptions">
+<area shape="rect" id="Node000001" title="Drops every event subscription made by one script runtime, called from ~ScriptRuntime." alt="" coords="231,29,408,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="355,14,342,10,319,8,298,10,285,15,280,21,281,30,277,27,275,19,282,10,297,5,319,3,344,5,360,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a3ab9f9b9a11b04107affcecec2c08b5e" title="Kills the token, drops event subscriptions, releases the placement and retires the instances." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="213,52,183,54,183,49,218,51"/>
+</map>

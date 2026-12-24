@@ -1,0 +1,13 @@
+<map id="event::hasSubscribers" name="event::hasSubscribers">
+<area shape="rect" id="Node000001" title="Tells you whether anything is subscribed to T right now." alt="" coords="5,68,170,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="49,68,43,59,48,49,63,43,88,41,114,44,129,52,124,53,112,49,87,47,64,49,51,53,48,59,54,67"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a1f76784899b13861827601d355b2c0e8" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="221,29,401,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,65,215,59,210,61,170,70"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a3865902eeeb9839103d3f3e25ab5b622" title="Returns the key an event type is registered under." alt="" coords="218,105,404,133"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="170,93,212,102,207,102,170,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="272,28,266,20,271,11,286,5,311,3,337,5,353,14,347,14,336,10,311,8,288,10,275,15,272,20,277,30"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#ab81cb43c1d97a4243ae75b01ba501be9" title="The process&#45;wide registry, never destroyed." alt="" coords="452,29,620,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="401,41,439,43,434,43,402,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="497,28,491,20,496,11,512,5,536,3,563,5,578,14,573,14,561,10,536,8,513,10,500,15,497,20,502,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="272,104,266,96,271,87,286,81,311,79,337,81,353,90,347,90,336,86,311,84,288,86,275,91,272,96,277,106"/>
+</map>

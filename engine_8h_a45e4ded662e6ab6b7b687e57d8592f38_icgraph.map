@@ -1,0 +1,4 @@
+<map id="toast_shutdown" name="toast_shutdown">
+<area shape="rect" id="Node000001" title="Closes the project and unloads extensions, see toast::Engine::shutdown(), safe to call twice." alt="" coords="5,29,130,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="86,14,80,10,67,8,55,10,49,14,47,20,50,29,45,28,42,20,44,11,53,5,68,3,82,5,92,14"/>
+</map>

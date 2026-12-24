@@ -1,0 +1,22 @@
+<map id="toast::console::Console::refresh" name="toast::console::Console::refresh">
+<area shape="rect" id="Node000001" title="Recomputes completions for the current line and selects the first." alt="" coords="887,112,1059,157"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#a5fc8f4607dbfc96b0784e12833f45637" title="Accepts or cycles completions (Tab), caller holds the lock." alt="" coords="666,147,839,191"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="868,151,839,158,839,153,874,150"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#ac575722d38a535e18790e9a82233386e" title="Handles a key while open, caller holds the lock." alt="" coords="446,112,618,157"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="923,103,884,84,838,68,790,57,752,54,715,57,667,68,613,88,567,114,565,109,611,83,666,62,714,52,752,49,791,52,839,62,886,79,929,104"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Console.html#a173961bacf10a68338d3c746bf1b29e1" title="Handles a key event." alt="" coords="226,163,398,207"/>
+<area shape="poly" id="edge10_Node000001_Node000004" title=" " alt="" coords="929,164,886,190,839,206,781,218,721,224,601,226,490,218,398,205,398,199,490,212,601,221,721,219,780,212,838,201,884,185,923,166"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="666,77,839,122"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="868,118,839,116,839,111,874,118"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1console_1_1Console.html#a0f68156a13f5f5a9eff8de18d4575489" title="Types one character, if the console is open." alt="" coords="446,267,618,311"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="945,167,898,213,870,233,840,250,784,270,727,282,670,290,619,293,618,288,670,284,726,277,783,265,838,245,867,229,895,209,940,169"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1console_1_1Console.html#a51fe51a016003839e24c32ce8a4e29b8" title="Opens the console without a key press." alt="" coords="446,5,618,50"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="934,101,891,69,865,54,838,42,783,28,725,21,669,19,619,21,618,16,669,14,726,16,784,23,840,37,867,49,894,65,940,102"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="648,153,619,151,619,145,653,153"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="428,158,399,168,398,163,433,157"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1console_1_1Console.html#a25d4ec738e9c4ece714ea8f441b91713" title="Subscribes to WindowKey and WindowChar at priority 127, so the console sees input before anything els..." alt="" coords="5,208,178,253"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="208,207,179,215,177,210,213,205"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="648,116,619,123,618,118,653,115"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="429,278,178,244,178,239,432,273"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="489,58,346,164,343,160,484,61"/>
+</map>

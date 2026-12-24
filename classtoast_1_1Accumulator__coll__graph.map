@@ -1,0 +1,5 @@
+<map id="toast::Accumulator" name="toast::Accumulator">
+<area shape="rect" id="Node000001" title="Turns variable frame time into a whole number of fixed steps." alt="" coords="5,106,150,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="45,5,110,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,47,80,106,75,105,75,50"/>
+</map>

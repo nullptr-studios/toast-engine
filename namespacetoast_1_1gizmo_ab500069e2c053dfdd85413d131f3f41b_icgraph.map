@@ -1,0 +1,7 @@
+<map id="toast::gizmo::rotateShape" name="toast::gizmo::rotateShape">
+<area shape="rect" id="Node000001" title="Builds the standard rotate gizmo: one ring per axis (handles 0&#45;2)." alt="" coords="203,29,392,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="333,14,322,10,297,8,275,10,262,15,259,20,265,30,260,28,254,20,259,11,274,5,297,3,323,5,338,14"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo.html#aa15d611e49a091d9e217ee4fc77859ef" title="Shows a rotate gizmo." alt="" coords="5,29,155,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,43,155,46,155,41,190,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="116,14,104,10,80,8,57,10,45,15,42,20,48,29,42,29,37,20,41,11,56,5,80,3,106,5,121,14"/>
+</map>

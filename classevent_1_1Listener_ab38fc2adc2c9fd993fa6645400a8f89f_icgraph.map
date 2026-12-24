@@ -1,0 +1,60 @@
+<map id="event::Listener::subscribe" name="event::Listener::subscribe">
+<area shape="rect" id="Node000001" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="791,573,980,601"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="528,57,693,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="876,557,860,491,833,399,794,298,769,249,741,202,719,173,693,146,644,104,644,99,697,142,723,169,746,199,774,246,798,296,838,398,865,490,881,559"/>
+<area shape="rect" id="Node000030" href="$classtoast_1_1console_1_1Console.html#a25d4ec738e9c4ece714ea8f441b91713" title="Subscribes to WindowKey and WindowChar at priority 127, so the console sees input before anything els..." alt="" coords="524,213,697,258"/>
+<area shape="poly" id="edge5_Node000001_Node000030" title=" " alt="" coords="877,557,864,498,839,420,821,380,799,340,773,304,742,272,720,258,698,248,697,243,723,253,745,268,777,300,804,337,826,377,844,418,869,497,882,559"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="503,282,718,327"/>
+<area shape="poly" id="edge6_Node000001_Node000031" title=" " alt="" coords="873,558,856,511,829,452,791,392,768,365,742,341,719,327,718,322,745,337,772,361,795,389,834,450,861,509,879,559"/>
+<area shape="rect" id="Node000034" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="478,351,743,378"/>
+<area shape="poly" id="edge8_Node000001_Node000034" title=" " alt="" coords="864,560,814,495,780,458,742,425,699,400,657,381,656,376,701,395,745,421,783,454,818,492,870,561"/>
+<area shape="rect" id="Node000037" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="5,316,167,360"/>
+<area shape="poly" id="edge26_Node000001_Node000037" title=" " alt="" coords="860,561,811,513,778,488,742,470,703,456,666,447,599,441,538,446,480,456,421,467,359,472,291,466,214,444,181,428,151,406,107,363,106,358,154,402,184,423,216,439,292,461,359,467,420,461,479,451,538,441,599,436,667,442,705,451,744,465,781,484,814,509,866,561"/>
+<area shape="rect" id="Node000042" href="$classtoast_1_1FlyCamera.html#a19aaad429f1374b92e8b16c99cbbad67" title="Subscribes to window input, does nothing until the setting is on." alt="" coords="504,479,717,506"/>
+<area shape="poly" id="edge15_Node000001_Node000042" title=" " alt="" coords="844,566,797,543,742,520,704,510,704,504,744,515,800,538,850,565"/>
+<area shape="rect" id="Node000043" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="530,530,691,575"/>
+<area shape="poly" id="edge16_Node000001_Node000043" title=" " alt="" coords="773,574,692,565,691,560,778,573"/>
+<area shape="rect" id="Node000060" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="526,600,695,644"/>
+<area shape="poly" id="edge18_Node000001_Node000060" title=" " alt="" coords="773,602,696,614,695,609,778,600"/>
+<area shape="rect" id="Node000061" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="538,669,683,714"/>
+<area shape="poly" id="edge19_Node000001_Node000061" title=" " alt="" coords="843,610,798,636,744,659,684,678,682,673,742,654,796,631,848,608"/>
+<area shape="rect" id="Node000120" href="$classinput_1_1KeyboardProvider.html#a83f4463c161aa82f4becff64bfeffe9e" title="Lists the keycodes and starts listening." alt="" coords="522,738,699,783"/>
+<area shape="poly" id="edge21_Node000001_Node000120" title=" " alt="" coords="867,612,816,672,782,703,745,728,701,747,699,742,742,723,779,698,812,669,862,615"/>
+<area shape="rect" id="Node000121" href="$namespaceevent_1_1__detail.html#a94355e0d70122e6504ce08389d681784" title="Builds the ProtoEntry for one exposed event." alt="" coords="516,832,705,876"/>
+<area shape="poly" id="edge22_Node000001_Node000121" title=" " alt="" coords="874,613,854,655,825,703,788,753,745,797,715,818,683,833,681,828,713,813,742,793,784,750,821,701,849,653,870,617"/>
+<area shape="rect" id="Node000123" href="$classinput_1_1MouseProvider.html#a8e3e5f3b81c23dbd9b70d5424213d2a9" title="Lists the keycodes and starts listening." alt="" coords="531,901,690,946"/>
+<area shape="poly" id="edge25_Node000001_Node000123" title=" " alt="" coords="881,614,868,675,842,749,824,787,802,825,776,860,745,891,720,906,692,917,690,912,717,902,742,886,772,857,797,822,819,785,837,747,862,673,877,618"/>
+<area shape="rect" id="Node000124" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="513,993,708,1021"/>
+<area shape="poly" id="edge27_Node000001_Node000124" title=" " alt="" coords="883,615,872,686,848,777,830,826,808,874,779,919,745,960,716,981,683,995,682,990,713,976,742,956,775,916,803,872,825,824,843,776,867,685,879,619"/>
+<area shape="rect" id="Node000126" href="$classevent_1_1Listener.html#ab1b8e77bd91ca564d388ee5f6a14c0dd" title="Subscribes to TEvent without a label (it&#39;s stored as &quot;unnamed&quot;)." alt="" coords="516,1045,705,1073"/>
+<area shape="poly" id="edge31_Node000001_Node000126" title=" " alt="" coords="886,615,882,700,875,754,863,813,845,873,820,932,787,987,745,1034,727,1047,706,1056,705,1050,724,1042,742,1031,783,984,816,930,840,872,858,812,870,753,877,699,883,619"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="226,5,419,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="511,60,394,36,392,31,515,58"/>
+<area shape="rect" id="Node000029" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="240,57,404,102"/>
+<area shape="poly" id="edge3_Node000002_Node000029" title=" " alt="" coords="510,89,406,90,403,85,515,86"/>
+<area shape="poly" id="edge4_Node000029_Node000002" title=" " alt="" coords="419,68,530,69,526,73,421,73"/>
+<area shape="rect" id="Node000032" href="$classtoast_1_1EditorCameraController.html#a94c848d3c47a4719dafc1a280d39aa9c" title="Copies position, angles, speed and mode from another controller." alt="" coords="215,126,430,171"/>
+<area shape="poly" id="edge7_Node000031_Node000032" title=" " alt="" coords="486,278,476,272,458,250,451,228,445,206,428,185,413,174,412,169,432,181,449,203,456,226,463,248,480,268,492,277"/>
+<area shape="rect" id="Node000035" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="216,195,428,222"/>
+<area shape="poly" id="edge9_Node000034_Node000035" title=" " alt="" coords="480,343,476,341,464,329,457,315,451,288,446,262,439,249,428,237,411,225,409,220,432,233,444,246,451,260,456,287,462,313,468,325,480,337,485,342"/>
+<area shape="rect" id="Node000038" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="216,247,428,274"/>
+<area shape="poly" id="edge11_Node000034_Node000038" title=" " alt="" coords="486,345,477,341,461,329,452,315,443,302,429,289,404,277,402,272,431,285,447,298,456,312,465,325,479,337,491,344"/>
+<area shape="rect" id="Node000039" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="216,299,428,326"/>
+<area shape="poly" id="edge12_Node000034_Node000039" title=" " alt="" coords="513,349,404,330,402,324,517,346"/>
+<area shape="rect" id="Node000040" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="216,351,428,378"/>
+<area shape="poly" id="edge13_Node000034_Node000040" title=" " alt="" coords="460,366,430,367,428,362,464,363"/>
+<area shape="rect" id="Node000041" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="216,403,428,430"/>
+<area shape="poly" id="edge14_Node000034_Node000041" title=" " alt="" coords="513,383,405,404,402,400,517,380"/>
+<area shape="poly" id="edge10_Node000035_Node000037" title=" " alt="" coords="230,230,216,238,186,255,157,276,111,317,107,314,154,272,183,251,213,233,234,226"/>
+<area shape="rect" id="Node000044" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="242,530,402,575"/>
+<area shape="poly" id="edge17_Node000043_Node000044" title=" " alt="" coords="513,554,404,555,402,550,517,551"/>
+<area shape="rect" id="Node000062" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="236,677,409,705"/>
+<area shape="poly" id="edge20_Node000061_Node000062" title=" " alt="" coords="521,692,410,694,409,689,525,690"/>
+<area shape="poly" id="edge23_Node000121_Node000121" title=" " alt="" coords="654,816,639,812,611,810,585,812,569,817,562,823,564,832,559,830,557,821,566,812,584,807,611,805,640,807,659,816"/>
+<area shape="rect" id="Node000122" href="$structevent_1_1__detail_1_1ProtoAutoRegister.html#a21e3e65d1483b0857c0b2b183f3c1f0a" title="Registers T under its message name, owned by the module that is loading." alt="" coords="222,832,423,876"/>
+<area shape="poly" id="edge24_Node000121_Node000122" title=" " alt="" coords="498,855,424,856,423,851,504,853"/>
+<area shape="poly" id="edge30_Node000124_Node000124" title=" " alt="" coords="656,978,642,974,611,972,582,974,566,979,562,984,569,994,564,992,557,984,563,975,581,969,611,967,643,969,662,978"/>
+<area shape="rect" id="Node000125" href="$namespaceinput_1_1__detail.html#a138583bad6fce3c61e54dcbb271c097b" title="Registers InputEvent and PlayHapticDirect, whose fields the generator can&#39;t read." alt="" coords="229,993,416,1021"/>
+<area shape="poly" id="edge28_Node000124_Node000125" title=" " alt="" coords="495,1007,416,1010,416,1005,500,1007"/>
+<area shape="poly" id="edge29_Node000125_Node000125" title=" " alt="" coords="361,978,349,974,322,972,298,974,284,979,281,984,287,994,282,992,275,984,281,975,297,969,322,967,350,969,367,978"/>
+</map>

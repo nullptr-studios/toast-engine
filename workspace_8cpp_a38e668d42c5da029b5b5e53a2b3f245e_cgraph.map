@@ -1,0 +1,13 @@
+<map id="toast::inspectorValue" name="toast::inspectorValue">
+<area shape="rect" id="Node000001" title="Formats a field the way the Inspector shows it." alt="" coords="5,61,164,89"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="456,5,563,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,58,211,38,332,23,443,20,437,21,333,29,212,43,130,63"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="462,117,556,145"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="130,87,212,107,337,122,450,130,444,130,337,127,211,112,129,92"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#aa79fa1e6cdac1b8d43240967d205aed4" title="Formats a field value the way the text format writes it." alt="" coords="212,53,386,98"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="164,73,199,75,193,76,164,78"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="385,50,438,38,443,37,386,55"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="386,95,451,115,445,115,385,101"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="434,61,584,89"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="386,73,421,75,416,75,387,78"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="input::SetHapticsMultiplier" name="input::SetHapticsMultiplier">
+<area shape="rect" id="Node000001" title="Send it to scale every effect, like input::setHapticsMultiplier()." alt="" coords="74,324,269,352"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,194,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,262,165,324,160,324,121,267"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="30,5,190,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,45,83,106,82,133,84,160,95,206,89,206,79,160,76,133,78,106,98,50"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="93,106,234,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="125,44,159,105,154,106,124,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="238,5,297,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="278,45,288,78,293,114,289,151,283,168,273,185,246,197,195,210,193,206,244,192,270,181,278,166,284,150,287,114,283,79,277,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="241,46,179,107,175,104,245,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="114,145,104,159,97,182,98,207,92,206,92,182,99,156,117,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="218,215,269,243"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="229,255,182,326,179,322,224,257"/>
+</map>

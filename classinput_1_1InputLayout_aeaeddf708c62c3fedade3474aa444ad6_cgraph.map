@@ -1,0 +1,7 @@
+<map id="input::InputLayout::readFields" name="input::InputLayout::readFields">
+<area shape="rect" id="Node000001" title="Copies the keys into the members." alt="" coords="5,28,145,72"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="193,5,356,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,37,180,33,174,35,146,42"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputLayout.html#a7e4d0fed04b2973fe7a3ce0052ba5274" title="Returns the asset type&#39;s name." alt="" coords="205,57,344,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,57,192,66,187,67,145,63"/>
+</map>

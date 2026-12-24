@@ -1,0 +1,14 @@
+<map id="curves::Curve::dimension" name="curves::Curve::dimension">
+<area shape="rect" id="Node000001" title="Returns how many channels there are, as a dimension." alt="" coords="476,81,662,109"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="607,66,595,62,569,60,545,62,532,67,529,72,535,82,530,80,524,72,529,63,544,57,569,55,596,57,612,66"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#ab56469a51f8ea16e63687815e1e043e7" title="Returns the x and y channels at t." alt="" coords="259,5,424,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="508,76,385,36,386,31,513,75"/>
+<area shape="rect" id="Node000003" href="$curves__extension_8cpp.html#a0f256513ddc771ae450968852eb3bf02" title="Makes the function behind curve:eval(t) and its typed versions." alt="" coords="5,56,207,84"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="459,91,207,78,207,73,462,87"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Curve.html#a5a77b423ff0f8fda7ebc3604a7f3b27c" title="Returns the x, y and z channels at t." alt="" coords="259,107,424,134"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="458,108,424,114,424,109,463,107"/>
+<area shape="rect" id="Node000005" href="$classcurves_1_1Curve.html#a552413b23cad0748f824f468d1d22842" title="Writes the curve as TOML, the same format load() reads." alt="" coords="255,159,428,186"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="518,114,429,148,391,161,390,155,427,143,513,115"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="257,38,174,58,173,53,261,35"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="257,104,174,87,174,82,262,102"/>
+</map>

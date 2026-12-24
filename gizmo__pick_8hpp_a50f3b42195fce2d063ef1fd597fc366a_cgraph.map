@@ -1,0 +1,5 @@
+<map id="toast::gizmoProjection" name="toast::gizmoProjection">
+<area shape="rect" id="Node000001" title="Builds the projection data for a gizmo at origin." alt="" coords="5,14,173,42"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1GizmoProjection.html#a6ca8632b0810931556d65b1f1ea8b7bc" title="Projects a world point to viewport pixels." alt="" coords="221,5,390,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,25,208,27,202,28,173,30"/>
+</map>

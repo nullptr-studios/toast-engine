@@ -1,0 +1,23 @@
+<map id="toast_settings_set_text" name="toast_settings_set_text">
+<area shape="rect" id="Node000001" title="Parses text and writes it to the setting, works for every type, vectors included." alt="" coords="5,182,179,210"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="51,182,45,173,50,163,66,157,92,155,120,158,136,166,131,167,118,163,92,160,67,162,54,167,51,173,57,181"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a0808f0a509a9e52cee494ef3dca8fcd3" title="Checks whether a value has the right type and shape and is finite." alt="" coords="231,29,424,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,180,156,133,189,107,225,84,239,79,235,83,228,89,192,112,159,137,109,183"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="227,98,428,126"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="121,179,170,157,226,134,251,129,246,131,228,140,172,161,124,183"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1params_1_1ParamBase.html#a7f4b4ad1ab771dbf43d1cf58d223569b" title="Says whether the field is a std::vector." alt="" coords="231,173,424,218"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="179,193,218,195,213,197,180,198"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1params_1_1ParamBase.html#a90ac73a1b53fa4f1cd590c5f0fcc96b4" title="Returns the names of an integer param&#39;s values." alt="" coords="231,243,424,287"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="142,207,237,236,232,239,142,213"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1params_1_1ParamBase.html#a871af2b0a4ccc4db7c42e3aff084d0fb" title="Returns the value Typed." alt="" coords="231,312,424,357"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="109,207,160,251,228,297,240,306,235,305,225,302,157,255,108,213"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="282,28,281,19,289,10,304,5,327,3,353,5,369,14,364,15,351,10,327,8,305,10,292,15,286,21,288,29"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a90fd56d9f827075f3e5ca95c70af4efc" title="Sets or clears one layer&#39;s value and resolves which value is in effect." alt="" coords="476,29,668,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="423,58,463,60,458,61,425,63"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1ParamBase.html#aba26654d06a7ec392a70bb79b4bcc6ad" title="Reads the field and converts it to a Value." alt="" coords="716,60,909,105"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="411,72,476,84,592,90,703,90,698,91,592,96,476,89,411,77"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="473,44,440,45,439,40,478,42"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="668,61,703,68,698,69,669,67"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="767,58,765,50,773,41,789,35,813,33,838,36,856,45,850,45,837,41,812,39,790,41,776,45,770,51,772,61"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="283,172,281,163,289,154,304,149,327,147,353,149,370,158,364,158,351,154,327,152,305,154,292,159,286,165,287,174"/>
+</map>

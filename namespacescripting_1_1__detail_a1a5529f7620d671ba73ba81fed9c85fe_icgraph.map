@@ -1,0 +1,36 @@
+<map id="scripting::_detail::readEventPrimitive" name="scripting::_detail::readEventPrimitive">
+<area shape="rect" id="Node000001" title="Reads a boolean (no truthiness)." alt="" coords="387,480,541,525"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="495,465,484,461,464,459,445,461,434,465,429,471,430,480,425,479,424,470,431,461,444,455,464,453,486,456,500,464"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a2b3f413eaf31a4e08d2d9b11173977cc" title="Reads the value at a stack slot into any supported event field type." alt="" coords="196,29,328,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="459,464,452,388,433,288,417,235,396,183,370,133,337,88,326,77,325,72,341,85,374,130,401,180,422,234,438,287,457,387,464,465"/>
+<area shape="rect" id="Node000009" href="$namespacescripting_1_1__detail.html#a049400694aa1d65407c41455f217637c" title="Reads any number." alt="" coords="185,99,339,143"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="456,464,445,400,424,318,408,276,389,233,365,193,337,158,326,146,324,141,341,154,370,190,394,231,413,273,429,317,451,399,462,465"/>
+<area shape="rect" id="Node000010" href="$namespacescripting_1_1__detail.html#a5c01ad93456177ef6ce1c299f74884bc" title="Reads a vec2 and rounds it; Lua has no integer vectors." alt="" coords="185,168,339,213"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="452,464,438,413,415,350,382,285,361,254,337,227,325,216,324,211,341,223,365,251,386,282,420,348,443,411,458,465"/>
+<area shape="rect" id="Node000011" href="$namespacescripting_1_1__detail.html#a49752030964433a8c3fc115f87e74d12" title="Reads a vec3 and rounds it." alt="" coords="185,237,339,282"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="446,466,429,428,405,383,374,337,337,296,324,285,322,280,341,292,378,334,410,380,434,425,452,466"/>
+<area shape="rect" id="Node000012" href="$namespacescripting_1_1__detail.html#a77b50e17ed2647c2a6d1f5f45de51adb" title="Reads a vec4 and rounds it." alt="" coords="185,307,339,351"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="436,468,393,417,337,366,321,354,319,349,341,362,397,413,441,467"/>
+<area shape="rect" id="Node000013" href="$namespacescripting_1_1__detail.html#a47a8acf4631f009f5a41d74e66151f14" title="Reads a quat userdata." alt="" coords="185,376,339,421"/>
+<area shape="poly" id="edge10_Node000001_Node000013" title=" " alt="" coords="409,473,338,435,316,424,314,419,340,431,414,471"/>
+<area shape="rect" id="Node000014" href="$namespacescripting_1_1__detail.html#a5d7102c267c99a02f40e3c03823c643c" title="Reads a vec2 userdata." alt="" coords="185,445,339,490"/>
+<area shape="poly" id="edge11_Node000001_Node000014" title=" " alt="" coords="369,488,340,483,338,478,374,485"/>
+<area shape="rect" id="Node000015" href="$namespacescripting_1_1__detail.html#af23e71d3d6a3534a86063bc03deb4495" title="Reads a vec3 userdata." alt="" coords="185,515,339,559"/>
+<area shape="poly" id="edge12_Node000001_Node000015" title=" " alt="" coords="370,520,340,526,338,522,374,517"/>
+<area shape="rect" id="Node000016" href="$namespacescripting_1_1__detail.html#a44648b88826f1623263173a7be67488a" title="Reads a vec4 userdata." alt="" coords="185,584,339,629"/>
+<area shape="poly" id="edge13_Node000001_Node000016" title=" " alt="" coords="409,534,340,574,316,586,313,581,338,569,413,531"/>
+<area shape="rect" id="Node000017" href="$namespacescripting_1_1__detail.html#af12e42c9ec2e8f3fb77af0d4d0f57108" title="Reads a Lua integer; floats are refused." alt="" coords="185,653,339,698"/>
+<area shape="poly" id="edge14_Node000001_Node000017" title=" " alt="" coords="440,535,397,591,341,643,322,655,318,651,337,639,393,588,436,539"/>
+<area shape="rect" id="Node000018" href="$namespacescripting_1_1__detail.html#ae58c830732d2fef03d52e7ac6b7c790a" title="Reads a string (numbers aren&#39;t coerced)." alt="" coords="185,723,339,767"/>
+<area shape="poly" id="edge15_Node000001_Node000018" title=" " alt="" coords="451,537,434,579,410,625,378,671,341,712,325,724,321,720,337,708,374,668,405,622,429,577,448,541"/>
+<area shape="rect" id="Node000019" href="$namespacescripting_1_1__detail.html#a4112a6030c9008acc2c440fae0e829b1" title="Reads a node from a Node userdata, a script self table, or nil (no node)." alt="" coords="185,792,339,837"/>
+<area shape="poly" id="edge16_Node000001_Node000019" title=" " alt="" coords="456,538,443,593,420,657,386,723,365,754,341,782,326,794,323,789,337,778,361,750,382,720,415,655,438,592,454,542"/>
+<area shape="rect" id="Node000020" href="$namespacescripting_1_1__detail.html#a5850fa5f6c9fd8c5e5b19ca4ba398989" title="Same as the Box overload, as a raw pointer (nullptr for nil or a dead node)." alt="" coords="185,861,339,906"/>
+<area shape="poly" id="edge17_Node000001_Node000020" title=" " alt="" coords="460,538,451,606,429,688,413,731,394,774,370,814,341,851,326,863,324,859,337,847,365,811,389,771,408,729,424,686,445,605,458,543"/>
+<area shape="rect" id="Node000021" href="$namespacescripting_1_1__detail.html#abc6dc31dfcc0c934b2771433135e2690" title="Reads a UID from an integer or an 11&#45;character UID string (empty string means none)." alt="" coords="185,931,339,975"/>
+<area shape="poly" id="edge18_Node000001_Node000021" title=" " alt="" coords="463,538,457,617,438,718,422,771,401,824,374,875,341,920,327,933,324,928,337,917,370,872,396,822,417,769,433,716,452,617,460,542"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="291,15,281,10,262,8,244,10,233,15,229,21,230,29,225,29,224,19,230,10,243,5,262,3,282,5,296,13"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a6e16af626036d05e2cbe160957d8b9a8" title="Reads one named field of the payload table." alt="" coords="5,29,137,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="179,53,139,54,136,50,183,50"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="100,15,90,10,71,8,53,10,43,15,38,21,39,29,34,29,33,19,39,10,52,5,71,3,91,5,105,12"/>
+</map>

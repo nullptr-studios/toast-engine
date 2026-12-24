@@ -1,0 +1,15 @@
+<map id="audio::AudioEmitterBase" name="audio::AudioEmitterBase">
+<area shape="rect" id="Node000001" title="Plays one event from a place in the world." alt="" coords="312,84,494,112"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioBoxEmitter.html" title="Plays an event from the closest point of a box to the listener, such as a waterfall or a wall of mach..." alt="" coords="556,5,731,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="453,75,542,43,582,34,587,33,543,48,455,80"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioCapsuleEmitter.html" title="Plays an event from the closest point of a capsule to the listener, such as a stretch of river or a p..." alt="" coords="542,57,745,85"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="509,83,544,82,539,83,510,89"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioEmitter3D.html" title="Plays an event from the node&#39;s own position." alt="" coords="559,109,728,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="510,106,561,114,556,114,510,112"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioSphereEmitter.html" title="Plays an event from the closest point of a sphere to the listener, such as a bonfire or a crowd." alt="" coords="546,161,741,189"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="456,115,543,146,587,161,582,160,542,151,455,120"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html" title="A node that exists in the world with a position, rotation and scale." alt="" coords="150,84,264,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,95,314,97,309,98,280,100"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree." alt="" coords="5,84,102,112"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,95,152,97,147,99,118,100"/>
+</map>

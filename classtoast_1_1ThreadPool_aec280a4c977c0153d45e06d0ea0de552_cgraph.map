@@ -1,0 +1,7 @@
+<map id="toast::ThreadPool::~ThreadPool" name="toast::ThreadPool::~ThreadPool">
+<area shape="rect" id="Node000001" title="Waits for every queued job, then stops and joins the workers." alt="" coords="5,40,149,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ThreadPool.html#adf9e87ed36a7eaf11a53e7e18598ed44" title="Stops the workers once both queues are empty and joins them." alt="" coords="197,5,340,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,47,184,42,179,44,150,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ThreadPool.html#a4a2d6ba3b1eb148b98b0519e2c4a38ec" title="Blocks until both queues are empty and no job is running." alt="" coords="197,75,340,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,73,184,81,179,82,149,78"/>
+</map>

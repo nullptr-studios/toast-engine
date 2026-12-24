@@ -1,0 +1,7 @@
+<map id="toast::ProfilerSections::leaveAll" name="toast::ProfilerSections::leaveAll">
+<area shape="rect" id="Node000001" title="Leaves both sections, innermost first." alt="" coords="217,40,380,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ProfilerSections.html#a7336874b727a7c62976d5b6de3e9b904" title="Brings the open sections in line with mode and world." alt="" coords="5,5,169,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,47,169,44,169,38,204,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ProfilerSections.html#a8a105173b3178edbef33ebd25a06fc5c" title="Leaves any open sections." alt="" coords="5,75,169,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,79,170,86,169,81,204,78"/>
+</map>

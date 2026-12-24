@@ -1,0 +1,9 @@
+<map id="toast::console::_detail::clampedInteger" name="toast::console::_detail::clampedInteger">
+<area shape="rect" id="Node000001" title="Narrows a typed integer to a field&#39;s type, clamping instead of wrapping." alt="" coords="5,49,170,94"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="265,5,354,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,49,252,32,247,34,171,55"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/max.html#" title=" " alt="" coords="218,57,401,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,69,204,71,199,72,170,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/min.html#" title=" " alt="" coords="220,109,399,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="170,88,235,105,230,106,170,93"/>
+</map>

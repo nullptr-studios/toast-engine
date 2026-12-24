@@ -1,0 +1,27 @@
+<map id="toast::params::Registry::applyPending" name="toast::params::Registry::applyPending">
+<area shape="rect" id="Node000001" title="Applies every queued write, then runs pending restore, save and per&#45;group save requests." alt="" coords="5,160,179,205"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#adb2bcdbefd3a2e9a7241a59e4c984bbe" title="Finds a param by full path." alt="" coords="236,5,410,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,158,161,109,192,83,225,60,238,55,234,59,228,65,195,87,164,113,116,161"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/get_id.html#" title=" " alt="" coords="238,74,408,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="130,157,176,133,226,111,247,105,243,108,228,115,178,138,134,161"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1ParamBase.html#a45da5a64406ccb011224b384fcdbfac5" title="Returns the group this param belongs to." alt="" coords="227,125,419,170"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="178,167,214,163,209,166,180,172"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1Registry.html#a3e60724615e7b9a1d574a3b26251a4c6" title="Returns every live group in construction order &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;safe&lt;/spa..." alt="" coords="236,195,410,239"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="178,193,223,200,218,203,180,198"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1params_1_1ParamBase.html#abf2996f20c0679992a96638643e2975d" title="Returns the display and storage kind." alt="" coords="227,264,419,309"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="134,203,228,249,244,257,239,258,226,254,134,208"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1params_1_1ParamBase.html#a90fd56d9f827075f3e5ca95c70af4efc" title="Sets or clears one layer&#39;s value and resolves which value is in effect." alt="" coords="227,333,419,378"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="110,202,160,261,193,292,228,319,238,326,232,326,225,323,189,296,156,264,110,208"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Registry.html#adda1e9abe3299b90022f3ddb38e20b75" title="Finds a live group by name." alt="" coords="476,5,650,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,25,464,27,459,29,411,30"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1params_1_1ParamBase.html#a0808f0a509a9e52cee494ef3dca8fcd3" title="Checks whether a value has the right type and shape and is finite." alt="" coords="467,303,659,347"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="419,350,454,348,449,349,420,355"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1params_1_1ParamBase.html#aba26654d06a7ec392a70bb79b4bcc6ad" title="Reads the field and converts it to a Value." alt="" coords="707,333,900,378"/>
+<area shape="poly" id="edge14_Node000008_Node000010" title=" " alt="" coords="419,356,467,357,659,357,695,359,689,359,659,362,467,362,420,361"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1params_1_1ParamBase.html#a341266ce6b181fe851092065101effcf" title="Applies the highest acceptable layer value, or the default, skips Layer::project for Kind::user param..." alt="" coords="467,423,659,467"/>
+<area shape="poly" id="edge13_Node000008_Node000012" title=" " alt="" coords="385,376,489,417,484,417,384,381"/>
+<area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="464,329,435,335,434,330,469,328"/>
+<area shape="poly" id="edge9_Node000009_Node000009" title=" " alt="" coords="518,301,516,293,524,284,540,278,563,276,589,279,606,288,601,287,588,284,563,281,541,283,527,288,521,294,522,303"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="660,335,694,341,689,342,660,340"/>
+<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="758,331,756,323,764,314,780,309,804,307,829,309,847,318,841,318,828,314,803,312,781,314,767,319,761,325,762,334"/>
+</map>

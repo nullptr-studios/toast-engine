@@ -1,0 +1,16 @@
+<map id="editor::EditorExtension::beforeReload" name="editor::EditorExtension::beforeReload">
+<area shape="rect" id="Node000001" title="Saves every editing workspace to the reload stash, then removes them all." alt="" coords="5,105,175,150"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1__detail_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at." alt="" coords="223,5,413,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,102,222,60,240,55,235,58,224,65,136,107"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1EditorExtension.html#a828e8be663e005dc3db2466b7ec84710" title="Detaches every workspace from the viewport: owner, secondary owner, camera override,..." alt="" coords="233,75,402,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,114,220,109,215,112,176,119"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#a4e6db38230f33b657e53ffe272c47c1b" title="Returns whether the workspace has a tree." alt="" coords="226,143,410,171"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="175,136,212,142,207,144,175,141"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1ExtensionContext.html#aa8caf86c0f5ab07812ee61db33636bea" title="Keeps bytes across a hot reload of your library." alt="" coords="229,195,406,239"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="145,148,224,180,242,189,237,189,222,185,144,153"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="461,83,606,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="402,94,448,96,443,98,403,100"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="496,82,491,74,495,65,510,59,534,57,559,59,574,68,569,68,558,64,534,62,511,64,499,69,496,74,501,83"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="466,143,601,171"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="410,154,453,157,448,157,410,160"/>
+</map>

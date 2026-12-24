@@ -1,0 +1,7 @@
+<map id="assets::Prefab::writeGroup" name="assets::Prefab::writeGroup">
+<area shape="rect" id="Node000001" title="Writes a .Group block, fields indented four spaces." alt="" coords="447,5,640,33"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#ae488ee82843eb02ba77f0cf75118b264" title="Writes a chunk in text form." alt="" coords="211,5,399,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,19,399,22,399,17,434,19"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a53150af8f3a7a8ccbc1f9d18856714ad" title="Writes the text format, starting with ~format @int = 7; long arrays and signal lists wrap at 90 colum..." alt="" coords="5,5,163,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="192,19,163,22,163,17,198,19"/>
+</map>

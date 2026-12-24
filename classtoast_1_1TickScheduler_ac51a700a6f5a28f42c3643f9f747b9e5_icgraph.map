@@ -1,0 +1,7 @@
+<map id="toast::TickScheduler::registerInteraction" name="toast::TickScheduler::registerInteraction">
+<area shape="rect" id="Node000001" title="Records that two nodes touch each other&#39;s Lua, both ways." alt="" coords="281,36,434,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1PlayWorkspace.html#accdbde156deabe6fe63b78f3f1fea136" title="Keeps two nodes out of the same parallel batch." alt="" coords="38,5,200,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,47,200,41,200,35,268,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#aed759b095af1b856be6dd244597782ec" title="Records a Lua interaction; wave plans pick it up on the next frame." alt="" coords="5,74,233,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="268,69,233,76,233,71,262,70"/>
+</map>

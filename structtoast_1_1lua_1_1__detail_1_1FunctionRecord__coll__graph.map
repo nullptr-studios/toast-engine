@@ -1,0 +1,17 @@
+<map id="toast::lua::_detail::FunctionRecord" name="toast::lua::_detail::FunctionRecord">
+<area shape="rect" id="Node000001" title="One bound C++ function, Lua closures hold a raw pointer to it as a light userdata upvalue." alt="" coords="228,241,362,285"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,143,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,173,256,239,252,242,128,178"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="16,14,118,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="70,54,75,123,70,122,68,59"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="169,132,291,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="237,172,254,215,273,241,268,239,249,218,234,177"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="183,14,285,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="235,55,233,132,228,130,231,59"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="315,132,364,159"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="331,172,306,242,302,238,327,175"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="388,132,474,159"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="414,170,368,219,334,243,332,238,364,215,409,172"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="362,5,500,50"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="433,64,434,132,429,130,430,68"/>
+</map>

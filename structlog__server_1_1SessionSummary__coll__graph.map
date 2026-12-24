@@ -1,0 +1,11 @@
+<map id="log_server::SessionSummary" name="log_server::SessionSummary">
+<area shape="rect" id="Node000001" title=" " alt="" coords="197,106,408,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,160,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,37,216,80,273,105,268,106,214,84,123,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="184,5,275,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,43,295,106,290,105,246,48"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="299,5,453,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="362,45,337,84,316,108,313,103,332,80,357,48"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="477,5,579,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="498,41,421,84,354,108,352,103,419,80,493,42"/>
+</map>

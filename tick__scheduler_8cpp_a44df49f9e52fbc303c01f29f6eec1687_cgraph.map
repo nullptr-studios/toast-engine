@@ -1,0 +1,14 @@
+<map id="toast::_detail::planWave" name="toast::_detail::planWave">
+<area shape="rect" id="Node000001" title="Splits a wave into jobs so that no Lua interpreter is used by two jobs." alt="" coords="5,107,184,134"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="261,5,386,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,104,231,49,266,37,261,40,233,54,123,108"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1__detail_1_1InterpreterSets.html#a020fa60e324fa3da1e76368c863f7f35" title="Returns the representative of an interpreter&#39;s set, compressing the path on the way." alt="" coords="464,129,647,174"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,104,212,94,277,86,347,85,416,93,458,104,499,122,494,122,457,109,416,98,347,90,277,92,212,99,158,109"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/make_move_iterator.html#" title=" " alt="" coords="232,107,416,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="183,118,219,120,214,121,185,123"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="237,159,410,186"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="159,132,247,153,242,156,159,138"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1__detail_1_1InterpreterSets.html#a30a750fd8eaae5efef089bb5e0c8c914" title="Merges the sets of two interpreters." alt="" coords="232,210,416,255"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="119,132,171,163,233,195,248,204,242,204,230,200,168,167,118,137"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="389,207,473,180,478,179,390,212"/>
+</map>

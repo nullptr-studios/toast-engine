@@ -1,0 +1,5 @@
+<map id="curves::Curve::setPoints" name="curves::Curve::setPoints">
+<area shape="rect" id="Node000001" title="Replaces the points of one channel, in memory only." alt="" coords="5,5,184,33"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Spline.html#af54db937af0e53e5381aadd95f0af34c" title="Creates an empty spline, valid() is false and eval() returns 0." alt="" coords="232,5,392,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,17,219,19,214,19,184,22"/>
+</map>

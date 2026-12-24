@@ -1,0 +1,9 @@
+<map id="scripting::LuaState::Lock::unlock" name="scripting::LuaState::Lock::unlock">
+<area shape="rect" id="Node000001" title="Releases early; safe to call twice." alt="" coords="5,36,148,81"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a3b4c8b77b7de478c387004aba255aa33" title="Undoes acquire(); runs pending destroyers first when it&#39;s the outermost lock." alt="" coords="196,36,338,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,56,183,58,178,59,149,61"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a1455b0c92a2e8516e632c8373aa6cafb" title="Runs queued destroyers until none are left (a destroyer may queue more)." alt="" coords="386,5,528,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,44,373,41,368,42,339,49"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/next.html#" title=" " alt="" coords="418,74,496,102"/>
+<area shape="poly" id="edge3_Node000002_Node000008" title=" " alt="" coords="339,67,406,79,400,79,338,72"/>
+</map>

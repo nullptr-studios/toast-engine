@@ -1,0 +1,9 @@
+<map id="toast::INodeOwner::unregisterDependency" name="toast::INodeOwner::unregisterDependency">
+<area shape="rect" id="Node000001" title="Removes an edge added by registerDependency()." alt="" coords="478,36,646,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#a2d7716ab7cff9a3c78a236c7d27439f6" title="Finds the nearest Node3D ancestor again and moves the tick dependency to it." alt="" coords="197,5,430,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="460,46,430,45,430,39,465,46"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#ace86075240044e0fc28c8da7031077e1" title="Removes an edge added with addDependsOn()." alt="" coords="199,74,428,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="465,70,429,77,428,71,460,70"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#a497a95970b5ecf040765b59637507141" title="Finds the transform parent and registers the tick dependency on it; runs before any derived init()." alt="" coords="5,14,149,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,28,150,30,149,25,184,27"/>
+</map>

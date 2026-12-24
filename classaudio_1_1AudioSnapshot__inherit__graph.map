@@ -1,0 +1,7 @@
+<map id="audio::AudioSnapshot" name="audio::AudioSnapshot">
+<area shape="rect" id="Node000001" title="A snapshot of the FMOD Studio mixer, written when its strings bank is imported." alt="" coords="5,157,168,184"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioObject.html" title="An FMOD object&#39;s kind, name, path and GUID, read from a TOML file." alt="" coords="14,81,159,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,123,89,157,84,155,85,126"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Data.html" title="A TOML asset whose keys and types come from a Schema." alt="" coords="35,5,138,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,46,89,81,84,80,85,51"/>
+</map>

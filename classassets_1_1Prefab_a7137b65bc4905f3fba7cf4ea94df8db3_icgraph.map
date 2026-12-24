@@ -1,0 +1,7 @@
+<map id="assets::Prefab::writeSubgroup" name="assets::Prefab::writeSubgroup">
+<area shape="rect" id="Node000001" title="Writes a ..Subgroup block, fields indented eight spaces." alt="" coords="483,5,698,33"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a76c95a1407348f96e0b2b6af376bd20c" title="Writes a .Group block, fields indented four spaces." alt="" coords="242,5,435,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,19,435,22,435,17,470,19"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#ae488ee82843eb02ba77f0cf75118b264" title="Writes a chunk in text form." alt="" coords="5,5,194,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="223,19,194,22,194,17,229,19"/>
+</map>

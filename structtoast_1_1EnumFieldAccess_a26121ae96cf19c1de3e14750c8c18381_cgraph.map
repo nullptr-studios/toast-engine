@@ -1,0 +1,5 @@
+<map id="toast::EnumFieldAccess::get" name="toast::EnumFieldAccess::get">
+<area shape="rect" id="Node000001" title="Reads the enum as a 64&#45;bit integer." alt="" coords="5,5,210,33"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1FieldAccess.html#a45ad5da92b47b5e95c4b06e792291e90" title="Copies the field into a std::any." alt="" coords="258,5,425,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,17,245,19,239,19,210,22"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="scripting::_detail::resolveMarker" name="scripting::_detail::resolveMarker">
+<area shape="rect" id="Node000001" title="Reflection entry for a node type marker, the bare Node marker means toast::Node; raises for asset mar..." alt="" coords="210,75,339,119"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="303,59,293,56,274,53,257,55,246,60,241,66,242,75,238,73,236,65,243,56,255,50,274,48,295,50,309,59"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#a3332fc67118f71ae1bb2f01e139f65a3" title="node:create(Node3D)" alt="" coords="5,5,162,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,70,147,53,147,48,199,68"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#a9fd57b5b1fde3ec11b97a03b94786ff9" title="node:getChildren(Node3D)" alt="" coords="5,75,162,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,98,163,100,162,94,197,96"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1NodeProxy.html#aaac24d371eba8e85fe18aefce582355a" title="node:searchType(Node3D) with a type marker" alt="" coords="5,144,162,189"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="199,124,148,146,146,141,194,126"/>
+</map>

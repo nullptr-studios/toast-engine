@@ -1,0 +1,5 @@
+<map id="audio::AudioSystem::setSnapshotIntensity" name="audio::AudioSystem::setSnapshotIntensity">
+<area shape="rect" id="Node000001" title="Sets the intensity parameter of an active snapshot, logs a warning when it isn&#39;t active." alt="" coords="5,5,172,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="220,14,309,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,25,207,27,202,28,172,30"/>
+</map>

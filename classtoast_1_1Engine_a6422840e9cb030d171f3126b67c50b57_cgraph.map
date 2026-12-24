@@ -1,0 +1,16 @@
+<map id="toast::Engine::startGame" name="toast::Engine::startGame">
+<area shape="rect" id="Node000001" title="Loads the project&#39;s start scene, the gameplay.init_scene setting." alt="" coords="5,141,189,169"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="237,141,406,169"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,153,223,154,218,156,190,158"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/async.html#" title=" " alt="" coords="487,5,574,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,139,384,93,417,67,453,44,475,36,470,38,455,48,420,71,387,97,338,143"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1UID.html#ab602137a774b807a69ceb6b81aec3d73" title="Returns the 11&#45;character text form." alt="" coords="473,57,588,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="351,138,453,94,472,90,467,92,455,99,354,143"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="456,133,606,178"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="406,153,442,155,437,156,407,158"/>
+<area shape="rect" id="Node000218" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="464,201,597,229"/>
+<area shape="poly" id="edge6_Node000002_Node000218" title=" " alt="" coords="372,167,468,196,462,197,372,172"/>
+<area shape="rect" id="Node000219" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="454,253,607,298"/>
+<area shape="poly" id="edge7_Node000002_Node000219" title=" " alt="" coords="343,167,394,201,455,238,466,246,461,245,453,243,391,205,342,172"/>
+<area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="491,131,489,123,496,114,510,108,531,106,553,109,568,118,563,118,552,114,531,111,511,113,499,118,494,124,495,134"/>
+</map>

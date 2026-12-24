@@ -1,0 +1,7 @@
+<map id="toast::gizmo::custom" name="toast::gizmo::custom">
+<area shape="rect" id="Node000001" title="Shows a custom gizmo, see IGizmos::custom()." alt="" coords="5,29,164,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="50,29,44,20,49,11,63,5,85,3,108,5,122,14,117,14,107,10,84,8,64,10,53,15,50,20,55,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="212,29,357,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="164,41,199,43,193,43,164,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="250,28,244,20,249,11,262,5,284,3,308,5,322,14,317,14,306,10,284,8,264,10,252,15,250,20,255,30"/>
+</map>

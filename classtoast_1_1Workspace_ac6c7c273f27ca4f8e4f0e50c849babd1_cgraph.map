@@ -1,0 +1,6 @@
+<map id="toast::Workspace::viewportCamera" name="toast::Workspace::viewportCamera">
+<area shape="rect" id="Node000001" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="5,21,204,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="252,29,397,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,41,239,43,234,43,204,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="286,28,280,20,285,11,300,5,324,3,350,5,366,14,360,14,349,10,324,8,301,10,289,15,286,20,291,30"/>
+</map>

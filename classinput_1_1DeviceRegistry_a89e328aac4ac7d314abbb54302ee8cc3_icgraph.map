@@ -1,0 +1,12 @@
+<map id="input::DeviceRegistry::parse" name="input::DeviceRegistry::parse">
+<area shape="rect" id="Node000001" title="Resolves a name within a device." alt="" coords="416,60,577,104"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga870b9fdc7134848d5aad7fbf1623a6c6" title="Resolves a keycode name like controller/left_stick." alt="" coords="215,68,368,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="398,82,369,84,368,79,403,82"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="325,52,314,49,291,47,270,49,258,53,256,59,261,68,256,67,250,59,255,49,269,43,291,41,316,44,330,53"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="29,29,143,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="197,65,143,56,143,51,202,64"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1Bind.html#a935dd38f61ee68e176fe32198dc8d1f2" title="Reads a [[bind]] table." alt="" coords="5,105,167,133"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="202,98,166,107,165,102,197,99"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="120,15,109,10,86,8,65,10,53,15,50,20,56,28,50,29,45,20,49,11,63,5,86,3,110,5,125,13"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="119,90,109,86,86,84,65,86,53,91,50,96,56,105,50,105,45,96,49,87,63,81,86,79,110,81,125,90"/>
+</map>

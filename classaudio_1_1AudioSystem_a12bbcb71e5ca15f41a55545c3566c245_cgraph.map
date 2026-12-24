@@ -1,0 +1,5 @@
+<map id="audio::AudioSystem::setParameter" name="audio::AudioSystem::setParameter">
+<area shape="rect" id="Node000001" title="Sets a parameter on the shared instance of an event, as 1 or 0." alt="" coords="5,5,157,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#af6beb8d3c4277fa4ddd026c7687581e3" title="Sets a parameter on the shared instance of an event." alt="" coords="205,5,356,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,25,192,27,187,28,157,30"/>
+</map>

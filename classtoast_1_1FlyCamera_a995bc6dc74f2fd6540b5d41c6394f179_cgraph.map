@@ -1,0 +1,20 @@
+<map id="toast::FlyCamera::tick" name="toast::FlyCamera::tick">
+<area shape="rect" id="Node000001" title="Starts or stops with the setting, then moves and pushes the camera." alt="" coords="5,113,171,141"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="473,29,618,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,110,164,90,218,73,280,60,343,51,460,44,455,46,344,57,281,65,219,78,166,95,120,115"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1FlyCamera.html#a96f3292bf6ee8cf7767f09a0dcdc9ab7" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="219,139,390,166"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="171,134,206,140,201,142,172,140"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1EditorCameraController.html#afc6efb2f4e085cdec3eacc135a8145e8" title="Applies held movement keys and writes the result into the camera." alt="" coords="438,220,653,264"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="121,139,219,175,323,201,425,223,420,223,322,206,218,180,121,144"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1FlyCamera.html#a2b002b4a0abb4271c2d8c7398baeaefe" title="Hands the camera back to the game and lets go of WASD, does nothing when it isn&#39;t flying." alt="" coords="220,87,389,114"/>
+<area shape="poly" id="edge8_Node000001_Node000017" title=" " alt="" coords="170,114,207,112,202,114,172,119"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="504,28,498,20,503,11,519,5,546,3,574,5,591,14,585,14,573,10,546,8,520,10,507,15,503,20,509,29"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="365,136,388,124,403,110,411,95,420,81,437,66,456,60,461,57,439,71,425,84,416,98,407,113,392,128,367,140"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1EditorCameraController.html#ac56e4d7f2102bd32cadf4315cec94cea" title="Switches to free mode and puts the camera at a pose (Frame Selected, Align to Camera)." alt="" coords="438,150,653,195"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="390,157,425,162,420,163,391,162"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1EditorCameraController.html#a4843b42c5a2a31e724445b0175ef74e3" title="Turns input on or off, turning it off releases every held key and stops mouse look." alt="" coords="438,81,653,126"/>
+<area shape="poly" id="edge6_Node000003_Node000009" title=" " alt="" coords="375,136,425,128,420,129,376,141"/>
+<area shape="poly" id="edge7_Node000003_Node000010" title=" " alt="" coords="339,164,439,205,460,214,455,214,437,210,338,170"/>
+<area shape="poly" id="edge9_Node000017_Node000002" title=" " alt="" coords="364,84,437,66,471,60,466,62,439,71,366,89"/>
+<area shape="poly" id="edge10_Node000017_Node000009" title=" " alt="" coords="389,99,425,101,420,102,390,104"/>
+</map>

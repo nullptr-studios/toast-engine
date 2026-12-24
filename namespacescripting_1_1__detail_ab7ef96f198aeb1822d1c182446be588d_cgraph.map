@@ -1,0 +1,24 @@
+<map id="scripting::_detail::pushEvent" name="scripting::_detail::pushEvent">
+<area shape="rect" id="Node000001" title="Pushes an event as a table with one key per field, what a Lua subscriber receives." alt="" coords="5,145,135,190"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="33,145,32,135,39,126,51,121,70,119,90,121,104,129,99,131,89,126,70,124,53,126,42,131,38,137,39,145"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#aa0218f1f7488cf495b93ebe248df8e84" title="Pushes an empty table sized for the event&#39;s fields." alt="" coords="193,52,324,97"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="112,143,181,107,195,102,191,106,184,111,115,147"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a82df0e952f8c7c9c95252ad397140e7d" title="Pushes any supported event field value; the mirror of readEventIndex()." alt="" coords="192,145,325,190"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="134,165,178,166,174,169,136,170"/>
+<area shape="rect" id="Node000195" href="$namespacescripting_1_1__detail.html#ab37c5e8cf55c40ab3fbc1c96a071045e" title="Pops the top value into the table below it." alt="" coords="183,239,334,283"/>
+<area shape="poly" id="edge13_Node000001_Node000195" title=" " alt="" coords="117,188,200,230,195,232,116,193"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="222,51,221,42,227,33,240,27,258,25,279,28,292,36,287,37,277,33,258,31,241,33,230,37,226,43,227,52"/>
+<area shape="poly" id="edge10_Node000003_Node000003" title=" " alt="" coords="222,144,221,135,227,126,240,121,258,119,279,121,292,129,287,130,277,126,258,124,241,126,230,131,226,137,227,146"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="399,5,540,50"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="288,143,332,107,355,82,380,60,392,56,387,59,384,64,359,86,336,111,291,147"/>
+<area shape="rect" id="Node000192" href="$namespacescripting_1_1__detail.html#a638f2109f51a7f805f5ed5c6707414e9" title="Pushes an empty array table." alt="" coords="404,99,536,143"/>
+<area shape="poly" id="edge6_Node000003_Node000192" title=" " alt="" coords="324,151,391,138,386,140,326,156"/>
+<area shape="rect" id="Node000193" href="$namespacescripting_1_1__detail.html#a9a3b5bc2568d091ede5e72fc06fc10c4" title="Pushes a boolean." alt="" coords="392,192,548,237"/>
+<area shape="poly" id="edge8_Node000003_Node000193" title=" " alt="" coords="325,180,379,193,373,194,325,185"/>
+<area shape="rect" id="Node000194" href="$namespacescripting_1_1__detail.html#a035985ffc57191de5790b2903d3937d6" title="Pops the top value into array[i]." alt="" coords="382,285,557,330"/>
+<area shape="poly" id="edge11_Node000003_Node000194" title=" " alt="" coords="315,188,336,200,360,223,384,247,422,277,416,276,380,251,357,227,332,204,314,193"/>
+<area shape="poly" id="edge7_Node000192_Node000192" title=" " alt="" coords="429,97,428,89,435,80,449,74,470,72,493,75,508,83,502,84,491,80,470,77,450,79,438,84,433,90,434,99"/>
+<area shape="poly" id="edge9_Node000193_Node000193" title=" " alt="" coords="429,190,428,182,435,173,449,167,470,165,493,168,508,177,502,177,491,173,470,171,450,173,438,177,433,183,434,193"/>
+<area shape="poly" id="edge12_Node000194_Node000194" title=" " alt="" coords="430,283,428,275,435,266,449,261,470,259,493,261,508,271,503,270,491,266,470,264,450,266,438,271,433,277,434,286"/>
+<area shape="poly" id="edge14_Node000195_Node000195" title=" " alt="" coords="222,237,221,229,227,220,240,214,258,212,279,214,292,223,287,223,277,220,258,217,241,219,230,224,226,230,227,239"/>
+</map>

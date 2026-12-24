@@ -1,0 +1,9 @@
+<map id="scripting::AssetProxy::toString" name="scripting::AssetProxy::toString">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,164,102"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="254,5,347,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,55,241,35,236,37,165,60"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="226,57,375,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,77,213,78,207,80,164,82"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="212,125,389,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="164,99,236,120,231,121,164,104"/>
+</map>

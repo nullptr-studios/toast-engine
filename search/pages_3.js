@@ -1,7 +1,25 @@
 var searchData=
 [
-  ['definition_0',['Definition',['../md_docs_2event__system.html#autotoc_md3',1,'Event Definition'],['../md_docs_2event__system.html#autotoc_md9',1,'Event Definition']]],
-  ['dependency_20graph_1',['Dependency graph',['../md_docs_2world.html#autotoc_md95',1,'']]],
-  ['dispatching_20events_2',['Dispatching Events',['../md_docs_2event__system.html#autotoc_md7',1,'Dispatching Events'],['../md_docs_2event__system.html#autotoc_md16',1,'Dispatching Events']]],
-  ['documents_3',['Authoring documents',['../md_docs_2ui.html#autotoc_md80',1,'']]]
+  ['4_20a_20new_20node_20type_0',['4. A new node type',['../tutorial_node_type.html',1,'tutorials']]],
+  ['4_20coins_3a_20triggers_20and_20prefabs_1',['4. Coins: triggers and prefabs',['../tutorial_coin_rush_coins.html',1,'tutorial_coin_rush']]],
+  ['4_20gravity_20locking_20and_20clearing_20lines_2',['4. Gravity, locking and clearing lines',['../tutorial_tetris_falling.html',1,'tutorial_tetris']]],
+  ['4_20the_20ball_20in_20c_3',['4. The ball, in C++',['../tutorial_pong_ball.html',1,'tutorial_pong']]],
+  ['4_20the_20viewport_4',['4. The viewport',['../start_editor_tour.html#autotoc_md4-the-viewport',1,'']]],
+  ['4_20your_20first_20project_5',['4. Your first project',['../start_install.html#autotoc_md4-your-first-project',1,'']]],
+  ['45_20degree_20view_6',['Why the camera is 18 m away with a 45 degree view',['../tutorial_pong_court.html#why-the-camera-is-18-m-away-with-a-45-degree-view',1,'']]],
+  ['4_3a_20a_20state_20machine_7',['Step 4: a state machine',['../tutorial_lua_object.html#step-4-a-state-machine',1,'']]],
+  ['4_3a_20buffers_8',['Step 4: buffers',['../tutorial_renderer_dx12.html#step-4-buffers',1,'']]],
+  ['4_3a_20editorviewport_9',['Step 4: EditorViewport',['../tutorial_renderer_editor.html#step-4-editorviewport',1,'']]],
+  ['4_3a_20events_20and_20proto_20traits_10',['Step 4: events and proto traits',['../tutorial_editor_tool.html#step-4-events-and-proto-traits',1,'']]],
+  ['4_3a_20fields_20that_20behave_20like_20the_20inspector_20s_11',['Step 4: fields that behave like the inspector&apos;s',['../tutorial_editor_ui.html#step-4-fields-that-behave-like-the-inspectors',1,'']]],
+  ['4_3a_20fold_20controls_20into_20actions_20once_20per_20frame_12',['Step 4: fold controls into actions, once per frame',['../tutorial_input.html#step-4-fold-controls-into-actions-once-per-frame',1,'']]],
+  ['4_3a_20init_20destroy_20and_20the_20inspector_20warning_13',['Step 4: init, destroy and the inspector warning',['../tutorial_node_type.html#step-4-init-destroy-and-the-inspector-warning',1,'']]],
+  ['4_3a_20reloading_14',['Step 4: reloading',['../tutorial_asset_type.html#step-4-reloading',1,'']]],
+  ['4_3a_20settings_15',['4: settings',['../tutorial_extension.html#step-4-settings',1,'Step 4: settings'],['../tutorial_physics.html#step-4-settings-1',1,'Step 4: settings']]],
+  ['4_3a_20the_20extension_20and_20its_20hooks_16',['Step 4: the extension and its hooks',['../tutorial_renderer_opengl.html#step-4-the-extension-and-its-hooks',1,'']]],
+  ['4_3a_20the_20extension_20class_17',['Step 4: the extension class',['../tutorial_engine_extension.html#step-4-the-extension-class',1,'']]],
+  ['4_3a_20the_20game_20s_20c_20in_20lib_18',['Step 4: the game&apos;s C++ in lib/',['../tutorial_game_project.html#step-4-the-games-c-in-lib',1,'']]],
+  ['4_3a_20the_20output_19',['Step 4: the output',['../tutorial_shipping.html#step-4-the-output',1,'']]],
+  ['4_3a_20the_20render_20pass_20',['Step 4: the render pass',['../tutorial_renderer_vulkan.html#step-4-the-render-pass',1,'']]],
+  ['4_3a_20what_20the_20generated_20code_20looks_20like_21',['Step 4: what the generated code looks like',['../arch_reflection.html#step-4-what-the-generated-code-looks-like',1,'']]]
 ];

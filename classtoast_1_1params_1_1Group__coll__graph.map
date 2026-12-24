@@ -1,5 +1,17 @@
 <map id="toast::params::Group&lt; Name &gt;" name="toast::params::Group&lt; Name &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="21,81,180,126"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1GroupBase.html" title=" " alt="" coords="5,5,196,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,47,103,81,98,79,99,51"/>
+<area shape="rect" id="Node000001" title="Base for a struct of settings, the name is the file name and the first part of each param path." alt="" coords="650,149,809,194"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="411,157,601,185"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="616,169,652,171,647,172,617,174"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="74,5,199,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,20,300,34,345,46,388,63,421,84,452,109,496,157,490,157,448,113,418,88,385,68,343,51,299,39,215,25"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="89,59,184,86"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="198,77,289,92,387,117,436,135,479,156,474,157,434,140,386,122,288,98,200,83"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="44,110,229,155"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="244,141,412,160,408,163,245,146"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="44,179,229,241"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="244,200,386,187,419,185,414,186,387,192,245,205"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="44,264,229,326"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="243,269,314,249,386,226,435,205,476,187,481,184,437,209,388,231,316,254,245,274"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="5,350,268,395"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="258,343,323,319,385,286,418,261,448,233,491,187,495,184,451,237,421,265,388,290,325,324,260,348"/>
 </map>

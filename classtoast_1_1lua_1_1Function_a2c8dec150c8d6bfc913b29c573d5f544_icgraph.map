@@ -1,0 +1,11 @@
+<map id="toast::lua::Function::Function" name="toast::lua::Function::Function">
+<area shape="rect" id="Node000001" title="Holds nothing; converts to false." alt="" coords="388,64,533,109"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Function.html#a5a3b6f0ac6f8e46b0fc3052c5e58e9a8" title="Captures the function at a stack slot." alt="" coords="195,64,340,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="370,87,341,89,340,84,375,86"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="296,48,286,45,267,43,250,45,239,49,234,55,235,65,231,62,229,54,235,45,248,39,267,37,288,40,302,49"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Table.html#ad8ad8f072a2fab9fb425162bfd62c8fe" title=" " alt="" coords="10,29,142,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="177,71,143,66,143,61,182,70"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1lua_1_1Convert_3_01Function_01_4.html#a2d5deb82085977cfacda5b4eb3cd5542" title=" " alt="" coords="5,99,147,143"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="177,103,148,111,147,106,182,102"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="105,14,95,10,76,8,58,10,47,15,43,21,44,29,39,29,38,19,44,10,57,5,76,3,96,5,110,13"/>
+</map>

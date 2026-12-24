@@ -1,0 +1,35 @@
+<map id="input::HapticsSystem" name="input::HapticsSystem">
+<area shape="rect" id="Node000001" title="Owns the modes and backends, and every effect that&#39;s playing." alt="" coords="819,429,979,457"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1InputParams.html" title="The input settings group, on the player&#39;s settings page." alt="" coords="453,204,596,231"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="590,234,691,272,745,299,797,330,826,354,852,380,890,429,885,428,848,384,822,358,793,334,743,303,689,277,590,239"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="5,195,164,240"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,215,454,215,450,219,180,220"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="59,42,110,70"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="122,39,187,21,285,9,328,11,381,21,510,54,563,71,610,90,654,114,699,145,746,184,797,233,836,283,865,339,885,390,897,429,892,427,880,392,860,341,831,286,793,237,742,187,696,149,652,119,608,95,561,76,509,59,380,27,327,16,285,14,188,27,126,43"/>
+<area shape="poly" id="edge3_Node000002_Node000015" title=" " alt="" coords="116,76,152,97,189,114,241,127,284,130,327,132,381,144,448,172,502,203,497,204,445,177,380,149,327,138,284,135,240,132,187,119,149,101,118,81"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="60,144,109,171"/>
+<area shape="poly" id="edge4_Node000002_Node000016" title=" " alt="" coords="123,161,188,169,454,206,450,210,187,174,126,165"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="37,264,132,291"/>
+<area shape="poly" id="edge5_Node000002_Node000017" title=" " alt="" coords="146,271,256,261,380,245,465,230,460,233,381,250,257,266,148,276"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="414,528,634,573"/>
+<area shape="poly" id="edge6_Node000001_Node000018" title=" " alt="" coords="649,537,722,524,794,503,840,480,877,458,882,456,843,484,796,508,723,529,650,542"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="20,434,149,462"/>
+<area shape="poly" id="edge7_Node000018_Node000009" title=" " alt="" coords="106,471,143,507,165,523,189,536,244,552,303,561,360,564,416,564,411,565,360,569,302,566,243,558,187,541,162,528,140,511,106,477"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="405,319,644,364"/>
+<area shape="poly" id="edge9_Node000019_Node000009" title=" " alt="" coords="108,422,143,392,187,368,241,352,297,341,406,334,402,337,297,346,242,357,189,373,146,397,112,425"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="420,388,629,433"/>
+<area shape="poly" id="edge11_Node000020_Node000009" title=" " alt="" coords="163,439,421,417,418,422,165,444"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="455,458,594,502"/>
+<area shape="poly" id="edge13_Node000021_Node000009" title=" " alt="" coords="146,464,188,472,259,479,330,482,457,483,452,485,330,487,258,484,187,477,147,469"/>
+<area shape="poly" id="edge8_Node000001_Node000019" title=" " alt="" coords="659,358,728,372,796,391,837,408,875,428,870,428,835,413,794,396,727,377,659,363"/>
+<area shape="poly" id="edge10_Node000001_Node000020" title=" " alt="" coords="644,418,821,435,816,437,645,424"/>
+<area shape="poly" id="edge12_Node000001_Node000021" title=" " alt="" coords="609,475,699,471,795,461,837,457,832,458,795,466,699,476,610,481"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="448,600,601,645"/>
+<area shape="poly" id="edge14_Node000001_Node000022" title=" " alt="" coords="616,616,705,600,751,585,794,564,825,539,852,509,888,458,893,455,857,513,829,543,796,569,753,590,707,605,617,621"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="30,620,139,647"/>
+<area shape="poly" id="edge15_Node000022_Node000023" title=" " alt="" coords="154,631,381,629,450,628,445,628,381,634,155,637"/>
+<area shape="rect" id="Node000024" href="$classevent_1_1Listener.html" title="Owns a set of event subscriptions and removes them all when destroyed." alt="" coords="465,674,584,702"/>
+<area shape="poly" id="edge17_Node000001_Node000024" title=" " alt="" coords="599,690,646,687,697,679,748,664,793,639,816,619,834,596,864,544,882,494,893,459,897,455,887,496,868,546,839,599,819,623,797,643,750,669,698,685,647,693,599,695"/>
+<area shape="rect" id="Node000025" title=" " alt="" coords="27,676,142,703"/>
+<area shape="poly" id="edge18_Node000024_Node000025" title=" " alt="" coords="157,687,465,686,464,691,157,692"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::StartupSplash::draw" name="toast::StartupSplash::draw">
+<area shape="rect" id="Node000001" title="Renders one frame, does nothing without a renderer." alt="" coords="206,5,358,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1StartupSplash.html#ac1416839178482be0e797bc1878de142" title="Opens the window if it&#39;s time, pumps its events and redraws, call it often while loading." alt="" coords="5,5,158,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,28,158,30,158,25,193,27"/>
+</map>

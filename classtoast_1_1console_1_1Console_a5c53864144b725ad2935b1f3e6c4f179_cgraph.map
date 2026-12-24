@@ -1,0 +1,14 @@
+<map id="toast::console::Console::applyEntry" name="toast::console::Console::applyEntry">
+<area shape="rect" id="Node000001" title="Puts a completion entry into the line, adding a space after variables and functions." alt="" coords="5,80,178,124"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1LineEditor.html#a946e14a975e8030adbf7ef415afc56a2" title="Replaces a byte range and puts the cursor after the inserted text." alt="" coords="240,49,425,94"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,88,226,84,221,86,179,93"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1console_1_1LineEditor.html#ab40454a9203ac654f868d218959e6c1d" title="Replaces the whole line and puts the cursor at the end." alt="" coords="226,117,439,145"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="178,110,213,116,207,117,178,115"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1LineEditor.html#aa5c554c9498456c80f72d98412d8e7e8" title="Moves to the end of the line." alt="" coords="487,5,704,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="425,50,509,36,504,37,426,55"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="558,57,633,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="425,69,546,71,541,72,426,74"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="503,109,688,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="426,90,490,107,485,107,425,95"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="439,129,490,131,485,131,439,134"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="toast::Volume::calculateWeight" name="toast::Volume::calculateWeight">
+<area shape="rect" id="Node000001" title="Returns the weight for a target: full inside, linear falloff over the blend distance,..." alt="" coords="566,109,744,154"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AmbienceVolume.html#abe9b9168fcad9e858fccce54c31008e3" title="Notes whether a target is inside." alt="" coords="317,5,496,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="598,102,517,65,486,53,486,48,519,60,603,102"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioVolume.html#a44d91aa21c38f61949b2247a8f03369f" title="Notes whether a target is inside." alt="" coords="331,75,482,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="548,117,483,110,483,105,553,117"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1SnapshotVolume.html#a36fe9a15278c363e24f139ba8ad366a3" title="Keeps the highest weight of this round." alt="" coords="319,144,494,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="548,147,494,157,494,152,553,146"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Volume.html#a42bc75e0355f4ebcad846572fca2dd3b" title="Runs one evaluation round for a set of targets." alt="" coords="295,212,518,240"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="605,161,519,203,483,215,481,209,517,199,599,162"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioVolume.html#acfc19dd925f47dc135ead8a795d046fc" title="Lifecycle: evaluates every listener and runs the callbacks." alt="" coords="50,75,202,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="313,98,203,100,202,94,317,96"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Volume.html#a8d8c96f573821593933f7cbcbad31176" title="Clears what evaluateTarget() accumulated, before a new evaluation round." alt="" coords="5,212,247,240"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="276,235,247,238,247,233,281,235"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="262,215,297,217,291,218,262,220"/>
+</map>

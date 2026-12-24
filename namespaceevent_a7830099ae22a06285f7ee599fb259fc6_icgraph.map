@@ -1,0 +1,8 @@
+<map id="event::fromProtoBinding" name="event::fromProtoBinding">
+<area shape="rect" id="Node000001" title="Reads a binding from the proto oneof; an unset oneof reads as signal argument 0." alt="" coords="252,61,432,89"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="381,46,368,42,342,40,317,42,303,46,300,52,306,61,301,60,295,52,300,42,316,36,342,34,370,37,386,46"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1ProtoTraits_3_01AddSignalConnection_01_4.html#ad8533a8d01df03b9621ca24700f9ac89" title=" " alt="" coords="17,5,192,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,58,192,53,192,48,240,57"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1ProtoTraits_3_01SignalState_01_4.html#a26a0a457895e944c4f79762688031b41" title=" " alt="" coords="5,91,204,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,92,205,100,204,95,240,91"/>
+</map>

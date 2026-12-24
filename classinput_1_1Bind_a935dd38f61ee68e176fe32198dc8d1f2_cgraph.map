@@ -1,0 +1,26 @@
+<map id="input::Bind::fromToml" name="input::Bind::fromToml">
+<area shape="rect" id="Node000001" title="Reads a [[bind]] table." alt="" coords="5,84,167,112"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="47,84,42,75,46,65,62,59,86,57,112,60,128,68,123,70,111,65,86,63,63,65,50,69,47,75,53,83"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Bind.html#a1183dbb7c50ad1fbb0c678d8535f4d0e" title="Makes an empty bind that never fires, fromToml() makes the useful ones." alt="" coords="245,5,374,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,81,214,43,242,36,238,39,216,48,121,86"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1IModifier.html#acdbe9742e20f86685a804dda3573a918" title="Makes the modifier a table describes." alt="" coords="215,57,404,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="166,86,201,83,197,86,168,91"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1ITrigger.html#a40c24837fc1e08e3d04a8725bf96e3aa" title="Makes the trigger a table describes." alt="" coords="219,109,400,137"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="166,104,206,110,201,112,168,109"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga870b9fdc7134848d5aad7fbf1623a6c6" title="Resolves a keycode name like controller/left_stick." alt="" coords="233,185,386,213"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="119,109,265,177,261,180,118,115"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="474,59,610,86"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="403,69,461,71,456,73,405,74"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="375,106,462,89,458,91,377,111"/>
+<area shape="poly" id="edge14_Node000006_Node000006" title=" " alt="" coords="271,184,265,176,270,167,285,161,309,159,336,161,351,170,346,170,334,166,309,164,286,166,273,171,270,176,276,185"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1DeviceRegistry.html#a2522242c4b133ee2fd476781b6ba74d8" title="Returns the registry in use." alt="" coords="461,114,622,159"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="362,182,448,161,443,163,364,187"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1DeviceRegistry.html#a09bead07cf8d7e979eef7e8b63ed5852" title="Finds a device." alt="" coords="679,242,841,287"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="386,197,503,202,568,209,632,219,689,237,683,237,631,224,567,214,502,207,387,202"/>
+<area shape="rect" id="Node000011" href="$namespaceinput_1_1__detail.html#a0aa1bf05098eb0616ca7cf38fbf465f3" title="Puts a keycode name in the form the tables use." alt="" coords="452,257,631,285"/>
+<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="357,211,482,252,477,253,356,216"/>
+<area shape="rect" id="Node000014" href="$classinput_1_1DeviceRegistry.html#a89e328aac4ac7d314abbb54302ee8cc3" title="Resolves a name within a device." alt="" coords="461,309,622,354"/>
+<area shape="poly" id="edge12_Node000006_Node000014" title=" " alt="" coords="329,211,384,251,453,294,466,302,460,302,451,299,381,255,328,216"/>
+<area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="504,256,498,248,503,239,518,233,542,231,567,233,583,242,577,242,566,238,542,236,519,238,507,243,503,248,509,258"/>
+<area shape="poly" id="edge13_Node000014_Node000009" title=" " alt="" coords="617,306,667,292,672,291,618,311"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::World::findFrom" name="toast::World::findFrom">
+<area shape="rect" id="Node000001" title="Implements Node::find(const UID&amp;): searches the origin&#39;s prefab instance, not entering nested ones." alt="" coords="5,57,170,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="233,5,368,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,54,228,36,223,39,148,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a1c6123c31cd2f4e80eae20a40b54f604" title="Finds a node by UID, depth&#45;first, not entering nested prefab instances below scope." alt="" coords="218,57,383,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,205,71,200,72,170,74"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="234,109,367,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="148,83,228,104,223,106,147,88"/>
+</map>

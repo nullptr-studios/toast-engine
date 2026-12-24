@@ -1,0 +1,5 @@
+<map id="toast::WorkspaceAccess::mouse" name="toast::WorkspaceAccess::mouse">
+<area shape="rect" id="Node000001" title="Returns the last mouse position over the viewport." alt="" coords="232,5,410,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#a4379e20382bcdeda6e3a00d69d1b8d6a" title="Builds a world&#45;space ray through a viewport pixel." alt="" coords="5,5,184,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,184,30,184,25,218,27"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="toast::lua::_detail::installMetatable" name="toast::lua::_detail::installMetatable">
+<area shape="rect" id="Node000001" title="Creates the class metatable in this interpreter if it isn&#39;t there yet." alt="" coords="411,99,546,143"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="509,83,498,80,479,77,460,79,449,84,444,90,445,99,441,97,439,89,446,80,459,74,479,72,500,74,514,83"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a9e7cede80a485466c9275e526dcfbff4" title="Records a class and installs its metatable." alt="" coords="196,5,363,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="419,91,362,65,337,53,337,48,364,60,424,91"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1bindings.html#ab015f1e3702c36995f20ebaa81e4fb7f" title="Installs every registered function, value, table and class metatable into one interpreter." alt="" coords="209,99,350,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="393,121,350,124,350,118,398,121"/>
+<area shape="rect" id="Node000157" href="$namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one)." alt="" coords="212,192,346,237"/>
+<area shape="poly" id="edge6_Node000001_Node000157" title=" " alt="" coords="418,150,330,194,328,189,413,151"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="310,83,299,80,279,77,261,79,250,84,245,90,246,99,241,97,240,89,246,80,260,74,279,72,301,74,315,83"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,99,148,143"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="191,122,149,124,148,118,196,120"/>
+<area shape="poly" id="edge8_Node000157_Node000157" title=" " alt="" coords="310,176,299,173,279,171,261,173,250,177,245,183,246,193,241,190,240,182,246,173,260,167,279,165,301,168,315,177"/>
+<area shape="rect" id="Node000080" href="$structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="6,192,147,237"/>
+<area shape="poly" id="edge7_Node000157_Node000080" title=" " alt="" coords="194,215,148,217,148,212,199,214"/>
+</map>

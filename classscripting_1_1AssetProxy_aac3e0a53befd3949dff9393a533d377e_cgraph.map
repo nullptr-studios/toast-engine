@@ -1,0 +1,38 @@
+<map id="scripting::AssetProxy::AssetProxy" name="scripting::AssetProxy::AssetProxy">
+<area shape="rect" id="Node000001" title="No asset; hasValue() is false and uid() is 0." alt="" coords="5,261,164,306"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1AssetProxy.html#ab6fdeaaece5e33098204a5b0b2a1ec9f" title="Checks the asset against a reflected field type like assets::Handle&lt;Texture&gt;." alt="" coords="226,36,384,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,260,110,223,136,178,169,132,210,91,219,87,215,91,213,95,173,135,140,181,115,226,98,262"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1AssetProxy.html#a77417849a5498f37c7bba18c4f4704c0" title="asset:get(&quot;field&quot;): a top&#45;level field of a data asset" alt="" coords="212,295,398,323"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="163,290,199,295,194,298,165,295"/>
+<area shape="rect" id="Node000014" href="$classscripting_1_1AssetProxy.html#a440d66c18ea5e212500eb07e85fa8797" title=" " alt="" coords="226,371,384,415"/>
+<area shape="poly" id="edge8_Node000001_Node000014" title=" " alt="" coords="132,304,247,362,242,365,131,309"/>
+<area shape="rect" id="Node000015" href="$classscripting_1_1AssetProxy.html#ab3a2c25028c791466e3729c61af10755" title=" " alt="" coords="226,440,384,485"/>
+<area shape="poly" id="edge10_Node000001_Node000015" title=" " alt="" coords="101,304,148,364,179,397,213,426,222,432,216,432,210,430,175,401,144,368,100,309"/>
+<area shape="rect" id="Node000017" href="$classscripting_1_1AssetProxy.html#ae9e8a29cceca6f6658c8879a632cc6ac" title="asset:path() in Lua" alt="" coords="226,175,384,219"/>
+<area shape="poly" id="edge12_Node000001_Node000017" title=" " alt="" coords="139,259,211,229,230,223,226,227,213,234,142,263"/>
+<area shape="rect" id="Node000019" href="$classscripting_1_1AssetProxy.html#a5311ea65883e6accc9c5f589f3131b53" title=" " alt="" coords="226,105,384,150"/>
+<area shape="poly" id="edge14_Node000001_Node000019" title=" " alt="" coords="102,260,148,210,178,184,210,160,222,155,219,159,213,165,181,188,152,214,106,263"/>
+<area shape="rect" id="Node000021" href="$classscripting_1_1AssetProxy.html#a784c17dc7a6b48d0178b7c94806a4410" title=" " alt="" coords="226,509,384,554"/>
+<area shape="poly" id="edge18_Node000001_Node000021" title=" " alt="" coords="94,304,112,346,137,396,171,449,213,495,219,502,214,501,210,499,166,452,132,399,107,348,93,309"/>
+<area shape="rect" id="Node000022" href="$classscripting_1_1AssetProxy.html#a7d14b60f8ad35f26b6bdd4550052a753" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="212,243,398,271"/>
+<area shape="poly" id="edge20_Node000001_Node000022" title=" " alt="" coords="162,272,199,269,194,272,165,276"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#aec4c0e42f9eabee0db4a22a975953ac5" title="Asset type name a field like std::vector&lt;assets::Handle&lt;ns::MeshData&gt;&gt; expects." alt="" coords="465,29,604,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,54,452,53,447,55,385,58"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="488,98,581,126"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="384,74,475,96,470,98,385,79"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="491,28,489,19,497,10,512,5,535,3,560,5,576,14,571,15,558,10,535,8,513,10,500,15,495,21,496,30"/>
+<area shape="rect" id="Node000007" href="$namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" title="Top&#45;level field name of a loaded data asset." alt="" coords="470,293,599,338"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="398,309,457,313,452,314,399,314"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="491,292,489,283,497,274,512,269,535,267,560,269,576,278,571,278,558,274,535,272,513,274,500,279,495,285,496,294"/>
+<area shape="poly" id="edge9_Node000014_Node000014" title=" " alt="" coords="263,369,261,361,269,352,283,346,305,344,329,347,344,355,339,356,327,352,305,349,284,351,272,356,266,362,268,371"/>
+<area shape="rect" id="Node000016" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="460,475,609,519"/>
+<area shape="poly" id="edge11_Node000015_Node000016" title=" " alt="" coords="384,472,447,483,442,484,384,477"/>
+<area shape="rect" id="Node000018" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="460,149,609,194"/>
+<area shape="poly" id="edge13_Node000017_Node000018" title=" " alt="" coords="383,186,447,180,442,183,385,191"/>
+<area shape="poly" id="edge15_Node000019_Node000005" title=" " alt="" coords="383,120,475,115,470,117,385,125"/>
+<area shape="poly" id="edge16_Node000019_Node000018" title=" " alt="" coords="384,140,447,154,442,155,385,145"/>
+<area shape="rect" id="Node000020" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="446,218,623,246"/>
+<area shape="poly" id="edge17_Node000019_Node000020" title=" " alt="" coords="375,148,399,160,414,172,424,183,433,194,447,204,459,211,454,212,445,209,430,198,420,186,411,176,397,165,376,153"/>
+<area shape="poly" id="edge19_Node000021_Node000016" title=" " alt="" coords="384,517,442,511,447,510,385,522"/>
+<area shape="poly" id="edge21_Node000022_Node000020" title=" " alt="" coords="397,244,433,242,428,244,399,249"/>
+</map>

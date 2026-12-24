@@ -1,0 +1,16 @@
+<map id="steam::_detail::connect" name="steam::_detail::connect">
+<area shape="rect" id="Node000001" title="Connects to Steam, does nothing when it already is." alt="" coords="5,108,179,136"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="231,81,328,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,107,218,103,213,105,180,112"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="227,133,333,161"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="179,131,214,138,208,138,179,136"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="247,80,242,72,246,63,259,57,280,55,302,57,316,66,310,66,301,62,280,60,260,62,250,67,247,72,252,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="396,29,566,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="328,80,412,61,407,62,330,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="431,81,530,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="329,93,418,95,413,96,329,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="381,157,580,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="319,107,430,151,425,152,318,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="446,28,440,20,445,11,459,5,481,3,504,5,519,14,513,14,503,10,481,8,460,10,449,15,446,20,451,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="446,156,440,148,445,139,459,133,481,131,504,133,519,142,513,142,503,138,481,136,460,138,449,143,446,148,451,158"/>
+</map>

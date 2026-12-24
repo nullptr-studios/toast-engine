@@ -1,0 +1,29 @@
+<map id="toast::lua::_detail::fromRef" name="toast::lua::_detail::fromRef">
+<area shape="rect" id="Node000001" title="Reads a LuaBridge userdata of type T." alt="" coords="380,169,514,214"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="475,154,465,150,447,148,430,150,420,154,416,161,417,170,412,168,411,159,417,150,429,145,447,143,467,145,480,154"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a7389548b4d917357e4181d6d491c9d7e" title="Reads a quat, or a vec4 as (x, y, z, w)." alt="" coords="198,123,332,167"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="362,171,333,165,332,160,367,170"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua_1_1__detail.html#a4ac9d10725601e34cf7cf2d91e41042e" title="Reads a vec2." alt="" coords="198,29,332,74"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="411,158,374,124,330,89,314,77,313,72,334,84,378,120,417,158"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1lua_1_1__detail.html#ae755270aaa197ee1b1d0f78b724026f0" title="Reads a vec3 or color3." alt="" coords="198,216,332,261"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="362,214,333,224,331,219,367,212"/>
+<area shape="rect" id="Node000009" href="$namespacetoast_1_1lua_1_1__detail.html#aedb3848c3cf340c2c18162a1dce5e6d3" title="Reads a vec4 or color4." alt="" coords="198,309,332,354"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="407,223,297,311,294,307,402,224"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="292,107,283,104,265,101,248,103,238,108,234,114,235,123,230,121,228,113,234,104,247,98,265,96,284,98,298,107"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="17,178,138,206"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="180,167,137,180,135,175,185,164"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1lua_1_1Convert_3_01glm_1_1quat_01_4.html#ab44de5c9c1579e8d836b6300d926f4d3" title=" " alt="" coords="6,109,149,154"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="180,140,150,139,148,134,185,138"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="199,86,200,88,184,108,177,128,169,148,151,168,134,179,130,175,148,164,164,145,172,126,180,106,196,85,203,82"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="292,14,283,10,265,8,248,10,238,14,234,21,235,29,229,28,228,19,234,10,247,5,265,3,284,5,298,13"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1lua_1_1Convert_3_01glm_1_1vec2_01_4.html#afc7540847df59862a9d65b34b2856e38" title=" " alt="" coords="5,29,150,74"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="180,53,151,54,149,49,184,50"/>
+<area shape="poly" id="edge11_Node000007_Node000003" title=" " alt="" coords="180,219,136,209,136,203,185,217"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="292,200,283,197,265,195,248,197,238,201,234,207,234,217,230,214,228,206,234,197,247,191,265,189,284,192,298,200"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1lua_1_1Convert_3_01glm_1_1vec3_01_4.html#a486c43b52fadec3314ce5784226c3f02" title=" " alt="" coords="5,229,150,274"/>
+<area shape="poly" id="edge12_Node000007_Node000008" title=" " alt="" coords="180,245,151,249,149,244,185,243"/>
+<area shape="poly" id="edge15_Node000009_Node000003" title=" " alt="" coords="222,299,196,275,173,245,163,232,148,219,130,209,129,203,151,215,167,228,177,242,200,271,228,299"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="292,293,283,290,265,288,248,290,238,294,234,301,234,310,230,307,228,299,234,290,247,285,265,283,284,285,298,294"/>
+<area shape="rect" id="Node000010" href="$structtoast_1_1lua_1_1Convert_3_01glm_1_1vec4_01_4.html#a47a7b25d49b9a954301d544316070cc5" title=" " alt="" coords="5,309,150,354"/>
+<area shape="poly" id="edge16_Node000009_Node000010" title=" " alt="" coords="179,332,150,334,150,329,185,331"/>
+</map>

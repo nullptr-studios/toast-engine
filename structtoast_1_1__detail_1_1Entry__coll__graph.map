@@ -1,0 +1,27 @@
+<map id="toast::_detail::Entry" name="toast::_detail::Entry">
+<area shape="rect" id="Node000001" title="A registered type." alt="" coords="542,356,690,383"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1NodeInfo.html" title="Everything reflection knows about one node type." alt="" coords="304,258,426,286"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="407,291,451,311,570,355,565,355,449,316,407,296"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="342,240,350,234,365,232,379,234,387,240,390,249,386,259,382,256,384,249,383,243,377,239,365,237,353,239,346,245"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Node.html" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree." alt="" coords="568,234,664,262"/>
+<area shape="poly" id="edge11_Node000014_Node000002" title=" " alt="" coords="441,279,479,280,518,277,582,262,577,264,518,282,480,286,442,285"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="27,25,151,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="166,43,226,59,255,72,281,90,300,109,316,131,340,178,356,223,364,259,359,257,350,225,335,180,312,134,296,113,278,94,253,77,225,64,168,48"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,76,173,121"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="187,117,236,135,281,161,307,183,329,210,359,258,354,258,325,213,303,187,278,165,234,140,188,122"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,146,173,190"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="187,188,281,219,315,237,346,258,341,258,313,241,279,224,188,193"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="5,215,173,260"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="188,247,306,263,301,266,189,253"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,284,173,329"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="187,299,279,289,310,285,305,288,280,294,189,304"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="5,354,173,398"/>
+<area shape="poly" id="edge8_Node000002_Node000010" title=" " alt="" coords="187,358,234,346,279,329,316,308,345,288,350,285,319,312,281,334,235,351,189,363"/>
+<area shape="rect" id="Node000011" href="$structtoast_1_1TickFunctions.html" title="Generated pointers to a type&#39;s own lifecycle hooks (not inherited ones), null where the type doesn&#39;t ..." alt="" coords="13,422,165,450"/>
+<area shape="poly" id="edge9_Node000002_Node000011" title=" " alt="" coords="179,425,230,411,278,387,305,364,327,336,355,288,359,285,331,339,309,367,281,391,232,416,181,430"/>
+<area shape="poly" id="edge10_Node000002_Node000014" title=" " alt="" coords="550,246,502,248,450,252,412,260,410,255,450,247,502,243,555,244"/>
+<area shape="rect" id="Node000059" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="304,436,426,463"/>
+<area shape="poly" id="edge12_Node000001_Node000059" title=" " alt="" coords="425,428,568,384,573,383,426,433"/>
+<area shape="rect" id="Node000060" title=" " alt="" coords="38,476,140,503"/>
+<area shape="poly" id="edge13_Node000059_Node000060" title=" " alt="" coords="156,493,216,493,279,485,310,475,337,465,342,463,312,480,280,490,217,498,156,498"/>
+</map>

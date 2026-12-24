@@ -1,0 +1,5 @@
+<map id="log_server::SessionWriter::append" name="log_server::SessionWriter::append">
+<area shape="rect" id="Node000001" title="Writes a batch as CSV rows." alt="" coords="5,5,193,50"/>
+<area shape="rect" id="Node000002" href="$classlog__server_1_1SessionWriter.html#a9a5516e5d57f48b026304b4cd76b4c49" title="Writes the whole buffer, looping over partial writes, then clears it." alt="" coords="241,5,428,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,25,228,27,222,28,193,30"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="toast::console::describeNode" name="toast::console::describeNode">
+<area shape="rect" id="Node000001" title="Reads a node variable for a pin, given as a node path, a dot and the variable name." alt="" coords="5,43,215,70"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="554,5,647,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,46,262,42,540,22,537,26,263,47,216,51"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#a082c0227a662f38a95572f1239e00286" title="Writes a script var value as override text." alt="" coords="263,80,460,108"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,68,251,76,246,78,208,74"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="404,77,507,43,537,37,542,36,509,48,406,82"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="320,79,314,71,319,61,335,55,361,53,389,56,406,65,401,65,388,61,361,59,336,61,323,65,319,71,325,80"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="547,57,654,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="460,82,535,77,529,78,461,87"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="534,109,668,137"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="461,103,521,113,515,113,461,109"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1AssetProxy.html#a7d14b60f8ad35f26b6bdd4550052a753" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="508,161,693,189"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="399,106,509,146,536,157,531,156,507,151,398,111"/>
+</map>

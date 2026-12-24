@@ -1,0 +1,12 @@
+<map id="toast::debug::line" name="toast::debug::line">
+<area shape="rect" id="Node000001" title="Draws a line, see IDebugDraw::line()." alt="" coords="448,57,582,85"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="551,42,539,38,515,36,493,38,480,43,477,48,483,58,478,56,472,48,477,39,491,33,515,31,541,33,556,42"/>
+<area shape="rect" id="Node000002" href="$gizmo__builder_8hpp.html#a70ac03c2c4403be1392f1a89cdec35db" title="Draws a gizmo list through toast::debug, for renderers without a gizmo pass." alt="" coords="201,5,395,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="437,53,359,36,359,31,442,53"/>
+<area shape="rect" id="Node000003" href="$ruler_8cpp.html#ae2609347486d86fa5144d356c3c69b9e" title="Draws one measurement: axis legs, the line itself, ticks and end markers." alt="" coords="196,57,400,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="430,71,401,74,400,69,435,71"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="227,109,369,154"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="451,89,370,114,369,109,445,90"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,109,148,154"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="209,132,148,134,148,129,214,131"/>
+</map>

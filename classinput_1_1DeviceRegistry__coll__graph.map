@@ -1,0 +1,12 @@
+<map id="input::DeviceRegistry" name="input::DeviceRegistry">
+<area shape="rect" id="Node000001" title="Owns every device, together with its frame and the module it came from." alt="" coords="688,117,849,145"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="345,32,546,94"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="562,81,665,102,717,117,712,117,663,107,561,86"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,89,134,117"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="148,91,157,90,346,70,343,75,158,95,150,96"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="354,118,537,163"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="111,121,158,137,208,144,259,148,356,149,351,150,258,153,207,150,157,142,111,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="552,135,691,133,685,134,553,140"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="394,196,496,223"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="512,208,585,202,663,186,709,166,745,146,750,145,711,171,665,191,586,208,512,213"/>
+</map>

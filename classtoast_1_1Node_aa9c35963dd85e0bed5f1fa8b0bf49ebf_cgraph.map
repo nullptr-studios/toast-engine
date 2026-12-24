@@ -1,0 +1,5 @@
+<map id="toast::Node::name" name="toast::Node::name">
+<area shape="rect" id="Node000001" title="Renames the node." alt="" coords="5,5,147,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="195,5,336,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,17,182,19,177,19,147,22"/>
+</map>

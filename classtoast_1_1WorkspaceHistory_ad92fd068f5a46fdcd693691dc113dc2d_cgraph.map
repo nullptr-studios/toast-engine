@@ -1,0 +1,12 @@
+<map id="toast::WorkspaceHistory::finishAtomic" name="toast::WorkspaceHistory::finishAtomic">
+<area shape="rect" id="Node000001" title="Commits the step if beginAtomic() opened it." alt="" coords="5,57,186,102"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a430c5052601387892ea792848b759fd9" title="Closes the open step and sends WorkspaceHistoryCommitted if the tree changed." alt="" coords="234,57,414,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,77,221,78,216,80,187,82"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="484,5,620,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="410,54,485,37,480,38,412,59"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1WorkspaceHistory.html#a918515cfd118f1d942054fecc8f7300d" title="Compares two snapshots by their binary form." alt="" coords="462,57,642,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="414,77,449,79,444,80,415,82"/>
+<area shape="rect" id="Node000005" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="504,149,601,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="387,99,501,143,495,144,386,105"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="513,148,507,140,512,131,527,125,552,123,579,125,595,134,590,134,578,130,552,128,528,130,515,135,512,140,518,150"/>
+</map>

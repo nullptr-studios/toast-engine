@@ -1,0 +1,6 @@
+<map id="input::trackpad::_detail::ViewportHandler::ViewportHandler" name="input::trackpad::_detail::ViewportHandler::ViewportHandler">
+<area shape="rect" id="Node000001" title="Makes the handler with one reference." alt="" coords="220,21,475,66"/>
+<area shape="rect" id="Node000002" href="$trackpad_8cpp.html#ac5a43d7c229f11556202983563e96ad5" title="Starts tracking gestures over a window." alt="" coords="5,29,172,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,43,172,46,172,41,206,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="131,14,118,10,88,8,61,10,46,15,43,20,49,29,44,29,37,20,43,11,60,5,89,3,119,5,137,14"/>
+</map>

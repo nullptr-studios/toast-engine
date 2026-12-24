@@ -1,0 +1,13 @@
+<map id="toast::gizmo_drag::effectiveSnapping" name="toast::gizmo_drag::effectiveSnapping">
+<area shape="rect" id="Node000001" title="Returns whether snapping is in effect for a drag." alt="" coords="846,65,993,110"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="957,50,944,46,919,44,897,46,883,51,877,57,878,66,874,63,872,55,880,46,896,41,920,39,946,41,963,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a06e866e3545facec978f2e9a33f48a18" title="Returns whether a snap setting is in effect right now." alt="" coords="557,74,798,102"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="828,88,799,90,799,85,833,88"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a3ccace297cb3233acdb89c5fd2e0b082" title="Hands a size drag step to the node type&#39;s INodeHandles::drag." alt="" coords="286,5,504,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="591,70,504,53,504,48,597,70"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="5,36,234,81"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="540,83,234,67,234,62,543,78"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="282,125,509,170"/>
+<area shape="poly" id="edge5_Node000002_Node000016" title=" " alt="" coords="597,105,504,127,503,122,592,106"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="268,42,235,48,233,43,273,41"/>
+</map>

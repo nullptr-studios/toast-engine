@@ -1,5 +1,9 @@
 <map id="input::Axis2DTrigger" name="input::Axis2DTrigger">
-<area shape="rect" id="Node000001" title="Continuous 2D axis input." alt="" coords="5,81,158,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Polymorphic base for all triggers." alt="" coords="26,5,137,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,47,84,81,79,80,80,51"/>
+<area shape="rect" id="Node000001" title="axis2d: passes a vector through, for sticks and the touchpad" alt="" coords="90,173,242,201"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Decides when a keycode&#39;s reading counts and what value it gives, listed as trigger in a bind." alt="" coords="5,5,116,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,44,160,172,155,173,75,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="140,5,192,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,47,168,173,163,172,164,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="276,5,325,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="303,47,298,100,289,127,273,151,256,165,237,175,235,170,253,160,269,147,284,125,293,99,300,51"/>
 </map>

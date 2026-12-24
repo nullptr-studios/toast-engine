@@ -1,0 +1,22 @@
+<map id="toast::Volume::resetAccumulators" name="toast::Volume::resetAccumulators">
+<area shape="rect" id="Node000001" title="Clears what evaluateTarget() accumulated, before a new evaluation round." alt="" coords="5,200,247,228"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#aa0241da13c9adfff7c86a564a962abd1" title="Returns the fade distance outside the box, in meters." alt="" coords="300,123,512,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,197,294,161,330,154,325,156,295,166,174,202"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html#a42bc75e0355f4ebcad846572fca2dd3b" title="Runs one evaluation round for a set of targets." alt="" coords="295,175,518,203"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,210,322,204,317,206,248,215"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Volume.html#a8c563aec19bab1cdd03e8bc0abe6300d" title="Returns the weight a target fully inside gets." alt="" coords="830,124,994,152"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="215,226,330,239,473,246,550,245,628,239,706,229,782,212,835,189,879,163,884,161,838,194,783,217,707,234,629,244,550,250,473,251,330,244,215,231"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Volume.html#a67f15cd66ef218e19d4d896cd050f267" title="Returns whether the volume applies everywhere, ignoring its bounds." alt="" coords="320,276,492,304"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="180,226,340,270,336,273,180,231"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Volume.html#ac47f20672bf1cd4d51148e51ad56bab8" title="Returns the blending priority; higher wins over lower." alt="" coords="323,328,490,356"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="147,226,212,269,253,293,296,313,320,324,314,323,294,318,250,297,209,274,146,231"/>
+<area shape="poly" id="edge7_Node000003_Node000001" title=" " alt="" coords="292,192,214,201,213,195,296,189"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Volume.html#adb7087e082ca4e9026911eb4427f5bcd" title="Returns the weight for a target: full inside, linear falloff over the blend distance,..." alt="" coords="585,5,763,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="496,172,516,160,527,149,534,137,540,112,546,86,553,73,564,60,570,59,574,56,568,64,557,76,551,88,545,113,539,139,532,152,520,164,499,177"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Volume.html#ae1097757622bb50f3235a6369712345a" title="Adds this volume&#39;s contribution for a target to its accumulators." alt="" coords="566,74,782,102"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="487,172,517,160,531,150,540,140,550,128,565,117,592,108,596,106,567,122,553,132,544,143,534,154,519,165,489,177"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="489,172,566,161,695,149,817,143,812,144,696,154,566,166,490,177"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="612,175,737,203"/>
+<area shape="poly" id="edge6_Node000003_Node000009" title=" " alt="" coords="518,186,599,189,593,189,519,192"/>
+<area shape="poly" id="edge5_Node000007_Node000008" title=" " alt="" coords="742,99,831,120,826,121,742,105"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="scripting::AssetProxy::checkType" name="scripting::AssetProxy::checkType">
+<area shape="rect" id="Node000001" title="Checks the asset against a reflected field type like assets::Handle&lt;Texture&gt;." alt="" coords="5,60,164,105"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#aec4c0e42f9eabee0db4a22a975953ac5" title="Asset type name a field like std::vector&lt;assets::Handle&lt;ns::MeshData&gt;&gt; expects." alt="" coords="212,29,351,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,67,199,64,194,66,165,73"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="235,98,328,126"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="164,92,222,102,217,103,164,97"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="246,27,245,19,251,10,263,5,281,3,301,5,314,14,309,14,299,10,281,8,265,10,254,14,250,21,251,30"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a8534fafbf185212eb0a109528add3657" title="MeshData to mesh_data; asset type names are the snake_case of their class" alt="" coords="399,29,528,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,49,386,51,381,52,352,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="429,27,427,19,433,10,445,5,464,3,483,5,497,14,491,13,482,10,464,8,447,10,437,14,432,21,433,30"/>
+</map>

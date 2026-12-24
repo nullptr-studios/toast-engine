@@ -1,0 +1,5 @@
+<map id="toast::lua::Convert&lt; T &gt;" name="toast::lua::Convert&lt; T &gt;">
+<area shape="rect" id="Node000001" title="[[ToastStruct]] types &lt;&#45;&gt; plain Lua tables keyed by field name" alt="" coords="5,123,185,151"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1lua_1_1Convert.html" title="How a C++ type crosses into and out of Lua, specialize it to teach the API a new type." alt="" coords="24,5,166,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,64,98,123,92,122,93,67"/>
+</map>

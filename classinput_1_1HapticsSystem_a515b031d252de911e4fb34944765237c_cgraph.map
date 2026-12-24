@@ -1,0 +1,11 @@
+<map id="input::HapticsSystem::current" name="input::HapticsSystem::current">
+<area shape="rect" id="Node000001" title="Returns the system in use." alt="" coords="5,75,166,119"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="214,75,374,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,94,201,96,195,98,166,100"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="436,5,596,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="367,72,425,56,430,54,368,77"/>
+<area shape="rect" id="Node000047" href="$classinput_1_1HapticsSystem.html#a2d6b3b4711891cd3938cbba6baf5fd9b" title="Sets the game&#39;s multiplier." alt="" coords="436,75,596,119"/>
+<area shape="poly" id="edge3_Node000002_Node000047" title=" " alt="" coords="374,94,423,97,418,97,375,100"/>
+<area shape="rect" id="Node000037" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="422,143,610,171"/>
+<area shape="poly" id="edge4_Node000002_Node000037" title=" " alt="" coords="375,116,423,129,450,139,445,138,421,134,374,121"/>
+</map>

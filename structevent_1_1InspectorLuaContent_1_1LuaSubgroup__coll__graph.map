@@ -1,0 +1,11 @@
+<map id="event::InspectorLuaContent::LuaSubgroup" name="event::InspectorLuaContent::LuaSubgroup">
+<area shape="rect" id="Node000001" title="Nested group inside a LuaGroup." alt="" coords="50,280,251,325"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,162,120,190"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,201,140,279,135,280,91,205"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="76,63,80,162,74,162,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="149,145,312,207"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="205,219,166,281,163,278,201,221"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="168,14,296,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="233,55,233,146,228,144,230,59"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="signals::Signal::operator=" name="signals::Signal::operator=">
+<area shape="rect" id="Node000001" title="Same as copy assignment." alt="" coords="5,5,195,33"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#a9ccc4441192e45ebea3da07374003b54" title="Creates a signal with no connections." alt="" coords="243,5,406,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,17,230,19,224,19,195,22"/>
+</map>

@@ -1,0 +1,55 @@
+<map id="toast::Node::info" name="toast::Node::info">
+<area shape="rect" id="Node000001" title="Returns the reflected type of this node." alt="" coords="856,279,986,307"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#adc2d3fe54c251acad1658f3cadd18683" title="Runs one lifecycle or tick function: the C++ chain, then the scripts." alt="" coords="331,74,486,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="914,263,905,213,887,151,873,119,855,90,833,63,807,42,760,20,709,10,656,9,604,17,553,29,508,45,438,75,435,71,506,40,552,24,603,12,656,4,710,4,762,14,810,37,837,59,859,87,877,117,892,149,910,212,919,264"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html#a0dd1acd99d9f31eaa7c8a04e0f510bcc" title="Runs a stage on this node, then on each child recursively, serially." alt="" coords="5,126,228,153"/>
+<area shape="poly" id="edge28_Node000001_Node000005" title=" " alt="" coords="900,265,862,219,836,196,807,178,761,163,699,151,544,139,376,136,230,138,227,133,376,130,544,133,700,146,762,157,809,173,840,192,866,215,905,266"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node.html#ad868d04a499c53cc76a9ccf3c4ef13f6" title="Fires onEnable down an already&#45;enabled subtree." alt="" coords="9,178,224,205"/>
+<area shape="poly" id="edge29_Node000001_Node000006" title=" " alt="" coords="891,268,854,241,807,218,731,197,653,182,573,173,494,169,346,170,225,179,223,175,346,165,494,163,573,168,653,177,733,192,809,213,857,237,897,268"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node.html#aaeadb828aba412e3ff50a487cd039e35" title="Runs the C++ functions for one stage, base type first, and fires the matching signal." alt="" coords="600,75,797,103"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="906,264,891,232,869,194,841,155,807,123,775,106,774,100,810,119,845,152,874,191,896,230,911,265"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1PlayerController.html#acb2058e6e314bcac1ad55e39ec411341" title="Calls the parent&#39;s function for an event, logging a warning if it can&#39;t." alt="" coords="615,228,782,272"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="839,278,783,269,782,263,844,277"/>
+<area shape="rect" id="Node000010" href="$namespacesignals.html#a5b7354078e39bdba002b8c96688254bd" title="Builds the argument list from resolved bindings and calls the target." alt="" coords="619,320,778,348"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="839,309,778,322,776,317,844,306"/>
+<area shape="rect" id="Node000012" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="593,441,804,486"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="892,315,731,443,728,438,887,318"/>
+<area shape="rect" id="Node000145" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="21,619,212,647"/>
+<area shape="poly" id="edge25_Node000001_Node000145" title=" " alt="" coords="911,319,873,406,845,455,810,500,747,569,692,618,629,655,542,687,469,705,410,708,350,700,275,687,208,671,151,650,151,644,209,665,276,682,351,695,410,702,468,700,540,682,626,650,689,613,743,565,806,496,840,452,868,404,907,323"/>
+<area shape="rect" id="Node000166" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="589,771,808,799"/>
+<area shape="poly" id="edge26_Node000001_Node000166" title=" " alt="" coords="922,320,919,400,904,507,890,566,870,624,844,680,810,730,782,756,748,773,747,768,779,751,806,727,839,677,865,622,885,564,899,506,914,400,919,324"/>
+<area shape="rect" id="Node000169" href="$classtoast_1_1Workspace.html#aa072f61e2d63f28581f50ed97cdf26bf" title="Replaces a node with one of another type, keeping UID, name, children and, optionally,..." alt="" coords="590,823,807,851"/>
+<area shape="poly" id="edge30_Node000001_Node000169" title=" " alt="" coords="919,319,909,429,888,576,874,651,856,718,835,774,810,812,793,825,791,820,806,808,830,771,851,717,868,649,883,575,904,429,916,324"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#acb6427d0ba7ad03f5c6ff47baff650a2" title="Turns the node on or off and tells its children." alt="" coords="38,74,195,101"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,89,196,90,194,85,318,86"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#addee5aabcd4b601411c796088602ecbf" title="Updates the flag inherited from the parent and fires enable callbacks if the effective state changed." alt="" coords="9,22,224,49"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="314,73,199,52,197,47,318,69"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="314,106,200,127,197,123,318,102"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="362,110,301,139,229,167,187,179,183,175,227,162,299,134,366,106"/>
+<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="582,90,487,90,485,85,587,87"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="735,60,723,56,699,54,676,56,663,60,660,66,666,74,660,74,654,66,659,56,674,50,699,48,725,51,740,59"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc" title="Applies the defaults and starts listening." alt="" coords="325,228,492,272"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="597,251,493,253,491,248,602,249"/>
+<area shape="poly" id="edge13_Node000010_Node000010" title=" " alt="" coords="735,305,723,301,699,299,676,301,663,306,660,311,665,320,660,319,654,311,659,302,674,296,699,294,725,296,740,305"/>
+<area shape="rect" id="Node000011" href="$classsignals_1_1Signal.html#a7b11d92f571319b071323bd5d9741ccb" title="Connects a function of node by name: a reflected C++ method, a Lua function, or both." alt="" coords="321,296,496,324"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="601,327,497,320,495,315,606,325"/>
+<area shape="poly" id="edge18_Node000012_Node000012" title=" " alt="" coords="733,426,721,422,699,420,678,422,665,426,660,432,661,442,656,439,655,431,662,422,677,416,699,414,723,417,739,426"/>
+<area shape="rect" id="Node000013" href="$classscripting_1_1NodeProxy.html#a0dc0573ddb7827b5bb939118a2e4908c" title="node:call(&quot;name&quot;, ...): calls a reflected method or script function by name" alt="" coords="330,348,486,392"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="623,436,540,407,488,392,487,387,542,402,629,434"/>
+<area shape="rect" id="Node000143" href="$namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle." alt="" coords="328,441,488,486"/>
+<area shape="poly" id="edge16_Node000012_Node000143" title=" " alt="" coords="575,464,490,466,488,461,580,462"/>
+<area shape="rect" id="Node000144" href="$namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="322,534,494,579"/>
+<area shape="poly" id="edge19_Node000012_Node000144" title=" " alt="" coords="610,492,481,536,479,531,614,490"/>
+<area shape="rect" id="Node000168" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="329,628,488,672"/>
+<area shape="poly" id="edge23_Node000012_Node000168" title=" " alt="" coords="665,495,609,546,542,594,471,630,468,625,540,589,606,542,661,498"/>
+<area shape="poly" id="edge17_Node000143_Node000143" title=" " alt="" coords="454,426,438,422,408,420,381,422,364,427,357,432,359,441,354,440,352,431,361,422,380,416,408,414,439,417,459,425"/>
+<area shape="poly" id="edge22_Node000144_Node000144" title=" " alt="" coords="454,520,438,515,408,513,381,515,364,520,357,526,359,535,354,533,352,524,361,515,380,510,408,508,439,510,459,518"/>
+<area shape="poly" id="edge20_Node000144_Node000145" title=" " alt="" coords="306,585,174,621,172,616,309,581"/>
+<area shape="poly" id="edge21_Node000145_Node000145" title=" " alt="" coords="166,605,150,600,116,598,86,600,69,604,64,610,72,618,67,619,59,610,66,600,85,594,117,592,151,595,171,603"/>
+<area shape="poly" id="edge24_Node000168_Node000168" title=" " alt="" coords="454,613,438,609,408,606,381,608,364,613,357,619,359,628,354,626,352,618,361,609,380,603,408,601,439,603,459,612"/>
+<area shape="poly" id="edge27_Node000166_Node000166" title=" " alt="" coords="735,755,723,752,699,750,676,752,663,756,660,762,665,771,660,769,654,762,659,752,674,746,699,744,725,747,740,756"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="276,792,541,820"/>
+<area shape="poly" id="edge31_Node000169_Node000023" title=" " alt="" coords="572,824,542,823,542,817,577,824"/>
+<area shape="rect" id="Node000170" href="$classtoast_1_1WorkspaceAccess.html#a861d62fb1a965e546ec2b2abf103903e" title="Replaces a node with one of another type in the same place." alt="" coords="319,844,498,888"/>
+<area shape="poly" id="edge32_Node000169_Node000170" title=" " alt="" coords="577,849,498,860,498,854,572,849"/>
+</map>

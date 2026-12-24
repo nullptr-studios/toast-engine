@@ -1,0 +1,8 @@
+<map id="input::DeviceRegistry::add" name="input::DeviceRegistry::add">
+<area shape="rect" id="Node000001" title="Adds a device, logging an error if its prefix is bad or taken." alt="" coords="201,56,393,84"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#a919f3b4bf79afc0dfc6d64cb3a9d542d" title="Adds the keyboard, the mouse and the gamepads." alt="" coords="5,5,153,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,54,153,45,153,39,210,52"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga47b6df0a5efff746ac6afffc5a96297d" title="Adds a device, whose keycodes work from the next frame on." alt="" coords="13,98,145,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,87,146,102,145,97,203,88"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="115,83,103,79,79,76,56,78,44,83,41,89,47,97,41,97,36,89,40,79,55,73,79,71,105,74,120,82"/>
+</map>

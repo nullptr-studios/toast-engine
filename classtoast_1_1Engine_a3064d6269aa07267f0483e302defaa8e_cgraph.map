@@ -1,0 +1,29 @@
+<map id="toast::Engine::shutdown" name="toast::Engine::shutdown">
+<area shape="rect" id="Node000001" title="Closes the project, safe to call more than once." alt="" coords="5,191,183,219"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDispatch.html#a6b99001e35a02e05d7bd0610d3b460c2" title="Drops every queued job without running it, the engine calls it on shutdown once the node owners are g..." alt="" coords="242,29,421,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,189,157,138,192,110,229,84,243,79,239,83,232,89,195,114,161,142,110,192"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#acd4865fed2a37eb4b94ea453d36bf2b6" title="Drains the event queue completely, then flushes deferred deletes." alt="" coords="245,123,418,167"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="150,188,232,169,228,172,153,193"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="231,191,432,219"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="182,202,217,204,213,206,184,208"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1ProjectSettings.html#a107983692c8e7238358167c4eae3e5f0" title="Sets what get() returns." alt="" coords="251,267,412,311"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="136,217,254,260,250,262,135,222"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1ThreadPool.html#a669212d700e0b596c6b23ce2f78dfea5" title="Blocks until the low&#45;priority queue is empty and none of its jobs is running." alt="" coords="258,336,404,381"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="109,217,161,268,195,296,232,321,247,331,241,330,229,326,192,300,157,272,108,222"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a1575cd01d57212fa3b52f73c155c06eb" title="Uncounts a job once it ran or was dropped." alt="" coords="496,29,625,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="421,49,483,51,478,53,422,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="517,28,515,19,523,10,538,5,560,3,585,5,601,14,596,14,584,10,560,8,539,10,526,15,520,21,521,30"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="288,121,286,113,294,104,309,98,331,96,356,99,372,107,367,108,355,104,331,101,310,103,297,108,291,114,293,123"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a2645219c2bafadc7e6e56caae19cdef8" title="Runs every delete that deferDelete() postponed while a dispatch was running." alt="" coords="688,152,895,180"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="418,144,640,152,676,156,670,157,640,157,419,149"/>
+<area shape="rect" id="Node000006" href="$namespaceevent.html#a072cd5a842b73a99ca0a79d266801737" title="Delivers every event queued since the last call." alt="" coords="493,190,627,218"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="418,165,491,185,486,186,418,170"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="752,151,746,144,751,134,766,128,792,126,819,128,835,137,830,137,817,134,791,131,767,133,754,138,751,143,757,153"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="627,190,690,183,684,184,628,195"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="521,189,515,181,520,171,535,165,560,163,587,166,603,175,598,174,586,171,560,168,536,170,523,175,520,181,526,190"/>
+<area shape="poly" id="edge14_Node000013_Node000013" title=" " alt="" coords="288,265,286,257,294,248,309,242,331,240,356,243,372,252,367,251,355,248,331,245,310,247,297,252,291,258,293,267"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1ProjectSettings.html#a5bc722800aee15a4d4f7a50db39ae541" title="Reads file; an empty path gives the defaults, &quot;Toast Engine&quot; v0.1.0." alt="" coords="480,267,640,311"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="412,286,467,289,462,289,412,292"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1ThreadPool.html#aae3141110c30bd3f89e280ad238346f2" title="Returns true when called from one of the pool&#39;s workers." alt="" coords="488,336,632,381"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="405,356,476,358,470,358,405,361"/>
+</map>

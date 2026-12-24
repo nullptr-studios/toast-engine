@@ -1,0 +1,7 @@
+<map id="scripting::AssetProxy::AssetProxy" name="scripting::AssetProxy::AssetProxy">
+<area shape="rect" id="Node000001" title="Loads (or reuses) the asset with this UID." alt="" coords="5,5,164,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1AssetProxy.html#a7d14b60f8ad35f26b6bdd4550052a753" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="212,14,397,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,25,199,27,193,28,164,30"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="445,14,622,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="397,25,432,28,427,28,397,30"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::params::ParamBase::requiresRestart" name="toast::params::ParamBase::requiresRestart">
+<area shape="rect" id="Node000001" title="Says whether the editor should warn that a change needs a restart." alt="" coords="232,5,424,50"/>
+<area shape="rect" id="Node000002" href="$params__ffi_8cpp.html#a1bdaed08bb265313ba326f5143f815ac" title="Fills out with the descriptor of the param at index, declared in toast/ffi/settings...." alt="" coords="5,14,184,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,184,30,184,25,219,27"/>
+</map>

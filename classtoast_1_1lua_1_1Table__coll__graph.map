@@ -1,0 +1,7 @@
+<map id="toast::lua::Table" name="toast::lua::Table">
+<area shape="rect" id="Node000001" title="Read&#45;only view of a Lua table argument, valid only during the call that received it." alt="" coords="48,106,173,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,99,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,45,81,81,100,105,95,105,77,83,61,50"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="122,5,216,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,45,142,83,124,108,121,103,138,81,156,48"/>
+</map>

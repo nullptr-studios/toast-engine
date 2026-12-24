@@ -1,0 +1,15 @@
+<map id="event::_detail::IEvent::notify" name="event::_detail::IEvent::notify">
+<area shape="rect" id="Node000001" title="Runs the callbacks registered for the concrete type." alt="" coords="592,89,752,134"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="702,73,691,70,672,68,654,70,643,75,638,81,639,90,635,87,633,79,640,70,653,65,672,63,693,65,707,74"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#a072cd5a842b73a99ca0a79d266801737" title="Delivers every event queued since the last call." alt="" coords="410,98,544,126"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="574,112,545,114,544,109,579,111"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="509,82,499,79,477,76,457,78,446,83,443,89,448,98,443,96,438,89,442,79,456,73,477,71,500,74,514,83"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#acd4865fed2a37eb4b94ea453d36bf2b6" title="Drains the event queue completely, then flushes deferred deletes." alt="" coords="189,29,362,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="411,93,353,77,353,72,416,93"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="5,68,141,96"/>
+<area shape="poly" id="edge6_Node000002_Node000013" title=" " alt="" coords="394,108,141,90,141,85,396,103"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="206,148,344,176"/>
+<area shape="poly" id="edge8_Node000002_Node000016" title=" " alt="" coords="408,129,334,151,333,145,402,130"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="306,14,295,10,275,8,257,10,245,15,240,21,241,30,237,28,235,19,242,10,255,5,275,3,297,5,311,14"/>
+<area shape="poly" id="edge5_Node000003_Node000013" title=" " alt="" coords="171,68,142,75,140,70,176,66"/>
+</map>

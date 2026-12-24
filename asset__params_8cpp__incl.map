@@ -1,0 +1,16 @@
+<map id="engine/src/toast/assets/asset_params.cpp" name="engine/src/toast/assets/asset_params.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="16,5,187,50"/>
+<area shape="rect" id="Node000002" href="$asset__params_8hpp.html" title="The assets settings group: hot reload, unloading, and a few import knobs." alt="" coords="31,98,172,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,48,104,83,99,82,101,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="81,325,146,353"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="84,128,58,155,27,193,16,213,10,234,9,255,16,276,39,301,69,320,65,323,35,305,11,278,4,256,4,233,11,211,23,190,54,152,87,124"/>
+<area shape="rect" id="Node000004" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="25,249,154,277"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="90,128,78,149,67,174,65,190,67,205,77,235,72,236,61,206,60,190,62,173,74,146,92,124"/>
+<area shape="rect" id="Node000005" href="$group_8hpp.html" title="The structs you declare params in, one TOML file each, plus Sub for nested prefixes." alt="" coords="76,174,255,201"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="113,124,147,161,142,162,113,129"/>
+<area shape="rect" id="Node000020" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="178,249,300,277"/>
+<area shape="poly" id="edge8_Node000002_Node000020" title=" " alt="" coords="171,118,199,125,226,136,250,151,269,172,275,188,274,206,260,238,256,235,269,205,270,189,265,175,246,155,223,141,198,130,173,123"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="150,204,116,240,112,237,154,200"/>
+<area shape="poly" id="edge6_Node000005_Node000020" title=" " alt="" coords="179,199,218,238,213,238,178,204"/>
+<area shape="poly" id="edge7_Node000020_Node000003" title=" " alt="" coords="219,277,150,320,147,315,214,278"/>
+</map>

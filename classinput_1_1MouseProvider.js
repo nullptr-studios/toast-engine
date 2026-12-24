@@ -1,0 +1,27 @@
+var classinput_1_1MouseProvider =
+[
+    [ "MouseProvider", "classinput_1_1MouseProvider.html#a8e3e5f3b81c23dbd9b70d5424213d2a9", null ],
+    [ "prefix", "classinput_1_1MouseProvider.html#a264147ba0b93306d4604179371ba9efe", null ],
+    [ "poll", "classinput_1_1MouseProvider.html#a49602261426754bd6e350b28e66fcd5b", null ],
+    [ "codes", "classinput_1_1MouseProvider.html#a32fa7e8676fa597ba3af096277f02f2a", null ],
+    [ "setSettings", "classinput_1_1MouseProvider.html#a03f1685c702cdfb1e78b28089b76b9a0", null ],
+    [ "position", "classinput_1_1MouseProvider.html#ab6a37416e215cc261ffe0b46dee0c134", null ],
+    [ "delta", "classinput_1_1MouseProvider.html#ac21f716127ed34550d4e30898fa6d9ec", null ],
+    [ "m_listener", "classinput_1_1MouseProvider.html#a84dcadfdc295f3eb322960f43bc0c1b5", null ],
+    [ "m_shared", "classinput_1_1MouseProvider.html#aca4dd8f6f5769fcbfd07275b3c99f98f", null ],
+    [ "m_codes", "classinput_1_1MouseProvider.html#a44a276aeacb3c82339a785e590f8456e", null ],
+    [ "m_down", "classinput_1_1MouseProvider.html#abeff41871b75db7d5036fef6b032d826", null ],
+    [ "m_pressed", "classinput_1_1MouseProvider.html#a42288b7a911dfb27296cbe8b12183b1f", null ],
+    [ "m_position", "classinput_1_1MouseProvider.html#a52915ea004e1c2317244c698593771cb", null ],
+    [ "m_prev_position", "classinput_1_1MouseProvider.html#a8d5e7f03c8d3ab338a02f5d9b2d2954f", null ],
+    [ "m_delta", "classinput_1_1MouseProvider.html#a8ac79ed26908a5ce5ca9cc2b50827aee", null ],
+    [ "m_scroll", "classinput_1_1MouseProvider.html#a75ba1e5b1c6ce33b99cbb04afbb1f25d", null ],
+    [ "m_overlay_cursor", "classinput_1_1MouseProvider.html#ad5f743a15dc6e4b562cce53aee22a406", null ],
+    [ "m_overlay_mouse", "classinput_1_1MouseProvider.html#a9c85a1eb9b3e5757fdcac63724eda51b", null ],
+    [ "m_game_mouse_locked", "classinput_1_1MouseProvider.html#aeca2d41a466fb43b0819f1e2a701b558", null ],
+    [ "m_activity", "classinput_1_1MouseProvider.html#aa7d39ff4faed52ba1bef2a22c0ae0e65", null ],
+    [ "m_cursor_offset", "classinput_1_1MouseProvider.html#a7ffb5b6b40635a606e550934e14c599c", null ],
+    [ "m_resync_cursor", "classinput_1_1MouseProvider.html#a0445ae58f451e7b10f57da4172466a0b", null ],
+    [ "m_sensitivity", "classinput_1_1MouseProvider.html#af1ebdf449b9d26d1d8ffa429818cac47", null ],
+    [ "m_scroll_speed", "classinput_1_1MouseProvider.html#a4bacbffd83b061829f27dbce2a315d94", null ]
+];

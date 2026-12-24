@@ -1,0 +1,8 @@
+<map id="scripting::bindings::apply" name="scripting::bindings::apply">
+<area shape="rect" id="Node000001" title="Installs every registered function, value, table and class metatable into one interpreter." alt="" coords="386,29,526,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="485,13,475,10,456,8,439,10,428,15,424,21,424,30,420,27,418,19,425,10,437,5,456,3,476,5,490,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,29,338,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="368,52,338,54,338,49,373,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="177,52,148,54,148,49,183,51"/>
+</map>

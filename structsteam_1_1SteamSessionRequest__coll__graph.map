@@ -1,0 +1,15 @@
+<map id="steam::SteamSessionRequest" name="steam::SteamSessionRequest">
+<area shape="rect" id="Node000001" title="Somebody outside the lobby wants to send messages, net::accept() lets them." alt="" coords="138,324,353,352"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,216,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,259,231,323,226,324,149,264"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="23,5,182,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,45,94,106,95,144,102,182,108,207,102,206,97,183,90,145,89,106,98,51"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="104,106,245,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="121,43,167,105,162,106,120,48"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="262,5,322,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="303,45,312,78,316,114,313,151,306,168,296,185,268,197,217,210,215,205,267,192,293,181,302,166,307,150,311,114,307,79,301,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="263,45,192,107,188,103,266,41"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="124,145,114,159,107,182,108,207,103,206,102,182,109,156,127,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="239,215,342,243"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="281,256,253,325,249,322,277,259"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="assets::Prefab::Prefab" name="assets::Prefab::Prefab">
+<area shape="rect" id="Node000001" title="Parses the binary format written by toBinary()." alt="" coords="5,57,169,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="250,5,358,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,54,237,34,233,37,149,59"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="229,57,379,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,69,216,70,211,72,170,74"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="217,133,391,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="130,83,250,126,246,129,129,88"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="266,132,261,124,265,115,280,109,304,107,329,109,345,118,339,118,328,114,304,112,281,114,269,119,266,124,271,134"/>
+</map>

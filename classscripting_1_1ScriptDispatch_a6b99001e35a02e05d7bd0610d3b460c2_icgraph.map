@@ -1,0 +1,7 @@
+<map id="scripting::ScriptDispatch::clear" name="scripting::ScriptDispatch::clear">
+<area shape="rect" id="Node000001" title="Drops every queued job without running it, the engine calls it on shutdown once the node owners are g..." alt="" coords="448,5,627,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" title="Closes the project, safe to call more than once." alt="" coords="223,14,400,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,28,400,30,400,25,435,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a206ce461103f2e57b607298456489d66" title="Calls shutdown(), then destroys the window, Time, the thread pool and the logger, in that order." alt="" coords="5,14,175,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,28,175,30,175,25,210,27"/>
+</map>

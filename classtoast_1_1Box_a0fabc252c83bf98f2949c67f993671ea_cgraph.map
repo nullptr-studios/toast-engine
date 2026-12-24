@@ -1,0 +1,5 @@
+<map id="toast::Box::operator bool" name="toast::Box::operator bool">
+<area shape="rect" id="Node000001" title="Same as exists()." alt="" coords="5,5,188,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="236,5,370,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,17,223,19,217,19,188,22"/>
+</map>

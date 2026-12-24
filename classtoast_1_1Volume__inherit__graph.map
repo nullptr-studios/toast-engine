@@ -1,15 +1,13 @@
 <map id="toast::Volume" name="toast::Volume">
-<area shape="rect" id="Node000001" title=" " alt="" coords="232,157,344,184"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1AudioVolume.html" title="Base interface for audio&#45;reactive volumes." alt="" coords="118,232,266,260"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="261,193,211,234,208,230,257,195"/>
-<area shape="rect" id="Node000007" href="$classtoast_1_1PostProcessVolume.html" title="A region of the world that grades the post chain while the camera is inside it." alt="" coords="291,232,480,260"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="318,191,371,232,366,232,317,196"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html" title=" " alt="" coords="231,81,345,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="290,122,291,157,286,155,287,127"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html" title=" " alt="" coords="240,5,336,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,46,291,82,286,80,287,51"/>
-<area shape="rect" id="Node000005" href="$classtoast_1_1AmbienceVolume.html" title="Ambient sound generator." alt="" coords="5,308,182,336"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="165,269,112,310,110,305,160,270"/>
-<area shape="rect" id="Node000006" href="$classtoast_1_1SnapshotVolume.html" title="Fades an FMOD snapshot in and out based on accumulated listener weight." alt="" coords="205,308,376,336"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="223,267,276,308,271,307,221,272"/>
+<area shape="rect" id="Node000001" title="Abstract base for a region of space that contributes settings to whatever is inside or near it." alt="" coords="139,157,251,184"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioVolume.html" title="A volume that knows which listeners are inside it." alt="" coords="119,232,271,260"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="197,198,197,233,193,231,193,202"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html" title="A node that exists in the world with a position, rotation and scale." alt="" coords="138,81,252,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,122,198,157,192,155,194,127"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree." alt="" coords="147,5,243,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,46,198,81,192,80,194,51"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AmbienceVolume.html" title="Plays random events at random spots of its box while a listener is inside, such as birds in a forest." alt="" coords="5,308,185,336"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="168,269,114,310,111,305,162,270"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1SnapshotVolume.html" title="Fades a snapshot in while a listener is inside, for a muffled cave or an underwater mix." alt="" coords="209,308,384,336"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="226,267,281,308,276,307,225,272"/>
 </map>

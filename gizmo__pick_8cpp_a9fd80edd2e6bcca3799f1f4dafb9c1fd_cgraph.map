@@ -1,0 +1,5 @@
+<map id="toast::pickGizmoHandle" name="toast::pickGizmoHandle">
+<area shape="rect" id="Node000001" title="Finds the gizmo handle under a pixel." alt="" coords="5,14,183,42"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1Candidate.html#a0fdc83e2b0a0faafe68fb183216aa83e" title="Keeps the offered handle if it scores lower." alt="" coords="231,5,411,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,25,218,27,213,28,183,30"/>
+</map>

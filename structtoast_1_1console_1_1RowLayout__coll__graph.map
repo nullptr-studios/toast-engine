@@ -1,5 +1,9 @@
 <map id="toast::console::RowLayout" name="toast::console::RowLayout">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,106,198,134"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1console_1_1Rect.html" title=" " alt="" coords="27,5,176,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,47,104,106,99,105,99,50"/>
+<area shape="rect" id="Node000001" title="One visible row of the completion popup." alt="" coords="5,274,198,301"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="22,173,109,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,213,99,273,94,273,74,217"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1console_1_1Rect.html" title="A rectangle in pixels, origin at the top left of the viewport." alt="" coords="134,173,283,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,211,117,275,114,271,180,211"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="183,5,233,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="210,47,211,173,206,172,206,50"/>
 </map>

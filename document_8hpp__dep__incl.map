@@ -1,7 +1,18 @@
-<map id="engine/src/toast/params/document.hpp" name="engine/src/toast/params/document.hpp">
-<area shape="rect" id="Node000001" title="The common shape a config file has in memory." alt="" coords="5,5,184,50"/>
-<area shape="rect" id="Node000002" href="$files_8hpp.html" title="Reads and writes a group&#39;s layers." alt="" coords="5,98,184,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,63,97,98,92,97,94,68"/>
-<area shape="rect" id="Node000003" href="$pack__source_8hpp.html" title="The committed config layer of a shipped game." alt="" coords="5,191,184,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,156,97,191,92,190,93,160"/>
+<map id="engine/src/toast/settings/document.hpp" name="engine/src/toast/settings/document.hpp">
+<area shape="rect" id="Node000001" title="The in&#45;memory form of a settings file." alt="" coords="313,5,495,50"/>
+<area shape="rect" id="Node000002" href="$cook_8cpp.html" title=" " alt="" coords="5,98,187,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="314,57,171,100,169,95,317,53"/>
+<area shape="rect" id="Node000003" href="$document_8cpp.html" title=" " alt="" coords="211,98,392,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="371,59,327,100,324,95,366,62"/>
+<area shape="rect" id="Node000004" href="$files_8hpp.html" title="Reading and writing group files." alt="" coords="416,98,597,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="440,58,485,98,479,97,439,63"/>
+<area shape="rect" id="Node000009" href="$project_8cpp.html" title=" " alt="" coords="621,98,803,143"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="492,52,641,97,636,98,492,57"/>
+<area shape="rect" id="Node000005" href="$engine_8cpp.html" title=" " alt="" coords="445,283,646,311"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="445,150,423,170,406,192,399,213,406,234,420,250,436,262,477,283,472,282,434,267,416,254,402,237,394,213,402,189,419,167,440,152"/>
+<area shape="rect" id="Node000006" href="$files_8cpp.html" title=" " alt="" coords="416,191,597,235"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="508,156,509,192,504,189,505,160"/>
+<area shape="rect" id="Node000007" href="$pack__source_8hpp.html" title="Reading the project layer from a baked configs.pak in shipped builds." alt="" coords="621,191,803,235"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="570,147,666,190,660,190,569,152"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="657,242,573,285,571,280,651,243"/>
 </map>

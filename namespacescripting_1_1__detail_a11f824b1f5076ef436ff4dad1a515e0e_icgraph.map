@@ -1,0 +1,10 @@
+<map id="scripting::_detail::pushEventElement" name="scripting::_detail::pushEventElement">
+<area shape="rect" id="Node000001" title="Pushes table[i] (raw)." alt="" coords="364,29,515,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="468,13,458,10,440,8,422,10,411,15,407,21,408,30,403,27,402,19,408,10,421,5,440,3,460,5,474,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a2b3f413eaf31a4e08d2d9b11173977cc" title="Reads the value at a stack slot into any supported event field type." alt="" coords="185,29,316,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="346,52,316,54,316,49,351,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="277,13,268,10,250,8,234,10,224,14,220,21,220,30,216,27,214,19,220,10,232,5,250,3,270,5,283,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a6e16af626036d05e2cbe160957d8b9a8" title="Reads one named field of the payload table." alt="" coords="5,29,137,74"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="167,52,137,54,137,49,172,51"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="98,14,89,10,71,8,55,10,44,14,40,21,41,29,36,28,35,19,41,10,53,5,71,3,90,5,103,13"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="audio::_detail::Kind" name="audio::_detail::Kind">
+<area shape="rect" id="Node000001" title="How one kind of FMOD object is written." alt="" coords="123,308,269,335"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,147,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,181,108,232,122,258,140,282,171,307,165,307,136,286,118,261,103,235,85,185"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="12,14,140,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,54,79,123,73,122,75,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="171,132,221,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="198,174,199,308,193,307,194,176"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="244,132,369,159"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="305,173,293,229,281,259,263,285,249,299,231,310,229,305,245,295,259,282,276,256,288,228,302,176"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="224,5,389,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="308,64,309,132,304,130,305,68"/>
+</map>

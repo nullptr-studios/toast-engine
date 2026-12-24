@@ -1,0 +1,7 @@
+<map id="event::_detail::ProtoEntry" name="event::_detail::ProtoEntry">
+<area shape="rect" id="Node000001" title="The three operations the C API needs for one exposed event, with the type erased." alt="" coords="11,128,198,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,100,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,45,91,103,101,128,96,127,86,105,62,50"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="123,5,190,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,46,130,105,115,130,112,126,125,103,146,49"/>
+</map>

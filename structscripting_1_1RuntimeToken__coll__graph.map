@@ -1,0 +1,11 @@
+<map id="scripting::RuntimeToken" name="scripting::RuntimeToken">
+<area shape="rect" id="Node000001" title="Shared liveness flag for one ScriptRuntime." alt="" coords="145,207,322,234"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,158,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,140,216,205,211,207,113,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="15,5,148,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="83,46,84,106,79,105,80,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="182,106,285,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="235,148,236,207,231,205,232,151"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="308,106,396,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="328,143,251,208,248,204,323,144"/>
+</map>

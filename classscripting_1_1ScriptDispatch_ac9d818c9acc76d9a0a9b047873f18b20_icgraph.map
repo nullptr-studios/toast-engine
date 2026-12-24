@@ -1,0 +1,26 @@
+<map id="scripting::ScriptDispatch::deliver" name="scripting::ScriptDispatch::deliver">
+<area shape="rect" id="Node000001" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="424,277,603,322"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="223,117,376,162"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="467,268,330,165,332,159,473,266"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="223,277,376,322"/>
+<area shape="poly" id="edge6_Node000001_Node000011" title=" " alt="" coords="406,300,377,302,376,297,411,299"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="230,345,368,373"/>
+<area shape="poly" id="edge12_Node000001_Node000018" title=" " alt="" coords="415,327,352,347,351,342,420,325"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="5,5,175,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="260,107,220,76,173,47,149,36,148,31,176,42,223,72,265,106"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="9,57,171,102"/>
+<area shape="poly" id="edge3_Node000002_Node000008" title=" " alt="" coords="205,114,171,105,169,100,210,112"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="15,125,165,153"/>
+<area shape="poly" id="edge4_Node000002_Node000009" title=" " alt="" coords="205,141,166,142,164,137,209,138"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="9,177,171,222"/>
+<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="206,167,172,178,169,174,210,164"/>
+<area shape="poly" id="edge10_Node000011_Node000010" title=" " alt="" coords="241,270,174,236,149,225,148,220,176,231,246,268"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1PlayWorkspace.html#a6f46e51fb184f3c20b2f1018ce8b1aff" title="Runs late_fixed_tick then late_tick when started, active and not paused." alt="" coords="9,246,171,291"/>
+<area shape="poly" id="edge7_Node000011_Node000012" title=" " alt="" coords="205,287,172,283,171,278,210,285"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1World.html#a28ac128b05b7833367779a41cb29dda3" title="Runs late_fixed_tick, then late_tick; called once per frame, after all fixed steps &#160;&lt;span class=&quot;toas..." alt="" coords="10,315,170,342"/>
+<area shape="poly" id="edge8_Node000011_Node000013" title=" " alt="" coords="205,313,171,320,169,315,210,311"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1TickScheduler.html#adaf22a434c8928bfb329eecdcb4d3ab4" title="Runs one fixed step&#39;s fixed_tick phase." alt="" coords="13,366,167,411"/>
+<area shape="poly" id="edge9_Node000011_Node000014" title=" " alt="" coords="231,330,176,356,148,368,146,363,174,351,235,327"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="24,435,156,462"/>
+<area shape="poly" id="edge11_Node000011_Node000017" title=" " alt="" coords="228,329,225,336,209,358,202,380,195,403,176,425,157,437,155,432,173,421,190,400,197,379,204,356,221,332,224,332"/>
+</map>

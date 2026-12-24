@@ -1,0 +1,5 @@
+<map id="assets::Prefab::parseType" name="assets::Prefab::parseType">
+<area shape="rect" id="Node000001" title="Maps a type name like array_vec3 to a FieldType." alt="" coords="5,5,193,33"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="241,5,391,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,17,228,19,222,19,193,22"/>
+</map>

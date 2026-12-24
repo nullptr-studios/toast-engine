@@ -1,0 +1,15 @@
+<map id="curves::Curve::evalChannel" name="curves::Curve::evalChannel">
+<area shape="rect" id="Node000001" title="Returns one channel at t." alt="" coords="679,56,879,84"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#a246ee8282cc5e34e7c9e0c1c90e16628" title="Returns the first channel at t." alt="" coords="467,56,631,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="661,70,632,72,632,67,666,70"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Curve.html#ab56469a51f8ea16e63687815e1e043e7" title="Returns the x and y channels at t." alt="" coords="255,5,419,33"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="684,53,631,47,419,27,419,22,632,42,689,53"/>
+<area shape="rect" id="Node000005" href="$classcurves_1_1Curve.html#a5a77b423ff0f8fda7ebc3604a7f3b27c" title="Returns the x, y and z channels at t." alt="" coords="255,107,419,134"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="689,87,632,98,419,118,419,113,631,93,684,87"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="471,52,398,36,398,31,476,52"/>
+<area shape="rect" id="Node000004" href="$curves__extension_8cpp.html#a0f256513ddc771ae450968852eb3bf02" title="Makes the function behind curve:eval(t) and its typed versions." alt="" coords="5,56,207,84"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="450,72,207,72,207,67,453,67"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="476,87,398,109,397,103,471,88"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="253,38,173,58,172,53,258,36"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="253,103,172,87,173,82,258,102"/>
+</map>

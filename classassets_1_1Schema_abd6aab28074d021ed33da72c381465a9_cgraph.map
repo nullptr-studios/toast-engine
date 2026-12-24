@@ -1,0 +1,11 @@
+<map id="assets::Schema::parseFields" name="assets::Schema::parseFields">
+<area shape="rect" id="Node000001" title="Parses every object&#45;valued member of a properties object into out." alt="" coords="5,56,211,84"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Schema.html#a19ca66170c37e7a27de5925d361d02b8" title="Turns one JSON property into a SchemaField." alt="" coords="259,48,452,92"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,76,245,79,240,79,211,81"/>
+<area shape="poly" id="edge4_Node000002_Node000001" title=" " alt="" coords="255,61,227,63,226,58,261,61"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Schema.html#a7a9f8f1a5cf1d17dbbc14e10c0be7c05" title="Converts a JSON default to a DataValue of type t, falling back to zero values." alt="" coords="500,29,715,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="452,57,487,56,482,56,453,62"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Schema.html#a60597835bff51ac578f77e0554e28a5d" title="Maps an x&#45;toast&#45;type name to a DataType, unknown names map to object_t." alt="" coords="503,81,712,109"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="453,77,490,83,485,83,452,82"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="565,28,558,20,563,11,580,5,608,3,637,5,655,14,649,14,636,10,608,8,581,10,567,15,563,20,569,30"/>
+</map>

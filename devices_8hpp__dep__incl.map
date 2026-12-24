@@ -1,0 +1,22 @@
+<map id="toast&#45;input/src/input/devices.hpp" name="toast&#45;input/src/input/devices.hpp">
+<area shape="rect" id="Node000001" title="Devices: the interface an extension implements to add its own, and what they write every frame." alt="" coords="357,5,510,50"/>
+<area shape="rect" id="Node000002" href="$builtin__devices_8hpp.html" title="The devices the extension comes with: keyboard, mouse and gamepads." alt="" coords="181,98,334,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="376,59,301,100,298,95,380,56"/>
+<area shape="rect" id="Node000009" href="$device__registry_8hpp.html" title="The list of devices and gamepad filters behind the functions in devices.hpp." alt="" coords="357,98,510,143"/>
+<area shape="poly" id="edge5_Node000001_Node000009" title=" " alt="" coords="435,63,436,99,431,97,432,68"/>
+<area shape="rect" id="Node000012" href="$toast-input_2src_2input_2lua__bindings_8cpp.html" title=" " alt="" coords="533,98,686,143"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="490,55,570,97,565,98,489,60"/>
+<area shape="rect" id="Node000003" href="$builtin__devices_8cpp.html" title=" " alt="" coords="181,191,334,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,156,260,192,255,189,256,160"/>
+<area shape="rect" id="Node000004" href="$input__system_8hpp.html" title="Polls the devices and evaluates the actions, behind the functions in input.hpp." alt="" coords="5,191,158,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="200,152,125,193,122,188,204,148"/>
+<area shape="rect" id="Node000007" href="$input__extension_8cpp.html" title=" " alt="" coords="323,283,480,328"/>
+<area shape="poly" id="edge4_Node000004_Node000007" title=" " alt="" coords="173,237,327,281,323,284,172,243"/>
+<area shape="poly" id="edge6_Node000009_Node000003" title=" " alt="" coords="380,149,300,193,298,188,375,151"/>
+<area shape="poly" id="edge9_Node000009_Node000004" title=" " alt="" coords="341,147,159,195,157,190,343,143"/>
+<area shape="poly" id="edge8_Node000009_Node000007" title=" " alt="" coords="525,142,639,171,699,189,707,201,709,213,707,225,700,237,685,249,664,260,609,278,544,291,480,300,480,294,543,286,607,273,662,255,682,245,695,234,702,223,704,213,702,203,696,193,638,176,525,147"/>
+<area shape="rect" id="Node000010" href="$devices_8cpp.html" title=" " alt="" coords="357,191,510,235"/>
+<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="435,156,436,192,431,189,432,160"/>
+<area shape="rect" id="Node000011" href="$keycodes_8cpp.html" title=" " alt="" coords="533,191,686,235"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="490,148,570,190,565,190,489,153"/>
+</map>

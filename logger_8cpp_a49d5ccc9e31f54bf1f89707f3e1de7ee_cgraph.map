@@ -1,0 +1,21 @@
+<map id="toast_warn" name="toast_warn">
+<area shape="rect" id="Node000001" title="Logs at warning level." alt="" coords="5,164,99,192"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="22,164,18,155,21,146,33,139,52,137,72,140,84,148,79,150,71,145,52,143,35,145,25,149,23,155,27,163"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning." alt="" coords="147,164,296,192"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,175,134,176,129,179,100,180"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="191,163,187,155,191,146,202,139,221,137,242,140,254,148,248,149,240,145,221,143,204,145,195,149,192,155,197,164"/>
+<area shape="rect" id="Node000003" href="$namespacelogging.html#ae9a1309f136c7dac59aada924c2b3707" title="Captures the calling thread&#39;s stack." alt="" coords="344,29,535,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,162,278,116,309,90,343,68,360,62,356,64,345,72,312,94,281,120,236,166"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/duration/duration_cast.html#" title=" " alt="" coords="345,81,534,109"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="249,161,343,119,370,113,365,115,345,124,252,166"/>
+<area shape="rect" id="Node000006" href="$classlogging_1_1Logger.html#a7a674469be18ed094b0828d04a7b1b7d" title="Sends everything queued so far, giving up after 500 ms &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;s..." alt="" coords="360,133,520,161"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="295,165,346,160,342,162,297,170"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/system_clock/now.html#" title=" " alt="" coords="365,185,514,230"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="296,185,352,194,347,196,297,190"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1ThreadPool.html#a4840f2494b2a12987c7817e1a945f4b4" title="Queues job on the normal queue and returns its future." alt="" coords="352,253,527,281"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="246,190,292,215,345,239,365,248,360,248,343,244,289,219,246,195"/>
+<area shape="rect" id="Node000013" href="$namespacelogging_1_1__detail.html#a75de03d1752bb2b5678fc3563465e569" title="Makes text safe to put in a protobuf string field." alt="" coords="350,329,530,374"/>
+<area shape="poly" id="edge9_Node000002_Node000013" title=" " alt="" coords="237,190,284,237,346,290,388,321,382,320,342,295,280,241,235,195"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="402,28,396,20,401,11,416,5,440,3,465,5,481,14,475,14,464,10,440,8,417,10,405,15,401,20,407,29"/>
+<area shape="poly" id="edge10_Node000013_Node000013" title=" " alt="" coords="398,327,397,319,404,310,418,304,440,302,463,305,479,314,474,313,462,310,440,307,419,309,407,314,402,320,403,330"/>
+</map>

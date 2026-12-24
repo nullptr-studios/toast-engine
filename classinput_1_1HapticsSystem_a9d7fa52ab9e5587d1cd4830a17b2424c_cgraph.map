@@ -1,0 +1,16 @@
+<map id="input::HapticsSystem::removeModule" name="input::HapticsSystem::removeModule">
+<area shape="rect" id="Node000001" title="Drops the modes and backends of a module that&#39;s unloading." alt="" coords="5,109,166,154"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a33cc2321616e22980b5ea5cda4fd3429" title="Lists the backends." alt="" coords="214,5,374,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,107,212,60,227,55,223,58,215,65,128,111"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a8794e344bd223aca8ac53e5d24bd17d1" title="Lists the modes." alt="" coords="214,75,374,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,116,200,112,196,114,167,121"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1HapticsSystem.html#a637619f4034b204958badf6c9db942ad" title="Stops what&#39;s playing on a backend and destroys it." alt="" coords="214,144,374,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="165,142,201,150,195,151,166,148"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1HapticsSystem.html#a15fd2352812b29a51738a3915d73c854" title="Stops a mode&#39;s effects and destroys it." alt="" coords="214,213,374,258"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="127,152,215,199,228,207,222,206,212,203,126,157"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1HapticsSystem.html#a0aae14a69c02d697bef5477c4890fdfe" title="Tells an effect&#39;s mode it ended, without taking it off the list." alt="" coords="422,152,614,180"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="374,164,409,166,404,167,375,169"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="448,212,589,240"/>
+<area shape="poly" id="edge5_Node000004_Node000007" title=" " alt="" coords="375,185,451,208,446,208,374,190"/>
+<area shape="poly" id="edge7_Node000008_Node000007" title=" " alt="" coords="374,230,435,230,430,230,375,235"/>
+</map>

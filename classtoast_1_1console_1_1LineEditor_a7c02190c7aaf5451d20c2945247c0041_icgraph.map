@@ -1,0 +1,9 @@
+<map id="toast::console::LineEditor::insert" name="toast::console::LineEditor::insert">
+<area shape="rect" id="Node000001" title="Inserts one character at the cursor." alt="" coords="459,40,644,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#ac575722d38a535e18790e9a82233386e" title="Handles a key while open, caller holds the lock." alt="" coords="232,5,404,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="441,46,405,43,405,38,446,46"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1console_1_1LineEditor.html#a463c45b715db0fa888c83d8f9f311d5a" title="Inserts UTF&#45;8 text at the cursor, one code point at a time, truncated sequences at the end are droppe..." alt="" coords="226,75,411,119"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="446,78,412,86,411,81,441,79"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#a173961bacf10a68338d3c746bf1b29e1" title="Handles a key event." alt="" coords="5,5,178,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,28,178,30,178,25,219,27"/>
+</map>

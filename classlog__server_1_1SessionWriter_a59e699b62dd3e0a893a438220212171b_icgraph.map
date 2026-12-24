@@ -1,0 +1,5 @@
+<map id="log_server::SessionWriter::start" name="log_server::SessionWriter::start">
+<area shape="rect" id="Node000001" title="Takes ownership of a new file and writes the CSV header." alt="" coords="224,5,411,50"/>
+<area shape="rect" id="Node000002" href="$classlog__server_1_1LogStorage.html#a64cf05851a7d35e0f3d5482209c9c4df" title="Opens a new session CSV in the first usable candidate folder." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,28,176,30,176,25,211,27"/>
+</map>

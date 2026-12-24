@@ -1,0 +1,21 @@
+<map id="toast::EditorCameraController::orientation" name="toast::EditorCameraController::orientation">
+<area shape="rect" id="Node000001" title="Builds the rotation from yaw and pitch (or elevation in orbit mode)." alt="" coords="745,75,961,119"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#acb762b1c43071f67e13f3315949b69ea" title="Slides the camera on its view plane; in orbit mode it orbits instead." alt="" coords="482,5,697,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="748,70,677,53,677,48,753,70"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1EditorCameraController.html#afc6efb2f4e085cdec3eacc135a8145e8" title="Applies held movement keys and writes the result into the camera." alt="" coords="482,144,697,189"/>
+<area shape="poly" id="edge3_Node000001_Node000006" title=" " alt="" coords="753,123,678,146,677,141,748,124"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1EditorCameraController.html#a80b0218f35fed9f9072c956b31547969" title="Zooms like a scroll wheel step: moves along the view, or scales the orbit radius in orbit mode." alt="" coords="482,75,697,119"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="727,97,698,100,697,94,732,97"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="219,8,434,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="464,30,435,32,434,27,469,28"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#a73c6361bd37178c8a8f84caa7cdc441d" title="Starts this workspace&#39;s editor camera where another&#39;s is." alt="" coords="235,81,418,126"/>
+<area shape="poly" id="edge4_Node000006_Node000005" title=" " alt="" coords="476,140,418,128,418,123,481,140"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1FlyCamera.html#a96f3292bf6ee8cf7767f09a0dcdc9ab7" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="241,150,412,178"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="464,165,413,167,412,162,469,165"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1FlyCamera.html#a995bc6dc74f2fd6540b5d41c6394f179" title="Starts or stops with the setting, then moves and pushes the camera." alt="" coords="5,175,171,203"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="464,186,434,192,295,197,172,195,171,190,295,191,434,186,469,185"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="244,251,409,279"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="528,195,435,236,381,253,379,248,433,230,523,196"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="223,175,172,183,171,178,228,173"/>
+<area shape="poly" id="edge10_Node000011_Node000003" title=" " alt="" coords="482,71,418,56,417,51,487,70"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="scripting::LuaState::tryLock" name="scripting::LuaState::tryLock">
+<area shape="rect" id="Node000001" title="Tries once, never waits." alt="" coords="5,5,148,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a80edf18f5b2009a7096f8a4834d98a38" title="Locks an entry and records ownership on this thread; runs pending destroyers on the outermost lock." alt="" coords="196,5,338,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,25,183,27,178,28,148,30"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a1455b0c92a2e8516e632c8373aa6cafb" title="Runs queued destroyers until none are left (a destroyer may queue more)." alt="" coords="386,5,528,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="339,25,373,28,368,28,339,30"/>
+</map>

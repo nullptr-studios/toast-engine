@@ -1,0 +1,10 @@
+<map id="audio::AudioObject::text" name="audio::AudioObject::text">
+<area shape="rect" id="Node000001" title="Reads one string of the file." alt="" coords="5,28,150,72"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1DataValue.html#a531feb7c5e66722239c21e4bfc91e120" title="Returns the stored value as T, asserting on a mismatch." alt="" coords="198,5,359,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,36,185,33,180,35,150,41"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1DataValue.html#a1d4c531b95680539b43d68c9545a0693" title="Checks an object for a member." alt="" coords="205,57,352,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,58,192,66,187,67,150,63"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="407,36,514,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,30,394,38,389,38,359,35"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="351,65,389,61,394,61,352,70"/>
+</map>

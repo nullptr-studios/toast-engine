@@ -1,0 +1,12 @@
+<map id="toast::lua::Convert&lt; glm::vec2 &gt;::get" name="toast::lua::Convert&lt; glm::vec2 &gt;::get">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,76,150,121"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a4ac9d10725601e34cf7cf2d91e41042e" title="Reads a vec2." alt="" coords="198,76,332,121"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,96,184,98,179,99,151,101"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="230,74,228,66,234,57,247,51,265,49,284,52,298,60,292,60,283,57,265,55,248,57,238,61,234,67,234,77"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#aead0edce7f15ba16e11f978490b4ff63" title=" " alt="" coords="380,29,514,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="332,79,368,72,362,73,333,84"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua_1_1__detail.html#a1a7e5cbc11b7c01807f0996bcd8e0fc0" title="Reads a LuaBridge userdata of type T." alt="" coords="380,123,514,167"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="333,113,368,124,362,124,332,118"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="412,27,411,19,417,10,429,5,447,3,467,5,480,14,475,14,465,10,447,8,430,10,420,14,416,21,417,30"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="412,121,411,113,417,104,429,98,447,96,467,98,480,107,475,107,465,104,447,101,430,103,420,108,416,114,417,124"/>
+</map>

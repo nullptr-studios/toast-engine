@@ -1,0 +1,7 @@
+<map id="toast::Node::interactsWith" name="toast::Node::interactsWith">
+<area shape="rect" id="Node000001" title="Tells the scheduler that this node calls into other&#39;s Lua during its ticks." alt="" coords="5,36,197,64"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="251,5,389,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,34,238,30,233,32,198,39"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a82c56c103f481edceb45a4716fd7f1a9" title="Records that two nodes (first, second) touch each other&#39;s Lua, the default ignores it." alt="" coords="245,57,395,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="197,60,232,67,227,67,197,65"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="input::HapticsSystem::backends" name="input::HapticsSystem::backends">
+<area shape="rect" id="Node000001" title="Lists the backends." alt="" coords="214,5,374,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a9d7fa52ab9e5587d1cd4830a17b2424c" title="Drops the modes and backends of a module that&#39;s unloading." alt="" coords="5,5,166,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,28,166,30,166,25,201,27"/>
+</map>

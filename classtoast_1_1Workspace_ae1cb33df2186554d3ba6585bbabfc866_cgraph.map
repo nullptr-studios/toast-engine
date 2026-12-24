@@ -1,0 +1,23 @@
+<map id="toast::Workspace::sendEnabledChanges" name="toast::Workspace::sendEnabledChanges">
+<area shape="rect" id="Node000001" title="Sends queued enabled changes as HierarchyNodesEnabled, active workspace only." alt="" coords="5,88,230,132"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="557,5,680,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,85,217,61,277,42,346,29,417,21,544,17,539,19,417,26,347,34,278,47,218,66,165,89"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ae6802d076b1b8578fb571724eb0a46e9" title="Returns whether this is the active workspace." alt="" coords="278,57,471,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,94,264,91,260,94,231,99"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/reverse.html#" title=" " alt="" coords="299,125,450,153"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="230,120,286,128,281,130,231,125"/>
+<area shape="rect" id="Node000006" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="326,201,423,229"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="174,130,327,194,322,196,174,135"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="467,54,547,36,542,38,469,59"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at." alt="" coords="528,57,709,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="471,77,515,79,510,80,472,82"/>
+<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="332,200,326,192,331,183,348,177,374,175,403,177,420,186,415,186,402,182,374,180,349,182,335,187,331,192,338,202"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="534,149,704,177"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="423,202,538,180,533,181,424,207"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="569,201,668,229"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="423,213,556,215,551,216,424,218"/>
+<area shape="rect" id="Node000009" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="519,277,718,305"/>
+<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="422,227,560,272,555,272,421,232"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="577,148,570,140,576,131,592,125,619,123,647,125,664,134,659,134,646,130,619,128,593,130,579,135,576,140,582,150"/>
+<area shape="poly" id="edge11_Node000009_Node000009" title=" " alt="" coords="577,276,570,268,576,259,592,253,619,251,647,253,664,262,659,262,646,258,619,256,593,258,579,263,576,268,582,278"/>
+</map>

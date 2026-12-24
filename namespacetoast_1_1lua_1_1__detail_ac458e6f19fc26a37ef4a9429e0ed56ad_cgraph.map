@@ -1,0 +1,20 @@
+<map id="toast::lua::_detail::registerAnyConverter" name="toast::lua::_detail::registerAnyConverter">
+<area shape="rect" id="Node000001" title="Records an AnyConverter under a C++ type spelling (also without an MSVC class /struct /enum &#160;prefix)." alt="" coords="5,244,174,289"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="51,243,50,234,56,225,70,219,90,217,111,220,125,228,120,229,109,225,89,223,71,225,60,229,55,235,56,244"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="222,197,356,242"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,244,209,238,204,240,175,249"/>
+<area shape="rect" id="Node000015" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="431,291,565,335"/>
+<area shape="poly" id="edge12_Node000001_Node000015" title=" " alt="" coords="174,273,417,301,414,306,174,279"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="251,196,249,187,256,178,269,173,289,171,310,173,325,182,319,182,309,178,289,176,270,178,259,183,254,189,255,198"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a6c44b9d029428a697df192696a6cd6f1" title="Runs fn on every interpreter this thread can lock right now." alt="" coords="424,29,572,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,195,343,140,371,110,402,84,409,83,414,80,406,88,375,114,347,144,306,199"/>
+<area shape="rect" id="Node000186" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="404,122,592,150"/>
+<area shape="poly" id="edge5_Node000002_Node000186" title=" " alt="" coords="328,195,403,159,425,154,420,156,405,163,330,199"/>
+<area shape="rect" id="Node000018" href="$namespacetoast_1_1lua_1_1__detail.html#af23ea431b80851962641b0f677ce3788" title="Pushes the table at a dotted global path, creating missing (or non&#45;table) links." alt="" coords="431,197,565,242"/>
+<area shape="poly" id="edge7_Node000002_Node000018" title=" " alt="" coords="356,217,418,219,413,220,356,222"/>
+<area shape="poly" id="edge9_Node000002_Node000015" title=" " alt="" coords="341,240,435,284,430,284,340,245"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="458,28,457,19,464,10,477,5,498,3,521,5,536,14,531,14,519,10,498,8,479,10,467,15,462,21,463,30"/>
+<area shape="poly" id="edge6_Node000186_Node000186" title=" " alt="" coords="462,121,456,113,461,103,475,97,498,95,523,98,538,107,532,107,521,103,498,100,476,102,465,107,462,113,467,122"/>
+<area shape="poly" id="edge8_Node000018_Node000018" title=" " alt="" coords="458,195,457,187,464,178,477,173,498,171,521,173,536,182,531,182,519,178,498,176,479,178,467,183,462,189,463,198"/>
+<area shape="poly" id="edge10_Node000015_Node000015" title=" " alt="" coords="458,289,457,281,464,272,477,266,498,264,521,267,536,276,531,275,519,272,498,269,479,271,467,276,462,282,463,292"/>
+</map>

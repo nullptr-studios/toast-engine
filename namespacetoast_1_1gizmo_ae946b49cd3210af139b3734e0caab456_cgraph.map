@@ -1,0 +1,6 @@
+<map id="toast::gizmo::scaleShape" name="toast::gizmo::scaleShape">
+<area shape="rect" id="Node000001" title="Builds the standard scale gizmo: three axis handles ending in boxes (0&#45;2) and a center box for unifor..." alt="" coords="5,29,190,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="56,29,50,20,55,11,71,5,98,3,126,5,143,14,137,14,124,10,97,8,72,10,58,15,55,20,61,29"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1gizmo_1_1Primitive.html#ad84b9c6968a779701d2a4c5cb1fd0b21" title="A box." alt="" coords="238,29,439,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,41,225,43,219,43,190,46"/>
+</map>

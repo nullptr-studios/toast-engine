@@ -1,0 +1,18 @@
+<map id="toast::WorkspaceAccess::select" name="toast::WorkspaceAccess::select">
+<area shape="rect" id="Node000001" title="Selects a node and tells the editor app (Hierarchy and Inspector follow)." alt="" coords="5,62,184,107"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#a2e2dd6359d1fad17d900c0729c8fe49c" title="Returns the workspace&#39;s handle, the id the editor app uses for the tab." alt="" coords="232,9,410,54"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,61,219,54,214,57,185,66"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="272,112,370,140"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,98,259,113,254,115,184,103"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="496,5,619,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="410,24,483,22,478,24,411,29"/>
+<area shape="poly" id="edge9_Node000004_Node000004" title=" " alt="" coords="282,111,276,103,281,93,296,87,321,85,347,88,363,97,358,97,346,93,321,91,297,93,284,97,281,103,287,112"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="472,81,643,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="370,117,459,108,454,109,371,122"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="508,133,607,161"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="370,128,495,141,490,142,370,133"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="458,209,657,237"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="357,138,510,203,505,203,356,143"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="517,80,511,72,516,63,532,57,558,55,585,57,602,66,597,66,584,62,558,60,533,62,519,67,516,72,522,82"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="517,208,511,200,516,191,532,185,558,183,585,185,602,194,597,194,584,190,558,188,533,190,519,195,516,200,522,210"/>
+</map>

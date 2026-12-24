@@ -1,0 +1,5 @@
+<map id="audio::AudioBank" name="audio::AudioBank">
+<area shape="rect" id="Node000001" title="The bytes of a bank, for an AudioContext to load into FMOD." alt="" coords="5,81,141,109"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="19,5,127,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,47,76,81,70,80,71,51"/>
+</map>

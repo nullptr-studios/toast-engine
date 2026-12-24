@@ -1,0 +1,5 @@
+<map id="toast::WorkspaceAccess::root" name="toast::WorkspaceAccess::root">
+<area shape="rect" id="Node000001" title="Returns the root node of the scene." alt="" coords="232,5,410,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#aef89f5a6d65b75b782cb3f84ab818be2" title="Runs disable/end/destroy on a subtree and frees it." alt="" coords="5,5,184,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,184,30,184,25,218,27"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="assets::Schema::parseDefault" name="assets::Schema::parseDefault">
+<area shape="rect" id="Node000001" title="Converts a JSON default to a DataValue of type t, falling back to zero values." alt="" coords="500,29,715,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="649,14,636,10,608,8,581,10,567,15,563,20,569,30,565,28,558,20,563,11,580,5,608,3,637,5,655,14"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Schema.html#a19ca66170c37e7a27de5925d361d02b8" title="Turns one JSON property into a SchemaField." alt="" coords="259,21,452,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="482,43,452,46,452,41,487,43"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Schema.html#abd6aab28074d021ed33da72c381465a9" title="Parses every object&#45;valued member of a properties object into out." alt="" coords="5,29,211,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="240,52,211,55,211,49,245,52"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="226,32,261,34,255,35,226,37"/>
+</map>

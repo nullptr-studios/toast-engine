@@ -1,0 +1,6 @@
+<map id="editor::EditorExtension::clearViewport" name="editor::EditorExtension::clearViewport">
+<area shape="rect" id="Node000001" title="Detaches every workspace from the viewport: owner, secondary owner, camera override,..." alt="" coords="5,21,175,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="223,29,368,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,41,210,43,204,43,175,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="260,28,254,20,259,11,273,5,295,3,320,5,334,14,329,14,318,10,295,8,274,10,262,15,260,20,265,30"/>
+</map>

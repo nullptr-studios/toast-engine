@@ -1,0 +1,6 @@
+<map id="discord::voice::setInputVolume" name="discord::voice::setInputVolume">
+<area shape="rect" id="Node000001" title="Changes the microphone level." alt="" coords="5,29,178,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="57,28,56,19,62,10,74,5,92,3,111,5,124,13,118,14,109,10,91,8,75,10,65,14,61,21,62,30"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="226,38,315,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,49,213,51,207,52,178,54"/>
+</map>

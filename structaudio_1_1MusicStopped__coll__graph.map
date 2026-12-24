@@ -1,0 +1,13 @@
+<map id="audio::MusicStopped" name="audio::MusicStopped">
+<area shape="rect" id="Node000001" title="Sent when a track reaches its end by itself." alt="" coords="39,284,196,311"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,230,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,248,120,284,115,282,116,252"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="15,5,174,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,49,68,88,65,111,68,133,87,173,109,206,104,207,82,176,63,134,60,111,63,87,81,44"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="78,106,219,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="109,44,144,105,138,106,108,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="218,5,278,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="258,46,267,78,270,114,266,151,250,184,236,198,219,208,217,204,233,194,246,181,261,149,265,114,262,79,256,51"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="223,46,164,107,160,104,226,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="127,144,122,159,117,183,118,207,113,205,112,183,117,157,124,148"/>
+</map>

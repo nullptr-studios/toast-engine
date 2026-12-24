@@ -1,0 +1,6 @@
+<map id="steam::lobby::create" name="steam::lobby::create">
+<area shape="rect" id="Node000001" title="Creates a lobby and enters it, SteamLobbyJoined follows." alt="" coords="278,29,432,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="394,14,381,10,355,8,330,10,316,15,313,20,319,30,314,28,308,20,313,11,329,5,355,3,383,5,399,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,29,230,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,43,230,46,230,41,265,43"/>
+</map>

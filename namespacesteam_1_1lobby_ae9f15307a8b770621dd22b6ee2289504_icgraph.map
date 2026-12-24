@@ -1,0 +1,6 @@
+<map id="steam::lobby::data" name="steam::lobby::data">
+<area shape="rect" id="Node000001" title="Reads lobby data." alt="" coords="278,29,420,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="387,14,375,10,349,8,325,10,311,15,308,20,314,30,309,28,303,20,308,11,324,5,349,3,376,5,392,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,29,230,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,43,230,46,230,41,264,43"/>
+</map>

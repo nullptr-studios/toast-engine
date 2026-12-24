@@ -1,0 +1,13 @@
+<map id="toast::WorkspaceHistory::same" name="toast::WorkspaceHistory::same">
+<area shape="rect" id="Node000001" title="Compares two snapshots by their binary form." alt="" coords="462,109,642,154"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a430c5052601387892ea792848b759fd9" title="Closes the open step and sends WorkspaceHistoryCommitted if the tree changed." alt="" coords="234,75,414,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="444,116,414,113,414,108,449,116"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1WorkspaceHistory.html#ab60e247a8e77fd44e03c33985d6fcfec" title="Finishes a pending merge with the user&#39;s conflict picks." alt="" coords="234,144,414,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="449,147,415,155,414,150,444,148"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceHistory.html#a3f1fdb0631eeb1b0161153ca16ee9cb5" title="Starts a one&#45;edit step, or folds the edit into the step that&#39;s open." alt="" coords="5,5,186,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="231,71,172,53,172,48,236,69"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1WorkspaceHistory.html#ad92fd068f5a46fdcd693691dc113dc2d" title="Commits the step if beginAtomic() opened it." alt="" coords="5,75,186,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="216,98,187,100,186,94,221,96"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1WorkspaceHistory.html#a24490bdf15eda77eb0f34b95c7a762a5" title="Diffs the three snapshots node by node and collects conflicts." alt="" coords="5,144,186,189"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="216,167,186,169,186,164,221,166"/>
+</map>

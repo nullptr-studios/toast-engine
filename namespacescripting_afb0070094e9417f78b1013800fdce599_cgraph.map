@@ -1,0 +1,22 @@
+<map id="scripting::anyValueToLuaRef" name="scripting::anyValueToLuaRef">
+<area shape="rect" id="Node000001" title="Converts a C++ value in a std::any to Lua." alt="" coords="5,131,210,158"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="68,131,62,122,67,112,83,106,108,104,134,107,150,115,145,116,133,112,107,109,84,111,71,116,67,121,73,130"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="258,122,413,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,142,244,144,240,145,211,147"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="297,121,295,112,302,103,315,98,335,96,357,98,371,106,366,107,355,103,335,101,317,103,305,107,300,113,301,123"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="688,5,795,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="362,119,406,88,460,59,514,42,570,30,675,21,670,22,571,36,516,47,462,64,409,92,365,124"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#ab8fead7e88a9777da0b586407c8fc873" title="Converts a std::vector of a known element type to a Lua array table." alt="" coords="461,122,614,167"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="413,142,448,144,443,145,414,147"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="662,66,821,111"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="373,119,414,99,460,83,508,75,556,72,650,76,645,78,556,77,508,81,462,88,416,104,375,124"/>
+<area shape="rect" id="Node000016" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="663,153,820,198"/>
+<area shape="poly" id="edge10_Node000002_Node000016" title=" " alt="" coords="406,165,461,177,557,183,650,183,645,184,557,188,461,182,406,170"/>
+<area shape="rect" id="Node000028" href="$namespacescripting_1_1bindings.html#a7403925240a840eb092df65dce798b91" title="Pushes a std::any using whichever registered converter matches its runtime type." alt="" coords="468,266,608,311"/>
+<area shape="poly" id="edge11_Node000002_Node000028" title=" " alt="" coords="369,165,495,257,490,257,367,170"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="565,119,609,86,661,52,687,41,692,39,664,56,612,90,568,124"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="499,120,498,112,504,103,518,98,538,96,559,98,574,107,569,106,558,103,538,101,519,103,507,107,503,113,504,123"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="614,121,650,114,645,115,615,126"/>
+<area shape="poly" id="edge8_Node000004_Node000016" title=" " alt="" coords="614,153,650,161,645,161,615,159"/>
+<area shape="poly" id="edge12_Node000028_Node000028" title=" " alt="" coords="499,264,498,256,504,247,518,242,538,240,559,242,574,251,569,250,558,247,538,245,519,247,507,251,503,257,503,267"/>
+</map>

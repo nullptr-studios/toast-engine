@@ -1,0 +1,27 @@
+<map id="scripting::_detail::anyReturnToLuaRef" name="scripting::_detail::anyReturnToLuaRef">
+<area shape="rect" id="Node000001" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="490,225,645,270"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="604,210,591,206,568,204,546,206,533,211,527,217,529,226,524,224,522,215,530,206,545,201,568,199,593,201,609,210"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#afb0070094e9417f78b1013800fdce599" title="Converts a C++ value in a std::any to Lua." alt="" coords="234,118,438,146"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="505,219,366,149,366,143,510,217"/>
+<area shape="rect" id="Node000007" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="231,307,442,351"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="485,277,403,308,401,304,490,274"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="374,103,362,99,336,96,312,98,299,103,296,109,302,117,296,117,290,109,295,99,311,93,336,91,363,94,380,102"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a4ceb52ee91e90d6c9e913fd0d77b1aa0" title="Calls self:&lt;name&gt;(...) converting each std::any with anyValueToLuaRef()." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="289,112,182,65,155,53,153,48,184,60,294,110"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptInstance.html#a3d51f657ad4769692ffcbcb1dd41a159" title="Overwrites a top&#45;level key, only if it already exists in the table." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="218,116,184,112,182,107,222,114"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptInstance.html#ac648794a9e391f04fef47d3ca33342ed" title="Overwrites the existing value at a group/sub/name path." alt="" coords="5,144,183,189"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="218,150,185,156,182,151,222,147"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="373,292,360,288,336,285,315,287,301,292,296,298,297,307,292,305,291,297,298,288,314,282,336,280,361,283,378,291"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1NodeProxy.html#a0dc0573ddb7827b5bb939118a2e4908c" title="node:call(&quot;name&quot;, ...): calls a reflected method or script function by name" alt="" coords="16,213,172,258"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="260,302,154,261,154,256,265,299"/>
+<area shape="rect" id="Node000138" href="$namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle." alt="" coords="14,307,174,351"/>
+<area shape="poly" id="edge9_Node000007_Node000138" title=" " alt="" coords="213,330,176,332,174,326,218,328"/>
+<area shape="rect" id="Node000139" href="$namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="8,400,180,445"/>
+<area shape="poly" id="edge12_Node000007_Node000139" title=" " alt="" coords="261,359,155,402,153,397,264,355"/>
+<area shape="rect" id="Node000162" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="14,493,174,538"/>
+<area shape="poly" id="edge14_Node000007_Node000162" title=" " alt="" coords="301,361,184,459,133,495,130,491,181,455,296,362"/>
+<area shape="poly" id="edge10_Node000138_Node000138" title=" " alt="" coords="132,293,119,288,94,285,71,287,57,292,52,298,53,306,48,306,46,297,54,288,70,282,94,280,120,283,137,290"/>
+<area shape="poly" id="edge13_Node000139_Node000139" title=" " alt="" coords="132,386,119,381,94,379,71,381,57,385,52,391,53,400,48,399,46,390,54,381,70,375,94,373,120,376,137,384"/>
+<area shape="poly" id="edge15_Node000162_Node000162" title=" " alt="" coords="132,478,119,474,94,472,71,474,57,479,52,485,53,493,48,492,46,483,54,474,70,469,94,467,120,469,137,478"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="toast::INodeOwner::stripNamespace" name="toast::INodeOwner::stripNamespace">
+<area shape="rect" id="Node000001" title="Drops everything up to the last :: of a type name." alt="" coords="795,156,946,201"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="579,96,747,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="778,152,742,144,743,139,783,153"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,134,218,162"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="783,185,676,194,547,197,406,195,265,185,212,176,163,165,164,159,213,171,266,180,406,190,547,192,675,189,777,186"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceAccess.html#a1bc7f8c5978dcfc494669d506808ec07" title="Creates a node of a registered type under parent, initialized and enabled." alt="" coords="309,5,488,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="597,90,530,65,488,52,488,46,532,60,602,90"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,74,531,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="561,107,523,105,523,99,566,107"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" title="Implements Node::search()." alt="" coords="323,125,474,170"/>
+<area shape="poly" id="edge5_Node000002_Node000013" title=" " alt="" coords="561,130,474,142,474,137,566,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="302,106,266,116,175,136,174,131,265,110,308,104"/>
+</map>

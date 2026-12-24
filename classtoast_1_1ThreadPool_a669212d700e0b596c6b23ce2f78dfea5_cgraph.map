@@ -1,0 +1,5 @@
+<map id="toast::ThreadPool::waitLowPriorityIdle" name="toast::ThreadPool::waitLowPriorityIdle">
+<area shape="rect" id="Node000001" title="Blocks until the low&#45;priority queue is empty and none of its jobs is running." alt="" coords="5,5,152,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ThreadPool.html#aae3141110c30bd3f89e280ad238346f2" title="Returns true when called from one of the pool&#39;s workers." alt="" coords="200,5,343,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,25,186,27,181,28,152,30"/>
+</map>

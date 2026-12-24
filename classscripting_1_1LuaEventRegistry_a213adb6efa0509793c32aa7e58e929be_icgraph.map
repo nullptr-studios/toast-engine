@@ -1,0 +1,9 @@
+<map id="scripting::LuaEventRegistry::registerBinding" name="scripting::LuaEventRegistry::registerBinding">
+<area shape="rect" id="Node000001" title="Adds or replaces an event binding, tagging it with the current module." alt="" coords="483,21,682,66"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="240,29,435,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,43,435,46,435,41,470,43"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="377,14,364,10,337,8,312,10,299,15,295,20,301,30,296,28,290,20,295,11,311,5,337,3,365,5,382,14"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#a138583bad6fce3c61e54dcbb271c097b" title="Registers InputEvent and PlayHapticDirect, whose fields the generator can&#39;t read." alt="" coords="5,29,192,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="222,43,192,46,192,41,227,43"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="138,14,125,10,98,8,74,10,60,15,56,20,63,29,57,29,51,20,56,11,72,5,99,3,126,5,143,14"/>
+</map>

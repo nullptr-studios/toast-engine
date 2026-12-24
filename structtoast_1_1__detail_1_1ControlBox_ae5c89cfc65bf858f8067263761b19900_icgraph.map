@@ -1,0 +1,23 @@
+<map id="toast::_detail::ControlBox::ControlBox" name="toast::_detail::ControlBox::ControlBox">
+<area shape="rect" id="Node000001" title="Binds a new block to a freshly allocated node and points the node&#39;s own Box at it." alt="" coords="534,174,720,219"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1ControlBox.html#a1c345a78d56c882eca052e4b68f06500" title="Returns the block of a node." alt="" coords="271,100,486,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="557,168,485,143,443,131,443,126,487,138,562,168"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="271,152,486,180"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="516,183,487,182,486,177,521,183"/>
+<area shape="rect" id="Node000028" href="$structtoast_1_1__detail_1_1ControlBox.html#af1339a0eced373135cad92057c834435" title="Orders blocks by address." alt="" coords="285,204,472,248"/>
+<area shape="poly" id="edge9_Node000001_Node000028" title=" " alt="" coords="516,210,473,217,472,212,521,209"/>
+<area shape="rect" id="Node000029" href="$structtoast_1_1__detail_1_1ControlBox.html#a811d7a35b218cc7c8f7b21104c6fc9c3" title="Compares blocks by address." alt="" coords="285,273,472,318"/>
+<area shape="poly" id="edge10_Node000001_Node000029" title=" " alt="" coords="568,225,487,263,455,275,453,270,485,258,563,227"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Box.html#af92379c2c117e36e4f6bdca77a0c5a89" title="Makes a Box from a node reference, same rules as the pointer overload." alt="" coords="54,5,174,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="275,144,269,141,257,130,250,117,244,93,238,70,232,59,221,48,199,35,175,27,174,22,201,30,224,44,236,55,243,68,249,92,255,115,262,126,272,137,281,144"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Box.html#a82a17f0bf0207361fd6815f7d89ab29d" title="Makes a Box from a node pointer." alt="" coords="54,57,174,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="283,147,269,141,254,131,245,120,236,109,221,99,175,82,174,77,224,94,239,105,249,116,258,127,272,137,289,146"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a4fbc4b0521510c0037e4e5ff0f4857f7" title="Runs disable/end/destroy on a subtree and frees it, doesn&#39;t unlink it from its parent." alt="" coords="19,109,209,154"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="253,151,210,146,209,141,257,149"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1World.html#a6c6f854368070a39369eaed85d3f1b11" title="Frees every node queued by destroyNode() and scrubs them from the dependency graph,..." alt="" coords="18,178,210,223"/>
+<area shape="poly" id="edge6_Node000003_Node000022" title=" " alt="" coords="253,183,211,190,209,185,258,181"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1Workspace.html#aa072f61e2d63f28581f50ed97cdf26bf" title="Replaces a node with one of another type, keeping UID, name, children and, optionally,..." alt="" coords="5,247,223,274"/>
+<area shape="poly" id="edge7_Node000003_Node000025" title=" " alt="" coords="280,187,272,193,258,204,249,215,239,226,224,237,198,248,196,244,221,233,236,223,245,211,254,200,269,189,285,184"/>
+<area shape="rect" id="Node000027" href="$classtoast_1_1Workspace.html#a11eedd2cd8fcf5bd1895aa8cf82ba915" title="Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees t..." alt="" coords="43,298,185,343"/>
+<area shape="poly" id="edge8_Node000003_Node000027" title=" " alt="" coords="278,186,272,193,262,204,255,215,249,239,243,263,236,276,224,288,206,300,186,309,184,304,203,296,221,284,231,273,238,261,244,237,250,213,257,201,269,189,273,189"/>
+</map>

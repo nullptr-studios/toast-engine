@@ -1,0 +1,7 @@
+<map id="toast::EditorCameraController::position" name="toast::EditorCameraController::position">
+<area shape="rect" id="Node000001" title="Returns the camera position." alt="" coords="488,5,703,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#ac56e4d7f2102bd32cadf4315cec94cea" title="Switches to free mode and puts the camera at a pose (Frame Selected, Align to Camera)." alt="" coords="225,5,440,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,28,440,30,440,25,475,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1FlyCamera.html#a96f3292bf6ee8cf7767f09a0dcdc9ab7" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="5,14,177,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="206,28,177,30,177,25,212,27"/>
+</map>

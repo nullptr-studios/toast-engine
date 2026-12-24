@@ -1,0 +1,6 @@
+<map id="audio::AudioVolume::onVolumeTick" name="audio::AudioVolume::onVolumeTick">
+<area shape="rect" id="Node000001" title="Called once a frame, after every listener was evaluated." alt="" coords="205,29,356,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="311,13,300,10,280,8,262,10,251,15,246,21,247,30,242,27,241,19,247,10,261,5,280,3,302,5,316,14"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioVolume.html#acfc19dd925f47dc135ead8a795d046fc" title="Lifecycle: evaluates every listener and runs the callbacks." alt="" coords="5,29,157,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,52,157,54,157,49,192,51"/>
+</map>

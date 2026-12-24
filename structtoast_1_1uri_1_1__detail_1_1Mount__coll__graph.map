@@ -1,0 +1,9 @@
+<map id="toast::uri::_detail::Mount" name="toast::uri::_detail::Mount">
+<area shape="rect" id="Node000001" title="One core://name/ mount." alt="" coords="56,207,187,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,160,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,146,116,206,111,206,91,150"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="184,106,306,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,143,148,208,145,204,216,145"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="194,5,296,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="247,46,248,106,243,104,244,51"/>
+</map>

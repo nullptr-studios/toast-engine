@@ -1,0 +1,5 @@
+<map id="editor::WorkspaceHost" name="editor::WorkspaceHost">
+<area shape="rect" id="Node000001" title="The IWorkspaceHost the editor extension creates in init and provides as a service." alt="" coords="7,81,176,109"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks." alt="" coords="5,5,178,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,94,82,89,80,90,51"/>
+</map>

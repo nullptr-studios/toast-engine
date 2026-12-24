@@ -1,0 +1,9 @@
+<map id="toast::Workspace::searchFrom" name="toast::Workspace::searchFrom">
+<area shape="rect" id="Node000001" title="Collects every node matching a name path, with the same rules as World::searchFrom()." alt="" coords="5,48,223,76"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#ac940cecd673b7773893ac15853dd8823" title="Splits a node query into its root keyword and name segments." alt="" coords="271,5,421,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,45,258,40,253,42,211,51"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a4dc0625e5c3853790eea8b0324d0aacd" title="Collects matches for a name path the way Node::search() does." alt="" coords="271,75,421,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,74,258,83,253,84,210,79"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="469,83,603,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="421,94,456,97,451,97,421,100"/>
+</map>

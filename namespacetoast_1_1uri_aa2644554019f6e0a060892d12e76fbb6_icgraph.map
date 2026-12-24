@@ -1,0 +1,16 @@
+<map id="toast::uri::registerScheme" name="toast::uri::registerScheme">
+<area shape="rect" id="Node000001" title="Registers (or replaces) a scheme backed by a folder." alt="" coords="491,95,680,122"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="625,79,612,76,586,73,561,75,547,80,544,85,550,95,545,93,539,86,544,76,560,70,586,68,613,71,630,80"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a7e57e78b70e4a015b227f3fd75bb7211" title="Registers a project asset database as a URI scheme, e.g." alt="" coords="266,26,430,71"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="511,91,431,72,431,67,516,90"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1uri.html#ae08cdc3b43a435c70f393c4f45ef357e" title="Registers (or replaces) a scheme backed by a function, such schemes are skipped by fromPath()." alt="" coords="254,95,443,122"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="473,109,444,111,443,106,478,108"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1AssetManager.html#acde6c14665443b8bec3a3a58e5619ba7" title="Registers the built&#45;in URI schemes (project, artwork, cache, saved, core, config)." alt="" coords="266,146,430,191"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="516,126,431,150,430,145,511,127"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="38,5,173,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,38,174,30,173,25,253,36"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Engine.html#a172f7a2ac76708196ccfcc4de99d6e60" title="Re&#45;reads the project file and re&#45;registers its asset databases." alt="" coords="5,57,206,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,62,207,69,205,64,253,60"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Engine.html#a0e28f76065c2ddc0b994916d51242e65" title="Stores the project folders and forwards them to the AssetManager." alt="" coords="21,155,190,182"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="248,169,191,171,190,166,253,168"/>
+</map>

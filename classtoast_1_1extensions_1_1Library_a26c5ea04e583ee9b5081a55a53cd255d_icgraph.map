@@ -1,0 +1,31 @@
+<map id="toast::extensions::Library::unload" name="toast::extensions::Library::unload">
+<area shape="rect" id="Node000001" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="557,479,698,523"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="290,216,509,261"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="594,467,419,264,422,259,600,466"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1extensions_1_1Library.html#a50f8dc74dcca8f6f49d63dbe8ed1cb17" title="An empty handle." alt="" coords="329,448,470,493"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="539,490,470,482,470,477,544,489"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1extensions_1_1Library.html#a6619a0122d12f930ef7d9d0b1db002a9" title="Unloads this library, then takes over other&#39;s handle." alt="" coords="53,517,194,562"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="541,510,195,537,194,532,542,505"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1extensions_1_1Library.html#a854d94c9dbd9211e086b06739c3ac764" title="Calls unload()." alt="" coords="329,568,470,613"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="559,529,510,551,462,570,461,565,508,547,554,530"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="435,201,423,197,399,195,378,197,365,201,359,207,361,216,356,215,354,206,362,197,377,191,399,189,424,192,440,200"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a25dab13dbc10cb13877080349ede6284" title="Deactivates every extension in reverse order: unload(), destroy(), module cleanup,..." alt="" coords="5,29,242,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="369,204,314,146,278,115,240,89,218,77,216,72,243,84,282,111,317,142,374,204"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="16,123,231,167"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="323,211,241,182,206,170,204,165,243,177,328,209"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="23,216,224,261"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="272,240,225,241,223,236,276,237"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="12,309,235,354"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="315,268,193,311,190,307,318,264"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="167,15,152,10,123,8,98,10,81,15,75,21,77,29,71,29,70,19,79,10,97,5,124,3,153,5,172,13"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="167,109,152,104,123,101,98,103,81,108,75,114,77,122,71,122,70,112,79,103,97,98,124,96,153,98,172,106"/>
+<area shape="poly" id="edge8_Node000009_Node000009" title=" " alt="" coords="167,202,152,197,123,195,98,197,81,201,75,207,77,215,71,215,70,206,79,197,97,191,124,189,153,192,172,199"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="167,295,152,290,123,288,98,290,81,295,75,301,77,309,71,309,70,299,79,290,97,285,124,283,153,285,172,293"/>
+<area shape="poly" id="edge12_Node000011_Node000011" title=" " alt="" coords="435,433,423,429,399,427,378,429,365,433,359,439,361,449,356,446,354,438,362,429,377,423,399,421,424,424,440,433"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1extensions_1_1Library.html#a7cd848cba72e025b6c3585b0ba2e47f5" title="Takes over other&#39;s handle." alt="" coords="53,379,194,423"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="311,450,195,421,195,416,316,448"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1extensions_1_1Library.html#ad932a97768dd53d2a2cefd5067a09699" title="Copies a library and its neighbors into shadow and loads the copy." alt="" coords="53,448,194,493"/>
+<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="310,480,195,481,194,476,315,477"/>
+<area shape="poly" id="edge16_Node000011_Node000017" title=" " alt="" coords="311,493,195,524,194,519,316,491"/>
+<area shape="poly" id="edge15_Node000013_Node000011" title=" " alt="" coords="210,459,330,461,326,464,210,465"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::Node::spawn" name="toast::Node::spawn">
+<area shape="rect" id="Node000001" title="Instantiates a prefab as a child of this node, synchronously." alt="" coords="5,5,152,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="200,5,324,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,17,187,19,181,19,152,22"/>
+</map>

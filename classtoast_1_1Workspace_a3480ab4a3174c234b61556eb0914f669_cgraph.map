@@ -1,0 +1,14 @@
+<map id="toast::Workspace::gizmoSetModifiers" name="toast::Workspace::gizmoSetModifiers">
+<area shape="rect" id="Node000001" title="Tracks Shift and Ctrl, and re&#45;applies a drag when either changes." alt="" coords="5,42,208,87"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="839,56,929,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,43,255,37,406,18,525,5,582,3,643,5,712,13,792,28,847,49,841,49,791,33,711,18,642,10,582,8,525,10,407,24,256,42,209,48"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="256,51,515,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,62,243,64,238,65,209,67"/>
+<area shape="rect" id="Node000034" href="$classtoast_1_1gizmo__drag_1_1PrecisionCursor.html#a770527fbfda0be7bddc5f4dda0031ad7" title="Turns precision on or off, re&#45;anchoring at the current position." alt="" coords="287,102,484,147"/>
+<area shape="poly" id="edge6_Node000001_Node000034" title=" " alt="" coords="208,84,275,100,269,101,208,89"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a6d5eecea29855ad645ce014169ad6407" title="Runs an edit on the focused node, then repeats what it did on the rest of the selection." alt="" coords="568,42,786,87"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="515,62,555,65,550,65,516,67"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="563,112,791,156"/>
+<area shape="poly" id="edge4_Node000003_Node000008" title=" " alt="" coords="465,77,516,88,585,107,580,107,514,93,464,82"/>
+<area shape="poly" id="edge5_Node000008_Node000002" title=" " alt="" coords="753,109,791,97,822,89,827,88,792,102,754,114"/>
+</map>

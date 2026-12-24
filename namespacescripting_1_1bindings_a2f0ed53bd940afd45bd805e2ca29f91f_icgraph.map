@@ -1,0 +1,9 @@
+<map id="scripting::bindings::assetIndex" name="scripting::bindings::assetIndex">
+<area shape="rect" id="Node000001" title="Resolves asset.key to a method registered with toast::lua::assetMethod() for the asset&#39;s type." alt="" coords="437,29,577,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="541,14,529,10,507,8,487,10,475,15,470,21,471,30,466,27,465,19,472,10,486,5,507,3,531,5,546,15"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#aae522b48927a300c7789a0be7f8a413f" title="__index fallback for Asset: extension methods first, then data asset fields" alt="" coords="196,38,389,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="419,52,390,54,389,49,424,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="327,22,316,19,292,16,270,18,258,23,255,29,260,38,255,36,249,29,254,19,269,13,292,11,318,14,333,23"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="177,52,148,54,148,49,182,51"/>
+</map>

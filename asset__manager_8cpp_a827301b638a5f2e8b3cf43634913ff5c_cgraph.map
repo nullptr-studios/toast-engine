@@ -1,0 +1,9 @@
+<map id="assets::tryLoadBytes" name="assets::tryLoadBytes">
+<area shape="rect" id="Node000001" title="Reads a file by virtual path without logging a miss." alt="" coords="5,44,163,72"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="211,14,404,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,45,198,42,193,44,164,50"/>
+<area shape="rect" id="Node000035" href="$classassets_1_1AssetManager.html#a8764ea4e9d7d1350b24d2301d959aa87" title="Tells you whether get() is safe to call." alt="" coords="225,65,390,110"/>
+<area shape="poly" id="edge3_Node000001_Node000035" title=" " alt="" coords="163,66,213,75,207,75,163,71"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="452,5,616,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="404,25,439,27,434,28,405,30"/>
+</map>

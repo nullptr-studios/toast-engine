@@ -1,0 +1,12 @@
+<map id="toast::lua::_detail::toVec3" name="toast::lua::_detail::toVec3">
+<area shape="rect" id="Node000001" title="Reads a vec3 or color3." alt="" coords="5,76,140,121"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="37,75,36,66,42,57,54,51,73,49,92,52,105,60,100,61,90,57,72,55,56,57,45,61,41,67,42,76"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#aead0edce7f15ba16e11f978490b4ff63" title=" " alt="" coords="188,29,322,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,79,175,71,170,74,141,84"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#a1a7e5cbc11b7c01807f0996bcd8e0fc0" title="Reads a LuaBridge userdata of type T." alt="" coords="188,123,322,167"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="140,113,175,124,170,124,140,118"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="223,28,222,19,227,11,239,5,255,3,272,5,284,14,279,14,271,10,255,8,240,10,231,14,227,21,228,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="370,38,463,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="322,49,357,51,352,52,323,54"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="224,121,222,113,227,104,239,98,255,96,272,98,284,107,279,107,271,103,255,101,240,103,231,108,227,114,228,124"/>
+</map>

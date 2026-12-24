@@ -1,0 +1,8 @@
+<map id="toast_mount_pack" name="toast_mount_pack">
+<area shape="rect" id="Node000001" title="Mounts a pak file under a URI scheme." alt="" coords="5,29,147,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="41,29,36,20,40,11,54,5,76,3,100,5,114,14,109,14,98,10,76,8,55,10,44,15,41,20,46,29"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a16c283ab842fb49f453107c80c3576cd" title="Serves every &lt;scheme&gt;:// read from a .pak archive instead of the disk." alt="" coords="195,21,359,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,41,182,43,176,43,147,46"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="407,29,543,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="359,41,394,43,389,43,360,46"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::_detail::addStep" name="toast::_detail::addStep">
+<area shape="rect" id="Node000001" title="Inserts a step and re&#45;sorts the list (stable, so equal orders keep registration order)." alt="" coords="5,5,173,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="221,5,394,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,17,208,19,203,19,173,22"/>
+</map>

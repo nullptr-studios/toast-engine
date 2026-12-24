@@ -1,0 +1,11 @@
+<map id="toast::SubgroupInfo" name="toast::SubgroupInfo">
+<area shape="rect" id="Node000001" title="A named sub&#45;section inside an inspector group." alt="" coords="98,263,246,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,154,150,182"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,192,164,262,159,263,106,196"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,63,91,154,85,153,87,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="174,145,341,190"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,201,184,265,181,261,228,203"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="198,14,316,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="259,55,260,146,255,144,256,59"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::lua::_detail::newTable" name="toast::lua::_detail::newTable">
+<area shape="rect" id="Node000001" title="Pushes a new table." alt="" coords="195,40,329,84"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="290,24,280,20,262,18,245,20,234,25,230,31,231,40,226,38,225,29,231,21,243,15,262,13,282,15,295,24"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="15,5,137,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,44,137,36,137,30,182,42"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert_3_01T_01_4.html#a2eb6b885370b0ed6468cb4d363619165" title=" " alt="" coords="5,81,147,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="177,81,148,90,146,85,182,79"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="104,66,94,62,76,59,59,61,48,66,44,72,45,81,40,80,39,71,45,62,57,56,76,54,96,57,109,65"/>
+</map>

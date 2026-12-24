@@ -1,0 +1,5 @@
+<map id="toast::TickScheduler::graphviz" name="toast::TickScheduler::graphviz">
+<area shape="rect" id="Node000001" title="Returns the schedule as a Graphviz dot graph, one cluster per phase and wave." alt="" coords="240,5,393,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a3ccd1abf33e592904bedd796a13d4594" title="Instance version of graphviz()." alt="" coords="5,5,192,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,28,192,30,192,25,227,27"/>
+</map>

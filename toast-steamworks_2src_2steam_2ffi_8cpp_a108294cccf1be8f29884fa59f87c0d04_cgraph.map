@@ -1,0 +1,14 @@
+<map id="toast_steam_achievement" name="toast_steam_achievement">
+<area shape="rect" id="Node000001" title="Gives or takes away an achievement." alt="" coords="5,84,200,112"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="63,84,57,76,62,66,78,60,103,58,129,60,145,69,140,70,128,66,102,63,79,65,66,70,63,75,69,84"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1achievements.html#ab343a291467e4251f42a2480240829e2" title="Locks an achievement again, for testing." alt="" coords="248,29,410,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,81,235,70,230,72,174,87"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1achievements.html#a40375569c29740ceb6568acd28906bbd" title="Gives the user an achievement and stores it right away." alt="" coords="248,123,410,167"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="173,110,235,125,230,126,173,115"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="290,28,289,19,296,10,309,5,329,3,350,5,365,14,359,14,349,10,329,8,310,10,299,15,294,21,295,30"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1stats.html#aed2cab9ba59eb7b8b8c2da00f42bd1ea" title="Sends changed stats to Steam now." alt="" coords="458,84,601,112"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="410,68,455,80,450,80,410,73"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="495,83,489,76,494,66,508,60,530,58,553,60,568,70,562,69,552,65,530,63,509,65,498,70,495,75,500,85"/>
+<area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="410,124,450,117,455,116,411,129"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="291,121,289,113,296,104,309,98,329,96,350,98,365,107,359,107,349,104,329,101,310,103,299,108,294,114,295,124"/>
+</map>

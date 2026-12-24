@@ -1,0 +1,9 @@
+<map id="toast::console::LineEditor::replace" name="toast::console::LineEditor::replace">
+<area shape="rect" id="Node000001" title="Replaces a byte range and puts the cursor after the inserted text." alt="" coords="5,49,191,94"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1LineEditor.html#aa5c554c9498456c80f72d98412d8e7e8" title="Moves to the end of the line." alt="" coords="239,5,456,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,49,265,36,260,38,192,54"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="310,57,384,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="191,69,297,70,292,72,191,74"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="255,109,440,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="191,91,242,105,237,106,191,96"/>
+</map>

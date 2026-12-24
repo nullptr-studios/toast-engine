@@ -1,0 +1,6 @@
+<map id="steam::net::receive" name="steam::net::receive">
+<area shape="rect" id="Node000001" title="Takes the messages that arrived, call it every tick." alt="" coords="278,29,425,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="390,14,377,10,351,8,327,10,313,15,310,20,316,30,311,28,305,20,310,11,326,5,351,3,379,5,395,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,29,230,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,43,230,46,230,41,265,43"/>
+</map>

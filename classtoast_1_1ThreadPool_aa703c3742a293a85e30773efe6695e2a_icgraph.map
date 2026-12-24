@@ -1,0 +1,7 @@
+<map id="toast::ThreadPool::lowPriorityRunnable" name="toast::ThreadPool::lowPriorityRunnable">
+<area shape="rect" id="Node000001" title="Returns whether a low&#45;priority job may start now." alt="" coords="388,5,540,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ThreadPool.html#a04aa3869daad07c6a692fe5ec485d08e" title="A worker&#39;s main loop: wait, take one job, run it, report back." alt="" coords="197,5,340,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="370,28,341,30,341,25,375,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ThreadPool.html#a45289b668449e80f1af3de7b7c937192" title="Spawns the workers." alt="" coords="5,5,149,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="178,28,149,30,149,25,184,27"/>
+</map>

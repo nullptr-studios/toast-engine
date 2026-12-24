@@ -1,0 +1,13 @@
+<map id="scripting::LuaState::get" name="scripting::LuaState::get">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,131,177,159"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="225,123,367,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,142,212,144,206,146,177,148"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#aa35ec361d60e9becec51a73d2aedd0eb" title="Lua print: joins the arguments with tabs (tostring on each) and logs at info, category &quot;Lua&quot;." alt="" coords="422,29,551,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="342,120,414,84,423,82,428,80,416,89,344,125"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a69fa9578c8be86759ec9d38c0ed85814" title="Lua warn: like print but logs at warning level, replaces Lua&#39;s own warn, so @on/@off control messages..." alt="" coords="422,123,551,167"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="367,142,409,145,403,145,368,148"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="415,192,557,237"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="360,165,411,186,406,186,359,171"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="450,28,448,19,454,10,467,5,486,3,507,5,520,14,515,14,505,10,486,8,469,10,458,15,453,21,454,30"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="450,121,448,113,454,104,467,98,486,96,507,98,520,107,515,107,505,104,486,101,469,103,458,108,453,114,454,124"/>
+</map>

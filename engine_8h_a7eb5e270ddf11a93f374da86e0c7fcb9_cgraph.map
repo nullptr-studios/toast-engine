@@ -1,0 +1,6 @@
+<map id="toast_asset_create" name="toast_asset_create">
+<area shape="rect" id="Node000001" title="Writes a new, default asset of type to path." alt="" coords="5,29,150,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="42,29,37,20,41,11,55,5,78,3,102,5,116,14,111,14,100,10,77,8,56,10,45,15,42,20,47,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="198,21,364,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,41,185,43,179,43,150,46"/>
+</map>

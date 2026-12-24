@@ -1,0 +1,7 @@
+<map id="toast::gizmo_drag::PrecisionCursor::update" name="toast::gizmo_drag::PrecisionCursor::update">
+<area shape="rect" id="Node000001" title="Moves the real cursor and returns the one the drag follows." alt="" coords="589,5,764,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="313,5,541,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="571,28,542,30,542,25,576,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="5,14,265,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="294,28,265,30,265,25,299,28"/>
+</map>

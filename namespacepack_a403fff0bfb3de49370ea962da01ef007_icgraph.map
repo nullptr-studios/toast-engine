@@ -1,0 +1,6 @@
+<map id="pack::canonicalRel" name="pack::canonicalRel">
+<area shape="rect" id="Node000001" title="Turns a file path into the key stored in Entry::rel." alt="" coords="148,29,291,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="246,14,238,10,219,8,202,10,193,15,191,20,195,30,190,28,185,20,189,11,201,5,219,3,239,5,251,14"/>
+<area shape="rect" id="Node000002" href="$packer_8cpp.html#a3ea30632066f1fae03d3af4bb438c457" title="Packs the folder named on the command line." alt="" coords="5,29,100,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="130,43,100,46,100,41,135,43"/>
+</map>

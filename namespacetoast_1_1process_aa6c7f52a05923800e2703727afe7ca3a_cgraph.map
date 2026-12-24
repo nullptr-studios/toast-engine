@@ -1,0 +1,13 @@
+<map id="toast::process::run" name="toast::process::run">
+<area shape="rect" id="Node000001" title="Runs program and waits for it." alt="" coords="5,44,147,72"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="41,44,36,35,41,25,54,19,76,17,99,20,113,28,108,29,98,25,76,23,56,25,44,29,42,35,47,43"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="201,5,346,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,41,189,35,184,37,148,47"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1process.html#a05ca22f2a759c4eafbff431350226944" title="Finds program in PATH." alt="" coords="195,81,353,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="147,69,185,77,180,78,147,74"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="243,80,239,72,242,63,254,57,274,55,295,57,307,66,302,66,293,62,274,60,256,62,246,67,244,72,248,82"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/getenv.html#" title=" " alt="" coords="401,55,495,82"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="353,80,383,78,388,78,354,86"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/getline.html#" title=" " alt="" coords="401,107,495,134"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="354,104,388,112,383,111,353,109"/>
+</map>

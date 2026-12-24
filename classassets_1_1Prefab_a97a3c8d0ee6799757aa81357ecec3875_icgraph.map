@@ -1,0 +1,10 @@
+<map id="assets::Prefab::fieldEquals" name="assets::Prefab::fieldEquals">
+<area shape="rect" id="Node000001" title="Compares two field values of the same type; used to skip fields that match the base prefab." alt="" coords="523,68,715,96"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a84021b3f405e0baaf7569bd8077809d5" title="Adds ~override entries for every interior node of instance whose fields differ from interiorBase()." alt="" coords="264,29,475,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="505,69,475,67,475,62,510,69"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#acb9cdfc2e6effa702d5339da335d066f" title="Appends the chunk for node and, unless it&#39;s a reference, recurses into its children." alt="" coords="5,68,216,96"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="505,86,475,89,264,89,216,88,216,83,264,84,475,84,510,86"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="409,14,395,10,369,8,346,10,331,15,325,21,327,30,322,27,320,19,328,10,345,5,369,3,396,5,414,14"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="245,66,217,72,216,67,251,66"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="153,53,140,50,110,47,83,49,68,54,65,59,71,68,66,68,59,60,65,50,82,44,111,42,141,44,159,53"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="toast::console::Model::complete" name="toast::console::Model::complete">
+<area shape="rect" id="Node000001" title="Suggests completions for the word under the cursor." alt="" coords="5,138,166,183"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#af606ec6224e3375f73e60e8f898a9630" title="Completes the argument of hide from the current pins." alt="" coords="214,108,374,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,146,201,143,195,145,166,151"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="465,176,539,204"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="166,163,450,184,449,189,166,169"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="458,5,547,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,105,367,73,421,42,440,37,445,35,423,47,370,77,325,109"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Model.html#ac724e89c2bcb92a55d212b8773bf871d" title="Reads a pin&#39;s current label and value." alt="" coords="422,57,582,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="373,108,409,102,404,103,375,113"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="630,96,819,124"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="374,123,617,114,612,116,374,129"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="374,150,453,175,448,175,373,155"/>
+<area shape="poly" id="edge4_Node000004_Node000007" title=" " alt="" coords="583,88,617,95,612,95,583,93"/>
+<area shape="poly" id="edge5_Node000007_Node000007" title=" " alt="" coords="686,94,680,87,685,77,700,71,725,69,751,72,766,81,761,80,749,77,724,75,701,77,689,81,686,87,691,96"/>
+</map>

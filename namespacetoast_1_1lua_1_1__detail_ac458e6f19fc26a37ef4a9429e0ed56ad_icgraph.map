@@ -1,0 +1,14 @@
+<map id="toast::lua::_detail::registerAnyConverter" name="toast::lua::_detail::registerAnyConverter">
+<area shape="rect" id="Node000001" title="Records an AnyConverter under a C++ type spelling (also without an MSVC class /struct /enum &#160;prefix)." alt="" coords="403,75,571,119"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="518,59,507,56,487,53,469,55,457,60,453,66,454,76,449,73,448,65,454,56,467,50,487,48,508,50,523,59"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="221,75,355,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="385,97,356,100,355,94,390,97"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="318,59,308,56,288,53,269,55,258,60,253,66,255,75,250,73,248,65,255,56,268,50,288,48,309,50,323,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Class.html#a47caa599771ca99813876e2c7e31a0d0" title="Registers the class; use Namespace::type()." alt="" coords="22,5,156,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,70,156,53,155,48,210,68"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1lua_1_1Namespace.html#a9112914da0ff871bb270c2a4b85a821a" title="Exposes an enum as a table of named integers, path.name.key." alt="" coords="5,75,173,119"/>
+<area shape="poly" id="edge3_Node000002_Node000008" title=" " alt="" coords="202,98,174,100,172,94,207,96"/>
+<area shape="rect" id="Node000009" href="$namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f" title="Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it)." alt="" coords="22,168,156,213"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="227,126,140,170,137,165,222,127"/>
+<area shape="poly" id="edge6_Node000009_Node000009" title=" " alt="" coords="119,153,109,149,89,147,71,149,59,153,55,159,56,168,51,167,49,158,56,149,69,143,89,141,110,144,125,152"/>
+</map>

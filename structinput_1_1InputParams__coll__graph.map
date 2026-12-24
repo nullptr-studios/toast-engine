@@ -1,10 +1,16 @@
 <map id="input::InputParams" name="input::InputParams">
-<area shape="rect" id="Node000001" title=" " alt="" coords="34,294,178,322"/>
+<area shape="rect" id="Node000001" title="The input settings group, on the player&#39;s settings page." alt="" coords="274,385,418,412"/>
 <area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="27,200,185,245"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,258,108,295,103,292,104,262"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title=" " alt="" coords="5,5,196,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,47,108,200,103,200,99,50"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="121,82,280,127"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="175,137,126,201,122,198,171,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,256,164,310,188,336,215,358,244,373,276,386,271,386,242,378,212,363,184,340,159,313,124,261"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="5,5,196,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,47,108,200,103,200,100,51"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Group.html" title="Base for a struct of settings, the name is the file name and the first part of each param path." alt="" coords="121,82,280,127"/>
+<area shape="poly" id="edge4_Node000013_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
+<area shape="poly" id="edge3_Node000002_Node000013" title=" " alt="" coords="172,141,126,201,121,198,175,137"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="209,208,259,236"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="227,249,223,277,222,305,226,334,238,359,254,375,277,388,271,387,251,379,233,362,221,335,216,305,218,276,224,253"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="433,208,482,236"/>
+<area shape="poly" id="edge6_Node000001_Node000015" title=" " alt="" coords="461,250,456,306,446,336,431,362,415,376,396,387,395,382,412,372,426,359,441,334,450,305,457,254"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="556,208,650,236"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="607,250,608,278,604,308,594,337,576,363,549,377,510,387,418,397,418,392,509,381,547,372,572,359,589,335,599,307,603,278,604,254"/>
 </map>

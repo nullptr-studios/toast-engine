@@ -1,0 +1,16 @@
+<map id="input::IController::init" name="input::IController::init">
+<area shape="rect" id="Node000001" title="Starts listening to LastInputType." alt="" coords="5,118,136,163"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="204,88,357,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,126,191,118,186,120,137,131"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node.html#a80dc9b4b0c1421f7f69798d19446b7cc" title="Asks the owner whether this node takes part in rendering, runtime input or gameplay ticks." alt="" coords="184,164,377,192"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="136,149,186,160,181,161,136,155"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="432,5,568,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="317,85,424,43,447,38,442,40,426,48,318,90"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="430,57,571,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="357,88,417,82,412,84,358,94"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1INodeOwner.html#a3a4daa20a490917a424910e3b9d1b297" title="Returns whether node listeners under this owner should receive events." alt="" coords="425,109,575,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="358,109,412,119,407,119,358,115"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="438,177,562,205"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="347,114,378,126,403,145,426,164,438,171,433,171,424,168,399,149,376,131,346,119"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="244,162,238,155,243,145,257,139,280,137,305,140,320,149,315,148,304,145,280,143,259,145,247,149,244,155,249,164"/>
+</map>

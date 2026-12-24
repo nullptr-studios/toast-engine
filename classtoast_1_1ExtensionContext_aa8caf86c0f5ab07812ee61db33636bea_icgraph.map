@@ -1,0 +1,5 @@
+<map id="toast::ExtensionContext::stash" name="toast::ExtensionContext::stash">
+<area shape="rect" id="Node000001" title="Keeps bytes across a hot reload of your library." alt="" coords="223,5,400,50"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#ad6c6140a975c6673995806ddc9faa9f1" title="Saves every editing workspace to the reload stash, then removes them all." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,28,175,30,175,25,210,27"/>
+</map>

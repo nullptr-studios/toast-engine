@@ -1,0 +1,9 @@
+<map id="scripting::_detail::parseNumber" name="scripting::_detail::parseNumber">
+<area shape="rect" id="Node000001" title="Reads one number from the front of text and advances past it." alt="" coords="5,40,135,84"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="35,39,34,29,40,21,52,15,70,13,89,15,102,23,97,25,87,20,70,18,54,20,44,25,40,31,41,39"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/from_chars.html#" title=" " alt="" coords="186,5,308,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,44,174,36,170,38,136,49"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#add6c1f10fb99f6bdd436d15409a4fdf1" title=" " alt="" coords="183,81,312,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="135,74,170,84,165,85,135,80"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="213,79,212,71,218,62,230,56,247,54,266,57,279,66,274,65,265,62,247,59,231,61,221,66,217,72,218,82"/>
+</map>

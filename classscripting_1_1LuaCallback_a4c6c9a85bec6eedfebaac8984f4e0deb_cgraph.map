@@ -1,0 +1,32 @@
+<map id="scripting::LuaCallback::execute" name="scripting::LuaCallback::execute">
+<area shape="rect" id="Node000001" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="5,192,170,237"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDepthGuard.html#aae6e83aa8de9927ac9819c1c85ba732b" title=" " alt="" coords="218,12,418,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,190,148,129,180,96,216,67,228,62,224,66,219,71,184,100,152,133,106,193"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptDispatch.html#ac9694c99f5b01a2c896ffd938ae4d2cc" title="Queues work that has to run while holding interpreter vm_index." alt="" coords="228,81,408,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="121,190,166,162,217,136,233,131,229,134,219,141,169,167,125,193"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="486,192,628,237"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="170,212,472,212,469,217,171,217"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="232,150,404,178"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="168,194,239,180,235,183,171,199"/>
+<area shape="rect" id="Node000179" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="228,252,408,297"/>
+<area shape="poly" id="edge9_Node000001_Node000179" title=" " alt="" coords="169,233,217,246,212,249,170,238"/>
+<area shape="rect" id="Node000183" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="227,344,408,372"/>
+<area shape="poly" id="edge13_Node000001_Node000183" title=" " alt="" coords="117,235,165,270,219,307,273,337,268,338,216,311,162,275,117,240"/>
+<area shape="rect" id="Node000185" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="247,396,389,441"/>
+<area shape="poly" id="edge17_Node000001_Node000185" title=" " alt="" coords="101,234,148,307,181,347,219,382,236,393,230,393,216,386,177,351,143,310,100,239"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#ac3b87cf5fd44ba2cdc6aee7fae65f03e" title="Counts a job queued for an interpreter." alt="" coords="492,29,622,74"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="407,82,479,68,475,70,409,87"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="512,28,510,19,518,10,534,5,557,3,583,5,600,14,595,15,582,10,557,8,535,10,521,15,515,21,517,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="512,190,510,182,518,173,534,167,557,165,583,168,600,177,595,177,582,173,557,171,535,173,521,177,515,183,517,193"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="486,99,628,143"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="398,147,473,135,468,138,400,152"/>
+<area shape="poly" id="edge10_Node000179_Node000005" title=" " alt="" coords="407,249,473,235,468,237,409,254"/>
+<area shape="rect" id="Node000180" href="$classscripting_1_1LuaState.html#ae9ded139b7ea7b6f4841cd12ae50a0a5" title=" " alt="" coords="466,261,648,306"/>
+<area shape="poly" id="edge11_Node000179_Node000180" title=" " alt="" coords="408,275,453,279,448,280,408,280"/>
+<area shape="rect" id="Node000182" href="$classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" title=" " alt="" coords="486,331,628,375"/>
+<area shape="poly" id="edge12_Node000179_Node000182" title=" " alt="" coords="388,295,475,325,470,326,388,300"/>
+<area shape="poly" id="edge14_Node000183_Node000183" title=" " alt="" coords="278,343,272,336,277,326,293,320,318,318,345,320,361,329,356,329,344,326,318,323,294,325,281,330,277,335,283,345"/>
+<area shape="rect" id="Node000184" href="$namespacescripting_1_1__detail.html#a30cf05813db59b6cb006cd54dd780594" title="Message handler for pcallTraceback(): turns the error into &quot;message + stack traceback&quot;." alt="" coords="485,424,629,469"/>
+<area shape="poly" id="edge15_Node000183_Node000184" title=" " alt="" coords="383,370,419,381,500,417,494,417,417,386,382,375"/>
+<area shape="poly" id="edge16_Node000184_Node000184" title=" " alt="" coords="512,422,510,414,518,405,534,399,557,397,583,400,600,409,595,408,582,405,557,403,535,405,521,409,515,415,516,425"/>
+</map>

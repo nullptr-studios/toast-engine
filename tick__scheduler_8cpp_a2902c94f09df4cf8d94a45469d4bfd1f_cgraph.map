@@ -1,0 +1,7 @@
+<map id="toast::_detail::interpretersOf" name="toast::_detail::interpretersOf">
+<area shape="rect" id="Node000001" title="Appends every Lua interpreter an item needs while it runs func." alt="" coords="5,32,211,60"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="259,5,393,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,31,246,29,241,30,212,36"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="283,57,369,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,55,270,64,264,65,211,60"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::ThreadPool::destroy" name="toast::ThreadPool::destroy">
+<area shape="rect" id="Node000001" title="Stops the workers once both queues are empty and joins them." alt="" coords="197,5,340,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ThreadPool.html#aec280a4c977c0153d45e06d0ea0de552" title="Waits for every queued job, then stops and joins the workers." alt="" coords="5,5,149,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,28,149,30,149,25,184,27"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::WorkspaceHistory::available" name="toast::WorkspaceHistory::available">
+<area shape="rect" id="Node000001" title="Returns whether history is on for this workspace." alt="" coords="234,5,414,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a1048dcfa160bba77dd98fae9c27ce0ee" title="Creates the history for a workspace." alt="" coords="5,5,186,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,28,186,30,186,25,221,27"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="input::setViewport" name="input::setViewport">
+<area shape="rect" id="Node000001" title="Says where the game is drawn in the window, for the cursor trigger." alt="" coords="5,29,146,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="40,29,34,20,39,11,53,5,76,3,100,5,114,14,109,14,98,10,75,8,54,10,43,15,40,20,45,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="194,29,367,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,41,181,43,175,43,146,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="415,21,559,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,41,402,43,397,43,368,46"/>
+</map>

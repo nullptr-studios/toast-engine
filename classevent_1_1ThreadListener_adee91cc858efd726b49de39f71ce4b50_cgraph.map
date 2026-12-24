@@ -1,0 +1,11 @@
+<map id="event::ThreadListener::unsubscribe" name="event::ThreadListener::unsubscribe">
+<area shape="rect" id="Node000001" title="Removes your callbacks for TEvent with this label." alt="" coords="5,60,169,104"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="217,68,353,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,79,204,81,198,82,169,84"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a1f76784899b13861827601d355b2c0e8" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="404,29,584,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="353,67,398,61,404,60,354,72"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a3865902eeeb9839103d3f3e25ab5b622" title="Returns the key an event type is registered under." alt="" coords="401,105,587,133"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="353,91,400,102,395,102,353,97"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="458,28,452,20,457,11,471,5,494,3,519,5,534,14,528,14,517,10,494,8,472,10,461,15,458,20,463,30"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="458,104,452,96,457,87,471,81,494,79,519,81,534,90,528,90,517,86,494,84,472,86,461,91,458,96,463,106"/>
+</map>

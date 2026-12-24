@@ -1,0 +1,16 @@
+<map id="scripting::_detail::pushVecTable" name="scripting::_detail::pushVecTable">
+<area shape="rect" id="Node000001" title="Pushes std::vector&lt;T&gt; from an any as a 1&#45;based Lua table." alt="" coords="426,76,555,121"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="521,60,510,57,491,55,472,57,461,61,457,67,457,77,453,74,451,66,458,57,471,51,491,49,512,52,526,61"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#ab8fead7e88a9777da0b586407c8fc873" title="Converts a std::vector of a known element type to a Lua array table." alt="" coords="217,29,370,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="408,80,370,72,370,67,413,79"/>
+<area shape="rect" id="Node000165" href="$namespacescripting_1_1__detail.html#a2730372437a3c1c75dfab3368bee33ad" title="Array field to Lua, choosing the element type from the field&#39;s type string (vectors of UIDs are handl..." alt="" coords="209,123,378,167"/>
+<area shape="poly" id="edge5_Node000001_Node000165" title=" " alt="" coords="413,117,379,128,378,122,408,118"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="323,14,313,10,293,8,275,10,264,15,259,21,260,30,255,28,254,19,261,10,274,5,293,3,314,5,329,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="5,29,161,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,53,162,54,161,49,204,51"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="116,15,104,10,83,8,63,10,51,15,47,21,48,29,43,29,41,19,48,10,62,5,83,3,106,5,121,13"/>
+<area shape="poly" id="edge8_Node000165_Node000165" title=" " alt="" coords="323,107,313,104,293,101,275,103,264,108,259,114,260,124,256,121,254,113,261,104,274,98,293,96,314,98,329,107"/>
+<area shape="rect" id="Node000166" href="$namespacescripting_1_1__detail.html#aa9174e62d9333011168bc7805072ec87" title="Converts a reflected field value to Lua, using the field&#39;s metadata (color attribute,..." alt="" coords="18,123,148,167"/>
+<area shape="poly" id="edge6_Node000165_Node000166" title=" " alt="" coords="190,145,148,148,148,142,196,145"/>
+<area shape="poly" id="edge7_Node000166_Node000166" title=" " alt="" coords="116,108,104,104,83,101,63,103,51,108,47,114,48,123,43,122,41,113,48,104,62,98,83,96,106,99,121,107"/>
+</map>

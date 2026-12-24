@@ -1,0 +1,68 @@
+<map id="engine/src/toast/assets/asset_type.hpp" name="engine/src/toast/assets/asset_type.hpp">
+<area shape="rect" id="Node000001" title="The asset type registry: how a module tells the engine it can load a new kind of file." alt="" coords="1448,5,1619,50"/>
+<area shape="rect" id="Node000002" href="$asset__registry_8hpp.html" title="Engine&#45;internal queries on the asset type registry: who owns a type, and Lua stubs." alt="" coords="201,98,373,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1430,30,1238,37,978,48,683,68,386,101,374,102,372,97,385,95,683,63,978,43,1238,32,1435,30"/>
+<area shape="rect" id="Node000006" href="$core__asset__types_8cpp.html" title=" " alt="" coords="397,98,569,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1430,32,1269,41,1057,53,819,72,581,101,569,102,568,97,580,95,819,67,1056,48,1269,36,1435,31"/>
+<area shape="rect" id="Node000007" href="$engine_8cpp.html" title=" " alt="" coords="592,106,792,134"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1430,36,1150,62,978,79,806,101,758,109,757,103,805,95,978,74,1150,56,1435,35"/>
+<area shape="rect" id="Node000008" href="$lua__state_8cpp.html" title=" " alt="" coords="817,98,1002,143"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1430,41,1238,67,1014,101,1003,103,1002,97,1013,95,1238,62,1435,40"/>
+<area shape="rect" id="Node000009" href="$node__command_8cpp.html" title=" " alt="" coords="1026,98,1236,143"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1436,51,1228,100,1227,95,1430,52"/>
+<area shape="rect" id="Node000010" href="$curve_8hpp.html" title="The .tcurve asset." alt="" coords="1261,98,1433,143"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1478,56,1392,100,1391,95,1473,58"/>
+<area shape="rect" id="Node000014" href="$audio__bank_8hpp.html" title="AudioBank, a .bank file built by FMOD Studio." alt="" coords="2061,98,2236,143"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1635,41,2063,106,2058,106,1635,46"/>
+<area shape="rect" id="Node000020" href="$audio__strings_8hpp.html" title="AudioStrings, the strings bank that gives FMOD objects their names." alt="" coords="2259,98,2446,143"/>
+<area shape="poly" id="edge18_Node000001_Node000020" title=" " alt="" coords="1635,33,1912,56,2080,73,2247,95,2261,100,2256,100,2247,101,2079,79,1911,61,1635,38"/>
+<area shape="rect" id="Node000021" href="$strings__table_8hpp.html" title="Sorting the contents of a strings bank and writing them as asset files, without needing FMOD." alt="" coords="2470,98,2653,143"/>
+<area shape="poly" id="edge21_Node000001_Node000021" title=" " alt="" coords="1634,30,1998,50,2228,69,2458,95,2472,100,2467,100,2457,101,2227,74,1998,55,1634,35"/>
+<area shape="rect" id="Node000023" href="$action__asset_8hpp.html" title="The .taction asset." alt="" coords="2870,98,3051,143"/>
+<area shape="poly" id="edge24_Node000001_Node000023" title=" " alt="" coords="1635,32,2666,95,2872,112,2867,112,2665,101,1635,37"/>
+<area shape="rect" id="Node000038" href="$haptic_8hpp.html" title="The .thaptic asset." alt="" coords="1458,98,1610,143"/>
+<area shape="poly" id="edge27_Node000001_Node000038" title=" " alt="" coords="1535,64,1536,100,1532,96,1532,68"/>
+<area shape="rect" id="Node000043" href="$input__layout_8hpp.html" title="The .tlayout asset." alt="" coords="1634,98,1814,143"/>
+<area shape="poly" id="edge31_Node000001_Node000043" title=" " alt="" coords="1593,54,1682,98,1676,97,1592,60"/>
+<area shape="rect" id="Node000045" href="$input__settings_8hpp.html" title="The .tinput asset." alt="" coords="3163,98,3355,143"/>
+<area shape="poly" id="edge34_Node000001_Node000045" title=" " alt="" coords="1635,29,2239,49,2648,69,3063,95,3166,108,3160,107,3063,101,2647,74,2239,54,1635,34"/>
+<area shape="rect" id="Node000003" href="$asset__manager_8cpp.html" title=" " alt="" coords="5,191,177,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,149,139,193,137,188,224,150"/>
+<area shape="rect" id="Node000004" href="$asset__registry_8cpp.html" title=" " alt="" coords="201,191,373,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="289,156,289,192,285,189,285,160"/>
+<area shape="rect" id="Node000005" href="$editor__extension_8cpp.html" title="The editor library is loaded by the engine like any other extension (TOAST_EXTENSION at the bottom of..." alt="" coords="397,199,620,227"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="354,146,479,198,474,199,353,151"/>
+<area shape="rect" id="Node000011" href="$curve_8cpp.html" title=" " alt="" coords="882,191,1054,235"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1248,145,1055,194,1055,188,1243,146"/>
+<area shape="rect" id="Node000012" href="$curves__extension_8cpp.html" title=" " alt="" coords="686,191,858,235"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1248,143,1139,161,1056,169,974,178,870,193,859,195,858,190,869,188,973,173,1056,164,1139,156,1243,143"/>
+<area shape="rect" id="Node000013" href="$haptic_8cpp.html" title=" " alt="" coords="1079,191,1231,235"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="1290,149,1201,193,1200,188,1285,150"/>
+<area shape="rect" id="Node000015" href="$audio__bank_8cpp.html" title=" " alt="" coords="2076,191,2250,235"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="2156,156,2162,192,2157,189,2153,160"/>
+<area shape="rect" id="Node000016" href="$audio__strings_8cpp.html" title=" " alt="" coords="2454,191,2640,235"/>
+<area shape="poly" id="edge15_Node000014_Node000016" title=" " alt="" coords="2251,142,2456,191,2451,190,2250,147"/>
+<area shape="rect" id="Node000017" href="$audio__system_8cpp.html" title=" " alt="" coords="2274,191,2430,235"/>
+<area shape="poly" id="edge16_Node000014_Node000017" title=" " alt="" coords="2211,147,2306,191,2301,190,2210,152"/>
+<area shape="rect" id="Node000018" href="$audio__context_8hpp.html" title="AudioContext, the node that keeps banks loaded." alt="" coords="1864,191,2052,235"/>
+<area shape="poly" id="edge17_Node000014_Node000018" title=" " alt="" coords="2092,149,2004,193,2002,188,2086,150"/>
+<area shape="poly" id="edge19_Node000020_Node000016" title=" " alt="" coords="2413,147,2503,191,2498,190,2412,152"/>
+<area shape="poly" id="edge20_Node000020_Node000017" title=" " alt="" coords="2354,156,2354,192,2350,189,2350,160"/>
+<area shape="poly" id="edge22_Node000021_Node000016" title=" " alt="" coords="2558,156,2552,192,2549,188,2554,160"/>
+<area shape="rect" id="Node000022" href="$strings__table_8cpp.html" title=" " alt="" coords="2664,191,2846,235"/>
+<area shape="poly" id="edge23_Node000021_Node000022" title=" " alt="" coords="2622,147,2711,191,2706,190,2621,152"/>
+<area shape="rect" id="Node000024" href="$action_8hpp.html" title="An action at run time: its binds, its value and its timers." alt="" coords="3075,191,3227,235"/>
+<area shape="poly" id="edge25_Node000023_Node000024" title=" " alt="" coords="3020,147,3108,191,3103,190,3019,152"/>
+<area shape="rect" id="Node000037" href="$action__asset_8cpp.html" title=" " alt="" coords="2870,191,3050,235"/>
+<area shape="poly" id="edge26_Node000023_Node000037" title=" " alt="" coords="2962,156,2962,192,2958,189,2958,160"/>
+<area shape="poly" id="edge28_Node000038_Node000013" title=" " alt="" coords="1445,143,1244,193,1232,196,1231,191,1242,188,1439,144"/>
+<area shape="rect" id="Node000039" href="$haptics_8hpp.html" title="Haptics: playing effects, and the modes and backends an extension can add." alt="" coords="1255,191,1407,235"/>
+<area shape="poly" id="edge29_Node000038_Node000039" title=" " alt="" coords="1474,149,1380,193,1379,188,1469,150"/>
+<area shape="rect" id="Node000042" href="$player__controller_8hpp.html" title="The node that turns input actions into function calls on its parent." alt="" coords="1431,191,1636,235"/>
+<area shape="poly" id="edge30_Node000038_Node000042" title=" " alt="" coords="1536,156,1536,192,1532,189,1532,160"/>
+<area shape="poly" id="edge33_Node000043_Node000042" title=" " alt="" coords="1668,149,1580,193,1578,188,1662,150"/>
+<area shape="rect" id="Node000044" href="$input__layout_8cpp.html" title=" " alt="" coords="1660,191,1839,235"/>
+<area shape="poly" id="edge32_Node000043_Node000044" title=" " alt="" coords="1736,155,1746,192,1742,189,1733,160"/>
+<area shape="rect" id="Node000046" href="$input__settings_8cpp.html" title=" " alt="" coords="3252,191,3442,235"/>
+<area shape="poly" id="edge35_Node000045_Node000046" title=" " alt="" coords="3291,151,3329,191,3324,190,3289,156"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="toast::GizmoProjection" name="toast::GizmoProjection">
+<area shape="rect" id="Node000001" title="How the camera sees the gizmo this frame: enough to go from world to pixels and back." alt="" coords="154,151,323,178"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,61,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="30,46,33,89,39,108,51,125,66,135,91,143,155,155,151,158,90,148,64,139,47,129,35,110,28,89,28,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="148,5,200,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,46,168,87,171,107,179,125,190,138,206,151,200,150,186,142,174,128,166,108,163,87,166,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="278,5,330,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="302,46,294,87,277,128,256,152,253,148,272,125,288,86,298,50"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="372,5,422,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="398,47,391,90,382,110,368,129,348,144,324,154,323,149,345,139,364,125,377,108,386,88,394,50"/>
+</map>

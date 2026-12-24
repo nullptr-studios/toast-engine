@@ -1,0 +1,9 @@
+<map id="input::_detail::bindEvents" name="input::_detail::bindEvents">
+<area shape="rect" id="Node000001" title="Registers InputEvent and PlayHapticDirect, whose fields the generator can&#39;t read." alt="" coords="374,29,560,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="499,14,489,10,467,8,447,10,436,15,433,20,438,30,433,28,427,20,432,11,445,5,467,3,491,5,505,14"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="213,29,326,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="356,43,326,46,326,41,361,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="299,14,290,10,269,8,250,10,240,15,237,20,242,30,237,28,232,20,236,11,249,5,269,3,291,5,304,14"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="194,43,165,46,165,41,199,43"/>
+</map>

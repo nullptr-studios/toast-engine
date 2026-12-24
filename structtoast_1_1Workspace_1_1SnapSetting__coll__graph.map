@@ -1,0 +1,7 @@
+<map id="toast::Workspace::SnapSetting" name="toast::Workspace::SnapSetting">
+<area shape="rect" id="Node000001" title="One snapping toggle and step from the toolbar." alt="" coords="5,106,225,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="45,5,94,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,46,69,65,73,81,82,93,95,105,89,105,78,97,69,83,64,66,64,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="135,5,186,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,46,123,107,119,104,146,48"/>
+</map>

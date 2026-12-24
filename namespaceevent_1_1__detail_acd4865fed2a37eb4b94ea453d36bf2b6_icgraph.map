@@ -1,0 +1,25 @@
+<map id="event::_detail::dispatchPending" name="event::_detail::dispatchPending">
+<area shape="rect" id="Node000001" title="Drains the event queue completely, then flushes deferred deletes." alt="" coords="557,287,730,331"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="682,271,669,268,644,265,621,267,607,272,601,278,602,288,598,285,596,277,604,268,620,262,644,260,670,263,687,272"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="290,216,509,261"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="547,282,479,264,479,259,552,282"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="332,295,467,323"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="539,309,468,312,467,306,544,309"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" title="Closes the project, safe to call more than once." alt="" coords="311,367,488,395"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="553,336,450,369,448,364,548,337"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="438,201,424,197,399,195,376,197,362,201,357,207,358,217,353,214,351,206,359,197,375,191,399,189,426,192,443,201"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a25dab13dbc10cb13877080349ede6284" title="Deactivates every extension in reverse order: unload(), destroy(), module cleanup,..." alt="" coords="5,29,242,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="369,204,314,146,278,115,240,89,218,77,217,72,243,84,282,111,317,142,374,204"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="16,123,231,167"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="323,211,241,182,205,171,204,165,243,177,328,209"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="23,216,224,261"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="271,239,225,241,223,236,276,237"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="12,309,235,354"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="314,268,193,311,191,306,319,265"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="167,15,152,10,123,8,98,10,81,15,75,21,77,29,71,29,70,19,79,10,97,5,124,3,153,5,172,13"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="167,108,152,104,123,101,98,103,81,108,75,114,77,122,71,122,70,112,79,103,97,98,124,96,153,98,172,106"/>
+<area shape="poly" id="edge8_Node000009_Node000009" title=" " alt="" coords="167,201,152,197,123,195,98,197,81,201,75,207,77,216,71,215,70,206,79,197,97,191,124,189,153,192,172,200"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="167,294,152,290,123,288,98,290,81,295,75,301,77,309,71,308,70,299,79,290,97,285,124,283,153,285,172,293"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Engine.html#a206ce461103f2e57b607298456489d66" title="Calls shutdown(), then destroys the window, Time, the thread pool and the logger, in that order." alt="" coords="39,378,208,406"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="292,385,209,391,208,386,298,385"/>
+</map>

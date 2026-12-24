@@ -1,0 +1,4 @@
+<map id="logging::_detail::queryDebugger" name="logging::_detail::queryDebugger">
+<area shape="rect" id="Node000001" title="Asks the OS whether a debugger is attached right now." alt="" coords="5,29,235,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="80,28,74,20,79,11,95,5,120,3,147,5,163,14,158,14,146,10,120,8,96,10,83,15,80,20,86,29"/>
+</map>

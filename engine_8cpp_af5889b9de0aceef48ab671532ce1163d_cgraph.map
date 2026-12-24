@@ -1,0 +1,8 @@
+<map id="toast_extensions_add" name="toast_extensions_add">
+<area shape="rect" id="Node000001" title="Adds an extension to the project file, then resolves, builds and activates." alt="" coords="5,29,169,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="53,29,47,20,52,11,65,5,87,3,110,5,124,14,119,14,109,10,87,8,67,10,55,15,53,20,58,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="217,29,352,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,41,204,43,198,43,169,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="400,29,558,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="352,41,387,43,382,43,352,46"/>
+</map>

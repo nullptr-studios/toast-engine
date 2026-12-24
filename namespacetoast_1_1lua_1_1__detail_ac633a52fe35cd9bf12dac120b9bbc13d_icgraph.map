@@ -1,0 +1,19 @@
+<map id="toast::lua::_detail::structs" name="toast::lua::_detail::structs">
+<area shape="rect" id="Node000001" title=" " alt="" coords="391,169,525,214"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="487,153,477,150,458,148,440,150,429,155,425,161,426,170,421,167,420,159,426,150,439,145,458,143,479,145,493,154"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a2d236352fc1d2af9dbbc5df258380995" title=" " alt="" coords="198,123,332,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="373,172,332,164,333,158,379,172"/>
+<area shape="rect" id="Node000160" href="$namespacetoast_1_1lua_1_1__detail.html#aff93f46044f8538a1001114ae4cdc528" title="Records a struct&#39;s fields so the generic Convert pushes and reads it as a table." alt="" coords="188,216,343,261"/>
+<area shape="poly" id="edge7_Node000001_Node000160" title=" " alt="" coords="379,211,344,222,343,217,374,212"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="295,107,284,104,265,101,248,103,237,108,232,114,233,123,228,121,227,113,233,104,246,98,265,96,286,98,300,107"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a6df2555196cf6f42a61fcd978b922f43" title="Pushes a registered struct as a table." alt="" coords="5,29,140,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="201,117,120,77,121,72,206,114"/>
+<area shape="rect" id="Node000021" href="$namespacetoast_1_1lua_1_1__detail.html#a586161388ea5fb2210dfd9791de85f93" title="Reads a table into a registered struct; missing keys keep the object&#39;s current values." alt="" coords="5,123,140,167"/>
+<area shape="poly" id="edge5_Node000002_Node000021" title=" " alt="" coords="180,146,140,148,139,142,185,144"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="102,15,92,10,72,8,55,10,44,15,39,21,41,29,35,29,34,19,40,10,53,5,73,3,93,5,107,13"/>
+<area shape="poly" id="edge6_Node000021_Node000021" title=" " alt="" coords="102,108,92,104,72,101,55,103,44,108,39,114,41,122,35,122,34,113,40,104,53,98,73,96,93,98,107,106"/>
+<area shape="poly" id="edge10_Node000160_Node000160" title=" " alt="" coords="295,200,284,197,265,195,248,197,237,201,232,207,233,217,228,214,227,206,233,197,246,191,265,189,286,192,300,201"/>
+<area shape="rect" id="Node000019" href="$namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f" title="Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it)." alt="" coords="5,216,140,261"/>
+<area shape="poly" id="edge8_Node000160_Node000019" title=" " alt="" coords="169,239,140,241,140,236,175,238"/>
+<area shape="poly" id="edge9_Node000019_Node000019" title=" " alt="" coords="102,201,92,197,72,195,55,197,44,201,39,207,40,216,35,215,34,206,40,197,53,191,73,189,93,192,107,200"/>
+</map>

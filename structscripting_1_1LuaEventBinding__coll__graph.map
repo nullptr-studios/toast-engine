@@ -1,0 +1,21 @@
+<map id="scripting::LuaEventBinding" name="scripting::LuaEventBinding">
+<area shape="rect" id="Node000001" title="Type&#45;erased glue for one event type, built by registerLuaEvent() &#160;&lt;span class=&quot;toast&#45;badge threadsafe..." alt="" coords="770,144,964,172"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="476,19,598,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="613,40,680,54,747,77,805,109,851,144,846,143,802,113,745,82,678,59,614,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="23,16,126,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="141,28,477,30,474,34,142,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="494,75,580,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="595,95,747,124,816,143,810,144,745,130,595,101"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,67,144,112"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="159,87,495,86,492,91,160,92"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="461,127,612,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="628,155,772,157,767,158,628,160"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="23,244,126,272"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="98,231,129,206,167,185,243,163,321,151,396,148,463,151,458,152,396,153,322,157,244,168,169,190,132,210,102,235"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="438,213,636,292"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="141,256,414,254,440,256,434,257,414,259,142,261"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="464,316,610,378"/>
+<area shape="poly" id="edge10_Node000009_Node000007" title=" " alt="" coords="108,278,137,295,169,308,246,327,325,339,400,344,466,349,461,349,399,350,324,344,245,332,167,313,135,299,107,283"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="650,217,813,173,819,171,652,222"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="622,307,635,301,691,275,745,244,802,205,846,173,851,171,805,209,747,249,693,279,637,306,623,312"/>
+</map>

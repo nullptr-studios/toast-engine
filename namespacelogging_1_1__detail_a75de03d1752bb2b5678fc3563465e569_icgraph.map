@@ -1,0 +1,39 @@
+<map id="logging::_detail::sanitizeField" name="logging::_detail::sanitizeField">
+<area shape="rect" id="Node000001" title="Makes text safe to put in a protobuf string field." alt="" coords="492,157,672,202"/>
+<area shape="poly" id="edge23_Node000001_Node000001" title=" " alt="" coords="619,142,607,138,582,135,560,137,546,142,541,148,542,157,537,156,535,147,543,138,559,132,582,130,608,133,625,141"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="258,73,430,118"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="500,152,410,121,409,115,505,150"/>
+<area shape="rect" id="Node000032" href="$classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second." alt="" coords="245,165,444,193"/>
+<area shape="poly" id="edge5_Node000001_Node000032" title=" " alt="" coords="474,180,445,182,443,177,479,178"/>
+<area shape="rect" id="Node000034" href="$classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning." alt="" coords="270,415,419,442"/>
+<area shape="poly" id="edge8_Node000001_Node000034" title=" " alt="" coords="551,211,361,416,357,412,547,214"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#a60105c9e5ad8ded03eebfe53c0c0dac1" title="The drain job: sends batches until the queue is empty, then releases the slot." alt="" coords="20,29,182,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,75,170,60,168,55,245,72"/>
+<area shape="rect" id="Node000029" href="$classlogging_1_1Logger.html#a3bc0ffdd161317cea498758c73a1d114" title="Sends batches until target records are out or deadline passes, caller holds send_mutex." alt="" coords="5,81,197,109"/>
+<area shape="poly" id="edge4_Node000002_Node000029" title=" " alt="" coords="241,97,199,97,196,93,245,94"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="141,15,128,10,101,8,76,10,62,15,58,20,64,28,59,30,53,20,58,11,74,5,101,3,129,5,146,13"/>
+<area shape="rect" id="Node000033" href="$namespacetoast_1_1diagnostics.html#a0bdbf18046026f17c0547f477042dbe7" title="Logs a critical &quot;Crash&quot; record with trace and pushes it to the log server, waiting at most a second." alt="" coords="27,157,175,202"/>
+<area shape="poly" id="edge6_Node000032_Node000033" title=" " alt="" coords="227,181,177,181,174,177,231,177"/>
+<area shape="poly" id="edge7_Node000033_Node000033" title=" " alt="" coords="140,143,126,138,101,135,78,137,64,142,58,148,60,156,55,156,53,147,61,138,77,132,101,130,127,133,144,140"/>
+<area shape="poly" id="edge10_Node000034_Node000034" title=" " alt="" coords="384,400,371,396,344,393,320,395,306,400,302,405,309,414,303,414,297,406,302,396,318,390,344,388,372,391,389,399"/>
+<area shape="rect" id="Node000035" href="$namespacelogging_1_1__detail.html#a22e8673d93d865ef096d9ce79fbc745c" title="Same as the other overload, with a details block the log viewer shows under the message." alt="" coords="26,225,176,253"/>
+<area shape="poly" id="edge9_Node000034_Node000035" title=" " alt="" coords="323,402,272,335,236,299,195,268,172,256,170,251,198,264,239,295,276,332,329,401"/>
+<area shape="rect" id="Node000036" href="$logger_8cpp.html#aabc0ed774acf46ccb4a29f0dc5d42218" title="Logs at critical level and flushes, doesn&#39;t abort; that&#39;s up to the caller." alt="" coords="48,301,154,329"/>
+<area shape="poly" id="edge11_Node000034_Node000036" title=" " alt="" coords="307,406,257,375,196,344,155,330,153,325,198,339,259,371,313,405"/>
+<area shape="rect" id="Node000037" href="$logger_8cpp.html#af418f770149fb4922ce6d77fba266acc" title="Logs at error level and flushes to the log server before returning (up to 500 ms)." alt="" coords="55,377,147,405"/>
+<area shape="poly" id="edge13_Node000034_Node000037" title=" " alt="" coords="253,416,148,401,147,396,257,413"/>
+<area shape="rect" id="Node000038" href="$logger_8cpp.html#ae558fe8882a783f6310d19057824df24" title="Logs at info level." alt="" coords="58,453,144,481"/>
+<area shape="poly" id="edge15_Node000034_Node000038" title=" " alt="" coords="253,445,146,463,144,458,257,441"/>
+<area shape="rect" id="Node000039" href="$logger_8cpp.html#a8396a46d17907d1f505a401a649cf3ea" title="Logs at trace level." alt="" coords="54,529,148,557"/>
+<area shape="poly" id="edge17_Node000034_Node000039" title=" " alt="" coords="299,452,134,531,131,526,301,447"/>
+<area shape="rect" id="Node000040" href="$logger_8cpp.html#accc840e445ec8d5d83e960aa14162fa8" title="Logs at trace level with an extra details block (shown expanded in the viewer)." alt="" coords="28,605,174,633"/>
+<area shape="poly" id="edge19_Node000034_Node000040" title=" " alt="" coords="322,452,268,511,198,571,136,607,133,602,195,566,264,507,318,456"/>
+<area shape="rect" id="Node000041" href="$logger_8cpp.html#a49d5ccc9e31f54bf1f89707f3e1de7ee" title="Logs at warning level." alt="" coords="54,681,148,709"/>
+<area shape="poly" id="edge21_Node000034_Node000041" title=" " alt="" coords="332,454,281,547,243,599,198,646,170,667,140,683,137,678,167,663,195,643,239,596,276,544,328,458"/>
+<area shape="poly" id="edge12_Node000036_Node000036" title=" " alt="" coords="141,287,128,282,101,280,76,282,62,287,58,292,64,300,59,302,53,292,58,283,74,277,101,275,129,277,146,285"/>
+<area shape="poly" id="edge14_Node000037_Node000037" title=" " alt="" coords="141,363,128,358,101,356,76,358,62,363,58,368,64,376,59,377,53,368,58,359,74,353,101,351,129,353,146,361"/>
+<area shape="poly" id="edge16_Node000038_Node000038" title=" " alt="" coords="141,439,128,434,101,432,76,434,62,439,58,444,64,452,59,453,53,444,58,435,74,429,101,427,129,429,146,437"/>
+<area shape="poly" id="edge18_Node000039_Node000039" title=" " alt="" coords="141,515,128,510,101,508,76,510,62,515,58,520,64,528,59,529,53,520,58,511,74,505,101,503,129,505,146,513"/>
+<area shape="poly" id="edge20_Node000040_Node000040" title=" " alt="" coords="141,591,128,586,101,584,76,586,62,591,58,596,64,604,59,605,53,596,58,587,74,581,101,579,129,581,146,589"/>
+<area shape="poly" id="edge22_Node000041_Node000041" title=" " alt="" coords="141,666,128,662,101,660,76,662,62,667,58,672,64,681,59,681,53,672,58,663,74,657,101,655,129,657,146,666"/>
+</map>

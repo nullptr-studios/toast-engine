@@ -1,0 +1,7 @@
+<map id="toast&#45;fmod/src/audio/nodes/audio_emitter_3d.cpp" name="toast&#45;fmod/src/audio/nodes/audio_emitter_3d.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="15,5,174,67"/>
+<area shape="rect" id="Node000002" href="$audio__emitter__3d_8hpp.html" title="AudioEmitter3D, the emitter that sounds from a point." alt="" coords="13,115,176,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,65,97,100,92,99,93,70"/>
+<area shape="rect" id="Node000003" href="$audio__emitter__base_8hpp.html" title="AudioEmitterBase, what every emitter with a position in the world shares." alt="" coords="5,191,184,218"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,141,97,176,92,174,93,145"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::extensions::ExtensionManager::~ExtensionManager" name="toast::extensions::ExtensionManager::~ExtensionManager">
+<area shape="rect" id="Node000001" title="Deactivates everything, in reverse order." alt="" coords="5,21,231,82"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a25dab13dbc10cb13877080349ede6284" title="Deactivates every extension in reverse order: unload(), destroy(), module cleanup,..." alt="" coords="279,29,515,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,49,265,51,260,52,231,54"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="345,27,343,19,352,10,370,5,397,3,426,5,445,14,440,14,425,10,397,8,371,10,355,15,348,21,349,30"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="563,29,782,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="516,49,550,52,545,52,516,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="621,27,619,19,628,10,646,5,673,3,702,5,721,14,716,14,701,10,673,8,647,10,631,15,624,21,625,30"/>
+</map>

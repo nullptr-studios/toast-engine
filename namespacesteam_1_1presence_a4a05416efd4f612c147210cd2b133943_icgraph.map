@@ -1,0 +1,6 @@
+<map id="steam::presence::get" name="steam::presence::get">
+<area shape="rect" id="Node000001" title="Reads a key of a friend." alt="" coords="260,29,418,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="377,14,365,10,339,8,315,10,302,15,298,20,304,30,299,28,293,20,298,11,314,5,339,3,366,5,382,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,43,212,46,212,41,247,43"/>
+</map>

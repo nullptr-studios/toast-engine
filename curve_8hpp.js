@@ -1,10 +1,8 @@
 var curve_8hpp =
 [
-    [ "assets::Curve", "classassets_1_1Curve.html", "classassets_1_1Curve" ],
-    [ "assets::SplineType", "curve_8hpp.html#a3d8ff072f435446fc44dadcede9acd36", [
-      [ "linear", "curve_8hpp.html#a3d8ff072f435446fc44dadcede9acd36a9a932b3cb396238423eb2f33ec17d6aa", null ],
-      [ "catmull_rom", "curve_8hpp.html#a3d8ff072f435446fc44dadcede9acd36ae526780ea109f4a96ec78c6eaece31fe", null ],
-      [ "bspline", "curve_8hpp.html#a3d8ff072f435446fc44dadcede9acd36a0edbd7c1b17bbdb75185b4d5556b35d6", null ],
-      [ "bezier", "curve_8hpp.html#a3d8ff072f435446fc44dadcede9acd36ab4f49419e540cdfc505f0af52fe7524a", null ]
+    [ "curves::CurveDimension", "group__api__ext__curves.html#ga6f912480d1816943ee2f122a7d97b23e", [
+      [ "curves::CurveDimension::d1", "group__api__ext__curves.html#gga6f912480d1816943ee2f122a7d97b23ea9948c645c094247794f4c7acdbeb2bb6", null ],
+      [ "curves::CurveDimension::d2", "group__api__ext__curves.html#gga6f912480d1816943ee2f122a7d97b23eab25b0651e4b6e887e5194135d3692631", null ],
+      [ "curves::CurveDimension::d3", "group__api__ext__curves.html#gga6f912480d1816943ee2f122a7d97b23eae53125275854402400f74fd6ab3f7659", null ]
     ] ]
 ];

@@ -1,0 +1,42 @@
+<map id="assets::HandleBase::uid" name="assets::HandleBase::uid">
+<area shape="rect" id="Node000001" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="711,204,889,232"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a15f39c16ee10b338f9b7671d80b5cdcb" title="Wraps asset and records where it came from." alt="" coords="488,5,638,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="779,191,731,129,699,94,662,65,639,51,638,46,665,60,702,90,735,125,784,192"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a4aaf31de720d90ac1f4e3e9c16d955af" title="Returns true when this node is the root of an instanced prefab." alt="" coords="463,74,663,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="771,194,723,154,662,115,636,105,635,99,665,111,727,150,776,194"/>
+<area shape="rect" id="Node000006" href="$namespacetoast_1_1lua_1_1__detail.html#a18ae62c86495deb3b679da61c4b4fdec" title="Pushes an Asset, or nil for UID 0." alt="" coords="496,149,630,194"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="709,202,631,188,630,182,714,200"/>
+<area shape="rect" id="Node000009" href="$namespacescripting_1_1__detail.html#a2b3f413eaf31a4e08d2d9b11173977cc" title="Reads the value at a stack slot into any supported event field type." alt="" coords="498,243,629,287"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="709,237,630,255,628,250,714,235"/>
+<area shape="rect" id="Node000016" href="$classscripting_1_1AssetProxy.html#a5311ea65883e6accc9c5f589f3131b53" title=" " alt="" coords="484,312,642,357"/>
+<area shape="poly" id="edge12_Node000001_Node000016" title=" " alt="" coords="768,240,719,273,664,302,637,314,634,309,662,297,717,268,763,242"/>
+<area shape="rect" id="Node000178" href="$classscripting_1_1AssetProxy.html#a7d14b60f8ad35f26b6bdd4550052a753" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="470,468,656,496"/>
+<area shape="poly" id="edge16_Node000001_Node000178" title=" " alt="" coords="778,243,579,470,575,466,774,245"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#abbe9d81924bf1f37d572dc78b354383f" title="root() for callers that already hold the tree lock" alt="" coords="210,36,400,64"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="446,72,402,67,400,62,450,70"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="600,135,587,130,563,128,541,130,527,135,522,141,523,150,518,148,517,139,524,130,540,125,563,123,589,125,606,134"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="245,88,366,116"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="479,149,414,132,367,119,366,114,416,126,483,147"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1lua_1_1Convert_3_01assets_1_1Handle_3_01T_01_4_01_4.html#af0da58fa8d53d120743efaac557f535f" title=" " alt="" coords="228,141,383,202"/>
+<area shape="poly" id="edge6_Node000006_Node000008" title=" " alt="" coords="478,173,385,174,383,169,482,170"/>
+<area shape="poly" id="edge9_Node000009_Node000009" title=" " alt="" coords="600,228,587,224,563,221,541,223,527,228,522,234,523,243,518,241,517,233,524,224,540,218,563,216,589,219,606,227"/>
+<area shape="rect" id="Node000010" href="$namespacescripting_1_1__detail.html#a6e16af626036d05e2cbe160957d8b9a8" title="Reads one named field of the payload table." alt="" coords="240,251,371,295"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="480,269,372,273,371,268,485,266"/>
+<area shape="poly" id="edge11_Node000010_Node000010" title=" " alt="" coords="341,236,329,232,305,229,284,231,271,236,265,242,267,251,262,250,260,241,268,232,283,226,305,224,330,227,346,235"/>
+<area shape="rect" id="Node000017" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="226,371,384,415"/>
+<area shape="poly" id="edge13_Node000016_Node000017" title=" " alt="" coords="467,357,386,377,384,373,471,354"/>
+<area shape="rect" id="Node000026" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,401,148,446"/>
+<area shape="poly" id="edge15_Node000016_Node000026" title=" " alt="" coords="466,331,338,336,266,345,196,361,151,380,112,403,108,399,148,375,195,356,265,340,338,331,471,328"/>
+<area shape="poly" id="edge14_Node000017_Node000026" title=" " alt="" coords="209,407,149,416,147,412,213,404"/>
+<area shape="poly" id="edge17_Node000178_Node000017" title=" " alt="" coords="504,464,372,419,372,413,509,462"/>
+<area shape="poly" id="edge22_Node000178_Node000026" title=" " alt="" coords="454,472,148,435,148,430,457,467"/>
+<area shape="rect" id="Node000179" href="$classscripting_1_1AssetProxy.html#ac211618aa11a7e71e8a00a990c562600" title="Loads (or reuses) the asset with this UID." alt="" coords="226,491,384,535"/>
+<area shape="poly" id="edge18_Node000178_Node000179" title=" " alt="" coords="452,496,386,506,384,501,457,494"/>
+<area shape="rect" id="Node000169" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="196,583,415,611"/>
+<area shape="poly" id="edge19_Node000178_Node000169" title=" " alt="" coords="519,502,340,585,338,580,514,503"/>
+<area shape="rect" id="Node000180" href="$namespacescripting.html#a082c0227a662f38a95572f1239e00286" title="Writes a script var value as override text." alt="" coords="207,659,404,687"/>
+<area shape="poly" id="edge23_Node000178_Node000180" title=" " alt="" coords="542,507,488,566,453,597,416,625,381,645,346,661,344,656,379,640,414,620,450,592,484,562,537,509"/>
+<area shape="poly" id="edge21_Node000169_Node000026" title=" " alt="" coords="246,577,194,550,164,525,136,498,95,449,95,444,140,494,167,521,197,545,252,576"/>
+<area shape="poly" id="edge20_Node000169_Node000169" title=" " alt="" coords="343,568,331,564,305,562,281,564,268,569,265,574,271,583,266,582,260,574,265,565,280,559,305,557,332,559,348,568"/>
+<area shape="poly" id="edge24_Node000180_Node000180" title=" " alt="" coords="343,644,331,640,305,638,281,640,268,645,265,650,271,660,266,658,260,650,265,641,280,635,305,633,332,635,348,644"/>
+</map>

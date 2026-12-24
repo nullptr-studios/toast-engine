@@ -1,0 +1,8 @@
+<map id="input::_detail::toModifierKey" name="input::_detail::toModifierKey">
+<area shape="rect" id="Node000001" title="Converts SDL&#39;s modifier bits to ours." alt="" coords="231,48,435,76"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="372,33,360,30,333,27,308,29,294,34,291,39,297,49,292,47,285,40,291,30,307,24,333,22,361,24,378,33"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1KeyboardProvider.html#a83f4463c161aa82f4becff64bfeffe9e" title="Lists the keycodes and starts listening." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,46,183,43,183,38,221,45"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1MouseProvider.html#a8e3e5f3b81c23dbd9b70d5424213d2a9" title="Lists the keycodes and starts listening." alt="" coords="14,75,174,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,79,175,88,174,83,221,78"/>
+</map>

@@ -1,0 +1,22 @@
+<map id="steam::overlay::isAvailable" name="steam::overlay::isAvailable">
+<area shape="rect" id="Node000001" title=" " alt="" coords="503,139,700,167"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="642,124,629,120,602,118,576,120,562,125,559,130,565,140,560,138,553,130,559,121,575,115,602,113,630,115,647,124"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,139,212,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="578,127,526,76,492,50,454,30,401,14,357,8,314,14,261,30,216,53,177,84,145,115,123,141,119,137,141,111,174,79,213,49,259,25,313,8,357,3,402,8,456,25,495,45,530,72,583,128"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1overlay.html#a9b3b265a66660282f57775937775b9a7" title="Opens a page of the overlay." alt="" coords="278,63,436,91"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="543,134,454,106,413,94,413,89,456,101,548,133"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1overlay.html#aa8e7f51ed3a51cc24580af92c1de45a1" title="Opens the invite dialog for the current lobby." alt="" coords="260,139,455,167"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="484,154,456,156,455,151,490,153"/>
+<area shape="rect" id="Node000005" href="$namespacesteam_1_1overlay.html#a6da290ee2a90f3f9e81cf08431c4db10" title="Opens a store page." alt="" coords="261,215,454,243"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="543,171,405,217,404,212,537,173"/>
+<area shape="rect" id="Node000006" href="$namespacesteam_1_1overlay.html#adb5a67d1088ef19f63d238f89c9660a3" title="Opens a web page in the overlay&#39;s browser." alt="" coords="269,291,446,319"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="572,176,456,257,389,293,387,288,454,252,567,177"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="285,97,260,106,153,141,150,136,259,101,290,94"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="398,48,385,44,357,42,332,44,318,49,314,54,321,63,315,63,309,54,314,45,331,39,357,37,386,39,403,48"/>
+<area shape="poly" id="edge7_Node000004_Node000002" title=" " alt="" coords="242,154,213,156,211,151,247,152"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="398,124,385,120,357,118,332,120,318,125,314,130,321,139,315,138,309,130,314,121,331,115,357,113,386,115,403,124"/>
+<area shape="poly" id="edge10_Node000005_Node000002" title=" " alt="" coords="292,212,156,170,157,165,297,209"/>
+<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="398,200,385,196,357,194,332,196,318,201,314,206,321,216,315,214,309,206,314,197,331,191,357,189,386,191,403,200"/>
+<area shape="poly" id="edge13_Node000006_Node000002" title=" " alt="" coords="310,284,258,257,186,210,129,170,130,165,189,206,261,252,316,284"/>
+<area shape="poly" id="edge14_Node000006_Node000006" title=" " alt="" coords="398,276,385,272,357,270,332,272,318,277,314,282,320,292,315,290,309,282,314,273,331,267,357,265,386,267,403,276"/>
+</map>

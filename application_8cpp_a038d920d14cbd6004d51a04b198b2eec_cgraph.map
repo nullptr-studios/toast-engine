@@ -1,0 +1,5 @@
+<map id="toast::layers::clear" name="toast::layers::clear">
+<area shape="rect" id="Node000001" title="Pops every layer, top of the stack first, running each one&#39;s onPop()." alt="" coords="5,5,148,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/prev.html#" title=" " alt="" coords="196,5,274,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,17,183,19,177,19,148,22"/>
+</map>

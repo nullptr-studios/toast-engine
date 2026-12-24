@@ -1,0 +1,21 @@
+<map id="scripting::bindings::assetIndex" name="scripting::bindings::assetIndex">
+<area shape="rect" id="Node000001" title="Resolves asset.key to a method registered with toast::lua::assetMethod() for the asset&#39;s type." alt="" coords="5,204,146,249"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="39,203,37,194,44,185,57,179,76,177,96,180,110,188,104,189,94,185,75,183,58,185,47,189,43,195,44,204"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a5f23202acde2b0491b3b32c5691e5682" title="Pushes the extension method key for the asset&#39;s type, if any." alt="" coords="194,148,339,193"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="145,203,182,195,176,197,147,208"/>
+<area shape="rect" id="Node000021" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="752,204,886,249"/>
+<area shape="poly" id="edge13_Node000001_Node000021" title=" " alt="" coords="146,225,392,229,704,228,739,229,733,230,704,233,392,234,146,231"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="230,146,229,138,235,129,248,123,266,121,286,124,300,132,295,132,285,129,266,127,249,129,238,133,234,139,235,149"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a5daeaf0210ff32155d1cd3948b3127ad" title=" " alt="" coords="387,29,521,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="297,145,386,84,392,83,397,81,388,89,299,150"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#adae839d1ecf2b03d71603586512ef8ca" title="Pushes a closure of thunk() over the record." alt="" coords="387,123,521,167"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="339,158,374,156,369,157,340,163"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="569,173,704,218"/>
+<area shape="poly" id="edge12_Node000002_Node000005" title=" " alt="" coords="339,173,387,177,556,190,551,191,387,182,340,179"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="419,28,418,19,424,10,436,5,454,3,474,5,487,14,482,14,472,10,454,8,437,10,427,14,423,21,424,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="419,121,418,113,424,104,436,98,454,96,474,98,487,107,482,107,472,104,454,101,437,103,427,108,423,114,424,124"/>
+<area shape="poly" id="edge8_Node000004_Node000005" title=" " alt="" coords="522,161,557,173,552,173,522,166"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="602,171,600,163,606,154,618,149,637,147,656,149,669,158,664,157,654,154,636,152,620,154,609,158,605,165,606,174"/>
+<area shape="poly" id="edge10_Node000005_Node000021" title=" " alt="" coords="704,204,739,213,734,212,704,210"/>
+<area shape="poly" id="edge11_Node000021_Node000021" title=" " alt="" coords="784,202,782,194,788,185,801,179,819,177,838,180,852,189,846,188,837,185,819,183,802,185,792,189,788,195,788,205"/>
+</map>

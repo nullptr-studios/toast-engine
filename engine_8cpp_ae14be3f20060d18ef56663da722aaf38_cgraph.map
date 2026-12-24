@@ -1,0 +1,12 @@
+<map id="toast_max_tick_rate" name="toast_max_tick_rate">
+<area shape="rect" id="Node000001" title="Returns the frame cap the host loop should keep to." alt="" coords="5,72,160,100"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="44,72,39,63,44,53,58,47,83,45,108,48,124,56,119,57,107,53,82,51,60,53,47,57,44,63,50,71"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ProjectSettings.html#aca92ea818060541a231c964820c2ed49" title="Returns the project the engine has open." alt="" coords="208,29,397,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,69,215,59,211,62,158,74"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1ProjectSettings.html#a4f5d54517515e4a6da953abfab10c5c4" title="Shortcut for params::projectParams().max_tick_rate." alt="" coords="222,105,382,150"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="160,98,209,109,204,110,160,103"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="264,28,258,20,263,11,278,5,302,3,328,5,344,14,338,14,327,10,302,8,279,10,267,15,264,20,270,29"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ProjectSettings.html#a5bc722800aee15a4d4f7a50db39ae541" title="Reads file; an empty path gives the defaults, &quot;Toast Engine&quot; v0.1.0." alt="" coords="445,21,605,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="397,41,432,43,427,44,397,46"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="261,103,259,95,266,86,281,80,302,78,326,81,342,90,337,89,325,86,302,83,282,85,269,90,264,96,265,106"/>
+</map>

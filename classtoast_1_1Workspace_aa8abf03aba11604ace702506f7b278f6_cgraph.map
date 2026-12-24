@@ -1,0 +1,10 @@
+<map id="toast::Workspace::collectSizeHandles" name="toast::Workspace::collectSizeHandles">
+<area shape="rect" id="Node000001" title="Asks the focused node&#39;s type for its size handle dots." alt="" coords="5,48,190,92"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo.html#ad13e38b05bf135cd39d60157bf68b0e6" title="Finds the handles for node." alt="" coords="239,29,454,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,57,226,56,220,57,191,63"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="238,81,455,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="190,77,225,82,219,83,190,82"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="304,28,297,20,303,11,319,5,346,3,375,5,393,14,387,14,374,10,346,8,320,10,306,15,302,20,309,30"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node3D.html#ae3768f92df364e834c6ca9a8e0c8aab5" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="503,73,737,118"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="456,93,490,95,485,95,456,98"/>
+</map>

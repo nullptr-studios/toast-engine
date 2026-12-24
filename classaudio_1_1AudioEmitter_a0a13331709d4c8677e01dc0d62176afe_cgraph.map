@@ -1,0 +1,20 @@
+<map id="audio::AudioEmitter::play" name="audio::AudioEmitter::play">
+<area shape="rect" id="Node000001" title="Starts the event, or restarts it if it&#39;s already playing." alt="" coords="5,117,156,162"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="218,5,370,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,115,155,87,202,60,218,55,213,58,205,65,157,92,116,119"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="204,74,384,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,119,221,104,217,107,157,124"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Node.html#aed7afc30ec9f981478931f186551dbbb" title="Reads a reflected field, or a script variable when no field has that name." alt="" coords="231,126,356,154"/>
+<area shape="poly" id="edge4_Node000001_Node000010" title=" " alt="" coords="156,137,218,139,213,141,157,142"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="437,178,578,206"/>
+<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="156,154,204,162,317,176,424,186,419,187,317,181,203,168,157,159"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="232,227,356,255"/>
+<area shape="poly" id="edge9_Node000001_Node000014" title=" " alt="" coords="119,160,205,207,236,221,231,221,203,211,118,165"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="432,5,583,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="345,71,419,52,414,54,347,76"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="454,74,561,102"/>
+<area shape="poly" id="edge5_Node000010_Node000011" title=" " alt="" coords="353,123,441,103,436,105,355,128"/>
+<area shape="poly" id="edge6_Node000010_Node000012" title=" " alt="" coords="354,151,435,173,430,174,354,157"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="438,126,577,154"/>
+<area shape="poly" id="edge7_Node000010_Node000013" title=" " alt="" coords="357,137,426,139,420,140,357,142"/>
+</map>

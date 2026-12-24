@@ -1,0 +1,9 @@
+<map id="editor::drawGizmoFallback" name="editor::drawGizmoFallback">
+<area shape="rect" id="Node000001" title="Draws a gizmo list through toast::debug, for renderers without a gizmo pass." alt="" coords="5,68,200,96"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#a2ded68dedbffbceaafa6821ab8ba0dbd" title="Draws a line, see IDebugDraw::line()." alt="" coords="249,29,383,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,65,236,57,230,59,183,70"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca" title="Draws text at a world position." alt="" coords="248,105,384,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="185,94,236,104,230,105,185,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="279,28,273,20,278,11,292,5,316,3,341,5,356,14,351,14,340,10,316,8,294,10,282,15,279,20,284,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="279,104,273,96,278,87,292,81,316,79,341,81,356,90,351,90,340,86,316,84,294,86,282,91,279,96,284,106"/>
+</map>

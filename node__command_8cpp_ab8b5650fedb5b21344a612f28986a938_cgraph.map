@@ -1,0 +1,11 @@
+<map id="toast::console::_detail::fieldSetter" name="toast::console::_detail::fieldSetter">
+<area shape="rect" id="Node000001" title="Parses a value for a plain reflected field into a Setter." alt="" coords="5,53,170,98"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a284442460173c86952c31dc5f3712b6e" title="Writes a reflected field and a script variable with the same name, if they exist." alt="" coords="218,35,342,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,61,205,59,200,60,171,66"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/error/unexpected.html#" title=" " alt="" coords="218,87,343,114"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="170,83,205,90,199,90,170,89"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="411,5,552,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="342,37,399,31,393,32,343,42"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a39b7866ed40d98d3880974739b5af413" title="Called after a reflected field changes through set(), the inspector or an asset rebind." alt="" coords="391,57,572,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="343,55,378,63,373,63,343,61"/>
+</map>

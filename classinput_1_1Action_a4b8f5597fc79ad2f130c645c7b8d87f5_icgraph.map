@@ -1,0 +1,18 @@
+<map id="input::Action::Action" name="input::Action::Action">
+<area shape="rect" id="Node000001" title="Makes an empty action, fromAsset() makes the useful ones." alt="" coords="424,160,576,188"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Action.html#a6d9631ed230612aae15c8279f1bd622f" title="Moves the action." alt="" coords="211,5,363,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="477,147,434,98,406,71,375,48,350,36,350,31,377,44,409,67,438,94,483,148"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Action.html#a7f927696fe98fe316cccef2de7be4963" title="Copies the action, its binds share their triggers with the original." alt="" coords="211,57,363,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="464,151,423,126,375,100,343,88,343,83,377,95,426,121,469,151"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Action.html#a4f3e83fb89a3f934a58db944d28f8dfd" title="Builds an action from its asset." alt="" coords="198,133,376,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="406,163,377,161,376,156,411,162"/>
+<area shape="rect" id="Node000082" href="$classinput_1_1Action.html#a1c03f70fda7d3844dca9db5a16c4402b" title="Moves the action." alt="" coords="198,185,376,213"/>
+<area shape="poly" id="edge6_Node000001_Node000082" title=" " alt="" coords="406,185,377,191,375,186,411,184"/>
+<area shape="rect" id="Node000083" href="$classinput_1_1Action.html#a3f364bd9d2710e92fdf96fdee3507a14" title="Copies the action, its binds share their triggers with the original." alt="" coords="198,237,376,265"/>
+<area shape="poly" id="edge7_Node000001_Node000083" title=" " alt="" coords="455,193,377,227,339,239,338,234,375,222,450,195"/>
+<area shape="rect" id="Node000084" href="$classinput_1_1Action.html#a9899114a5f0cb7fe3322a3871a2eb492" title="Destroys its binds and modifiers." alt="" coords="205,289,368,317"/>
+<area shape="poly" id="edge8_Node000001_Node000084" title=" " alt="" coords="478,198,433,241,377,279,348,291,347,286,375,274,430,236,473,200"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="321,118,310,114,287,112,265,114,253,119,250,124,256,133,250,132,245,124,250,115,264,109,287,107,312,109,326,118"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputSystem.html#aaccb485c9b13d46f0416454eb1b0513d" title="Builds an action from every .taction in the asset database." alt="" coords="5,125,150,170"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="180,148,151,150,149,145,184,146"/>
+</map>

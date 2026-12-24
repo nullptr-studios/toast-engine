@@ -1,0 +1,6 @@
+<map id="curves::Spline::size" name="curves::Spline::size">
+<area shape="rect" id="Node000001" title="Returns how many control points there are." alt="" coords="5,29,152,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="43,29,38,20,43,11,56,5,79,3,102,5,117,14,111,14,101,10,78,8,58,10,46,15,43,20,49,29"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Spline.html#a6ef0a8d2d0321b21315902329ff8cc84" title="Returns the control points as they were given." alt="" coords="200,29,360,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,41,187,43,181,43,152,46"/>
+</map>

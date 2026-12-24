@@ -1,0 +1,14 @@
+<map id="toast::lua::_detail::findStruct" name="toast::lua::_detail::findStruct">
+<area shape="rect" id="Node000001" title=" " alt="" coords="406,76,540,121"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="501,60,491,57,473,55,456,57,446,61,442,67,443,77,438,74,437,66,443,57,455,51,473,49,493,52,506,61"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a6df2555196cf6f42a61fcd978b922f43" title="Pushes a registered struct as a table." alt="" coords="224,29,358,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="388,77,358,72,358,66,393,77"/>
+<area shape="rect" id="Node000020" href="$namespacetoast_1_1lua_1_1__detail.html#a586161388ea5fb2210dfd9791de85f93" title="Reads a table into a registered struct; missing keys keep the object&#39;s current values." alt="" coords="224,123,358,167"/>
+<area shape="poly" id="edge5_Node000001_Node000020" title=" " alt="" coords="393,119,359,130,358,125,388,120"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="318,14,309,10,291,8,274,10,264,14,260,21,260,30,256,28,254,19,260,10,273,5,291,3,310,5,324,14"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="20,29,161,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="206,53,162,54,161,49,210,51"/>
+<area shape="poly" id="edge7_Node000020_Node000020" title=" " alt="" coords="318,107,309,104,291,101,274,103,264,108,260,114,260,124,256,121,254,113,260,104,273,98,291,96,310,98,324,107"/>
+<area shape="rect" id="Node000021" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="5,131,176,159"/>
+<area shape="poly" id="edge6_Node000020_Node000021" title=" " alt="" coords="205,145,176,148,176,142,211,145"/>
+</map>

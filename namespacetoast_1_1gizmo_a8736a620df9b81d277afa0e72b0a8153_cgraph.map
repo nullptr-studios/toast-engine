@@ -1,0 +1,7 @@
+<map id="toast::gizmo::icon" name="toast::gizmo::icon">
+<area shape="rect" id="Node000001" title="Shows a clickable icon, see IGizmos::icon()." alt="" coords="5,29,143,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="41,29,36,20,40,11,53,5,74,3,96,5,110,14,105,14,95,10,74,8,54,10,44,15,41,20,46,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="191,29,336,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,41,177,43,172,43,143,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="230,28,225,20,229,11,242,5,263,3,286,5,299,14,294,14,284,10,263,8,244,10,233,15,231,20,235,30"/>
+</map>

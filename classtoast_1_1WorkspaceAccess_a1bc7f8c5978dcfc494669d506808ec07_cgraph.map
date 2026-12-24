@@ -1,0 +1,18 @@
+<map id="toast::WorkspaceAccess::createNode" name="toast::WorkspaceAccess::createNode">
+<area shape="rect" id="Node000001" title="Creates a node of a registered type under parent, initialized and enabled." alt="" coords="5,187,184,231"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="232,187,400,231"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,206,218,208,213,210,185,212"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a8d483a87c9bf701ec803ac0bb792b300" title="Gives a node a new random UID." alt="" coords="448,5,598,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,184,379,124,411,91,446,60,456,57,451,60,450,64,415,94,383,128,335,188"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="448,75,598,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="352,184,447,129,460,125,455,128,449,134,355,188"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1INodeOwner.html#a1fbe70cdb278a0fe95673480df55a521" title="Tells the owner its tick schedule is out of date: a node was spawned at runtime." alt="" coords="448,144,598,189"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="400,189,436,184,431,186,401,194"/>
+<area shape="rect" id="Node000009" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="474,236,572,264"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="400,223,462,237,456,238,401,228"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" title="Drops everything up to the last :: of a type name." alt="" coords="448,288,598,333"/>
+<area shape="poly" id="edge7_Node000002_Node000013" title=" " alt="" coords="362,229,449,273,462,281,456,281,447,278,361,235"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1INodeOwner.html#a40dddacaed8a358688f80c3eebdace0f" title="Returns base, or base 2, base 3, ... if a child of parent already has the name." alt="" coords="448,357,598,402"/>
+<area shape="poly" id="edge8_Node000002_Node000014" title=" " alt="" coords="336,229,385,285,416,315,450,343,457,350,452,349,446,347,412,319,381,289,334,234"/>
+<area shape="poly" id="edge6_Node000009_Node000009" title=" " alt="" coords="487,235,482,228,486,218,500,212,523,210,548,212,562,221,557,221,546,217,523,215,502,217,490,222,487,227,492,237"/>
+</map>

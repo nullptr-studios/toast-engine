@@ -1,0 +1,39 @@
+<map id="toast::INodeOwner::requestRuntimeCreate" name="toast::INodeOwner::requestRuntimeCreate">
+<area shape="rect" id="Node000001" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="5,202,174,247"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a8d483a87c9bf701ec803ac0bb792b300" title="Gives a node a new random UID." alt="" coords="222,21,372,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,200,152,140,185,106,220,76,229,72,225,76,223,80,188,110,156,143,109,203"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="222,90,372,135"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,200,220,145,233,140,230,144,223,150,129,203"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1INodeOwner.html#a1fbe70cdb278a0fe95673480df55a521" title="Tells the owner its tick schedule is out of date: a node was spawned at runtime." alt="" coords="222,160,372,204"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="173,205,209,199,205,202,176,209"/>
+<area shape="rect" id="Node000008" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="248,252,346,280"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="173,239,235,252,230,254,175,244"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" title="Drops everything up to the last :: of a type name." alt="" coords="222,304,372,348"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="135,245,223,289,235,296,230,297,220,294,135,250"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1INodeOwner.html#a40dddacaed8a358688f80c3eebdace0f" title="Returns base, or base 2, base 3, ... if a child of parent already has the name." alt="" coords="222,424,372,468"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="113,245,267,412,262,414,111,250"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="456,5,584,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="346,88,371,75,419,49,455,37,451,40,421,54,373,80,350,92"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="667,31,806,58"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="371,98,654,56,650,59,373,103"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1NodeRegistry.html#aadae75ae8709fbd9daddf1c2f38453db" title="Looks a type up by name, following aliases." alt="" coords="444,108,595,152"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="371,116,431,122,427,124,373,121"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="583,24,655,34,650,36,585,29"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="261,251,255,243,260,233,274,227,297,225,321,228,336,236,331,237,320,233,297,231,275,233,264,237,261,243,266,252"/>
+<area shape="rect" id="Node000009" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="434,200,605,228"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="345,252,445,230,440,233,347,257"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="470,252,569,280"/>
+<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="345,263,457,265,452,267,347,268"/>
+<area shape="rect" id="Node000011" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="420,328,619,356"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="340,278,373,289,465,322,460,323,371,294,341,283"/>
+<area shape="poly" id="edge10_Node000009_Node000009" title=" " alt="" coords="482,199,476,191,481,181,496,175,520,173,545,176,560,184,555,185,544,181,520,179,497,181,485,185,482,191,487,200"/>
+<area shape="poly" id="edge13_Node000011_Node000011" title=" " alt="" coords="482,327,476,319,481,309,496,303,520,301,545,304,560,313,555,313,544,309,520,307,497,309,485,313,482,319,487,328"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="451,380,588,408"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="371,426,445,411,440,413,373,431"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1INodeOwner.html#ae2e7444c35a4d002d324903d23cb32d4" title="Returns a label for logs and tools." alt="" coords="426,432,613,460"/>
+<area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="372,443,413,445,408,446,372,448"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/stol.html#" title=" " alt="" coords="483,484,556,512"/>
+<area shape="poly" id="edge19_Node000013_Node000016" title=" " alt="" coords="372,461,470,486,465,486,372,466"/>
+<area shape="rect" id="Node000017" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="466,536,573,564"/>
+<area shape="poly" id="edge20_Node000013_Node000017" title=" " alt="" coords="329,466,372,494,421,521,454,535,449,534,419,526,369,499,328,471"/>
+</map>

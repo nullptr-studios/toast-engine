@@ -1,0 +1,6 @@
+<map id="discord::voice::setOutputVolume" name="discord::voice::setOutputVolume">
+<area shape="rect" id="Node000001" title="Changes the loudness of the whole call." alt="" coords="5,29,189,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="61,28,60,19,66,10,79,5,97,3,117,5,130,14,125,14,115,10,97,8,80,10,70,15,65,21,66,30"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="237,38,326,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,49,223,51,218,52,189,54"/>
+</map>

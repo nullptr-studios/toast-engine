@@ -1,0 +1,8 @@
+<map id="toast_request_close" name="toast_request_close">
+<area shape="rect" id="Node000001" title="Makes toast_should_close() return 1." alt="" coords="5,29,157,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="48,29,42,20,47,11,60,5,81,3,104,5,117,14,112,14,102,10,81,8,61,10,51,15,48,20,53,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="205,29,340,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,41,192,43,187,43,157,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="388,29,546,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="340,41,375,43,370,43,340,46"/>
+</map>

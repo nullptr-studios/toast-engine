@@ -1,0 +1,11 @@
+<map id="assets::PackArchive::path" name="assets::PackArchive::path">
+<area shape="rect" id="Node000001" title="Returns the archive&#39;s path on disk." alt="" coords="412,40,562,85"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="517,24,507,21,487,19,469,21,458,25,453,31,454,41,449,38,448,30,454,21,467,15,487,13,508,16,523,25"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1PackArchive.html#aadc038523f48fd46a49290d0a8d60fd0" title="Opens path and reads its file table." alt="" coords="214,5,364,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,47,364,43,364,38,400,46"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1PackArchive.html#a53d6c0411c81168067af8201f37e0d05" title="Returns the bytes of one entry." alt="" coords="214,75,364,119"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="400,78,365,87,364,81,394,78"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1ProjectSettings.html#a33c26eb47e8da3b93ba79c645fd7561f" title="Reads name and version from project.toast.bson in a baked configs.pak." alt="" coords="5,75,166,119"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="196,97,166,100,166,94,201,97"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="117,59,106,56,85,53,67,55,55,60,50,66,52,75,46,74,45,65,52,56,65,50,86,48,107,50,122,59"/>
+</map>

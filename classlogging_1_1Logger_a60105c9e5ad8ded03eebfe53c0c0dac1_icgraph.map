@@ -1,0 +1,8 @@
+<map id="logging::Logger::drain" name="logging::Logger::drain">
+<area shape="rect" id="Node000001" title="The drain job: sends batches until the queue is empty, then releases the slot." alt="" coords="477,29,639,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="596,14,584,10,558,8,534,10,521,15,517,20,523,30,518,28,512,20,517,11,533,5,558,3,585,5,602,14"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#a4da4896a73d23199cce57e9da13de9b5" title="Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected." alt="" coords="224,21,429,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="459,43,430,46,429,41,464,43"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="5,29,176,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="205,43,176,46,176,41,211,43"/>
+</map>

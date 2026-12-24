@@ -1,0 +1,6 @@
+<map id="steam::presence::set" name="steam::presence::set">
+<area shape="rect" id="Node000001" title="Sets a rich presence key." alt="" coords="260,29,417,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="376,14,364,10,338,8,314,10,301,15,298,20,304,30,299,28,293,20,298,11,313,5,338,3,365,5,381,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,43,212,46,212,41,247,43"/>
+</map>

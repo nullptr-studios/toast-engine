@@ -1,0 +1,73 @@
+<map id="engine/src/toast/settings/registry.cpp" name="engine/src/toast/settings/registry.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="828,5,1010,50"/>
+<area shape="rect" id="Node000002" href="$registry_8hpp.html" title="The settings Registry." alt="" coords="524,98,621,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="826,51,637,98,636,93,831,49"/>
+<area shape="rect" id="Node000033" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/ranges.html" title=" " alt="" coords="886,98,952,126"/>
+<area shape="poly" id="edge33_Node000001_Node000033" title=" " alt="" coords="921,48,921,84,917,81,918,53"/>
+<area shape="rect" id="Node000034" href="$log_8hpp.html" title="Logging macros, asserts and the debugger break hook." alt="" coords="1069,249,1175,277"/>
+<area shape="poly" id="edge34_Node000001_Node000034" title=" " alt="" coords="1010,45,1064,64,1119,90,1170,126,1191,147,1210,173,1214,193,1205,213,1187,230,1166,244,1164,239,1184,226,1201,210,1209,193,1205,175,1187,151,1166,130,1117,94,1062,68,1010,51"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/array.html" title=" " alt="" coords="309,325,364,353"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="521,113,474,118,416,127,357,145,330,159,305,176,280,198,265,221,260,246,268,276,283,297,302,316,297,316,279,300,263,278,255,246,260,219,276,195,302,172,327,154,355,140,415,122,473,112,526,111"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/atomic.html" title=" " alt="" coords="1039,174,1106,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="622,116,799,136,1021,171,1027,174,1022,175,1020,176,798,142,622,121"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/chrono.html" title=" " alt="" coords="1129,174,1194,201"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="622,113,833,131,971,147,1117,173,1112,174,971,153,832,136,622,119"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="5,325,92,353"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="521,113,459,117,379,126,293,144,252,158,212,176,167,206,126,243,93,281,68,314,63,311,88,278,122,240,163,202,210,171,250,153,292,139,378,121,458,112,526,111"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/mutex.html" title=" " alt="" coords="120,325,183,353"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="521,119,372,139,297,155,268,165,247,176,216,206,191,242,173,279,161,312,157,309,168,277,187,239,212,202,244,171,266,160,296,150,371,134,526,116"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="209,325,283,353"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="521,117,457,126,381,137,313,153,288,164,270,176,259,190,251,206,242,242,240,278,243,311,238,309,235,278,236,241,246,204,255,187,267,172,285,159,312,148,380,132,456,120,526,115"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="389,325,447,353"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="521,117,459,129,387,152,352,169,321,191,296,218,278,250,274,264,277,275,313,295,377,321,371,322,311,300,273,279,268,264,273,248,291,214,318,187,349,164,385,147,458,124,526,115"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="856,325,953,353"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="621,110,712,113,819,121,870,129,916,140,954,154,978,172,989,190,992,209,989,228,982,248,958,285,931,316,928,312,954,282,977,246,984,227,987,209,984,191,975,175,951,158,915,145,869,134,818,126,712,118,622,116"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/thread.html" title=" " alt="" coords="357,174,420,201"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="537,127,436,170,434,165,542,125"/>
+<area shape="rect" id="Node000012" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="558,325,686,353"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="621,114,653,120,685,131,715,148,739,172,748,193,748,213,741,234,729,254,695,290,657,318,655,314,691,286,725,251,736,232,743,213,743,194,734,175,711,152,683,136,652,125,622,119"/>
+<area shape="rect" id="Node000013" href="$group_8hpp.html" title="The structs you declare params in, one TOML file each, plus Sub for nested prefixes." alt="" coords="546,174,725,201"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="584,124,617,162,612,161,583,129"/>
+<area shape="rect" id="Node000018" href="$param_8hpp.html" title="One setting." alt="" coords="287,249,471,277"/>
+<area shape="poly" id="edge29_Node000002_Node000018" title=" " alt="" coords="557,125,491,176,408,241,405,237,488,172,552,127"/>
+<area shape="rect" id="Node000023" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="710,325,832,353"/>
+<area shape="poly" id="edge30_Node000002_Node000023" title=" " alt="" coords="621,112,658,117,696,127,733,145,763,172,780,206,786,243,785,280,780,312,776,308,780,279,781,243,775,207,758,175,730,149,694,132,657,122,622,117"/>
+<area shape="rect" id="Node000030" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="471,325,533,353"/>
+<area shape="poly" id="edge32_Node000002_Node000030" title=" " alt="" coords="564,125,550,149,536,175,516,247,506,311,502,308,511,246,531,173,545,146,560,128"/>
+<area shape="rect" id="Node000032" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/unordered_set.html" title=" " alt="" coords="850,174,964,201"/>
+<area shape="poly" id="edge31_Node000002_Node000032" title=" " alt="" coords="622,121,837,170,832,171,622,127"/>
+<area shape="poly" id="edge13_Node000013_Node000009" title=" " alt="" coords="619,201,451,318,448,314,614,203"/>
+<area shape="poly" id="edge14_Node000013_Node000010" title=" " alt="" coords="659,199,870,317,865,317,658,204"/>
+<area shape="poly" id="edge15_Node000013_Node000012" title=" " alt="" coords="636,200,631,277,627,311,623,308,626,277,632,204"/>
+<area shape="poly" id="edge16_Node000013_Node000018" title=" " alt="" coords="587,203,440,247,438,242,592,201"/>
+<area shape="poly" id="edge27_Node000013_Node000023" title=" " alt="" coords="648,199,752,314,747,313,646,204"/>
+<area shape="poly" id="edge28_Node000013_Node000030" title=" " alt="" coords="631,200,610,239,580,279,535,318,532,313,576,275,606,236,626,203"/>
+<area shape="poly" id="edge17_Node000018_Node000003" title=" " alt="" coords="374,276,353,314,350,310,369,279"/>
+<area shape="poly" id="edge18_Node000018_Node000006" title=" " alt="" coords="319,280,108,327,106,322,320,275"/>
+<area shape="poly" id="edge19_Node000018_Node000007" title=" " alt="" coords="336,279,199,325,197,320,341,276"/>
+<area shape="poly" id="edge20_Node000018_Node000008" title=" " alt="" coords="358,276,284,320,281,315,353,279"/>
+<area shape="poly" id="edge21_Node000018_Node000009" title=" " alt="" coords="387,275,406,312,401,310,385,280"/>
+<area shape="poly" id="edge22_Node000018_Node000010" title=" " alt="" coords="472,272,640,292,844,324,839,325,639,298,472,277"/>
+<area shape="poly" id="edge23_Node000018_Node000012" title=" " alt="" coords="423,275,566,320,561,320,422,280"/>
+<area shape="poly" id="edge24_Node000018_Node000023" title=" " alt="" coords="450,275,697,322,692,324,450,280"/>
+<area shape="poly" id="edge26_Node000018_Node000030" title=" " alt="" coords="402,275,470,317,464,317,401,280"/>
+<area shape="rect" id="Node000022" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="893,401,958,428"/>
+<area shape="poly" id="edge25_Node000023_Node000022" title=" " alt="" coords="799,351,887,394,882,393,798,356"/>
+<area shape="poly" id="edge40_Node000034_Node000009" title=" " alt="" coords="1065,266,959,273,811,283,639,300,463,328,462,322,639,295,810,277,959,268,1071,265"/>
+<area shape="poly" id="edge41_Node000034_Node000010" title=" " alt="" coords="1086,277,958,322,957,317,1080,278"/>
+<area shape="poly" id="edge35_Node000034_Node000012" title=" " alt="" coords="1066,272,702,327,701,322,1071,271"/>
+<area shape="poly" id="edge42_Node000034_Node000023" title=" " alt="" coords="1071,275,848,324,847,319,1066,276"/>
+<area shape="poly" id="edge37_Node000034_Node000022" title=" " alt="" coords="1117,276,1093,316,1057,355,1016,381,974,400,973,395,1014,376,1053,351,1089,312,1112,279"/>
+<area shape="rect" id="Node000035" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cassert.html" title=" " alt="" coords="1118,325,1187,353"/>
+<area shape="poly" id="edge36_Node000034_Node000035" title=" " alt="" coords="1129,275,1143,312,1139,309,1126,280"/>
+<area shape="rect" id="Node000036" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdlib.html" title=" " alt="" coords="1211,325,1275,353"/>
+<area shape="poly" id="edge38_Node000034_Node000036" title=" " alt="" coords="1144,275,1211,317,1206,316,1143,280"/>
+<area shape="rect" id="Node000037" title=" " alt="" coords="1300,325,1365,353"/>
+<area shape="poly" id="edge39_Node000034_Node000037" title=" " alt="" coords="1160,275,1288,321,1282,321,1159,280"/>
+<area shape="rect" id="Node000038" title=" " alt="" coords="1389,325,1508,353"/>
+<area shape="poly" id="edge43_Node000034_Node000038" title=" " alt="" coords="1176,274,1378,321,1372,321,1175,279"/>
+<area shape="rect" id="Node000028" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/utility.html" title=" " alt="" coords="1532,325,1592,353"/>
+<area shape="poly" id="edge44_Node000034_Node000028" title=" " alt="" coords="1176,268,1326,288,1519,325,1514,325,1325,293,1176,273"/>
+<area shape="rect" id="Node000039" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/csignal.html" title=" " alt="" coords="976,325,1044,353"/>
+<area shape="poly" id="edge45_Node000034_Node000039" title=" " alt="" coords="1104,277,1043,319,1041,314,1099,278"/>
+</map>

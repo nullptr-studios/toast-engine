@@ -1,0 +1,38 @@
+<map id="assets::AssetManager" name="assets::AssetManager">
+<area shape="rect" id="Node000001" title="Owns every loaded asset and the manifest that maps UIDs to files." alt="" coords="819,443,983,471"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="871,425,882,419,901,417,919,419,931,425,934,434,929,445,926,441,929,434,927,428,918,424,901,422,883,424,874,430"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="459,6,588,34"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="603,16,653,21,704,33,754,54,777,68,797,86,831,129,857,178,876,230,889,283,901,378,903,444,898,441,896,379,884,284,871,232,852,180,827,132,793,90,773,73,751,59,703,38,652,27,605,21"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="392,58,656,120"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="671,111,738,139,769,157,797,180,824,212,846,248,863,285,877,324,894,393,901,444,896,442,889,395,871,325,858,287,841,250,819,215,793,184,766,162,736,143,671,117"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="20,232,172,277"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="116,218,155,168,181,144,209,125,253,107,299,94,346,86,393,83,389,86,347,92,300,99,255,112,212,130,184,149,159,172,121,220"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="440,144,608,205"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="153,223,210,202,269,190,330,181,442,174,438,177,330,186,270,195,211,208,156,227"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="448,229,600,291"/>
+<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="186,253,449,257,446,261,188,258"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="446,315,602,394"/>
+<area shape="poly" id="edge14_Node000011_Node000004" title=" " alt="" coords="133,284,171,310,212,330,271,345,333,354,393,357,448,359,444,361,393,363,333,359,270,351,210,334,168,314,134,289"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="443,418,605,496"/>
+<area shape="poly" id="edge16_Node000012_Node000004" title=" " alt="" coords="109,288,127,325,148,365,176,402,212,431,239,445,268,455,328,467,388,470,445,469,440,471,388,475,327,472,266,460,237,450,209,436,173,405,144,368,122,328,109,294"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="447,521,601,548"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="616,518,794,485,857,471,852,472,796,490,617,524"/>
+<area shape="rect" id="Node000006" href="$classevent_1_1Listener.html" title="Owns a set of event subscriptions and removes them all when destroyed." alt="" coords="465,573,583,600"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="598,581,694,567,745,555,794,537,821,522,846,504,884,473,889,470,849,508,824,527,796,542,746,560,695,573,599,586"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="39,573,153,600"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="168,584,465,584,463,589,169,589"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="478,625,570,652"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="585,641,633,641,687,636,742,624,794,601,829,572,858,535,879,499,892,473,896,469,883,501,862,538,833,575,796,606,744,629,688,641,633,646,585,646"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="622,192,667,206,713,224,757,248,797,278,834,319,863,365,897,443,892,442,858,368,829,322,793,282,754,252,710,229,665,211,623,197"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="614,282,705,316,752,339,796,364,848,404,889,443,883,442,845,408,794,369,750,343,703,321,614,288"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="617,376,796,424,854,442,849,443,794,429,617,381"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="620,454,821,456,816,458,621,460"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="453,676,595,721"/>
+<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="610,707,656,707,704,702,751,690,794,668,817,647,837,622,868,566,886,512,896,473,899,470,891,513,872,568,842,625,821,651,796,672,753,695,705,707,656,712,611,712"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="5,682,187,710"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="202,694,454,696,451,700,202,699"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="435,748,612,793"/>
+<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="628,780,671,778,714,772,756,758,793,736,823,707,846,672,864,634,877,595,892,522,898,473,901,469,897,523,882,597,869,636,850,675,827,710,797,740,758,763,715,777,671,783,628,785"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="32,761,160,788"/>
+<area shape="poly" id="edge20_Node000015_Node000016" title=" " alt="" coords="176,771,435,769,434,774,176,776"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="TimeSnapshot" name="TimeSnapshot">
+<area shape="rect" id="Node000001" title="A consistent copy of every Time value, taken with Time::snapshot()." alt="" coords="102,173,216,201"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,71,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="37,46,44,98,52,124,66,147,83,161,104,173,99,174,80,166,62,151,47,127,39,100,36,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="108,5,210,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,47,162,173,157,172,157,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="261,5,311,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="289,47,283,100,274,127,259,151,240,166,218,177,216,172,237,162,255,147,269,124,278,99,285,51"/>
+</map>

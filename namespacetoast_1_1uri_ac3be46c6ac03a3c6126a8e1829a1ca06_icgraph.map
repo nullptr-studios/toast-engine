@@ -1,0 +1,8 @@
+<map id="toast::uri::coreMounts" name="toast::uri::coreMounts">
+<area shape="rect" id="Node000001" title="Lists the current core:// mounts." alt="" coords="430,29,593,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="546,14,535,10,512,8,490,10,478,15,475,20,480,30,475,28,469,20,474,11,488,5,512,3,537,5,552,14"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a256c8bcf1d946785b1691a6ebd8b1fb8" title="Adds every .meta under the extension core mounts to the manifest as core://&lt;mount&gt;/&lt;path&gt;." alt="" coords="218,21,382,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="411,43,383,46,382,41,417,43"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="5,21,170,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="200,43,170,46,170,41,205,43"/>
+</map>

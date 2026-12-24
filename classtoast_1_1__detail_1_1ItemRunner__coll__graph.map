@@ -1,0 +1,7 @@
+<map id="toast::_detail::ItemRunner" name="toast::_detail::ItemRunner">
+<area shape="rect" id="Node000001" title="Non&#45;owning, type&#45;erased reference to a callable taking an item index, two pointers,..." alt="" coords="5,106,196,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="21,5,81,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="48,46,50,65,55,81,64,93,78,105,72,106,60,97,50,83,45,66,46,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="117,5,183,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,46,123,83,110,107,106,104,118,81,135,49"/>
+</map>

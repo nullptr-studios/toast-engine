@@ -1,0 +1,5 @@
+<map id="input::ExponentialModifier::curve" name="input::ExponentialModifier::curve">
+<area shape="rect" id="Node000001" title="Applies the power to one component." alt="" coords="246,5,438,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ExponentialModifier.html#ad32cd2bb3ef9c90509cc3aec511805d5" title="Changes the value in place." alt="" coords="5,5,198,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,28,198,30,198,25,233,27"/>
+</map>

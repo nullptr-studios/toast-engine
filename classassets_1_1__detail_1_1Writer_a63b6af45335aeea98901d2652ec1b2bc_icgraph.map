@@ -1,0 +1,7 @@
+<map id="assets::_detail::Writer::write" name="assets::_detail::Writer::write">
+<area shape="rect" id="Node000001" title="Appends the raw bytes of value." alt="" coords="217,40,380,85"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1__detail_1_1Writer.html#a2cb26bf2c495daa74fa6154ae2952475" title="Appends a u32 count and the elements&#39; raw bytes." alt="" coords="5,5,169,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,47,169,44,169,38,204,46"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1__detail_1_1Writer.html#a040a43dde905d739919f7aaba1168182" title="Appends a u32 length and the string&#39;s bytes (no terminator)." alt="" coords="5,75,169,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,79,170,86,169,81,204,78"/>
+</map>

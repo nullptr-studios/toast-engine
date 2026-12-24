@@ -1,0 +1,10 @@
+<map id="scripting::_detail::pushEventField" name="scripting::_detail::pushEventField">
+<area shape="rect" id="Node000001" title="Pushes table[field]." alt="" coords="362,29,491,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="454,13,444,10,427,8,410,10,400,14,396,21,397,30,392,27,391,19,397,10,409,5,427,3,446,5,459,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a6e16af626036d05e2cbe160957d8b9a8" title="Reads one named field of the payload table." alt="" coords="183,29,314,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="343,52,314,54,314,49,349,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="275,13,266,10,248,8,232,10,222,14,218,21,219,30,214,27,213,19,218,10,231,5,248,3,268,5,281,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a227a9b75c4b2fadeb17dfa19d8164266" title="Reads every field from a payload table and sends the event, the body of event.send." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="164,52,135,54,135,49,170,51"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="97,14,88,10,70,8,54,10,44,14,39,21,41,29,35,28,34,19,40,10,52,5,70,3,89,5,102,13"/>
+</map>

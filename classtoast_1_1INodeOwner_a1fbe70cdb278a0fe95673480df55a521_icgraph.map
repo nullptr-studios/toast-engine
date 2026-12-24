@@ -1,0 +1,20 @@
+<map id="toast::INodeOwner::scheduleChanged" name="toast::INodeOwner::scheduleChanged">
+<area shape="rect" id="Node000001" title="Tells the owner its tick schedule is out of date: a node was spawned at runtime." alt="" coords="813,151,964,195"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="597,91,765,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="796,147,761,139,761,133,801,147"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="597,185,765,230"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="795,189,766,196,765,191,800,188"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceAccess.html#a1bc7f8c5978dcfc494669d506808ec07" title="Creates a node of a registered type under parent, initialized and enabled." alt="" coords="345,5,523,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="597,86,501,53,501,48,603,85"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,194,271,222"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="579,101,521,99,455,99,386,104,319,116,272,132,228,153,160,196,157,191,225,148,270,127,318,110,386,98,455,94,521,94,584,100"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" title="Implements Node::search()." alt="" coords="359,125,509,170"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="579,128,510,140,509,135,584,126"/>
+<area shape="poly" id="edge6_Node000014_Node000004" title=" " alt="" coords="580,210,271,210,271,205,583,206"/>
+<area shape="poly" id="edge10_Node000014_Node000013" title=" " alt="" coords="579,184,509,169,510,163,585,183"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#a4f886721377dca3327628f7e178192b1" title="Saves a subtree as a prefab file and replaces it with an instance of that file." alt="" coords="319,244,549,272"/>
+<area shape="poly" id="edge7_Node000014_Node000015" title=" " alt="" coords="584,227,506,246,505,241,579,228"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1INodeOwner.html#aa216847d20eeb462e8da4f3ea53dee0f" title="Implements Node::spawn(std::string_view) by resolving the URI first." alt="" coords="350,296,518,341"/>
+<area shape="poly" id="edge9_Node000014_Node000017" title=" " alt="" coords="635,238,550,286,519,298,518,293,548,281,630,239"/>
+<area shape="poly" id="edge8_Node000015_Node000004" title=" " alt="" coords="331,242,223,225,223,219,336,240"/>
+</map>

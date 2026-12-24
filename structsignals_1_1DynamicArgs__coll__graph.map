@@ -1,0 +1,7 @@
+<map id="signals::DynamicArgs" name="signals::DynamicArgs">
+<area shape="rect" id="Node000001" title="Argument pack for a signal whose arguments are only known at runtime." alt="" coords="10,207,173,234"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,178,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,148,94,207,89,205,89,151"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="27,5,156,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,46,94,106,89,105,90,51"/>
+</map>

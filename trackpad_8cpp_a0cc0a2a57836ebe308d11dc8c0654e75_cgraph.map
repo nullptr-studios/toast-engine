@@ -1,0 +1,12 @@
+<map id="input::trackpad::_detail::scrollInverted" name="input::trackpad::_detail::scrollInverted">
+<area shape="rect" id="Node000001" title="Reads the touchpad&#39;s scroll direction from the registry." alt="" coords="5,60,177,104"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="225,68,323,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,79,212,81,207,82,177,84"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="242,67,237,59,241,50,254,43,274,41,296,44,309,53,303,52,294,49,274,47,255,49,245,53,242,59,247,68"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="371,29,550,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,69,373,61,378,60,324,74"/>
+<area shape="rect" id="Node000038" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="378,105,543,133"/>
+<area shape="poly" id="edge5_Node000002_Node000038" title=" " alt="" coords="324,89,376,102,371,102,323,94"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="428,28,423,20,427,11,440,5,461,3,483,5,496,14,491,14,481,10,461,8,441,10,431,15,428,20,433,30"/>
+<area shape="poly" id="edge6_Node000038_Node000038" title=" " alt="" coords="428,104,423,96,427,87,440,81,461,79,483,81,496,91,491,90,481,86,461,84,441,86,431,91,428,96,433,106"/>
+</map>

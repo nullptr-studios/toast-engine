@@ -1,0 +1,11 @@
+<map id="toast::lua::Class::Class" name="toast::lua::Class::Class">
+<area shape="rect" id="Node000001" title="Registers the class; use Namespace::type()." alt="" coords="187,109,320,154"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Class.html#a6d61784469f9d293ff963354ecb6403c" title="Handles reads of keys that aren&#39;t methods or properties." alt="" coords="5,5,139,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,102,137,65,118,53,117,48,140,60,206,100"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Class.html#a34f0316df3723bc90170af80d8838bf6" title="Adds obj:name(...)." alt="" coords="5,75,139,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,117,139,112,138,107,174,115"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1lua_1_1Class.html#a80cb8e501a7aad42df5cbfde9f86a225" title="Handles assignments to keys without a property setter." alt="" coords="5,144,139,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="169,148,140,156,138,151,174,146"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1lua_1_1Class.html#a74c47ccd961922fb1d5b2f620c6bf36f" title="Adds a readable and writable field, obj.name." alt="" coords="5,213,139,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="206,161,140,203,119,215,116,210,137,199,201,163"/>
+</map>

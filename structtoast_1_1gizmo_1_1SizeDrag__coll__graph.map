@@ -1,0 +1,9 @@
+<map id="toast::gizmo::SizeDrag" name="toast::gizmo::SizeDrag">
+<area shape="rect" id="Node000001" title="One drag update passed to INodeHandles::drag()." alt="" coords="22,128,191,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,56,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="37,46,48,75,62,103,87,127,82,128,58,106,43,78,36,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="80,5,133,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="109,47,109,128,104,127,104,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="209,5,260,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,47,225,79,207,106,189,120,168,130,166,125,186,116,203,103,220,76,229,50"/>
+</map>

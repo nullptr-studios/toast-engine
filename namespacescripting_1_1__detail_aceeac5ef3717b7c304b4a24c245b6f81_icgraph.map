@@ -1,0 +1,7 @@
+<map id="scripting::_detail::subscriptionUsable" name="scripting::_detail::subscriptionUsable">
+<area shape="rect" id="Node000001" title=" " alt="" coords="183,29,336,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="288,13,278,10,259,8,242,10,231,15,227,21,228,30,223,27,222,19,228,10,241,5,259,3,280,5,293,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#adb16287b080a4de78acba35b14e9125b" title="Delivers one event to one Lua subscription; runs on whatever thread sent the event." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,52,135,54,135,49,170,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="99,14,89,10,70,8,53,10,42,15,37,21,39,29,33,28,32,19,38,10,51,5,70,3,90,5,104,13"/>
+</map>

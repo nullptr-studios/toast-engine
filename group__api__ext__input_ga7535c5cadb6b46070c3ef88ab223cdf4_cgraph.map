@@ -1,0 +1,16 @@
+<map id="input::vec2" name="input::vec2">
+<area shape="rect" id="Node000001" title="Returns the value of a 2D action." alt="" coords="5,91,99,118"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="288,29,467,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,88,106,69,146,53,209,41,275,38,270,40,210,46,147,58,108,73,76,92"/>
+<area shape="rect" id="Node000037" href="$group__api__ext__input.html#ga6c729ba158ed04605de29c2656656a32" title="Returns the value of a 2D action." alt="" coords="147,91,240,118"/>
+<area shape="poly" id="edge4_Node000001_Node000037" title=" " alt="" coords="99,102,133,104,128,105,99,107"/>
+<area shape="rect" id="Node000038" href="$namespaceinput_1_1__detail.html#ae781b9b1dfcf254cd1d5dd929fe447cd" title="Reads a 2D action." alt="" coords="298,117,458,145"/>
+<area shape="poly" id="edge9_Node000001_Node000038" title=" " alt="" coords="98,116,147,127,216,133,285,136,280,136,215,138,146,132,97,122"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="345,28,340,20,345,11,357,5,378,3,400,5,413,14,407,14,398,10,378,8,359,10,348,15,346,20,350,30"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="515,29,689,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="468,41,503,43,497,43,468,46"/>
+<area shape="poly" id="edge5_Node000037_Node000002" title=" " alt="" coords="236,88,317,63,322,62,238,93"/>
+<area shape="poly" id="edge6_Node000037_Node000037" title=" " alt="" coords="168,89,164,82,167,72,177,66,193,64,210,66,221,75,215,75,208,71,193,69,179,71,172,76,170,81,173,91"/>
+<area shape="poly" id="edge7_Node000037_Node000038" title=" " alt="" coords="241,109,285,117,279,117,240,114"/>
+<area shape="poly" id="edge8_Node000038_Node000038" title=" " alt="" coords="346,116,340,108,345,99,357,93,378,91,400,93,413,102,407,102,398,98,378,96,359,98,348,103,346,108,350,118"/>
+</map>

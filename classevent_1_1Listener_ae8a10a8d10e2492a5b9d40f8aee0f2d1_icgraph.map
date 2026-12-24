@@ -1,0 +1,13 @@
+<map id="event::Listener::unsubscribeImpl" name="event::Listener::unsubscribeImpl">
+<area shape="rect" id="Node000001" title="Non&#45;template body of unsubscribe()." alt="" coords="501,107,734,135"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" title="Removes every subscription to TEvent made with this label." alt="" coords="249,107,453,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="483,121,454,124,453,118,488,121"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#ad37cce8bd12a0be751243d6d43d6c787" title="Unsubscribes from window input." alt="" coords="17,5,189,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="298,102,200,65,169,53,168,48,202,60,303,100"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a94355e0d70122e6504ce08389d681784" title="Builds the ProtoEntry for one exposed event." alt="" coords="9,99,197,143"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="230,122,198,124,197,118,236,120"/>
+<area shape="rect" id="Node000006" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="5,191,201,219"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="295,142,147,193,146,188,291,139"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="142,84,128,80,103,77,80,79,65,84,60,90,61,98,56,98,54,89,62,80,79,74,103,72,130,75,147,83"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="144,176,131,172,103,170,77,172,63,177,59,182,66,191,60,190,54,182,59,173,76,167,103,165,132,167,149,176"/>
+</map>

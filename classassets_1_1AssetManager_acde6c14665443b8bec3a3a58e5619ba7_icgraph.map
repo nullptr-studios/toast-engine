@@ -1,0 +1,5 @@
+<map id="assets::AssetManager::setPaths" name="assets::AssetManager::setPaths">
+<area shape="rect" id="Node000001" title="Registers the built&#45;in URI schemes (project, artwork, cache, saved, core, config)." alt="" coords="223,5,387,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a0e28f76065c2ddc0b994916d51242e65" title="Stores the project folders and forwards them to the AssetManager." alt="" coords="5,14,175,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,28,175,30,175,25,210,27"/>
+</map>

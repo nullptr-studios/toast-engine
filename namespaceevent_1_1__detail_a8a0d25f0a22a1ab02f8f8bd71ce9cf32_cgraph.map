@@ -1,0 +1,7 @@
+<map id="event::_detail::unsubscribe" name="event::_detail::unsubscribe">
+<area shape="rect" id="Node000001" title="Removes one callback and frees it, or queues the free if a dispatch is running." alt="" coords="5,29,202,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="62,29,55,20,61,11,77,5,104,3,132,5,149,14,144,14,131,10,103,8,78,10,64,15,60,20,67,29"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a9c9b11f75b2b3b64e41868cbf58ddf91" title="Destroys p now, or after the current dispatch if one is running on any thread." alt="" coords="250,29,445,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,41,236,43,231,43,202,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="306,28,299,20,304,11,321,5,347,3,376,5,393,14,388,14,375,10,347,8,322,10,308,15,304,20,311,30"/>
+</map>

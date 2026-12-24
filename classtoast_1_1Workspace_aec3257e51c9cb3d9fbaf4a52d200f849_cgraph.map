@@ -1,0 +1,9 @@
+<map id="toast::Workspace::pickNodeUnderMouse" name="toast::Workspace::pickNodeUnderMouse">
+<area shape="rect" id="Node000001" title="Picks the node under the mouse, climbing out of prefab internals to the instance." alt="" coords="5,24,208,68"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="302,5,436,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,33,289,27,283,28,209,38"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ab5dbcd504b7eb244945401bdf1ec3319" title="Casts the mouse ray into the scene with toast::picking." alt="" coords="256,57,482,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,53,243,59,238,59,208,58"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#abd714c25470ba4826abdbfd959b7693e" title="Builds a world ray through a viewport pixel." alt="" coords="530,57,740,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="482,69,517,71,512,71,482,74"/>
+</map>

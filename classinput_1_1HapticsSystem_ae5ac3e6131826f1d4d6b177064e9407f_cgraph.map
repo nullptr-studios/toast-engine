@@ -1,0 +1,7 @@
+<map id="input::HapticsSystem::stop" name="input::HapticsSystem::stop">
+<area shape="rect" id="Node000001" title="Stops effects, see input::stopHaptics()." alt="" coords="5,5,166,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a0aae14a69c02d697bef5477c4890fdfe" title="Tells an effect&#39;s mode it ended, without taking it off the list." alt="" coords="214,14,406,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,25,201,27,196,28,166,30"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#ade7d617d31b61621438500be12334493" title="Finds a mode." alt="" coords="454,5,614,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="406,25,441,28,436,28,407,30"/>
+</map>

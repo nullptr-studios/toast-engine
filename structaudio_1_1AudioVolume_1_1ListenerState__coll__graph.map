@@ -1,0 +1,13 @@
+<map id="audio::AudioVolume::ListenerState" name="audio::AudioVolume::ListenerState">
+<area shape="rect" id="Node000001" title="What we know about one listener." alt="" coords="117,246,269,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,145,93,173"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,180,166,244,161,247,78,185"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1VolumeTarget.html" title="The thing a volume is evaluated against, usually the active camera or the listener." alt="" coords="117,145,269,173"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,187,195,246,191,244,191,191"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Box.html" title=" " alt="" coords="60,5,203,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="136,63,145,93,156,120,177,145,172,145,152,123,140,95,135,68"/>
+<area shape="rect" id="Node000060" title=" " alt="" coords="227,14,279,42"/>
+<area shape="poly" id="edge4_Node000003_Node000060" title=" " alt="" coords="243,54,201,146,197,143,239,57"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="292,145,342,173"/>
+<area shape="poly" id="edge5_Node000001_Node000018" title=" " alt="" coords="293,183,220,248,217,243,288,184"/>
+</map>

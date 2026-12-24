@@ -1,0 +1,6 @@
+<map id="signals::coerce" name="signals::coerce">
+<area shape="rect" id="Node000001" title="Converts between the arithmetic types with static_cast." alt="" coords="5,29,124,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="36,29,32,20,35,11,47,5,65,3,84,5,95,14,90,14,82,10,64,8,48,10,39,15,37,20,41,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="172,29,279,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,41,159,43,153,43,124,46"/>
+</map>

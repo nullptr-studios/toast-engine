@@ -1,0 +1,8 @@
+<map id="toast::debug::mesh" name="toast::debug::mesh">
+<area shape="rect" id="Node000001" title="Draws a mesh asset." alt="" coords="386,29,532,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="490,14,480,10,459,8,439,10,428,15,426,20,431,30,426,28,420,20,425,11,438,5,459,3,482,5,496,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,21,338,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="368,43,338,46,338,41,373,43"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,21,148,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="177,43,148,46,148,41,183,43"/>
+</map>

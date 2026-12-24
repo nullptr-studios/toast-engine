@@ -1,0 +1,5 @@
+<map id="toast::Workspace::receivesEvents" name="toast::Workspace::receivesEvents">
+<area shape="rect" id="Node000001" title="Tells the engine whether nodes here get world events." alt="" coords="5,5,202,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1PlayWorkspace.html#af98356e5d4698e92f5dd2fc09ca68d4e" title="Returns whether any play workspace is alive." alt="" coords="250,5,411,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,25,236,27,231,28,202,30"/>
+</map>

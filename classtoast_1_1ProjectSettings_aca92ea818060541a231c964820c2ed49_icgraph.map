@@ -1,0 +1,7 @@
+<map id="toast::ProjectSettings::get" name="toast::ProjectSettings::get">
+<area shape="rect" id="Node000001" title="Returns the project the engine has open." alt="" coords="208,29,397,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="338,14,327,10,302,8,279,10,267,15,264,20,269,30,264,28,258,20,263,11,278,5,302,3,328,5,344,14"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html#ae14be3f20060d18ef56663da722aaf38" title="Returns the frame cap the host loop should keep to." alt="" coords="5,29,160,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="189,43,160,46,160,41,195,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="119,14,107,10,82,8,60,10,47,15,44,20,50,29,44,29,39,20,44,11,58,5,83,3,108,5,124,14"/>
+</map>

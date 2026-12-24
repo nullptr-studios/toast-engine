@@ -1,0 +1,12 @@
+<map id="toast::lua::Convert&lt; T &gt;::push" name="toast::lua::Convert&lt; T &gt;::push">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,147,126"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="40,80,39,71,45,62,57,56,76,54,96,57,109,64,104,66,94,62,76,59,59,61,48,66,44,72,45,80"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/apply.html#" title=" " alt="" coords="219,5,304,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,78,194,42,209,38,205,41,196,47,122,83"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#acba580a5f9f3f0313fdf804222e251ce" title="Pushes a new table." alt="" coords="195,81,329,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,101,182,102,177,104,148,106"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#a8d7ff345e8c6f147c7cd277c593b9f36" title="Pops the top into table[key], the table being just below it." alt="" coords="195,174,329,219"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="123,123,204,166,200,168,122,129"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="226,79,225,71,231,62,243,56,262,54,282,57,295,65,290,65,280,62,262,59,245,61,234,66,230,72,231,81"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="226,172,225,164,231,155,243,150,262,148,282,150,295,159,290,158,280,155,262,153,245,155,234,159,230,165,231,175"/>
+</map>

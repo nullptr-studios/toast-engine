@@ -1,0 +1,6 @@
+<map id="steam::cloud::remove" name="steam::cloud::remove">
+<area shape="rect" id="Node000001" title="Deletes a file, from every computer." alt="" coords="260,29,423,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="380,14,367,10,341,8,317,10,304,15,300,20,306,30,301,28,295,20,300,11,316,5,341,3,369,5,385,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,43,212,46,212,41,247,43"/>
+</map>

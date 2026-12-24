@@ -1,0 +1,10 @@
+<map id="event::Listener::~Listener" name="event::Listener::~Listener">
+<area shape="rect" id="Node000001" title="Unsubscribes everything, safe from inside one of its own callbacks." alt="" coords="5,29,195,57"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a9c9b11f75b2b3b64e41868cbf58ddf91" title="Destroys p now, or after the current dispatch if one is running on any thread." alt="" coords="487,29,682,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,31,243,29,341,26,439,29,474,33,468,33,439,34,341,31,243,34,196,37"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a8a0d25f0a22a1ab02f8f8bd71ce9cf32" title="Removes one callback and frees it, or queues the free if a dispatch is running." alt="" coords="243,67,439,94"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="194,55,235,64,230,64,194,60"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="543,28,536,20,542,11,558,5,585,3,613,5,630,14,625,14,612,10,585,8,559,10,545,15,542,20,548,30"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="435,63,472,60,477,60,436,69"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="300,65,293,58,298,48,315,42,341,40,369,43,386,52,381,51,368,48,341,45,316,47,302,52,298,57,304,67"/>
+</map>

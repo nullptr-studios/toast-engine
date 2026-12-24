@@ -1,0 +1,9 @@
+<map id="input::PlayerController::playHaptic" name="input::PlayerController::playHaptic">
+<area shape="rect" id="Node000001" title="Plays an effect on this controller&#39;s device." alt="" coords="5,21,173,66"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga6fca828b83f9a886455704e6b0897ff9" title="Plays an effect." alt="" coords="221,29,353,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,41,208,43,202,43,173,46"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="253,28,248,20,252,11,265,5,287,3,310,5,324,14,318,14,308,10,287,8,267,10,256,15,253,20,258,30"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#a3904c725a05ae5e9cb75b54e581ff6c8" title="Returns the haptics system for a call that needs it, logging an error if it isn&#39;t running." alt="" coords="401,29,562,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="353,41,388,43,382,43,353,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="448,28,443,20,447,11,460,5,482,3,505,5,519,14,513,14,503,10,482,8,462,10,451,15,448,20,453,30"/>
+</map>

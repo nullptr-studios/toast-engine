@@ -1,0 +1,14 @@
+<map id="toast::lua::Table::function" name="toast::lua::Table::function">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,65,138,110"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="35,65,34,55,40,46,53,41,72,39,92,41,105,49,100,50,90,46,71,44,54,46,44,51,39,57,41,65"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Function.html#a5a3b6f0ac6f8e46b0fc3052c5e58e9a8" title="Captures the function at a stack slot." alt="" coords="186,65,331,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,85,173,87,168,89,139,90"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="222,64,221,55,227,46,240,41,258,39,278,41,292,50,287,50,277,46,258,44,241,46,231,51,226,57,227,66"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaCallback.html#a8049cbbce9b6e6bc18e74f57b7c7fb5f" title="Captures a Lua function value." alt="" coords="379,5,543,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,64,371,54,366,56,332,69"/>
+<area shape="rect" id="Node000173" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="591,44,728,72"/>
+<area shape="poly" id="edge6_Node000002_Node000173" title=" " alt="" coords="331,80,579,63,574,65,332,85"/>
+<area shape="rect" id="Node000188" href="$classtoast_1_1lua_1_1Function.html#a2c8dec150c8d6bfc913b29c573d5f544" title="Holds nothing; converts to false." alt="" coords="388,125,534,170"/>
+<area shape="poly" id="edge5_Node000002_Node000188" title=" " alt="" coords="332,107,376,122,371,122,331,112"/>
+<area shape="poly" id="edge3_Node000003_Node000173" title=" " alt="" coords="544,38,579,45,574,46,544,43"/>
+</map>

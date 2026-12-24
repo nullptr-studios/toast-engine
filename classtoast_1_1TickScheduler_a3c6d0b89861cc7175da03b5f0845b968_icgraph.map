@@ -1,0 +1,7 @@
+<map id="toast::TickScheduler::registerDependency" name="toast::TickScheduler::registerDependency">
+<area shape="rect" id="Node000001" title="Adds an edge so to ticks after from, duplicates and self&#45;edges are ignored." alt="" coords="292,36,452,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1PlayWorkspace.html#aaf00199eb64d220a6483b1db55028e7f" title="Orders from before to in the tick schedule; the schedule is rebuilt next tick." alt="" coords="44,5,205,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,47,206,40,206,35,279,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a308bea4b2338cb8855e9cbb0e88b38dc" title="Adds a scheduling edge, takes effect at the next graph recompute." alt="" coords="5,74,244,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="279,69,244,76,244,71,273,70"/>
+</map>

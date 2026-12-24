@@ -1,0 +1,10 @@
+<map id="scripting::LuaEventRegistry::installDescriptors" name="scripting::LuaEventRegistry::installDescriptors">
+<area shape="rect" id="Node000001" title="Rebuilds the global Events table on one interpreter." alt="" coords="420,64,619,109"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a59aba25c5c59c6c55ebb43188469d7f6" title="Installs Events, the type markers, Node, Asset and Schemas." alt="" coords="211,64,372,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="402,87,373,89,372,84,407,86"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a807b197acc8a7fe9cd79f5fcc20b57f7" title="Rebuilds Events, the node/asset type markers and Schemas everywhere, after extensions load or unload." alt="" coords="5,29,163,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="193,71,163,68,163,62,198,70"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="13,99,155,143"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="193,103,156,112,155,107,198,102"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="116,15,105,10,84,8,65,10,53,15,48,21,49,29,44,29,43,19,50,10,63,5,84,3,107,5,121,13"/>
+</map>

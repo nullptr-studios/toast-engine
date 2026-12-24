@@ -1,0 +1,6 @@
+<map id="input::_detail::modifierHeld" name="input::_detail::modifierHeld">
+<area shape="rect" id="Node000001" title="Tells whether a key is among the held ones." alt="" coords="193,29,391,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="327,14,316,10,292,8,269,10,257,15,254,20,259,30,254,28,249,20,253,11,268,5,292,3,317,5,333,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1KeyModifier.html#a18e526baf4938392dd0245d5a8bbd4d3" title="Changes the value in place." alt="" coords="5,21,145,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,43,145,46,145,41,180,43"/>
+</map>

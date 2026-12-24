@@ -1,0 +1,8 @@
+<map id="toast::gizmo_nudge::stepSize" name="toast::gizmo_nudge::stepSize">
+<area shape="rect" id="Node000001" title="Returns the step one key press takes." alt="" coords="590,29,739,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="701,14,689,10,665,8,643,10,629,15,624,21,625,30,620,27,619,19,626,10,642,5,665,3,690,5,707,15"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" title="Steps the selection by one snap step along the last handle grabbed." alt="" coords="319,38,542,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="572,52,543,54,542,49,577,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,38,271,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,52,271,54,271,49,306,52"/>
+</map>

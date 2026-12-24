@@ -1,0 +1,8 @@
+<map id="Official extensions" name="Official extensions">
+<area shape="rect" id="Node000001" title="The Toast Extensions we maintain, each one in its own repository." alt="" coords="5,109,148,137"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__curves.html" title="Curve and spline assets, and the Curve Editor." alt="" coords="196,5,300,33"/>
+<area shape="rect" id="Node000005" href="$group__api__ext__discord.html" title="Presence, invites, sign&#45;in, friends, messages, lobbies and voice on the Social SDK." alt="" coords="213,57,283,85"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__fmod.html" title="FMOD Studio banks, events, buses, emitters and music." alt="" coords="217,109,278,137"/>
+<area shape="rect" id="Node000004" href="$group__api__ext__input.html" title="Actions, binds, triggers, modifiers, devices and haptics." alt="" coords="202,161,294,189"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__steamworks.html" title="Achievements, stats, leaderboards, presence, cloud, overlay, screenshots, timeline,..." alt="" coords="197,213,299,241"/>
+</map>

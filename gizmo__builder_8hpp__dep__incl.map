@@ -1,0 +1,22 @@
+<map id="src/editor/gizmo_builder.hpp" name="src/editor/gizmo_builder.hpp">
+<area shape="rect" id="Node000001" title="Turns the gizmo&#39;s state into an editor::GizmoDrawList, and draws a list through debug lines." alt="" coords="142,5,348,33"/>
+<area shape="rect" id="Node000002" href="$gizmo__draw_8cpp.html" title="buildGizmoDrawList() turns a GizmoRenderState into world&#45;space lines and triangles." alt="" coords="5,165,197,193"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,41,155,59,128,83,117,103,109,125,104,165,99,164,104,124,112,101,124,79,152,54,188,37"/>
+<area shape="rect" id="Node000003" href="$gizmo__fallback_8cpp.html" title=" " alt="" coords="139,81,351,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,46,247,82,243,80,244,51"/>
+<area shape="rect" id="Node000004" href="$workspace_8hpp.html" title="Workspace: one open scene or prefab tab in the editor, as an engine node owner." alt="" coords="376,81,560,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="299,36,430,79,425,81,299,41"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="394,115,160,167,159,162,395,110"/>
+<area shape="rect" id="Node000005" href="$editor__extension_8cpp.html" title="The editor library is loaded by the engine like any other extension (TOAST_EXTENSION at the bottom of..." alt="" coords="156,249,379,277"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="370,113,304,134,278,145,262,158,253,180,252,205,264,250,259,248,247,205,247,179,258,155,275,141,303,129,375,111"/>
+<area shape="rect" id="Node000006" href="$play__workspace_8hpp.html" title="Play&#45;in&#45;editor: a workspace that runs the game on a copy of a scene." alt="" coords="271,165,491,193"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="445,118,396,167,393,163,440,121"/>
+<area shape="rect" id="Node000008" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="419,249,602,277"/>
+<area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="487,120,505,156,513,207,513,251,509,247,508,207,500,157,485,124"/>
+<area shape="rect" id="Node000009" href="$workspace__host_8cpp.html" title=" " alt="" coords="566,157,722,201"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="510,113,600,156,594,156,509,118"/>
+<area shape="rect" id="Node000010" href="$workspace__ruler_8cpp.html" title=" " alt="" coords="746,157,902,201"/>
+<area shape="poly" id="edge11_Node000004_Node000010" title=" " alt="" coords="541,110,735,154,748,159,743,159,734,159,541,115"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="353,201,287,251,285,246,348,203"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="415,199,492,249,487,248,414,204"/>
+</map>

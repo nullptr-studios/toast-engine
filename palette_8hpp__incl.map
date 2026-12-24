@@ -1,0 +1,10 @@
+<map id="engine/src/toast/settings/console/palette.hpp" name="engine/src/toast/settings/console/palette.hpp">
+<area shape="rect" id="Node000001" title="The console&#39;s color palette, for whoever draws it." alt="" coords="5,5,187,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="18,174,83,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,48,75,99,59,160,54,158,69,97,87,53"/>
+<area shape="rect" id="Node000003" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="84,98,206,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,48,132,84,127,85,108,53"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="131,125,81,166,78,162,126,127"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="111,174,180,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="147,124,148,159,143,157,144,128"/>
+</map>

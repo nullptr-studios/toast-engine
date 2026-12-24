@@ -1,0 +1,19 @@
+<map id="src/editor/gizmo_nudge.hpp" name="src/editor/gizmo_nudge.hpp">
+<area shape="rect" id="Node000001" title="The math behind nudging the selection with the arrow keys." alt="" coords="324,5,526,33"/>
+<area shape="rect" id="Node000002" href="$workspace_8hpp.html" title="Workspace: one open scene or prefab tab in the editor, as an engine node owner." alt="" coords="333,81,517,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="426,47,427,82,423,79,423,51"/>
+<area shape="rect" id="Node000003" href="$editor__extension_8cpp.html" title="The editor library is loaded by the engine like any other extension (TOAST_EXTENSION at the bottom of..." alt="" coords="19,249,241,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="315,98,230,104,140,114,63,131,35,144,16,158,10,169,8,178,17,200,29,215,45,228,82,247,77,250,42,233,25,219,12,203,3,179,5,167,12,155,32,139,62,126,139,109,230,98,320,95"/>
+<area shape="rect" id="Node000004" href="$gizmo__draw_8cpp.html" title="buildGizmoDrawList() turns a GizmoRenderState into world&#45;space lines and triangles." alt="" coords="27,165,218,193"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="361,116,172,167,170,162,363,111"/>
+<area shape="rect" id="Node000005" href="$play__workspace_8hpp.html" title="Play&#45;in&#45;editor: a workspace that runs the game on a copy of a scene." alt="" coords="242,165,461,193"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="405,119,365,167,361,163,401,122"/>
+<area shape="rect" id="Node000007" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="333,249,517,277"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="451,117,465,136,475,156,480,179,475,202,460,230,441,251,438,247,456,227,470,200,475,179,470,158,461,138,449,122"/>
+<area shape="rect" id="Node000008" href="$workspace__host_8cpp.html" title=" " alt="" coords="536,157,692,201"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="470,113,567,156,561,156,469,118"/>
+<area shape="rect" id="Node000009" href="$workspace__ruler_8cpp.html" title=" " alt="" coords="716,157,872,201"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="502,110,705,154,718,159,713,159,704,159,502,115"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="305,199,167,251,165,246,299,198"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="375,202,416,250,411,248,372,207"/>
+</map>

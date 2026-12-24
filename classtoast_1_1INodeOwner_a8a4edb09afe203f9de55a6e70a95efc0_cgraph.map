@@ -1,0 +1,10 @@
+<map id="toast::INodeOwner::applyInteriorOverrides" name="toast::INodeOwner::applyInteriorOverrides">
+<area shape="rect" id="Node000001" title="Applies an instance&#39;s overrides to nodes inside the nested prefab." alt="" coords="5,48,173,92"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a4709b4309638dac077e34a96cb342e3e" title="Writes every reflected field the chunk has a value for." alt="" coords="221,48,371,92"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,67,208,69,203,70,173,72"/>
+<area shape="rect" id="Node000003" href="$node_8hpp.html#a762f455ff9d0f194c202c5a00bc9f616" title="Casts a node to a reflected type, checking with the type&#39;s NodeInfo instead of RTTI." alt="" coords="419,29,515,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="371,55,401,53,406,53,372,61"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/round.html#" title=" " alt="" coords="424,81,510,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="372,78,411,87,406,87,371,84"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="437,28,432,20,436,11,448,5,467,3,488,5,500,14,495,14,486,10,467,8,450,10,440,15,438,20,442,30"/>
+</map>

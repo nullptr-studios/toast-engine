@@ -1,0 +1,21 @@
+<map id="input::_detail::haptics" name="input::_detail::haptics">
+<area shape="rect" id="Node000001" title="Returns the haptics system for a call that needs it, logging an error if it isn&#39;t running." alt="" coords="659,131,821,158"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="776,115,765,112,740,109,717,111,704,116,701,121,707,131,702,129,696,122,701,112,716,106,740,104,766,107,781,116"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga81bbea9b261537719bc099858662c4de" title="Adds a backend." alt="" coords="428,29,611,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="702,122,660,97,610,72,578,60,578,55,612,67,663,93,708,122"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#gabb43b2ad67500fb23e83bc0badf62204" title="Adds a mode, so effects with its name can play." alt="" coords="438,105,602,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="641,134,602,131,602,126,647,133"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,185,165,230"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="643,156,165,202,165,197,644,151"/>
+<area shape="rect" id="Node000005" href="$group__api__ext__input.html#ga6fca828b83f9a886455704e6b0897ff9" title="Plays an effect." alt="" coords="454,231,586,258"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="697,164,553,233,552,228,691,166"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="556,14,544,10,520,8,497,10,484,15,481,20,487,29,482,28,476,20,481,11,496,5,520,3,546,5,561,14"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="556,90,544,86,520,84,497,86,484,91,481,96,487,105,482,104,476,96,481,87,496,81,520,79,546,81,561,90"/>
+<area shape="poly" id="edge12_Node000005_Node000005" title=" " alt="" coords="556,215,544,212,520,209,497,211,484,216,481,221,487,231,482,229,476,222,481,212,496,206,520,204,546,207,561,216"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="240,231,353,258"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="435,245,354,247,353,242,441,244"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1PlayerController.html#ae4f08a946860210bd35ff0da9b2b22d6" title="Plays an effect on this controller&#39;s device." alt="" coords="213,282,380,327"/>
+<area shape="poly" id="edge11_Node000005_Node000007" title=" " alt="" coords="454,262,381,285,380,279,449,263"/>
+<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="222,233,165,224,165,219,227,231"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="331,215,320,212,296,209,274,211,262,216,259,221,265,231,260,229,254,222,259,212,273,206,296,204,321,207,336,215"/>
+</map>

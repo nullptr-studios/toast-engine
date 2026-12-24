@@ -1,0 +1,5 @@
+<map id="curves::_detail::normalizeX" name="curves::_detail::normalizeX">
+<area shape="rect" id="Node000001" title="Stretches x to 0..1 and forces it to never go backwards." alt="" coords="5,5,204,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="252,5,341,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,17,239,19,233,19,204,22"/>
+</map>

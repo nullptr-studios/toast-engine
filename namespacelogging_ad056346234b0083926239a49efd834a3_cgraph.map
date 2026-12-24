@@ -1,0 +1,15 @@
+<map id="logging::warmUpBacktrace" name="logging::warmUpBacktrace">
+<area shape="rect" id="Node000001" title="Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them." alt="" coords="5,68,203,96"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="61,68,55,59,60,49,77,43,104,41,133,44,150,52,145,53,132,49,104,47,78,49,64,53,60,59,67,67"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#a50bb4ad0b8e0adc8476a0240ebd10ec2" title="resolveLine() with a cache in front" alt="" coords="251,29,453,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,65,246,59,241,61,198,70"/>
+<area shape="rect" id="Node000009" href="$namespacelogging.html#ae9a1309f136c7dac59aada924c2b3707" title="Captures the calling thread&#39;s stack." alt="" coords="256,105,448,133"/>
+<area shape="poly" id="edge5_Node000001_Node000009" title=" " alt="" coords="201,94,243,102,238,103,200,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="309,28,303,20,308,11,325,5,352,3,381,5,398,14,393,14,380,10,352,8,326,10,312,15,308,20,314,30"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#ac3ab52f4b9c2d571eccd1e943aea8a46" title="Formats one address as the best line we can get." alt="" coords="501,29,705,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="453,41,488,43,483,43,454,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="560,28,553,20,559,11,576,5,603,3,633,5,650,14,645,14,631,10,603,8,577,10,562,15,559,20,565,30"/>
+<area shape="poly" id="edge6_Node000009_Node000009" title=" " alt="" coords="309,104,303,96,308,87,325,81,352,79,381,81,398,90,393,90,380,86,352,84,326,86,312,91,308,96,314,106"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="566,105,640,133"/>
+<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="448,117,553,119,548,119,448,122"/>
+</map>

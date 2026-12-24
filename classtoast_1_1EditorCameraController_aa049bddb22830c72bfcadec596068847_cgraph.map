@@ -1,0 +1,9 @@
+<map id="toast::EditorCameraController::configureLens" name="toast::EditorCameraController::configureLens">
+<area shape="rect" id="Node000001" title="Sets the lens the camera writes into its view every tick." alt="" coords="5,57,221,102"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="337,5,416,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,54,324,30,319,33,215,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#a6fb2639bbace109b7cf366fc909dc922" title="Sets the orthographic height, clamped to the allowed range." alt="" coords="269,57,484,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,77,256,79,251,80,221,82"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/tan.html#" title=" " alt="" coords="341,125,412,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="214,99,329,127,324,129,214,105"/>
+</map>

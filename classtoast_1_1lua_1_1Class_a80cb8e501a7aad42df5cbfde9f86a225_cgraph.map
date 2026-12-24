@@ -1,0 +1,23 @@
+<map id="toast::lua::Class::newIndex" name="toast::lua::Class::newIndex">
+<area shape="rect" id="Node000001" title="Handles assignments to keys without a property setter." alt="" coords="5,183,139,227"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Class.html#a47caa599771ca99813876e2c7e31a0d0" title="Registers the class; use Namespace::type()." alt="" coords="187,80,320,125"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,180,201,130,198,135,115,184"/>
+<area shape="rect" id="Node000188" href="$namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" title="Identity key for a C++ type (its typeid name)." alt="" coords="551,89,686,134"/>
+<area shape="poly" id="edge14_Node000001_Node000188" title=" " alt="" coords="138,191,536,123,536,128,140,196"/>
+<area shape="rect" id="Node000187" href="$namespacetoast_1_1lua_1_1__detail.html#a4c668942c41ed1f7eb3497f685fe5dc7" title="The object inside a pushObject() userdata." alt="" coords="187,224,321,269"/>
+<area shape="poly" id="edge7_Node000001_Node000187" title=" " alt="" coords="139,218,174,227,169,229,139,223"/>
+<area shape="rect" id="Node000193" href="$namespacetoast_1_1lua_1_1__detail.html#ae3e6e4ffa496593143cb4367ee9b98c3" title="Reads a string; numbers aren&#39;t converted." alt="" coords="187,317,321,362"/>
+<area shape="poly" id="edge11_Node000001_Node000193" title=" " alt="" coords="105,225,212,307,208,309,103,230"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="369,29,503,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="320,81,356,73,351,76,322,86"/>
+<area shape="poly" id="edge6_Node000002_Node000188" title=" " alt="" coords="321,101,538,108,534,111,322,107"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="401,28,400,19,406,10,418,5,436,3,456,5,469,13,464,14,454,10,436,8,419,10,409,14,405,21,406,30"/>
+<area shape="poly" id="edge4_Node000003_Node000188" title=" " alt="" coords="504,71,539,84,534,85,504,76"/>
+<area shape="poly" id="edge5_Node000188_Node000188" title=" " alt="" coords="583,88,582,79,588,70,600,65,619,63,638,65,651,74,646,74,636,70,618,68,602,70,591,74,587,81,588,90"/>
+<area shape="poly" id="edge10_Node000187_Node000187" title=" " alt="" coords="219,222,217,214,223,205,236,199,254,197,273,200,287,208,281,208,272,205,254,203,237,205,227,209,223,215,224,225"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1lua_1_1__detail.html#aead0edce7f15ba16e11f978490b4ff63" title=" " alt="" coords="369,271,503,315"/>
+<area shape="poly" id="edge8_Node000187_Node000007" title=" " alt="" coords="322,261,357,272,351,272,321,266"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="401,269,400,261,406,252,418,246,436,244,456,246,469,255,464,255,454,252,436,249,419,251,409,256,405,262,406,272"/>
+<area shape="poly" id="edge12_Node000193_Node000007" title=" " alt="" coords="321,320,351,314,357,313,322,325"/>
+<area shape="poly" id="edge13_Node000193_Node000193" title=" " alt="" coords="219,315,217,307,223,298,236,293,254,291,273,293,287,302,281,301,272,298,254,296,237,298,227,302,223,309,223,318"/>
+</map>

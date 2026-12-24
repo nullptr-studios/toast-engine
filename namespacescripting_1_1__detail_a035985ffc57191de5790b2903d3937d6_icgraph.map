@@ -1,0 +1,10 @@
+<map id="scripting::_detail::setEventArrayElement" name="scripting::_detail::setEventArrayElement">
+<area shape="rect" id="Node000001" title="Pops the top value into array[i]." alt="" coords="364,29,539,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="483,13,472,10,452,8,433,10,421,15,417,21,417,30,413,27,412,19,418,10,432,5,452,3,473,5,488,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a82df0e952f8c7c9c95252ad397140e7d" title="Pushes any supported event field value; the mirror of readEventIndex()." alt="" coords="183,29,316,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="345,52,316,54,316,49,351,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="276,13,267,10,249,8,233,10,223,14,219,21,219,30,215,27,213,19,219,10,231,5,249,3,269,5,282,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#ab7ef96f198aeb1822d1c182446be588d" title="Pushes an event as a table with one key per field, what a Lua subscriber receives." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="164,52,135,54,135,49,170,51"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="97,14,88,10,70,8,54,10,43,14,39,21,40,29,35,28,34,19,40,10,52,5,70,3,89,5,102,13"/>
+</map>

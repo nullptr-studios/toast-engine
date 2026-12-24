@@ -1,0 +1,13 @@
+<map id="input::_detail::pressedOf" name="input::_detail::pressedOf">
+<area shape="rect" id="Node000001" title="Reads an action as a button." alt="" coords="350,56,530,84"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="473,40,462,37,440,35,419,37,408,41,405,47,410,57,405,54,400,47,404,37,418,31,440,29,464,32,478,41"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga91ac89030dcadfba24a2dc4b00ec0a9a" title="Tells whether an action has a value right now." alt="" coords="178,31,302,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="332,57,303,55,303,50,337,56"/>
+<area shape="rect" id="Node000005" href="$group__api__ext__input.html#gab112a6b651f4706761f9910e7728668e" title="Tells whether an action has a value right now." alt="" coords="5,81,130,109"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="335,80,130,94,130,88,335,74"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="267,15,259,12,240,9,222,11,213,16,210,21,215,31,210,29,205,22,209,12,221,6,240,4,260,7,273,16"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="11,29,124,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,45,125,46,124,41,165,43"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="178,63,118,83,116,78,173,64"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="95,15,86,10,67,8,50,10,40,15,38,20,42,28,37,29,33,20,36,11,48,5,68,3,88,5,100,13"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="toast::params::ParamBase::notify" name="toast::params::ParamBase::notify">
+<area shape="rect" id="Node000001" title="Runs every onChangeValue() callback with the current value, does nothing if there are none." alt="" coords="5,29,198,74"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#aba26654d06a7ec392a70bb79b4bcc6ad" title="Reads the field and converts it to a Value." alt="" coords="246,29,438,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,49,233,51,227,52,198,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="296,27,295,19,302,10,318,5,342,3,368,5,385,14,380,14,367,10,342,8,319,10,305,15,300,21,301,30"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#ad43e331362495ecfd69d8fc430bca96d" title="Returns a copy of the last value written to the field." alt="" coords="486,29,678,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,49,473,52,468,52,439,54"/>
+</map>

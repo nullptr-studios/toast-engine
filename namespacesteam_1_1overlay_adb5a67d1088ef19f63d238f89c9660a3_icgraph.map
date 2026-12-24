@@ -1,0 +1,6 @@
+<map id="steam::overlay::openUrl" name="steam::overlay::openUrl">
+<area shape="rect" id="Node000001" title="Opens a web page in the overlay&#39;s browser." alt="" coords="260,29,437,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="388,14,375,10,348,8,323,10,309,15,306,20,312,30,307,28,301,20,306,11,322,5,348,3,376,5,393,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,43,212,46,212,41,246,43"/>
+</map>

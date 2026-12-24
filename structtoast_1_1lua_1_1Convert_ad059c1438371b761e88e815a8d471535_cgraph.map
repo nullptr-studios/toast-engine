@@ -1,0 +1,29 @@
+<map id="toast::lua::Convert::push" name="toast::lua::Convert::push">
+<area shape="rect" id="Node000001" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="5,224,147,269"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one)." alt="" coords="195,111,329,155"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,221,212,162,209,166,116,226"/>
+<area shape="rect" id="Node000188" href="$namespacetoast_1_1lua_1_1__detail.html#a6df2555196cf6f42a61fcd978b922f43" title="Pushes a registered struct as a table." alt="" coords="195,224,329,269"/>
+<area shape="poly" id="edge10_Node000001_Node000188" title=" " alt="" coords="146,244,182,245,177,247,148,249"/>
+<area shape="rect" id="Node000075" href="$namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" title="Identity key for a C++ type (its typeid name)." alt="" coords="195,317,329,362"/>
+<area shape="poly" id="edge17_Node000001_Node000075" title=" " alt="" coords="123,267,204,309,200,311,122,272"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="226,109,225,101,231,92,244,86,262,84,281,86,295,95,289,95,280,92,262,89,245,91,235,96,230,102,232,111"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a0d749b0472341b54314c473ee024bd04" title="Creates the class metatable in this interpreter if it isn&#39;t there yet." alt="" coords="377,29,512,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="313,108,381,79,377,82,315,112"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#a77a481f8d28b6e822ba85dd8f862ebda" title=" " alt="" coords="560,60,696,105"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="329,121,547,92,543,95,330,126"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="561,220,695,265"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="329,141,418,158,513,185,574,213,569,213,511,190,417,164,330,146"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="409,28,408,19,414,10,426,5,445,3,464,5,478,13,472,14,463,10,445,8,428,10,418,14,413,21,414,30"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="512,60,548,68,542,69,513,66"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="593,58,591,50,597,41,610,35,628,33,648,36,661,44,656,44,646,41,628,39,611,41,601,45,597,51,597,61"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="593,218,591,210,597,201,610,195,628,193,648,196,661,205,656,204,646,201,628,199,611,201,601,205,597,211,597,221"/>
+<area shape="poly" id="edge13_Node000188_Node000188" title=" " alt="" coords="227,222,225,214,231,205,244,199,262,197,281,200,295,208,289,208,280,205,262,203,245,205,235,209,230,215,231,225"/>
+<area shape="rect" id="Node000071" href="$namespacetoast_1_1lua_1_1__detail.html#a2d236352fc1d2af9dbbc5df258380995" title=" " alt="" coords="378,224,512,269"/>
+<area shape="poly" id="edge11_Node000188_Node000071" title=" " alt="" coords="329,244,365,246,359,247,330,249"/>
+<area shape="rect" id="Node000010" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="378,317,512,362"/>
+<area shape="poly" id="edge14_Node000188_Node000010" title=" " alt="" coords="308,267,388,310,383,310,307,272"/>
+<area shape="poly" id="edge12_Node000071_Node000071" title=" " alt="" coords="410,222,408,214,414,205,426,199,445,197,464,200,478,209,472,208,463,205,445,203,428,205,418,209,413,215,414,225"/>
+<area shape="poly" id="edge16_Node000010_Node000007" title=" " alt="" coords="487,314,569,273,574,272,489,319"/>
+<area shape="poly" id="edge15_Node000010_Node000010" title=" " alt="" coords="410,315,408,307,414,298,426,293,445,291,464,293,478,302,472,301,463,298,445,296,428,298,418,302,413,309,414,318"/>
+<area shape="poly" id="edge18_Node000075_Node000075" title=" " alt="" coords="227,315,225,307,231,298,244,293,262,291,281,293,295,302,289,301,280,298,262,296,245,298,235,302,230,309,231,318"/>
+</map>

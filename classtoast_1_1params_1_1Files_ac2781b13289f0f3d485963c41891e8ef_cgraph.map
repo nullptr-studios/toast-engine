@@ -1,0 +1,13 @@
+<map id="toast::params::Files::saveDirty" name="toast::params::Files::saveDirty">
+<area shape="rect" id="Node000001" title="Saves every dirty group and layer." alt="" coords="5,28,155,72"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="203,5,404,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,37,190,34,185,36,156,42"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Files.html#affdedd6c0496cc2cde087054410d8e17" title="Writes one layer of a group." alt="" coords="229,57,378,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,57,216,66,211,68,155,62"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/pair/make_pair.html#" title=" " alt="" coords="496,5,613,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="378,59,483,36,478,37,379,64"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1Files.html#a5963a2810240aab39622071c74a25c9d" title="Returns the source for a layer." alt="" coords="480,57,629,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="378,77,466,79,461,80,379,82"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1ConfigSource.html#a07943df3969e6532383dd2e1743a7b51" title="Replaces one group&#39;s document." alt="" coords="452,126,656,171"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="379,97,459,121,453,122,378,102"/>
+</map>

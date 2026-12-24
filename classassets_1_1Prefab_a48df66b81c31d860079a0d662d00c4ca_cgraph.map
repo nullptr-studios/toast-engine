@@ -1,0 +1,23 @@
+<map id="assets::Prefab::serialize" name="assets::Prefab::serialize">
+<area shape="rect" id="Node000001" title="Returns toFile() for SaveMode::editor or toBinary() for SaveMode::game, after validate()." alt="" coords="5,133,182,161"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#ac49cf23d2ae6bd0c1032cd7f7122230a" title="Writes the binary format the packaged game loads." alt="" coords="230,57,406,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,130,262,88,259,92,138,135"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a53150af8f3a7a8ccbc1f9d18856714ad" title="Writes the text format, starting with ~format @int = 7; long arrays and signal lists wrap at 90 colum..." alt="" coords="239,133,396,161"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="181,145,226,146,221,148,182,150"/>
+<area shape="rect" id="Node000014" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="231,209,405,237"/>
+<area shape="poly" id="edge11_Node000001_Node000014" title=" " alt="" coords="138,159,263,202,258,205,137,164"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="494,5,602,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,54,482,34,477,35,383,59"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="473,57,623,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="406,69,460,71,455,72,407,74"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="924,159,1017,186"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="397,140,454,138,666,129,758,131,876,145,912,154,907,154,875,150,758,137,666,134,454,143,397,145"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#a0f8a7396bc37b236a42e3da16d9738d2" title="Writes one field line; arrays longer than 90 columns are split one element per continuation line." alt="" coords="690,159,876,186"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="397,149,677,166,672,168,397,154"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1Prefab.html#ae488ee82843eb02ba77f0cf75118b264" title="Writes a chunk in text form." alt="" coords="454,209,642,237"/>
+<area shape="poly" id="edge8_Node000005_Node000010" title=" " alt="" coords="368,159,407,171,455,189,493,204,488,204,453,194,405,176,367,164"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="876,170,911,172,905,173,876,175"/>
+<area shape="poly" id="edge9_Node000010_Node000006" title=" " alt="" coords="643,218,754,210,875,195,906,191,911,190,876,200,755,216,643,223"/>
+<area shape="poly" id="edge10_Node000010_Node000007" title=" " alt="" coords="615,206,698,190,704,190,616,211"/>
+<area shape="poly" id="edge12_Node000014_Node000014" title=" " alt="" coords="279,208,273,200,278,191,293,185,318,183,344,185,360,194,355,194,343,190,318,188,294,190,282,195,278,200,284,210"/>
+</map>

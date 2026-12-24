@@ -1,0 +1,7 @@
+<map id="audio::MusicPlayer::destroy" name="audio::MusicPlayer::destroy">
+<area shape="rect" id="Node000001" title="Lifecycle: cuts every track." alt="" coords="5,5,150,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1MusicPlayer.html#a07d403d6d182d2264834b2dbfd11f1d5" title="Stops every track." alt="" coords="198,5,342,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,25,185,27,180,28,150,30"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1MusicPlayer.html#a88d27b1c613dc4c4a5e7de01c2739b25" title="Unhooks a track&#39;s callbacks and stops it." alt="" coords="390,5,534,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="342,25,377,28,372,28,342,30"/>
+</map>

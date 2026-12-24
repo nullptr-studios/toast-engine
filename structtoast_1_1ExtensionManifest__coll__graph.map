@@ -1,0 +1,21 @@
+<map id="toast::ExtensionManifest" name="toast::ExtensionManifest">
+<area shape="rect" id="Node000001" title="The parsed .toast manifest of an extension (or of a project, whose lib/ folder is its game extension)..." alt="" coords="695,289,878,316"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="376,145,462,172"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="478,156,572,167,623,179,672,198,705,217,734,242,777,289,771,288,730,246,702,222,670,202,622,184,571,172,479,162"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,136,144,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,156,377,157,374,161,160,161"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="336,196,503,241"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="518,225,594,236,672,253,717,269,759,288,753,288,715,274,670,259,593,242,519,230"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="14,205,135,232"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="150,216,337,217,334,221,152,221"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="327,265,512,292"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="527,283,697,296,692,297,527,288"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="10,265,139,292"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="154,276,328,277,324,281,155,281"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="376,317,462,344"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="478,329,569,329,671,322,724,317,719,318,671,328,569,334,478,335"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="395,395,444,423"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="459,409,557,406,614,398,670,382,700,368,727,350,769,318,773,316,730,354,702,373,672,387,616,403,558,411,459,414"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="342,451,496,479"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="512,470,591,464,632,454,670,439,707,412,737,377,761,343,776,318,781,315,765,346,742,381,710,415,672,443,634,459,592,469,512,475"/>
+</map>

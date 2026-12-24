@@ -1,0 +1,5 @@
+<map id="input::HapticsSystem::request" name="input::HapticsSystem::request">
+<area shape="rect" id="Node000001" title="Describes an effect to its mode." alt="" coords="5,5,166,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#adeb1a871b5c23f544ab6e6517f7e7a94" title="Returns the factor every effect is scaled by." alt="" coords="214,5,374,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,25,201,27,195,28,166,30"/>
+</map>

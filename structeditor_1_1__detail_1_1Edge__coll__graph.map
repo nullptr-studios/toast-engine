@@ -1,0 +1,5 @@
+<map id="editor::_detail::Edge" name="editor::_detail::Edge">
+<area shape="rect" id="Node000001" title="An undirected triangle edge." alt="" coords="5,128,157,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="55,5,107,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,47,84,128,78,127,79,50"/>
+</map>

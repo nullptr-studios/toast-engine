@@ -1,0 +1,13 @@
+<map id="toast::_detail::TickProfile::enabled" name="toast::_detail::TickProfile::enabled">
+<area shape="rect" id="Node000001" title=" " alt="" coords="450,75,632,119"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1__detail_1_1TickProfile.html#a95fb2758cac360e7bf04d6770fa32c89" title="Starts timing the first phase of a tick." alt="" coords="206,5,388,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="443,70,378,53,378,48,448,70"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1__detail_1_1TickProfile.html#ad1d9c4ccfd85bf234b8fb56dd8ac1d5d" title="Ends a tick; logs and resets the averages once two seconds have passed." alt="" coords="206,75,388,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="432,97,389,100,388,94,437,97"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1__detail_1_1TickProfile.html#aac94e7308c52c3a4fa3cb3344e8477bd" title="Charges the time since the last mark to phase and restarts the mark." alt="" coords="192,143,402,171"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="438,123,403,134,358,145,357,140,401,129,432,124"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="5,83,144,111"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="207,57,122,85,120,80,211,53"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="188,98,145,100,144,94,193,96"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="216,139,191,134,122,114,122,109,192,129,222,139"/>
+</map>

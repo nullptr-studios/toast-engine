@@ -1,0 +1,9 @@
+<map id="events_listener_create" name="events_listener_create">
+<area shape="rect" id="Node000001" title="Creates a listener that subscriptions hang off." alt="" coords="5,44,175,72"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="54,44,48,35,53,25,67,19,90,17,115,20,129,28,124,29,113,25,90,23,68,25,57,29,54,35,59,43"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="230,5,366,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="167,41,218,34,213,35,169,46"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="223,81,374,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="171,70,210,79,204,79,171,75"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="262,80,257,72,261,63,275,57,298,55,323,57,338,66,332,66,321,62,298,60,277,62,265,67,262,72,267,82"/>
+</map>

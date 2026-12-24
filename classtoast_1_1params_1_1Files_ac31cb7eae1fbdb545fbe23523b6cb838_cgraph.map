@@ -1,0 +1,7 @@
+<map id="toast::params::Files::load" name="toast::params::Files::load">
+<area shape="rect" id="Node000001" title="Reads a group&#39;s project and saved files into the params&#39; layers." alt="" coords="5,40,155,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ConfigSource.html#a1ee83d71bf6afb5b5d386522540646ac" title="Reads one group&#39;s document." alt="" coords="203,5,407,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,48,190,45,185,47,156,53"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Files.html#a5963a2810240aab39622071c74a25c9d" title="Returns the source for a layer." alt="" coords="230,75,380,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,71,218,83,212,84,155,77"/>
+</map>

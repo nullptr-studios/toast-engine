@@ -1,0 +1,11 @@
+<map id="toast::debug::_detail::State" name="toast::debug::_detail::State">
+<area shape="rect" id="Node000001" title="Drawer list state." alt="" coords="132,246,287,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,137,97,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,171,182,244,178,247,80,176"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="120,128,299,173"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,187,212,247,207,244,208,191"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="146,5,274,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="211,46,212,129,207,127,208,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="322,137,372,164"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="327,175,277,224,245,248,242,243,273,220,322,177"/>
+</map>

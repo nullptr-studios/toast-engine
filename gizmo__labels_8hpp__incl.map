@@ -1,0 +1,9 @@
+<map id="src/editor/gizmo_labels.hpp" name="src/editor/gizmo_labels.hpp">
+<area shape="rect" id="Node000001" title="The text of the numeric label shown next to the gizmo while dragging." alt="" coords="24,5,225,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cmath.html" title=" " alt="" coords="5,81,68,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,33,65,73,62,69,106,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="92,81,157,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,32,127,66,122,64,123,36"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="181,81,239,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="141,31,186,70,180,71,139,36"/>
+</map>

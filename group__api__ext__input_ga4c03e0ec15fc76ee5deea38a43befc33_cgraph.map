@@ -1,0 +1,8 @@
+<map id="input::mouseDelta" name="input::mouseDelta">
+<area shape="rect" id="Node000001" title="Returns how far the mouse moved in the last frame, scaled by the sensitivity setting." alt="" coords="5,29,147,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="40,29,35,20,39,11,53,5,76,3,100,5,115,14,109,14,99,10,76,8,55,10,43,15,40,20,46,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="195,29,368,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,41,182,43,176,43,147,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="416,21,560,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,41,403,43,398,43,369,46"/>
+</map>

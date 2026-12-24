@@ -1,7 +1,22 @@
 <map id="scripting::LuaCallback::Shared" name="scripting::LuaCallback::Shared">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,224,170,268"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html" title=" " alt="" coords="16,106,159,151"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,165,90,224,85,223,85,168"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Box.html" title="Intrusive reference&#45;counted handle to a Node." alt="" coords="25,5,150,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,46,90,106,85,105,87,51"/>
+<area shape="rect" id="Node000001" title="State shared by every copy of one LuaCallback." alt="" coords="1005,126,1170,171"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="744,5,832,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="847,27,914,44,983,70,1026,96,1063,126,1058,125,1023,100,980,75,912,49,847,32"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="691,57,885,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="901,97,982,115,1013,126,1008,126,981,120,901,103"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="293,65,449,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="464,77,693,78,688,80,465,82"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="694,126,883,171"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="898,146,1008,148,1002,149,898,151"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="293,135,449,162"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="464,146,696,148,691,149,464,151"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Box.html" title=" " alt="" coords="716,196,860,240"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="875,199,981,176,1007,172,1012,171,982,181,876,205"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="5,232,192,260"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="207,232,216,231,493,219,719,218,713,218,493,225,216,236,208,237"/>
+<area shape="rect" id="Node000060" href="$classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone." alt="" coords="308,263,434,290"/>
+<area shape="poly" id="edge9_Node000060_Node000008" title=" " alt="" coords="207,255,310,269,305,270,207,261"/>
+<area shape="poly" id="edge8_Node000007_Node000060" title=" " alt="" coords="449,275,553,271,666,256,722,241,727,240,668,261,553,276,449,280"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="745,264,831,292"/>
+<area shape="poly" id="edge10_Node000001_Node000023" title=" " alt="" coords="846,265,912,248,980,222,1022,197,1057,172,1062,171,1025,201,983,227,913,253,847,270"/>
 </map>

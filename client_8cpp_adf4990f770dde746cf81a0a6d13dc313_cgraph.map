@@ -1,0 +1,14 @@
+<map id="discord::_detail::received" name="discord::_detail::received">
+<area shape="rect" id="Node000001" title="Keeps an invite and tells the game." alt="" coords="5,81,190,109"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="238,81,335,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,93,225,94,219,96,191,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="253,80,248,72,252,63,265,57,286,55,309,57,322,66,317,66,307,62,286,60,267,62,256,67,254,72,258,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="398,29,568,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,80,415,61,410,62,336,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="433,81,532,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="335,93,420,95,415,96,336,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="383,157,582,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="325,107,433,151,428,151,324,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="449,28,443,20,448,11,461,5,483,3,506,5,520,14,515,14,504,10,483,8,462,10,451,15,449,20,454,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="449,156,443,148,448,139,461,133,483,131,506,133,520,143,515,142,504,138,483,136,462,138,451,143,449,148,453,158"/>
+</map>

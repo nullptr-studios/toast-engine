@@ -1,0 +1,20 @@
+<map id="engine/src/toast/assets/data.cpp" name="engine/src/toast/assets/data.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="160,5,332,50"/>
+<area shape="rect" id="Node000002" href="$data_8hpp.html" title="Data: a TOML file shaped by a JSON schema, and the base class for schema&#45;driven asset types." alt="" coords="157,98,236,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,48,214,86,210,83,231,53"/>
+<area shape="rect" id="Node000030" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/sstream.html" title=" " alt="" coords="259,98,334,126"/>
+<area shape="poly" id="edge11_Node000001_Node000030" title=" " alt="" coords="260,48,283,85,278,85,259,53"/>
+<area shape="rect" id="Node000003" href="$core__types_8hpp.html" title="The base types every asset is built on: Asset, ISaveable, and the reference&#45;counting handles." alt="" coords="28,249,232,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="190,124,164,175,141,236,136,233,159,173,187,128"/>
+<area shape="rect" id="Node000007" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="138,325,260,353"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="158,128,105,154,48,189,26,209,12,230,9,252,19,276,40,297,65,312,94,323,125,332,120,333,92,328,63,317,36,301,14,278,4,253,7,228,22,205,44,184,102,149,162,124"/>
+<area shape="rect" id="Node000014" href="$data__value_8hpp.html" title="DataValue: the dynamically typed tree behind Data assets, with TOML and JSON conversion." alt="" coords="306,249,511,277"/>
+<area shape="poly" id="edge4_Node000002_Node000014" title=" " alt="" coords="236,120,313,143,348,157,372,172,393,202,405,236,400,234,388,204,368,176,346,162,311,148,236,126"/>
+<area shape="rect" id="Node000029" href="$schema_8hpp.html" title="Schema: a JSON Schema subset with x&#45;toast&#45;* extensions that shapes Data assets." alt="" coords="174,174,358,201"/>
+<area shape="poly" id="edge6_Node000002_Node000029" title=" " alt="" coords="209,124,246,162,240,162,209,129"/>
+<area shape="poly" id="edge3_Node000003_Node000007" title=" " alt="" coords="143,275,179,313,174,314,141,280"/>
+<area shape="poly" id="edge5_Node000014_Node000007" title=" " alt="" coords="374,277,252,322,250,317,368,278"/>
+<area shape="poly" id="edge7_Node000029_Node000003" title=" " alt="" coords="239,203,169,244,166,239,244,200"/>
+<area shape="poly" id="edge9_Node000029_Node000007" title=" " alt="" coords="266,200,260,237,246,278,222,315,219,311,241,276,254,236,262,204"/>
+<area shape="poly" id="edge8_Node000029_Node000014" title=" " alt="" coords="292,199,372,242,367,242,291,205"/>
+</map>

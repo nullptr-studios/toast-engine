@@ -1,0 +1,59 @@
+<map id="toast::Workspace::gizmoUpdateDrag" name="toast::Workspace::gizmoUpdateDrag">
+<area shape="rect" id="Node000001" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="5,573,265,601"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a6d5eecea29855ad645ce014169ad6407" title="Runs an edit on the focused node, then repeats what it did on the rest of the selection." alt="" coords="318,264,536,308"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,571,394,317,393,322,152,575"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="313,600,541,644"/>
+<area shape="poly" id="edge3_Node000001_Node000006" title=" " alt="" coords="256,599,299,605,295,608,258,604"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="598,5,816,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="434,262,454,215,487,155,531,94,558,66,587,42,598,38,594,42,591,47,561,70,535,97,491,158,459,217,439,264"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1gizmo__layout.html#acb06a39e2c7f8e9a87ad94cedd932c39" title="Adds one frame of a rotate drag to the angle swept so far, unwrapping across +&#45;180 degrees." alt="" coords="632,337,782,382"/>
+<area shape="poly" id="edge4_Node000006_Node000007" title=" " alt="" coords="437,597,459,555,492,502,536,447,587,398,619,382,615,386,591,403,539,450,497,505,464,558,441,600"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/remainder.html#" title=" " alt="" coords="936,376,1052,404"/>
+<area shape="poly" id="edge25_Node000006_Node000008" title=" " alt="" coords="439,598,462,562,496,519,538,477,588,442,614,432,650,422,738,408,923,392,918,395,738,413,651,428,616,437,590,447,542,481,500,523,467,565,443,601"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/atan2.html#" title=" " alt="" coords="664,456,750,484"/>
+<area shape="poly" id="edge7_Node000006_Node000009" title=" " alt="" coords="451,597,510,548,548,522,588,499,651,479,647,482,590,504,551,526,514,552,454,601"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="949,523,1039,550"/>
+<area shape="poly" id="edge8_Node000006_Node000010" title=" " alt="" coords="495,597,588,573,683,558,777,547,936,538,931,540,777,552,683,563,590,578,498,601"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#a3ccace297cb3233acdb89c5fd2e0b082" title="Hands a size drag step to the node type&#39;s INodeHandles::drag." alt="" coords="598,812,816,856"/>
+<area shape="poly" id="edge9_Node000006_Node000011" title=" " alt="" coords="444,642,505,715,545,755,590,790,614,805,608,805,588,795,542,759,501,718,443,647"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a06e866e3545facec978f2e9a33f48a18" title="Returns whether a snap setting is in effect right now." alt="" coords="873,711,1115,738"/>
+<area shape="poly" id="edge20_Node000006_Node000012" title=" " alt="" coords="496,642,590,667,728,692,861,711,856,712,727,697,588,672,497,647"/>
+<area shape="rect" id="Node000014" href="$namespacetoast_1_1gizmo__layout.html#a0e372a42726e6834f450c24985adc90f" title="Tells size handles from transform handles." alt="" coords="919,786,1069,831"/>
+<area shape="poly" id="edge21_Node000006_Node000014" title=" " alt="" coords="462,642,521,677,590,710,671,738,755,761,906,794,901,795,753,766,670,743,588,715,519,682,462,647"/>
+<area shape="rect" id="Node000015" href="$namespacetoast_1_1gizmo.html#ad13e38b05bf135cd39d60157bf68b0e6" title="Finds the handles for node." alt="" coords="886,880,1102,908"/>
+<area shape="poly" id="edge24_Node000006_Node000015" title=" " alt="" coords="436,642,456,693,488,755,508,787,532,817,559,844,590,866,627,884,666,897,749,912,829,913,904,910,898,911,829,919,748,917,665,903,625,889,588,871,556,848,528,821,504,790,483,758,452,695,435,647"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a72350f8c0c2cc485d204eb0cec1c086e" title="Ends a drag and closes its history step with the final value." alt="" coords="589,931,825,958"/>
+<area shape="poly" id="edge15_Node000006_Node000016" title=" " alt="" coords="435,642,454,699,485,771,506,809,530,846,559,881,591,910,610,924,605,924,587,915,555,884,526,849,501,812,481,773,449,701,433,647"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1Workspace.html#a88b398b8eda1b1b3c037738631423c37" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="599,608,815,636"/>
+<area shape="poly" id="edge16_Node000006_Node000019" title=" " alt="" coords="541,619,586,621,581,623,542,624"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="895,582,1093,627"/>
+<area shape="poly" id="edge34_Node000006_Node000021" title=" " alt="" coords="540,599,589,594,740,589,881,595,876,597,740,595,589,599,542,604"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#a494f5affeb72e1dd235fce5b3ce5a0ef" title="Asks the renderer&#39;s viewport for its size." alt="" coords="881,659,1107,686"/>
+<area shape="poly" id="edge35_Node000006_Node000023" title=" " alt="" coords="541,638,589,645,732,657,869,667,863,668,732,662,589,650,542,644"/>
+<area shape="rect" id="Node000024" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="955,1044,1033,1072"/>
+<area shape="poly" id="edge22_Node000006_Node000024" title=" " alt="" coords="429,642,436,727,444,783,458,844,478,905,506,965,543,1018,565,1041,590,1061,632,1084,677,1097,725,1104,773,1104,865,1093,937,1077,943,1076,866,1098,773,1110,724,1109,676,1103,630,1088,588,1065,562,1045,539,1021,501,967,473,907,453,845,439,784,431,728,427,647"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1Workspace.html#ab84fd56d42f6ac56ecad8ca888a68bf4" title="Returns the tab name." alt="" coords="618,1125,796,1153"/>
+<area shape="poly" id="edge23_Node000006_Node000025" title=" " alt="" coords="430,642,438,731,446,790,460,855,480,922,508,989,545,1051,591,1105,607,1119,602,1118,587,1109,540,1054,503,991,475,924,455,856,441,791,433,731,427,647"/>
+<area shape="rect" id="Node000026" href="$namespacetoast_1_1gizmo__layout.html#a16ce3ebb1a70585634b64ed938e9594c" title="Returns two unit vectors that span the plane a rotate ring lies in." alt="" coords="632,81,782,126"/>
+<area shape="poly" id="edge26_Node000006_Node000026" title=" " alt="" coords="435,598,482,480,538,320,548,266,550,221,558,180,569,158,587,136,619,116,616,120,591,140,573,161,563,181,555,222,554,267,544,321,487,482,440,600"/>
+<area shape="rect" id="Node000027" href="$namespacetoast_1_1gizmo__drag.html#ad89f18f690b6aa86f4f43fbacffd798d" title="Returns the unsnapped factor a scale drag along an axis has reached." alt="" coords="634,1006,780,1051"/>
+<area shape="poly" id="edge28_Node000006_Node000027" title=" " alt="" coords="434,642,453,706,483,792,504,838,529,885,558,928,591,968,630,999,625,998,587,972,553,932,524,887,499,841,478,794,448,708,432,647"/>
+<area shape="rect" id="Node000029" href="$namespacetoast_1_1gizmo__drag.html#a703c32a66ac3da0dcdd5b310da0b3dc1" title="Rounds a value to the nearest snap step." alt="" coords="634,174,780,219"/>
+<area shape="poly" id="edge31_Node000006_Node000029" title=" " alt="" coords="434,598,510,395,554,288,573,250,587,229,621,210,618,214,591,233,577,253,559,290,515,396,439,600"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1gizmo__drag_1_1PrecisionCursor.html#a55cfd6bfb66511098379ed039b3f876b" title="Moves the real cursor and returns the one the drag follows." alt="" coords="620,244,795,288"/>
+<area shape="poly" id="edge33_Node000006_Node000031" title=" " alt="" coords="431,598,447,538,477,457,498,414,523,372,553,333,587,298,608,287,604,291,591,303,557,336,527,375,502,417,482,460,452,540,435,600"/>
+<area shape="poly" id="edge5_Node000007_Node000007" title=" " alt="" coords="654,336,653,327,662,318,680,312,707,310,737,313,756,321,751,322,736,318,707,315,681,317,664,322,658,328,659,337"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="782,365,923,381,918,383,783,370"/>
+<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="745,809,804,777,872,747,899,742,894,744,874,752,806,782,747,814"/>
+<area shape="poly" id="edge11_Node000011_Node000014" title=" " alt="" coords="816,822,906,816,901,817,817,827"/>
+<area shape="poly" id="edge13_Node000011_Node000015" title=" " alt="" coords="817,854,912,876,907,877,817,859"/>
+<area shape="poly" id="edge12_Node000014_Node000014" title=" " alt="" coords="940,784,938,776,947,767,966,761,994,760,1024,762,1044,771,1039,771,1023,767,994,765,967,767,950,772,943,778,945,787"/>
+<area shape="poly" id="edge14_Node000015_Node000015" title=" " alt="" coords="945,879,938,871,944,861,963,855,994,853,1028,856,1048,865,1042,865,1027,861,994,859,964,861,947,866,943,871,950,880"/>
+<area shape="poly" id="edge17_Node000019_Node000010" title=" " alt="" coords="752,605,873,567,937,551,932,553,874,572,754,610"/>
+<area shape="poly" id="edge18_Node000019_Node000021" title=" " alt="" coords="815,613,882,611,877,612,817,618"/>
+<area shape="poly" id="edge19_Node000019_Node000023" title=" " alt="" coords="789,634,899,655,894,656,790,639"/>
+<area shape="poly" id="edge27_Node000026_Node000026" title=" " alt="" coords="654,80,653,71,662,62,680,56,707,54,737,57,756,65,751,66,736,62,707,59,681,61,664,66,658,72,659,81"/>
+<area shape="poly" id="edge29_Node000027_Node000024" title=" " alt="" coords="781,1033,942,1052,937,1052,781,1039"/>
+<area shape="poly" id="edge30_Node000027_Node000027" title=" " alt="" coords="655,1004,653,996,662,987,680,981,707,980,737,982,757,991,751,991,736,987,707,985,681,987,664,992,658,998,659,1007"/>
+<area shape="poly" id="edge32_Node000029_Node000029" title=" " alt="" coords="654,173,653,164,662,155,680,149,707,148,737,150,756,158,751,160,736,155,707,153,681,155,664,160,658,166,659,174"/>
+</map>

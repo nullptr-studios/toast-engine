@@ -1,0 +1,5 @@
+<map id="toast::Node::refreshInfo" name="toast::Node::refreshInfo">
+<area shape="rect" id="Node000001" title="Looks the type up again by name and swaps m_info if a module reload replaced it." alt="" coords="227,5,402,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#ad16a66b6bb01415bcf352684f236a92d" title="Refreshes the NodeInfo of every node in the root and cached trees after a module reload." alt="" coords="5,5,179,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,19,179,22,179,17,214,19"/>
+</map>

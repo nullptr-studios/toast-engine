@@ -1,0 +1,7 @@
+<map id="toast::World::uidPath" name="toast::World::uidPath">
+<area shape="rect" id="Node000001" title="Builds the UID path of a node: the UIDs of every instance root from the scene root down to it." alt="" coords="5,32,161,60"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/reverse.html#" title=" " alt="" coords="209,5,359,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,33,196,31,190,32,161,38"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="217,57,350,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,53,205,61,199,61,161,58"/>
+</map>

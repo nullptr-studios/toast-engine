@@ -1,0 +1,13 @@
+<map id="scripting::ScriptInstance::extractSchema" name="scripting::ScriptInstance::extractSchema">
+<area shape="rect" id="Node000001" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="456,109,633,154"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="231,109,408,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,132,409,134,408,129,443,131"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a82d2cd379d50d6f37ff7c585dfbbab96" title="Not copyable." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="260,103,182,65,156,53,155,48,184,60,265,101"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptInstance.html#a8d9fdb8162d3d079715216e05898c3c1" title="Not movable." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="213,117,184,113,183,108,218,115"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptInstance.html#af43ce79a01e0e7647ce99709cdf405b6" title="Not copyable." alt="" coords="5,144,183,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="213,149,184,155,182,150,218,147"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptInstance.html#acf5d91f9c8bde723bc13bb92e9095f5b" title="Not movable." alt="" coords="5,213,183,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="265,161,184,203,156,215,154,210,182,199,260,162"/>
+</map>

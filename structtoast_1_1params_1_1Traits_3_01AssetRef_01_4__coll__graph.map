@@ -1,9 +1,14 @@
 <map id="toast::params::Traits&lt; AssetRef &gt;" name="toast::params::Traits&lt; AssetRef &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="754,60,908,105"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="424,5,604,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="620,48,730,64,756,71,751,70,730,69,619,53"/>
-<area shape="rect" id="Node000003" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="5,14,193,58"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="208,34,425,34,421,38,208,39"/>
-<area shape="rect" id="Node000004" href="$structtoast_1_1params_1_1Traits.html" title=" " alt="" coords="418,92,610,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="625,96,730,89,751,90,756,90,730,94,626,102"/>
+<area shape="rect" id="Node000001" title="Traits for AssetRef fields." alt="" coords="998,106,1153,151"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title=" " alt="" coords="668,51,848,113"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="864,94,975,110,1001,116,995,116,974,115,864,99"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,32,165,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,28,189,27,226,27,433,29,523,34,638,48,670,57,665,57,638,54,523,39,433,34,226,32,189,32,181,33"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1params_1_1detail_1_1DirectTraits.html" title="Shared Traits body for types that Scalar holds as they are." alt="" coords="250,59,437,104"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="180,56,252,68,247,70,180,61"/>
+<area shape="rect" id="Node000004" href="$classstatic_01constexpr_01bool.html" title=" " alt="" coords="265,128,422,156"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="437,133,534,124,638,109,665,106,670,106,638,115,535,129,438,139"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="452,79,670,81,665,82,453,84"/>
+<area shape="rect" id="Node000007" href="$structtoast_1_1params_1_1Traits.html" title="Maps a C++ field type onto a Type and converts it to and from Scalar." alt="" coords="662,137,854,165"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="870,142,974,135,995,136,1001,135,975,140,870,147"/>
 </map>

@@ -1,0 +1,6 @@
+<map id="toast::params::ParamBase::maxValue" name="toast::params::ParamBase::maxValue">
+<area shape="rect" id="Node000001" title="Returns Meta::max as a Scalar." alt="" coords="232,29,424,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="364,14,352,10,328,8,306,10,293,15,287,21,288,30,284,27,282,19,290,10,305,5,328,3,353,5,370,14"/>
+<area shape="rect" id="Node000002" href="$params__ffi_8cpp.html#a1bdaed08bb265313ba326f5143f815ac" title="Fills out with the descriptor of the param at index, declared in toast/ffi/settings...." alt="" coords="5,38,184,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="213,52,184,54,184,49,219,51"/>
+</map>

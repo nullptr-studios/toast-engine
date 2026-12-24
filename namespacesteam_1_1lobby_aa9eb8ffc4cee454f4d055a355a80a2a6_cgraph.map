@@ -1,0 +1,7 @@
+<map id="steam::lobby::setMemberData" name="steam::lobby::setMemberData">
+<area shape="rect" id="Node000001" title="Sets data of the user that every member sees." alt="" coords="5,29,224,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="74,28,67,20,73,11,89,5,115,3,142,5,159,14,154,14,141,10,114,8,90,10,76,15,73,20,79,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="272,29,431,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,41,259,43,253,43,224,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="311,28,304,20,310,11,325,5,351,3,379,5,396,14,390,14,378,10,351,8,327,10,313,15,310,20,316,30"/>
+</map>

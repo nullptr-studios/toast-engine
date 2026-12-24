@@ -1,0 +1,7 @@
+<map id="toast::TickScheduler::tarjanAlgorithm" name="toast::TickScheduler::tarjanAlgorithm">
+<area shape="rect" id="Node000001" title="Finds strongly connected components in each subgraph." alt="" coords="5,28,159,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="267,5,341,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,37,254,25,249,27,159,42"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1NodeCluster.html#aac15b5114a7339250de28edb2aac2a1b" title="Takes the nodes of one strongly connected component." alt="" coords="207,57,401,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,57,194,64,188,65,159,63"/>
+</map>

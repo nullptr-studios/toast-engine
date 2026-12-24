@@ -1,0 +1,5 @@
+<map id="toast::TickScheduler::planFor" name="toast::TickScheduler::planFor">
+<area shape="rect" id="Node000001" title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it." alt="" coords="5,5,159,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a23dfa535c711e15e9b9a323fa28e5428" title=" " alt="" coords="207,5,384,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,25,194,27,188,28,159,30"/>
+</map>

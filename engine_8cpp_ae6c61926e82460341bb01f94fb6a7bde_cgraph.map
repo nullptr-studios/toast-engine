@@ -1,0 +1,8 @@
+<map id="toast_reload_project_settings" name="toast_reload_project_settings">
+<area shape="rect" id="Node000001" title="Re&#45;reads the project file, see toast::Engine::reloadProjectSettings()." alt="" coords="5,29,160,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="45,28,44,19,50,10,63,5,83,3,103,5,117,13,112,14,102,10,82,8,65,10,54,15,49,21,50,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="208,38,343,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,49,195,51,190,52,160,54"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="391,38,549,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="343,49,378,52,373,52,343,54"/>
+</map>

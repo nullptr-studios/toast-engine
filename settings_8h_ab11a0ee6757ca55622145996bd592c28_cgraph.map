@@ -1,0 +1,6 @@
+<map id="toast_settings_is_dirty" name="toast_settings_is_dirty">
+<area shape="rect" id="Node000001" title="Returns whether any group has unsaved changes." alt="" coords="5,29,174,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="49,29,43,20,48,11,64,5,90,3,117,5,133,14,128,14,115,10,89,8,65,10,52,15,49,20,55,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="222,29,423,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,41,209,43,203,43,174,46"/>
+</map>

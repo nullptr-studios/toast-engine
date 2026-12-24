@@ -1,0 +1,20 @@
+<map id="logging::Logger::initNetworkRetry" name="logging::Logger::initNetworkRetry">
+<area shape="rect" id="Node000001" title="Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected." alt="" coords="5,152,211,197"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#a60105c9e5ad8ded03eebfe53c0c0dac1" title="The drain job: sends batches until the queue is empty, then releases the slot." alt="" coords="273,74,435,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,149,300,106,296,109,175,154"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1ThreadPool.html#a4840f2494b2a12987c7817e1a945f4b4" title="Queues job on the normal queue and returns its future." alt="" coords="267,134,441,162"/>
+<area shape="poly" id="edge5_Node000001_Node000018" title=" " alt="" coords="210,161,254,158,249,160,212,166"/>
+<area shape="rect" id="Node000022" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/sleep_for.html#" title=" " alt="" coords="259,186,449,214"/>
+<area shape="poly" id="edge8_Node000001_Node000022" title=" " alt="" coords="211,182,246,188,241,189,211,188"/>
+<area shape="rect" id="Node000023" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="301,238,407,266"/>
+<area shape="poly" id="edge9_Node000001_Node000023" title=" " alt="" coords="175,195,259,222,289,233,283,233,258,228,174,200"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="312,73,305,65,311,55,327,49,354,47,382,50,400,58,394,59,381,55,354,52,328,54,314,59,311,65,317,74"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="512,5,685,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="412,71,500,52,495,53,414,76"/>
+<area shape="rect" id="Node000017" href="$classlogging_1_1Logger.html#a4172626f9ec5a0aede198a771b1e2454" title="Writes one length&#45;prefixed frame, caller holds send_mutex." alt="" coords="497,74,700,102"/>
+<area shape="poly" id="edge4_Node000002_Node000017" title=" " alt="" coords="435,85,484,87,479,88,436,90"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1ThreadPool.html#a5420527d175c9056050ab2a6123ab374" title="Puts job on a queue and wakes one worker, or runs it inline with no pool." alt="" coords="527,125,670,170"/>
+<area shape="poly" id="edge6_Node000018_Node000019" title=" " alt="" coords="441,145,514,147,509,148,442,150"/>
+<area shape="rect" id="Node000021" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="549,194,648,222"/>
+<area shape="poly" id="edge7_Node000018_Node000021" title=" " alt="" coords="413,159,536,192,531,192,413,165"/>
+</map>

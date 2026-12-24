@@ -1,0 +1,6 @@
+<map id="toast::Workspace::isEditing" name="toast::Workspace::isEditing">
+<area shape="rect" id="Node000001" title="Tells nodes they&#39;re being edited, not played." alt="" coords="5,29,203,57"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a182ea711f9ed7f461af3c2dd896c7b69" title="Returns whether this is a play&#45;in&#45;editor workspace." alt="" coords="251,29,451,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,41,238,43,233,43,203,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="309,28,302,20,307,11,324,5,351,3,380,5,397,14,392,14,378,10,351,8,325,10,311,15,307,20,314,30"/>
+</map>

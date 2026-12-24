@@ -1,0 +1,9 @@
+<map id="scripting::NodeProxy::create" name="scripting::NodeProxy::create">
+<area shape="rect" id="Node000001" title="node:create(&quot;toast::Node3D&quot;): adds a child" alt="" coords="400,40,556,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#a3332fc67118f71ae1bb2f01e139f65a3" title="node:create(Node3D)" alt="" coords="196,5,352,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="382,47,352,44,352,38,387,46"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="203,75,345,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="387,78,346,88,345,82,382,79"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,75,148,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="184,97,148,100,148,94,190,97"/>
+</map>

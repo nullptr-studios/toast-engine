@@ -1,0 +1,14 @@
+<map id="toast::lua::Namespace::raw" name="toast::lua::Namespace::raw">
+<area shape="rect" id="Node000001" title="Binds a function that reads its own arguments from the stack, for variadic or overloaded APIs." alt="" coords="5,124,205,152"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a7ba9a4c5b1b88d91ebf1cc1ab98ab146" title="Records a function entry." alt="" coords="253,81,420,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,121,240,117,235,119,202,126"/>
+<area shape="rect" id="Node000188" href="$classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd" title=" " alt="" coords="253,150,420,195"/>
+<area shape="poly" id="edge5_Node000001_Node000188" title=" " alt="" coords="201,150,240,158,235,158,201,155"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="484,5,620,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="384,78,467,42,483,39,488,37,469,47,386,83"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="484,81,619,126"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="420,101,472,103,466,103,421,106"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="511,79,509,71,516,62,530,56,552,54,575,57,590,66,585,65,574,62,552,59,532,61,519,66,514,72,515,82"/>
+<area shape="rect" id="Node000189" href="$classtoast_1_1lua_1_1Namespace.html#aea1b828d90587fcceb00bbf5c5c7e6a9" title=" " alt="" coords="468,150,635,195"/>
+<area shape="poly" id="edge6_Node000188_Node000189" title=" " alt="" coords="420,170,455,172,449,173,421,175"/>
+</map>

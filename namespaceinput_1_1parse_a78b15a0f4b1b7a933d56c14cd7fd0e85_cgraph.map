@@ -1,0 +1,13 @@
+<map id="input::parse::value" name="input::parse::value">
+<area shape="rect" id="Node000001" title="Reads a trigger&#39;s value as the action&#39;s type." alt="" coords="5,105,148,133"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="42,105,37,96,41,87,55,81,77,79,100,81,114,89,109,91,98,86,76,84,56,86,45,91,42,96,47,104"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1parse.html#af47a8062f5b9be86ef1012b4e47fdd32" title="Reads a boolean." alt="" coords="196,29,354,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,102,195,67,218,61,213,64,197,72,112,107"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1parse.html#a0fde046672feb7550d98d9c8123d4693" title="Reads a number, whole or not." alt="" coords="197,105,353,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="147,117,184,118,179,120,148,122"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1parse.html#af2448f7f62386506e4ffb5a486e4e98c" title="Reads a pair of numbers." alt="" coords="206,181,344,209"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="116,131,224,174,220,177,115,136"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="240,28,235,20,239,11,253,5,275,3,298,5,312,14,307,14,297,10,275,8,254,10,243,15,240,20,246,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="240,104,235,96,239,87,253,81,275,79,298,81,312,90,307,90,297,86,275,84,254,86,243,91,240,96,245,106"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="240,180,235,172,239,163,253,157,275,155,298,157,312,166,307,166,297,162,275,160,254,162,243,167,240,172,245,182"/>
+</map>

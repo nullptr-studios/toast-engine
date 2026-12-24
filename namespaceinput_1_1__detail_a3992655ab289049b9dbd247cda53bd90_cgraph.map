@@ -1,0 +1,13 @@
+<map id="input::_detail::number" name="input::_detail::number">
+<area shape="rect" id="Node000001" title="Reads a number, whole or not." alt="" coords="5,68,170,96"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="56,67,51,59,55,50,68,43,88,41,109,44,122,52,116,53,107,49,87,47,69,49,59,53,57,59,61,67"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="218,68,316,96"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="170,79,205,81,199,82,170,84"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="235,67,231,59,235,50,247,43,267,41,288,44,301,53,296,52,287,49,267,47,248,49,238,53,236,59,240,68"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="364,29,543,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="316,69,366,61,371,60,317,74"/>
+<area shape="rect" id="Node000038" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="371,105,536,133"/>
+<area shape="poly" id="edge6_Node000002_Node000038" title=" " alt="" coords="317,89,369,102,364,102,316,94"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="421,28,416,20,420,11,433,5,454,3,476,5,489,14,484,14,474,10,454,8,434,10,424,15,421,20,426,30"/>
+<area shape="poly" id="edge7_Node000038_Node000038" title=" " alt="" coords="421,104,416,96,420,87,433,81,454,79,476,81,489,91,484,90,474,86,454,84,434,86,424,91,421,96,426,106"/>
+</map>

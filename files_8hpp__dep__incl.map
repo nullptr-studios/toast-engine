@@ -1,5 +1,12 @@
-<map id="engine/src/toast/params/files.hpp" name="engine/src/toast/params/files.hpp">
-<area shape="rect" id="Node000001" title="Reads and writes a group&#39;s layers." alt="" coords="5,5,184,50"/>
-<area shape="rect" id="Node000002" href="$pack__source_8hpp.html" title="The committed config layer of a shipped game." alt="" coords="5,98,184,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,64,97,99,92,97,93,68"/>
+<map id="engine/src/toast/settings/files.hpp" name="engine/src/toast/settings/files.hpp">
+<area shape="rect" id="Node000001" title="Reading and writing group files." alt="" coords="84,5,266,50"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html" title=" " alt="" coords="5,199,206,227"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,60,91,78,75,99,69,125,74,152,85,177,98,199,93,199,81,180,69,154,63,125,70,97,87,74,112,56"/>
+<area shape="rect" id="Node000003" href="$files_8cpp.html" title=" " alt="" coords="84,98,266,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,63,177,99,172,97,174,68"/>
+<area shape="rect" id="Node000004" href="$pack__source_8hpp.html" title="Reading the project layer from a baked configs.pak in shipped builds." alt="" coords="290,98,471,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="238,54,334,97,328,98,238,59"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="302,150,146,201,145,196,299,146"/>
+<area shape="rect" id="Node000005" href="$pack__source_8cpp.html" title=" " alt="" coords="290,191,471,235"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="382,156,382,192,378,189,378,160"/>
 </map>

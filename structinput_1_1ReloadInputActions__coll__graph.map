@@ -1,0 +1,13 @@
+<map id="input::ReloadInputActions" name="input::ReloadInputActions">
+<area shape="rect" id="Node000001" title="Send it to build every action again, like input::reloadActions()." alt="" coords="11,301,199,328"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="7,207,203,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,265,107,301,103,299,103,269"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,46,89,133,97,182,102,207,97,206,92,183,84,134,83,51"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="98,106,240,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="106,42,160,105,155,106,106,47"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="235,5,295,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="276,45,286,77,291,114,288,151,282,168,272,185,246,201,204,214,202,209,244,196,268,181,277,166,283,149,286,114,281,78,275,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="240,46,184,107,180,104,244,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="119,145,109,159,102,182,103,207,98,206,97,182,104,156,122,140"/>
+</map>

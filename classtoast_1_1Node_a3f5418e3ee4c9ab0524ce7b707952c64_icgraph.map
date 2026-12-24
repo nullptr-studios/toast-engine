@@ -1,0 +1,19 @@
+<map id="toast::Node::addInspectorMessage" name="toast::Node::addInspectorMessage">
+<area shape="rect" id="Node000001" title="Shows a message in the inspector, replacing any message with the same id." alt="" coords="278,248,466,293"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AmbienceVolume.html#a3e4c6cb0d85746ed176e1442c809a83c" title="Flags a list without any event (id 17) and intervals in the wrong order (id 18)." alt="" coords="18,5,217,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="353,234,333,195,305,149,270,104,228,64,211,53,210,48,231,60,274,100,309,146,337,193,358,234"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioContext.html#ab55b75826d915e5182a8f1272e5d9c02" title="Flags a list without any bank (id 20)." alt="" coords="18,75,217,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="341,236,292,184,262,157,228,134,207,122,205,117,231,129,265,153,296,181,347,236"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioEmitter.html#ab892ce38b61b822e29110ced7d3a1833" title="Flags a missing event (id 10)." alt="" coords="18,144,217,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="312,241,229,203,198,192,197,187,231,199,317,239"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioEmitterBase.html#a1b61a78bdc1f44ea38adf7b047bf57d4" title="Flags a missing event (id 10), bad attenuation distances (id 11) and a negative shape (id 12)." alt="" coords="18,213,217,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="260,257,218,252,217,247,265,254"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1MusicPlayer.html#af2417da9e02a3d5efec29983b697f84e" title="Flags a list without any track (id 19)." alt="" coords="18,283,217,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="260,287,219,294,216,289,265,284"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1SnapshotVolume.html#aab90a4a1f6dbb5d2ce1bc15d8a2ef031" title="Flags a missing snapshot (id 15) and negative fade times (id 16)." alt="" coords="18,352,217,397"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="312,302,231,342,199,354,196,349,229,337,317,299"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1PlayerController.html#a589027a5fed8023f927f5d4173d894d4" title="Warns in the Inspector about a missing parent or layout." alt="" coords="18,421,217,466"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="346,303,296,360,265,388,231,411,207,423,205,419,228,407,262,383,292,356,342,306"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Volume.html#a297b5e207e5f77a72ea555cfb358a99e" title="Flags a negative blend distance (id 13) and zero scale on a non&#45;global volume (id 14)." alt="" coords="5,491,230,535"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="357,305,337,348,309,394,274,441,231,480,211,493,209,488,228,476,270,437,305,391,333,345,353,308"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="toast::params::Meta&lt; T &gt;" name="toast::params::Meta&lt; T &gt;">
+<area shape="rect" id="Node000001" title="Everything about a param except its id and default: label, limits, unit and display hints." alt="" coords="744,216,934,243"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="431,77,556,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="571,90,645,100,684,110,721,125,755,144,785,169,829,216,824,215,781,172,752,149,719,129,683,115,644,106,571,95"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,69,171,113"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="186,88,432,89,429,93,187,94"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="402,129,585,191"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="600,176,721,199,782,215,777,215,719,204,600,181"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="37,146,139,174"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="154,158,403,158,400,163,155,163"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="468,216,518,243"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="534,227,746,229,741,230,534,232"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="416,267,570,312"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="585,278,719,257,784,245,790,244,721,263,586,283"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="29,276,147,303"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="162,287,417,287,415,292,163,292"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="469,336,518,363"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="533,345,620,333,670,322,719,306,776,274,819,245,824,243,779,279,721,310,672,327,621,338,534,350"/>
+</map>

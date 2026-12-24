@@ -1,0 +1,28 @@
+<map id="scripting::currentScriptNode" name="scripting::currentScriptNode">
+<area shape="rect" id="Node000001" title="Returns the node whose script is running on this thread, or an empty box when no script is." alt="" coords="488,246,690,274"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="631,231,618,227,589,224,563,226,548,231,544,237,551,246,546,245,539,237,545,227,562,221,589,219,619,222,636,230"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a99bcaa2147072e93ebd457385b5c89e3" title="Suffix for &quot;busy&quot; warnings naming the calling script node." alt="" coords="271,109,400,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="544,239,381,157,382,152,549,238"/>
+<area shape="rect" id="Node000036" href="$namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" title="Converts a data asset value into a Lua value." alt="" coords="231,246,440,274"/>
+<area shape="poly" id="edge7_Node000001_Node000036" title=" " alt="" coords="470,260,441,262,440,257,475,259"/>
+<area shape="rect" id="Node000172" href="$namespacescripting_1_1__detail.html#a53001fda5479ce3f1423418095cc9223" title="Logs once per caller/target pair (at most 32 pairs) that a call was queued, suggesting interactsWith(..." alt="" coords="270,348,400,393"/>
+<area shape="poly" id="edge11_Node000001_Node000172" title=" " alt="" coords="544,279,390,350,388,345,539,281"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="373,95,360,90,335,88,313,90,299,95,293,101,295,109,289,108,288,99,296,90,312,85,335,83,361,85,378,94"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a2432b12ed7d0969c21cc7ede835aa61a" title=" " alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="269,104,182,65,155,53,153,48,184,60,274,101"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptRuntime.html#afee07c9c3710d3e3f10a56348deab676" title="Reads a var of one script by path; locks." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="253,122,184,112,182,107,257,119"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptRuntime.html#a59d87391898f3dac45bbe86455a085e5" title="Writes a var of one script by path; locks." alt="" coords="5,144,183,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="253,145,185,156,182,151,257,141"/>
+<area shape="poly" id="edge10_Node000036_Node000036" title=" " alt="" coords="375,231,362,227,335,224,310,226,296,231,293,237,299,246,294,245,287,237,293,227,309,221,335,219,364,222,380,230"/>
+<area shape="rect" id="Node000037" href="$namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" title="Top&#45;level field name of a loaded data asset." alt="" coords="29,237,159,282"/>
+<area shape="poly" id="edge8_Node000036_Node000037" title=" " alt="" coords="212,261,160,262,158,257,217,258"/>
+<area shape="poly" id="edge9_Node000037_Node000037" title=" " alt="" coords="132,223,119,218,94,216,71,218,57,223,52,229,53,237,48,237,47,227,54,218,70,213,94,211,120,213,137,221"/>
+<area shape="poly" id="edge14_Node000172_Node000172" title=" " alt="" coords="373,333,360,329,335,327,313,329,299,333,293,339,294,349,290,346,288,338,296,329,312,323,335,321,361,324,379,333"/>
+<area shape="rect" id="Node000152" href="$classscripting_1_1ScriptRuntime.html#a6e654ef65c2d5cf52e61fcc317a75c75" title="Calls self:&lt;fn_name&gt;() on every script that has it, or queues it." alt="" coords="5,307,183,351"/>
+<area shape="poly" id="edge12_Node000172_Node000152" title=" " alt="" coords="253,358,183,347,183,342,258,356"/>
+<area shape="rect" id="Node000153" href="$classscripting_1_1ScriptRuntime.html#ae32366e45abd75badff314bcbe51e955" title="Calls a script function on every script with converted arguments, or queues it." alt="" coords="5,376,183,421"/>
+<area shape="poly" id="edge13_Node000172_Node000153" title=" " alt="" coords="253,381,184,391,183,385,258,378"/>
+<area shape="rect" id="Node000154" href="$classscripting_1_1ScriptRuntime.html#ada7db9b5af14e687342683c436ff4a7a" title="Sets a top&#45;level var on the first script that has it, or queues the write." alt="" coords="5,445,183,490"/>
+<area shape="poly" id="edge15_Node000172_Node000154" title=" " alt="" coords="268,398,184,435,154,447,152,442,182,431,263,400"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::Ruler::Segment" name="toast::Ruler::Segment">
+<area shape="rect" id="Node000001" title="A finished measurement." alt="" coords="5,128,168,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="60,5,113,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,47,89,128,84,127,84,50"/>
+</map>

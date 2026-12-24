@@ -1,0 +1,8 @@
+<map id="scripting::_detail::resolveNodeType" name="scripting::_detail::resolveNodeType">
+<area shape="rect" id="Node000001" title="Reflection entry for a type name, accepting the unqualified last part (&quot;Node3D&quot;) as a suffix match." alt="" coords="5,40,147,85"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="39,39,37,30,44,21,57,15,76,13,97,16,111,24,105,25,95,21,76,19,58,21,47,25,43,31,44,40"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1NodeRegistry.html#a7f922caf454b3453ed635352ae4ea20c" title="Calls fn for every registered type, sorted by name, runs on a copy, so fn may register types." alt="" coords="195,5,345,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,47,182,43,177,45,148,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1NodeRegistry.html#aadae75ae8709fbd9daddf1c2f38453db" title="Looks a type up by name, following aliases." alt="" coords="195,75,345,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,72,182,81,177,81,147,78"/>
+</map>

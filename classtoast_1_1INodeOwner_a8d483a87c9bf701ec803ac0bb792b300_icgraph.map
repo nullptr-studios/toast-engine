@@ -1,0 +1,34 @@
+<map id="toast::INodeOwner::generateUid" name="toast::INodeOwner::generateUid">
+<area shape="rect" id="Node000001" title="Gives a node a new random UID." alt="" coords="862,185,1013,230"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#ad873fe5ac3b83028a476053b0c67cd81" title="Attaches finished async spawns to their parents, dropping those whose parent died meanwhile." alt="" coords="605,5,788,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="910,172,869,121,842,94,813,71,779,53,780,48,816,67,846,90,873,118,916,173"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a7351a8ad0e60cfe34d6f2be7cb8294e4" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="579,143,814,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="845,189,766,174,766,169,850,189"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,194,531,222"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="845,209,531,210,531,205,850,207"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,110,218,138"/>
+<area shape="poly" id="edge18_Node000001_Node000007" title=" " alt="" coords="894,176,857,154,813,134,731,113,646,99,559,92,475,90,319,97,196,112,194,107,318,92,475,84,560,86,646,94,732,107,815,129,860,149,899,176"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#acecbe8833a3838a8a3fe77aa661b2d1d" title="Instantiates a prefab as the world root and runs init and begin." alt="" coords="301,245,496,290"/>
+<area shape="poly" id="edge10_Node000001_Node000015" title=" " alt="" coords="845,219,497,259,496,254,850,217"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="612,296,781,341"/>
+<area shape="poly" id="edge13_Node000001_Node000016" title=" " alt="" coords="889,238,815,279,770,298,768,293,813,275,884,239"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="622,364,771,392"/>
+<area shape="poly" id="edge17_Node000001_Node000019" title=" " alt="" coords="918,242,876,302,848,331,816,355,772,373,771,367,813,351,844,327,872,299,914,245"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="333,14,464,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="587,29,465,30,464,25,592,27"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1WorkspaceAccess.html#aca6eda7d4a817556a6f588206f8d1ce1" title="Deep&#45;copies a node with fresh UIDs and a unique name." alt="" coords="309,125,488,170"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="561,154,488,153,487,148,566,152"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="594,175,485,196,483,191,599,173"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="293,191,265,185,200,163,146,141,145,135,202,158,266,180,298,189"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,250,218,278"/>
+<area shape="poly" id="edge7_Node000006_Node000013" title=" " alt="" coords="304,226,266,236,185,252,183,247,265,230,309,224"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,196,218,224"/>
+<area shape="poly" id="edge8_Node000006_Node000014" title=" " alt="" coords="248,210,219,212,217,207,252,208"/>
+<area shape="poly" id="edge11_Node000015_Node000013" title=" " alt="" coords="283,267,219,268,218,263,287,265"/>
+<area shape="poly" id="edge12_Node000015_Node000014" title=" " alt="" coords="283,246,185,227,184,222,287,244"/>
+<area shape="poly" id="edge15_Node000016_Node000006" title=" " alt="" coords="643,288,591,261,530,236,493,225,493,219,532,230,593,256,649,288"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1WorkspaceAccess.html#a1bc7f8c5978dcfc494669d506808ec07" title="Creates a node of a registered type under parent, initialized and enabled." alt="" coords="309,384,488,429"/>
+<area shape="poly" id="edge14_Node000016_Node000017" title=" " alt="" coords="604,345,580,356,532,374,489,387,487,382,530,369,578,350,599,346"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" title="Implements Node::search()." alt="" coords="323,315,474,359"/>
+<area shape="poly" id="edge16_Node000016_Node000018" title=" " alt="" coords="594,325,474,335,474,330,600,324"/>
+</map>

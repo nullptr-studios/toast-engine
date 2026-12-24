@@ -1,0 +1,16 @@
+<map id="toast::Workspace::gizmoScale" name="toast::Workspace::gizmoScale">
+<area shape="rect" id="Node000001" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="902,83,1119,111"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="626,5,854,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="936,79,830,53,830,48,942,79"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="626,75,854,119"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="884,97,855,100,855,94,889,97"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="334,135,562,179"/>
+<area shape="poly" id="edge6_Node000001_Node000017" title=" " alt="" coords="942,115,855,134,703,150,563,157,563,152,702,145,854,129,937,115"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ae91de8b7ec06e7305e33b761e852bae6" title="Fills a draw list with this frame&#39;s gizmo and size dots." alt="" coords="341,14,556,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="608,28,557,30,556,25,614,27"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="319,83,578,111"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="607,97,579,100,578,94,613,97"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,114,271,142"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="301,112,271,117,271,112,306,111"/>
+<area shape="poly" id="edge7_Node000017_Node000007" title=" " alt="" coords="316,145,271,143,271,138,321,145"/>
+</map>

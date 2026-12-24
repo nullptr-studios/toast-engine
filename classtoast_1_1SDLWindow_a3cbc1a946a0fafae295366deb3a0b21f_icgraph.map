@@ -1,0 +1,5 @@
+<map id="toast::SDLWindow::applyMouseLock" name="toast::SDLWindow::applyMouseLock">
+<area shape="rect" id="Node000001" title="Turns relative mouse mode on or off, keeping the reported cursor position continuous." alt="" coords="275,5,529,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1SDLWindow.html#a7b6c7771269695495ea7eba05403f69c" title="Starts SDL video and creates the window, asserts on failure." alt="" coords="5,5,227,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,19,227,22,227,17,262,19"/>
+</map>

@@ -1,0 +1,64 @@
+<map id="scripting::NodeProxy::NodeProxy" name="scripting::NodeProxy::NodeProxy">
+<area shape="rect" id="Node000001" title="Empty proxy; exists() is false." alt="" coords="760,604,917,649"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#aea63a8fedbf11dc0739b20bda9d55136" title="node:addDependsOn(other): this node ticks after other, rarely what a script wants; prefer interactsWi..." alt="" coords="530,5,686,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="831,588,816,472,791,317,775,240,756,169,734,111,710,71,687,51,686,46,714,67,739,109,761,167,780,238,796,316,821,471,836,590"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="282,108,438,153"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="831,588,819,477,795,333,779,262,759,198,737,147,724,129,711,115,677,95,640,83,601,77,561,78,483,90,418,110,414,106,481,85,560,72,601,72,641,77,679,90,714,111,728,125,741,145,764,196,784,260,800,332,824,477,836,590"/>
+<area shape="rect" id="Node000165" href="$namespacescripting_1_1__detail.html#aa9174e62d9333011168bc7805072ec87" title="Converts a reflected field value to Lua, using the field&#39;s metadata (color attribute,..." alt="" coords="543,243,672,287"/>
+<area shape="poly" id="edge8_Node000001_Node000165" title=" " alt="" coords="831,588,820,527,798,450,782,410,763,370,739,334,711,302,693,289,673,279,672,274,695,284,714,298,743,331,767,368,787,407,803,448,825,526,836,590"/>
+<area shape="rect" id="Node000166" href="$namespacescripting_1_1__detail.html#ab8fead7e88a9777da0b586407c8fc873" title="Converts a std::vector of a known element type to a Lua array table." alt="" coords="531,149,684,194"/>
+<area shape="poly" id="edge13_Node000001_Node000166" title=" " alt="" coords="835,588,829,510,810,408,795,354,773,302,745,252,711,208,685,190,684,185,714,204,750,249,778,299,800,353,816,407,834,509,839,590"/>
+<area shape="rect" id="Node000167" href="$classscripting_1_1ScriptRuntime.html#ab9b462e65c544fdd46bb6b8a3f044f0c" title="Connects a script signal to a node function as an editor connection (saved with the prefab)." alt="" coords="519,312,696,357"/>
+<area shape="poly" id="edge16_Node000001_Node000167" title=" " alt="" coords="826,588,812,540,788,481,755,422,734,395,711,371,696,360,695,355,714,367,738,391,759,419,793,479,817,538,831,590"/>
+<area shape="rect" id="Node000168" href="$classscripting_1_1LuaSignal.html#a9b6550ee7b7847f3fecca5f60bc97f3a" title="Connects to a function on the owner node itself (self.sig:connect(self, &quot;fn&quot;))." alt="" coords="534,381,682,426"/>
+<area shape="poly" id="edge18_Node000001_Node000168" title=" " alt="" coords="819,589,802,555,777,515,747,475,711,440,682,424,682,419,714,436,751,471,782,512,806,553,825,591"/>
+<area shape="rect" id="Node000169" href="$classscripting_1_1SignalProxy.html#ab1e541e959bcdd2d02535eb936dfe672" title="Connects to a function on the signal&#39;s own node." alt="" coords="526,451,689,495"/>
+<area shape="poly" id="edge19_Node000001_Node000169" title=" " alt="" coords="806,592,764,551,711,510,689,499,689,493,714,505,768,547,811,592"/>
+<area shape="rect" id="Node000170" href="$classscripting_1_1NodeProxy.html#ab3e9d34e7ee1b57f66bb74b181cc269e" title="node:create(&quot;toast::Node3D&quot;): adds a child" alt="" coords="530,520,686,565"/>
+<area shape="poly" id="edge20_Node000001_Node000170" title=" " alt="" coords="764,598,711,580,680,568,679,563,713,574,770,597"/>
+<area shape="rect" id="Node000172" href="$namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" title="Converts a data asset value into a Lua value." alt="" coords="503,612,712,640"/>
+<area shape="poly" id="edge23_Node000001_Node000172" title=" " alt="" coords="742,627,714,629,712,624,747,625"/>
+<area shape="rect" id="Node000177" href="$classscripting_1_1ScriptRuntime.html#a91f536f03e96de361badc8ecd947d54c" title="Removes an editor connection." alt="" coords="519,664,696,709"/>
+<area shape="poly" id="edge27_Node000001_Node000177" title=" " alt="" coords="743,652,697,666,695,661,748,649"/>
+<area shape="rect" id="Node000178" href="$classscripting_1_1LuaSignal.html#ae0632b58df920cab5e1e0b9505447c14" title="Removes a connection to the owner node." alt="" coords="534,733,682,778"/>
+<area shape="poly" id="edge28_Node000001_Node000178" title=" " alt="" coords="803,658,761,693,714,723,683,737,681,732,711,719,758,689,798,661"/>
+<area shape="rect" id="Node000179" href="$classscripting_1_1SignalProxy.html#ac1c6519744a83f32bb9425bac2a76dcf" title="Removes a connection to the signal&#39;s own node." alt="" coords="526,803,689,847"/>
+<area shape="poly" id="edge29_Node000001_Node000179" title=" " alt="" coords="821,660,777,729,748,763,714,793,690,806,688,801,711,788,744,759,773,726,817,664"/>
+<area shape="rect" id="Node000180" href="$classscripting_1_1NodeProxy.html#ae941beb3e8ee3d857d4ee4f6a5f236b2" title="node:find(query): first match of Node::find(), or nil" alt="" coords="282,863,438,907"/>
+<area shape="poly" id="edge30_Node000001_Node000180" title=" " alt="" coords="831,662,817,712,794,766,760,819,738,843,714,862,681,879,646,892,573,906,502,908,439,902,438,897,502,902,573,901,645,887,679,875,711,857,735,839,756,816,789,764,812,710,827,666"/>
+<area shape="rect" id="Node000181" href="$classscripting_1_1NodeProxy.html#a65a5ec83ca7740e4a19e4973990f05af" title="node:interactsWith(other): tells the scheduler both run on one job, so calls between them never queue" alt="" coords="530,923,686,967"/>
+<area shape="poly" id="edge32_Node000001_Node000181" title=" " alt="" coords="831,662,818,717,795,782,761,847,739,878,714,906,687,925,685,920,711,902,735,875,756,845,790,779,813,716,828,666"/>
+<area shape="rect" id="Node000182" href="$classscripting_1_1NodeProxy.html#a1f4cfbd4c4e2770fb008f3bf65be21e7" title="node:parent(): nil at the root" alt="" coords="282,957,438,1002"/>
+<area shape="poly" id="edge33_Node000001_Node000182" title=" " alt="" coords="839,662,834,735,815,823,799,869,777,911,749,950,714,982,681,1000,646,1013,610,1020,572,1022,499,1018,435,1005,435,1000,500,1012,572,1017,609,1014,645,1007,679,995,711,978,745,946,773,909,794,866,810,822,828,735,835,666"/>
+<area shape="rect" id="Node000183" href="$namespacescripting_1_1__detail.html#adc77a314e9142f4e4bb96bd04463cfed" title="Pushes a Node, or nil for a dead box." alt="" coords="530,1043,686,1087"/>
+<area shape="poly" id="edge35_Node000001_Node000183" title=" " alt="" coords="837,662,831,738,811,834,795,885,774,936,747,983,714,1026,687,1046,685,1041,710,1022,743,980,769,933,790,883,806,833,825,738,834,666"/>
+<area shape="rect" id="Node000184" href="$classscripting_1_1NodeProxy.html#a735ed70cbb5649957cce5a7303f35f12" title="node:root()" alt="" coords="282,1077,438,1122"/>
+<area shape="poly" id="edge36_Node000001_Node000184" title=" " alt="" coords="835,662,822,768,797,900,781,966,762,1024,739,1071,714,1102,682,1122,646,1135,609,1142,571,1145,496,1139,431,1125,432,1120,497,1134,571,1139,608,1137,645,1130,679,1117,711,1098,735,1068,757,1022,776,964,792,899,816,767,831,666"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="399,94,385,89,360,87,337,89,322,93,316,99,318,108,313,107,311,98,319,89,336,83,360,81,387,84,404,92"/>
+<area shape="rect" id="Node000004" href="$namespacescripting.html#afb0070094e9417f78b1013800fdce599" title="Converts a C++ value in a std::any to Lua." alt="" coords="9,75,213,103"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="265,117,200,106,197,101,269,113"/>
+<area shape="rect" id="Node000009" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="5,151,217,195"/>
+<area shape="poly" id="edge6_Node000003_Node000009" title=" " alt="" coords="265,148,219,157,215,153,269,144"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="152,61,139,56,111,54,85,56,71,61,67,66,73,74,68,75,62,66,67,57,84,51,111,49,140,51,157,58"/>
+<area shape="poly" id="edge7_Node000009_Node000009" title=" " alt="" coords="150,137,137,132,111,129,88,131,73,136,67,142,69,150,64,150,62,141,70,132,87,126,111,124,138,127,155,134"/>
+<area shape="poly" id="edge9_Node000165_Node000165" title=" " alt="" coords="644,228,631,224,608,221,586,223,573,228,567,234,569,243,564,242,562,233,570,224,585,218,608,216,633,219,649,227"/>
+<area shape="rect" id="Node000142" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="265,255,455,283"/>
+<area shape="poly" id="edge10_Node000165_Node000142" title=" " alt="" coords="526,268,457,270,454,265,530,265"/>
+<area shape="poly" id="edge11_Node000142_Node000142" title=" " alt="" coords="401,241,388,236,360,234,334,236,320,241,316,246,323,254,317,255,311,246,316,237,333,231,360,229,389,231,406,239"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="40,863,182,907"/>
+<area shape="poly" id="edge12_Node000142_Node000011" title=" " alt="" coords="273,293,267,301,238,346,212,411,188,490,167,577,136,746,118,863,113,862,130,745,162,576,183,489,207,409,233,343,263,298,276,289"/>
+<area shape="poly" id="edge14_Node000166_Node000003" title=" " alt="" coords="513,158,439,146,437,141,518,155"/>
+<area shape="poly" id="edge15_Node000166_Node000166" title=" " alt="" coords="644,135,631,130,608,128,586,130,573,135,567,141,569,149,564,148,562,139,570,130,585,125,608,123,633,125,649,133"/>
+<area shape="rect" id="Node000044" href="$classscripting_1_1ScriptRuntime.html#a167c2cd32b4cc951e5caf171cb3f5394" title="Not copyable." alt="" coords="271,312,448,357"/>
+<area shape="poly" id="edge17_Node000167_Node000044" title=" " alt="" coords="501,336,450,337,448,332,506,333"/>
+<area shape="poly" id="edge22_Node000170_Node000011" title=" " alt="" coords="515,517,457,508,392,505,326,515,295,525,266,541,227,573,196,613,171,658,151,705,127,796,117,863,112,862,122,795,146,704,166,656,191,610,223,569,263,536,293,520,325,509,391,500,458,503,520,515"/>
+<area shape="rect" id="Node000171" href="$classscripting_1_1NodeProxy.html#a3332fc67118f71ae1bb2f01e139f65a3" title="node:create(Node3D)" alt="" coords="282,551,438,595"/>
+<area shape="poly" id="edge21_Node000170_Node000171" title=" " alt="" coords="512,555,440,566,437,561,516,552"/>
+<area shape="poly" id="edge26_Node000172_Node000172" title=" " alt="" coords="646,598,633,594,608,591,584,593,570,598,567,603,573,612,568,612,562,604,567,594,582,588,608,586,635,588,651,597"/>
+<area shape="rect" id="Node000173" href="$namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" title="Top&#45;level field name of a loaded data asset." alt="" coords="295,644,424,689"/>
+<area shape="poly" id="edge24_Node000172_Node000173" title=" " alt="" coords="500,645,426,658,424,653,505,642"/>
+<area shape="poly" id="edge25_Node000173_Node000173" title=" " alt="" coords="399,630,385,625,360,623,337,625,322,629,316,635,318,644,313,643,311,634,319,625,336,619,360,617,387,620,404,628"/>
+<area shape="poly" id="edge31_Node000180_Node000011" title=" " alt="" coords="264,887,183,888,182,882,268,883"/>
+<area shape="poly" id="edge34_Node000182_Node000011" title=" " alt="" coords="283,953,172,911,172,905,287,950"/>
+<area shape="poly" id="edge37_Node000184_Node000011" title=" " alt="" coords="318,1068,137,910,140,905,323,1066"/>
+</map>

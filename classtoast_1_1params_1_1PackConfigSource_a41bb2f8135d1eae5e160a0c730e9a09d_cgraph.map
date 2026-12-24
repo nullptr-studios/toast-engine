@@ -1,0 +1,9 @@
+<map id="toast::params::PackConfigSource::operator=" name="toast::params::PackConfigSource::operator=">
+<area shape="rect" id="Node000001" title="Not copy&#45;assignable." alt="" coords="5,75,196,119"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1PackConfigSource.html#a05033d78be217d723bda6b08eff964a7" title="Opens the pack." alt="" coords="244,5,434,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,72,247,54,242,56,181,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1PackConfigSource.html#a63fd6a9d3b4594c6aea4688eecfbe1a7" title="Reads one group&#39;s document." alt="" coords="244,75,434,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,94,231,96,226,98,197,100"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1PackConfigSource.html#ac5d35fd605dc4c491e2205d95cf9fd73" title="Refuses to write; packs are read&#45;only." alt="" coords="244,144,434,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="180,117,247,139,242,140,179,123"/>
+</map>

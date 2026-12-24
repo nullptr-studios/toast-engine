@@ -1,0 +1,10 @@
+<map id="event::ExtensionUpdateAvailable" name="event::ExtensionUpdateAvailable">
+<area shape="rect" id="Node000001" title="A dependency tracking a branch or latest has a newer commit than the lock, sent by ExtensionManager::..." alt="" coords="5,277,243,305"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="9,183,239,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,241,126,278,122,275,122,245"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="39,5,198,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,46,126,183,121,182,118,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="140,82,281,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="147,40,197,81,192,83,146,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="193,120,144,184,140,181,189,124"/>
+</map>

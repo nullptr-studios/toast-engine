@@ -1,0 +1,6 @@
+<map id="assets::Prefab::writeType" name="assets::Prefab::writeType">
+<area shape="rect" id="Node000001" title="Returns the text type name, e.g." alt="" coords="5,29,190,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="60,29,55,20,59,11,74,5,98,3,123,5,138,14,133,14,121,10,97,8,75,10,63,15,60,20,65,29"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="238,29,388,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,41,225,43,220,43,190,46"/>
+</map>

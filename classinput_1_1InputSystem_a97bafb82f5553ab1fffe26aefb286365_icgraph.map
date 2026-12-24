@@ -1,0 +1,5 @@
+<map id="input::InputSystem::noteLastInput" name="input::InputSystem::noteLastInput">
+<area shape="rect" id="Node000001" title="Remembers the last used device and sends LastInputType if it changed." alt="" coords="198,5,342,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#a60bd2892302aeb12100e10e39610463e" title="Reads the devices and evaluates the actions, once a frame &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main ..." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,28,150,30,150,25,185,27"/>
+</map>

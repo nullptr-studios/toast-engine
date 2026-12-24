@@ -1,0 +1,13 @@
+<map id="scripting::LuaFunctionDesc" name="scripting::LuaFunctionDesc">
+<area shape="rect" id="Node000001" title="A public function of a script, offered in the editor as a signal target and callable from other nodes..." alt="" coords="133,246,328,274"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,123,118,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,158,182,220,215,246,210,245,179,224,101,163"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,123,72,122,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="142,123,327,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="234,164,234,175,233,247,228,244,229,175,230,169"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="170,14,299,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="236,55,237,123,232,121,233,59"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="355,123,404,151"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="379,164,370,196,352,224,333,238,312,248,310,243,331,233,349,220,366,194,375,168"/>
+</map>

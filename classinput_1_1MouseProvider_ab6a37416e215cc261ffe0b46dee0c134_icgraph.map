@@ -1,0 +1,5 @@
+<map id="input::MouseProvider::position" name="input::MouseProvider::position">
+<area shape="rect" id="Node000001" title="Returns where the cursor is." alt="" coords="198,5,357,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#a77f0dfc6749a674092fc05e1020d16cf" title="Returns where the cursor is." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,28,150,30,150,25,185,27"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="discord::DiscordHistory" name="discord::DiscordHistory">
+<area shape="rect" id="Node000001" title="messages::load() finished" alt="" coords="223,307,396,335"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,235,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,239,286,306,282,308,158,244"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="11,5,170,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,45,74,89,73,111,76,133,92,173,113,206,107,206,88,176,71,134,68,111,69,88,80,51"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="85,106,227,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="108,43,150,105,145,106,107,48"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="212,5,271,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="255,45,267,77,274,113,273,150,268,168,258,185,236,198,202,208,200,204,234,193,254,181,263,166,268,149,269,113,262,78,253,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="219,47,169,107,165,104,222,43"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="131,143,124,159,120,183,120,207,115,206,114,183,120,157,128,148"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="258,207,360,234"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="311,248,312,308,307,305,307,252"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="385,207,434,234"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="390,245,353,285,326,309,323,305,349,281,385,247"/>
+</map>

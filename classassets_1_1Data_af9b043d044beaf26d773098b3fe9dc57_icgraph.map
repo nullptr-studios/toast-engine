@@ -1,0 +1,11 @@
+<map id="assets::Data::root" name="assets::Data::root">
+<area shape="rect" id="Node000001" title="Returns the whole tree, an object value." alt="" coords="425,57,561,85"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html#a80e798d2ad80119a5cbf718321b998e4" title="Builds the root object from TOML." alt="" coords="205,57,377,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="407,71,378,74,377,69,412,71"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Data.html#a8654ad7768dbc31de907cc8d729b74e0" title="Keeps every key in table (except schema) and only applies the schema&#39;s min/max clamps." alt="" coords="10,5,152,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,54,140,36,140,31,219,52"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Data.html#a97f92f962baa880e1b9a6c2c1723bdaa" title="Builds the root from table, shaped by schema if it has a value." alt="" coords="10,57,152,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="186,72,152,74,151,69,191,70"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Data.html#afdb3bd5e70372e700fa9774bb258bf6d" title="Rebuilds the root from new TOML, keeping the same schema, then calls onReloaded()." alt="" coords="5,109,157,137"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="220,89,141,111,139,106,214,90"/>
+</map>

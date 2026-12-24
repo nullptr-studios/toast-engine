@@ -1,0 +1,7 @@
+<map id="input::InputFrame::axis" name="input::InputFrame::axis">
+<area shape="rect" id="Node000001" title="Writes one number, for axis1d and scroll codes." alt="" coords="233,48,404,76"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="5,5,185,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,47,185,44,185,39,220,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1MouseProvider.html#a49602261426754bd6e350b28e66fcd5b" title="Reads the hardware, once a frame before the actions." alt="" coords="15,75,175,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,78,175,87,175,82,220,77"/>
+</map>

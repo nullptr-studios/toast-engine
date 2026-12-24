@@ -1,0 +1,5 @@
+<map id="Editor" name="Editor">
+<area shape="rect" id="Node000001" title="Toast Editor: the C++ editor extension and the C# desktop app." alt="" coords="5,32,65,60"/>
+<area shape="rect" id="Node000003" href="$group__api__editor__native.html" title="The engine&#45;side half of the editor: workspaces, cameras, history, gizmos." alt="" coords="113,5,285,33"/>
+<area shape="rect" id="Node000002" href="$group__api__editor__sdk.html" title="The interfaces extensions implement or consume to work with the editor." alt="" coords="131,57,266,85"/>
+</map>

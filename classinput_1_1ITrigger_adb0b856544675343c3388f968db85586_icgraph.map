@@ -1,0 +1,9 @@
+<map id="input::ITrigger::ITrigger" name="input::ITrigger::ITrigger">
+<area shape="rect" id="Node000001" title="Makes a trigger." alt="" coords="238,57,404,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html#ad8f7922e8272404b386fab18cb4323af" title="Copies a trigger, with its state." alt="" coords="14,5,181,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,54,160,36,160,31,246,52"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1ITrigger.html#a703107de88f8e2a98d784d1ea299f32a" title="Returns the name the asset uses for it." alt="" coords="20,57,175,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,72,176,74,175,69,225,71"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1ITrigger.html#a10523e07e3b5968c716458125a19e6e6" title="Copies a trigger, with its state." alt="" coords="5,109,190,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="246,89,161,111,160,106,241,90"/>
+</map>

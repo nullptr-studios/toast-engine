@@ -1,0 +1,5 @@
+<map id="audio::MusicPlayer::setParameter" name="audio::MusicPlayer::setParameter">
+<area shape="rect" id="Node000001" title="Sets a parameter of playing tracks, logs a warning when a track doesn&#39;t have it." alt="" coords="198,5,342,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1MusicPlayer.html#ac0044dcb2306690a3fbacf9cf7852351" title="Sets a parameter of playing tracks as 1 or 0." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,28,150,30,150,25,185,27"/>
+</map>

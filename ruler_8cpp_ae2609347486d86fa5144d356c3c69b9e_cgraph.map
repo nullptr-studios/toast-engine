@@ -1,0 +1,8 @@
+<map id="toast::_detail::drawSegment" name="toast::_detail::drawSegment">
+<area shape="rect" id="Node000001" title="Draws one measurement: axis legs, the line itself, ticks and end markers." alt="" coords="5,56,210,84"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#a2ded68dedbffbceaafa6821ab8ba0dbd" title="Draws a line, see IDebugDraw::line()." alt="" coords="258,29,392,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,55,245,53,240,54,210,60"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/round.html#" title=" " alt="" coords="282,81,368,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="210,79,269,88,263,89,210,84"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="287,28,281,20,286,11,301,5,325,3,350,5,366,14,360,14,349,10,325,8,302,10,290,15,287,20,292,30"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="toast_set_working_directory" name="toast_set_working_directory">
+<area shape="rect" id="Node000001" title="Sets the project folders, call before toast_init(), see toast::EnginePaths." alt="" coords="5,29,211,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="70,28,64,20,69,11,84,5,108,3,134,5,149,14,144,14,132,10,108,8,85,10,73,15,70,20,75,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="259,29,394,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,41,246,43,241,43,211,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="442,29,600,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,41,429,43,424,43,394,46"/>
+</map>

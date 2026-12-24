@@ -1,0 +1,6 @@
+<map id="audio::AudioSphereEmitter::radius" name="audio::AudioSphereEmitter::radius">
+<area shape="rect" id="Node000001" title="Sets the radius." alt="" coords="249,29,444,74"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSphereEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="5,29,201,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,52,201,54,201,49,236,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="141,14,128,10,103,8,80,10,66,15,60,21,62,29,57,28,55,19,63,10,79,5,103,3,129,5,147,14"/>
+</map>

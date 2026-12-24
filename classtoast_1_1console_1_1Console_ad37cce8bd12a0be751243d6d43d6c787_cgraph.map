@@ -1,0 +1,9 @@
+<map id="toast::console::Console::detach" name="toast::console::Console::detach">
+<area shape="rect" id="Node000001" title="Unsubscribes from window input." alt="" coords="5,24,178,68"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" title="Removes every subscription to TEvent made with this label." alt="" coords="226,32,430,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,43,213,45,207,46,178,48"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="526,5,663,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="430,33,514,27,508,28,431,38"/>
+<area shape="rect" id="Node000007" href="$classevent_1_1Listener.html#ae8a10a8d10e2492a5b9d40f8aee0f2d1" title="Non&#45;template body of unsubscribe()." alt="" coords="478,57,711,85"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="431,53,465,59,460,59,430,58"/>
+</map>

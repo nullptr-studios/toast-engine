@@ -1,0 +1,9 @@
+<map id="input::IModifier::name" name="input::IModifier::name">
+<area shape="rect" id="Node000001" title="Returns the name the asset uses for it." alt="" coords="5,32,170,60"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1IModifier.html#acdbe9742e20f86685a804dda3573a918" title="Makes the modifier a table describes." alt="" coords="218,5,407,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,33,205,32,199,33,171,39"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1IModifier.html#ac1c48c31384e117e4ceb0a77d8fbd5dc" title="Makes a modifier." alt="" coords="220,57,404,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="170,52,207,59,202,59,170,58"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="455,5,591,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="407,17,442,19,437,19,408,22"/>
+</map>

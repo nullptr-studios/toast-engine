@@ -1,0 +1,5 @@
+<map id="event::ThreadListener::subscribe" name="event::ThreadListener::subscribe">
+<area shape="rect" id="Node000001" title="Subscribes to TEvent with a label; the callback runs in this object&#39;s pollEvents()." alt="" coords="217,5,380,50"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1ThreadListener.html#a3d2aea9525778b59b0e194450f36a176" title="Subscribes to TEvent without a label (stored as &quot;unnamed&quot;)." alt="" coords="5,5,169,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,28,169,30,169,25,204,27"/>
+</map>

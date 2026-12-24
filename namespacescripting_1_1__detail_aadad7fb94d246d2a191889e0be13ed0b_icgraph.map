@@ -1,0 +1,10 @@
+<map id="scripting::_detail::eraseSubscriptions" name="scripting::_detail::eraseSubscriptions">
+<area shape="rect" id="Node000001" title="Removes a runtime&#39;s subscriptions to one event, optionally only those calling one method." alt="" coords="418,40,570,85"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="527,24,516,21,494,19,475,21,462,25,457,31,458,41,454,38,452,30,459,21,473,15,494,13,517,16,532,25"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ListenerProxy.html#a6288db5e4efdcf8918b369f822837f2c" title="listener:unsubscribe(Events.X): drops every subscription of this script to that event" alt="" coords="196,5,370,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="400,47,370,45,370,39,405,47"/>
+<area shape="rect" id="Node000160" href="$classscripting_1_1ListenerProxy.html#ad2cd1f0de5831a0cab80a8cc9f71fec6" title="listener:unsubscribe(Events.X, &quot;method&quot;): drops only the subscriptions calling that method" alt="" coords="196,75,370,119"/>
+<area shape="poly" id="edge4_Node000001_Node000160" title=" " alt="" coords="405,77,371,85,370,80,400,78"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,5,148,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="178,29,149,30,148,25,183,27"/>
+</map>

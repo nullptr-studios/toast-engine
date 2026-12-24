@@ -1,0 +1,7 @@
+<map id="audio::AudioVolume::hasListenersInside" name="audio::AudioVolume::hasListenersInside">
+<area shape="rect" id="Node000001" title="Tells whether any listener is inside." alt="" coords="233,40,384,85"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AmbienceVolume.html#a58cdbd324bfd2d0a8ca84324c9b83f7b" title="Resets the timer once nobody is inside." alt="" coords="5,5,185,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,48,185,45,185,40,220,47"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AmbienceVolume.html#a327a0fc33c964827c378ff88a9260e30" title="Counts down and plays the next event." alt="" coords="5,75,185,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,78,185,85,185,80,220,77"/>
+</map>

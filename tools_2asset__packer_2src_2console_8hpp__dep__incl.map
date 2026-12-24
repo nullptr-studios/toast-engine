@@ -1,0 +1,9 @@
+<map id="tools/asset_packer/src/console.hpp" name="tools/asset_packer/src/console.hpp">
+<area shape="rect" id="Node000001" title="Terminal helpers shared by packer, unpacker and pack_viewer: UTF&#45;8 output and a one&#45;line progress bar..." alt="" coords="186,5,328,50"/>
+<area shape="rect" id="Node000002" href="$pack__viewer_8cpp.html" title="Use it when a packaged game can&#39;t find a file, or after changing the pack format." alt="" coords="5,98,162,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,57,126,100,124,95,199,58"/>
+<area shape="rect" id="Node000003" href="$packer_8cpp.html" title="The editor runs this once per asset database when you build the game (Compile Game),..." alt="" coords="186,98,328,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,64,259,99,255,96,255,68"/>
+<area shape="rect" id="Node000004" href="$unpacker_8cpp.html" title="Handy for checking what the editor actually shipped." alt="" coords="352,98,495,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="311,55,387,98,381,98,309,60"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="toast::params::ParamBase::resolve" name="toast::params::ParamBase::resolve">
+<area shape="rect" id="Node000001" title="Applies the highest acceptable layer value, or the default, skips Layer::project for Kind::user param..." alt="" coords="5,76,198,121"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a98fd8010a35120505b9ebde43ab51b2b" title="Clamps a value, writes it into the field and runs the callbacks if it changed." alt="" coords="246,29,438,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,77,233,72,228,74,199,82"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1ParamBase.html#ad650c2351e2c5a59ebef9b1587718e2c" title="Returns the declared default." alt="" coords="246,123,438,167"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="198,114,233,123,227,124,198,120"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="296,28,295,19,302,10,318,5,342,3,368,5,385,14,380,14,367,10,342,8,319,10,305,15,300,21,301,30"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#aba26654d06a7ec392a70bb79b4bcc6ad" title="Reads the field and converts it to a Value." alt="" coords="486,29,678,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="438,49,473,51,468,52,439,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="537,27,535,19,543,10,559,5,582,3,608,5,625,14,620,14,607,10,582,8,560,10,546,15,540,21,541,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="296,121,295,113,302,104,318,98,342,96,368,99,385,108,380,107,367,104,342,101,319,103,305,108,300,114,301,124"/>
+</map>

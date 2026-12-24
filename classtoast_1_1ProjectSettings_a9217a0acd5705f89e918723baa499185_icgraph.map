@@ -1,0 +1,8 @@
+<map id="toast::ProjectSettings::databases" name="toast::ProjectSettings::databases">
+<area shape="rect" id="Node000001" title="Shortcut for params::projectParams().databases." alt="" coords="254,29,414,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="370,14,357,10,334,8,313,10,299,15,294,21,295,30,291,27,289,19,296,10,311,5,334,3,359,5,375,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="38,7,173,35"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="236,40,174,33,174,27,241,38"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a172f7a2ac76708196ccfcc4de99d6e60" title="Re&#45;reads the project file and re&#45;registers its asset databases." alt="" coords="5,59,206,103"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="236,64,206,71,206,65,241,63"/>
+</map>

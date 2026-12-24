@@ -1,0 +1,7 @@
+<map id="toast::Node::onReflectedFieldChanged" name="toast::Node::onReflectedFieldChanged">
+<area shape="rect" id="Node000001" title="Called after a reflected field changes through set(), the inspector or an asset rebind." alt="" coords="390,5,571,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a284442460173c86952c31dc5f3712b6e" title="Writes a reflected field and a script variable with the same name, if they exist." alt="" coords="218,14,342,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="372,28,342,30,342,25,377,28"/>
+<area shape="rect" id="Node000003" href="$node__command_8cpp.html#ab8b5650fedb5b21344a612f28986a938" title="Parses a value for a plain reflected field into a Setter." alt="" coords="5,5,170,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="200,28,170,30,170,25,205,27"/>
+</map>

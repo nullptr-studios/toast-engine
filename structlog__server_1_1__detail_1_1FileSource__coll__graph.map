@@ -1,0 +1,9 @@
+<map id="log_server::_detail::FileSource" name="log_server::_detail::FileSource">
+<area shape="rect" id="Node000001" title=" " alt="" coords="66,200,207,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,99,130,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,138,127,199,122,200,91,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,151,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,63,81,99,75,98,77,68"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="155,99,236,127"/>
+<area shape="poly" id="edge3_Node000001_Node000007" title=" " alt="" coords="183,139,151,201,147,198,179,142"/>
+</map>

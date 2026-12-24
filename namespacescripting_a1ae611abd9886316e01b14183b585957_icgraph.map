@@ -1,0 +1,24 @@
+<map id="scripting::scriptInstanceSchema" name="scripting::scriptInstanceSchema">
+<area shape="rect" id="Node000001" title="Returns the schema of one script instance." alt="" coords="579,265,755,310"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="710,249,695,246,667,243,642,245,626,250,620,256,621,266,617,263,615,255,623,246,641,240,667,238,696,241,715,250"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,136,531,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="605,258,427,167,428,162,610,257"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="310,265,486,310"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="561,287,487,290,487,285,566,287"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="316,337,481,365"/>
+<area shape="poly" id="edge10_Node000001_Node000013" title=" " alt="" coords="567,313,532,324,467,339,466,334,530,319,561,314"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="361,127,296,88,217,48,182,36,180,31,219,43,299,83,366,126"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="332,132,217,100,172,88,170,83,218,95,337,130"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="248,137,219,136,217,131,253,135"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="248,164,219,168,217,163,252,162"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,213,218,241"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="331,170,218,203,172,215,169,210,217,198,335,167"/>
+<area shape="rect" id="Node000012" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="27,265,196,310"/>
+<area shape="poly" id="edge8_Node000011_Node000012" title=" " alt="" coords="292,288,197,290,196,285,297,286"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="31,334,192,379"/>
+<area shape="poly" id="edge11_Node000013_Node000014" title=" " alt="" coords="297,353,193,358,192,352,303,353"/>
+</map>

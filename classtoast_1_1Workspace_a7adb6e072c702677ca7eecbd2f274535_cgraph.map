@@ -1,0 +1,19 @@
+<map id="toast::Workspace::asWorkspace" name="toast::Workspace::asWorkspace">
+<area shape="rect" id="Node000001" title="Returns this as a Workspace, for code holding an INodeOwner." alt="" coords="5,135,233,163"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="281,135,493,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,146,268,148,263,150,234,152"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="541,54,806,82"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="429,132,540,97,597,85,592,86,542,102,431,137"/>
+<area shape="rect" id="Node000041" href="$classtoast_1_1INodeOwner.html#a8d483a87c9bf701ec803ac0bb792b300" title="Gives a node a new random UID." alt="" coords="872,5,1022,50"/>
+<area shape="poly" id="edge5_Node000002_Node000041" title=" " alt="" coords="401,132,458,84,497,59,540,40,622,20,706,11,786,10,859,16,854,17,786,16,706,17,623,25,542,45,500,64,461,89,404,137"/>
+<area shape="rect" id="Node000042" href="$classtoast_1_1Workspace.html#a746dd0543e2502d48ec32e1f0873830a" title="Returns the handle the app knows this workspace by." alt="" coords="854,84,1040,112"/>
+<area shape="poly" id="edge6_Node000002_Node000042" title=" " alt="" coords="493,137,841,107,836,109,493,142"/>
+<area shape="rect" id="Node000361" href="$classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" title="Creates the history." alt="" coords="575,156,772,201"/>
+<area shape="poly" id="edge7_Node000002_Node000361" title=" " alt="" coords="493,157,562,166,557,167,494,163"/>
+<area shape="rect" id="Node000230" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="598,225,749,270"/>
+<area shape="poly" id="edge8_Node000002_Node000230" title=" " alt="" coords="419,161,476,185,542,210,586,226,581,226,540,216,474,190,418,166"/>
+<area shape="rect" id="Node000334" href="$classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" title="Drops everything up to the last :: of a type name." alt="" coords="598,295,749,339"/>
+<area shape="poly" id="edge9_Node000002_Node000334" title=" " alt="" coords="401,161,459,219,499,252,542,280,586,300,581,299,540,285,496,256,455,223,400,166"/>
+<area shape="poly" id="edge3_Node000003_Node000041" title=" " alt="" coords="772,51,859,40,854,42,774,56"/>
+<area shape="poly" id="edge4_Node000003_Node000042" title=" " alt="" coords="803,79,842,86,836,87,803,85"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="toast::lua::Namespace" name="toast::lua::Namespace">
+<area shape="rect" id="Node000001" title="A global Lua table path that bindings go into, e.g." alt="" coords="5,200,173,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="46,99,132,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,141,92,200,86,199,87,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="20,5,158,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,63,92,99,86,98,88,68"/>
+</map>

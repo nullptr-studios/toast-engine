@@ -1,0 +1,7 @@
+<map id="assets::_detail::Reader::read" name="assets::_detail::Reader::read">
+<area shape="rect" id="Node000001" title="Reads one T." alt="" coords="223,40,392,85"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1__detail_1_1Reader.html#a79070d725a2326b0a71601858f91c03f" title="Reads a u32 count followed by that many T, in one memcpy." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,47,175,44,175,39,210,46"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1__detail_1_1Reader.html#adb743298e9805abe71453ab8aa282859" title="Reads a u32 length followed by that many bytes." alt="" coords="5,75,175,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,79,176,86,175,81,210,78"/>
+</map>

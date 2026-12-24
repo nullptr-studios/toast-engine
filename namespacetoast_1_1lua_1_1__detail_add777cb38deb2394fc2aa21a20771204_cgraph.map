@@ -1,0 +1,23 @@
+<map id="toast::lua::_detail::toNode" name="toast::lua::_detail::toNode">
+<area shape="rect" id="Node000001" title="Reads a Node or a script self; nil gives an empty box." alt="" coords="5,100,140,145"/>
+<area shape="poly" id="edge14_Node000001_Node000001" title=" " alt="" coords="32,100,31,90,38,81,52,76,73,74,95,76,110,84,105,86,94,81,72,79,53,81,41,86,36,92,37,100"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="631,52,819,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,98,133,61,159,44,187,31,251,14,317,5,383,3,449,6,569,23,665,47,660,47,568,28,448,11,383,8,317,10,252,19,189,36,161,49,136,66,96,102"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#aead0edce7f15ba16e11f978490b4ff63" title=" " alt="" coords="216,70,350,114"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="139,110,203,103,199,106,141,116"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="458,78,552,106"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="140,127,252,131,316,130,379,124,451,110,446,112,379,129,316,135,252,137,141,132"/>
+<area shape="rect" id="Node000005" href="$namespacescripting.html#ad16c6748a7988545ba49c3db828524b7" title="The node behind a script&#39;s self table." alt="" coords="188,213,379,241"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="120,143,242,204,237,207,119,148"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="243,68,242,60,248,51,263,45,283,43,306,46,321,54,316,55,305,51,283,48,264,50,252,55,247,61,248,70"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="351,89,445,91,440,93,351,95"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="247,211,241,204,246,194,260,188,283,186,308,189,323,198,318,197,307,194,283,192,261,194,249,198,247,204,252,213"/>
+<area shape="rect" id="Node000006" href="$namespacescripting_1_1__detail.html#ac668d41d32f89de80ba79dce4ee90481" title=" " alt="" coords="660,184,790,229"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="379,220,648,210,642,210,380,225"/>
+<area shape="rect" id="Node000008" href="$namespacescripting_1_1__detail.html#a61e3ff876becbc8d0f0cfdc4777883f6" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="427,154,583,198"/>
+<area shape="poly" id="edge10_Node000005_Node000008" title=" " alt="" coords="346,210,409,198,414,197,347,215"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="683,182,682,174,689,165,703,160,725,158,749,160,765,170,759,169,747,165,725,163,705,165,692,170,687,176,688,186"/>
+<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="551,151,679,87,684,86,552,156"/>
+<area shape="poly" id="edge12_Node000008_Node000006" title=" " alt="" coords="584,184,648,196,642,196,584,190"/>
+<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="463,152,462,144,469,135,483,129,505,127,529,130,545,139,539,138,528,135,505,132,485,134,472,139,467,145,468,155"/>
+</map>

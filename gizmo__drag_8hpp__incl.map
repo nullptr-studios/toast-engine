@@ -1,0 +1,25 @@
+<map id="src/editor/gizmo_drag.hpp" name="src/editor/gizmo_drag.hpp">
+<area shape="rect" id="Node000001" title="The modifiers a gizmo drag listens to: Ctrl flips snapping, Shift slows the cursor down." alt="" coords="492,5,683,33"/>
+<area shape="rect" id="Node000002" href="$gizmo__pick_8hpp.html" title="Projects the gizmo to the screen and finds the handle under a pixel." alt="" coords="268,81,392,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="539,35,391,79,390,74,544,32"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="225,232,328,260"/>
+<area shape="poly" id="edge13_Node000001_Node000005" title=" " alt="" coords="591,31,596,64,596,105,587,148,577,168,564,186,549,198,527,207,471,223,406,235,344,242,344,237,405,229,469,218,525,202,546,193,560,182,573,166,582,146,590,104,591,64,588,36"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cmath.html" title=" " alt="" coords="479,232,541,260"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="595,31,608,61,618,101,620,144,617,165,608,186,586,212,556,231,555,226,582,208,604,183,612,164,615,144,613,101,603,63,593,36"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="476,157,550,184"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="583,32,528,144,524,141,579,35"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/algorithm.html" title=" " alt="" coords="676,81,760,109"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="611,31,684,73,679,73,610,36"/>
+<area shape="rect" id="Node000003" href="$camera__view_8hpp.html" title="The camera the editor works with: a plain view struct plus the matrix and ray helpers." alt="" coords="104,157,239,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="299,110,215,152,212,147,304,108"/>
+<area shape="poly" id="edge8_Node000002_Node000005" title=" " alt="" coords="326,107,305,158,286,219,282,216,300,156,321,111"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,232,178,260"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="266,105,165,125,120,140,104,149,94,158,87,171,84,186,86,218,81,216,78,186,82,170,89,155,101,145,118,135,164,120,270,102"/>
+<area shape="rect" id="Node000008" href="$gizmo__layout_8hpp.html" title="Gizmo tool and handle ids plus the shared geometry the gizmo is drawn and picked with." alt="" coords="315,157,452,184"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="341,107,368,145,363,144,339,112"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="363,107,469,150,464,151,362,112"/>
+<area shape="poly" id="edge3_Node000003_Node000005" title=" " alt="" coords="191,182,249,223,243,224,190,187"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="160,184,119,224,115,219,155,186"/>
+<area shape="poly" id="edge7_Node000008_Node000005" title=" " alt="" coords="367,184,309,226,307,221,362,186"/>
+<area shape="poly" id="edge6_Node000008_Node000009" title=" " alt="" coords="407,182,478,225,472,224,405,187"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="audio::AudioSystem::setBusVolume" name="audio::AudioSystem::setBusVolume">
+<area shape="rect" id="Node000001" title="Sets a bus&#39;s volume, logs a warning when it isn&#39;t found." alt="" coords="205,5,356,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9e3e9e3c3a8ed50242a4e08ea39a7884" title="Sets a port&#39;s volume, which FMOD treats as a bus." alt="" coords="5,5,157,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,28,157,30,157,25,192,27"/>
+</map>

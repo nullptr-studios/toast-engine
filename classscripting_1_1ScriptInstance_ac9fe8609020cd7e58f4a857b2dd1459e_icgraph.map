@@ -1,0 +1,7 @@
+<map id="scripting::ScriptInstance::knowsFunction" name="scripting::ScriptInstance::knowsFunction">
+<area shape="rect" id="Node000001" title="Lock&#45;free check against the functions seen at load time (functions added later aren&#39;t known)." alt="" coords="456,5,633,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a3f635871e26f6d1bb6ccdda65a1847b0" title="Sets m_tick_mask from the lifecycle function names present at load." alt="" coords="231,5,408,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,28,409,30,408,25,443,28"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,28,183,30,183,25,218,27"/>
+</map>

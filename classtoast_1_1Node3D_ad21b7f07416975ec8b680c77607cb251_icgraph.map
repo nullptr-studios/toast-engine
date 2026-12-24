@@ -1,0 +1,20 @@
+<map id="toast::Node3D::getWorldTransform" name="toast::Node3D::getWorldTransform">
+<area shape="rect" id="Node000001" title="Returns the world matrix as of the last sync." alt="" coords="479,126,724,154"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#aeb6161043e36405708219088b617ee97" title="Returns the point of the volume nearest to point; point itself when it&#39;s inside." alt="" coords="233,9,431,54"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="548,120,389,57,390,52,553,119"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Volume.html#ab6d4babd69f8434823d6885f67272f95" title="Draws the box in debug_color; skipped while hidden or global." alt="" coords="235,83,428,111"/>
+<area shape="poly" id="edge3_Node000001_Node000010" title=" " alt="" coords="492,123,424,114,423,109,498,122"/>
+<area shape="rect" id="Node000012" href="$classaudio_1_1AudioBoxEmitter.html#ad09f6bcc64824d0bdbdc246021245aaa" title="Returns the closest point of the box." alt="" coords="244,147,420,191"/>
+<area shape="poly" id="edge5_Node000001_Node000012" title=" " alt="" coords="461,155,421,162,420,157,466,154"/>
+<area shape="rect" id="Node000014" href="$classaudio_1_1AmbienceVolume.html#ad60324866b34d9cbcd7b681d07233dea" title="Picks a spot inside the box." alt="" coords="242,216,422,261"/>
+<area shape="poly" id="edge8_Node000001_Node000014" title=" " alt="" coords="551,159,432,206,399,218,398,213,430,201,546,160"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html#adb7087e082ca4e9026911eb4427f5bcd" title="Returns the weight for a target: full inside, linear falloff over the blend distance,..." alt="" coords="6,5,184,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,31,186,32,184,27,219,28"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Volume.html#add0ccf96dc8ae66953ecd9cf4f9051fb" title="Lifecycle: registers the debug drawer." alt="" coords="25,74,165,102"/>
+<area shape="poly" id="edge4_Node000010_Node000011" title=" " alt="" coords="217,94,166,93,165,88,222,91"/>
+<area shape="rect" id="Node000013" href="$classaudio_1_1AudioBoxEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="7,149,183,194"/>
+<area shape="poly" id="edge6_Node000012_Node000013" title=" " alt="" coords="226,171,184,173,183,168,231,169"/>
+<area shape="poly" id="edge7_Node000013_Node000013" title=" " alt="" coords="132,135,119,130,95,128,73,130,59,135,54,141,55,149,50,149,48,139,56,130,72,125,95,123,121,125,137,133"/>
+<area shape="rect" id="Node000015" href="$classaudio_1_1AmbienceVolume.html#a99a8bd16e034691f91173ab59f7d45cb" title="Plays one random event at a random spot." alt="" coords="5,219,185,263"/>
+<area shape="poly" id="edge9_Node000014_Node000015" title=" " alt="" coords="224,240,185,243,185,237,229,239"/>
+</map>

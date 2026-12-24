@@ -1,0 +1,4 @@
+<map id="C API" name="C API">
+<area shape="rect" id="Node000002" href="$group__api__engine.html" title="The engine runtime: everything in toast_engine, what extensions link against." alt="" coords="5,5,71,33"/>
+<area shape="rect" id="Node000001" title="The plain C surface the editor and other non&#45;C++ hosts call into." alt="" coords="119,5,174,33"/>
+</map>

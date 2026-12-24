@@ -1,0 +1,7 @@
+<map id="toast::gizmo::SizeHandle" name="toast::gizmo::SizeHandle">
+<area shape="rect" id="Node000001" title="Where one handle sits." alt="" coords="5,106,189,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="7,5,94,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,46,65,81,84,105,78,106,60,83,51,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="118,5,170,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="134,46,105,107,101,104,129,48"/>
+</map>

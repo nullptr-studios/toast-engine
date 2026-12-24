@@ -1,0 +1,18 @@
+<map id="assets::Prefab::writeGroup" name="assets::Prefab::writeGroup">
+<area shape="rect" id="Node000001" title="Writes a .Group block, fields indented four spaces." alt="" coords="5,28,199,56"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="976,24,1069,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,33,446,20,743,8,836,3,876,3,928,8,968,19,963,19,927,14,876,9,836,9,743,14,446,25,200,38"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a0f8a7396bc37b236a42e3da16d9738d2" title="Writes one field line; arrays longer than 90 columns are split one element per continuation line." alt="" coords="510,53,695,81"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,44,496,59,493,64,199,49"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Prefab.html#a7137b65bc4905f3fba7cf4ea94df8db3" title="Writes a ..Subgroup block, fields indented eight spaces." alt="" coords="247,79,462,106"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="174,54,269,74,264,76,175,59"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="649,50,694,39,743,30,795,25,835,25,928,30,963,34,958,34,928,35,835,30,795,31,744,35,695,44,651,55"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#aa79fa1e6cdac1b8d43240967d205aed4" title="Formats a field value the way the text format writes it." alt="" coords="748,45,923,89"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="695,64,735,67,730,67,696,70"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#ad7702a30d5affbd148da6960f76b7646" title="Returns the text type name, e.g." alt="" coords="743,137,928,165"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="644,79,783,132,778,132,643,84"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="923,51,963,47,957,48,923,56"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="803,136,798,128,802,119,815,113,836,111,858,113,871,122,866,121,856,118,835,116,816,118,806,123,803,128,808,138"/>
+<area shape="poly" id="edge9_Node000008_Node000002" title=" " alt="" coords="382,104,477,148,542,172,616,193,694,208,774,212,814,209,853,202,890,190,926,174,955,152,979,124,996,93,1009,68,1013,65,1001,96,983,127,959,156,929,179,892,195,854,207,814,214,774,217,693,213,614,199,541,177,475,153,381,109"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="462,79,497,78,492,79,463,84"/>
+</map>

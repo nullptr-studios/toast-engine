@@ -1,5 +1,9 @@
 <map id="toast::params::DirectoryConfigSource" name="toast::params::DirectoryConfigSource">
-<area shape="rect" id="Node000001" title=" " alt="" coords="18,81,197,126"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ConfigSource.html" title=" " alt="" coords="5,5,210,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,47,110,81,105,79,106,51"/>
+<area shape="rect" id="Node000001" title="Group files in a folder: &lt;folder&gt;/&lt;group&gt;.toml, or .bson." alt="" coords="222,106,401,151"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ConfigSource.html" title="Somewhere group documents come from: a folder or a pack." alt="" coords="5,5,210,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,38,272,104,268,107,145,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="234,5,389,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="313,47,314,107,309,104,310,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="413,5,522,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="448,44,405,84,364,108,362,103,402,80,443,46"/>
 </map>

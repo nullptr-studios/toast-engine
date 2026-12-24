@@ -1,13 +1,18 @@
 <map id="engine/src/toast/scripting/lua_types.hpp" name="engine/src/toast/scripting/lua_types.hpp">
-<area shape="rect" id="Node000001" title="Small value types registered as Lua usertypes." alt="" coords="147,5,332,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,71,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,53,85,94,83,89,185,48"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="95,98,160,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,50,159,91,156,86,207,51"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="185,98,294,126"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="241,48,242,84,237,81,237,52"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="318,98,427,126"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="275,48,341,90,336,90,274,53"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="452,98,510,126"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="304,48,440,95,434,96,303,53"/>
+<area shape="rect" id="Node000001" title="Small value types Lua sees: type markers (Node3D, Texture) and the two color types." alt="" coords="145,5,331,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="180,174,245,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,34,110,43,74,55,42,74,16,99,9,118,13,132,26,145,48,156,106,171,167,182,162,183,104,176,46,161,23,149,8,135,3,117,12,97,39,69,72,50,108,38,147,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="27,98,92,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="189,53,103,93,101,89,192,48"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="117,98,226,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="223,49,194,88,190,84,219,52"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="250,98,359,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="256,48,287,86,282,85,255,53"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="384,98,442,126"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="285,48,374,91,369,92,284,53"/>
+<area shape="rect" id="Node000007" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="466,98,589,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="315,48,469,93,464,94,315,53"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="473,127,261,178,260,172,468,126"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="493,174,562,201"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="529,124,530,160,525,156,526,128"/>
 </map>

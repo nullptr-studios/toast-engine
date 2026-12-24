@@ -1,0 +1,29 @@
+<map id="editor::WorkspaceHost" name="editor::WorkspaceHost">
+<area shape="rect" id="Node000001" title="The IWorkspaceHost the editor extension creates in init and provides as a service." alt="" coords="813,243,981,270"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks." alt="" coords="445,23,618,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="632,24,672,26,713,32,753,43,790,62,814,81,834,104,864,155,884,204,895,243,890,241,879,206,860,157,829,107,810,85,788,67,751,48,712,37,672,31,633,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="21,15,146,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="161,27,447,33,443,37,162,32"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="453,75,610,120"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="624,90,708,98,750,109,790,126,825,152,854,183,891,243,886,242,850,187,822,156,788,131,749,114,707,103,625,95"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="32,93,135,121"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="150,103,454,97,451,102,151,108"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="480,159,582,186"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="597,173,690,182,790,203,834,220,874,242,869,242,832,225,788,208,689,187,598,178"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="455,212,608,240"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="623,231,815,249,810,250,624,236"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="17,212,150,240"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="165,223,456,224,453,228,166,228"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="486,264,577,292"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="592,281,685,285,789,280,850,270,845,272,789,285,685,290,593,286"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="447,316,616,378"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="630,343,709,335,788,316,836,294,875,272,879,270,839,298,790,321,710,340,631,348"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="5,436,162,464"/>
+<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="102,422,137,385,160,367,185,354,251,335,320,326,387,326,449,333,444,334,387,331,321,332,252,340,187,359,163,372,141,389,106,425"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="429,402,634,498"/>
+<area shape="poly" id="edge12_Node000013_Node000012" title=" " alt="" coords="177,447,429,447,427,452,177,452"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="432,526,631,605"/>
+<area shape="poly" id="edge14_Node000014_Node000012" title=" " alt="" coords="104,473,140,513,162,531,187,545,247,564,311,574,374,577,434,578,429,578,374,583,311,580,246,569,185,550,159,535,136,516,102,478"/>
+<area shape="poly" id="edge11_Node000001_Node000013" title=" " alt="" coords="648,427,719,404,788,371,819,347,846,319,885,272,889,269,850,323,822,351,790,376,721,409,650,432"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="645,533,719,501,755,479,787,454,826,408,856,355,877,306,890,272,894,269,882,308,861,357,831,411,791,458,758,484,722,506,646,538"/>
+</map>

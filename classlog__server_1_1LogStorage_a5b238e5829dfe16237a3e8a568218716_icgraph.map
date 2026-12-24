@@ -1,0 +1,7 @@
+<map id="log_server::LogStorage::addLogs" name="log_server::LogStorage::addLogs">
+<area shape="rect" id="Node000001" title="Writes a batch to the session file, hands each row to the subscribers and keeps it." alt="" coords="442,5,612,50"/>
+<area shape="rect" id="Node000002" href="$classlog__server_1_1LogStorage.html#a121c2f06f35acb88fe85e8649a357e22" title="Adds one row; same as addLogs() with a batch of one." alt="" coords="224,5,394,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="424,28,395,30,395,25,429,28"/>
+<area shape="rect" id="Node000003" href="$classlog__server_1_1LogStorage.html#a64cf05851a7d35e0f3d5482209c9c4df" title="Opens a new session CSV in the first usable candidate folder." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="206,28,176,30,176,25,211,27"/>
+</map>

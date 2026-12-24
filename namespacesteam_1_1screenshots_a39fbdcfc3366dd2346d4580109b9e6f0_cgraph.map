@@ -1,0 +1,15 @@
+<map id="steam::screenshots::take" name="steam::screenshots::take">
+<area shape="rect" id="Node000001" title="Takes a screenshot as if the user pressed the key, or sends SteamScreenshotRequested when hooked &#160;&lt;sp..." alt="" coords="5,73,154,118"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="46,72,45,63,51,54,62,48,80,46,98,49,110,57,105,58,96,54,79,51,64,53,54,58,50,64,51,73"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="202,81,299,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,93,188,94,183,96,155,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="220,80,216,72,219,63,231,57,250,55,271,57,283,66,278,66,269,62,250,60,233,62,223,67,221,72,225,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="362,29,532,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="299,80,379,61,374,62,300,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="397,81,496,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="299,93,384,95,379,96,300,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="347,157,546,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="289,107,397,151,392,152,288,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="412,28,407,20,412,11,425,5,447,3,470,5,484,14,479,14,468,10,447,8,426,10,415,15,413,20,418,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="413,156,407,148,412,139,425,133,447,131,470,133,484,142,479,142,468,138,447,136,426,138,415,143,413,148,417,158"/>
+</map>

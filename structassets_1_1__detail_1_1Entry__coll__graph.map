@@ -1,0 +1,28 @@
+<map id="assets::_detail::Entry" name="assets::_detail::Entry">
+<area shape="rect" id="Node000001" title="A registered type and the module that registered it." alt="" coords="766,450,924,478"/>
+<area shape="rect" id="Node000002" href="$structassets_1_1AssetTypeInfo.html" title="Everything the engine needs to know about one asset type." alt="" coords="499,358,661,386"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="637,389,805,449,800,450,636,394"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="161,72,286,99"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="299,73,344,72,390,77,436,90,477,113,505,139,527,171,545,206,558,242,574,310,580,359,576,357,569,311,553,244,540,208,523,174,501,143,473,117,434,95,389,82,344,77,302,78"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="191,128,256,155"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="270,139,385,146,439,154,476,168,500,189,520,213,550,266,569,318,579,359,574,357,564,320,545,269,516,216,496,192,474,173,438,160,385,151,272,144"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="190,181,256,209"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="271,194,385,202,439,211,476,224,513,254,542,291,563,328,576,359,571,357,558,330,537,294,509,258,474,229,437,217,384,208,273,199"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="136,232,311,277"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="301,280,345,294,410,310,476,327,550,357,544,358,474,332,409,315,343,299,302,285"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,365,55,393"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="68,366,78,364,189,354,276,354,475,364,501,367,496,368,475,369,276,359,190,360,79,369,72,370"/>
+<area shape="rect" id="Node000012" href="$structassets_1_1ImportResult.html" title="What an importer returns, the editor shows error in the import window when ok is false." alt="" coords="146,396,301,423"/>
+<area shape="poly" id="edge9_Node000012_Node000009" title=" " alt="" coords="69,387,79,389,147,400,143,404,78,394,71,392"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="127,448,320,475"/>
+<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="335,457,405,449,474,432,521,409,558,388,563,385,524,414,476,437,406,454,336,462"/>
+<area shape="poly" id="edge8_Node000002_Node000012" title=" " alt="" coords="316,403,475,389,511,386,506,387,475,394,317,408"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="168,500,278,527"/>
+<area shape="poly" id="edge10_Node000002_Node000015" title=" " alt="" coords="294,517,337,517,383,513,430,504,474,487,506,465,533,437,569,388,573,385,537,440,509,469,476,491,431,509,384,518,337,522,295,522"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="187,553,260,581"/>
+<area shape="poly" id="edge11_Node000002_Node000016" title=" " alt="" coords="275,573,321,578,372,577,425,568,474,547,495,530,513,511,542,465,562,420,573,388,577,384,567,422,547,468,518,514,498,534,476,551,427,573,373,582,321,583,276,579"/>
+<area shape="rect" id="Node000017" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="519,562,641,590"/>
+<area shape="poly" id="edge12_Node000001_Node000017" title=" " alt="" coords="628,553,807,479,813,478,630,558"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="172,609,274,637"/>
+<area shape="poly" id="edge13_Node000017_Node000018" title=" " alt="" coords="290,627,378,629,427,626,474,618,516,605,551,591,556,590,518,610,476,624,427,631,378,634,290,632"/>
+</map>

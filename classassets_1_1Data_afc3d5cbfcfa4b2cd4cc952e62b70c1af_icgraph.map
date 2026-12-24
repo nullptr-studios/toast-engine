@@ -1,0 +1,5 @@
+<map id="assets::Data::onReloaded" name="assets::Data::onReloaded">
+<area shape="rect" id="Node000001" title="Hook for derived classes to re&#45;read their cached fields after reload()." alt="" coords="205,5,392,33"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html#afdb3bd5e70372e700fa9774bb258bf6d" title="Rebuilds the root from new TOML, keeping the same schema, then calls onReloaded()." alt="" coords="5,5,157,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,19,157,22,157,17,192,19"/>
+</map>

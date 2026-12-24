@@ -1,0 +1,33 @@
+<map id="src/editor/gizmo_draw_list.hpp" name="src/editor/gizmo_draw_list.hpp">
+<area shape="rect" id="Node000001" title="editor::GizmoDrawList, the renderer&#45;neutral shape of the transform gizmo for one frame" alt="" coords="353,5,518,50"/>
+<area shape="rect" id="Node000002" href="$gizmo__builder_8hpp.html" title="Turns the gizmo&#39;s state into an editor::GizmoDrawList, and draws a list through debug lines." alt="" coords="173,98,378,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="377,59,302,100,300,95,382,56"/>
+<area shape="rect" id="Node000005" href="$workspace_8hpp.html" title="Workspace: one open scene or prefab tab in the editor, as an engine node owner." alt="" coords="343,182,528,210"/>
+<area shape="poly" id="edge20_Node000001_Node000005" title=" " alt="" coords="437,64,438,183,433,180,434,68"/>
+<area shape="rect" id="Node000012" href="$viewport_8hpp.html" title="editor::IViewport, the service a renderer extension provides so the editor can show its picture" alt="" coords="535,98,706,126"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="499,54,594,97,588,98,498,59"/>
+<area shape="rect" id="Node000003" href="$gizmo__draw_8cpp.html" title="buildGizmoDrawList() turns a GizmoRenderState into world&#45;space lines and triangles." alt="" coords="108,275,299,302"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="267,139,211,276,207,273,262,141"/>
+<area shape="rect" id="Node000004" href="$gizmo__fallback_8cpp.html" title=" " alt="" coords="5,182,218,210"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="234,135,139,184,136,179,237,131"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="315,131,412,181,407,182,314,136"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="391,216,238,277,236,272,385,216"/>
+<area shape="rect" id="Node000006" href="$editor__extension_8cpp.html" title="The editor library is loaded by the engine like any other extension (TOAST_EXTENSION at the bottom of..." alt="" coords="323,275,545,302"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="437,223,436,276,432,273,433,227"/>
+<area shape="rect" id="Node000009" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="569,275,752,302"/>
+<area shape="poly" id="edge7_Node000005_Node000009" title=" " alt="" coords="483,213,631,274,625,274,482,219"/>
+<area shape="rect" id="Node000011" href="$workspace__ruler_8cpp.html" title=" " alt="" coords="776,266,932,311"/>
+<area shape="poly" id="edge8_Node000005_Node000011" title=" " alt="" coords="516,211,765,264,778,269,773,269,764,269,515,216"/>
+<area shape="poly" id="edge12_Node000012_Node000003" title=" " alt="" coords="517,122,427,142,378,157,333,176,296,199,263,227,215,277,212,272,259,223,293,195,330,171,377,152,425,137,522,121"/>
+<area shape="poly" id="edge10_Node000012_Node000006" title=" " alt="" coords="607,137,578,180,541,220,500,252,460,277,458,272,497,248,538,216,574,176,602,140"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="629,139,660,276,655,273,625,143"/>
+<area shape="poly" id="edge19_Node000012_Node000011" title=" " alt="" coords="722,119,780,137,806,152,829,172,844,194,853,219,857,268,853,264,848,220,839,196,826,175,803,157,777,142,721,124"/>
+<area shape="rect" id="Node000013" href="$fly__camera_8cpp.html" title=" " alt="" coords="956,275,1142,302"/>
+<area shape="poly" id="edge11_Node000012_Node000013" title=" " alt="" coords="709,127,783,145,858,171,909,196,958,223,1033,275,1028,274,955,228,907,200,856,176,781,150,709,132"/>
+<area shape="rect" id="Node000014" href="$workspace__events_8hpp.html" title="The events the editor extension and the C# editor app talk through." alt="" coords="659,174,815,218"/>
+<area shape="poly" id="edge14_Node000012_Node000014" title=" " alt="" coords="653,132,709,173,703,173,651,138"/>
+<area shape="poly" id="edge15_Node000014_Node000006" title=" " alt="" coords="652,223,479,277,478,272,647,224"/>
+<area shape="poly" id="edge17_Node000014_Node000009" title=" " alt="" coords="711,229,673,277,671,272,707,231"/>
+<area shape="poly" id="edge18_Node000014_Node000011" title=" " alt="" coords="777,225,829,266,824,265,776,230"/>
+<area shape="poly" id="edge16_Node000014_Node000013" title=" " alt="" coords="827,221,1006,274,1001,274,826,226"/>
+</map>

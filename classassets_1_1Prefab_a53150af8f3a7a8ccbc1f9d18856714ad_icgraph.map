@@ -1,7 +1,16 @@
 <map id="assets::Prefab::toFile" name="assets::Prefab::toFile">
-<area shape="rect" id="Node000001" title="Serializes to the human&#45;readable text format." alt="" coords="230,29,387,57"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="343,14,332,10,308,8,286,10,274,15,271,20,276,30,271,28,265,20,270,11,285,5,308,3,334,5,349,14"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a931fb83c5d2514520089edca16028f78" title="Convenience wrapper that delegates to toFile() or toBinary() based on mode." alt="" coords="5,29,182,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,43,182,46,182,41,217,43"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="129,14,117,10,93,8,71,10,59,15,56,20,62,29,56,29,51,20,55,11,70,5,94,3,119,5,134,14"/>
+<area shape="rect" id="Node000001" title="Writes the text format, starting with ~format @int = 7; long arrays and signal lists wrap at 90 colum..." alt="" coords="821,74,979,102"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a48df66b81c31d860079a0d662d00c4ca" title="Returns toFile() for SaveMode::editor or toBinary() for SaveMode::game, after validate()." alt="" coords="597,74,773,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="803,88,774,91,774,85,808,88"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,10,271,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="646,66,601,45,548,27,478,15,405,10,270,12,269,7,405,4,478,10,550,22,603,40,651,66"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a4f886721377dca3327628f7e178192b1" title="Saves a subtree as a prefab file and replaces it with an instance of that file." alt="" coords="319,36,549,63"/>
+<area shape="poly" id="edge3_Node000002_Node000012" title=" " alt="" coords="579,72,528,67,528,61,584,72"/>
+<area shape="rect" id="Node000014" href="$editor__extension_8cpp.html#ade72144d310cac6efd55674a9a6e94b6" title="Writes a prefab asset in game format for a build." alt="" coords="367,112,501,139"/>
+<area shape="poly" id="edge5_Node000002_Node000014" title=" " alt="" coords="579,104,502,118,501,113,584,103"/>
+<area shape="rect" id="Node000015" href="$editor__extension_8cpp.html#aa237411349820495d4b7d2be9b6ad5bc" title="Writes a new prefab file holding one node of a type, named after the file." alt="" coords="361,188,507,215"/>
+<area shape="poly" id="edge7_Node000002_Node000015" title=" " alt="" coords="642,108,550,153,469,190,467,184,548,148,637,110"/>
+<area shape="poly" id="edge4_Node000012_Node000003" title=" " alt="" coords="301,39,272,38,271,33,306,38"/>
+<area shape="poly" id="edge6_Node000014_Node000014" title=" " alt="" coords="475,96,462,93,434,90,408,92,393,97,389,102,396,112,391,110,384,103,390,93,406,87,434,85,463,87,481,96"/>
+<area shape="poly" id="edge8_Node000015_Node000015" title=" " alt="" coords="475,172,462,169,434,166,408,168,393,173,389,178,396,188,391,186,384,179,390,169,406,163,434,161,463,163,481,173"/>
 </map>

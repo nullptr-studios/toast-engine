@@ -1,0 +1,19 @@
+<map id="input::InputFrame::set" name="input::InputFrame::set">
+<area shape="rect" id="Node000001" title="Writes a sample, replacing one already there." alt="" coords="452,74,616,102"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFrame.html#a549cb54614861e7d14491576a2f90979" title="Writes one number, for axis1d and scroll codes." alt="" coords="233,74,404,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="434,88,405,90,404,85,439,87"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputFrame.html#a9b33c6043c4af0918dbc4f3c66ed8236" title="Writes a vector, for axis2d and cursor codes." alt="" coords="246,5,390,50"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="465,69,391,50,391,45,470,69"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1InputFrame.html#a551f20cb85a18fb4ace0cc8036978bb3" title="Writes a button." alt="" coords="246,125,390,170"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="470,106,391,130,390,125,465,107"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="5,75,185,119"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,93,186,96,185,91,220,91"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1MouseProvider.html#a49602261426754bd6e350b28e66fcd5b" title="Reads the hardware, once a frame before the actions." alt="" coords="15,5,175,50"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="247,70,175,52,175,46,252,68"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="229,56,171,76,168,72,234,53"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="228,29,176,30,175,25,233,26"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="228,128,185,120,185,115,234,128"/>
+<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="237,117,231,115,216,102,207,89,197,77,183,65,164,53,164,48,186,60,201,73,211,86,220,98,234,111,243,118"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1KeyboardProvider.html#a4284245746f729420b011a6668616ebf" title="Reads the hardware, once a frame before the actions." alt="" coords="6,144,184,189"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="228,155,185,162,184,156,234,155"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="assets::Script::setData" name="assets::Script::setData">
+<area shape="rect" id="Node000001" title="Replaces the source, used by hot reload." alt="" coords="223,14,390,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a50291c7e9e5ae099fcdca733b267659c" title="Reloads everything in the pending set, then sends the matching events." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,28,175,30,175,25,210,27"/>
+</map>

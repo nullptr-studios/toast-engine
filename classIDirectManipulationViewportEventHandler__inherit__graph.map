@@ -1,0 +1,5 @@
+<map id="IDirectManipulationViewportEventHandler" name="IDirectManipulationViewportEventHandler">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,213,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1trackpad_1_1__detail_1_1ViewportHandler.html" title="Receives DirectManipulation&#39;s callbacks for a tracker and passes them to its ViewportState." alt="" coords="23,98,195,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,64,111,99,107,97,107,68"/>
+</map>

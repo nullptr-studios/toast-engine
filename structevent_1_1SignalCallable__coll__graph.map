@@ -1,0 +1,13 @@
+<map id="event::SignalCallable" name="event::SignalCallable">
+<area shape="rect" id="Node000001" title="One function of the target, and whether it can be connected." alt="" coords="151,330,310,358"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,132,120,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,172,78,205,83,240,94,274,113,304,131,318,153,331,148,331,128,323,109,308,89,276,78,241,73,205,74,177"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="76,63,80,131,74,131,75,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="155,123,306,168"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,182,233,331,228,329,228,184"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="168,14,296,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="233,54,233,123,228,122,230,59"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="330,132,379,159"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="357,173,357,205,351,240,340,276,321,308,305,322,285,332,284,327,301,317,316,304,335,274,346,239,351,204,354,177"/>
+</map>

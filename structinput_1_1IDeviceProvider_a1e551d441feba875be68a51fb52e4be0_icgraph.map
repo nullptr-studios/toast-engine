@@ -1,0 +1,7 @@
+<map id="input::IDeviceProvider::codes" name="input::IDeviceProvider::codes">
+<area shape="rect" id="Node000001" title="Lists its keycodes, for input::allKeycodes() and the default resolve()." alt="" coords="219,29,384,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="335,14,323,10,301,8,282,10,269,15,264,21,265,30,261,27,259,19,266,10,280,5,301,3,325,5,340,14"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1IDeviceProvider.html#a49a7f414e925652fa017aefd55af4dd4" title="Finds the keycode with a name." alt="" coords="5,29,171,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="201,52,171,54,171,49,206,51"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="121,14,110,10,88,8,68,10,56,15,51,21,52,29,47,28,46,19,53,10,67,5,88,3,111,5,126,14"/>
+</map>

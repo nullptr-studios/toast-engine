@@ -1,0 +1,37 @@
+<map id="editor::WorkspaceHost::current" name="editor::WorkspaceHost::current">
+<area shape="rect" id="Node000001" title="Returns the host installed by the editor extension." alt="" coords="851,230,1020,275"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,109,531,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="921,215,904,175,879,127,845,83,825,64,802,48,752,29,698,23,643,27,589,39,538,56,492,75,424,111,421,107,490,70,536,51,588,33,642,21,698,17,753,24,805,43,828,59,849,79,884,125,909,172,926,217"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#a7257349a6f67492796cbc66d8a1408e0" title="Returns the first extension tool that wants mouse moves." alt="" coords="579,57,803,85"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="911,216,866,157,836,126,802,100,777,88,777,83,805,96,840,122,870,153,916,218"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#aa60c8a987a10436babe8a129b6376f21" title="Updates the preview, draws the ruler and sends RulerChanged if labels moved." alt="" coords="592,299,790,326"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="834,279,804,290,758,301,757,295,803,285,839,278"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="316,349,481,377"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="899,284,855,316,804,340,720,361,634,371,552,374,482,373,481,367,552,369,633,366,719,356,802,335,852,312,894,286"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="31,366,192,411"/>
+<area shape="poly" id="edge12_Node000001_Node000014" title=" " alt="" coords="912,286,866,338,837,361,804,379,724,406,640,424,555,433,470,436,390,433,315,426,192,408,192,403,315,421,390,428,470,430,554,428,639,419,723,401,802,374,834,357,862,334,907,289"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#a0559a0e9a3d76a35bcdafd44f5741acc" title="Returns whether any extension tool is mid&#45;gesture." alt="" coords="592,109,790,137"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="899,219,855,184,802,151,774,140,774,135,805,146,858,180,904,220"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#ae7374e99d242614592939c66a0534e50" title="Offers a mouse button to extension tools in order." alt="" coords="586,161,796,206"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="837,226,772,209,772,203,842,225"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#a6e264efaf6599a7230e2e33f01df89cc" title="Returns whether clicking may select nodes." alt="" coords="591,230,791,275"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="833,253,792,255,791,250,839,252"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1Workspace.html#a11eedd2cd8fcf5bd1895aa8cf82ba915" title="Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees t..." alt="" coords="620,452,762,496"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="919,287,873,362,842,401,805,435,763,458,761,452,802,430,838,397,869,359,914,290"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,103,289,76,217,48,177,36,176,31,219,43,291,71,356,101"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="301,107,193,88,191,83,305,104"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="248,125,219,126,217,121,252,122"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="301,142,193,163,191,158,305,139"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,213,218,241"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="352,146,291,175,219,203,178,215,175,210,217,198,289,170,356,142"/>
+<area shape="poly" id="edge8_Node000011_Node000002" title=" " alt="" coords="592,90,482,111,480,106,596,87"/>
+<area shape="poly" id="edge10_Node000012_Node000013" title=" " alt="" coords="589,330,482,351,481,346,595,329"/>
+<area shape="poly" id="edge11_Node000013_Node000014" title=" " alt="" coords="298,373,193,384,192,379,302,371"/>
+<area shape="poly" id="edge15_Node000015_Node000002" title=" " alt="" coords="574,124,532,126,531,121,579,122"/>
+<area shape="poly" id="edge17_Node000016_Node000002" title=" " alt="" coords="569,159,470,140,469,135,574,158"/>
+<area shape="poly" id="edge19_Node000017_Node000002" title=" " alt="" coords="594,225,578,220,491,178,423,140,423,135,493,174,580,215,599,225"/>
+</map>

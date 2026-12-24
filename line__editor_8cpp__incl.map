@@ -1,0 +1,18 @@
+<map id="engine/src/toast/settings/console/line_editor.cpp" name="engine/src/toast/settings/console/line_editor.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="127,5,309,50"/>
+<area shape="rect" id="Node000002" href="$line__editor_8hpp.html" title="The console&#39;s single&#45;line UTF&#45;8 text buffer with a cursor." alt="" coords="97,98,214,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,48,177,87,172,84,200,52"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/algorithm.html" title=" " alt="" coords="238,98,323,126"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="235,48,264,85,259,85,234,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="181,249,247,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,128,59,141,27,157,16,167,9,177,9,188,15,200,29,215,46,228,85,246,127,256,168,262,163,263,126,261,84,251,43,233,25,219,10,203,4,189,4,175,12,163,24,153,57,136,98,124"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="25,174,83,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="136,128,86,166,82,162,139,124"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="107,174,203,201"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="157,124,158,159,153,157,154,129"/>
+<area shape="rect" id="Node000006" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="227,174,355,201"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="180,124,256,165,251,167,179,129"/>
+<area shape="rect" id="Node000007" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="379,174,502,201"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="206,124,377,168,373,171,206,129"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="403,202,262,249,261,244,397,202"/>
+</map>

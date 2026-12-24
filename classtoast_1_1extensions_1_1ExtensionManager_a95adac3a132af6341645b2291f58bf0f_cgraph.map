@@ -1,0 +1,33 @@
+<map id="toast::extensions::ExtensionManager::checkoutVersion" name="toast::extensions::ExtensionManager::checkoutVersion">
+<area shape="rect" id="Node000001" title="Checks out the commit an entry should be at." alt="" coords="5,258,214,320"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions_1_1git.html#aabb9b47659ce799e4f5322bec736ca0d" title="Checks out a commit, detached." alt="" coords="262,29,403,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,256,179,173,217,126,260,84,268,81,264,85,263,88,221,130,184,176,130,259"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions_1_1git.html#ad1611bb31f7f825195da3233e6d50f77" title="git fetch &#45;&#45;quiet &#45;&#45;tags &#45;&#45;force origin" alt="" coords="262,123,403,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="148,256,201,217,260,177,271,173,267,177,263,182,204,221,152,260"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="286,191,379,219"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="189,255,261,228,279,223,275,226,263,233,192,260"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1extensions_1_1git.html#af1a097a29fca3b3ec6cef6f796e0d0b2" title="Returns the checked&#45;out commit." alt="" coords="262,267,403,311"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="213,287,249,288,244,290,215,291"/>
+<area shape="rect" id="Node000006" href="$namespacetoast_1_1extensions_1_1git.html#a68e7990d8d1a6a9cbf6b7cef3274ea4f" title="git rev&#45;parse &#45;&#45;verify of ref^{commit}" alt="" coords="476,275,617,319"/>
+<area shape="poly" id="edge20_Node000001_Node000006" title=" " alt="" coords="214,313,262,321,332,326,403,321,463,315,458,317,403,326,332,331,261,326,215,319"/>
+<area shape="rect" id="Node000013" href="$namespacetoast_1_1extensions_1_1git.html#a56a14e5dba68d14eb53ccb3c4f4ddb49" title="Tells whether name is a tag (as opposed to a branch or commit)." alt="" coords="476,368,617,413"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="210,318,262,332,463,374,458,377,261,337,211,323"/>
+<area shape="rect" id="Node000014" href="$namespacetoast_1_1extensions_1_1git.html#a35f0eb946fa21977fb6f30d906d24952" title="Returns the highest tag by version number." alt="" coords="262,465,403,510"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="147,318,297,454,293,456,145,323"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="291,28,290,19,297,10,311,5,332,3,356,5,371,13,366,15,354,10,332,8,312,10,300,15,295,21,296,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="291,122,290,113,297,104,311,98,332,96,356,99,371,107,366,108,354,104,332,101,312,103,300,108,295,114,296,123"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="291,265,290,257,297,248,311,242,332,240,356,243,371,251,366,252,354,248,332,245,312,247,300,252,295,258,296,267"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="403,289,463,293,458,295,404,294"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="506,273,504,265,511,256,526,250,547,248,570,251,585,259,580,260,569,256,547,253,527,255,514,260,509,266,511,275"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1process.html#a6f642e13043903633087d8ceb65e28f8" title="Runs program and returns its output." alt="" coords="690,376,860,404"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="612,317,643,329,732,370,727,370,641,334,612,323"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="736,375,730,368,735,358,750,352,775,350,802,352,818,361,813,361,800,358,775,355,751,357,738,362,735,367,741,377"/>
+<area shape="poly" id="edge13_Node000013_Node000007" title=" " alt="" coords="617,388,677,390,672,391,618,393"/>
+<area shape="poly" id="edge14_Node000013_Node000013" title=" " alt="" coords="506,366,504,358,511,349,526,343,547,341,570,344,585,353,580,353,569,349,547,347,527,349,514,353,509,359,510,369"/>
+<area shape="poly" id="edge16_Node000014_Node000007" title=" " alt="" coords="403,472,642,422,705,409,710,408,643,428,404,477"/>
+<area shape="poly" id="edge18_Node000014_Node000014" title=" " alt="" coords="291,463,290,455,297,446,311,441,332,439,356,441,371,450,366,450,354,446,332,444,312,446,300,451,295,457,296,466"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/getline.html#" title=" " alt="" coords="500,487,594,515"/>
+<area shape="poly" id="edge17_Node000014_Node000012" title=" " alt="" coords="403,489,486,497,481,497,404,495"/>
+<area shape="rect" id="Node000015" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/max_element.html#" title=" " alt="" coords="451,539,642,567"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="402,508,452,524,481,535,476,534,450,529,401,513"/>
+</map>

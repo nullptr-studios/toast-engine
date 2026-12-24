@@ -1,0 +1,18 @@
+<map id="event::ThreadListener::subscribe" name="event::ThreadListener::subscribe">
+<area shape="rect" id="Node000001" title="Subscribes to TEvent without a label (stored as &quot;unnamed&quot;)." alt="" coords="5,53,169,98"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="460,5,559,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,62,446,25,444,30,170,67"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1ThreadListener.html#a0f615bfeb8b655d5a6a9c8e7773a433c" title="Subscribes to TEvent with a label; the callback runs in this object&#39;s pollEvents()." alt="" coords="217,82,380,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,84,204,90,199,92,170,89"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="353,79,427,49,460,38,455,40,429,54,355,84"/>
+<area shape="rect" id="Node000004" href="$classevent_1_1ThreadListener.html#ad217754ddeceafbee7c5557b99c0b769" title="Switches receiving and running on or off." alt="" coords="639,78,803,123"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="380,95,428,93,529,91,627,96,621,97,529,97,428,98,381,100"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="653,147,789,174"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="337,125,381,146,429,162,482,170,537,173,640,171,635,172,537,179,481,176,427,167,379,151,337,130"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="464,227,556,254"/>
+<area shape="poly" id="edge6_Node000003_Node000009" title=" " alt="" coords="324,125,371,166,429,206,454,221,448,220,427,211,368,170,322,130"/>
+<area shape="rect" id="Node000010" href="$classevent_1_1ThreadListener.html#abdaf6bbe2f4f23ac9dc17abfa27da11b" title="Registers the hidden receiver for TEvent if it isn&#39;t there yet." alt="" coords="428,108,591,152"/>
+<area shape="poly" id="edge7_Node000003_Node000010" title=" " alt="" coords="380,112,415,118,410,119,381,117"/>
+<area shape="poly" id="edge8_Node000010_Node000004" title=" " alt="" coords="591,116,626,113,621,114,592,121"/>
+<area shape="poly" id="edge9_Node000010_Node000005" title=" " alt="" coords="592,139,640,148,635,149,592,144"/>
+</map>

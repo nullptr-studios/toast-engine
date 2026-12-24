@@ -1,0 +1,6 @@
+<map id="input::DeviceRegistry::addGamepadFilter" name="input::DeviceRegistry::addGamepadFilter">
+<area shape="rect" id="Node000001" title="Adds a gamepad filter." alt="" coords="236,21,397,66"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#gaa730c2ce2f1163d62bebe5e0f3e54ad9" title="Makes the built&#45;in gamepad device leave some pads alone, for an extension that drives them itself." alt="" coords="5,29,188,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,43,188,46,188,41,223,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="133,14,121,10,96,8,74,10,61,15,58,20,64,29,58,29,53,20,58,11,72,5,97,3,122,5,138,14"/>
+</map>

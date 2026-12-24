@@ -1,0 +1,6 @@
+<map id="event::fromProtoSource" name="event::fromProtoSource">
+<area shape="rect" id="Node000001" title="Inverse of toProtoSource(), an out&#45;of&#45;range value from the wire isn&#39;t checked." alt="" coords="252,29,427,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="378,14,366,10,339,8,315,10,301,15,298,20,304,30,299,28,293,20,298,11,314,5,339,3,367,5,383,14"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1ProtoTraits_3_01SignalState_01_4.html#a26a0a457895e944c4f79762688031b41" title=" " alt="" coords="5,21,204,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,43,204,46,204,41,239,43"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="assets::ImportedFile" name="assets::ImportedFile">
+<area shape="rect" id="Node000001" title="One file an importer wrote, recorded through ImportContext::wrote() so the editor can give it a ...." alt="" coords="150,224,303,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,160,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,157,210,222,205,224,113,162"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="183,123,270,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,165,229,224,224,222,224,168"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="149,5,288,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="223,63,228,124,223,122,220,68"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="303,123,390,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="322,160,244,225,241,221,317,161"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="311,14,414,42"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="360,55,351,124,346,121,356,59"/>
+</map>

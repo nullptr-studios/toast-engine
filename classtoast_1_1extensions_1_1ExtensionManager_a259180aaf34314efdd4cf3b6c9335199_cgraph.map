@@ -1,0 +1,8 @@
+<map id="toast::extensions::ExtensionManager::pruneReflection" name="toast::extensions::ExtensionManager::pruneReflection">
+<area shape="rect" id="Node000001" title="Deletes the cached reflection of extensions that aren&#39;t active, so the editor stops offering their ty..." alt="" coords="5,29,258,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="82,28,80,19,89,10,106,5,132,3,160,5,178,14,173,14,158,10,131,8,107,10,92,15,85,21,87,30"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="317,11,470,39"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,36,303,34,298,35,259,41"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/remove.html#" title=" " alt="" coords="306,63,481,91"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="258,61,293,67,287,67,258,67"/>
+</map>

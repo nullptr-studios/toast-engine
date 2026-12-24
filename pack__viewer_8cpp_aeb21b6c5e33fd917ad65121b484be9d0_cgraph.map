@@ -1,0 +1,9 @@
+<map id="_detail::printNode" name="_detail::printNode">
+<area shape="rect" id="Node000001" title="Prints a node&#39;s children with ├── / └── connectors." alt="" coords="5,57,143,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="241,5,334,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,54,228,33,223,36,135,59"/>
+<area shape="rect" id="Node000003" href="$structpack_1_1Entry.html#a892c86cb85965149701c7f22dec65564" title="Tells whether the blob is LZ4 data that needs decompress()." alt="" coords="191,57,384,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,69,178,70,172,72,144,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="248,109,326,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="134,83,235,109,231,111,134,88"/>
+</map>

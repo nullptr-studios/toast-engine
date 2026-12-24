@@ -1,0 +1,5 @@
+<map id="toast::WorkspaceHistory::beginMerge" name="toast::WorkspaceHistory::beginMerge">
+<area shape="rect" id="Node000001" title="Diffs the three snapshots node by node and collects conflicts." alt="" coords="234,5,414,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a537066c1cc0440a854400f6e90b46fce" title="Starts a three&#45;way merge for cherry&#45;pick or merge." alt="" coords="5,5,186,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,28,186,30,186,25,221,27"/>
+</map>

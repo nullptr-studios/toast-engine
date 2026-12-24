@@ -1,0 +1,14 @@
+<map id="audio::MusicPlayer::setParameter" name="audio::MusicPlayer::setParameter">
+<area shape="rect" id="Node000001" title="Sets a parameter of playing tracks as 1 or 0." alt="" coords="5,28,150,72"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="410,5,551,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,42,395,23,393,28,150,47"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1MusicPlayer.html#ad9508e9bce7a5b03d8888b003429798a" title="Sets a parameter of playing tracks, logs a warning when a track doesn&#39;t have it." alt="" coords="198,57,342,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,58,185,65,180,67,151,63"/>
+<area shape="poly" id="edge6_Node000003_Node000002" title=" " alt="" coords="342,56,417,37,412,39,343,61"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/bit_cast.html#" title=" " alt="" coords="430,57,530,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="342,74,417,73,412,74,343,79"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="404,109,556,154"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="343,94,392,109,387,109,343,100"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="390,177,570,205"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="298,99,340,133,391,163,406,172,401,171,389,168,337,137,296,105"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="toast::Volume::destroy" name="toast::Volume::destroy">
+<area shape="rect" id="Node000001" title="Lifecycle: unregisters the debug drawer." alt="" coords="5,29,174,57"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#a1ccd36b568cec068954f81b1f52b7406" title="Removes node&#39;s drawer, if any." alt="" coords="222,29,429,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,41,208,43,203,43,174,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="285,28,278,20,284,11,300,5,325,3,353,5,369,14,364,14,352,10,325,8,301,10,287,15,284,20,290,30"/>
+</map>

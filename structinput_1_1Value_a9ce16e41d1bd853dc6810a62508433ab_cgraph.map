@@ -1,0 +1,12 @@
+<map id="input::Value::as" name="input::Value::as">
+<area shape="rect" id="Node000001" title="Reads the value as a vector." alt="" coords="5,68,127,96"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga6c729ba158ed04605de29c2656656a32" title="Returns the value of a 2D action." alt="" coords="175,68,268,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,79,162,81,157,83,128,84"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="194,67,190,59,193,50,204,44,221,41,240,44,251,52,246,52,238,49,221,47,206,49,197,53,195,59,199,68"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="316,29,495,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="268,69,325,60,319,61,269,75"/>
+<area shape="rect" id="Node000038" href="$namespaceinput_1_1__detail.html#ae781b9b1dfcf254cd1d5dd929fe447cd" title="Reads a 2D action." alt="" coords="326,105,486,133"/>
+<area shape="poly" id="edge5_Node000002_Node000038" title=" " alt="" coords="269,89,322,102,317,102,268,94"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="373,28,368,20,373,11,385,5,406,3,428,5,441,14,435,14,426,10,406,8,387,10,376,15,374,20,378,30"/>
+<area shape="poly" id="edge6_Node000038_Node000038" title=" " alt="" coords="374,104,368,96,373,87,385,81,406,79,428,81,441,91,435,90,426,86,406,84,387,86,376,91,374,96,378,106"/>
+</map>

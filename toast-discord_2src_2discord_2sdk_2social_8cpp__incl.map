@@ -1,0 +1,31 @@
+<map id="toast&#45;discord/src/discord/sdk/social.cpp" name="toast&#45;discord/src/discord/sdk/social.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="347,5,527,50"/>
+<area shape="rect" id="Node000002" href="$toast-discord_2src_2discord_2sdk_2internal_8hpp.html" title="What the files that call Discord&#39;s SDK share." alt="" coords="330,98,430,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="424,49,400,87,396,83,420,52"/>
+<area shape="rect" id="Node000027" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/algorithm.html" title=" " alt="" coords="454,98,538,126"/>
+<area shape="poly" id="edge17_Node000001_Node000027" title=" " alt="" coords="453,48,480,85,475,84,452,53"/>
+<area shape="rect" id="Node000003" href="$discord_8hpp.html" title="Presence, invites, sign&#45;in, friends, messages, lobbies and voice." alt="" coords="103,174,211,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,128,212,171,211,166,342,125"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/map.html" title=" " alt="" coords="5,249,56,277"/>
+<area shape="poly" id="edge11_Node000002_Node000004" title=" " alt="" coords="328,120,191,141,125,156,99,166,80,176,67,188,56,203,41,236,36,233,51,201,63,185,77,172,96,161,123,151,190,135,332,116"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="351,249,409,277"/>
+<area shape="poly" id="edge13_Node000002_Node000005" title=" " alt="" coords="382,124,382,235,377,232,378,128"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="95,249,158,277"/>
+<area shape="poly" id="edge16_Node000002_Node000009" title=" " alt="" coords="327,117,265,125,194,136,131,153,108,163,93,175,87,189,89,205,107,238,102,238,84,207,81,189,88,172,105,159,129,148,193,131,265,120,332,115"/>
+<area shape="rect" id="Node000010" href="$discord__events_8hpp.html" title="Events the extension sends when Discord answers or something happens." alt="" coords="526,174,685,201"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="420,124,553,168,548,169,420,129"/>
+<area shape="rect" id="Node000022" href="$toast-discord_2src_2discord_2sdk_8hpp.html" title="Discord&#39;s own API." alt="" coords="418,174,502,201"/>
+<area shape="poly" id="edge8_Node000002_Node000022" title=" " alt="" coords="395,124,437,163,432,163,393,129"/>
+<area shape="rect" id="Node000024" href="$toast-discord_2src_2discord_2session_8hpp.html" title="The connection to Discord, driven by the extension and the editor." alt="" coords="809,174,919,201"/>
+<area shape="poly" id="edge9_Node000002_Node000024" title=" " alt="" coords="430,121,442,123,616,147,796,173,791,173,615,152,441,128,430,126"/>
+<area shape="rect" id="Node000028" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="708,174,785,201"/>
+<area shape="poly" id="edge12_Node000002_Node000028" title=" " alt="" coords="430,121,442,123,567,146,696,173,690,173,566,151,441,128,430,126"/>
+<area shape="rect" id="Node000042" href="$log_8hpp.html" title="Logging macros, asserts and the debugger break hook." alt="" coords="236,174,342,201"/>
+<area shape="poly" id="edge14_Node000002_Node000042" title=" " alt="" coords="366,125,319,166,316,161,361,127"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="136,204,67,244,64,239,133,200"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="197,199,338,246,333,248,197,205"/>
+<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="154,200,140,236,136,233,150,203"/>
+<area shape="poly" id="edge7_Node000010_Node000005" title=" " alt="" coords="568,202,424,250,423,245,562,202"/>
+<area shape="poly" id="edge10_Node000024_Node000005" title=" " alt="" coords="811,199,798,204,425,259,424,253,797,199,806,200"/>
+<area shape="poly" id="edge15_Node000042_Node000005" title=" " alt="" coords="306,199,355,240,349,239,304,204"/>
+</map>

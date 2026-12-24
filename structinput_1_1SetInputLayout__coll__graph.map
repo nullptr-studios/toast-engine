@@ -1,0 +1,17 @@
+<map id="input::SetInputLayout" name="input::SetInputLayout">
+<area shape="rect" id="Node000001" title="Send it to change the layout of a PlayerController." alt="" coords="153,347,313,374"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="27,224,258,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,262,226,346,220,346,160,266"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="70,49,56,96,54,123,58,150,70,172,86,192,123,222,118,224,82,195,65,175,53,152,48,123,51,95,71,44"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="68,114,209,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="98,44,134,113,129,114,98,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="209,5,268,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,45,257,81,261,121,257,163,251,183,240,201,227,215,210,225,207,221,223,211,236,198,246,181,252,162,256,121,252,81,246,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="214,47,153,116,149,112,217,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="113,156,104,177,102,188,105,199,113,211,125,223,120,224,109,214,100,201,97,188,99,175,115,151"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="302,224,388,251"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="325,262,247,348,244,344,320,263"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="297,106,436,151"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="361,164,350,225,345,222,357,168"/>
+</map>

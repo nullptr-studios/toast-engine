@@ -1,0 +1,18 @@
+<map id="scripting::_detail::dataFieldOrNil" name="scripting::_detail::dataFieldOrNil">
+<area shape="rect" id="Node000001" title="Top&#45;level field name of a loaded data asset." alt="" coords="5,144,135,189"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="28,143,27,134,34,125,49,119,70,117,94,120,109,128,104,130,92,125,70,123,50,125,37,129,32,135,34,143"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" title="Converts a data asset value into a Lua value." alt="" coords="183,152,392,180"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="134,164,169,165,165,168,136,169"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="250,152,244,144,249,134,264,128,287,126,313,128,328,137,323,137,312,133,287,131,265,133,252,138,249,143,255,152"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="462,5,620,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="305,150,362,107,439,60,455,55,450,58,441,65,365,111,308,154"/>
+<area shape="rect" id="Node000018" href="$structscripting_1_1Color3.html#a8bf7bbc6b40f4a82912af6528a0474bb" title="Black." alt="" coords="474,75,609,119"/>
+<area shape="poly" id="edge4_Node000002_Node000018" title=" " alt="" coords="340,149,461,118,456,121,342,154"/>
+<area shape="rect" id="Node000019" href="$structscripting_1_1Color4.html#a5a5ffef46864d06722450bf2ac96c85b" title="Transparent black." alt="" coords="474,144,609,189"/>
+<area shape="poly" id="edge5_Node000002_Node000019" title=" " alt="" coords="392,164,461,166,455,167,393,169"/>
+<area shape="rect" id="Node000020" href="$namespacescripting.html#adb308a932ff4c0741501a97ae9abf603" title="Returns the node whose script is running on this thread, or an empty box when no script is." alt="" coords="440,236,642,264"/>
+<area shape="poly" id="edge6_Node000002_Node000020" title=" " alt="" coords="332,178,485,230,480,232,332,183"/>
+<area shape="rect" id="Node000021" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="463,288,619,333"/>
+<area shape="poly" id="edge9_Node000002_Node000021" title=" " alt="" coords="306,178,364,224,441,273,454,282,449,281,439,278,361,228,304,183"/>
+<area shape="poly" id="edge7_Node000020_Node000020" title=" " alt="" coords="498,235,491,228,497,218,514,212,541,210,571,212,588,221,583,221,570,218,541,215,515,217,500,222,496,227,503,237"/>
+</map>

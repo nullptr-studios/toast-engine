@@ -1,0 +1,6 @@
+<map id="signals::Signal::connect" name="signals::Signal::connect">
+<area shape="rect" id="Node000001" title="Connects a C++ callable whose lifetime is tied to node." alt="" coords="228,29,402,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="351,14,340,10,315,8,292,10,279,15,276,20,281,30,277,28,271,20,275,11,290,5,315,3,341,5,357,14"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#a8e8a0585aac9f8e211f634d1319524df" title="Drops this signal&#39;s reference to the list, connected nodes aren&#39;t told." alt="" coords="5,29,180,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="210,43,180,46,180,41,215,43"/>
+</map>

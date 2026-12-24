@@ -1,0 +1,7 @@
+<map id="events_listener_destroy" name="events_listener_destroy">
+<area shape="rect" id="Node000001" title="Destroys a listener and drops all of its subscriptions." alt="" coords="5,29,183,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="57,29,52,20,56,11,71,5,94,3,119,5,134,14,129,14,118,10,94,8,72,10,60,15,57,20,62,29"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="231,29,382,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="183,41,218,43,212,43,183,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="270,28,264,20,269,11,283,5,306,3,331,5,346,14,341,14,330,10,306,8,284,10,272,15,269,20,275,30"/>
+</map>

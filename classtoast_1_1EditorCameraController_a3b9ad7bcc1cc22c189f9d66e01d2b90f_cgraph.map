@@ -1,0 +1,13 @@
+<map id="toast::EditorCameraController::setMode" name="toast::EditorCameraController::setMode">
+<area shape="rect" id="Node000001" title="Changes mode, carrying the view across so the camera doesn&#39;t jump." alt="" coords="5,40,221,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#ad6afc360a1a6d2619b7455e1c4faffa1" title="Returns the mode." alt="" coords="269,5,484,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,46,256,43,251,45,222,51"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#a0e99754312a1e47c363cd59d6c388e74" title="Recomputes orbit radius, yaw and elevation from the current position." alt="" coords="269,75,484,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,74,256,80,251,81,221,79"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/asin.html#" title=" " alt="" coords="538,31,615,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="464,71,521,59,526,58,466,77"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/atan2.html#" title=" " alt="" coords="534,83,620,111"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="484,94,520,97,515,97,485,100"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="532,135,621,163"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="465,117,520,134,515,134,465,123"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="toast::lua::_detail::Converter" name="toast::lua::_detail::Converter">
+<area shape="rect" id="Node000001" title="A registered std::any converter." alt="" coords="178,241,312,285"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1lua_1_1__detail_1_1AnyConverter.html" title="Pushes and reads a C++ type held in a std::any; how reflected node methods marshal extension types." alt="" coords="43,123,177,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,176,222,240,217,241,146,181"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,14,55,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="41,53,68,97,89,122,83,123,63,101,41,58"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="78,14,144,42"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="112,54,113,123,108,122,110,59"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="202,132,288,159"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="247,173,247,241,242,239,243,176"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="173,5,311,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="244,64,247,132,242,130,241,68"/>
+<area shape="rect" id="Node000007" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="318,132,440,159"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="363,170,318,219,285,243,282,238,315,215,358,173"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="335,14,437,42"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="386,55,382,132,378,130,383,59"/>
+</map>

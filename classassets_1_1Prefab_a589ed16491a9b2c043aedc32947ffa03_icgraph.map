@@ -1,0 +1,21 @@
+<map id="assets::Prefab::parseNodeChunk" name="assets::Prefab::parseNodeChunk">
+<area shape="rect" id="Node000001" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="724,152,916,196"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="513,160,676,188"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="706,174,677,177,677,171,712,174"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a84021b3f405e0baaf7569bd8077809d5" title="Adds ~override entries for every interior node of instance whose fields differ from interiorBase()." alt="" coords="5,40,217,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="577,146,558,118,533,85,501,54,464,30,427,17,388,10,348,8,309,10,234,23,172,41,169,37,233,18,308,5,348,3,389,5,428,12,466,25,504,49,537,81,563,115,582,147"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Prefab.html#ad9ef2bfe22c14fa1a2e3583ab50fc432" title="Returns the root chunk of source with every field inherited along its m_source_prefab chain." alt="" coords="275,40,454,84"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="558,151,514,126,464,99,437,88,437,82,466,94,517,122,563,152"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#a46ad27aa13729802a43a7067845dcaad" title="Returns the effective saved values of a node inside a nested instance." alt="" coords="265,108,465,136"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="513,157,430,139,429,134,518,156"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Prefab.html#ae3ce5985c22ef3e3d4bf1885454cd002" title=" " alt="" coords="271,160,458,188"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="495,175,459,177,459,171,500,174"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1Prefab.html#a0a8dcab8261c62ebc0d774340c2e2c9a" title=" " alt="" coords="271,212,458,240"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="513,193,430,214,429,209,518,191"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1Prefab.html#a0a8addd28a71950efbc2f4debfbc2479" title=" " alt="" coords="283,264,446,292"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="563,196,518,227,466,254,431,266,429,261,464,249,515,223,558,198"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1Prefab.html#a55d9cedc8b17ede6fe24c8c66f2165c8" title=" " alt="" coords="283,316,446,344"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="576,200,530,255,500,282,466,306,438,318,437,313,464,301,496,278,526,251,572,202"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="151,26,137,21,111,18,87,20,72,25,66,31,68,39,63,39,61,30,70,21,86,15,111,13,138,16,156,24"/>
+<area shape="poly" id="edge6_Node000007_Node000003" title=" " alt="" coords="286,105,209,88,208,82,291,103"/>
+</map>

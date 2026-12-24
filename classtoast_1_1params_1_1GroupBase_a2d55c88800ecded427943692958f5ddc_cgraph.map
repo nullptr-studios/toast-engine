@@ -1,0 +1,9 @@
+<map id="toast::params::GroupBase::remove" name="toast::params::GroupBase::remove">
+<area shape="rect" id="Node000001" title="Drops a param from the indexes." alt="" coords="5,75,196,119"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#ae844cbf26f8680d1d58e86219607565e" title="Returns the address that identifies this param inside its group." alt="" coords="244,5,436,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,72,248,54,244,56,181,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a8161dadab993c097d966f94b5d78f394" title="Returns fnv1a() of id(), the key the group indexes by." alt="" coords="244,75,436,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,94,231,96,225,98,197,100"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65" title="Declares a param for a field of this group, same as declare(), shorter to type inside a Group." alt="" coords="245,144,435,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="180,117,249,139,243,140,180,123"/>
+</map>

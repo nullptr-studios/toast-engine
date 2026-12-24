@@ -1,0 +1,26 @@
+<map id="toast::_detail::runJobs" name="toast::_detail::runJobs">
+<area shape="rect" id="Node000001" title="Runs every job and returns when all items are done." alt="" coords="5,259,168,286"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="252,5,342,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,258,103,216,128,158,165,96,188,67,214,42,239,30,236,34,217,47,192,71,169,99,133,160,108,217,94,259"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ThreadPool.html#a9969e445a998c75e3f71a31ff27b39f1" title="Returns how many workers are currently waiting for work." alt="" coords="225,57,368,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="95,257,142,193,176,154,214,118,232,108,229,112,217,123,179,158,146,196,99,260"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="458,96,537,124"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="98,257,146,209,178,184,215,162,273,139,335,124,445,111,441,114,336,129,275,145,217,167,181,188,149,213,102,260"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="229,176,365,204"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="117,256,215,214,238,207,234,211,217,219,120,260"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="260,228,334,256"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="167,258,246,248,242,251,169,263"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="224,280,370,324"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="167,281,211,288,206,291,169,286"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1ThreadPool.html#aae3141110c30bd3f89e280ad238346f2" title="Returns true when called from one of the pool&#39;s workers." alt="" coords="225,349,368,394"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="115,284,217,334,230,341,225,343,215,339,116,290"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1ThreadPool.html#a33a0838ca95de8adde211ca9ff5ae3f5" title="Queues job on the normal queue with no future." alt="" coords="225,418,368,463"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="98,284,148,341,181,374,217,404,226,410,220,411,214,408,177,378,144,345,98,289"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1ThreadPool.html#ae516937b2d95ad5ce9713f62b1b0c2cd" title="Returns the number of workers." alt="" coords="225,488,368,532"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="93,284,112,323,138,372,173,426,217,473,223,479,218,479,214,477,169,429,133,375,107,325,93,289"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/yield.html#" title=" " alt="" coords="216,556,378,584"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="91,284,104,335,127,404,144,441,164,478,189,513,217,543,222,548,217,547,214,546,185,516,160,481,139,444,122,406,99,336,90,289"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="368,88,445,100,441,103,370,93"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1ThreadPool.html#a5420527d175c9056050ab2a6123ab374" title="Puts job on a queue and wakes one worker, or runs it inline with no pool." alt="" coords="426,418,569,463"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="369,438,414,440,408,441,370,443"/>
+</map>

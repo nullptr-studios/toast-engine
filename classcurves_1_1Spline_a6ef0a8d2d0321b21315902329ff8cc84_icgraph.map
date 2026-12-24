@@ -1,0 +1,15 @@
+<map id="curves::Spline::points" name="curves::Spline::points">
+<area shape="rect" id="Node000001" title="Returns the control points as they were given." alt="" coords="436,113,596,141"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Spline.html#a010df978dc469fd0f8f861c2bc126031" title="Returns the height of the curve at x." alt="" coords="5,102,154,130"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="490,101,446,62,418,43,387,28,336,13,295,8,253,13,203,28,170,43,140,63,96,104,92,100,137,59,167,39,201,23,252,8,295,3,337,8,389,23,421,38,449,58,496,102"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Spline.html#a0262f2ffeed0e3a4dea552e88c81cd6e" title="Not copyable, build a new one from points()." alt="" coords="202,37,388,65"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="464,107,387,80,349,68,349,63,389,75,469,107"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Spline.html#a6b05d25f071d2cf6b7ff9d5a6595212b" title="Returns how many control points there are." alt="" coords="222,113,368,141"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="418,127,369,129,368,124,423,126"/>
+<area shape="rect" id="Node000005" href="$classcurves_1_1Spline.html#a403b23faca3d376338ad47a24b19b65a" title="Builds a spline from its control points." alt="" coords="215,165,375,193"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="442,144,358,167,357,162,437,145"/>
+<area shape="rect" id="Node000006" href="$classcurves_1_1Spline.html#a6fe85a3e7b4b5c916609cdc74cd54454" title="Returns the x of the first and last control points." alt="" coords="210,217,380,245"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="485,149,440,180,389,207,355,219,354,214,387,202,437,175,480,151"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="330,98,319,94,295,92,272,94,260,98,257,104,263,113,258,112,252,104,257,94,271,88,295,86,320,89,335,98"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="216,211,200,207,140,169,96,133,97,128,143,165,203,202,221,212"/>
+</map>

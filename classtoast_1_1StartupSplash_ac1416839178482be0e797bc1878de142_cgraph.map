@@ -1,0 +1,13 @@
+<map id="toast::StartupSplash::update" name="toast::StartupSplash::update">
+<area shape="rect" id="Node000001" title="Opens the window if it&#39;s time, pumps its events and redraws, call it often while loading." alt="" coords="5,76,158,120"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1StartupSplash.html#ad14847f3a34c3df416198ce69344ea55" title="Renders one frame, does nothing without a renderer." alt="" coords="206,76,358,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,95,193,97,188,99,159,100"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="408,5,497,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,72,404,41,409,39,333,77"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="406,57,499,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="358,83,393,80,388,81,359,89"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="414,109,492,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="358,106,401,115,396,115,358,112"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="416,161,490,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="334,118,410,155,404,155,333,123"/>
+</map>

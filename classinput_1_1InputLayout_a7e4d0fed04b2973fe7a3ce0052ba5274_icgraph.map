@@ -1,0 +1,9 @@
+<map id="input::InputLayout::type" name="input::InputLayout::type">
+<area shape="rect" id="Node000001" title="Returns the asset type&#39;s name." alt="" coords="380,40,519,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputLayout.html#aeaeddf708c62c3fedade3474aa444ad6" title="Copies the keys into the members." alt="" coords="193,40,332,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="362,63,333,65,332,60,367,62"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputLayout.html#aa0e730f782fa1314aa72adad21c13b06" title="Reads a layout from a parsed file." alt="" coords="5,5,145,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="175,47,145,43,145,38,180,46"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputLayout.html#ae98dbbda169dcee7af812cfacf25b8da" title="Reads the fields again after the file changed, a PlayerController only notices on its next layout or ..." alt="" coords="5,75,145,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="175,79,146,87,145,81,180,77"/>
+</map>

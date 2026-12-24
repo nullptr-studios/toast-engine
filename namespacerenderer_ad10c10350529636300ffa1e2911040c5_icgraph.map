@@ -1,9 +1,0 @@
-<map id="renderer::editorOverlays" name="renderer::editorOverlays">
-<area shape="rect" id="Node000001" title=" " alt="" coords="257,83,437,111"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1ProceduralVoxel.html#aeb4814871ef8a2c2966314c7828c1cce" title=" " alt="" coords="24,5,190,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,79,187,53,187,48,284,77"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1ProceduralVoxel.html#ad50fb391ee4bb3ef6a22dd7c195eb591" title=" " alt="" coords="24,75,190,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="238,98,191,100,190,94,243,96"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a6f6a5037a28d6a4d55fff3504e15095b" title=" " alt="" coords="5,144,209,189"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="284,115,188,146,186,141,279,116"/>
-</map>

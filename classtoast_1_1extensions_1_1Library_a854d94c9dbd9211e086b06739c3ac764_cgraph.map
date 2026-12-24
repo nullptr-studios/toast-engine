@@ -1,0 +1,8 @@
+<map id="toast::extensions::Library::~Library" name="toast::extensions::Library::~Library">
+<area shape="rect" id="Node000001" title="Calls unload()." alt="" coords="5,29,147,74"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="195,29,336,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,49,182,51,177,52,147,54"/>
+<area shape="rect" id="Node000003" href="$namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="384,29,591,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="336,49,371,52,366,52,336,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="446,27,444,19,451,10,466,5,488,3,512,5,528,15,522,14,510,10,488,8,467,10,454,15,449,21,450,30"/>
+</map>

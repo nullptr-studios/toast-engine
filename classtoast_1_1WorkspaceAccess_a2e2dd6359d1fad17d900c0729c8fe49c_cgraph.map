@@ -1,0 +1,5 @@
+<map id="toast::WorkspaceAccess::handle" name="toast::WorkspaceAccess::handle">
+<area shape="rect" id="Node000001" title="Returns the workspace&#39;s handle, the id the editor app uses for the tab." alt="" coords="5,5,184,50"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="232,14,355,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,25,219,27,213,28,184,30"/>
+</map>

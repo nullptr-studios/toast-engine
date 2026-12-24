@@ -1,0 +1,13 @@
+<map id="toast::Node3D::init" name="toast::Node3D::init">
+<area shape="rect" id="Node000001" title="Finds the transform parent and registers the tick dependency on it; runs before any derived init()." alt="" coords="5,88,149,116"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#a2d7716ab7cff9a3c78a236c7d27439f6" title="Finds the nearest Node3D ancestor again and moves the tick dependency to it." alt="" coords="197,80,430,124"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,99,184,101,179,103,150,104"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Box.html#acb675c7c0b112795258439d8ede4caa9" title="Downcasts to a derived node type, checking the real type first." alt="" coords="521,5,631,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="378,76,477,43,508,37,503,38,479,48,380,81"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#adfe31c4c0027ccfccb9cd57b9bd6ceaf" title="Returns the parent without locking and without registering a dependency." alt="" coords="478,57,674,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="430,86,465,84,460,85,431,91"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#aacdb77b9edd3de819c61c2502c088ff3" title="Records that to must tick after from." alt="" coords="500,109,652,154"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="430,112,487,121,482,121,430,118"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1INodeOwner.html#aa00ec1b9d313a259eee52f3117914ad0" title="Removes an edge added by registerDependency()." alt="" coords="492,178,660,223"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="372,122,479,163,499,173,493,172,477,168,372,127"/>
+</map>

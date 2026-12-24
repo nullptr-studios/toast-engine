@@ -1,0 +1,7 @@
+<map id="assets::save" name="assets::save">
+<area shape="rect" id="Node000001" title="Writes a loaded asset back to its file in editor format." alt="" coords="5,14,108,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="156,14,349,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,25,143,27,137,28,108,30"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="397,5,561,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="349,25,384,28,379,28,349,30"/>
+</map>

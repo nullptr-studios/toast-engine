@@ -1,0 +1,8 @@
+<map id="scripting::_detail::dispatchNodeBuiltin" name="scripting::_detail::dispatchNodeBuiltin">
+<area shape="rect" id="Node000001" title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle." alt="" coords="386,29,546,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="497,13,486,10,466,8,448,10,436,15,432,21,432,30,428,27,427,19,433,10,446,5,466,3,487,5,502,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,29,338,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="368,52,338,54,338,49,373,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="177,52,148,54,148,49,183,51"/>
+</map>

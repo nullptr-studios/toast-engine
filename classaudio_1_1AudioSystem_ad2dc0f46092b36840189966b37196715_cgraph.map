@@ -1,0 +1,5 @@
+<map id="audio::AudioSystem::masterVolume" name="audio::AudioSystem::masterVolume">
+<area shape="rect" id="Node000001" title="Sets the volume of FMOD&#39;s master channel group." alt="" coords="5,5,157,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="205,14,294,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,25,192,27,186,28,157,30"/>
+</map>

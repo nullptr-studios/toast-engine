@@ -1,0 +1,11 @@
+<map id="toast::services::_detail::Slot" name="toast::services::_detail::Slot">
+<area shape="rect" id="Node000001" title="One named service slot, lives in a std::map node, so its address never moves." alt="" coords="86,207,254,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,169,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,144,155,206,150,206,105,149"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="21,5,153,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,46,90,106,84,105,86,51"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="192,106,315,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="236,145,189,208,185,204,231,147"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="202,5,305,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="255,46,256,106,251,104,252,51"/>
+</map>

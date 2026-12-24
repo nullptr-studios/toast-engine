@@ -1,0 +1,19 @@
+<map id="toast::lua::_detail::registerAny" name="toast::lua::_detail::registerAny">
+<area shape="rect" id="Node000001" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="402,179,536,223"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="499,163,489,160,469,157,451,159,439,164,435,170,436,179,431,177,430,169,436,160,449,154,469,152,490,154,505,163"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Class.html#a47caa599771ca99813876e2c7e31a0d0" title="Registers the class; use Namespace::type()." alt="" coords="204,109,337,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="386,173,337,157,337,152,391,173"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1lua_1_1Namespace.html#a9112914da0ff871bb270c2a4b85a821a" title="Exposes an enum as a table of named integers, path.name.key." alt="" coords="187,179,354,223"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="384,201,355,204,354,198,389,201"/>
+<area shape="rect" id="Node000008" href="$namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f" title="Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it)." alt="" coords="203,272,338,317"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="409,230,321,274,319,269,404,231"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Class.html#a6d61784469f9d293ff963354ecb6403c" title="Handles reads of keys that aren&#39;t methods or properties." alt="" coords="5,5,139,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="211,103,137,65,117,53,116,48,140,60,215,101"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1lua_1_1Class.html#a34f0316df3723bc90170af80d8838bf6" title="Adds obj:name(...)." alt="" coords="5,75,139,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="186,119,140,111,139,106,191,116"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1lua_1_1Class.html#a80cb8e501a7aad42df5cbfde9f86a225" title="Handles assignments to keys without a property setter." alt="" coords="5,144,139,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="186,147,140,157,138,152,191,144"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1lua_1_1Class.html#a74c47ccd961922fb1d5b2f620c6bf36f" title="Adds a readable and writable field, obj.name." alt="" coords="5,213,139,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="195,162,188,169,164,185,140,203,120,215,117,211,137,199,161,181,185,164,199,159"/>
+<area shape="poly" id="edge9_Node000008_Node000008" title=" " alt="" coords="301,256,290,253,270,251,252,253,241,257,236,263,237,273,232,270,231,262,237,253,251,247,270,245,292,248,306,257"/>
+</map>

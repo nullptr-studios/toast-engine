@@ -1,0 +1,7 @@
+<map id="toast::params::openProjectSource" name="toast::params::openProjectSource">
+<area shape="rect" id="Node000001" title="Picks the project layer&#39;s source: the pack if there is one, the TOML folder otherwise." alt="" coords="5,36,202,81"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/is_regular_file.html#" title=" " alt="" coords="250,5,386,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,42,237,39,232,40,203,47"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="250,74,386,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,69,237,76,232,76,202,74"/>
+</map>

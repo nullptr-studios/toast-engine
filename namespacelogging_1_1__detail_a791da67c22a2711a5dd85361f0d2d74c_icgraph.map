@@ -1,0 +1,6 @@
+<map id="logging::_detail::monotonicMilliseconds" name="logging::_detail::monotonicMilliseconds">
+<area shape="rect" id="Node000001" title="Returns a monotonic clock in milliseconds without touching the C++ runtime." alt="" coords="244,29,442,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="381,14,368,10,343,8,320,10,306,15,300,21,301,30,297,27,295,19,303,10,319,5,343,3,369,5,386,14"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#a4d8433cddff659dd3913baa6def290bd" title="Returns whether a debugger is attached, cached for 250 ms." alt="" coords="5,29,196,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,52,196,54,196,49,231,51"/>
+</map>

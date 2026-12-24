@@ -1,0 +1,9 @@
+<map id="toast_settings_cook" name="toast_settings_cook">
+<area shape="rect" id="Node000001" title="Bakes the project&#39;s config files into a packed game&#39;s staging folder." alt="" coords="430,29,581,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="539,14,528,10,506,8,484,10,473,15,470,20,475,30,470,28,464,20,469,11,483,5,506,3,530,5,545,14"/>
+<area shape="rect" id="Node000002" href="$settings_8h.html#a1a0e47dedfce5da88825f7264f9419aa" title="Writes an integer setting, also works on float settings." alt="" coords="218,29,382,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="412,43,383,46,382,41,417,43"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="333,14,323,10,300,8,279,10,267,15,264,20,269,30,264,28,259,20,263,11,277,5,300,3,324,5,339,14"/>
+<area shape="rect" id="Node000003" href="$params__ffi_8cpp.html#a1832d61e107c97497ca4185ec0f7caed" title="Writes an integer setting to the authoring layer and waits briefly for it to apply,..." alt="" coords="5,29,170,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="200,43,170,46,170,41,205,43"/>
+</map>

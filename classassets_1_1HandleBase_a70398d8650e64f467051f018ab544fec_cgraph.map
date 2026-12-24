@@ -1,0 +1,5 @@
+<map id="assets::HandleBase::HandleBase" name="assets::HandleBase::HandleBase">
+<area shape="rect" id="Node000001" title="Wraps asset without a UID or path." alt="" coords="5,5,155,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html#adf4e469c6d8670f499fdd6146c7a4bff" title="Bumps the reference count, only handles call it." alt="" coords="203,14,364,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,25,190,27,184,28,155,30"/>
+</map>

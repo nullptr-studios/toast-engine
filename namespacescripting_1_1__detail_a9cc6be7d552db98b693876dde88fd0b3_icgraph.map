@@ -1,0 +1,10 @@
+<map id="scripting::_detail::readEventHandle" name="scripting::_detail::readEventHandle">
+<area shape="rect" id="Node000001" title="Reads an Asset (or nil for none) and checks it against the field&#39;s handle type." alt="" coords="364,29,505,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="463,13,453,10,435,8,418,10,407,15,403,21,404,30,399,27,398,19,404,10,416,5,435,3,454,5,468,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a2b3f413eaf31a4e08d2d9b11173977cc" title="Reads the value at a stack slot into any supported event field type." alt="" coords="185,29,316,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="346,52,316,54,316,49,351,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="277,13,268,10,250,8,234,10,224,14,220,21,220,30,216,27,214,19,220,10,232,5,250,3,270,5,283,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a6e16af626036d05e2cbe160957d8b9a8" title="Reads one named field of the payload table." alt="" coords="5,29,137,74"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="167,52,137,54,137,49,172,51"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="98,14,89,10,71,8,55,10,44,14,40,21,41,29,36,28,35,19,41,10,53,5,71,3,90,5,103,13"/>
+</map>

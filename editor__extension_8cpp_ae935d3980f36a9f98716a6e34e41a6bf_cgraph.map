@@ -1,0 +1,6 @@
+<map id="_detail::viewportOrNull" name="_detail::viewportOrNull">
+<area shape="rect" id="Node000001" title="Looks up the renderer&#39;s viewport on every call, since a renderer can come and go." alt="" coords="5,29,177,57"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="225,29,370,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,41,212,43,206,43,177,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="262,28,256,20,261,11,275,5,297,3,322,5,336,14,331,14,320,10,297,8,276,10,264,15,261,20,267,30"/>
+</map>

@@ -1,0 +1,30 @@
+<map id="event::ThreadListener::subscribe" name="event::ThreadListener::subscribe">
+<area shape="rect" id="Node000001" title="Subscribes to TEvent with a label; the callback runs in this object&#39;s pollEvents()." alt="" coords="5,168,169,213"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1ThreadListener.html#ad217754ddeceafbee7c5557b99c0b769" title="Switches receiving and running on or off." alt="" coords="433,5,596,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,165,161,133,216,103,266,83,319,66,420,43,416,46,320,71,268,88,218,107,164,137,119,169"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="249,116,348,144"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,165,236,147,232,150,169,170"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="649,194,786,222"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="117,210,164,243,218,273,274,298,320,314,367,325,428,334,517,350,555,349,600,335,632,315,660,288,699,236,704,234,664,292,636,319,602,339,556,354,517,356,428,340,366,330,319,319,273,303,215,278,161,247,117,216"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="252,236,344,264"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="168,211,240,232,235,234,168,216"/>
+<area shape="rect" id="Node000009" href="$classevent_1_1ThreadListener.html#abdaf6bbe2f4f23ac9dc17abfa27da11b" title="Registers the hidden receiver for TEvent if it isn&#39;t there yet." alt="" coords="217,168,380,213"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="168,188,204,189,199,191,170,193"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a1f76784899b13861827601d355b2c0e8" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="837,155,1017,183"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="785,192,836,186,831,187,786,198"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#a3865902eeeb9839103d3f3e25ab5b622" title="Returns the key an event type is registered under." alt="" coords="834,231,1020,259"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="786,217,833,228,828,228,786,222"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="891,154,885,146,890,137,904,131,927,129,952,131,966,140,961,140,950,136,927,134,905,136,893,141,890,146,896,156"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="891,230,885,222,890,213,904,207,927,205,952,207,966,216,961,215,950,212,927,210,905,212,893,217,890,222,896,232"/>
+<area shape="poly" id="edge11_Node000009_Node000002" title=" " alt="" coords="362,165,378,154,394,133,402,112,409,90,426,67,439,60,443,57,430,71,414,92,407,113,399,135,382,158,365,170"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="357,165,378,153,392,142,401,131,411,120,427,111,475,95,514,90,554,96,602,111,630,124,656,142,698,183,692,182,653,146,628,129,600,115,553,101,514,96,476,100,429,115,414,124,405,134,396,146,382,158,360,170"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="442,246,587,274"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="368,211,429,230,455,241,450,241,427,236,368,216"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="446,298,583,326"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="362,211,382,223,397,239,406,254,415,269,430,283,441,291,435,290,426,287,410,272,401,257,393,242,378,227,361,216"/>
+<area shape="rect" id="Node000012" href="$classevent_1_1ThreadListener.html#ac1236ad4afbc91da60d76d1bafd21e9c" title="Queues a copied event, called by the receivers on the main thread." alt="" coords="433,125,596,170"/>
+<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="380,172,420,166,415,168,381,177"/>
+<area shape="rect" id="Node000013" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="428,194,601,222"/>
+<area shape="poly" id="edge15_Node000009_Node000013" title=" " alt="" coords="380,194,415,199,410,200,381,200"/>
+<area shape="poly" id="edge16_Node000013_Node000004" title=" " alt="" coords="601,205,637,207,632,208,602,210"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="toast::extensions::ExtensionManager::saveLock" name="toast::extensions::ExtensionManager::saveLock">
+<area shape="rect" id="Node000001" title="Writes extensions_lock.json." alt="" coords="526,169,737,214"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="674,154,659,150,632,148,607,150,591,155,585,161,586,170,582,167,580,159,588,150,606,145,632,143,660,145,679,154"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="267,76,465,121"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="557,163,477,136,442,124,443,119,479,130,562,163"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ac00ec9ff402481de529c7aeee05cda24" title="Remembers the newest commit as skipped so checkUpdates() stops offering it." alt="" coords="254,169,478,214"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="508,192,479,194,478,189,513,191"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abe313db0bc61d059a73c1559d5580945" title="Moves an extension to the newest commit of its requested version and recompiles it." alt="" coords="268,263,464,307"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="554,219,432,265,431,260,549,220"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,29,193,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="249,79,194,70,193,65,254,77"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,123,206,167"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="249,120,207,130,205,125,254,118"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="147,15,132,10,105,8,81,10,66,15,60,21,61,29,56,29,55,19,63,10,80,5,106,3,134,5,152,13"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="147,108,132,104,105,101,81,103,66,108,60,114,61,122,56,122,55,112,63,104,80,98,106,96,134,98,152,107"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="407,154,393,150,366,148,341,150,326,155,320,161,321,170,317,168,315,159,323,150,340,145,366,143,394,145,412,154"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="407,247,393,244,366,241,341,243,326,248,320,254,321,264,317,261,315,252,323,244,340,238,366,236,394,238,412,248"/>
+</map>

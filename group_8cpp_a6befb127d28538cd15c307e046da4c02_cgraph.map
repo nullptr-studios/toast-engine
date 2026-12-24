@@ -1,0 +1,5 @@
+<map id="toast::params::detail::takeFreshGroups" name="toast::params::detail::takeFreshGroups">
+<area shape="rect" id="Node000001" title="Returns the groups constructed since the last call, and forgets them." alt="" coords="5,5,162,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/exchange.html#" title=" " alt="" coords="210,14,322,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,25,197,27,191,28,162,30"/>
+</map>

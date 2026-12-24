@@ -1,0 +1,7 @@
+<map id="events_send" name="events_send">
+<area shape="rect" id="Node000001" title="Deserializes data and queues it as the C++ event named name." alt="" coords="5,29,109,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="26,29,21,20,25,11,38,5,57,3,78,5,91,14,85,14,76,10,57,8,39,10,29,15,27,20,31,29"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="157,29,308,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="109,41,143,43,138,43,109,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="202,28,197,20,201,11,213,5,232,3,253,5,266,14,261,14,252,10,232,8,214,10,205,15,202,20,207,30"/>
+</map>

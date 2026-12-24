@@ -1,0 +1,6 @@
+<map id="scripting::ScriptDispatch::enqueue" name="scripting::ScriptDispatch::enqueue">
+<area shape="rect" id="Node000001" title="Queues work that has to run while holding interpreter vm_index." alt="" coords="5,29,185,74"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#ac3b87cf5fd44ba2cdc6aee7fae65f03e" title="Counts a job queued for an interpreter." alt="" coords="233,29,362,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,49,220,51,214,52,185,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="259,27,257,19,264,10,277,5,297,3,319,5,333,14,328,13,317,10,297,8,279,10,267,15,262,21,263,30"/>
+</map>

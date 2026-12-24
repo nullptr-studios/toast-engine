@@ -1,0 +1,11 @@
+<map id="steam::_detail::Stats" name="steam::_detail::Stats">
+<area shape="rect" id="Node000001" title=" " alt="" coords="47,246,202,274"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,137,55,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="36,177,46,200,58,220,73,233,92,245,86,246,70,238,54,224,41,203,35,182"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="79,137,170,164"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,179,127,246,122,244,123,182"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="194,128,415,173"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="271,182,214,224,163,248,161,243,211,220,266,184"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="238,5,371,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="306,47,307,129,302,127,303,51"/>
+</map>

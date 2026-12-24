@@ -1,0 +1,63 @@
+<map id="toast::console::Console::handleKey" name="toast::console::Console::handleKey">
+<area shape="rect" id="Node000001" title="Handles a key while open, caller holds the lock." alt="" coords="5,728,178,773"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#a5fc8f4607dbfc96b0784e12833f45637" title="Accepts or cycles completions (Tab), caller holds the lock." alt="" coords="246,394,418,438"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,727,146,626,182,563,224,504,253,473,288,446,285,450,257,477,228,507,186,566,151,629,104,729"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="1014,363,1199,408"/>
+<area shape="poly" id="edge34_Node000001_Node000007" title=" " alt="" coords="89,728,92,643,97,585,108,520,124,453,148,386,181,323,224,268,311,182,398,111,485,57,530,36,575,20,621,9,667,4,714,4,763,9,812,21,862,38,914,62,967,93,998,117,1025,147,1047,181,1064,217,1089,288,1102,349,1097,347,1084,289,1060,219,1042,184,1021,151,995,121,964,97,912,67,860,43,810,26,762,14,714,9,667,9,622,15,576,25,532,41,488,61,401,116,314,186,228,271,185,326,153,389,129,455,113,522,103,586,97,644,95,728"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1console_1_1Console.html#adfbd595e5801abd8eb474d46e8e63da9" title="Recomputes completions for the current line and selects the first." alt="" coords="510,308,682,353"/>
+<area shape="poly" id="edge31_Node000001_Node000009" title=" " alt="" coords="91,728,97,658,116,563,133,512,156,463,186,418,224,379,254,359,287,343,357,323,428,315,496,317,491,320,428,320,358,328,289,348,257,364,227,384,190,421,161,466,138,514,122,565,102,659,96,728"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1console_1_1LineEditor.html#aa4247b51219e25daf612bdf99717ab45" title="Deletes the character before the cursor." alt="" coords="240,587,425,632"/>
+<area shape="poly" id="edge10_Node000001_Node000019" title=" " alt="" coords="117,726,165,687,224,649,253,636,249,640,227,653,169,692,121,729"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1console_1_1LineEditor.html#af40f3c74b1286be5d0763e9eab92a607" title="Deletes the character after the cursor." alt="" coords="226,706,439,734"/>
+<area shape="poly" id="edge11_Node000001_Node000020" title=" " alt="" coords="177,738,212,734,208,737,180,742"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1console_1_1LineEditor.html#aa5c554c9498456c80f72d98412d8e7e8" title="Moves to the end of the line." alt="" coords="487,806,704,834"/>
+<area shape="poly" id="edge13_Node000001_Node000005" title=" " alt="" coords="132,726,196,697,275,673,317,667,360,667,402,675,440,693,453,703,461,714,467,739,472,764,478,775,489,786,507,799,501,800,485,790,474,778,467,765,462,740,456,717,449,706,438,697,400,680,360,673,318,673,276,679,197,702,135,730"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="246,518,418,562"/>
+<area shape="poly" id="edge14_Node000001_Node000021" title=" " alt="" coords="102,727,148,651,183,609,224,573,235,568,231,572,227,577,187,613,153,654,107,729"/>
+<area shape="rect" id="Node000039" href="$classtoast_1_1console_1_1LineEditor.html#a93f860869a4b84e957d5dc5c52f49dd0" title="Moves to the start of the line." alt="" coords="240,758,425,802"/>
+<area shape="poly" id="edge21_Node000001_Node000039" title=" " alt="" coords="177,759,226,765,222,768,179,764"/>
+<area shape="rect" id="Node000040" href="$classtoast_1_1console_1_1LineEditor.html#a7c02190c7aaf5451d20c2945247c0041" title="Inserts one character at the cursor." alt="" coords="240,827,425,872"/>
+<area shape="poly" id="edge22_Node000001_Node000040" title=" " alt="" coords="136,771,227,812,246,821,241,823,225,817,137,776"/>
+<area shape="rect" id="Node000041" href="$classtoast_1_1console_1_1LineEditor.html#afc142759f4d1797aacb746970782aa42" title="Moves one character left." alt="" coords="240,896,425,941"/>
+<area shape="poly" id="edge23_Node000001_Node000041" title=" " alt="" coords="109,771,160,827,192,856,227,882,238,889,233,890,224,886,189,860,156,830,110,776"/>
+<area shape="rect" id="Node000042" href="$classtoast_1_1console_1_1Console.html#a0fa9534dcecdcf681f9effd38ccb13e1" title="Moves the highlighted entry, wrapping around." alt="" coords="246,966,418,1010"/>
+<area shape="poly" id="edge24_Node000001_Node000042" title=" " alt="" coords="101,771,122,811,148,859,184,909,227,951,235,958,230,959,224,956,180,912,144,862,117,813,102,776"/>
+<area shape="rect" id="Node000043" href="$classtoast_1_1console_1_1Console.html#a4f8c614bf59803382699d5fe0a1a432b" title="Steps through history, saving the unfinished line on the way in." alt="" coords="510,219,682,264"/>
+<area shape="poly" id="edge25_Node000001_Node000043" title=" " alt="" coords="90,728,95,652,101,600,112,544,129,486,153,429,184,375,224,329,253,306,285,286,355,259,427,244,496,238,492,242,428,249,357,264,288,291,256,310,228,333,188,378,157,431,134,488,118,545,107,601,100,652,95,728"/>
+<area shape="rect" id="Node000045" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/replace.html#" title=" " alt="" coords="258,1034,407,1062"/>
+<area shape="poly" id="edge32_Node000001_Node000045" title=" " alt="" coords="97,771,113,825,137,892,154,927,175,962,199,993,227,1021,246,1033,241,1034,224,1025,195,997,170,965,149,930,132,894,108,826,97,776"/>
+<area shape="rect" id="Node000046" href="$classtoast_1_1console_1_1LineEditor.html#acd77011780bf5b2c2697400b0700e785" title="Moves one character right." alt="" coords="240,1086,425,1130"/>
+<area shape="poly" id="edge33_Node000001_Node000046" title=" " alt="" coords="96,771,109,833,132,913,149,956,170,998,196,1037,228,1072,232,1077,227,1077,224,1075,192,1040,166,1000,144,958,127,915,104,834,96,776"/>
+<area shape="rect" id="Node000047" href="$classtoast_1_1console_1_1LineEditor.html#ab52617e117d98c62656ca29316ee845b" title="Moves to the start of the previous word." alt="" coords="240,1155,425,1200"/>
+<area shape="poly" id="edge35_Node000001_Node000047" title=" " alt="" coords="94,771,104,844,123,942,140,996,163,1048,191,1098,228,1141,231,1146,226,1145,224,1145,187,1101,158,1051,135,998,118,944,98,845,94,776"/>
+<area shape="rect" id="Node000048" href="$classtoast_1_1console_1_1LineEditor.html#adca0a1386fc9cbae383a808a2db643b5" title="Moves to the end of the next word." alt="" coords="240,1224,425,1269"/>
+<area shape="poly" id="edge36_Node000001_Node000048" title=" " alt="" coords="93,771,98,855,105,911,115,972,132,1036,155,1099,187,1158,228,1210,231,1215,226,1214,224,1214,182,1161,150,1101,127,1037,110,973,99,911,93,855,92,776"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#a5c53864144b725ad2935b1f3e6c4f179" title="Puts a completion entry into the line, adding a space after variables and functions." alt="" coords="510,428,682,473"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="418,425,496,436,492,439,420,430"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="418,410,1000,388,996,392,420,415"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="402,391,512,357,508,360,405,395"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1console_1_1LineEditor.html#ab40454a9203ac654f868d218959e6c1d" title="Replaces the whole line and puts the cursor at the end." alt="" coords="752,448,966,475"/>
+<area shape="poly" id="edge3_Node000003_Node000008" title=" " alt="" coords="681,452,739,455,734,458,683,457"/>
+<area shape="poly" id="edge4_Node000008_Node000007" title=" " alt="" coords="907,445,965,427,1021,412,1016,414,966,432,909,449"/>
+<area shape="poly" id="edge8_Node000009_Node000007" title=" " alt="" coords="681,337,1001,373,996,375,683,343"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="779,208,939,253"/>
+<area shape="poly" id="edge6_Node000009_Node000010" title=" " alt="" coords="647,306,751,263,773,257,769,260,753,268,650,310"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1console_1_1LineEditor.html#a785ef92d2e20402d1e3f2ae633dbd8de" title="Returns the cursor." alt="" coords="766,278,952,322"/>
+<area shape="poly" id="edge7_Node000009_Node000018" title=" " alt="" coords="681,318,753,311,749,314,684,323"/>
+<area shape="poly" id="edge12_Node000020_Node000005" title=" " alt="" coords="412,732,440,743,455,754,465,765,474,776,488,786,518,800,513,801,486,790,471,779,461,768,452,758,438,748,413,737"/>
+<area shape="poly" id="edge19_Node000021_Node000008" title=" " alt="" coords="418,525,704,483,753,477,749,480,705,488,420,530"/>
+<area shape="poly" id="edge20_Node000021_Node000007" title=" " alt="" coords="418,557,441,573,456,595,463,618,463,663,461,685,463,705,471,724,489,742,516,760,542,771,566,776,590,776,642,764,703,742,767,712,827,674,883,631,935,584,1020,492,1079,422,1082,419,1025,496,938,588,887,635,830,678,769,717,705,747,644,769,591,782,566,781,540,776,513,765,485,746,467,727,458,706,456,685,457,663,458,619,452,598,437,577,419,562"/>
+<area shape="poly" id="edge18_Node000021_Node000009" title=" " alt="" coords="360,515,485,414,555,361,552,365,489,418,364,519"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1console_1_1Model.html#a159b04fc659fe318fec45c6189041d7b" title="Runs one console line." alt="" coords="516,618,676,662"/>
+<area shape="poly" id="edge15_Node000021_Node000022" title=" " alt="" coords="410,561,440,572,464,588,488,603,504,611,499,613,486,608,462,592,438,577,412,566"/>
+<area shape="rect" id="Node000037" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="523,687,668,732"/>
+<area shape="poly" id="edge16_Node000021_Node000037" title=" " alt="" coords="418,559,441,573,452,586,459,599,466,624,472,649,478,661,489,673,512,689,506,690,485,677,474,664,467,651,460,625,454,601,448,589,437,577,419,564"/>
+<area shape="rect" id="Node000038" href="$classtoast_1_1console_1_1Model.html#ae55d070c3b408e4c33d307d60f50b14d" title="Formats every pin as label = value." alt="" coords="516,548,676,593"/>
+<area shape="poly" id="edge17_Node000021_Node000038" title=" " alt="" coords="418,548,502,558,498,561,420,553"/>
+<area shape="poly" id="edge29_Node000043_Node000008" title=" " alt="" coords="651,262,706,294,746,328,784,366,841,435,835,435,780,370,743,332,703,298,652,267"/>
+<area shape="poly" id="edge30_Node000043_Node000007" title=" " alt="" coords="645,216,712,192,794,173,838,169,883,170,926,178,967,194,990,208,1011,225,1046,266,1074,309,1093,349,1088,348,1069,312,1042,269,1007,229,987,212,964,199,924,183,882,176,838,175,795,179,714,197,648,221"/>
+<area shape="poly" id="edge26_Node000043_Node000010" title=" " alt="" coords="681,236,765,233,761,236,684,240"/>
+<area shape="poly" id="edge27_Node000043_Node000018" title=" " alt="" coords="681,258,753,275,749,277,683,263"/>
+<area shape="rect" id="Node000044" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="820,106,898,134"/>
+<area shape="poly" id="edge28_Node000043_Node000044" title=" " alt="" coords="630,217,686,183,751,150,807,132,803,135,753,155,688,187,633,220"/>
+</map>

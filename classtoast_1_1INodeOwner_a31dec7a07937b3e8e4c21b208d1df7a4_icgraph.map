@@ -1,0 +1,29 @@
+<map id="toast::INodeOwner::releaseNode" name="toast::INodeOwner::releaseNode">
+<area shape="rect" id="Node000001" title="Marks a control block dead after its node was deleted, the block is freed later by reapTombstones()." alt="" coords="862,379,1013,423"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a4fbc4b0521510c0037e4e5ff0f4857f7" title="Runs disable/end/destroy on a subtree and frees it, doesn&#39;t unlink it from its parent." alt="" coords="610,156,801,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="899,368,730,204,732,199,905,368"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1World.html#a6c6f854368070a39369eaed85d3f1b11" title="Frees every node queued by destroyNode() and scrubs them from the dependency graph,..." alt="" coords="610,348,801,393"/>
+<area shape="poly" id="edge8_Node000001_Node000018" title=" " alt="" coords="844,389,802,386,802,380,849,389"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1Workspace.html#aa072f61e2d63f28581f50ed97cdf26bf" title="Replaces a node with one of another type, keeping UID, name, children and, optionally,..." alt="" coords="597,416,814,444"/>
+<area shape="poly" id="edge11_Node000001_Node000021" title=" " alt="" coords="849,412,815,419,814,414,844,413"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#a11eedd2cd8fcf5bd1895aa8cf82ba915" title="Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees t..." alt="" coords="635,468,776,513"/>
+<area shape="poly" id="edge14_Node000001_Node000023" title=" " alt="" coords="878,429,815,458,777,472,776,466,813,453,872,431"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceAccess.html#aef89f5a6d65b75b782cb3f84ab818be2" title="Runs disable/end/destroy on a subtree and frees it." alt="" coords="345,5,523,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="662,146,610,109,548,71,508,53,507,48,550,67,613,105,668,146"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,194,271,222"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="647,149,600,131,548,116,484,104,433,99,383,102,319,116,272,132,228,153,160,195,157,192,225,148,270,127,318,110,382,97,433,94,485,98,550,110,602,126,652,149"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="346,125,522,170"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="592,167,523,160,522,155,598,165"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#a4f886721377dca3327628f7e178192b1" title="Saves a subtree as a prefab file and replaces it with an instance of that file." alt="" coords="319,194,549,222"/>
+<area shape="poly" id="edge5_Node000002_Node000015" title=" " alt="" coords="593,191,550,198,549,193,598,189"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="340,245,528,290"/>
+<area shape="poly" id="edge7_Node000002_Node000017" title=" " alt="" coords="624,207,550,236,513,247,511,242,548,230,629,205"/>
+<area shape="poly" id="edge6_Node000015_Node000004" title=" " alt="" coords="301,209,272,210,270,205,305,206"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="368,314,500,342"/>
+<area shape="poly" id="edge9_Node000018_Node000019" title=" " alt="" coords="592,353,500,341,500,335,597,353"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1World.html#a992d98105709ad722f0f30bf1a879a42" title="Waits for running loads, then destroys the root and global trees." alt="" coords="356,366,512,394"/>
+<area shape="poly" id="edge10_Node000018_Node000020" title=" " alt="" coords="592,375,512,380,512,374,597,374"/>
+<area shape="poly" id="edge12_Node000021_Node000004" title=" " alt="" coords="579,445,519,449,451,444,382,431,318,407,286,389,257,366,206,314,169,262,147,225,147,219,173,259,211,310,260,362,289,385,320,403,384,426,451,439,519,443,584,445"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1WorkspaceAccess.html#a861d62fb1a965e546ec2b2abf103903e" title="Replaces a node with one of another type in the same place." alt="" coords="345,468,523,513"/>
+<area shape="poly" id="edge13_Node000021_Node000022" title=" " alt="" coords="627,448,524,473,523,468,622,448"/>
+</map>

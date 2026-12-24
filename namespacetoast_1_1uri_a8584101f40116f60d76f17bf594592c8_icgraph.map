@@ -1,0 +1,7 @@
+<map id="toast::uri::fromPath" name="toast::uri::fromPath">
+<area shape="rect" id="Node000001" title="Turns a path back into a URI, using the folder that contains it most closely." alt="" coords="200,29,346,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="304,14,294,10,273,8,253,10,242,15,239,20,244,30,239,28,234,20,238,11,251,5,273,3,296,5,310,14"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html#a43c41d55a12762e7cd3f834ef26c03f2" title="Runs an asset type&#39;s importer on a source file." alt="" coords="5,29,152,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="181,43,152,46,152,41,187,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="110,14,100,10,78,8,58,10,47,15,45,20,50,29,45,29,39,20,44,11,57,5,79,3,102,5,115,14"/>
+</map>

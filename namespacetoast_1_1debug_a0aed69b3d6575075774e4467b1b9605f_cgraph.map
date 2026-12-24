@@ -1,0 +1,6 @@
+<map id="toast::debug::box" name="toast::debug::box">
+<area shape="rect" id="Node000001" title="Draws an axis&#45;aligned box between two corners." alt="" coords="5,29,140,57"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#ac2db64c9cfac5fa98ffb84d48675f8b4" title="Draws a transformed unit cube, see IDebugDraw::box()." alt="" coords="188,29,322,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,41,175,43,170,43,140,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="223,28,218,20,222,11,235,5,255,3,277,5,290,14,284,14,275,10,255,8,236,10,226,15,223,20,228,30"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="assets::Data::buildRoot" name="assets::Data::buildRoot">
+<area shape="rect" id="Node000001" title="Builds the root object from TOML." alt="" coords="407,74,579,102"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html#a8654ad7768dbc31de907cc8d729b74e0" title="Keeps every key in table (except schema) and only applies the schema&#39;s min/max clamps." alt="" coords="213,22,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="417,70,342,53,343,47,422,69"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Data.html#a97f92f962baa880e1b9a6c2c1723bdaa" title="Builds the root from table, shaped by schema if it has a value." alt="" coords="213,74,354,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="389,88,354,90,354,85,394,87"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Data.html#afdb3bd5e70372e700fa9774bb258bf6d" title="Rebuilds the root from new TOML, keeping the same schema, then calls onReloaded()." alt="" coords="208,126,359,154"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="422,105,343,128,342,123,417,106"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1ActionAsset.html#a541d3eef65d9c1a05cea4c726f826b6e" title="Reads an action from a parsed file." alt="" coords="13,5,152,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="218,70,153,51,153,46,223,68"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1Haptic.html#a93ba8cb0c0850610f73208da22b95a0e" title="Reads an effect from a parsed file." alt="" coords="5,74,160,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="194,88,161,90,160,85,199,87"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1InputLayout.html#aa0e730f782fa1314aa72adad21c13b06" title="Reads a layout from a parsed file." alt="" coords="13,125,152,170"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="223,106,153,129,152,124,218,107"/>
+</map>

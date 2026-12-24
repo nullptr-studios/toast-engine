@@ -1,0 +1,10 @@
+<map id="scripting::_detail::readIntVector" name="scripting::_detail::readIntVector">
+<area shape="rect" id="Node000001" title="Reads a float vector userdata and rounds it into an integer vector." alt="" coords="208,75,337,119"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="301,59,291,56,272,53,255,55,244,60,240,66,241,75,236,73,234,65,241,56,253,50,272,48,293,50,306,59"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a5c01ad93456177ef6ce1c299f74884bc" title="Reads a vec2 and rounds it; Lua has no integer vectors." alt="" coords="5,5,160,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,70,146,53,146,48,198,68"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a49752030964433a8c3fc115f87e74d12" title="Reads a vec3 and rounds it." alt="" coords="5,75,160,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="189,98,160,100,159,94,194,96"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a77b50e17ed2647c2a6d1f5f45de51adb" title="Reads a vec4 and rounds it." alt="" coords="5,144,160,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="198,124,146,146,145,141,192,126"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="event::_detail::Registry" name="event::_detail::Registry">
+<area shape="rect" id="Node000001" title="Every event type seen so far, keyed by typeName&lt;T&gt;()." alt="" coords="694,48,866,76"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="451,5,542,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="558,26,697,49,691,49,558,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="398,57,596,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="611,85,691,75,696,74,612,90"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,82,157,127"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="172,102,398,102,396,107,172,107"/>
+</map>

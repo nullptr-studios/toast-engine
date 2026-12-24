@@ -1,0 +1,7 @@
+<map id="toast::extensions::ExtensionManager::buildAll" name="toast::extensions::ExtensionManager::buildAll">
+<area shape="rect" id="Node000001" title="Builds every inactive extension that needs it, in load order." alt="" coords="228,29,427,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="364,14,351,10,327,8,305,10,292,15,286,21,287,30,283,27,281,19,289,10,304,5,327,3,353,5,369,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="5,29,180,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,52,180,54,180,49,215,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="129,14,117,10,92,8,71,10,57,15,51,21,53,29,48,28,46,19,54,10,69,5,93,3,118,5,135,14"/>
+</map>

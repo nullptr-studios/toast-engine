@@ -1,0 +1,7 @@
+<map id="logging::invalidateBacktraceCache" name="logging::invalidateBacktraceCache">
+<area shape="rect" id="Node000001" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="5,29,213,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="64,28,62,19,70,10,86,5,109,3,135,5,152,14,146,14,133,10,109,8,87,10,73,15,67,21,69,30"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="261,29,434,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="213,49,248,51,242,52,213,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="302,27,301,19,308,10,324,5,347,3,373,5,390,14,385,14,372,10,347,8,325,10,311,15,306,21,307,30"/>
+</map>

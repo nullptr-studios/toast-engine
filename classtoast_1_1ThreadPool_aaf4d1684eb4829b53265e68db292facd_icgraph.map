@@ -1,0 +1,13 @@
+<map id="toast::ThreadPool::get" name="toast::ThreadPool::get">
+<area shape="rect" id="Node000001" title="Returns the instance; asserts if there is none." alt="" coords="419,114,583,142"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ThreadPool.html#a5420527d175c9056050ab2a6123ab374" title="Puts job on a queue and wakes one worker, or runs it inline with no pool." alt="" coords="228,105,371,150"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="401,128,372,130,371,125,406,127"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ThreadPool.html#ad5a1d0d4447d2762a6414c2fbaaccd10" title="Queues job on the low&#45;priority queue and returns its future." alt="" coords="21,5,164,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,98,179,65,154,53,153,48,181,60,249,97"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1ThreadPool.html#ae487a0c1f023dbb53cad914dc527e6c9" title="Queues job on the low&#45;priority queue with no future." alt="" coords="21,75,164,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="210,116,165,110,164,105,215,114"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1ThreadPool.html#a4840f2494b2a12987c7817e1a945f4b4" title="Queues job on the normal queue and returns its future." alt="" coords="5,143,180,171"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="210,141,181,147,179,142,215,139"/>
+<area shape="rect" id="Node000039" href="$classtoast_1_1ThreadPool.html#a33a0838ca95de8adde211ca9ff5ae3f5" title="Queues job on the normal queue with no future." alt="" coords="21,195,164,239"/>
+<area shape="poly" id="edge5_Node000002_Node000039" title=" " alt="" coords="239,156,181,185,153,197,151,192,179,180,234,158"/>
+</map>

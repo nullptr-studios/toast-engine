@@ -1,0 +1,9 @@
+<map id="signals::Signal::connect" name="signals::Signal::connect">
+<area shape="rect" id="Node000001" title="Type&#45;erased connect&#45;by&#45;name for NodeInfo, used by the editor and Lua." alt="" coords="5,32,180,60"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="256,5,401,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,33,243,28,238,30,180,39"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#af2a3db9a64f2dea1bce04eb1f64b3b47" title=" " alt="" coords="228,57,429,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,53,215,58,209,59,180,58"/>
+<area shape="rect" id="Node000004" href="$classsignals_1_1Signal.html#abb0981e0c2b78d826338141836a42499" title=" " alt="" coords="477,57,659,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="430,69,464,71,459,71,430,74"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="toast::World::findNode" name="toast::World::findNode">
+<area shape="rect" id="Node000001" title="Finds a node by UID, depth&#45;first, not entering nested prefab instances below scope." alt="" coords="416,74,581,102"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#ad873fe5ac3b83028a476053b0c67cd81" title="Attaches finished async spawns to their parents, dropping those whose parent died meanwhile." alt="" coords="185,5,368,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="428,70,361,53,362,48,433,69"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#aba8d742e0f61296dce7bf84dc9de0120" title="Implements Node::find(const UID&amp;): searches the origin&#39;s prefab instance, not entering nested ones." alt="" coords="194,74,358,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="398,88,359,90,359,85,403,87"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1World.html#afe7f623eabe3518054ab164a5acf38d8" title="Finds a node by a /&#45;separated path of instance&#45;root UIDs, as produced by uidPath()." alt="" coords="194,126,359,154"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="424,105,339,128,338,123,419,106"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="5,14,137,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="167,29,138,30,136,25,172,27"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="input::InputFrame::axis" name="input::InputFrame::axis">
+<area shape="rect" id="Node000001" title="Writes one number, for axis1d and scroll codes." alt="" coords="5,44,177,72"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFrame.html#af0e493b0c91fbf46b41714596b5e50df" title="Writes a sample, replacing one already there." alt="" coords="225,5,389,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,41,213,35,208,37,173,46"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="258,81,356,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,70,245,83,240,85,175,75"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="270,80,264,72,269,63,283,57,307,55,332,57,347,66,342,66,331,62,307,60,284,62,272,67,269,72,275,82"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="437,43,616,70"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="356,84,426,74,432,73,357,89"/>
+<area shape="rect" id="Node000039" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="444,119,609,146"/>
+<area shape="poly" id="edge6_Node000003_Node000039" title=" " alt="" coords="357,101,431,116,426,116,356,106"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="489,41,483,34,488,24,503,18,527,16,553,19,568,28,563,27,551,24,527,21,504,23,491,28,488,33,494,43"/>
+<area shape="poly" id="edge7_Node000039_Node000039" title=" " alt="" coords="489,117,483,110,488,100,503,94,527,92,553,95,568,104,563,103,551,100,527,97,504,99,491,104,488,109,494,119"/>
+</map>

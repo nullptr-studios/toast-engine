@@ -1,0 +1,19 @@
+<map id="logging::_detail::cachedLine" name="logging::_detail::cachedLine">
+<area shape="rect" id="Node000001" title="resolveLine() with a cache in front" alt="" coords="498,147,700,175"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="640,132,627,128,599,126,573,128,559,133,555,138,562,148,557,146,550,138,556,129,572,123,599,121,628,123,645,132"/>
+<area shape="rect" id="Node000002" href="$namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9" title="Symbolizes trace into at most 16 lines, skipping leading logger frames." alt="" coords="258,91,444,119"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="518,144,416,122,416,117,523,143"/>
+<area shape="rect" id="Node000036" href="$namespacelogging.html#ad056346234b0083926239a49efd834a3" title="Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them." alt="" coords="253,184,450,212"/>
+<area shape="poly" id="edge8_Node000001_Node000036" title=" " alt="" coords="490,177,448,186,447,181,485,178"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="392,76,379,72,351,70,326,72,311,77,308,82,314,91,309,90,303,82,308,73,324,67,351,65,380,67,397,76"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="19,5,191,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="288,87,179,53,179,48,293,85"/>
+<area shape="rect" id="Node000033" href="$classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second." alt="" coords="5,74,205,102"/>
+<area shape="poly" id="edge4_Node000002_Node000033" title=" " alt="" coords="240,98,206,97,205,92,245,96"/>
+<area shape="rect" id="Node000035" href="$namespacetoast_1_1diagnostics.html#a1fbf35e0698859d467447128802231ef" title="Turns a backtrace into text." alt="" coords="36,149,174,194"/>
+<area shape="poly" id="edge6_Node000002_Node000035" title=" " alt="" coords="280,125,175,156,174,151,285,122"/>
+<area shape="poly" id="edge7_Node000035_Node000035" title=" " alt="" coords="144,135,130,130,105,128,82,130,68,135,62,141,63,149,58,148,57,139,65,130,81,125,105,123,132,125,149,134"/>
+<area shape="poly" id="edge10_Node000036_Node000036" title=" " alt="" coords="392,169,379,166,351,163,326,165,311,170,308,175,314,185,309,183,303,176,308,166,324,160,351,158,380,160,397,169"/>
+<area shape="rect" id="Node000006" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="20,218,190,246"/>
+<area shape="poly" id="edge9_Node000036_Node000006" title=" " alt="" coords="235,214,191,223,190,217,240,213"/>
+</map>

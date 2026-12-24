@@ -1,0 +1,6 @@
+<map id="Tools" name="Tools">
+<area shape="rect" id="Node000004" href="$group__api__tool__dummy.html" title="A tiny extension used to test the engine and the SDK layout." alt="" coords="108,5,222,33"/>
+<area shape="rect" id="Node000003" href="$group__api__tool__logserver.html" title="The standalone viewer that collects logs from running games and the editor." alt="" coords="120,57,210,85"/>
+<area shape="rect" id="Node000002" href="$group__api__tool__packer.html" title="toast_pack, the library and command&#45;line tool that builds pack files." alt="" coords="113,109,217,137"/>
+<area shape="rect" id="Node000001" title="Build&#45;time and debugging tools that ship with the engine." alt="" coords="5,57,60,85"/>
+</map>

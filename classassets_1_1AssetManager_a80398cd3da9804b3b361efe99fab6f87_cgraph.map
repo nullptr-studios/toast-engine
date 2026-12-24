@@ -1,0 +1,11 @@
+<map id="assets::AssetManager::save" name="assets::AssetManager::save">
+<area shape="rect" id="Node000001" title="Resolves uri and calls save(toast::UID)." alt="" coords="5,40,170,85"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8597a361135d8f4c4d430ed1cc165dd3" title="Maps a virtual path to its UID." alt="" coords="218,5,382,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,46,205,43,200,45,171,51"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a0e1fe13a63a5fc20a4547cbc3fa8a946" title="Serializes a cached asset in editor format and writes it over its file." alt="" coords="218,75,382,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,73,205,81,200,82,170,78"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="430,40,594,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="382,81,417,78,412,79,383,86"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1AssetManager.html#a1fedecc402d0987e1415ee38f211e4e5" title="Writes a whole file, creating parent folders, logs failures." alt="" coords="430,109,594,154"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="382,108,417,116,412,116,382,113"/>
+</map>

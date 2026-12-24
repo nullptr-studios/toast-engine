@@ -1,0 +1,7 @@
+<map id="toast::lua::Namespace::addFunction" name="toast::lua::Namespace::addFunction">
+<area shape="rect" id="Node000001" title="Records a function entry." alt="" coords="253,36,420,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a9c0665b1b0881dafb612790402d09e3b" title="Binds a C++ callable as path.name(...)." alt="" coords="21,5,189,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,46,189,41,189,36,240,45"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Namespace.html#a87a5a13e1468d437b7c58b28c67a44e3" title="Binds a function that reads its own arguments from the stack, for variadic or overloaded APIs." alt="" coords="5,74,205,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,71,205,78,205,72,240,70"/>
+</map>

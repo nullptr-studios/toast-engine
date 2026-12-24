@@ -1,0 +1,25 @@
+<map id="_detail::run" name="_detail::run">
+<area shape="rect" id="Node000001" title="Validates the pack and prints the header, the tree and the totals." alt="" coords="5,183,100,210"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/canonical.html#" title=" " alt="" coords="148,5,335,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,181,87,115,113,77,146,44,157,38,154,43,149,48,117,80,92,118,61,183"/>
+<area shape="rect" id="Node000003" href="$namespacepack.html#aa0689cd7d91124f600e0e831456f3e11" title="Decompresses one LZ4 block." alt="" coords="172,81,311,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="68,180,103,153,146,125,177,113,173,117,149,130,106,157,72,184"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="383,259,476,286"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="90,180,141,165,203,153,271,152,304,158,336,169,361,184,383,203,415,246,410,245,379,207,358,188,334,174,303,163,270,158,204,159,142,170,93,184"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/file_size.html#" title=" " alt="" coords="152,183,330,210"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="99,194,139,195,135,198,102,199"/>
+<area shape="rect" id="Node000006" href="$namespacepack.html#a21abbe9d350e0f16cd68950f3ba33c95" title="Reads size bytes at an absolute offset." alt="" coords="175,259,308,286"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="89,208,193,251,189,254,89,214"/>
+<area shape="rect" id="Node000007" href="$namespacepack.html#a0f51335137835cd0a354e25069b5a752" title="Reads and validates the header at the stream&#39;s current position." alt="" coords="173,335,310,362"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="65,208,102,250,149,296,197,327,192,328,146,300,98,254,65,214"/>
+<area shape="rect" id="Node000008" href="$namespacepack.html#a8ab7fa863d475870eca55fb79c312ad3" title="Reads the file table at the stream&#39;s current position." alt="" coords="180,411,303,438"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="59,208,91,285,117,330,150,372,169,388,192,403,186,403,166,392,146,376,112,333,86,287,57,213"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="208,81,203,72,208,63,221,57,241,55,264,57,277,65,272,67,262,62,241,60,222,62,211,67,209,72,214,81"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="303,107,337,125,365,152,388,184,420,245,415,244,383,187,361,156,333,129,304,112"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="308,270,370,272,365,273,309,275"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="208,258,203,250,208,240,221,234,241,232,264,235,277,243,272,244,262,240,241,237,222,239,211,244,209,249,214,258"/>
+<area shape="poly" id="edge11_Node000007_Node000004" title=" " alt="" coords="277,332,377,294,382,292,279,337"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="208,333,203,326,208,316,221,310,241,308,264,311,277,319,272,319,262,316,241,313,222,315,211,320,209,325,214,335"/>
+<area shape="poly" id="edge14_Node000008_Node000004" title=" " alt="" coords="274,408,303,392,333,372,374,334,406,300,411,297,378,338,337,376,306,396,275,413"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="209,409,203,402,208,392,221,386,241,384,264,387,277,396,272,395,262,392,241,389,222,391,211,396,209,401,213,411"/>
+</map>

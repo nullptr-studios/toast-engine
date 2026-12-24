@@ -1,0 +1,25 @@
+<map id="toast::Node::setScripts" name="toast::Node::setScripts">
+<area shape="rect" id="Node000001" title="Replaces the attached scripts and rebuilds the runtime." alt="" coords="5,270,174,298"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#ab509899d9380cb3a7548737407658edc" title="Throws away the script runtime and builds a new one from m_scripts." alt="" coords="246,218,422,246"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,267,253,248,249,251,159,272"/>
+<area shape="rect" id="Node000192" href="$classtoast_1_1Node.html#a57739ac795a4c1c53d4057ac0ecf02a4" title="Called after the script runtime was rebuilt by reloadScripts() or setScripts()." alt="" coords="222,270,447,298"/>
+<area shape="poly" id="edge10_Node000001_Node000192" title=" " alt="" coords="173,281,208,283,204,285,175,286"/>
+<area shape="rect" id="Node000193" href="$classtoast_1_1Node.html#a734d27bff7adc214bdb2d3caf5db1dcf" title="Returns the Lua scripts attached to this node, in run order." alt="" coords="261,346,408,374"/>
+<area shape="poly" id="edge11_Node000001_Node000193" title=" " alt="" coords="137,295,275,339,271,342,137,301"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a4808a2de43f42a53b25bfd031285622e" title="Invalidates cached tick plans (toast::lua::invalidatePlacement() calls this)." alt="" coords="506,5,713,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="343,216,400,142,444,98,494,60,507,56,502,58,496,65,447,102,404,146,347,219"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/exchange.html#" title=" " alt="" coords="554,74,666,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="349,215,408,164,450,135,494,111,541,97,536,100,496,115,452,140,412,168,352,220"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="538,149,681,194"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="401,215,526,189,521,191,402,220"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="524,218,695,246"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="423,229,511,231,506,232,423,234"/>
+<area shape="rect" id="Node000112" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="542,270,678,298"/>
+<area shape="poly" id="edge7_Node000002_Node000112" title=" " alt="" coords="412,243,529,268,524,269,412,249"/>
+<area shape="rect" id="Node000190" href="$classtoast_1_1Node.html#a04e96b6dfe562c1a432322121410255a" title="Called before the script runtime is torn down for a rebuild; drop anything that points into the old s..." alt="" coords="495,322,724,350"/>
+<area shape="poly" id="edge8_Node000002_Node000190" title=" " alt="" coords="419,243,448,256,464,269,473,282,482,295,496,307,511,316,506,315,494,311,478,299,469,285,460,272,446,261,419,249"/>
+<area shape="rect" id="Node000191" href="$classscripting_1_1ScriptRuntime.html#a24a2e427ccab3a90b5066f1fdd854973" title="Destroys a runtime, or parks it if it&#39;s still executing (a script that reloads its own node)." alt="" coords="521,373,698,418"/>
+<area shape="poly" id="edge9_Node000002_Node000191" title=" " alt="" coords="423,242,449,256,461,269,468,282,474,309,479,335,486,347,497,359,510,371,505,370,493,363,481,350,474,336,469,310,463,284,457,272,445,260,422,247"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="558,148,556,139,565,130,583,125,610,123,639,125,658,134,653,134,638,130,610,128,584,130,568,135,561,141,563,150"/>
+<area shape="poly" id="edge12_Node000193_Node000193" title=" " alt="" coords="292,344,286,337,291,327,308,321,334,319,363,322,380,331,375,330,362,327,334,324,309,326,295,331,291,337,297,346"/>
+</map>

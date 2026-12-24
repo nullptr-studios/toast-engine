@@ -1,0 +1,17 @@
+<map id="toast::World::moveToChild" name="toast::World::moveToChild">
+<area shape="rect" id="Node000001" title="Reparents a node under a node of the scene." alt="" coords="5,139,197,167"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="245,96,490,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,138,231,135,226,137,198,143"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1INodeOwner.html#a5b624ea80edd329eb719362dfd973121" title="Points every Node3D affected by a reparent at its new transform parent." alt="" coords="277,165,458,210"/>
+<area shape="poly" id="edge5_Node000001_Node000019" title=" " alt="" coords="197,163,265,173,260,175,197,168"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="538,5,691,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="429,93,540,55,535,57,431,98"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="540,99,690,143"/>
+<area shape="poly" id="edge3_Node000002_Node000018" title=" " alt="" coords="490,117,527,120,521,120,491,122"/>
+<area shape="poly" id="edge4_Node000018_Node000018" title=" " alt="" coords="568,97,566,89,574,80,590,74,615,72,641,75,659,84,654,83,640,80,615,77,592,79,577,84,571,90,572,99"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="550,171,679,199"/>
+<area shape="poly" id="edge6_Node000019_Node000020" title=" " alt="" coords="458,184,537,186,532,186,458,189"/>
+<area shape="rect" id="Node000022" href="$node_8hpp.html#a762f455ff9d0f194c202c5a00bc9f616" title="Casts a node to a reflected type, checking with the type&#39;s NodeInfo instead of RTTI." alt="" coords="566,247,663,275"/>
+<area shape="poly" id="edge7_Node000019_Node000022" title=" " alt="" coords="445,208,554,243,549,242,445,213"/>
+<area shape="poly" id="edge8_Node000022_Node000022" title=" " alt="" coords="572,246,566,238,571,229,588,223,615,221,644,223,661,232,656,231,642,228,615,226,589,228,575,233,571,238,577,248"/>
+</map>

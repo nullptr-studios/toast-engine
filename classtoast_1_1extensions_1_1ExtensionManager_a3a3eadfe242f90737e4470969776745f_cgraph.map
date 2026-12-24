@@ -1,0 +1,4 @@
+<map id="toast::extensions::ExtensionManager::windowCreated" name="toast::extensions::ExtensionManager::windowCreated">
+<area shape="rect" id="Node000001" title="Calls Extension::windowCreated() on every active extension." alt="" coords="5,29,257,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="83,28,82,19,90,10,106,5,131,3,158,5,176,14,171,14,157,10,131,8,107,10,93,15,87,21,88,30"/>
+</map>

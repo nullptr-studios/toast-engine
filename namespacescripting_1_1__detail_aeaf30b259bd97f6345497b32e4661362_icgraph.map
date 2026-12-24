@@ -1,0 +1,12 @@
+<map id="scripting::_detail::phaseToLuaName" name="scripting::_detail::phaseToLuaName">
+<area shape="rect" id="Node000001" title="Lua function name for a lifecycle phase." alt="" coords="456,40,600,85"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="561,24,549,21,528,19,509,21,497,25,492,31,493,41,488,38,487,30,494,21,508,15,528,13,551,16,566,25"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#ad638c7dd7e12427bd1ddf53ee0f545ca" title="Runs one lifecycle phase on every script that defines it, in attach order." alt="" coords="231,5,408,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,48,408,45,409,40,444,48"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptInstance.html#a3f635871e26f6d1bb6ccdda65a1847b0" title="Sets m_tick_mask from the lifecycle function names present at load." alt="" coords="231,75,408,119"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="444,76,409,85,408,80,438,77"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a167c2cd32b4cc951e5caf171cb3f5394" title="Not copyable." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,28,184,30,183,25,218,27"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="213,97,183,100,183,94,218,97"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="assets::HandleBase::HandleBase" name="assets::HandleBase::HandleBase">
+<area shape="rect" id="Node000001" title="Copies other and adds a reference, runs this handle&#39;s change callbacks, which are not copied." alt="" coords="5,28,155,72"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html#adf4e469c6d8670f499fdd6146c7a4bff" title="Bumps the reference count, only handles call it." alt="" coords="203,5,364,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,36,189,33,184,34,156,41"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html#a3fb641d558f69b75a7d892d8c6bd1165" title="Moves the pending callbacks into the active list, then runs every active one." alt="" coords="208,57,359,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,58,195,66,189,66,155,63"/>
+</map>

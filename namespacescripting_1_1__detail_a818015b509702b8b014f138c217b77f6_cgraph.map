@@ -1,0 +1,7 @@
+<map id="scripting::_detail::readIntVector" name="scripting::_detail::readIntVector">
+<area shape="rect" id="Node000001" title="Reads a float vector userdata and rounds it into an integer vector." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="35,28,34,19,40,10,52,5,70,3,89,5,102,13,97,14,87,10,70,8,54,10,44,14,40,21,41,29"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a0d75b38dc734ba8affaac1fffa9f1d9b" title="Copies a LuaBridge userdata of type T out of a stack slot." alt="" coords="183,29,312,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="135,49,170,51,164,52,135,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="213,27,212,19,218,10,230,5,247,3,266,5,279,14,274,13,265,10,247,8,231,10,221,14,217,21,218,30"/>
+</map>

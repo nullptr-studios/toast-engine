@@ -1,0 +1,14 @@
+<map id="_detail::forwardUtf8" name="_detail::forwardUtf8">
+<area shape="rect" id="Node000001" title="Decodes SDL&#39;s UTF&#45;8 text input and sends one WindowChar per code point." alt="" coords="5,81,157,109"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="205,81,302,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,93,192,94,187,96,158,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="223,80,218,72,222,63,234,57,253,55,274,57,286,66,281,66,272,62,253,60,236,62,226,67,224,72,228,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="364,29,535,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,80,382,61,377,62,303,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="400,81,499,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="302,93,387,95,382,96,303,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="350,157,549,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="292,107,400,151,395,151,291,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="415,28,410,20,415,11,428,5,450,3,473,5,487,14,482,14,471,10,450,8,429,10,418,15,416,20,421,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="416,156,410,148,415,139,428,133,450,131,473,133,487,142,482,142,471,138,450,136,429,138,418,143,416,148,420,158"/>
+</map>

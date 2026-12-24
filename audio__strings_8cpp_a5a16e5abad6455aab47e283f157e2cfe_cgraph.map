@@ -1,0 +1,9 @@
+<map id="audio::_detail::readTable" name="audio::_detail::readTable">
+<area shape="rect" id="Node000001" title="Lists every path and GUID in a strings bank." alt="" coords="5,74,186,102"/>
+<area shape="rect" id="Node000002" href="$structassets_1_1ImportResult.html#aca78cda059cbe5ac06b4f2a437482256" title="Returns a failed result carrying message." alt="" coords="234,5,389,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,71,221,52,216,55,149,76"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/sort.html#" title=" " alt="" coords="248,74,374,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,85,235,87,230,88,186,90"/>
+<area shape="rect" id="Node000004" href="$structassets_1_1ImportResult.html#ac608f3df7b1722bcbacc25d44d775650" title="Returns a successful result." alt="" coords="234,125,389,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="148,99,221,121,216,123,148,105"/>
+</map>

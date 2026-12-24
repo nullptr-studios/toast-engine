@@ -1,0 +1,7 @@
+<map id="input::Value" name="input::Value">
+<area shape="rect" id="Node000001" title="An action&#39;s value, always stored as two floats plus how many of them count." alt="" coords="29,106,127,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,58,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="44,45,61,81,73,105,68,105,56,83,42,50"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="81,5,168,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="115,46,87,107,82,104,110,48"/>
+</map>

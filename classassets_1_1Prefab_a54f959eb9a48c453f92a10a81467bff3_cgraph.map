@@ -1,0 +1,43 @@
+<map id="assets::Prefab::Prefab" name="assets::Prefab::Prefab">
+<area shape="rect" id="Node000001" title="Parses the text format." alt="" coords="5,203,169,230"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/getline.html#" title=" " alt="" coords="265,5,360,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,201,138,129,173,86,215,49,252,32,249,36,218,53,177,90,142,132,98,203"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a2da162dd26a83a9323ca5734a567cabd" title="Parses name @type = value, logs and returns nullopt on malformed lines." alt="" coords="701,283,890,310"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,200,211,163,275,143,347,126,423,114,502,112,580,120,618,130,654,143,696,169,731,202,760,237,781,270,776,269,756,240,727,205,693,173,652,148,616,135,579,126,502,117,424,120,348,131,277,148,213,168,120,204"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1Prefab.html#a589ed16491a9b2c043aedc32947ffa03" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="217,340,408,384"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="111,228,265,329,261,332,110,234"/>
+<area shape="rect" id="Node000020" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="225,432,400,460"/>
+<area shape="poly" id="edge24_Node000001_Node000020" title=" " alt="" coords="96,228,143,306,178,352,218,394,263,424,258,426,215,399,174,356,138,308,95,234"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#ae57a2f4bc288e402552b5281ab8ae97f" title="Maps a type name like array_vec3 to a FieldType." alt="" coords="1180,295,1368,322"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="890,296,1167,305,1162,306,891,302"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="1417,295,1568,322"/>
+<area shape="poly" id="edge10_Node000003_Node000005" title=" " alt="" coords="890,284,938,281,1154,270,1248,271,1370,281,1422,291,1417,291,1369,286,1248,276,1154,275,938,286,891,289"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Prefab.html#affde914f8b63d5d35c312b05d937e6d4" title="Forwards to valueFromString()." alt="" coords="938,345,1131,373"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="851,308,967,341,962,341,851,314"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1368,306,1404,308,1399,309,1369,311"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="1131,353,1245,345,1369,331,1417,325,1412,326,1370,336,1246,350,1132,358"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#a243f0ea64beaa61ec58d2f142fb95698" title="Parses the text after = &#160;into a value, the inverse of stringifyValue()." alt="" coords="1179,420,1369,464"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="1077,371,1196,414,1190,414,1077,376"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="1312,416,1452,332,1457,330,1314,421"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="1439,464,1546,492"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="1370,455,1426,467,1421,467,1369,460"/>
+<area shape="poly" id="edge16_Node000011_Node000003" title=" " alt="" coords="399,382,457,392,521,398,588,397,653,385,685,372,715,355,765,322,770,319,718,360,687,377,654,390,588,402,521,403,456,398,400,387"/>
+<area shape="poly" id="edge22_Node000011_Node000005" title=" " alt="" coords="319,338,336,295,364,241,403,187,427,163,455,144,501,120,542,107,580,102,617,102,696,111,794,118,1036,118,1100,123,1165,137,1227,157,1286,182,1388,236,1462,286,1457,285,1386,241,1284,186,1225,162,1163,142,1100,128,1036,123,794,123,696,116,617,107,581,107,543,112,503,125,457,148,431,167,407,190,368,243,341,297,323,341"/>
+<area shape="poly" id="edge23_Node000011_Node000007" title=" " alt="" coords="373,382,457,405,552,419,650,430,845,442,1022,446,1166,446,1161,447,1022,451,844,448,650,435,551,424,455,410,374,387"/>
+<area shape="poly" id="edge12_Node000011_Node000008" title=" " alt="" coords="384,382,409,394,424,405,434,416,443,426,457,436,546,476,619,499,696,509,794,511,1036,511,1142,508,1248,502,1426,486,1420,487,1248,507,1142,514,1036,516,794,516,695,514,618,504,544,481,455,440,440,430,430,420,420,409,407,399,385,387"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="492,551,617,578"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="369,382,391,392,410,407,423,424,431,442,434,477,438,510,445,526,458,543,480,560,475,559,454,546,440,529,433,511,429,477,425,443,419,427,406,410,389,397,369,387"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="409,382,424,401,431,418,434,453,438,486,445,502,458,519,479,533,506,546,500,546,477,538,454,522,440,505,433,488,429,453,426,420,419,403,408,388"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/from_chars.html#" title=" " alt="" coords="494,603,616,630"/>
+<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="394,382,410,395,427,420,434,445,436,470,434,494,432,518,433,542,441,565,458,588,482,606,477,605,454,592,436,567,428,543,427,518,428,494,430,470,429,446,422,422,406,398,394,387"/>
+<area shape="rect" id="Node000014" href="$classassets_1_1Prefab.html#a152a1609b75682a277d9701d0d24a4b4" title="Parses a .Group block and its subgroups." alt="" coords="456,228,653,272"/>
+<area shape="poly" id="edge17_Node000011_Node000014" title=" " alt="" coords="350,337,455,282,473,277,468,280,457,287,353,341"/>
+<area shape="rect" id="Node000016" href="$classassets_1_1Prefab.html#ae82061c83c59a8b9b949887f0a1b7349" title="Parses a ~lua &lt;path&gt; = &lt;value&gt; line." alt="" coords="464,158,645,203"/>
+<area shape="poly" id="edge19_Node000011_Node000016" title=" " alt="" coords="328,338,380,276,415,243,455,213,466,209,462,212,457,217,419,247,384,280,332,341"/>
+<area shape="rect" id="Node000017" href="$classassets_1_1Prefab.html#a6927206bb17b3611744b7ca5efb28286" title="Parses a &lt;name&gt; @signal = ... line into its connections, zero targets are dropped with a warning." alt="" coords="456,296,653,324"/>
+<area shape="poly" id="edge20_Node000011_Node000017" title=" " alt="" coords="407,339,474,326,470,329,409,344"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/prev.html#" title=" " alt="" coords="516,348,594,376"/>
+<area shape="poly" id="edge21_Node000011_Node000019" title=" " alt="" coords="408,359,503,361,498,363,409,364"/>
+<area shape="poly" id="edge18_Node000014_Node000003" title=" " alt="" coords="653,266,708,279,703,280,654,272"/>
+<area shape="poly" id="edge25_Node000020_Node000020" title=" " alt="" coords="273,431,267,423,272,413,288,407,312,405,339,408,355,416,349,417,337,413,312,411,289,413,276,417,273,423,279,432"/>
+</map>

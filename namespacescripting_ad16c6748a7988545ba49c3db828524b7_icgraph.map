@@ -1,0 +1,43 @@
+<map id="scripting::nodeOfSelfTable" name="scripting::nodeOfSelfTable">
+<area shape="rect" id="Node000001" title="The node behind a script&#39;s self table." alt="" coords="1076,116,1267,144"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="1209,101,1197,98,1172,95,1148,97,1135,102,1132,107,1137,117,1132,115,1126,108,1131,98,1147,92,1172,90,1198,92,1215,101"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a4112a6030c9008acc2c440fae0e829b1" title="Reads a node from a Node userdata, a script self table, or nil (no node)." alt="" coords="866,5,1020,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="1122,110,995,53,995,48,1128,109"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,397,338,442"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="1089,114,1001,102,890,92,831,92,771,95,712,103,654,116,571,145,510,178,455,221,388,280,329,342,286,398,282,395,325,338,384,276,452,217,507,173,569,140,653,110,711,97,771,90,831,86,891,87,1001,96,1094,112"/>
+<area shape="rect" id="Node000145" href="$namespacetoast_1_1lua_1_1__detail.html#add777cb38deb2394fc2aa21a20771204" title="Reads a Node or a script self; nil gives an empty box." alt="" coords="876,149,1010,194"/>
+<area shape="poly" id="edge5_Node000001_Node000145" title=" " alt="" coords="1074,148,1012,162,1010,157,1079,147"/>
+<area shape="rect" id="Node000148" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="859,430,1028,458"/>
+<area shape="poly" id="edge9_Node000001_Node000148" title=" " alt="" coords="1153,156,957,431,953,427,1149,158"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,397,148,442"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="178,421,149,422,147,417,182,418"/>
+<area shape="poly" id="edge8_Node000145_Node000145" title=" " alt="" coords="976,134,965,130,943,128,924,130,912,135,907,141,908,150,903,148,902,139,908,130,922,125,943,123,966,125,981,134"/>
+<area shape="rect" id="Node000146" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="671,124,793,152"/>
+<area shape="poly" id="edge6_Node000145_Node000146" title=" " alt="" coords="859,159,794,151,793,145,864,158"/>
+<area shape="rect" id="Node000147" href="$structtoast_1_1lua_1_1Convert_3_01Box_3_01T_01_4_01_4.html#ac340ad9ec97aeac25c16461ffee84f48" title=" " alt="" coords="660,176,804,221"/>
+<area shape="poly" id="edge7_Node000145_Node000147" title=" " alt="" coords="859,183,805,192,803,187,864,181"/>
+<area shape="poly" id="edge26_Node000148_Node000003" title=" " alt="" coords="927,415,908,385,882,348,849,313,810,286,773,278,717,276,579,286,450,304,387,317,357,334,330,355,288,399,284,395,327,351,354,329,385,312,449,299,578,281,717,271,773,272,812,281,853,309,886,344,913,382,932,417"/>
+<area shape="poly" id="edge27_Node000148_Node000148" title=" " alt="" coords="978,414,967,411,943,408,921,410,909,415,906,421,912,430,907,428,901,421,906,411,920,405,943,403,968,406,983,415"/>
+<area shape="rect" id="Node000103" href="$namespacescripting_1_1__detail.html#a413447fc69a6f200b90758b89911185e" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="667,320,797,365"/>
+<area shape="poly" id="edge10_Node000148_Node000103" title=" " alt="" coords="896,423,780,368,781,363,902,423"/>
+<area shape="rect" id="Node000104" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="390,351,601,395"/>
+<area shape="poly" id="edge22_Node000148_Node000104" title=" " alt="" coords="841,429,602,392,602,387,846,427"/>
+<area shape="rect" id="Node000149" href="$namespacescripting_1_1__detail.html#a8d1bcab2ebc3b9d8a3dbf579a5f0ccaa" title="Converts one Lua argument to the exact C++ type a signal parameter declares." alt="" coords="667,464,797,509"/>
+<area shape="poly" id="edge14_Node000148_Node000149" title=" " alt="" coords="854,462,798,476,797,471,859,461"/>
+<area shape="rect" id="Node000151" href="$namespacescripting_1_1__detail.html#a363d60b51d83ef14173e4d83089e08a7" title="Reads a Lua array table into a typed std::vector, inferring the element type from element 1." alt="" coords="653,557,811,602"/>
+<area shape="poly" id="edge16_Node000148_Node000151" title=" " alt="" coords="910,465,770,559,767,554,905,467"/>
+<area shape="rect" id="Node000152" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="394,566,597,594"/>
+<area shape="poly" id="edge21_Node000148_Node000152" title=" " alt="" coords="933,470,915,508,888,548,854,587,812,617,775,630,735,637,696,637,656,633,584,616,528,597,529,591,585,611,657,628,696,632,735,631,773,625,809,612,851,583,884,545,910,505,928,473"/>
+<area shape="rect" id="Node000156" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="386,659,605,687"/>
+<area shape="poly" id="edge23_Node000148_Node000156" title=" " alt="" coords="934,471,918,513,892,560,857,606,836,626,812,643,763,666,710,679,656,686,606,687,606,681,656,680,709,674,761,661,809,639,832,622,853,603,887,557,913,511,930,474"/>
+<area shape="poly" id="edge11_Node000103_Node000103" title=" " alt="" coords="765,305,754,301,732,299,712,301,700,305,695,311,696,321,692,318,690,310,697,301,711,295,732,293,755,296,770,305"/>
+<area shape="poly" id="edge12_Node000103_Node000104" title=" " alt="" coords="649,354,602,362,601,357,654,352"/>
+<area shape="poly" id="edge13_Node000104_Node000104" title=" " alt="" coords="531,336,519,332,496,329,474,331,461,336,456,342,457,351,452,349,451,341,458,332,473,326,496,324,520,327,537,335"/>
+<area shape="poly" id="edge15_Node000149_Node000149" title=" " alt="" coords="765,449,754,445,732,443,712,445,700,449,695,455,696,465,692,462,690,454,697,445,711,439,732,437,755,440,770,449"/>
+<area shape="poly" id="edge17_Node000151_Node000151" title=" " alt="" coords="765,542,754,538,732,536,712,538,700,543,695,549,696,558,692,555,690,547,697,538,711,533,732,531,755,533,770,542"/>
+<area shape="poly" id="edge18_Node000151_Node000152" title=" " alt="" coords="635,580,598,582,597,577,640,579"/>
+<area shape="poly" id="edge20_Node000152_Node000003" title=" " alt="" coords="459,557,300,445,301,440,464,556"/>
+<area shape="poly" id="edge19_Node000152_Node000152" title=" " alt="" coords="533,550,521,547,496,544,472,546,459,551,455,557,461,566,456,564,450,557,455,547,471,541,496,539,523,542,539,551"/>
+<area shape="poly" id="edge25_Node000156_Node000003" title=" " alt="" coords="448,651,416,633,384,607,348,565,318,520,277,445,280,440,322,518,353,562,388,603,419,629,453,652"/>
+<area shape="poly" id="edge24_Node000156_Node000156" title=" " alt="" coords="533,643,521,640,496,638,472,640,459,645,455,650,461,660,456,658,450,650,455,641,471,635,496,633,523,635,539,644"/>
+</map>

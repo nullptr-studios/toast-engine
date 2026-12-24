@@ -1,6 +1,14 @@
 <map id="input::Action::binds" name="input::Action::binds">
-<area shape="rect" id="Node000001" title=" " alt="" coords="232,29,378,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="339,14,328,10,305,8,283,10,271,15,268,20,273,30,268,28,263,20,267,11,282,5,305,3,330,5,344,14"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1Action.html#abd4c701ee0ced06bb804991275571064" title="Builds a runtime action from its asset." alt="" coords="5,29,184,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="214,43,184,46,184,41,219,43"/>
+<area shape="rect" id="Node000001" title="Returns the binds, to show them in a controls menu." alt="" coords="439,68,585,96"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="547,52,536,49,512,47,490,49,478,53,475,59,481,69,476,66,470,59,475,49,489,43,512,41,537,44,552,53"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="245,29,358,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="421,66,359,56,359,51,426,65"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Action.html#a4f3e83fb89a3f934a58db944d28f8dfd" title="Builds an action from its asset." alt="" coords="213,105,391,133"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="427,97,384,107,383,102,421,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="336,14,325,10,302,8,280,10,268,15,265,20,271,29,265,28,260,20,264,11,279,5,302,3,327,5,342,14"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="227,44,166,46,165,41,232,42"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="336,90,325,86,302,84,280,86,268,91,265,96,270,106,265,104,260,96,264,87,279,81,302,79,327,81,341,90"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputSystem.html#aaccb485c9b13d46f0416454eb1b0513d" title="Builds an action from every .taction in the asset database." alt="" coords="13,97,157,142"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="194,119,158,122,157,117,200,119"/>
 </map>

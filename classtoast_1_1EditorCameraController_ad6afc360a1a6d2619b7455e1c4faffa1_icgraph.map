@@ -1,0 +1,10 @@
+<map id="toast::EditorCameraController::mode" name="toast::EditorCameraController::mode">
+<area shape="rect" id="Node000001" title="Returns the mode." alt="" coords="845,5,1061,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#a6ba3fd842d5144cef22f35179a827811" title="Applies the camera settings from the viewport toolbar (SetEditorCameraSettings)." alt="" coords="319,5,534,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="827,23,797,25,582,25,534,26,534,21,582,20,797,20,833,23"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1EditorCameraController.html#a3b9ad7bcc1cc22c189f9d66e01d2b90f" title="Changes mode, carrying the view across so the camera doesn&#39;t jump." alt="" coords="582,35,797,79"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="832,41,798,48,797,42,827,42"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,14,271,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,28,271,30,271,25,306,27"/>
+<area shape="poly" id="edge4_Node000012_Node000002" title=" " alt="" coords="564,43,534,42,534,37,569,43"/>
+</map>

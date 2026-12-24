@@ -1,0 +1,13 @@
+<map id="editor::HistoryEntry" name="editor::HistoryEntry">
+<area shape="rect" id="Node000001" title="The label of one undo step, passed to IWorkspace::record()." alt="" coords="131,291,279,318"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,138,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,163,99,215,113,241,131,265,148,278,168,290,162,290,145,282,128,269,109,244,94,217,77,168"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="162,123,248,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,165,207,291,202,289,203,168"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="146,14,248,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="200,55,206,123,201,122,198,60"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="282,123,368,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="315,163,289,216,252,268,226,292,223,288,248,265,285,213,311,167"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="272,5,410,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="337,63,329,124,324,121,334,68"/>
+</map>

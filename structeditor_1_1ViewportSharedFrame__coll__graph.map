@@ -1,0 +1,7 @@
+<map id="editor::ViewportSharedFrame" name="editor::ViewportSharedFrame">
+<area shape="rect" id="Node000001" title="The newest frame in the shared&#45;texture ring, filled by IViewport::getSharedFrame()." alt="" coords="14,173,225,201"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,46,64,97,71,123,81,148,103,172,97,173,77,150,66,125,59,98,55,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,234,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,46,175,98,156,150,137,174,133,170,152,148,170,96,179,50"/>
+</map>

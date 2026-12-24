@@ -1,0 +1,11 @@
+<map id="scripting::bindings::converterFor" name="scripting::bindings::converterFor">
+<area shape="rect" id="Node000001" title="Finds the std::any converter registered for a C++ type name." alt="" coords="371,60,511,105"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="470,44,460,41,441,39,424,41,413,45,409,51,409,61,405,58,404,50,410,41,422,35,441,33,461,36,475,45"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1bindings.html#a28c9a65137a341fb51b6f51108de4384" title="Reads a stack slot into a std::any through the converter for cpp_type." alt="" coords="183,29,323,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="353,68,323,66,323,60,358,68"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a413447fc69a6f200b90758b89911185e" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="5,60,135,105"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="353,86,323,89,183,89,135,88,135,82,183,84,323,84,358,85"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="280,14,271,10,253,8,236,10,226,14,221,21,222,30,218,27,216,19,222,10,235,5,253,3,272,5,286,14"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="165,67,136,74,135,69,170,65"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="98,45,88,41,70,39,53,41,43,45,39,51,40,60,35,59,33,50,39,41,52,35,70,33,90,36,103,44"/>
+</map>

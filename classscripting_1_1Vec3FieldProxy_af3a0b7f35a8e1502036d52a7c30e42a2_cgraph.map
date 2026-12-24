@@ -1,0 +1,12 @@
+<map id="scripting::Vec3FieldProxy::setZ" name="scripting::Vec3FieldProxy::setZ">
+<area shape="rect" id="Node000001" title="Writes z back to the node field." alt="" coords="5,40,190,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1Vec3FieldProxy.html#af256bca97d2235469819886c3c7f30f2" title="Stores value locally and sets the node field." alt="" coords="238,5,422,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,46,225,43,220,44,191,51"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1Vec3FieldProxy.html#aa04d03d0986b9cc525d4d182b12fb264" title=" " alt="" coords="238,75,422,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="190,73,225,81,219,81,190,79"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="470,11,614,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,27,457,31,452,31,423,33"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="406,71,452,60,457,59,407,77"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="488,83,596,111"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="422,94,476,97,471,97,423,100"/>
+</map>

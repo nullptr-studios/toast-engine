@@ -1,0 +1,6 @@
+<map id="toast::lua::invalidatePlacement" name="toast::lua::invalidatePlacement">
+<area shape="rect" id="Node000001" title="Tells the tick scheduler its cached script placement is stale." alt="" coords="175,29,399,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="323,14,311,10,287,8,264,10,251,15,248,20,254,30,249,28,243,20,248,11,263,5,287,3,313,5,328,14"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="5,29,127,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,43,127,46,127,41,162,43"/>
+</map>

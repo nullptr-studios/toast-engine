@@ -1,0 +1,9 @@
+<map id="scripting::AssetProxy::get" name="scripting::AssetProxy::get">
+<area shape="rect" id="Node000001" title="asset:get(&quot;field&quot;): a top&#45;level field of a data asset" alt="" coords="5,38,192,66"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" title="Top&#45;level field name of a loaded data asset." alt="" coords="240,29,369,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,49,227,51,221,52,192,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="265,27,264,19,270,10,284,5,304,3,326,5,341,14,336,13,325,10,304,8,285,10,273,15,269,21,270,30"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" title="Converts a data asset value into a Lua value." alt="" coords="417,38,626,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="369,49,404,52,399,52,370,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="484,36,478,29,483,19,498,13,522,11,547,14,563,23,557,22,546,19,522,16,499,18,487,23,484,29,489,38"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::_detail::TickProfile::lap" name="toast::_detail::TickProfile::lap">
+<area shape="rect" id="Node000001" title="Charges the time since the last mark to phase and restarts the mark." alt="" coords="192,5,402,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="5,5,144,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,19,144,22,144,17,179,19"/>
+</map>

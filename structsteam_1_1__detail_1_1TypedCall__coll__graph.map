@@ -1,0 +1,13 @@
+<map id="steam::_detail::TypedCall&lt; Result &gt;" name="steam::_detail::TypedCall&lt; Result &gt;">
+<area shape="rect" id="Node000001" title="A PendingCall for one kind of answer." alt="" coords="599,83,784,128"/>
+<area shape="rect" id="Node000002" href="$structsteam_1_1__detail_1_1PendingCall.html" title="An answer Steam hasn&#39;t given yet." alt="" coords="295,19,494,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="473,48,576,72,608,83,603,83,574,78,473,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="32,16,81,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,27,296,29,293,34,97,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="314,75,475,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="490,103,601,105,596,106,491,108"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,95,108,122"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="123,105,314,104,312,109,123,110"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="318,160,470,222"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="485,162,609,129,614,128,486,168"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="toast::console::Console::get" name="toast::console::Console::get">
+<area shape="rect" id="Node000001" title="Returns the console." alt="" coords="267,152,468,180"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="44,5,180,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="340,141,287,93,254,68,218,47,181,33,179,28,220,42,256,64,291,89,345,140"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="31,57,193,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="309,147,218,116,184,105,183,99,220,111,314,145"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1SDLWindow.html#ad2b28a842a8d0ed67c4debb5e3c9ed1d" title="Drains the SDL event queue and sends engine events, see the class docs." alt="" coords="5,125,219,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="249,155,220,153,218,148,254,153"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="43,177,181,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="249,179,183,187,181,182,253,176"/>
+<area shape="rect" id="Node000006" href="$engine_8cpp.html#a2a299e43ce21167de58757871ac9b86d" title="Returns whether the in&#45;game console is open, so the host can stop forwarding hotkeys." alt="" coords="28,253,196,281"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="316,188,150,255,148,250,317,183"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1PlayWorkspace.html#aa0a37df10dbf7a5626a8871a35bc66c7" title="Waits for low&#45;priority game jobs to finish, then tears the tree down and sends SceneChanged." alt="" coords="31,305,193,350"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="345,190,291,244,256,271,220,295,194,307,192,302,217,290,253,267,287,240,340,192"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="154,239,141,234,112,232,85,234,70,239,67,244,74,252,68,253,62,244,67,235,84,229,112,227,142,229,160,237"/>
+</map>

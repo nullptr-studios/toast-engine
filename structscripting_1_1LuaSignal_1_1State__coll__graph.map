@@ -1,0 +1,24 @@
+<map id="scripting::LuaSignal::State" name="scripting::LuaSignal::State">
+<area shape="rect" id="Node000001" title="The part every copy shares." alt="" coords="1078,193,1227,238"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html" title=" " alt="" coords="794,58,937,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="929,107,1105,192,1100,192,928,113"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="18,28,205,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="219,36,242,35,496,28,607,31,749,47,796,59,791,59,749,53,607,36,496,33,242,41,221,41"/>
+<area shape="rect" id="Node000058" href="$classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone." alt="" coords="396,67,522,94"/>
+<area shape="poly" id="edge4_Node000058_Node000003" title=" " alt="" coords="209,56,242,60,398,75,394,78,241,66,211,61"/>
+<area shape="poly" id="edge3_Node000002_Node000058" title=" " alt="" coords="537,78,796,80,791,82,538,83"/>
+<area shape="rect" id="Node000059" href="$classsignals_1_1Signal.html" title=" " alt="" coords="778,193,954,238"/>
+<area shape="poly" id="edge5_Node000001_Node000059" title=" " alt="" coords="969,213,1081,215,1075,215,970,218"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="66,163,157,190"/>
+<area shape="poly" id="edge6_Node000059_Node000008" title=" " alt="" coords="172,166,242,159,388,159,551,166,749,182,789,192,784,192,749,187,551,172,388,164,242,165,174,171"/>
+<area shape="rect" id="Node000011" href="$classsignals_1_1Signal.html" title="A list of callbacks owned by one node, called synchronously by fire()." alt="" coords="372,201,546,229"/>
+<area shape="poly" id="edge9_Node000011_Node000008" title=" " alt="" coords="172,181,373,204,369,207,173,186"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,234,218,279"/>
+<area shape="poly" id="edge7_Node000059_Node000009" title=" " alt="" coords="233,259,372,263,459,266,546,263,667,249,780,232,774,233,667,254,546,268,459,271,372,268,233,264"/>
+<area shape="poly" id="edge10_Node000011_Node000009" title=" " alt="" coords="233,244,347,231,377,229,372,230,348,236,234,249"/>
+<area shape="poly" id="edge8_Node000059_Node000011" title=" " alt="" coords="561,213,779,215,774,216,562,218"/>
+<area shape="rect" id="Node000060" title=" " alt="" coords="773,299,958,326"/>
+<area shape="poly" id="edge11_Node000001_Node000060" title=" " alt="" coords="923,291,1082,239,1087,238,924,296"/>
+<area shape="rect" id="Node000027" title=" " alt="" coords="395,336,523,364"/>
+<area shape="poly" id="edge12_Node000060_Node000027" title=" " alt="" coords="538,345,639,339,749,330,784,327,789,327,749,335,639,345,539,350"/>
+</map>

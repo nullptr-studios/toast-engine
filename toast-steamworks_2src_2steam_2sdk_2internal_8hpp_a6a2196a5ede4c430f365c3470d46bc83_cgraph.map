@@ -1,0 +1,8 @@
+<map id="steam::_detail::tickStats" name="steam::_detail::tickStats">
+<area shape="rect" id="Node000001" title="Stores changed stats once a minute." alt="" coords="5,56,185,84"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="233,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,53,220,45,215,46,167,58"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1stats.html#aed2cab9ba59eb7b8b8c2da00f42bd1ea" title="Sends changed stats to Steam now." alt="" coords="234,98,377,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,82,221,94,216,95,169,87"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="269,96,263,89,268,79,282,73,305,71,330,74,345,83,340,82,329,79,305,76,284,78,272,83,269,89,274,98"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="toast::console::_detail::editDistance" name="toast::console::_detail::editDistance">
+<area shape="rect" id="Node000001" title="Levenshtein distance, two rows at a time." alt="" coords="5,24,170,68"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="222,5,296,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,30,209,27,204,28,171,36"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/swap.html#" title=" " alt="" coords="218,57,301,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,55,205,63,200,63,170,61"/>
+</map>

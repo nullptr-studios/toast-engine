@@ -1,0 +1,9 @@
+<map id="toast::Node::parent" name="toast::Node::parent">
+<area shape="rect" id="Node000001" title="Returns the parent and makes this node tick after it." alt="" coords="5,57,152,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="209,5,343,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,54,208,36,203,39,135,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="207,57,345,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,69,194,70,189,72,153,74"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1INodeOwner.html#aacdb77b9edd3de819c61c2502c088ff3" title="Records that to must tick after from." alt="" coords="200,109,352,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="127,83,189,103,183,105,126,88"/>
+</map>

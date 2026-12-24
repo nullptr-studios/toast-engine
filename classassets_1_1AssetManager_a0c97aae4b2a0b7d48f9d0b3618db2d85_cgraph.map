@@ -1,0 +1,9 @@
+<map id="assets::AssetManager::resolveVirtualPath" name="assets::AssetManager::resolveVirtualPath">
+<area shape="rect" id="Node000001" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="5,21,170,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#ae82fd3b69bb2d34c9108dca210a10a5e" title="Turns a URI into a path." alt="" coords="218,29,353,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,41,205,43,199,43,170,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="255,28,250,20,254,11,266,5,285,3,306,5,318,14,313,14,304,10,285,8,268,10,258,15,256,20,260,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#ad2c1157fbe523e69870af41bdfca5714" title="Splits uri at the first ://." alt="" coords="401,29,516,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="354,41,388,43,383,43,354,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="428,28,424,20,427,11,439,5,459,3,479,5,492,15,487,13,478,10,459,8,441,10,431,15,429,20,433,30"/>
+</map>

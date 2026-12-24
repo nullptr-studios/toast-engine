@@ -1,0 +1,17 @@
+<map id="toast_steam_set_stat" name="toast_steam_set_stat">
+<area shape="rect" id="Node000001" title="Changes a stat, stored within a minute because dragging a value calls this many times." alt="" coords="5,109,167,137"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="52,109,47,100,51,91,65,85,86,83,109,85,123,93,118,95,107,90,86,88,66,90,55,95,52,100,57,108"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1stats.html#ae3743f354e00b6002f0558d333c4ff02" title="Changes a stat, stored within a minute, on store() or when Steam disconnects." alt="" coords="215,109,345,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,121,202,122,197,124,168,126"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="246,108,241,100,245,91,258,85,280,83,303,85,317,94,311,94,301,90,280,88,260,90,249,95,246,100,251,109"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="440,5,529,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="297,106,338,75,392,43,427,32,423,35,394,48,341,80,300,111"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/max.html#" title=" " alt="" coords="393,57,576,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="337,106,415,89,410,90,338,111"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/min.html#" title=" " alt="" coords="395,109,574,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="345,121,382,123,377,124,346,126"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="412,161,557,206"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="330,135,400,157,395,158,329,140"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/round.html#" title=" " alt="" coords="442,229,528,257"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="295,135,337,175,365,197,394,215,429,231,424,231,392,220,362,201,334,179,293,140"/>
+</map>

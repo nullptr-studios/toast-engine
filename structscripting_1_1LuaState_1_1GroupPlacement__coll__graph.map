@@ -1,0 +1,11 @@
+<map id="scripting::LuaState::GroupPlacement" name="scripting::LuaState::GroupPlacement">
+<area shape="rect" id="Node000001" title="Where one group&#39;s members live." alt="" coords="203,207,345,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,207,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,140,198,180,239,206,233,206,195,185,136,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="42,5,170,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,46,109,106,103,105,105,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="230,106,318,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="276,148,276,207,272,205,272,151"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="342,106,444,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="370,143,300,208,297,204,365,145"/>
+</map>

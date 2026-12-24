@@ -1,0 +1,7 @@
+<map id="input::IHapticBackend::stop" name="input::IHapticBackend::stop">
+<area shape="rect" id="Node000001" title="Stops the motors, by default with a rumble of 0." alt="" coords="5,29,169,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="46,28,45,19,52,10,66,5,87,3,110,5,125,14,120,14,109,10,87,8,67,10,55,15,50,21,52,29"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1IHapticBackend.html#a4d18773f295890929c28c24b1cefa97a" title="Sets the motors, called every frame while something plays." alt="" coords="217,29,380,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,49,204,51,198,52,169,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="258,27,257,19,263,10,277,5,298,3,321,5,336,14,331,14,320,10,298,8,279,10,267,15,262,21,263,30"/>
+</map>

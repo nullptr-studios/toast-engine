@@ -1,0 +1,13 @@
+<map id="assets::_detail::Emitter::emitClass" name="assets::_detail::Emitter::emitClass">
+<area shape="rect" id="Node000001" title="Writes one LuaLS class block with a field annotation per field." alt="" coords="485,75,656,119"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1__detail_1_1Emitter.html#a332b3ef349523207ab84192512ff20dc" title="Emits the root class, deriving from Asset, and every nested class it needs." alt="" coords="266,5,437,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="481,70,424,53,425,48,486,70"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1__detail_1_1Emitter.html#aad87f27cb64357d226460d1ffa251556" title="Emits the class for an object field once and returns its name." alt="" coords="266,75,437,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="467,97,438,100,437,94,472,97"/>
+<area shape="rect" id="Node000003" href="$data__schema__codegen_8cpp.html#ac98484c298a79241a78799de0bb01fb1" title="Writes a LuaLS annotation file declaring one class per schema, such as Schemas.EnemyStats : Asset." alt="" coords="5,5,218,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,28,219,30,218,25,252,27"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1__detail_1_1Emitter.html#aedcb67d8b47a2c5be37721ff6622f125" title="Returns the LuaLS type of a field, emitting nested classes as a side effect." alt="" coords="26,116,197,161"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="248,115,198,126,197,121,253,114"/>
+<area shape="poly" id="edge5_Node000005_Node000001" title=" " alt="" coords="213,140,321,139,437,129,491,120,497,120,437,134,321,144,213,145"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="149,101,136,97,111,95,89,97,75,101,70,107,71,116,66,115,64,106,72,97,88,91,112,89,137,92,154,101"/>
+</map>

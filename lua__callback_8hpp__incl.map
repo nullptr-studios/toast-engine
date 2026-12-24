@@ -1,19 +1,68 @@
 <map id="engine/src/toast/scripting/lua_callback.hpp" name="engine/src/toast/scripting/lua_callback.hpp">
-<area shape="rect" id="Node000001" title="The only sanctioned way for C++ to keep a Lua function." alt="" coords="356,5,541,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,71,134"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="353,41,226,65,154,81,84,101,78,103,76,98,83,95,153,76,225,60,358,39"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="95,106,181,134"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="362,50,193,101,185,103,184,98,192,95,357,51"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="205,106,274,134"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="400,50,287,100,282,103,281,97,285,96,394,51"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="298,98,458,143"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="434,49,405,88,402,84,430,52"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="481,106,558,134"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="467,48,502,95,497,93,464,53"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="582,106,656,134"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="490,48,584,99,579,99,489,53"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="681,106,739,134"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="529,48,598,69,670,96,675,100,670,99,668,100,597,75,528,53"/>
-<area shape="rect" id="Node000009" href="$export_8hpp.html" title=" " alt="" coords="763,106,892,134"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="542,46,752,95,769,102,764,102,751,101,542,52"/>
+<area shape="rect" id="Node000001" title="A Lua function captured so C++ can call it later, from any thread, safely." alt="" coords="1510,5,1696,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="1248,476,1313,504"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1696,32,1775,46,1815,57,1852,73,1885,93,1911,118,1929,149,1935,186,1935,340,1930,363,1915,384,1891,402,1860,417,1782,443,1688,462,1587,475,1487,484,1329,491,1329,485,1487,478,1586,470,1687,457,1781,438,1858,413,1888,397,1911,380,1925,361,1930,340,1930,186,1924,151,1907,121,1882,97,1850,78,1813,62,1774,51,1696,37"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="23,249,109,277"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1508,39,1278,65,1000,101,743,141,493,184,125,253,124,248,492,179,743,135,999,95,1278,60,1513,37"/>
+<area shape="rect" id="Node000004" href="$lua_8hpp.html" title="The extension&#45;facing Lua binding API: namespaces, functions, values, enums, classes and node/asset ho..." alt="" coords="826,174,895,201"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1507,35,1314,58,1200,76,1088,101,987,134,902,169,900,164,985,129,1086,95,1199,71,1314,53,1513,34"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="1717,249,1793,277"/>
+<area shape="poly" id="edge35_Node000001_Node000009" title=" " alt="" coords="1618,48,1741,237,1736,236,1616,53"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="234,325,308,353"/>
+<area shape="poly" id="edge36_Node000001_Node000010" title=" " alt="" coords="1508,35,1152,63,918,83,675,108,442,138,240,172,158,190,91,210,42,230,13,251,8,263,13,275,40,288,93,302,221,327,217,331,92,307,38,293,9,279,3,263,9,248,39,226,89,205,156,185,239,167,441,133,674,103,918,78,1152,58,1513,34"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="1325,325,1383,353"/>
+<area shape="poly" id="edge37_Node000001_Node000012" title=" " alt="" coords="1645,48,1714,91,1750,118,1783,148,1809,180,1824,213,1827,229,1825,246,1819,263,1808,279,1786,290,1747,300,1633,317,1399,337,1398,332,1633,312,1746,295,1784,285,1804,275,1814,260,1820,245,1821,230,1819,214,1804,182,1779,151,1747,122,1711,95,1644,53"/>
+<area shape="rect" id="Node000018" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="1399,401,1527,428"/>
+<area shape="poly" id="edge38_Node000001_Node000018" title=" " alt="" coords="1696,40,1760,57,1821,86,1846,105,1866,128,1880,155,1884,186,1884,265,1882,278,1874,292,1847,315,1808,336,1759,355,1647,384,1543,404,1542,399,1646,379,1757,350,1805,331,1844,311,1870,288,1877,277,1879,264,1879,186,1875,157,1862,131,1843,109,1818,90,1759,62,1696,45"/>
+<area shape="rect" id="Node000043" href="$luabridge_8hpp.html" title="One include for LuaBridge and the Lua C API, so every scripting file pulls them in the same way." alt="" coords="1099,98,1307,126"/>
+<area shape="poly" id="edge39_Node000001_Node000043" title=" " alt="" coords="1507,49,1283,97,1281,92,1512,47"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="823,191,537,210,334,227,127,252,125,252,122,248,127,247,334,222,536,205,828,189"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/any.html" title=" " alt="" coords="788,249,834,277"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="854,200,830,238,827,234,849,203"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="858,249,961,277"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="870,199,895,237,890,236,868,204"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="1336,249,1508,277"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="896,191,1323,248,1317,249,896,196"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/initializer_list.html" title=" " alt="" coords="1532,249,1642,277"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="896,188,1151,207,1330,224,1520,249,1514,249,1330,229,1150,212,896,194"/>
+<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="895,188,1289,212,1525,229,1698,247,1704,250,1699,250,1697,252,1525,234,1289,217,896,193"/>
+<area shape="poly" id="edge10_Node000004_Node000010" title=" " alt="" coords="823,190,720,197,580,207,444,225,389,237,350,252,331,264,314,280,288,314,284,310,310,276,328,260,347,247,388,232,443,219,580,202,719,192,828,189"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/stdexcept.html" title=" " alt="" coords="386,249,471,277"/>
+<area shape="poly" id="edge11_Node000004_Node000011" title=" " alt="" coords="823,194,682,218,487,251,486,246,681,212,828,193"/>
+<area shape="poly" id="edge12_Node000004_Node000012" title=" " alt="" coords="895,187,959,191,1042,201,1135,218,1226,247,1283,278,1331,315,1325,314,1280,283,1223,252,1133,224,1042,206,959,196,896,192"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="463,325,559,353"/>
+<area shape="poly" id="edge13_Node000004_Node000013" title=" " alt="" coords="823,191,711,200,565,212,432,229,387,240,364,251,357,263,357,273,363,283,374,292,408,309,450,324,445,324,406,314,371,297,359,287,352,275,352,261,360,247,385,235,431,224,564,206,711,194,828,190"/>
+<area shape="rect" id="Node000014" href="$assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events." alt="" coords="985,249,1160,277"/>
+<area shape="poly" id="edge14_Node000004_Node000014" title=" " alt="" coords="896,198,1023,244,1018,244,895,204"/>
+<area shape="poly" id="edge25_Node000004_Node000018" title=" " alt="" coords="895,188,1327,215,1551,233,1624,240,1655,247,1669,271,1668,293,1655,315,1634,335,1576,371,1516,397,1514,392,1574,366,1630,331,1651,312,1663,292,1664,272,1652,251,1623,246,1551,238,1326,221,896,194"/>
+<area shape="rect" id="Node000021" href="$uid_8hpp.html" title="64&#45;bit unique ids for nodes and assets, written as 11&#45;character base64url text" alt="" coords="1194,325,1300,353"/>
+<area shape="poly" id="edge27_Node000004_Node000021" title=" " alt="" coords="895,189,1055,208,1138,225,1171,235,1195,247,1211,261,1223,277,1240,312,1236,310,1219,280,1207,264,1192,252,1169,240,1137,230,1054,213,896,194"/>
+<area shape="rect" id="Node000019" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="802,401,924,428"/>
+<area shape="poly" id="edge26_Node000004_Node000019" title=" " alt="" coords="823,191,713,198,562,208,414,226,354,238,309,252,267,272,231,295,219,308,213,322,214,336,224,351,251,364,303,376,458,393,635,404,789,411,784,412,635,409,457,399,303,381,249,369,220,355,209,337,208,321,215,305,228,291,265,267,307,247,353,233,413,221,562,203,713,192,828,189"/>
+<area shape="rect" id="Node000034" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/utility.html" title=" " alt="" coords="844,325,903,353"/>
+<area shape="poly" id="edge33_Node000004_Node000034" title=" " alt="" coords="823,191,714,200,571,212,442,229,398,240,376,251,370,263,376,275,398,286,441,297,569,314,712,326,831,335,826,336,712,331,568,319,440,302,396,291,372,279,365,263,372,248,396,235,441,224,570,207,714,195,828,190"/>
+<area shape="rect" id="Node000024" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="1108,325,1170,353"/>
+<area shape="poly" id="edge34_Node000004_Node000024" title=" " alt="" coords="895,188,965,193,1049,203,1125,220,1154,233,1173,248,1180,264,1179,282,1162,315,1158,311,1174,280,1175,265,1169,251,1151,237,1123,225,1048,208,965,198,896,193"/>
+<area shape="rect" id="Node000035" href="$box_8hpp.html" title="The handle you use to refer to a node." alt="" coords="9,325,160,353"/>
+<area shape="poly" id="edge28_Node000004_Node000035" title=" " alt="" coords="823,190,689,194,500,202,312,220,235,234,179,252,157,264,137,280,105,314,101,311,133,276,154,260,177,247,234,229,311,215,500,197,689,189,828,188"/>
+<area shape="rect" id="Node000042" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/tuple.html" title=" " alt="" coords="495,249,549,277"/>
+<area shape="poly" id="edge30_Node000004_Node000042" title=" " alt="" coords="823,196,713,218,564,252,563,247,712,213,828,194"/>
+<area shape="rect" id="Node000028" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/type_traits.html" title=" " alt="" coords="573,249,665,277"/>
+<area shape="poly" id="edge31_Node000004_Node000028" title=" " alt="" coords="823,200,678,247,676,242,828,199"/>
+<area shape="rect" id="Node000029" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/typeinfo.html" title=" " alt="" coords="689,249,765,277"/>
+<area shape="poly" id="edge32_Node000004_Node000029" title=" " alt="" coords="839,201,765,244,763,239,834,203"/>
+<area shape="poly" id="edge15_Node000014_Node000010" title=" " alt="" coords="982,276,974,280,602,314,324,336,324,331,602,309,974,274,987,275"/>
+<area shape="poly" id="edge16_Node000014_Node000012" title=" " alt="" coords="1128,275,1312,324,1307,324,1127,280"/>
+<area shape="poly" id="edge17_Node000014_Node000013" title=" " alt="" coords="982,277,575,332,574,327,987,275"/>
+<area shape="poly" id="edge18_Node000014_Node000018" title=" " alt="" coords="1074,275,1079,315,1086,334,1098,351,1118,363,1146,374,1220,390,1304,401,1386,410,1380,410,1304,406,1219,396,1144,379,1115,368,1095,355,1081,337,1074,316,1070,280"/>
+<area shape="poly" id="edge19_Node000014_Node000021" title=" " alt="" coords="1104,275,1205,319,1200,319,1103,280"/>
+<area shape="poly" id="edge23_Node000014_Node000034" title=" " alt="" coords="1040,277,919,324,917,319,1034,278"/>
+<area shape="poly" id="edge24_Node000014_Node000024" title=" " alt="" coords="1085,275,1120,314,1115,313,1083,280"/>
+<area shape="poly" id="edge20_Node000021_Node000018" title=" " alt="" coords="1286,351,1413,396,1408,395,1285,356"/>
+<area shape="poly" id="edge21_Node000021_Node000019" title=" " alt="" coords="1196,350,1182,355,940,401,939,396,1181,350,1191,351"/>
+<area shape="poly" id="edge22_Node000019_Node000002" title=" " alt="" coords="925,424,1235,480,1229,480,924,429"/>
+<area shape="poly" id="edge29_Node000035_Node000019" title=" " alt="" coords="159,348,178,350,518,383,789,407,784,408,517,388,178,355,161,353"/>
+<area shape="poly" id="edge41_Node000043_Node000004" title=" " alt="" coords="1139,127,911,178,910,173,1144,126"/>
+<area shape="rect" id="Node000044" title=" " alt="" coords="1119,174,1287,201"/>
+<area shape="poly" id="edge40_Node000043_Node000044" title=" " alt="" coords="1205,124,1205,160,1201,156,1202,128"/>
 </map>

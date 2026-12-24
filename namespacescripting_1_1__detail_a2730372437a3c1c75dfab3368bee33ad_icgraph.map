@@ -1,0 +1,10 @@
+<map id="scripting::_detail::nonUidArrayToLuaRef" name="scripting::_detail::nonUidArrayToLuaRef">
+<area shape="rect" id="Node000001" title="Array field to Lua, choosing the element type from the field&#39;s type string (vectors of UIDs are handl..." alt="" coords="421,29,590,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="536,13,525,10,506,8,487,10,476,15,472,21,472,30,468,27,466,19,473,10,486,5,506,3,527,5,541,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#aa9174e62d9333011168bc7805072ec87" title="Converts a reflected field value to Lua, using the field&#39;s metadata (color attribute,..." alt="" coords="244,29,373,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,52,373,54,373,49,408,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="338,13,328,10,308,8,290,10,279,15,274,21,275,30,271,27,269,19,276,10,289,5,308,3,329,5,344,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="5,38,196,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="225,52,196,54,196,49,231,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="134,23,124,19,100,16,79,18,67,23,64,29,70,38,64,37,59,29,64,19,78,13,101,11,125,14,140,22"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="toast::EditorCameraController::applyLook" name="toast::EditorCameraController::applyLook">
+<area shape="rect" id="Node000001" title="Turns the camera, or orbits it in orbit mode." alt="" coords="532,36,747,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#acb762b1c43071f67e13f3315949b69ea" title="Slides the camera on its view plane; in orbit mode it orbits instead." alt="" coords="269,5,484,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="514,44,484,43,484,38,519,44"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="5,36,221,81"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="514,62,484,65,269,65,221,64,221,59,269,60,484,60,519,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="250,42,221,48,221,43,256,42"/>
+</map>

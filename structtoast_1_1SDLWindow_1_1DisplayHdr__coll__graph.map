@@ -1,0 +1,7 @@
+<map id="toast::SDLWindow::DisplayHdr" name="toast::SDLWindow::DisplayHdr">
+<area shape="rect" id="Node000001" title="HDR state as SDL reports it, mirrors toast::window::DisplayHdr." alt="" coords="5,128,223,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="44,5,93,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,46,66,76,72,103,81,116,94,128,88,128,77,119,68,105,60,76,62,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="134,5,184,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,46,132,105,122,130,118,126,128,103,148,49"/>
+</map>

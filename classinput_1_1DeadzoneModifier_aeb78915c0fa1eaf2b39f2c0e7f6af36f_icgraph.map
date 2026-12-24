@@ -1,0 +1,5 @@
+<map id="input::DeadzoneModifier::remap" name="input::DeadzoneModifier::remap">
+<area shape="rect" id="Node000001" title="Applies the deadzone to one component." alt="" coords="234,5,414,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeadzoneModifier.html#a36700d0642e4ff0ba425a1dcc0f093a2" title="Changes the value in place." alt="" coords="5,5,186,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,28,186,30,186,25,221,27"/>
+</map>

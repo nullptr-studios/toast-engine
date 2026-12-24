@@ -1,0 +1,15 @@
+<map id="input::KeyModifier::apply" name="input::KeyModifier::apply">
+<area shape="rect" id="Node000001" title="Changes the value in place." alt="" coords="5,60,145,104"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a1a281cdc56f019a9b28201349cacf78d" title="Tells whether a key is among the held ones." alt="" coords="193,29,391,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,67,198,59,193,62,146,72"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="243,105,341,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="145,91,229,107,225,109,145,97"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="254,28,249,20,253,11,268,5,292,3,317,5,333,14,327,14,316,10,292,8,269,10,257,15,254,20,260,29"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="254,104,249,96,253,87,268,81,292,79,317,81,333,90,327,90,316,86,292,84,269,86,257,91,254,96,259,106"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="439,67,618,94"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="341,109,427,97,422,98,342,114"/>
+<area shape="rect" id="Node000039" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="446,143,611,170"/>
+<area shape="poly" id="edge7_Node000003_Node000039" title=" " alt="" coords="341,124,433,141,428,141,341,129"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="488,65,482,58,487,48,503,42,529,40,556,43,573,52,568,51,555,48,529,45,504,47,490,52,487,57,493,67"/>
+<area shape="poly" id="edge8_Node000039_Node000039" title=" " alt="" coords="488,141,482,134,487,124,503,118,529,116,556,119,573,128,568,127,555,124,529,121,504,123,490,128,487,133,493,143"/>
+</map>

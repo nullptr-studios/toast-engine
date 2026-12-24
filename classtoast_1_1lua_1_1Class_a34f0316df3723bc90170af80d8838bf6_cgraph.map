@@ -1,0 +1,25 @@
+<map id="toast::lua::Class::method" name="toast::lua::Class::method">
+<area shape="rect" id="Node000001" title="Adds obj:name(...)." alt="" coords="5,191,139,235"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Class.html#a47caa599771ca99813876e2c7e31a0d0" title="Registers the class; use Namespace::type()." alt="" coords="187,80,320,125"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,188,204,131,201,135,112,192"/>
+<area shape="rect" id="Node000188" href="$namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" title="Identity key for a C++ type (its typeid name)." alt="" coords="551,89,686,134"/>
+<area shape="poly" id="edge14_Node000001_Node000188" title=" " alt="" coords="138,195,186,185,537,122,535,127,187,190,140,200"/>
+<area shape="rect" id="Node000193" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="204,199,304,227"/>
+<area shape="poly" id="edge7_Node000001_Node000193" title=" " alt="" coords="138,210,191,212,186,214,140,216"/>
+<area shape="rect" id="Node000194" href="$namespacetoast_1_1lua_1_1__detail.html#a6b8eb071e22eb103dd37f5cf6377c905" title="Reads every argument with Convert, calls fn, and pushes the result." alt="" coords="187,275,321,319"/>
+<area shape="poly" id="edge8_Node000001_Node000194" title=" " alt="" coords="122,233,193,267,188,269,122,239"/>
+<area shape="rect" id="Node000187" href="$namespacetoast_1_1lua_1_1__detail.html#a4c668942c41ed1f7eb3497f685fe5dc7" title="The object inside a pushObject() userdata." alt="" coords="187,368,321,413"/>
+<area shape="poly" id="edge12_Node000001_Node000187" title=" " alt="" coords="95,233,189,330,217,358,212,357,185,334,93,238"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="369,29,503,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="320,81,356,73,351,76,322,86"/>
+<area shape="poly" id="edge6_Node000002_Node000188" title=" " alt="" coords="321,101,538,108,534,111,322,107"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="401,28,400,19,406,10,418,5,436,3,456,5,469,13,464,14,454,10,436,8,419,10,409,14,405,21,406,30"/>
+<area shape="poly" id="edge4_Node000003_Node000188" title=" " alt="" coords="504,71,539,84,534,85,504,76"/>
+<area shape="poly" id="edge5_Node000188_Node000188" title=" " alt="" coords="583,88,582,79,588,70,600,65,619,63,638,65,651,74,646,74,636,70,618,68,602,70,591,74,587,81,588,90"/>
+<area shape="poly" id="edge10_Node000194_Node000194" title=" " alt="" coords="219,273,217,265,223,256,236,250,254,248,273,250,287,259,281,259,272,256,254,253,237,255,227,260,223,266,224,275"/>
+<area shape="rect" id="Node000195" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/apply.html#" title=" " alt="" coords="394,258,479,286"/>
+<area shape="poly" id="edge9_Node000194_Node000195" title=" " alt="" coords="321,285,381,279,375,280,322,290"/>
+<area shape="rect" id="Node000174" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="383,310,489,338"/>
+<area shape="poly" id="edge11_Node000194_Node000174" title=" " alt="" coords="321,304,371,313,365,314,322,310"/>
+<area shape="poly" id="edge13_Node000187_Node000187" title=" " alt="" coords="219,366,217,358,223,349,236,343,254,341,273,344,287,353,281,352,272,349,254,347,237,349,227,353,223,359,223,369"/>
+</map>

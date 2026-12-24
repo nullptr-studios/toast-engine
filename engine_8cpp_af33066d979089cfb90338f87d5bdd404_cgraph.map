@@ -1,0 +1,7 @@
+<map id="toast::window::native" name="toast::window::native">
+<area shape="rect" id="Node000001" title="Returns the native window." alt="" coords="5,5,166,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="214,5,349,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,17,200,19,195,19,166,22"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="397,5,555,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="349,17,384,19,379,19,349,22"/>
+</map>

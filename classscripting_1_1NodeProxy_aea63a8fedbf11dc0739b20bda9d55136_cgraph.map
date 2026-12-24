@@ -1,0 +1,9 @@
+<map id="scripting::NodeProxy::addDependsOn" name="scripting::NodeProxy::addDependsOn">
+<area shape="rect" id="Node000001" title="node:addDependsOn(other): this node ticks after other, rarely what a script wants; prefer interactsWi..." alt="" coords="5,40,162,85"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="216,5,360,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,46,203,42,198,43,163,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="210,75,366,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,73,197,81,192,81,162,78"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="414,83,601,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="366,94,401,97,396,97,366,100"/>
+</map>

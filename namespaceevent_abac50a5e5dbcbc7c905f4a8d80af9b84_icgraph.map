@@ -1,0 +1,8 @@
+<map id="event::toProtoBinding" name="event::toProtoBinding">
+<area shape="rect" id="Node000001" title="Writes a binding into the proto oneof." alt="" coords="234,61,396,89"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="351,46,339,42,315,40,292,42,280,46,276,52,282,61,277,60,271,52,276,42,291,36,315,34,341,37,356,46"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1ProtoTraits_3_01AddSignalConnection_01_4.html#adf1836fec2ad87873a629a07b59caf19" title=" " alt="" coords="8,5,183,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,58,183,54,183,49,221,57"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1ProtoTraits_3_01SignalState_01_4.html#a76a54106a4262072d9f903a76afd9488" title=" " alt="" coords="5,91,186,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,92,187,100,186,95,221,91"/>
+</map>

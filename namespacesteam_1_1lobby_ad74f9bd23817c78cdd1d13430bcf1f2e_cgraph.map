@@ -1,0 +1,7 @@
+<map id="steam::lobby::owner" name="steam::lobby::owner">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,159,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="46,29,41,20,46,11,60,5,82,3,106,5,121,14,115,14,105,10,82,8,61,10,49,15,46,20,52,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="207,29,366,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,41,194,43,188,43,159,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="251,28,245,20,250,11,264,5,286,3,310,5,325,14,320,14,309,10,286,8,265,10,254,15,251,20,256,30"/>
+</map>

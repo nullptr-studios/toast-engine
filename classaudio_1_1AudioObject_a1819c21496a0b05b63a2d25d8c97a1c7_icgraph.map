@@ -1,0 +1,21 @@
+<map id="audio::AudioObject::text" name="audio::AudioObject::text">
+<area shape="rect" id="Node000001" title="Reads one string of the file." alt="" coords="451,239,595,283"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioObject.html#a595957777308b073b049e317c10f6dc3" title="Returns the id FMOD finds the object by, which survives a rename in FMOD Studio." alt="" coords="259,135,403,179"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="468,230,402,194,380,183,380,177,404,189,474,230"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioObject.html#a0678831b757cbb7ee199dac101c7b7ca" title="Returns what the object is." alt="" coords="259,204,403,249"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="433,246,403,242,403,237,439,245"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioObject.html#ab27d7aecca537f54fb6086a8d22cfa13" title="Returns the last part of the path." alt="" coords="259,273,403,318"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="433,277,404,285,403,280,438,276"/>
+<area shape="rect" id="Node000010" href="$classaudio_1_1AudioObject.html#adafdaa67594c5a41b11ab1a2461db32a" title="Returns the FMOD path when the strings bank was imported." alt="" coords="259,343,403,387"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="474,291,404,333,381,345,379,340,402,328,469,292"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSnapshot.html#ace97019a496435128cb2be1b0db223c0" title="Starts or stops the snapshot." alt="" coords="27,5,189,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,125,254,94,209,65,186,53,185,48,212,60,258,90,298,124"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSnapshot.html#aaf07314dc0d6f144fafa326240f454d0" title="Sets how strongly the snapshot applies, call setEnabled() first." alt="" coords="27,75,189,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="241,135,190,121,189,116,246,132"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioBus.html#a442fdb6cdca62b82e8650e98e8a03bec" title="Sets the volume of everything routed through the bus." alt="" coords="6,143,210,171"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="241,158,211,160,209,154,245,156"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioPort.html#a4647625fd4851ea3c169541be43aa336" title="Sets the volume of everything routed to the port." alt="" coords="5,195,211,223"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="241,179,172,197,169,192,245,176"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioVca.html#aae463518f76ea0e04589f0ad3a33ebfe" title="Sets the volume of every bus the VCA controls." alt="" coords="6,247,210,275"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="263,189,260,194,237,216,227,226,212,237,183,249,180,244,209,232,224,222,233,212,257,190,267,186"/>
+</map>

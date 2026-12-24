@@ -1,0 +1,15 @@
+<map id="toast::lua::_detail::StructRecord" name="toast::lua::_detail::StructRecord">
+<area shape="rect" id="Node000001" title="A registered [[ToastStruct]]." alt="" coords="171,263,306,308"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,154,118,182"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,189,168,237,205,262,200,263,165,241,102,194"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="76,63,77,154,72,153,73,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="142,145,335,190"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="240,204,241,264,236,261,237,208"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="174,14,303,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="240,55,241,146,236,144,237,59"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="359,154,481,182"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="389,190,274,265,271,260,384,191"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="369,14,471,42"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="422,55,422,154,417,152,418,59"/>
+</map>

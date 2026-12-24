@@ -1,0 +1,10 @@
+<map id="toast::extensions::writeOverrides" name="toast::extensions::writeOverrides">
+<area shape="rect" id="Node000001" title="Writes extensions_overrides.json with UTF&#45;8 forward&#45;slash paths." alt="" coords="292,76,433,121"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="400,61,387,57,362,55,340,57,326,61,321,67,322,77,317,74,316,66,323,57,339,51,362,49,388,52,405,61"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa84bf8afc661661f86e3ed8a11db5aa7" title="Goes back to the git checkout (cloning again if needed) and recompiles." alt="" coords="5,29,244,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,82,242,77,242,72,279,81"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a2ad166b9d2a02a439f1b34b3586d5090" title="Uses a local folder instead of the git checkout for one extension, and recompiles it." alt="" coords="11,123,238,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="279,115,239,125,238,120,274,116"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="162,15,149,10,124,8,102,10,88,15,83,21,84,29,79,28,78,19,85,10,101,5,125,3,150,5,167,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="162,108,149,104,124,101,102,103,88,108,83,114,84,123,79,121,78,113,85,104,101,98,125,96,150,99,167,107"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="scripting::_detail::innerBoxType" name="scripting::_detail::innerBoxType">
+<area shape="rect" id="Node000001" title="toast::Box&lt;toast::Light&gt; to Light" alt="" coords="506,52,635,97"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="605,37,593,33,571,31,550,33,537,37,532,43,533,53,529,50,527,42,534,33,549,27,571,25,595,28,611,37"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="239,60,458,88"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="488,75,459,77,458,72,493,74"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="385,45,373,41,348,39,325,41,312,46,309,51,315,61,310,59,304,52,309,42,324,36,348,34,374,36,390,45"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="27,5,169,50"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="253,58,170,44,170,38,258,56"/>
+<area shape="rect" id="Node000158" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="5,99,191,143"/>
+<area shape="poly" id="edge5_Node000002_Node000158" title=" " alt="" coords="253,92,192,106,191,101,258,91"/>
+<area shape="poly" id="edge6_Node000158_Node000158" title=" " alt="" coords="137,84,124,80,98,77,75,79,60,84,54,90,56,99,50,98,49,89,57,80,73,74,98,72,125,75,143,83"/>
+</map>

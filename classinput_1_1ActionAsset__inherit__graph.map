@@ -1,0 +1,9 @@
+<map id="input::ActionAsset" name="input::ActionAsset">
+<area shape="rect" id="Node000001" title="An input action as it&#39;s saved: names, type, binds and modifiers." alt="" coords="61,157,201,184"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html" title="A TOML asset whose keys and types come from a Schema." alt="" coords="80,81,182,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,123,133,157,129,155,129,126"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="5,5,113,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="83,42,121,80,116,81,82,47"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1ISaveable.html" title="An asset that can be written back to its file, AssetManager::save() requires it." alt="" coords="137,5,272,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="183,43,146,83,142,79,178,46"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="toast::lua::_detail::pop" name="toast::lua::_detail::pop">
+<area shape="rect" id="Node000001" title="Pops values." alt="" coords="618,81,785,109"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="736,66,725,62,701,60,680,62,668,67,665,72,670,82,665,80,660,72,664,63,678,57,702,55,726,57,741,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="431,5,552,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="644,76,532,36,533,31,649,75"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert_3_01T_01_4.html#ae726a7629e7da54a6a8dbd7909ddadcb" title=" " alt="" coords="5,114,147,159"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="600,93,511,95,413,98,271,111,148,128,147,123,271,106,413,93,510,89,605,92"/>
+<area shape="rect" id="Node000004" href="$toast-discord_2src_2discord_2lua__bindings_8cpp.html#a96e0dda36566a25df93b58f0ea173926" title="Reads an optional field of a table." alt="" coords="413,107,570,134"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="600,108,571,114,570,108,605,107"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua_1_1__detail.html#a586161388ea5fb2210dfd9791de85f93" title="Reads a table into a registered struct; missing keys keep the object&#39;s current values." alt="" coords="424,182,559,227"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="662,116,537,184,535,179,657,117"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="524,167,513,163,492,161,472,163,460,167,455,173,456,183,452,180,450,172,457,163,471,158,492,156,515,158,530,167"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="195,148,365,176"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="407,188,352,179,352,174,412,188"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="177,150,147,148,147,143,182,149"/>
+</map>

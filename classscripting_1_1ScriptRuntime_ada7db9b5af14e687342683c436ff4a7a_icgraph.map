@@ -1,0 +1,5 @@
+<map id="scripting::ScriptRuntime::setVar" name="scripting::ScriptRuntime::setVar">
+<area shape="rect" id="Node000001" title="Sets a top&#45;level var on the first script that has it, or queues the write." alt="" coords="231,5,408,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a167c2cd32b4cc951e5caf171cb3f5394" title="Not copyable." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,183,30,183,25,218,27"/>
+</map>

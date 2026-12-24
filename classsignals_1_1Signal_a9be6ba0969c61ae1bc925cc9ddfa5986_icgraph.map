@@ -1,0 +1,9 @@
+<map id="signals::Signal::fire" name="signals::Signal::fire">
+<area shape="rect" id="Node000001" title="Calls every live connection, in connection order, on this thread." alt="" coords="236,83,380,111"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitter.html#a2c6563a37ce20694810ca6ad525b29d9" title="Pauses or resumes the event." alt="" coords="21,5,172,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,79,167,53,167,48,251,77"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioEmitterBase.html#acc15acd5c0c67641b56f6e00770c5bcc" title="Pauses or resumes the event." alt="" coords="5,75,188,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,98,189,100,188,94,223,96"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1MusicPlayer.html#a86aa68a69ef0bfe23e33563a892a9536" title="Pauses or resumes every playing track." alt="" coords="24,144,169,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="251,115,168,146,166,141,246,117"/>
+</map>

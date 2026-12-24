@@ -1,0 +1,28 @@
+<map id="toast&#45;steamworks/src/steam/lua_bindings.hpp" name="toast&#45;steamworks/src/steam/lua_bindings.hpp">
+<area shape="rect" id="Node000001" title="The steam table in Lua." alt="" coords="370,5,550,50"/>
+<area shape="rect" id="Node000002" href="$extension_8hpp.html" title="What an extension is from the inside: the manifest, the context, the Extension class and TOAST_EXTENS..." alt="" coords="347,98,572,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="461,48,462,84,457,81,458,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/array.html" title=" " alt="" coords="5,174,61,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="344,127,220,147,76,176,75,171,219,142,349,125"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/filesystem.html" title=" " alt="" coords="84,174,174,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="399,129,190,175,188,170,401,124"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="198,174,274,201"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="417,127,289,172,287,166,422,125"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="298,174,373,201"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="440,125,372,168,370,163,435,127"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="397,174,456,201"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="456,125,440,161,437,158,452,128"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="433,249,529,277"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="463,124,479,235,475,233,460,128"/>
+<area shape="rect" id="Node000009" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="553,249,681,277"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="547,124,627,143,660,156,680,172,687,191,681,209,668,227,651,242,649,237,664,223,676,207,681,191,676,175,657,161,626,148,547,129"/>
+<area shape="rect" id="Node000010" href="$module_8hpp.html" title="Module ids: how the engine knows which extension registered what." alt="" coords="531,174,666,201"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="485,124,563,166,558,166,484,129"/>
+<area shape="rect" id="Node000013" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="705,249,828,277"/>
+<area shape="poly" id="edge13_Node000002_Node000013" title=" " alt="" coords="573,123,639,141,671,154,701,172,733,201,755,237,751,235,729,205,698,176,669,159,637,146,572,128"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="791,174,854,201"/>
+<area shape="poly" id="edge14_Node000002_Node000016" title=" " alt="" coords="534,124,774,171,778,174,773,174,772,176,534,129"/>
+<area shape="poly" id="edge10_Node000010_Node000008" title=" " alt="" coords="580,201,515,244,513,239,575,203"/>
+<area shape="poly" id="edge11_Node000010_Node000009" title=" " alt="" coords="603,200,612,235,608,233,600,204"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="629,199,725,243,720,243,628,204"/>
+</map>

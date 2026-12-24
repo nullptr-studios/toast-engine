@@ -1,0 +1,10 @@
+<map id="steam::stats::get" name="steam::stats::get">
+<area shape="rect" id="Node000001" title="Reads a stat, whether it was declared as an integer or a float." alt="" coords="234,68,365,96"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="333,52,322,49,299,47,278,49,267,53,264,59,269,68,264,67,258,59,263,49,277,43,299,41,323,44,338,53"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1stats.html#af615847526c3a926eb9ee5717fb3b777" title="Adds to a stat." alt="" coords="28,29,163,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,67,163,59,163,53,221,66"/>
+<area shape="rect" id="Node000003" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#abfc926a115fc9c3841567e399ac25ff7" title="Reads a stat, which adds it to the snapshot." alt="" coords="5,105,186,133"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="221,96,175,107,174,102,216,97"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="129,15,118,10,95,8,74,10,63,15,60,20,65,29,60,29,55,20,59,11,73,5,96,3,120,5,134,13"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="129,90,118,86,95,84,74,86,63,91,60,96,65,105,60,104,55,96,59,87,73,81,96,79,120,81,134,90"/>
+</map>

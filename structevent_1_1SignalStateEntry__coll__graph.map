@@ -1,0 +1,14 @@
+<map id="event::SignalStateEntry" name="event::SignalStateEntry">
+<area shape="rect" id="Node000001" title="One signal of a node and its connections." alt="" coords="133,263,307,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,132,118,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,171,92,207,101,223,112,237,131,250,153,262,148,263,128,255,109,241,96,226,87,209,78,176"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,131,72,131,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,123,298,168"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="222,182,222,264,217,261,218,185"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="260,14,388,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="244,49,229,60,215,75,211,86,209,98,214,123,209,122,204,98,206,85,211,73,226,56,248,45"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="338,132,523,159"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="377,46,396,58,411,72,426,102,432,132,427,130,421,104,407,76,393,62,377,51"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="407,169,364,207,313,241,261,265,259,260,311,237,361,203,403,171"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="discord::DiscordMessage" name="discord::DiscordMessage">
+<area shape="rect" id="Node000001" title="A message arrived, the player&#39;s own included." alt="" coords="34,260,217,288"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,246,211"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,224,128,261,123,259,124,228"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="40,5,200,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,47,128,183,122,182,119,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="142,82,283,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="148,40,199,81,194,83,148,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="193,120,139,184,135,181,189,123"/>
+</map>

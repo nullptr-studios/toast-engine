@@ -1,0 +1,7 @@
+<map id="input::PlayerController::setLayer" name="input::PlayerController::setLayer">
+<area shape="rect" id="Node000001" title="Switches to another layer of the same layout, for menus or vehicles." alt="" coords="5,5,173,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1PlayerController.html#a15d9596c691efc7fca6f665c95be067e" title="Works out which actions the current layout and layer let through." alt="" coords="221,5,395,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,25,208,27,203,28,173,30"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputLayout.html#adddc6595904c8253f1cf58ce7f284d1f" title="Tells whether an action works in a layer." alt="" coords="443,5,582,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,25,430,28,425,28,396,30"/>
+</map>

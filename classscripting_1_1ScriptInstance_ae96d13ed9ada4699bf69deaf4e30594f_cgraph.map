@@ -1,0 +1,13 @@
+<map id="scripting::ScriptInstance::callEventMethod" name="scripting::ScriptInstance::callEventMethod">
+<area shape="rect" id="Node000001" title="Calls self:&lt;name&gt;(event) for a listener:subscribe by method name." alt="" coords="5,75,183,119"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDepthGuard.html#aae6e83aa8de9927ac9819c1c85ba732b" title=" " alt="" coords="231,5,431,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,72,240,54,235,56,174,77"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="242,75,420,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,94,229,96,224,98,184,100"/>
+<area shape="rect" id="Node000004" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="240,167,422,195"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="160,117,277,160,273,163,159,123"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="293,166,287,158,292,149,307,143,331,141,357,143,372,152,367,152,355,148,331,146,308,148,295,153,292,158,298,168"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#a30cf05813db59b6cb006cd54dd780594" title="Message handler for pcallTraceback(): turns the error into &quot;message + stack traceback&quot;." alt="" coords="479,159,623,203"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="422,178,466,181,461,181,422,184"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="509,157,508,149,515,140,529,134,551,132,575,135,591,144,586,143,574,140,551,137,531,139,518,144,513,150,514,160"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="scripting::ScriptDispatch::mustQueue" name="scripting::ScriptDispatch::mustQueue">
+<area shape="rect" id="Node000001" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="432,121,611,166"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="220,75,384,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="414,121,385,117,385,112,419,121"/>
+<area shape="rect" id="Node000143" href="$namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="237,168,366,213"/>
+<area shape="poly" id="edge5_Node000001_Node000143" title=" " alt="" coords="419,166,368,179,367,174,414,166"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaCallback.html#a82ce12945d3382b63615de5d45000ae6" title="Calls the function with no arguments, ignoring its result." alt="" coords="6,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,70,160,53,160,48,219,68"/>
+<area shape="rect" id="Node000157" href="$classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" title="Calls the function and reads a boolean result, never queues." alt="" coords="6,75,171,119"/>
+<area shape="poly" id="edge3_Node000002_Node000157" title=" " alt="" coords="201,98,172,100,170,94,206,96"/>
+<area shape="rect" id="Node000158" href="$classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="5,144,172,189"/>
+<area shape="poly" id="edge4_Node000002_Node000158" title=" " alt="" coords="214,126,161,146,159,141,219,124"/>
+<area shape="poly" id="edge6_Node000143_Node000143" title=" " alt="" coords="335,153,324,149,302,147,282,149,270,153,265,159,266,169,261,166,260,158,267,149,281,143,302,141,325,144,340,153"/>
+</map>

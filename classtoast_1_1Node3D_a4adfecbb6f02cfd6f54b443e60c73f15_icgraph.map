@@ -1,11 +1,18 @@
 <map id="toast::Node3D::forward" name="toast::Node3D::forward">
-<area shape="rect" id="Node000001" title=" " alt="" coords="253,100,425,128"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1AudioCapsuleEmitter.html#ad333d8f3fc40ea877dd450c17d7c3788" title="override this to project listener to the shape&#39;s nearest surface" alt="" coords="5,5,205,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="285,95,204,65,172,53,172,48,206,60,290,93"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#adad24d149f2272f82a98518028bbece9" title="Orients the node so its forward axis points at a world&#45;space target." alt="" coords="23,74,187,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,104,188,100,187,94,240,102"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1Node3D.html#a683830b92106346ba6e3446ead55a23d" title="lookAt() constrained to the XY plane; the node faces the target with no roll" alt="" coords="18,126,192,154"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="235,126,193,133,192,128,240,124"/>
-<area shape="rect" id="Node000005" href="$classtoast_1_1Camera.html#a2f7dd23d2ef0791018fbcde9ae81f85b" title="Unprojects a viewport&#45;space pixel into a world&#45;space ray." alt="" coords="6,177,204,222"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="289,133,206,168,173,179,171,174,204,162,284,135"/>
+<area shape="rect" id="Node000001" title="Returns the node&#39;s forward axis (+Y) in world space, as of the last sync." alt="" coords="506,170,678,198"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitterBase.html#ae0120e248b6b41858eff21a571e8bf55" title="Returns the direction the source faces." alt="" coords="266,11,448,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="561,159,514,122,457,82,413,58,413,53,459,77,517,118,566,160"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioCapsuleEmitter.html#afa88ec1b7bc52832ea6ac296f93b9ccd" title="Returns the closest point of the capsule." alt="" coords="256,92,458,137"/>
+<area shape="poly" id="edge3_Node000001_Node000007" title=" " alt="" coords="526,165,435,140,435,135,531,165"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioListener.html#aad285a9f2879e28f9367941d337e6468" title="Lifecycle: sends the placement to FMOD." alt="" coords="280,161,434,206"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="488,184,435,186,434,181,493,183"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Node3D.html#adad24d149f2272f82a98518028bbece9" title="Rotates the node so its forward (+Y) axis points at target." alt="" coords="275,230,439,258"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="524,201,459,221,416,232,415,227,457,216,519,202"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Node3D.html#a683830b92106346ba6e3446ead55a23d" title="Turns the node around Z only so it faces target, keeping it upright, good for characters and turrets." alt="" coords="270,282,444,310"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="563,206,515,241,459,271,424,284,423,279,457,267,512,237,558,208"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioEmitterBase.html#a6cf66accbba96353b08a12ba6076fce5" title="Sends position, velocity and direction to FMOD, using the candidate closest to any listener." alt="" coords="15,5,198,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,32,199,32,197,27,252,29"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioCapsuleEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="5,99,208,143"/>
+<area shape="poly" id="edge4_Node000007_Node000008" title=" " alt="" coords="238,119,209,121,207,116,242,116"/>
+<area shape="poly" id="edge5_Node000008_Node000008" title=" " alt="" coords="146,84,132,80,106,77,83,79,68,84,63,90,64,98,59,98,57,89,66,80,82,74,107,72,134,75,151,83"/>
 </map>

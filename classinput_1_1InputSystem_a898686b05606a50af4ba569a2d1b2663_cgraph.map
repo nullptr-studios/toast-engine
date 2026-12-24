@@ -1,0 +1,26 @@
+<map id="input::InputSystem::InputSystem" name="input::InputSystem::InputSystem">
+<area shape="rect" id="Node000001" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="5,166,150,211"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#aaccb485c9b13d46f0416454eb1b0513d" title="Builds an action from every .taction in the asset database." alt="" coords="220,81,364,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,163,221,130,218,134,137,168"/>
+<area shape="rect" id="Node000024" href="$classinput_1_1InputSystem.html#a9b416c6c701369947b416af6b280513a" title="Sets the area the cursor is normalized to." alt="" coords="220,166,364,211"/>
+<area shape="poly" id="edge5_Node000001_Node000024" title=" " alt="" coords="149,186,207,187,202,190,151,191"/>
+<area shape="rect" id="Node000025" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="198,251,386,278"/>
+<area shape="poly" id="edge6_Node000001_Node000025" title=" " alt="" coords="142,209,238,244,234,246,142,214"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Action.html#a4f3e83fb89a3f934a58db944d28f8dfd" title="Builds an action from its asset." alt="" coords="434,29,612,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="363,82,454,60,450,63,365,87"/>
+<area shape="rect" id="Node000023" href="$classinput_1_1DeviceRegistry.html#aec9b37ea6fbc470c796d5a634d49de67" title="Returns a number that changes when a device is added or removed." alt="" coords="442,81,604,126"/>
+<area shape="poly" id="edge4_Node000002_Node000023" title=" " alt="" coords="364,101,429,102,424,104,365,106"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="487,28,482,20,487,11,501,5,523,3,547,5,562,14,557,14,546,10,523,8,502,10,490,15,487,20,493,29"/>
+<area shape="rect" id="Node000026" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="434,173,612,201"/>
+<area shape="poly" id="edge7_Node000025_Node000026" title=" " alt="" coords="330,248,433,211,461,205,456,207,435,216,332,253"/>
+<area shape="rect" id="Node000027" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="474,225,573,253"/>
+<area shape="poly" id="edge9_Node000025_Node000027" title=" " alt="" coords="386,252,461,245,456,247,387,257"/>
+<area shape="rect" id="Node000028" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="660,328,797,356"/>
+<area shape="poly" id="edge10_Node000025_Node000028" title=" " alt="" coords="386,275,613,313,657,324,652,324,612,318,386,280"/>
+<area shape="rect" id="Node000032" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="477,327,569,354"/>
+<area shape="poly" id="edge11_Node000025_Node000032" title=" " alt="" coords="337,276,467,321,461,322,336,282"/>
+<area shape="rect" id="Node000033" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="436,379,610,406"/>
+<area shape="poly" id="edge12_Node000025_Node000033" title=" " alt="" coords="310,276,364,319,399,343,435,363,453,373,448,373,433,368,396,347,361,324,309,281"/>
+<area shape="poly" id="edge8_Node000026_Node000026" title=" " alt="" coords="488,172,482,164,487,155,501,149,523,147,547,149,562,158,557,158,546,154,523,152,502,154,490,159,487,164,493,173"/>
+<area shape="poly" id="edge13_Node000033_Node000028" title=" " alt="" coords="582,375,652,360,657,360,582,381"/>
+</map>

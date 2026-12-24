@@ -1,0 +1,10 @@
+<map id="toast::extensions::writeRequirements" name="toast::extensions::writeRequirements">
+<area shape="rect" id="Node000001" title="Rewrites only the dependencies array of the project file." alt="" coords="254,76,399,121"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="361,61,349,57,326,55,306,57,293,61,288,67,289,77,284,74,283,66,290,57,305,51,326,49,350,52,366,61"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,29,193,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,80,193,73,193,67,241,79"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,123,206,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="236,117,207,126,206,121,241,116"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="140,15,128,10,105,8,85,10,72,15,67,21,68,29,63,29,62,19,69,10,84,5,106,3,129,5,145,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="140,108,128,104,105,101,85,103,72,108,67,114,68,123,63,121,62,113,69,104,84,98,106,96,129,99,145,107"/>
+</map>

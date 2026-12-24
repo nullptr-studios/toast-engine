@@ -1,0 +1,14 @@
+<map id="toast::World::moveToCached" name="toast::World::moveToCached">
+<area shape="rect" id="Node000001" title="cacheNode() implementation" alt="" coords="5,142,212,170"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="260,99,505,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,140,247,138,242,139,213,145"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1World.html#a5920ee27387f87e5ebf6fb274a8408b2" title="Unlinks a node from its parent under the tree write lock, then refreshes its transform parent." alt="" coords="290,168,474,213"/>
+<area shape="poly" id="edge5_Node000001_Node000019" title=" " alt="" coords="212,166,277,176,272,177,212,171"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="566,5,720,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="446,96,562,56,567,55,448,101"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="568,99,718,143"/>
+<area shape="poly" id="edge3_Node000002_Node000018" title=" " alt="" coords="505,118,555,121,550,121,506,124"/>
+<area shape="poly" id="edge4_Node000018_Node000018" title=" " alt="" coords="594,97,592,88,601,80,618,74,643,72,671,74,690,84,684,83,670,80,643,77,619,79,603,84,597,90,598,100"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1INodeOwner.html#a5b624ea80edd329eb719362dfd973121" title="Points every Node3D affected by a reparent at its new transform parent." alt="" coords="553,168,733,213"/>
+<area shape="poly" id="edge6_Node000019_Node000020" title=" " alt="" coords="475,188,540,190,535,190,475,193"/>
+</map>

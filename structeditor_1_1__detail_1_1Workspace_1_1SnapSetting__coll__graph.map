@@ -1,0 +1,7 @@
+<map id="editor::_detail::Workspace::SnapSetting" name="editor::_detail::Workspace::SnapSetting">
+<area shape="rect" id="Node000001" title="One snapping toggle and step from the toolbar." alt="" coords="5,106,196,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="30,5,80,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="52,46,55,65,59,81,76,105,71,106,54,83,50,66,51,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,5,171,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="137,46,112,107,107,104,132,49"/>
+</map>

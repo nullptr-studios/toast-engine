@@ -1,0 +1,37 @@
+<map id="toast::Node::reloadScripts" name="toast::Node::reloadScripts">
+<area shape="rect" id="Node000001" title="Rebuilds the script runtime and replays the lifecycle the node had already reached." alt="" coords="5,228,195,256"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#acb8f86f0c18d3e148e39d24c5c577b24" title="Returns true when the node and every ancestor are enabled." alt="" coords="277,5,434,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,227,122,189,151,139,191,86,215,63,241,42,264,32,260,36,244,47,218,67,195,90,156,142,127,192,110,229"/>
+<area shape="rect" id="Node000003" href="$structscripting_1_1ScriptSchema.html#aeca93039ba52b4e7526b2468367a8252" title="Finds a var by its slash path, e.g." alt="" coords="268,57,442,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="112,226,166,174,202,145,241,118,269,106,266,110,244,123,205,149,169,178,117,229"/>
+<area shape="rect" id="Node000004" href="$structscripting_1_1ScriptSchema.html#ae0321d5910bd2f2182df742367a2dd77" title="Calls fn for every var: top&#45;level fields, then each group&#39;s fields and subgroups." alt="" coords="544,6,718,51"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="121,226,175,193,242,162,276,151,305,146,358,142,408,135,436,127,467,112,481,100,490,87,499,74,514,61,531,54,527,57,518,65,503,78,494,90,485,104,469,116,438,132,409,141,358,147,306,151,277,157,244,167,177,198,125,229"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html#a9cbf76720f3b226d385712ae23727a81" title="Finds the first node matching a name path, depth&#45;first." alt="" coords="291,176,420,204"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="171,225,278,204,274,208,173,230"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node.html#ab509899d9380cb3a7548737407658edc" title="Throws away the script runtime and builds a new one from m_scripts." alt="" coords="267,228,444,256"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="194,239,254,240,250,243,196,244"/>
+<area shape="rect" id="Node000108" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="318,280,392,308"/>
+<area shape="poly" id="edge15_Node000001_Node000108" title=" " alt="" coords="171,254,305,282,301,285,172,259"/>
+<area shape="rect" id="Node000195" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="285,332,426,360"/>
+<area shape="poly" id="edge16_Node000001_Node000195" title=" " alt="" coords="123,253,177,285,244,317,272,328,267,329,242,322,175,290,123,259"/>
+<area shape="rect" id="Node000196" href="$classtoast_1_1Node.html#a57739ac795a4c1c53d4057ac0ecf02a4" title="Called after the script runtime was rebuilt by reloadScripts() or setScripts()." alt="" coords="243,384,468,412"/>
+<area shape="poly" id="edge17_Node000001_Node000196" title=" " alt="" coords="113,253,166,310,203,342,244,369,261,378,255,378,241,374,200,346,163,314,112,259"/>
+<area shape="rect" id="Node000197" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="293,436,418,464"/>
+<area shape="poly" id="edge18_Node000001_Node000197" title=" " alt="" coords="109,254,129,289,159,335,197,382,244,421,281,439,275,439,241,425,193,385,154,338,125,292,108,259"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="442,61,531,46,526,49,444,66"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1ScriptRuntime.html#a4808a2de43f42a53b25bfd031285622e" title="Invalidates cached tick plans (toast::lua::invalidatePlacement() calls this)." alt="" coords="527,76,734,120"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="442,226,466,213,483,194,490,173,497,152,514,131,519,130,524,127,518,134,502,154,495,175,488,197,470,217,445,231"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/exchange.html#" title=" " alt="" coords="574,144,687,172"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="432,225,467,213,490,197,515,181,561,168,557,170,517,186,493,201,469,218,434,230"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="560,220,702,264"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="444,239,547,241,541,243,445,244"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="545,288,716,316"/>
+<area shape="poly" id="edge11_Node000006_Node000010" title=" " alt="" coords="422,254,552,284,547,285,422,259"/>
+<area shape="rect" id="Node000115" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="562,340,699,368"/>
+<area shape="poly" id="edge12_Node000006_Node000115" title=" " alt="" coords="442,254,469,266,486,281,494,297,503,311,517,325,550,342,545,341,515,329,498,315,490,299,481,284,467,271,442,259"/>
+<area shape="rect" id="Node000193" href="$classtoast_1_1Node.html#a04e96b6dfe562c1a432322121410255a" title="Called before the script runtime is torn down for a rebuild; drop anything that points into the old s..." alt="" coords="516,392,745,420"/>
+<area shape="poly" id="edge13_Node000006_Node000193" title=" " alt="" coords="444,251,470,266,482,280,490,295,495,323,499,351,506,364,518,377,525,385,520,383,514,381,502,367,494,353,489,324,485,296,478,283,466,271,444,257"/>
+<area shape="rect" id="Node000194" href="$classscripting_1_1ScriptRuntime.html#a24a2e427ccab3a90b5066f1fdd854973" title="Destroys a runtime, or parks it if it&#39;s still executing (a script that reloads its own node)." alt="" coords="542,444,719,488"/>
+<area shape="poly" id="edge14_Node000006_Node000194" title=" " alt="" coords="444,250,470,267,486,287,494,308,495,349,496,390,503,410,518,429,531,442,526,441,514,433,499,412,491,391,490,349,488,309,481,290,466,270,444,256"/>
+<area shape="poly" id="edge10_Node000009_Node000009" title=" " alt="" coords="579,218,577,209,586,200,604,195,631,193,660,195,679,204,674,204,659,200,631,198,605,200,589,205,582,211,584,220"/>
+</map>

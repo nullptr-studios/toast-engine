@@ -1,0 +1,6 @@
+<map id="assets::Schema::resolveStructRefs" name="assets::Schema::resolveStructRefs">
+<area shape="rect" id="Node000001" title="Copies definition fields into object fields that name a struct_type, recursively." alt="" coords="5,29,252,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="85,28,78,20,84,11,101,5,129,3,158,5,176,14,171,14,157,10,128,8,102,10,87,15,84,20,90,29"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Schema.html#a5e60bec2380e656feccd3f5b7a331428" title="Returns the top&#45;level fields in JSON object order (nlohmann sorts keys, so alphabetical)." alt="" coords="300,29,466,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,41,287,43,281,43,252,46"/>
+</map>

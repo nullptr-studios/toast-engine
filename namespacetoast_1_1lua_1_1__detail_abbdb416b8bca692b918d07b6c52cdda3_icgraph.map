@@ -1,0 +1,15 @@
+<map id="toast::lua::_detail::objectNewIndex" name="toast::lua::_detail::objectNewIndex">
+<area shape="rect" id="Node000001" title="__newindex for objects: property setter, then the newIndex fallback, else an error" alt="" coords="404,99,538,143"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="499,83,489,80,471,77,454,79,444,84,440,90,441,100,436,97,435,89,441,80,453,74,471,72,491,74,504,83"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a0d749b0472341b54314c473ee024bd04" title="Creates the class metatable in this interpreter if it isn&#39;t there yet." alt="" coords="221,99,356,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="386,121,357,124,356,118,391,121"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="316,83,306,80,288,77,272,79,261,84,257,90,258,99,253,97,252,89,258,80,270,74,288,72,308,74,321,83"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Namespace.html#a9e7cede80a485466c9275e526dcfbff4" title="Records a class and installs its metatable." alt="" coords="5,5,173,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="228,92,172,65,147,53,146,48,174,60,233,90"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1bindings.html#ab015f1e3702c36995f20ebaa81e4fb7f" title="Installs every registered function, value, table and class metatable into one interpreter." alt="" coords="19,99,159,143"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="203,122,160,124,159,118,208,120"/>
+<area shape="rect" id="Node000157" href="$namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one)." alt="" coords="22,192,156,237"/>
+<area shape="poly" id="edge6_Node000002_Node000157" title=" " alt="" coords="228,150,140,194,138,189,223,151"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="119,84,109,80,89,77,71,79,59,84,55,90,56,98,51,98,49,89,56,80,69,74,89,72,110,74,125,82"/>
+<area shape="poly" id="edge7_Node000157_Node000157" title=" " alt="" coords="119,177,109,173,89,171,71,173,59,177,55,183,56,192,51,191,49,182,56,173,69,167,89,165,110,168,125,176"/>
+</map>

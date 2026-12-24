@@ -1,0 +1,11 @@
+<map id="input::CursorTrigger::evaluate" name="input::CursorTrigger::evaluate">
+<area shape="rect" id="Node000001" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,81,154,126"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a3a44bac584d0f5f71f784fc85586c012" title="Converts a movement in pixels to the same units as toNDC()." alt="" coords="202,29,392,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,79,201,66,230,60,225,63,202,71,155,84"/>
+<area shape="rect" id="Node000003" href="$structinput_1_1ITrigger_1_1Result.html#a9091f32b971039474b7754fb843981c1" title="Adds an event to signals." alt="" coords="217,81,376,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="154,101,204,102,199,104,155,106"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#a4e3fef72c1449adee6ff538cd9a12b05" title="Converts a window position to &#45;1 to 1 across the viewport." alt="" coords="219,173,375,201"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="140,124,247,166,242,168,139,129"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="259,28,253,20,258,11,273,5,297,3,322,5,338,14,332,14,321,10,297,8,274,10,262,15,259,20,264,29"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="259,172,253,164,258,155,273,149,297,147,322,149,338,158,332,158,321,154,297,152,274,154,262,159,259,164,264,174"/>
+</map>

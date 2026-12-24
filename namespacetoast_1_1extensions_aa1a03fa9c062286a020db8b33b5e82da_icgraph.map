@@ -1,0 +1,22 @@
+<map id="toast::extensions::engineStamp" name="toast::extensions::engineStamp">
+<area shape="rect" id="Node000001" title="A string that changes whenever the SDK&#39;s engine does." alt="" coords="845,93,987,138"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="954,78,941,74,916,72,893,74,879,79,873,85,874,94,870,91,868,83,876,74,892,69,916,67,942,69,960,78"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#adc3600d29d389b7fff146f9d896bc879" title="Builds and installs one extension, reporting progress in the range base to base + span." alt="" coords="283,123,491,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="827,121,492,142,491,137,832,120"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a1fe5b88cfa95281ca7a1ad14a122e75d" title="Whether the entry&#39;s install was built against a different engine than the SDK holds now." alt="" coords="546,63,797,107"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="827,105,798,104,798,98,833,105"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a108b2c200930346b503c8ecbeefbe454" title="Builds every inactive extension that needs it, in load order." alt="" coords="17,123,216,167"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="264,146,217,148,216,142,269,144"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="9,216,224,261"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="308,172,184,218,183,213,303,173"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="5,29,228,74"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="291,117,275,113,227,89,196,77,195,72,229,84,277,108,296,117"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="159,108,144,104,116,101,91,103,75,108,69,114,71,122,65,122,64,112,72,104,90,98,117,96,145,98,164,106"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="159,201,144,197,116,195,91,197,75,201,69,207,70,216,65,215,64,206,72,197,90,191,117,189,145,192,164,200"/>
+<area shape="poly" id="edge7_Node000009_Node000009" title=" " alt="" coords="159,15,144,10,116,8,91,10,75,15,69,21,71,29,65,29,64,19,72,10,90,5,117,3,145,5,164,13"/>
+<area shape="poly" id="edge9_Node000010_Node000002" title=" " alt="" coords="545,112,492,126,491,120,550,110"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a06cfdf4baa2b96ccc07a376c3c54d681" title="Decides whether an entry has to be built before it can load." alt="" coords="276,53,498,98"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="528,81,499,82,498,77,533,80"/>
+<area shape="poly" id="edge11_Node000011_Node000003" title=" " alt="" coords="280,104,207,125,205,120,285,101"/>
+<area shape="poly" id="edge12_Node000011_Node000009" title=" " alt="" coords="258,65,229,64,227,59,263,63"/>
+</map>

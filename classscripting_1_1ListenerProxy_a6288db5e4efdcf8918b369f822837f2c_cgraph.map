@@ -1,0 +1,10 @@
+<map id="scripting::ListenerProxy::unsubscribe" name="scripting::ListenerProxy::unsubscribe">
+<area shape="rect" id="Node000001" title="listener:unsubscribe(Events.X): drops every subscription of this script to that event" alt="" coords="5,64,180,109"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#aadad7fb94d246d2a191889e0be13ed0b" title="Removes a runtime&#39;s subscriptions to one event, optionally only those calling one method." alt="" coords="228,29,380,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,69,215,66,210,67,181,75"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="232,99,376,143"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="180,98,219,106,214,107,180,103"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="263,28,262,19,269,10,283,5,304,3,327,5,342,14,337,14,325,10,304,8,284,10,272,15,267,21,268,30"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaEventRegistry.html#ad139a6f5c26b1fa2dea617c697cb35ee" title=" " alt="" coords="428,29,627,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="380,49,415,51,410,52,381,54"/>
+</map>

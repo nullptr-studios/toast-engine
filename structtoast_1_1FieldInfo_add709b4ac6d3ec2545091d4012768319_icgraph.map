@@ -1,0 +1,11 @@
+<map id="toast::FieldInfo::isNodeReference" name="toast::FieldInfo::isNodeReference">
+<area shape="rect" id="Node000001" title="Whether the field is a single Box&lt;T&gt; reference to another node." alt="" coords="506,52,677,97"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="239,60,458,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="488,75,459,77,458,72,493,74"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="388,45,376,42,348,39,323,41,309,46,305,51,312,61,307,59,300,52,305,42,322,36,348,34,377,36,394,45"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="27,5,169,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="253,58,170,44,170,38,258,56"/>
+<area shape="rect" id="Node000158" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="5,99,191,143"/>
+<area shape="poly" id="edge4_Node000002_Node000158" title=" " alt="" coords="253,92,192,106,191,101,258,91"/>
+<area shape="poly" id="edge5_Node000158_Node000158" title=" " alt="" coords="137,84,124,80,98,77,75,79,60,84,54,90,56,99,50,98,49,89,57,80,73,74,98,72,125,75,143,83"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="toast::uri::fromPath" name="toast::uri::fromPath">
+<area shape="rect" id="Node000001" title="Turns a path back into a URI, using the folder that contains it most closely." alt="" coords="5,29,152,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="47,29,43,20,46,11,59,5,79,3,100,5,112,14,107,14,98,10,78,8,60,10,50,15,48,20,53,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#a02272cd8dde6cb6c9b7d02e57436d2db" title="Returns a folder scheme&#39;s root." alt="" coords="200,29,313,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="152,41,187,43,182,43,152,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="225,28,220,20,224,11,237,5,256,3,278,5,290,14,285,14,276,10,256,8,238,10,228,15,226,20,230,30"/>
+</map>

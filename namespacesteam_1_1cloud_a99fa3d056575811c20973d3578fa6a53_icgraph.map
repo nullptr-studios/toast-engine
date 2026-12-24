@@ -1,0 +1,6 @@
+<map id="steam::cloud::write" name="steam::cloud::write">
+<area shape="rect" id="Node000001" title="Writes a whole file." alt="" coords="260,29,406,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="370,14,358,10,333,8,309,10,297,15,293,20,299,30,294,28,288,20,293,11,308,5,333,3,359,5,375,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,43,212,46,212,41,247,43"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="editor::CameraView" name="editor::CameraView">
+<area shape="rect" id="Node000001" title="Position, rotation and lens of a camera, with no renderer behind it." alt="" coords="92,173,243,201"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,58,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="26,46,27,99,33,125,46,147,67,165,95,178,90,179,64,169,41,151,28,126,22,99,25,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="96,5,146,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="115,46,111,97,113,123,122,148,131,160,144,173,139,172,127,164,117,150,108,124,106,97,112,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="170,5,256,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="210,47,201,97,186,150,176,174,172,171,181,148,196,95,206,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="292,5,342,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="319,47,313,100,303,127,287,151,267,166,244,177,242,172,264,162,283,147,298,125,308,99,316,51"/>
+</map>

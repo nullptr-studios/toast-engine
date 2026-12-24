@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['renderer_0',['renderer',['../namespacerenderer.html',1,'']]]
+  ['console_0',['console',['../namespaceconsole.html',1,'']]],
+  ['curves_1',['curves',['../namespacecurves.html',1,'']]]
 ];

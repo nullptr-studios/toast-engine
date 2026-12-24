@@ -1,0 +1,5 @@
+<map id="input::Haptic::sample" name="input::Haptic::sample">
+<area shape="rect" id="Node000001" title="Returns the motor levels at a point of the effect." alt="" coords="5,5,166,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="214,5,303,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,17,201,19,195,19,166,22"/>
+</map>

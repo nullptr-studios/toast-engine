@@ -1,0 +1,13 @@
+<map id="assets::AssetManager::readVirtualPath" name="assets::AssetManager::readVirtualPath">
+<area shape="rect" id="Node000001" title="Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures." alt="" coords="435,83,599,127"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a50291c7e9e5ae099fcdca733b267659c" title="Reloads everything in the pending set, then sends the matching events." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,74,428,57,386,42,332,32,277,26,176,24,174,19,277,20,333,26,388,37,430,52,470,74"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a991890cd450725d5426da953133cca5c" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="223,52,387,97"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="417,91,388,89,387,84,422,91"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1AssetManager.html#afc51a03457051a48061100ea254bb4aa" title="Returns the cached asset or loads it." alt="" coords="8,87,172,131"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="417,109,387,112,173,112,172,107,387,106,422,108"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1AssetManager.html#ae478332c19462ef54256e25ae967ef73" title="Reads a file by virtual path, logging a warning that it bypassed the asset system." alt="" coords="223,172,387,217"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="451,133,361,174,359,169,446,134"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="205,54,175,49,175,43,210,52"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="205,91,173,98,172,93,209,89"/>
+</map>

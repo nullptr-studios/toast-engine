@@ -1,0 +1,21 @@
+<map id="toast&#45;input/src/input/assets/action_asset.cpp" name="toast&#45;input/src/input/assets/action_asset.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="156,5,336,50"/>
+<area shape="rect" id="Node000002" href="$action__asset_8hpp.html" title="The .taction asset." alt="" coords="180,98,312,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,48,249,83,244,81,245,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="5,266,82,294"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="188,128,145,147,101,176,86,193,73,213,55,253,50,250,68,210,81,190,98,172,142,142,192,125"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="110,266,169,294"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="179,128,144,147,127,159,114,175,107,194,109,214,125,254,120,253,103,215,102,193,109,172,123,155,141,142,183,125"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="195,266,292,294"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="255,124,268,147,277,173,280,196,277,219,262,255,258,251,272,218,275,196,272,174,263,149,253,129"/>
+<area shape="rect" id="Node000006" href="$asset__type_8hpp.html" title="The asset type registry: how a module tells the engine it can load a new kind of file." alt="" coords="123,174,262,218"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="240,124,217,162,213,159,236,128"/>
+<area shape="rect" id="Node000020" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="318,266,380,294"/>
+<area shape="poly" id="edge11_Node000002_Node000020" title=" " alt="" coords="259,124,296,172,339,253,334,252,292,175,257,129"/>
+<area shape="rect" id="Node000024" href="$data_8hpp.html" title="Data: a TOML file shaped by a JSON schema, and the base class for schema&#45;driven asset types." alt="" coords="388,182,550,210"/>
+<area shape="poly" id="edge10_Node000002_Node000024" title=" " alt="" coords="282,124,422,176,417,177,282,129"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="156,220,82,261,79,256,151,218"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="181,217,158,255,155,251,177,220"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="207,216,230,254,225,252,205,221"/>
+<area shape="poly" id="edge9_Node000006_Node000020" title=" " alt="" coords="235,216,313,259,308,259,234,222"/>
+</map>

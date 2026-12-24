@@ -1,0 +1,35 @@
+<map id="toast::Workspace::isActiveWorkspace" name="toast::Workspace::isActiveWorkspace">
+<area shape="rect" id="Node000001" title="Returns whether this is the active workspace." alt="" coords="806,320,1000,365"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#aaff4f167bd56ff870bb3e63ceab3efd2" title="Points the viewport at the editor camera, or the game camera, if this is the active workspace." alt="" coords="534,71,752,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="884,305,864,266,836,218,800,170,757,130,739,119,739,113,760,126,804,167,840,215,869,263,889,307"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="215,19,480,47"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="893,304,878,248,852,180,834,146,812,114,787,85,757,61,716,39,672,24,626,14,579,10,490,11,415,21,412,16,489,6,579,4,627,9,673,18,718,34,760,56,790,81,816,110,838,143,857,178,883,247,897,306"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1PlayWorkspace.html#aa8eb07cfddeec4c61bb0dabecf1a1389" title="Runs one fixed step of fixed_tick when started, active and not paused." alt="" coords="562,140,724,185"/>
+<area shape="poly" id="edge6_Node000001_Node000015" title=" " alt="" coords="874,308,824,253,792,224,757,199,725,184,724,179,760,195,795,220,827,249,879,308"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1PlayWorkspace.html#a6f46e51fb184f3c20b2f1018ce8b1aff" title="Runs late_fixed_tick then late_tick when started, active and not paused." alt="" coords="562,209,724,254"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="842,313,757,276,711,257,711,252,759,271,847,313"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1PlayWorkspace.html#ae60fe1f0ded4d44aa38e14c882539a39" title="Answers every participation question (rendering, physics, gameplay) the same way." alt="" coords="267,260,428,305"/>
+<area shape="poly" id="edge8_Node000001_Node000017" title=" " alt="" coords="788,328,758,326,429,292,428,287,759,321,793,327"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="5,320,167,365"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="790,345,167,345,167,340,791,340"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1Workspace.html#a019039a1d2e69ae68dde78835aeaa578" title="Tells the engine what this owner takes part in." alt="" coords="528,379,758,407"/>
+<area shape="poly" id="edge10_Node000001_Node000019" title=" " alt="" coords="788,365,719,381,717,376,794,363"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="265,430,430,458"/>
+<area shape="poly" id="edge18_Node000001_Node000020" title=" " alt="" coords="858,372,811,401,759,421,673,439,585,449,502,452,431,451,430,446,501,447,584,444,672,434,758,416,809,396,853,374"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1Workspace.html#aa60c8a987a10436babe8a129b6376f21" title="Updates the preview, draws the ruler and sends RulerChanged if labels moved." alt="" coords="544,481,742,508"/>
+<area shape="poly" id="edge13_Node000001_Node000021" title=" " alt="" coords="872,375,821,423,760,465,715,483,713,477,757,460,818,419,867,377"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1Workspace.html#ae1cb33df2186554d3ba6585bbabfc866" title="Sends queued enabled changes as HierarchyNodesEnabled, active workspace only." alt="" coords="531,532,755,577"/>
+<area shape="poly" id="edge15_Node000001_Node000022" title=" " alt="" coords="884,377,834,452,799,490,760,522,738,534,736,529,757,518,796,486,829,449,879,380"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#a11eedd2cd8fcf5bd1895aa8cf82ba915" title="Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees t..." alt="" coords="572,601,714,646"/>
+<area shape="poly" id="edge19_Node000001_Node000023" title=" " alt="" coords="892,378,874,428,846,485,808,542,785,568,760,591,739,605,715,614,714,609,736,600,757,587,781,565,804,539,841,482,869,426,888,381"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="519,68,479,61,426,50,424,45,481,56,524,66"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="259,71,436,115"/>
+<area shape="poly" id="edge3_Node000002_Node000012" title=" " alt="" coords="516,94,437,96,435,91,521,92"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="254,140,441,185"/>
+<area shape="poly" id="edge4_Node000002_Node000014" title=" " alt="" coords="528,121,443,143,440,138,532,118"/>
+<area shape="poly" id="edge9_Node000017_Node000018" title=" " alt="" coords="250,306,169,326,166,322,254,302"/>
+<area shape="poly" id="edge11_Node000019_Node000020" title=" " alt="" coords="541,411,431,432,430,427,546,409"/>
+<area shape="poly" id="edge12_Node000020_Node000018" title=" " alt="" coords="293,426,146,368,146,363,298,423"/>
+<area shape="poly" id="edge14_Node000021_Node000020" title=" " alt="" coords="541,478,430,461,430,455,546,477"/>
+<area shape="poly" id="edge16_Node000022_Node000020" title=" " alt="" coords="546,527,527,522,380,461,380,456,529,517,551,527"/>
+</map>

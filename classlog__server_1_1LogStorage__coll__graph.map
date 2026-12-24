@@ -1,0 +1,25 @@
+<map id="log_server::LogStorage" name="log_server::LogStorage">
+<area shape="rect" id="Node000001" title="Every log row of this server run, the viewers that want new rows, and the open session file." alt="" coords="755,260,925,288"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="418,23,592,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="606,47,672,67,703,82,733,101,771,139,801,183,823,226,836,260,831,258,818,228,797,186,767,143,729,105,701,87,670,72,607,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="20,15,147,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="162,27,420,33,416,37,163,32"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="422,90,588,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="603,127,668,142,732,167,763,188,791,213,831,260,826,259,787,216,760,192,730,172,667,147,603,132"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="17,115,150,142"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="165,124,423,120,420,124,167,129"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="454,176,556,204"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="571,192,649,202,732,221,776,238,816,259,811,259,774,243,730,226,648,207,572,197"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="459,228,550,256"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="566,245,757,265,752,266,566,250"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="414,279,596,324"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="611,303,671,302,731,297,792,288,787,289,731,303,671,308,612,309"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,288,162,316"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="177,299,415,300,412,304,177,304"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="428,348,582,376"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="597,357,663,349,730,334,779,311,817,289,822,287,781,316,732,339,664,355,598,362"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="459,400,550,428"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="566,415,647,410,689,401,730,386,762,364,790,337,828,289,833,287,794,341,765,368,732,390,691,406,647,416,566,420"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="459,456,550,484"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="566,474,605,475,647,471,690,461,730,443,751,427,769,408,799,364,820,320,833,290,837,286,825,323,804,366,773,411,754,431,732,448,692,466,648,476,605,480,566,479"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="event::ThreadListener::enabled" name="event::ThreadListener::enabled">
+<area shape="rect" id="Node000001" title="Switches receiving and running on or off." alt="" coords="428,36,591,81"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1ThreadListener.html#abdaf6bbe2f4f23ac9dc17abfa27da11b" title="Registers the hidden receiver for TEvent if it isn&#39;t there yet." alt="" coords="217,5,380,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="410,44,380,42,381,37,415,44"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1ThreadListener.html#a0f615bfeb8b655d5a6a9c8e7773a433c" title="Subscribes to TEvent with a label; the callback runs in this object&#39;s pollEvents()." alt="" coords="5,36,169,81"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="410,62,380,65,217,65,169,64,169,59,217,60,380,60,415,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,42,170,49,169,44,204,41"/>
+</map>

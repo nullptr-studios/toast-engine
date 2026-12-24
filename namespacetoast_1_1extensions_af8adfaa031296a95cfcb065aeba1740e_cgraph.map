@@ -1,0 +1,9 @@
+<map id="toast::extensions::readRequirements" name="toast::extensions::readRequirements">
+<area shape="rect" id="Node000001" title="Reads the project file&#39;s dependencies, plus the implicit lib/ game extension." alt="" coords="5,52,147,97"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="39,51,38,42,44,33,57,27,76,25,96,28,110,36,105,37,95,33,76,31,59,33,48,37,43,43,45,52"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/is_regular_file.html#" title=" " alt="" coords="197,5,334,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,54,185,47,180,49,148,59"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions.html#a526e56e8d3c8a498adb58f6def5f6c22" title="Parses one dependencies string." alt="" coords="195,99,336,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,89,182,100,177,100,147,94"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="229,97,228,89,234,80,247,74,265,72,286,74,299,83,294,83,284,80,265,77,248,79,237,84,233,90,234,100"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="toast::Workspace::rulerKey" name="toast::Workspace::rulerKey">
+<area shape="rect" id="Node000001" title="Handles Shift, Escape, Backspace and Delete for the ruler." alt="" coords="5,51,201,79"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Ruler.html#aeffe36c71c19bc57898fdcb1c0caf9f5" title="Drops the start point and the preview and keeps finished segments, bound to Escape." alt="" coords="478,24,676,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,48,186,27,248,10,313,4,379,4,442,10,499,21,494,21,441,15,379,10,314,9,249,15,188,32,136,53"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Ruler.html#a3db9d37f3cdb24ce1258e8ad19721daa" title="Drops everything." alt="" coords="271,24,408,52"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,51,258,47,253,48,202,56"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Ruler.html#aeff1fad699c676c528d10907356692e7" title="Returns the start point of the segment being placed." alt="" coords="261,76,418,104"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="201,73,248,79,243,81,201,78"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Ruler.html#a49bebf80e373c33c247378f604231613" title="Drops the start point if there is one, otherwise the newest segment, bound to Backspace and Delete." alt="" coords="249,128,430,156"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="144,77,250,113,277,123,271,123,248,118,144,82"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="408,35,465,38,460,38,408,41"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="395,125,429,113,487,86,537,61,542,59,489,90,431,118,396,130"/>
+</map>

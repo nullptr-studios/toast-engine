@@ -1,3 +1,15 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structphysics_1_1__detail_1_1SegmentBoxClosestPoints.html" title=" " alt="" coords="5,5,194,50"/>
+<area shape="rect" id="Node000000" href="$classtoast_1_1Extension.html" title="Base class of the one object every extension library exports." alt="" coords="5,136,132,164"/>
+<area shape="rect" id="Node000001" href="$classaudio_1_1__detail_1_1AudioExtension.html" title=" " alt="" coords="180,5,398,33"/>
+<area shape="poly" id="edge365_Node000000_Node000001" title=" " alt="" coords="88,123,127,82,152,61,178,43,211,32,207,35,181,48,155,65,131,86,92,126"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1CurvesExtension.html" title=" " alt="" coords="198,57,380,85"/>
+<area shape="poly" id="edge366_Node000000_Node000002" title=" " alt="" coords="108,126,179,95,222,84,218,87,181,100,111,131"/>
+<area shape="rect" id="Node000003" href="$classdiscord_1_1DiscordExtension.html" title=" " alt="" coords="194,109,384,137"/>
+<area shape="poly" id="edge367_Node000000_Node000003" title=" " alt="" coords="146,138,196,133,192,136,148,143"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1EditorExtension.html" title="The editor extension: owns workspaces, provides the workspace host and syncs the viewport." alt="" coords="204,161,374,189"/>
+<area shape="poly" id="edge368_Node000000_Node000004" title=" " alt="" coords="147,156,206,164,201,167,148,161"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputExtension.html" title=" " alt="" coords="209,213,368,241"/>
+<area shape="poly" id="edge369_Node000000_Node000005" title=" " alt="" coords="111,168,181,198,223,212,218,213,179,203,110,173"/>
+<area shape="rect" id="Node000006" href="$classsteam_1_1SteamExtension.html" title=" " alt="" coords="201,265,377,293"/>
+<area shape="poly" id="edge370_Node000000_Node000006" title=" " alt="" coords="91,173,131,213,155,233,181,250,212,265,206,265,178,255,152,238,127,217,90,178"/>
 </map>

@@ -1,0 +1,8 @@
+<map id="toast::Engine::setPaths" name="toast::Engine::setPaths">
+<area shape="rect" id="Node000001" title="Stores the project folders and forwards them to the AssetManager." alt="" coords="5,29,175,57"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#acde6c14665443b8bec3a3a58e5619ba7" title="Registers the built&#45;in URI schemes (project, artwork, cache, saved, core, config)." alt="" coords="223,21,387,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,41,210,43,205,43,175,46"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#aa2644554019f6e0a060892d12e76fbb6" title="Registers (or replaces) a scheme backed by a folder." alt="" coords="435,29,624,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="388,41,422,43,417,43,388,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="491,28,485,20,490,11,505,5,530,3,556,5,572,14,567,14,555,10,530,8,506,10,493,15,490,20,496,30"/>
+</map>

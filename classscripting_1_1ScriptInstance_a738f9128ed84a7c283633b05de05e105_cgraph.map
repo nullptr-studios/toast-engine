@@ -1,0 +1,11 @@
+<map id="scripting::ScriptInstance::call" name="scripting::ScriptInstance::call">
+<area shape="rect" id="Node000001" title="Calls self:&lt;fn_name&gt;() if the table has that function (raw lookup, no metatable)." alt="" coords="5,48,183,93"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDepthGuard.html#aae6e83aa8de9927ac9819c1c85ba732b" title=" " alt="" coords="231,5,431,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,52,218,48,213,49,184,57"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="240,98,422,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,83,235,94,230,95,183,89"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="293,96,287,89,292,79,307,73,331,71,357,74,372,83,367,82,355,79,331,76,308,78,295,83,292,89,298,98"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a30cf05813db59b6cb006cd54dd780594" title="Message handler for pcallTraceback(): turns the error into &quot;message + stack traceback&quot;." alt="" coords="479,89,623,134"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="422,109,466,112,461,112,422,114"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="509,87,508,79,515,70,529,65,551,63,575,65,591,75,586,74,574,70,551,68,531,70,518,75,513,81,514,90"/>
+</map>

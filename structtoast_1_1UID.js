@@ -1,6 +1,15 @@
 var structtoast_1_1UID =
 [
-    [ "data", "structtoast_1_1UID.html#ad56f850410134d16b1138ad0d203bf9c", null ],
+    [ "UID", "structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634", null ],
+    [ "UID", "structtoast_1_1UID.html#a12ae5473b6cdad881ba6c00c29866ef9", null ],
+    [ "operator<=>", "structtoast_1_1UID.html#a7cd514aa5d5ef8b6baad313e61ad8534", null ],
+    [ "operator==", "structtoast_1_1UID.html#a2a611a9384bc9dcb6cafccb336ae477f", null ],
     [ "get", "structtoast_1_1UID.html#ab602137a774b807a69ceb6b81aec3d73", null ],
-    [ "operator std::string", "structtoast_1_1UID.html#af68e9f3b607ddad3575c72fb22f2094d", null ]
+    [ "data", "structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388", null ],
+    [ "toString", "structtoast_1_1UID.html#a5dd96cc51e6875d57d6b72cb2caf4018", null ],
+    [ "fromString", "structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d", null ],
+    [ "make", "structtoast_1_1UID.html#adada3b160d2806edac823ece69251fa5", null ],
+    [ "generate", "structtoast_1_1UID.html#a0cac3bb4c51173ed178e7b08b02b9b85", null ],
+    [ "assign", "structtoast_1_1UID.html#a7d0d703f28faf39d59b97ab48105df8b", null ],
+    [ "value", "structtoast_1_1UID.html#aee87368c3198c6a26d36cd23960ea7fd", null ]
 ];

@@ -1,0 +1,9 @@
+<map id="toast::lua::_detail::toString" name="toast::lua::_detail::toString">
+<area shape="rect" id="Node000001" title="Reads a string; numbers aren&#39;t converted." alt="" coords="5,29,140,74"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="37,28,36,19,42,10,54,5,73,3,92,5,105,13,100,14,90,10,72,8,56,10,45,14,41,21,42,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#aead0edce7f15ba16e11f978490b4ff63" title=" " alt="" coords="188,29,322,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,49,175,51,170,52,140,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="224,27,222,19,227,11,239,5,255,3,272,5,284,14,279,13,271,10,255,8,240,10,231,14,227,21,228,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="370,38,463,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="322,49,357,52,352,52,322,54"/>
+</map>

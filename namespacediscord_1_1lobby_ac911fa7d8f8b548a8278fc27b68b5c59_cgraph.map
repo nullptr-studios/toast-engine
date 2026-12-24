@@ -1,0 +1,7 @@
+<map id="discord::lobby::leave" name="discord::lobby::leave">
+<area shape="rect" id="Node000001" title="Leaves the lobby and its call &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;safe&lt;/span&gt;." alt="" coords="5,29,161,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="48,29,43,20,47,11,61,5,83,3,107,5,121,14,115,14,105,10,83,8,62,10,51,15,48,20,54,29"/>
+<area shape="rect" id="Node000002" href="$namespacediscord_1_1voice.html#ac7c2e1da32993557584576e4b16f547b" title="Leaves the call &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main thread only&lt;/span&gt;." alt="" coords="209,29,356,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="161,41,196,43,190,43,161,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="248,28,242,20,247,11,260,5,282,3,306,5,320,14,315,14,304,10,282,8,262,10,250,15,248,20,253,30"/>
+</map>

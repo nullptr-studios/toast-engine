@@ -1,0 +1,8 @@
+<map id="toast_extensions_set_override" name="toast_extensions_set_override">
+<area shape="rect" id="Node000001" title="Points an extension at a local folder instead of its git checkout, for working on it." alt="" coords="5,29,165,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="47,28,46,19,53,10,66,5,85,3,106,5,120,13,115,14,104,10,85,8,67,10,56,15,51,21,52,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="213,38,348,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,49,200,51,194,52,165,54"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="396,38,554,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="348,49,383,52,378,52,348,54"/>
+</map>

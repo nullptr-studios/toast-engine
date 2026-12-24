@@ -1,0 +1,8 @@
+<map id="logging::warmUpBacktrace" name="logging::warmUpBacktrace">
+<area shape="rect" id="Node000001" title="Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them." alt="" coords="430,29,627,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="567,14,555,10,529,8,504,10,491,15,488,20,494,30,489,28,483,20,488,11,503,5,529,3,556,5,572,14"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="212,29,382,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="412,43,382,46,382,41,417,43"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="5,29,164,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="194,43,164,46,164,41,199,43"/>
+</map>

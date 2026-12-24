@@ -1,0 +1,14 @@
+<map id="toast::console::Command" name="toast::console::Command">
+<area shape="rect" id="Node000001" title="A console command an extension adds, next to the built&#45;in set, node, show and friends." alt="" coords="728,108,915,136"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="460,39,546,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="561,60,705,89,771,107,766,107,703,94,561,65"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,30,144,75"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,50,460,50,458,55,160,55"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="406,91,600,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="615,119,730,121,725,122,615,124"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="23,156,126,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="140,152,167,147,291,133,408,126,403,127,291,138,168,152,142,157"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="410,178,596,257"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="106,190,136,209,168,222,230,234,293,238,354,236,406,234,412,234,354,242,293,243,229,239,167,227,133,213,105,196"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="610,183,770,137,775,136,612,188"/>
+</map>

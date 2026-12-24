@@ -1,0 +1,10 @@
+<map id="toast_trackpad_create" name="toast_trackpad_create">
+<area shape="rect" id="Node000001" title="Starts tracking gestures over a window." alt="" coords="5,57,172,85"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="44,57,37,48,43,39,60,33,89,31,119,33,137,41,131,43,118,38,88,36,61,38,46,43,43,48,49,56"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/pair/make_pair.html#" title=" " alt="" coords="289,5,406,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,54,276,32,272,35,162,59"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="279,57,416,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,69,266,70,261,72,173,74"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1trackpad_1_1__detail_1_1ViewportHandler.html#a60065ceb079813b230b24c0fd48dd65c" title="Makes the handler with one reference." alt="" coords="220,109,475,154"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="151,83,236,104,231,106,151,88"/>
+</map>

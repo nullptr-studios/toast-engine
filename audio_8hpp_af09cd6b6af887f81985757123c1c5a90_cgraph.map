@@ -1,0 +1,9 @@
+<map id="audio::setVolume" name="audio::setVolume">
+<area shape="rect" id="Node000001" title="Sets the volume of one instance." alt="" coords="5,44,140,72"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="202,5,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,46,189,40,184,42,141,51"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="188,74,368,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,65,175,72,170,73,140,71"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="416,65,567,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="368,85,403,88,398,88,368,90"/>
+</map>

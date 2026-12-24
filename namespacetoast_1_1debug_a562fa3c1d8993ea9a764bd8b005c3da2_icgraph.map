@@ -1,0 +1,8 @@
+<map id="toast::debug::billboard" name="toast::debug::billboard">
+<area shape="rect" id="Node000001" title="Draws a camera&#45;facing textured quad." alt="" coords="386,29,553,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="503,14,492,10,470,8,449,10,437,15,434,20,439,30,435,28,429,20,434,11,447,5,470,3,494,5,508,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,21,338,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="368,43,339,46,338,41,373,43"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,21,148,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="177,43,148,46,148,41,183,43"/>
+</map>

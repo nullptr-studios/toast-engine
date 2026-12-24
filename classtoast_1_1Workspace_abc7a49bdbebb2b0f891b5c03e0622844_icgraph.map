@@ -1,0 +1,5 @@
+<map id="toast::Workspace::reparentNode" name="toast::Workspace::reparentNode">
+<area shape="rect" id="Node000001" title="Moves a node under a parent at a child index." alt="" coords="232,14,462,42"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#a852a8013ef5674ea01f204836b648a3d" title="Moves a node under another parent at a given index." alt="" coords="5,5,184,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,184,30,184,25,219,27"/>
+</map>

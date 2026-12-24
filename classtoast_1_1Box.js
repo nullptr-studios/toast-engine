@@ -1,6 +1,7 @@
 var classtoast_1_1Box =
 [
     [ "Box", "classtoast_1_1Box.html#aa3daf66223d08e0533cbb85948efcdd9", null ],
+    [ "~Box", "classtoast_1_1Box.html#a0b45e07f91ab345658f3b155bac6eb93", null ],
     [ "Box", "classtoast_1_1Box.html#aa5b6bbdca1f0c7227f4d704918039f4d", null ],
     [ "Box", "classtoast_1_1Box.html#ab05315f431c69bdca8117ab6d6369482", null ],
     [ "Box", "classtoast_1_1Box.html#a82a17f0bf0207361fd6815f7d89ab29d", null ],
@@ -9,11 +10,21 @@ var classtoast_1_1Box =
     [ "Box", "classtoast_1_1Box.html#ad3bbd3b09433ec4a81d1e78695b9aab4", null ],
     [ "Box", "classtoast_1_1Box.html#a0cdd08d1fa97b7873b07312c0d3ae012", null ],
     [ "Box", "classtoast_1_1Box.html#af86682903092da602495bc07d24f84d0", null ],
-    [ "as", "classtoast_1_1Box.html#acb675c7c0b112795258439d8ede4caa9", null ],
-    [ "exists", "classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb", null ],
-    [ "operator=", "classtoast_1_1Box.html#a99a57e938eddfb68697cf943302d1f91", null ],
-    [ "operator=", "classtoast_1_1Box.html#a227e7be62219b91e7e6a244856d7375d", null ],
     [ "operator=", "classtoast_1_1Box.html#abd18e13eeea1db4a551a8f46424d4238", null ],
+    [ "operator=", "classtoast_1_1Box.html#a99a57e938eddfb68697cf943302d1f91", null ],
     [ "operator=", "classtoast_1_1Box.html#a0c509f642cbe06ec70397e72bef81c6a", null ],
-    [ "rid", "classtoast_1_1Box.html#ad1f9244239ae1dd3665401737ac6954e", null ]
+    [ "operator=", "classtoast_1_1Box.html#a227e7be62219b91e7e6a244856d7375d", null ],
+    [ "exists", "classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb", null ],
+    [ "operator<=>", "classtoast_1_1Box.html#aaff4d69983ba12f4ce6866fe892381f9", null ],
+    [ "operator==", "classtoast_1_1Box.html#a608bf84104640edc9a05aeb7f99dea92", null ],
+    [ "operator bool", "classtoast_1_1Box.html#a0fabc252c83bf98f2949c67f993671ea", null ],
+    [ "operator T&", "classtoast_1_1Box.html#abfe8d36cd90f736ef8927915e0bbc872", null ],
+    [ "operator->", "classtoast_1_1Box.html#a9687705b678ef1f25180afcc04c3b3eb", null ],
+    [ "operator*", "classtoast_1_1Box.html#a1c961424dc38955b0555a715939b19c5", null ],
+    [ "operator const T &", "classtoast_1_1Box.html#a16e6688e92c9324e262084a6f228d94d", null ],
+    [ "operator->", "classtoast_1_1Box.html#a7e98263cecdb958f81ee78c161696fb2", null ],
+    [ "operator*", "classtoast_1_1Box.html#adfea95cad980d42d51aa3a11362dde33", null ],
+    [ "as", "classtoast_1_1Box.html#acb675c7c0b112795258439d8ede4caa9", null ],
+    [ "rid", "classtoast_1_1Box.html#a3487793d8c563021195d00ae1a13a1f1", null ],
+    [ "control", "classtoast_1_1Box.html#afac69f4f9c09437bf6b17ff1db50a289", null ]
 ];

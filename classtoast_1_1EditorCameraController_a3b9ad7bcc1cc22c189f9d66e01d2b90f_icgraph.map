@@ -1,0 +1,7 @@
+<map id="toast::EditorCameraController::setMode" name="toast::EditorCameraController::setMode">
+<area shape="rect" id="Node000001" title="Changes mode, carrying the view across so the camera doesn&#39;t jump." alt="" coords="582,5,797,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#a6ba3fd842d5144cef22f35179a827811" title="Applies the camera settings from the viewport toolbar (SetEditorCameraSettings)." alt="" coords="319,5,534,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="564,28,534,30,534,25,569,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,14,271,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,28,271,30,271,25,306,28"/>
+</map>

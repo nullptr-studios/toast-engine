@@ -1,0 +1,22 @@
+<map id="curves::Spline::Spline" name="curves::Spline::Spline">
+<area shape="rect" id="Node000001" title="Creates an empty spline, valid() is false and eval() returns 0." alt="" coords="474,183,634,210"/>
+<area shape="rect" id="Node000002" href="$namespacecurves.html#ac3f2ccb21f4c9de69c363e1a4d988e62" title="Builds a spline, evaluates it once and throws it away." alt="" coords="263,29,403,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="529,170,484,124,455,99,425,77,388,60,388,55,427,73,459,95,488,120,534,171"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Spline.html#a0262f2ffeed0e3a4dea552e88c81cd6e" title="Not copyable, build a new one from points()." alt="" coords="5,196,192,224"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="522,173,479,145,452,132,425,122,374,109,333,105,292,109,240,122,203,137,169,157,117,197,113,194,166,153,201,132,239,117,291,103,333,99,375,104,427,117,455,127,481,141,527,173"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Spline.html#af1a2a8cc169c5de26830737960059b90" title="Replaces this spline with another, which is left without data and not valid()." alt="" coords="240,131,426,158"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="475,179,395,162,395,156,480,178"/>
+<area shape="rect" id="Node000005" href="$classcurves_1_1Curve.html#aee0e98dcfa69b570c12964065bc8f603" title="Replaces the points of one channel, in memory only." alt="" coords="244,183,422,210"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="456,197,423,199,422,194,461,196"/>
+<area shape="rect" id="Node000006" href="$classcurves_1_1Spline.html#aed93c8345940c6f509b825a1493f0085" title="Not copyable, build a new one from points()." alt="" coords="253,235,413,262"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="475,215,396,237,394,231,480,214"/>
+<area shape="rect" id="Node000007" href="$classcurves_1_1Spline.html#af8eb5cdc24dfc666fd6354e785878c24" title="Takes over another spline, which is left without data and not valid()." alt="" coords="253,287,413,314"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="523,218,478,250,427,276,393,289,391,284,425,271,475,245,518,221"/>
+<area shape="rect" id="Node000008" href="$classcurves_1_1Spline.html#af663177a84a62148e437a1a006275cbf" title="Tells whether the spline was built." alt="" coords="257,363,409,390"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="534,221,487,275,428,328,366,365,364,360,424,324,484,271,529,223"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="369,15,357,10,333,8,310,10,297,15,294,20,300,29,295,29,289,20,294,11,309,5,333,3,359,5,374,13"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="286,355,238,328,167,273,114,227,116,221,170,269,241,324,292,355"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="369,347,357,344,333,341,310,343,297,348,294,353,300,363,295,361,289,354,294,344,309,338,333,336,359,339,374,348"/>
+<area shape="rect" id="Node000009" href="$classcurves_1_1Spline.html#a010df978dc469fd0f8f861c2bc126031" title="Returns the height of the curve at x." alt="" coords="24,363,173,390"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="238,377,173,379,173,374,244,376"/>
+</map>

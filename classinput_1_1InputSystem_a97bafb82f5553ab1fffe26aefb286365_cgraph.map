@@ -1,0 +1,14 @@
+<map id="input::InputSystem::noteLastInput" name="input::InputSystem::noteLastInput">
+<area shape="rect" id="Node000001" title="Remembers the last used device and sends LastInputType if it changed." alt="" coords="5,73,150,118"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="198,81,295,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,93,184,94,179,96,151,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="217,80,212,72,216,63,228,57,246,55,267,57,279,66,273,66,265,62,246,60,229,62,220,67,217,72,222,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="358,29,528,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="295,80,375,61,370,62,296,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="393,81,492,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="295,93,380,95,375,96,296,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="343,157,542,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="285,107,393,151,388,152,284,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="408,28,403,20,408,11,421,5,443,3,466,5,480,14,475,14,464,10,443,8,422,10,411,15,409,20,414,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="409,156,403,148,408,139,421,133,443,131,466,133,480,142,475,142,464,138,443,136,422,138,411,143,409,148,413,158"/>
+</map>

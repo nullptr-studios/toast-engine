@@ -1,0 +1,12 @@
+<map id="input::MouseProvider::position" name="input::MouseProvider::position">
+<area shape="rect" id="Node000001" title="Returns where the cursor is." alt="" coords="5,60,165,104"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga6c729ba158ed04605de29c2656656a32" title="Returns the value of a 2D action." alt="" coords="213,68,306,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,79,200,81,195,82,165,84"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="229,67,224,59,228,50,240,43,259,41,280,44,293,53,287,52,278,49,259,47,241,49,232,53,229,59,234,68"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="354,29,533,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="306,69,357,61,363,60,307,75"/>
+<area shape="rect" id="Node000038" href="$namespaceinput_1_1__detail.html#ae781b9b1dfcf254cd1d5dd929fe447cd" title="Reads a 2D action." alt="" coords="364,105,524,133"/>
+<area shape="poly" id="edge5_Node000002_Node000038" title=" " alt="" coords="307,89,360,102,355,102,306,94"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="411,28,406,20,411,11,423,5,444,3,466,5,479,14,473,14,464,10,444,8,425,10,414,15,412,20,416,30"/>
+<area shape="poly" id="edge6_Node000038_Node000038" title=" " alt="" coords="412,104,406,96,411,87,423,81,444,79,466,81,479,91,473,90,464,86,444,84,425,86,414,91,412,96,416,106"/>
+</map>

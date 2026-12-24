@@ -1,0 +1,7 @@
+<map id="Time::tps" name="Time::tps">
+<area shape="rect" id="Node000001" title="Returns simulation ticks per second, from the last delta." alt="" coords="386,14,468,42"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,5,338,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,28,338,30,338,25,373,28"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,5,148,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="177,28,148,30,148,25,183,27"/>
+</map>

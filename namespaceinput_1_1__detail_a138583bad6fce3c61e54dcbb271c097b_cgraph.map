@@ -1,0 +1,24 @@
+<map id="input::_detail::bindEvents" name="input::_detail::bindEvents">
+<area shape="rect" id="Node000001" title="Registers InputEvent and PlayHapticDirect, whose fields the generator can&#39;t read." alt="" coords="5,168,192,196"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="57,168,51,159,56,149,72,143,99,141,126,144,143,152,138,154,125,149,98,147,74,149,60,153,56,159,63,167"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#adb65a4550a658138d265a07d2811e970" title="Makes a LuaEventField from explicit accessors (what the generator emits)." alt="" coords="251,129,424,157"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="187,165,238,158,233,161,189,170"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="240,205,435,233"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="191,194,232,201,227,203,192,199"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="296,129,290,120,295,111,311,105,337,103,365,105,382,114,377,114,364,110,337,108,312,110,299,115,295,120,302,129"/>
+<area shape="poly" id="edge9_Node000003_Node000003" title=" " alt="" coords="296,204,290,196,295,187,311,181,337,179,365,181,382,190,377,190,364,186,337,184,312,186,299,191,295,196,301,205"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="517,5,653,33"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="380,202,408,187,433,167,444,151,450,135,455,104,460,73,468,58,481,42,505,30,500,34,485,47,472,61,465,75,460,105,455,137,449,153,437,170,411,192,382,207"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#ab7ef96f198aeb1822d1c182446be588d" title="Pushes an event as a table with one key per field, what a Lua subscriber receives." alt="" coords="520,81,650,126"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="366,202,434,166,457,150,482,135,508,127,503,129,484,140,460,155,436,171,369,207"/>
+<area shape="rect" id="Node000199" href="$classscripting_1_1LuaEventRegistry.html#a213adb6efa0509793c32aa7e58e929be" title="Adds or replaces an event binding, tagging it with the current module." alt="" coords="486,150,685,195"/>
+<area shape="poly" id="edge8_Node000003_Node000199" title=" " alt="" coords="414,202,472,193,467,195,415,207"/>
+<area shape="rect" id="Node000200" href="$namespacescripting_1_1__detail.html#a227a9b75c4b2fadeb17dfa19d8164266" title="Reads every field from a payload table and sends the event, the body of event.send." alt="" coords="520,244,650,288"/>
+<area shape="poly" id="edge10_Node000003_Node000200" title=" " alt="" coords="415,231,508,250,502,251,415,236"/>
+<area shape="rect" id="Node000214" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="491,312,679,340"/>
+<area shape="poly" id="edge12_Node000003_Node000214" title=" " alt="" coords="360,231,416,264,484,298,504,307,499,307,482,303,413,269,359,236"/>
+<area shape="rect" id="Node000222" href="$classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" title="Removes every subscription to TEvent made with this label." alt="" coords="483,364,687,392"/>
+<area shape="poly" id="edge13_Node000003_Node000222" title=" " alt="" coords="351,231,405,289,443,321,484,349,501,359,495,358,482,353,440,325,402,293,349,236"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="538,79,537,71,545,62,561,56,585,54,612,57,629,65,624,66,611,62,585,59,562,61,548,66,542,72,543,81"/>
+<area shape="poly" id="edge11_Node000200_Node000200" title=" " alt="" coords="538,242,537,233,545,224,561,219,585,217,612,219,629,228,624,228,611,225,585,222,562,224,548,229,542,235,543,244"/>
+</map>

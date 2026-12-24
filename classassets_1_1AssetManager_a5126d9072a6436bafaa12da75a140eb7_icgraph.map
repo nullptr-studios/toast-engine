@@ -1,5 +1,11 @@
 <map id="assets::AssetManager::clearUnusedAssets" name="assets::AssetManager::clearUnusedAssets">
-<area shape="rect" id="Node000001" title="Evicts all assets whose ref count is zero from the cache." alt="" coords="218,5,382,50"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Re&#45;reads the project manifest from disk." alt="" coords="5,5,170,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,28,170,30,170,25,205,27"/>
+<area shape="rect" id="Node000001" title="Frees every cached or retired asset whose reference count is zero &#160;&lt;span class=&quot;toast&#45;badge threadsaf..." alt="" coords="459,57,623,102"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="247,26,411,71"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="441,65,411,63,411,58,446,65"/>
+<area shape="rect" id="Node000029" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="20,57,184,102"/>
+<area shape="poly" id="edge5_Node000001_Node000029" title=" " alt="" coords="440,83,411,86,247,86,185,85,185,79,247,81,411,81,446,82"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="5,5,199,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,36,199,34,199,29,234,36"/>
+<area shape="poly" id="edge3_Node000002_Node000029" title=" " alt="" coords="229,71,185,79,184,74,234,70"/>
+<area shape="poly" id="edge4_Node000029_Node000002" title=" " alt="" coords="199,54,249,50,244,51,200,60"/>
 </map>

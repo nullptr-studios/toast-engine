@@ -1,0 +1,24 @@
+<map id="toast::extensions::ExtensionManager::buildOne" name="toast::extensions::ExtensionManager::buildOne">
+<area shape="rect" id="Node000001" title="Builds and installs one extension, reporting progress in the range base to base + span." alt="" coords="562,193,770,238"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a108b2c200930346b503c8ecbeefbe454" title="Builds every inactive extension that needs it, in load order." alt="" coords="303,53,502,98"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="607,186,446,101,447,96,612,185"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="295,193,510,238"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="543,216,511,218,511,213,549,215"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="292,287,514,331"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="589,243,469,289,467,284,584,244"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="444,39,430,34,403,32,378,34,363,39,356,45,358,54,353,52,351,43,360,34,377,29,403,27,431,29,450,38"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="37,29,212,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="285,67,213,62,211,57,290,64"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="168,15,153,10,124,8,98,10,82,15,75,21,77,29,72,29,70,19,79,10,97,5,125,3,154,5,173,13"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="444,178,430,174,403,172,378,174,363,179,356,185,358,194,353,192,351,183,360,174,377,169,403,167,431,169,450,178"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa84bf8afc661661f86e3ed8a11db5aa7" title="Goes back to the git checkout (cloning again if needed) and recompiles." alt="" coords="5,123,244,167"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="295,190,216,171,215,165,300,188"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a2ad166b9d2a02a439f1b34b3586d5090" title="Uses a local folder instead of the git checkout for one extension, and recompiles it." alt="" coords="11,216,238,261"/>
+<area shape="poly" id="edge9_Node000004_Node000006" title=" " alt="" coords="277,227,239,232,238,227,282,225"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abe313db0bc61d059a73c1559d5580945" title="Moves an extension to the newest commit of its requested version and recompiles it." alt="" coords="27,309,222,354"/>
+<area shape="poly" id="edge11_Node000004_Node000007" title=" " alt="" coords="312,243,293,253,173,311,171,306,291,248,307,245"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="168,108,153,104,124,101,98,103,82,108,75,114,77,122,72,122,70,112,79,103,97,98,125,96,154,98,173,106"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="168,201,153,197,124,195,98,197,82,201,75,207,77,216,72,215,70,206,79,197,97,191,125,189,154,192,173,200"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="168,294,153,290,124,288,98,290,82,295,75,301,77,310,72,308,70,299,79,290,97,285,125,283,154,285,174,294"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="444,271,430,268,403,265,378,267,363,272,356,278,358,288,353,285,351,276,360,268,377,262,403,260,431,262,450,272"/>
+</map>

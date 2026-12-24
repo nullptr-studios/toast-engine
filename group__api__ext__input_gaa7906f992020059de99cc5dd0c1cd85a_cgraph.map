@@ -1,0 +1,8 @@
+<map id="input::activeGamepad" name="input::activeGamepad">
+<area shape="rect" id="Node000001" title="Returns the gamepad behind controller/ keycodes." alt="" coords="5,29,171,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="50,29,45,20,49,11,64,5,88,3,114,5,129,14,124,14,112,10,88,8,65,10,53,15,50,20,56,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="219,29,392,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="171,41,206,43,200,43,171,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="440,21,584,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="393,41,427,43,422,43,393,46"/>
+</map>

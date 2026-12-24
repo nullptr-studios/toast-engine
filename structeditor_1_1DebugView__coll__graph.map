@@ -1,0 +1,9 @@
+<map id="editor::DebugView" name="editor::DebugView">
+<area shape="rect" id="Node000001" title="One entry of the viewport&#39;s View mode menu." alt="" coords="11,245,152,272"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,108,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,141,82,244,77,244,59,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,99,218,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,141,93,246,88,242,156,140"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="106,5,244,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="176,63,178,100,173,98,174,68"/>
+</map>

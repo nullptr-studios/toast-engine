@@ -1,8 +1,10 @@
 <map id="toast::Node::type" name="toast::Node::type">
-<area shape="rect" id="Node000001" title=" " alt="" coords="238,56,371,84"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#abbcbef4415d8020b76f761f1e1d4e4c8" title="Creates a new child node of the given type and attaches it to this node." alt="" coords="25,29,170,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,60,171,55,171,50,225,59"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Light.html#a092ae45d0bfd128b22c8067cf7098ab1" title="Tags the concrete light kind; called once from each subclass&#39;s own constructor body." alt="" coords="5,81,190,109"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="219,80,190,86,190,81,225,80"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="131,14,120,10,97,8,76,10,64,15,61,20,67,29,62,29,56,20,61,11,75,5,98,3,122,5,137,14"/>
+<area shape="rect" id="Node000001" title="Returns the node&#39;s role in its tree." alt="" coords="255,81,388,109"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a4fc915bd1e4d74dc708a6785c71ea07d" title="Returns the direct children that are, or derive from, a reflected type." alt="" coords="5,5,207,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="274,75,206,48,167,36,166,31,208,43,279,74"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#abbcbef4415d8020b76f761f1e1d4e4c8" title="Creates a new child of the given reflected type and brings it fully to life right away." alt="" coords="33,81,179,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="237,96,180,98,179,93,242,94"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a05e76f34c82bfd4b2510b4e2853270bf" title="Returns every descendant that is, or derives from, a reflected type." alt="" coords="17,133,195,161"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="248,113,167,135,166,130,243,114"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="141,66,130,62,106,60,84,62,71,67,68,72,74,81,69,81,63,72,68,63,82,57,106,55,131,57,147,66"/>
 </map>

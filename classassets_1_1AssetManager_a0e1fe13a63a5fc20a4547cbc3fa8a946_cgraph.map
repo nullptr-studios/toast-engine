@@ -1,0 +1,12 @@
+<map id="assets::AssetManager::save" name="assets::AssetManager::save">
+<area shape="rect" id="Node000001" title="Serializes a cached asset in editor format and writes it over its file." alt="" coords="5,56,170,100"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="218,21,382,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,62,205,58,200,60,171,67"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1AssetManager.html#a1fedecc402d0987e1415ee38f211e4e5" title="Writes a whole file, creating parent folders, logs failures." alt="" coords="218,90,382,135"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="170,89,205,96,200,97,170,94"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#ae82fd3b69bb2d34c9108dca210a10a5e" title="Turns a URI into a path." alt="" coords="446,29,581,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,41,432,43,427,44,383,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="476,28,471,20,475,11,490,5,513,3,538,5,553,14,548,14,537,10,513,8,491,10,479,15,476,20,481,30"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="430,90,596,135"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="383,110,417,112,412,113,383,115"/>
+</map>

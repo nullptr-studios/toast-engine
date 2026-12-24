@@ -1,5 +1,13 @@
 <map id="input::Axis1DTrigger" name="input::Axis1DTrigger">
-<area shape="rect" id="Node000001" title="Continuous 1D axis input." alt="" coords="5,81,158,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Polymorphic base for all triggers." alt="" coords="26,5,137,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,47,84,81,79,80,80,51"/>
+<area shape="rect" id="Node000001" title="axis1d: passes one number through, for triggers, single stick axes and the wheel" alt="" coords="238,173,390,201"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Decides when a keycode&#39;s reading counts and what value it gives, listed as trigger in a bind." alt="" coords="5,5,116,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,44,119,97,146,124,177,147,206,161,240,174,235,174,204,166,174,151,143,128,115,100,76,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="140,5,227,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,47,188,99,196,125,211,147,226,161,246,173,241,172,223,165,206,151,192,127,183,100,180,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="288,5,340,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="316,47,316,174,311,172,312,50"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="409,5,458,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="436,47,431,100,422,127,407,151,390,165,371,175,369,170,387,161,402,147,417,124,426,98,433,51"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="532,5,626,33"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="583,47,579,101,569,128,552,151,525,165,485,175,391,185,390,180,484,170,523,160,548,147,564,125,573,100,579,50"/>
 </map>

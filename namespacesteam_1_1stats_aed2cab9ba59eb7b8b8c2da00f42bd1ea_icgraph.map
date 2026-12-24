@@ -1,0 +1,22 @@
+<map id="steam::stats::store" name="steam::stats::store">
+<area shape="rect" id="Node000001" title="Sends changed stats to Steam now." alt="" coords="475,144,618,172"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="581,128,570,125,547,123,525,125,513,129,510,135,515,144,510,143,505,135,509,125,524,119,547,117,571,120,586,129"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1achievements.html#ab343a291467e4251f42a2480240829e2" title="Locks an achievement again, for testing." alt="" coords="256,105,418,150"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="457,145,419,142,419,136,462,145"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1stats.html#a95bb35ca789a64aa463698e3a4203c77" title="Sets every stat of the user back to its default, for testing." alt="" coords="257,29,418,57"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="516,133,476,102,426,71,400,60,400,55,428,66,479,98,521,133"/>
+<area shape="rect" id="Node000006" href="$toast-steamworks_2src_2steam_2sdk_2internal_8hpp.html#a6a2196a5ede4c430f365c3470d46bc83" title="Stores changed stats once a minute." alt="" coords="248,173,427,201"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="457,171,428,177,427,172,463,169"/>
+<area shape="rect" id="Node000007" href="$namespacesteam_1_1achievements.html#a40375569c29740ceb6568acd28906bbd" title="Gives the user an achievement and stores it right away." alt="" coords="256,249,418,294"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="508,179,381,251,379,246,503,180"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="370,90,359,86,337,83,318,85,306,90,301,96,302,105,297,103,296,95,303,86,317,80,337,78,360,81,375,89"/>
+<area shape="rect" id="Node000003" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a108294cccf1be8f29884fa59f87c0d04" title="Gives or takes away an achievement." alt="" coords="5,185,200,213"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="245,156,151,187,149,182,250,153"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="141,171,129,166,102,164,78,166,64,171,61,176,67,184,62,185,56,176,61,167,77,161,103,159,130,161,146,169"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="372,14,361,10,337,8,316,10,304,15,301,20,306,29,301,29,295,20,300,11,314,5,337,3,362,5,377,14"/>
+<area shape="rect" id="Node000005" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a344bd27c0ed0c0a5b9d3356c478d19fe" title="Resets the stats and locks the achievements of the signed&#45;in user." alt="" coords="31,29,174,57"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="239,45,175,46,173,41,244,42"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="141,15,129,10,102,8,78,10,64,15,61,20,67,28,62,29,56,20,61,11,77,5,103,3,130,5,146,13"/>
+<area shape="poly" id="edge12_Node000007_Node000003" title=" " alt="" coords="245,245,150,216,151,211,250,243"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="370,233,359,230,337,227,318,229,306,234,301,240,302,250,298,247,296,239,303,230,317,224,337,222,360,225,375,234"/>
+</map>

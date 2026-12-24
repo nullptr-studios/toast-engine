@@ -1,0 +1,5 @@
+<map id="editor::EditorExtension::add" name="editor::EditorExtension::add">
+<area shape="rect" id="Node000001" title="Registers a workspace as a node owner under the editor module and remembers its handle." alt="" coords="223,14,424,42"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a56e85d3ba1a58e901d97f5378c9c49ad" title="Rebuilds the workspaces saved by beforeReload() and restores the active one." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,28,175,30,175,25,210,27"/>
+</map>

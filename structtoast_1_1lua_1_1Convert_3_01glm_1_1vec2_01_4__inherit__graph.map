@@ -1,0 +1,5 @@
+<map id="toast::lua::Convert&lt; glm::vec2 &gt;" name="toast::lua::Convert&lt; glm::vec2 &gt;">
+<area shape="rect" id="Node000001" title="glm::vec2 &lt;&#45;&gt; Lua vec2" alt="" coords="5,123,147,168"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1lua_1_1Convert.html" title="How a C++ type crosses into and out of Lua, specialize it to teach the API a new type." alt="" coords="5,5,147,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,64,79,123,73,122,74,68"/>
+</map>

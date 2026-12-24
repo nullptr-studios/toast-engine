@@ -1,0 +1,9 @@
+<map id="assets::Prefab::stringifyValue" name="assets::Prefab::stringifyValue">
+<area shape="rect" id="Node000001" title="Formats a field value the way the text format writes it." alt="" coords="5,49,180,94"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="249,5,356,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,47,237,35,232,37,181,52"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="256,57,350,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,69,243,70,238,72,180,74"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="228,109,378,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="180,90,232,105,227,105,180,95"/>
+</map>

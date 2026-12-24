@@ -1,0 +1,14 @@
+<map id="toast::extensions::git::head" name="toast::extensions::git::head">
+<area shape="rect" id="Node000001" title="Returns the checked&#45;out commit." alt="" coords="548,99,689,143"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="653,83,641,80,619,77,598,79,585,84,580,90,581,100,576,97,575,89,582,80,597,74,619,72,643,75,659,84"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a95adac3a132af6341645b2291f58bf0f" title="Checks out the commit an entry should be at." alt="" coords="292,90,500,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="530,121,501,124,500,118,535,121"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa84bf8afc661661f86e3ed8a11db5aa7" title="Goes back to the git checkout (cloning again if needed) and recompiles." alt="" coords="5,29,244,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,91,215,77,215,72,279,90"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="25,99,224,143"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="273,122,224,124,224,118,278,120"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abe313db0bc61d059a73c1559d5580945" title="Moves an extension to the newest commit of its requested version and recompiles it." alt="" coords="27,192,222,237"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="292,157,193,194,191,189,287,158"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="167,15,152,10,124,8,99,10,83,15,77,21,78,29,73,29,72,19,80,10,98,5,125,3,153,5,172,13"/>
+<area shape="poly" id="edge6_Node000007_Node000007" title=" " alt="" coords="167,177,152,173,124,171,99,173,83,177,77,183,78,192,73,191,72,182,80,173,98,167,125,165,153,168,172,176"/>
+</map>

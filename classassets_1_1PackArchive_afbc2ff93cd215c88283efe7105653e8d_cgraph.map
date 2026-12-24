@@ -1,0 +1,5 @@
+<map id="assets::PackArchive::entryCount" name="assets::PackArchive::entryCount">
+<area shape="rect" id="Node000001" title="Returns how many files the archive holds." alt="" coords="5,5,156,50"/>
+<area shape="rect" id="Node000002" href="$classpack_1_1PackReader.html#a58d3da725dd9d652ef06c8f1edf3c255" title="Number of files in the pack." alt="" coords="204,14,420,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,25,191,27,186,28,156,30"/>
+</map>

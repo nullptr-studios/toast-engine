@@ -1,0 +1,29 @@
+<map id="input::_detail::vec2Of" name="input::_detail::vec2Of">
+<area shape="rect" id="Node000001" title="Reads a 2D action." alt="" coords="546,395,707,422"/>
+<area shape="poly" id="edge16_Node000001_Node000001" title=" " alt="" coords="655,379,646,376,626,373,609,375,599,380,596,385,601,395,596,393,591,386,595,376,607,370,627,368,647,371,660,380"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga6c729ba158ed04605de29c2656656a32" title="Returns the value of a 2D action." alt="" coords="405,309,498,337"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="580,387,481,340,482,335,585,387"/>
+<area shape="rect" id="Node000012" href="$group__api__ext__input.html#ga7535c5cadb6b46070c3ef88ab223cdf4" title="Returns the value of a 2D action." alt="" coords="231,509,324,537"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="571,428,358,500,324,511,323,506,356,495,565,428"/>
+<area shape="poly" id="edge13_Node000002_Node000002" title=" " alt="" coords="480,294,471,290,452,288,434,290,424,295,422,300,426,310,421,308,416,300,420,291,432,285,452,283,472,285,485,294"/>
+<area shape="rect" id="Node000003" href="$structinput_1_1Value.html#a9ce16e41d1bd853dc6810a62508433ab" title="Reads the value as a vector." alt="" coords="217,5,338,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="446,292,440,241,425,175,398,106,379,74,355,46,339,34,338,29,359,43,383,71,403,104,430,173,445,240,451,294"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Axis1DTrigger.html#a88c63eba3fef13b3040e7d2a8b9ff876" title="Reads threshold ([0.2, 1.0]), normalize, axis (0), send_start and send_release (false)." alt="" coords="201,57,354,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="442,293,431,255,414,208,389,159,355,116,342,105,342,99,359,112,393,156,419,206,436,254,447,295"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1Axis2DTrigger.html#a3e0838b39fb6a09ac8e84f231fe2e57d" title="Reads threshold_x and threshold_y ([0.2, 1.0]), normalize, send_start and send_release (false)." alt="" coords="201,126,354,171"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="435,295,403,241,381,211,355,185,340,174,340,169,359,181,385,208,408,238,440,296"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="221,219,334,246"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="419,300,390,280,356,260,331,250,331,244,358,255,393,276,424,300"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1MouseProvider.html#ac21f716127ed34550d4e30898fa6d9ec" title="Returns how far the mouse moved between the last two polls." alt="" coords="198,270,357,315"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="387,313,358,309,357,304,393,312"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1InputSystem.html#abf56e1a01b15764477bd9f953d2a155b" title="Returns how far the mouse moved in the last frame." alt="" coords="5,312,150,356"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="387,327,357,330,151,335,150,330,357,325,392,325"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1InputSystem.html#a77f0dfc6749a674092fc05e1020d16cf" title="Returns where the cursor is." alt="" coords="5,401,150,446"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="389,342,151,407,149,401,390,337"/>
+<area shape="rect" id="Node000011" href="$classinput_1_1MouseProvider.html#ab6a37416e215cc261ffe0b46dee0c134" title="Returns where the cursor is." alt="" coords="198,441,357,486"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="432,348,399,387,359,424,329,443,327,438,355,420,395,384,428,351"/>
+<area shape="poly" id="edge14_Node000002_Node000012" title=" " alt="" coords="439,350,395,439,359,500,325,517,324,512,355,496,391,437,435,352"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="305,204,296,200,277,197,259,199,250,204,247,209,252,218,247,218,242,210,246,200,258,194,277,192,298,195,311,203"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="181,314,151,321,149,317,185,310"/>
+<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="180,445,150,440,150,435,185,443"/>
+</map>

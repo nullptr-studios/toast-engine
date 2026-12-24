@@ -1,0 +1,7 @@
+<map id="steam::achievements::clear" name="steam::achievements::clear">
+<area shape="rect" id="Node000001" title="Locks an achievement again, for testing." alt="" coords="248,29,410,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="364,14,352,10,329,8,308,10,295,15,289,21,290,30,286,27,284,19,292,10,307,5,329,3,353,5,369,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a108294cccf1be8f29884fa59f87c0d04" title="Gives or takes away an achievement." alt="" coords="5,38,200,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="229,52,200,54,200,49,235,51"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="140,23,128,19,102,16,79,18,66,23,63,29,69,37,63,37,57,29,62,19,78,13,103,11,129,14,145,22"/>
+</map>

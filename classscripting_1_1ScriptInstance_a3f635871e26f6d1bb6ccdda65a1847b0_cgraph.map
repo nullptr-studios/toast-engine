@@ -1,0 +1,10 @@
+<map id="scripting::ScriptInstance::snapshotTickMask" name="scripting::ScriptInstance::snapshotTickMask">
+<area shape="rect" id="Node000001" title="Sets m_tick_mask from the lifecycle function names present at load." alt="" coords="5,75,183,119"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#ac9fe8609020cd7e58f4a857b2dd1459e" title="Lock&#45;free check against the functions seen at load time (functions added later aren&#39;t known)." alt="" coords="231,5,408,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,72,232,54,227,57,170,77"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="231,75,408,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,94,218,96,212,98,183,100"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#aeaf30b259bd97f6345497b32e4661362" title="Lua function name for a lifecycle phase." alt="" coords="247,168,392,213"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,117,252,161,247,163,149,122"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="277,166,275,158,282,149,297,143,319,141,344,144,360,153,355,153,342,149,319,147,298,149,285,153,280,159,281,169"/>
+</map>

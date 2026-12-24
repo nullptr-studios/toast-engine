@@ -1,0 +1,4 @@
+<map id="toast::extensions::ExtensionManager::skipUpdate" name="toast::extensions::ExtensionManager::skipUpdate">
+<area shape="rect" id="Node000001" title="Remembers the newest commit as skipped so checkUpdates() stops offering it." alt="" coords="5,29,230,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="153,14,140,10,117,8,97,10,84,15,78,21,80,30,75,28,73,19,81,10,95,5,118,3,142,5,158,14"/>
+</map>

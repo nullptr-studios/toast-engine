@@ -1,0 +1,7 @@
+<map id="assets::Asset::release" name="assets::Asset::release">
+<area shape="rect" id="Node000001" title="Drops the reference count, doesn&#39;t free." alt="" coords="203,36,366,64"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html#a86a5fe29c642374c0834156d62bc54b7" title="Returns the type id, which must match AssetTypeInfo::type for your class." alt="" coords="8,5,152,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,36,153,33,152,27,190,35"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html#a94e3a0359683b0bc610c34be0b3f77d0" title="Releases the reference unless the manager is in its final teardown." alt="" coords="5,57,155,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,64,155,71,155,66,190,63"/>
+</map>

@@ -1,0 +1,29 @@
+<map id="toast::extensions::libraryFileName" name="toast::extensions::libraryFileName">
+<area shape="rect" id="Node000001" title="Adds the platform&#39;s prefix and extension to a library name." alt="" coords="606,211,747,255"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="718,195,703,192,677,189,652,191,637,196,631,202,632,211,628,209,626,200,634,192,651,186,677,184,705,186,723,195"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab1d7dfeb206291118109194c894022e4" title="Loads an entry&#39;s library, checks its ABI, registers its types, mounts its assets and calls init()." alt="" coords="315,129,518,174"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="588,207,491,177,491,172,593,206"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ae974eff044269cef086e7dfd6743e139" title="Finds an inactive dependency that the entry&#39;s library actually imports." alt="" coords="276,211,558,255"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="588,234,559,236,558,230,593,232"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a06cfdf4baa2b96ccc07a376c3c54d681" title="Decides whether an entry has to be built before it can load." alt="" coords="306,292,528,337"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="588,261,492,294,490,289,593,259"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="458,115,444,110,417,108,392,110,377,115,371,121,373,130,368,128,366,119,374,110,391,105,417,103,445,105,463,114"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6cc98f784bc24adbf8dae285d9393465" title="Loads and initializes every inactive, enabled extension, in order, then sends ExtensionsChanged." alt="" coords="6,123,227,167"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="297,150,228,150,226,145,302,148"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="9,29,224,74"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="334,125,227,89,192,77,190,72,229,84,339,122"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="5,216,228,261"/>
+<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="320,181,198,218,196,213,324,177"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="165,109,148,104,116,101,88,103,70,108,63,114,65,122,60,122,58,112,68,103,87,98,117,96,149,98,169,106"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="165,15,148,10,116,8,88,10,70,15,63,21,65,29,60,29,58,19,68,10,87,5,117,3,149,5,169,13"/>
+<area shape="poly" id="edge8_Node000010_Node000010" title=" " alt="" coords="164,202,148,197,116,195,88,197,70,201,63,207,65,215,60,215,58,206,68,197,87,191,117,189,149,192,169,200"/>
+<area shape="poly" id="edge11_Node000011_Node000003" title=" " alt="" coords="322,207,196,171,195,165,326,205"/>
+<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="258,237,229,239,227,234,263,235"/>
+<area shape="poly" id="edge18_Node000012_Node000010" title=" " alt="" coords="309,289,208,264,208,259,313,287"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a108b2c200930346b503c8ecbeefbe454" title="Builds every inactive extension that needs it, in load order." alt="" coords="17,403,216,447"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="342,343,180,405,179,400,337,342"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa57c3d573c30d12e2e6ee01c0a871637" title="Predicts which extensions the next startup will build, without cloning, building or loading." alt="" coords="27,309,206,354"/>
+<area shape="poly" id="edge16_Node000012_Node000014" title=" " alt="" coords="288,323,207,329,206,324,292,321"/>
+<area shape="poly" id="edge15_Node000013_Node000013" title=" " alt="" coords="164,388,148,384,116,381,88,383,70,388,63,394,65,403,60,401,58,392,68,383,87,378,117,376,149,378,170,387"/>
+<area shape="poly" id="edge17_Node000014_Node000014" title=" " alt="" coords="164,295,148,290,116,288,88,290,70,295,63,301,65,309,60,309,58,299,68,290,87,285,117,283,149,285,169,293"/>
+</map>

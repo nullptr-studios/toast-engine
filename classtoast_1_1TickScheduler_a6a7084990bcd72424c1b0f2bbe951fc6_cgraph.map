@@ -1,0 +1,5 @@
+<map id="toast::TickScheduler::subgraphSeparation" name="toast::TickScheduler::subgraphSeparation">
+<area shape="rect" id="Node000001" title="Splits the nodes into weakly connected components with a BFS over both edge directions." alt="" coords="5,5,165,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/make_move_iterator.html#" title=" " alt="" coords="213,14,397,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,25,200,27,194,28,165,30"/>
+</map>

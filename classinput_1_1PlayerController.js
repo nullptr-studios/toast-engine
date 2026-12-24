@@ -1,8 +1,26 @@
 var classinput_1_1PlayerController =
 [
-    [ "playHaptic", "classinput_1_1PlayerController.html#ad81b253647e587f6dacca374971e1fee", null ],
-    [ "setLayer", "classinput_1_1PlayerController.html#ad7ceb03e46aff032ec4a78e87a8ceed6", null ],
     [ "setLayout", "classinput_1_1PlayerController.html#aeca34c716ba4147bcd9980882dbe0c9e", null ],
+    [ "setLayer", "classinput_1_1PlayerController.html#ad7ceb03e46aff032ec4a78e87a8ceed6", null ],
+    [ "playHaptic", "classinput_1_1PlayerController.html#ae4f08a946860210bd35ff0da9b2b22d6", null ],
     [ "setMouseLocked", "classinput_1_1PlayerController.html#a3a7fbd5d84af724abf5f8d701fad1479", null ],
-    [ "controller_id", "classinput_1_1PlayerController.html#a619d368318621d06e8e921c783313c85", null ]
+    [ "isMouseLocked", "classinput_1_1PlayerController.html#a3772cb0ba87a768eb5831487d66d7438", null ],
+    [ "updateInspectorMessages", "classinput_1_1PlayerController.html#a589027a5fed8023f927f5d4173d894d4", null ],
+    [ "init", "classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc", null ],
+    [ "end", "classinput_1_1PlayerController.html#a244b8f38413086358afb54bb1ff06138", null ],
+    [ "rebuildEnabledActions", "classinput_1_1PlayerController.html#a15d9596c691efc7fca6f665c95be067e", null ],
+    [ "dispatchToParent", "classinput_1_1PlayerController.html#acb2058e6e314bcac1ad55e39ec411341", null ],
+    [ "matchesTarget", "classinput_1_1PlayerController.html#a73bcc1a447688213c7df2234769151e6", null ],
+    [ "active_layout", "classinput_1_1PlayerController.html#add9581f380826e2ae4e97bbbb7bfcd48", null ],
+    [ "active_layer", "classinput_1_1PlayerController.html#a07385682e13e7a49ec6055ce1911088a", null ],
+    [ "default_layout", "classinput_1_1PlayerController.html#a4cf9b26db31008780f9f840a9eb57b4d", null ],
+    [ "default_layer", "classinput_1_1PlayerController.html#a46335f90591270543d4c18359cb6662b", null ],
+    [ "layouts", "classinput_1_1PlayerController.html#afe032b15a26f5323e419af7d052ca077", null ],
+    [ "use_settings", "classinput_1_1PlayerController.html#ac3a5fde62032babdd97d8a2b8393d5d8", null ],
+    [ "settings_name", "classinput_1_1PlayerController.html#ae04caf3b07f0ef10e3325eb640abf49c", null ],
+    [ "controller_backend", "classinput_1_1PlayerController.html#aa9fe8eadba39207223194b6f157c0575", null ],
+    [ "controller_id", "classinput_1_1PlayerController.html#a93eb196aacd1859bf55d63c5654826fe", null ],
+    [ "m_enabled_actions", "classinput_1_1PlayerController.html#acbf58b1ff2daea87aa66424626ec4bdd", null ],
+    [ "m_parent", "classinput_1_1PlayerController.html#a06e842e4cd6f3779c6e7d695e43b259a", null ],
+    [ "m_holds_mouse_lock", "classinput_1_1PlayerController.html#a9a570b0a5ae5709f1e6c7f4cdab64c77", null ]
 ];

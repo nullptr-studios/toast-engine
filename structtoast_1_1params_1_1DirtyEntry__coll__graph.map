@@ -1,5 +1,19 @@
 <map id="toast::params::DirtyEntry" name="toast::params::DirtyEntry">
-<area shape="rect" id="Node000001" title=" " alt="" coords="8,106,193,134"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1GroupBase.html" title=" " alt="" coords="5,5,196,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,47,103,106,98,105,98,50"/>
+<area shape="rect" id="Node000001" title="A group with unsaved changes in one layer, as returned by Registry::dirtyGroups()." alt="" coords="694,185,879,213"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="411,157,601,185"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="616,180,696,190,691,190,617,185"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="74,5,199,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,20,300,34,345,46,388,63,421,84,452,109,496,157,490,157,448,113,418,88,385,68,343,51,299,39,215,25"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="89,59,184,86"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="198,77,289,92,387,117,436,135,479,156,474,157,434,140,386,122,288,98,200,83"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="44,110,229,155"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="244,141,412,160,408,163,245,146"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="44,179,229,241"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="244,200,386,187,419,185,414,186,387,192,245,205"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="44,264,229,326"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="244,278,316,258,352,244,385,226,397,213,409,200,442,187,447,184,412,204,401,217,388,230,354,248,318,263,245,283"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="5,350,268,395"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="282,354,338,331,363,315,385,296,393,284,396,273,396,250,396,225,400,213,409,200,431,187,436,184,413,204,405,215,401,226,401,250,401,274,397,287,389,299,366,320,340,336,283,359"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="477,213,534,241"/>
+<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="549,223,670,215,703,213,698,214,670,220,550,228"/>
 </map>

@@ -1,0 +1,11 @@
+<map id="scripting::LuaCallback::execute" name="scripting::LuaCallback::execute">
+<area shape="rect" id="Node000001" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="410,75,574,119"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaCallback.html#a82ce12945d3382b63615de5d45000ae6" title="Calls the function with no arguments, ignoring its result." alt="" coords="197,5,361,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="404,70,350,53,350,48,410,69"/>
+<area shape="rect" id="Node000156" href="$classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" title="Calls the function and reads a boolean result, never queues." alt="" coords="197,75,361,119"/>
+<area shape="poly" id="edge3_Node000001_Node000156" title=" " alt="" coords="391,97,362,100,361,94,397,97"/>
+<area shape="rect" id="Node000157" href="$classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="196,144,362,189"/>
+<area shape="poly" id="edge4_Node000001_Node000157" title=" " alt="" coords="410,124,351,146,349,141,404,125"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,5,148,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,29,149,30,147,25,184,26"/>
+</map>

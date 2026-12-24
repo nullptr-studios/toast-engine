@@ -1,0 +1,16 @@
+<map id="input::releaseSdl" name="input::releaseSdl">
+<area shape="rect" id="Node000001" title="Quits SDL and removes the windows and window classes it leaves behind on Windows." alt="" coords="5,105,136,133"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="35,105,30,96,34,87,48,81,71,79,95,81,109,89,104,91,93,86,70,84,49,86,38,91,35,96,40,104"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#ab6fe7181d5654257574c0af60039e169" title="Removes SDL&#39;s window classes that point into this library." alt="" coords="184,97,364,142"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="135,117,170,118,165,120,136,122"/>
+<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="235,95,233,87,240,78,254,72,274,70,296,73,310,81,305,81,294,78,274,75,255,77,243,82,239,88,240,97"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#a72be464cfa637b7f6d1864b53944dde9" title="Closes a window, from its own thread or by asking it to." alt="" coords="424,29,587,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="335,94,411,67,440,61,435,63,413,72,337,99"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#a0384325a990488f22ff9c13f70c2720a" title="Tells whether an address belongs to a library." alt="" coords="418,105,592,133"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="364,117,405,119,400,120,365,122"/>
+<area shape="rect" id="Node000005" href="$namespaceinput_1_1__detail.html#ac258c47582f0dfa6ca0b9bab6c939583" title="Returns the library this code is in." alt="" coords="412,181,598,209"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="344,139,449,176,444,176,343,145"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="465,28,459,20,464,11,480,5,505,3,532,5,549,14,543,14,531,10,505,8,481,10,468,15,464,20,470,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="465,104,459,96,464,87,480,81,505,79,532,81,549,90,543,90,531,86,505,84,481,86,468,91,464,96,470,106"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="465,180,459,172,464,163,480,157,505,155,532,157,549,166,543,166,531,162,505,160,481,162,468,167,464,172,470,182"/>
+</map>

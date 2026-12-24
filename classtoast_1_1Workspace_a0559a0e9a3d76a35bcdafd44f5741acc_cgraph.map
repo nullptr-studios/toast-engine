@@ -1,0 +1,9 @@
+<map id="toast::Workspace::toolBusy" name="toast::Workspace::toolBusy">
+<area shape="rect" id="Node000001" title="Returns whether any extension tool is mid&#45;gesture." alt="" coords="5,36,204,64"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="263,5,408,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,34,250,30,245,31,205,39"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1WorkspaceHost.html#a1c499f85e2a65277c086c1919eb5d976" title="Returns the host installed by the editor extension." alt="" coords="252,57,420,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,60,238,66,233,67,204,65"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1WorkspaceHost.html#a88f069bb348f185d8cbf8e4b098463b6" title="Creates the host with a fresh instance() id (steady clock ticks XOR the object&#39;s address)." alt="" coords="468,57,636,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="420,77,455,79,450,79,420,82"/>
+</map>

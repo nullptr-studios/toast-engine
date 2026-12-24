@@ -1,0 +1,22 @@
+<map id="toast::lua::Namespace::addFunction" name="toast::lua::Namespace::addFunction">
+<area shape="rect" id="Node000001" title="Records a function entry." alt="" coords="5,91,173,135"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="221,56,357,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,93,208,87,204,89,174,98"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="222,132,356,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,128,209,137,204,138,173,133"/>
+<area shape="poly" id="edge12_Node000003_Node000003" title=" " alt="" coords="253,130,252,122,258,113,271,107,289,105,309,108,322,116,317,116,307,113,289,111,272,113,262,117,257,123,258,133"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#a610d602194e3d2468d1b77ec2afe7727" title="Sets one entry in one interpreter." alt="" coords="405,29,539,74"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="329,129,415,83,420,81,331,134"/>
+<area shape="rect" id="Node000009" href="$namespacetoast_1_1lua_1_1__detail.html#a6c44b9d029428a697df192696a6cd6f1" title="Runs fn on every interpreter this thread can lock right now." alt="" coords="587,103,735,147"/>
+<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="356,141,405,134,575,126,570,128,405,140,357,146"/>
+<area shape="rect" id="Node000185" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="405,173,539,218"/>
+<area shape="poly" id="edge7_Node000003_Node000185" title=" " alt="" coords="356,167,393,177,387,177,356,172"/>
+<area shape="rect" id="Node000022" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="594,208,728,253"/>
+<area shape="poly" id="edge13_Node000003_Node000022" title=" " alt="" coords="316,175,357,205,381,218,406,228,449,237,494,242,575,242,581,242,493,247,448,243,404,233,378,223,354,209,314,180"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="437,28,436,19,442,10,454,5,472,3,492,5,505,14,500,14,490,10,472,8,455,10,445,14,441,21,442,30"/>
+<area shape="poly" id="edge6_Node000009_Node000009" title=" " alt="" coords="625,101,623,93,630,84,642,78,661,76,681,78,695,87,690,87,680,84,661,81,644,83,633,88,629,94,629,104"/>
+<area shape="poly" id="edge8_Node000185_Node000009" title=" " alt="" coords="533,170,583,154,588,153,535,175"/>
+<area shape="poly" id="edge9_Node000185_Node000185" title=" " alt="" coords="437,171,436,163,442,154,454,149,472,147,492,149,505,158,500,157,490,154,472,152,455,154,445,158,441,165,441,174"/>
+<area shape="poly" id="edge10_Node000185_Node000022" title=" " alt="" coords="540,205,581,215,576,215,539,211"/>
+<area shape="poly" id="edge11_Node000022_Node000022" title=" " alt="" coords="625,206,623,198,630,189,642,183,661,181,681,184,695,193,690,192,680,189,661,187,644,189,633,193,629,199,629,209"/>
+</map>

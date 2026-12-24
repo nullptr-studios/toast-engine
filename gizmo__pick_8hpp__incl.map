@@ -1,0 +1,25 @@
+<map id="src/editor/gizmo_pick.hpp" name="src/editor/gizmo_pick.hpp">
+<area shape="rect" id="Node000001" title="Projects the gizmo to the screen and finds the handle under a pixel." alt="" coords="328,5,516,33"/>
+<area shape="rect" id="Node000002" href="$camera__view_8hpp.html" title="The camera the editor works with: a plain view struct plus the matrix and ray helpers." alt="" coords="354,81,490,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="424,31,424,67,420,64,420,36"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="265,157,368,184"/>
+<area shape="poly" id="edge11_Node000001_Node000004" title=" " alt="" coords="399,32,370,56,344,83,330,112,322,143,318,139,325,110,340,79,366,51,395,35"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="633,157,805,184"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="439,31,490,68,554,106,608,130,662,152,657,151,606,135,551,111,487,72,438,36"/>
+<area shape="rect" id="Node000007" href="$gizmo__layout_8hpp.html" title="Gizmo tool and handle ids plus the shared geometry the gizmo is drawn and picked with." alt="" coords="140,81,277,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="381,35,262,78,260,73,386,33"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="565,81,639,109"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="454,31,559,75,553,75,454,36"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="176,157,241,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,109,257,155,255,150,381,110"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="406,108,349,150,346,145,400,110"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="392,157,609,184"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="437,107,478,147,473,145,435,112"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="476,107,653,152,648,153,475,112"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="210,107,211,142,206,140,207,111"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="229,107,287,148,282,148,227,112"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cmath.html" title=" " alt="" coords="5,157,68,184"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="179,112,82,153,80,148,177,107"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/utility.html" title=" " alt="" coords="92,157,152,184"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="196,108,150,149,147,144,191,110"/>
+</map>

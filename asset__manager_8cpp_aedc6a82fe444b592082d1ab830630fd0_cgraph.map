@@ -1,0 +1,9 @@
+<map id="assets::saveBytes" name="assets::saveBytes">
+<area shape="rect" id="Node000001" title="Writes raw bytes to a virtual path, creating folders as needed." alt="" coords="5,44,145,72"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="193,14,386,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,46,180,43,175,45,146,51"/>
+<area shape="rect" id="Node000035" href="$classassets_1_1AssetManager.html#a8764ea4e9d7d1350b24d2301d959aa87" title="Tells you whether get() is safe to call." alt="" coords="207,65,372,110"/>
+<area shape="poly" id="edge3_Node000001_Node000035" title=" " alt="" coords="145,65,194,74,189,75,145,71"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="434,5,598,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,25,421,27,416,28,387,30"/>
+</map>

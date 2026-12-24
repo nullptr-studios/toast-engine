@@ -1,0 +1,5 @@
+<map id="scripting::LuaSignal::connect" name="scripting::LuaSignal::connect">
+<area shape="rect" id="Node000001" title="Connects the signal to a function on a node." alt="" coords="202,5,350,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaSignal.html#a9b6550ee7b7847f3fecca5f60bc97f3a" title="Connects to a function on the owner node itself (self.sig:connect(self, &quot;fn&quot;))." alt="" coords="5,5,154,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,28,154,30,154,25,189,27"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="scripting::_detail::annotationString" name="scripting::_detail::annotationString">
+<area shape="rect" id="Node000001" title="Annotation argument with one pair of surrounding quotes removed." alt="" coords="453,29,590,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="553,13,542,10,522,8,503,10,491,15,486,21,487,30,483,27,481,19,488,10,501,5,522,3,543,5,558,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a88561fe8d4a31b2905943aba903a1eb4" title="Applies @name, @readonly, @hidden, @unit, @range and @enum to a var; bad ones warn and are skipped." alt="" coords="231,29,405,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="435,52,406,54,405,49,440,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="349,13,338,10,318,8,299,10,287,15,283,21,283,30,279,27,277,19,284,10,298,5,318,3,340,5,354,14"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="213,52,183,54,183,49,218,51"/>
+</map>

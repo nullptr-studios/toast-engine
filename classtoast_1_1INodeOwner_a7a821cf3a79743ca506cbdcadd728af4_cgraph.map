@@ -1,0 +1,8 @@
+<map id="toast::INodeOwner::syncListenerState" name="toast::INodeOwner::syncListenerState">
+<area shape="rect" id="Node000001" title="Re&#45;applies receivesEvents() to every node listener, call it when that answer changes." alt="" coords="5,64,156,109"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="204,29,354,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,71,191,67,186,68,157,76"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a3a4daa20a490917a424910e3b9d1b297" title="Returns whether node listeners under this owner should receive events." alt="" coords="204,99,354,143"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="156,97,191,105,186,106,156,102"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="241,28,239,19,246,10,259,5,279,3,300,5,314,14,309,14,299,10,279,8,260,10,249,15,245,21,246,30"/>
+</map>

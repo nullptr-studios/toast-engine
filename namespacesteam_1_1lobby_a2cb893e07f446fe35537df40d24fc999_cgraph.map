@@ -1,0 +1,17 @@
+<map id="steam::lobby::search" name="steam::lobby::search">
+<area shape="rect" id="Node000001" title="Looks for lobbies, SteamLobbiesFound follows." alt="" coords="5,44,162,72"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="53,44,48,35,52,26,64,19,84,17,104,20,117,28,112,29,103,25,83,23,66,25,56,29,53,35,58,43"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="214,5,303,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,41,201,31,196,34,150,46"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="210,81,307,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="151,70,197,81,192,82,152,75"/>
+<area shape="poly" id="edge9_Node000003_Node000003" title=" " alt="" coords="228,80,223,72,227,63,239,57,258,55,279,57,292,66,286,66,278,62,258,60,240,62,231,67,228,72,233,82"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="370,29,540,57"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="307,80,387,61,382,62,308,85"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="405,81,504,109"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="307,93,392,95,387,96,308,98"/>
+<area shape="rect" id="Node000006" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="355,157,554,185"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="297,107,405,151,400,151,296,112"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="420,28,415,20,420,11,433,5,455,3,478,5,492,14,487,14,476,10,455,8,434,10,423,15,421,20,426,30"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="421,156,415,148,420,139,433,133,455,131,478,133,492,142,487,142,476,138,455,136,434,138,423,143,421,148,425,158"/>
+</map>

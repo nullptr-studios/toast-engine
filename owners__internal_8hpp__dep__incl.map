@@ -1,0 +1,7 @@
+<map id="engine/src/toast/world/owners_internal.hpp" name="engine/src/toast/world/owners_internal.hpp">
+<area shape="rect" id="Node000001" title="Engine&#45;only owner registry calls: the per&#45;frame reap and the shutdown clear." alt="" coords="126,5,291,50"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html" title=" " alt="" coords="5,106,206,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,59,122,108,119,104,170,61"/>
+<area shape="rect" id="Node000003" href="$owners_8cpp.html" title=" " alt="" coords="230,98,395,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="245,58,290,98,285,97,243,63"/>
+</map>

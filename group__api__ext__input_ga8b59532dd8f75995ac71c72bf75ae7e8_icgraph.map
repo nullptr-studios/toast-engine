@@ -1,0 +1,6 @@
+<map id="input::trackpad::shutdown" name="input::trackpad::shutdown">
+<area shape="rect" id="Node000001" title="Destroys every tracker, before the library unloads." alt="" coords="213,29,403,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="344,14,333,10,308,8,285,10,272,15,269,20,274,30,269,28,263,20,268,11,283,5,308,3,334,5,350,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputExtension.html#aa29be53ff33c5692655b56924c4ecde0" title="Called last, just before the instance is deleted and the library freed." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,43,165,46,165,41,200,43"/>
+</map>

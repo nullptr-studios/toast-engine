@@ -1,0 +1,5 @@
+<map id="toast::params::ParamBase::publish" name="toast::params::ParamBase::publish">
+<area shape="rect" id="Node000001" title="Stores the value snapshot() returns." alt="" coords="214,5,406,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Param.html#a48eed573b96e267f7bbc6db25d9da7a3" title="Clamps a value, writes it into the field and runs the callbacks if it changed." alt="" coords="5,5,166,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,28,166,30,166,25,201,27"/>
+</map>

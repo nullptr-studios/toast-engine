@@ -1,0 +1,7 @@
+<map id="input::InputFrame::isConnected" name="input::InputFrame::isConnected">
+<area shape="rect" id="Node000001" title="Tells whether there was a device to read." alt="" coords="407,5,551,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#aced37e6dce4e100bcf39c75dbca58119" title="Reads a keycode from this frame." alt="" coords="198,5,359,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="389,28,360,30,360,25,394,28"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a60bd2892302aeb12100e10e39610463e" title="Reads the devices and evaluates the actions, once a frame &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main ..." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,28,150,30,150,25,185,27"/>
+</map>

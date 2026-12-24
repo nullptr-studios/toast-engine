@@ -1,0 +1,17 @@
+<map id="toast::WorkspaceHistory::apply" name="toast::WorkspaceHistory::apply">
+<area shape="rect" id="Node000001" title="Restores a snapshot for undo, redo or checkout, and answers with WorkspaceHistorySnapshotApplied." alt="" coords="5,112,186,156"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="272,81,370,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,116,260,105,255,107,187,121"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="234,157,408,185"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="186,146,221,154,215,154,186,151"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="282,80,276,72,281,63,296,57,321,55,347,57,363,66,358,66,346,62,321,60,297,62,284,67,281,72,287,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="470,29,641,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,82,478,60,472,62,370,87"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="506,81,605,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="370,93,493,95,488,96,370,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="456,157,655,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="370,107,409,119,501,152,496,152,407,124,369,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="515,28,509,20,514,11,530,5,556,3,583,5,600,14,594,14,582,10,556,8,531,10,518,15,514,20,520,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="515,156,509,148,514,139,530,133,556,131,583,133,600,142,594,142,582,138,556,136,531,138,518,143,514,148,520,158"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="282,156,276,148,281,139,296,133,321,131,347,133,363,142,358,142,346,138,321,136,297,138,284,143,281,148,287,158"/>
+</map>

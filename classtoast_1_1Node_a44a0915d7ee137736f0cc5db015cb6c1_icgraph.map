@@ -1,10 +1,19 @@
 <map id="toast::Node::state" name="toast::Node::state">
-<area shape="rect" id="Node000001" title=" " alt="" coords="426,48,563,76"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="526,33,516,29,495,27,475,29,464,34,462,39,466,49,461,47,456,40,461,30,474,24,495,22,517,24,531,34"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1AudioVolume.html#af10612bd91c6605a77b47aa6ae08828e" title="returns true if the inside state changed" alt="" coords="230,40,378,85"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="408,63,378,65,378,60,413,62"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1AmbienceVolume.html#a018f9441db30ae008f1f8c1b71cb2282" title="Evaluates if a target is inside the volume or not." alt="" coords="5,5,182,50"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="212,48,182,45,182,40,217,47"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1SnapshotVolume.html#a7e4fc43980f65e5a595ca3ad9b899fa0" title="Evaluates if a target is inside the volume or not." alt="" coords="8,75,179,119"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="212,78,180,85,179,80,217,77"/>
+<area shape="rect" id="Node000001" title="Returns which world tree the node is in." alt="" coords="699,65,837,93"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="805,50,793,46,768,44,744,46,731,51,728,56,734,66,729,64,723,56,728,47,743,41,768,39,795,41,810,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a7c67611d4a2cafd0e7bc48aca7daa734" title="Sets the state of this node and every descendant." alt="" coords="432,5,651,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="704,60,651,47,608,36,608,31,652,42,709,60"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioVolume.html#ae779b2514b417c442f7e6ab318192349" title="Reports the listeners that were inside and no longer are, after every target was evaluated." alt="" coords="459,57,624,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="681,80,625,82,624,77,686,79"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioVolume.html#a6df9f4f8489c93fead59a1891e369485" title="Records a target, and reports it if it just entered." alt="" coords="466,141,617,186"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="717,98,605,143,603,138,712,100"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioVolume.html#acfc19dd925f47dc135ead8a795d046fc" title="Lifecycle: evaluates every listener and runs the callbacks." alt="" coords="5,106,157,151"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="441,76,329,78,266,83,205,91,142,108,139,103,204,86,266,78,328,73,446,73"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AmbienceVolume.html#abe9b9168fcad9e858fccce54c31008e3" title="Notes whether a target is inside." alt="" coords="205,101,384,146"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="448,149,385,140,384,135,454,148"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioVolume.html#a44d91aa21c38f61949b2247a8f03369f" title="Notes whether a target is inside." alt="" coords="219,170,370,215"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="448,175,371,186,370,181,453,173"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1SnapshotVolume.html#a36fe9a15278c363e24f139ba8ad366a3" title="Keeps the highest weight of this round." alt="" coords="207,240,382,284"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="474,191,385,230,355,242,353,236,383,225,468,192"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="201,166,157,154,157,149,206,164"/>
 </map>

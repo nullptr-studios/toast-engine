@@ -1,0 +1,9 @@
+<map id="toast::TickScheduler::runPhaseSerial" name="toast::TickScheduler::runPhaseSerial">
+<area shape="rect" id="Node000001" title="Runs a phase on this thread, wave by wave, item by item; used for fixed_tick when time...." alt="" coords="420,36,573,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#adaf22a434c8928bfb329eecdcb4d3ab4" title="Runs one fixed step&#39;s fixed_tick phase." alt="" coords="219,36,372,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="402,59,372,61,372,56,407,58"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1PlayWorkspace.html#aa8eb07cfddeec4c61bb0dabecf1a1389" title="Runs one fixed step of fixed_tick when started, active and not paused." alt="" coords="7,5,169,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="201,45,169,42,169,37,206,44"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#a2444d1a4228e30b620ce3b91ea6caf93" title="Runs one fixed step of fixed_tick, in waves unless time.fixed.parallel is off &#160;&lt;span class=&quot;toast&#45;bad..." alt="" coords="5,74,171,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="201,72,172,79,171,73,206,71"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="scripting::_detail::luaToastError" name="scripting::_detail::luaToastError">
+<area shape="rect" id="Node000001" title="toast.error(msg): logs only, doesn&#39;t raise; use Lua&#39;s error() to abort the call" alt="" coords="386,29,515,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="478,13,469,10,451,8,434,10,423,14,419,21,420,30,415,27,414,19,420,10,432,5,451,3,470,5,484,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,29,338,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="367,52,338,54,338,49,373,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="177,52,148,54,148,49,183,51"/>
+</map>

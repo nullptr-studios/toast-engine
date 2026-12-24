@@ -1,0 +1,10 @@
+<map id="input::ReleaseTrigger::ReleaseTrigger" name="input::ReleaseTrigger::ReleaseTrigger">
+<area shape="rect" id="Node000001" title="Reads threshold (0.5) and value." alt="" coords="5,46,164,91"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="212,29,376,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,56,199,55,193,55,164,62"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="424,55,522,82"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="164,66,409,66,408,71,164,71"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="262,28,258,20,262,11,274,5,294,3,315,5,328,14,323,14,314,10,294,8,275,10,265,15,263,20,267,30"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="376,52,411,59,406,59,376,57"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="442,53,437,46,441,36,453,30,473,28,495,31,507,40,502,39,493,36,473,33,455,35,445,40,442,45,447,55"/>
+</map>

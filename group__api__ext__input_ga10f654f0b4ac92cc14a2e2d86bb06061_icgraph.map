@@ -1,0 +1,6 @@
+<map id="input::releaseSdl" name="input::releaseSdl">
+<area shape="rect" id="Node000001" title="Quits SDL and removes the windows and window classes it leaves behind on Windows." alt="" coords="213,29,343,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="309,14,299,10,278,8,258,10,247,15,244,20,249,30,244,28,239,20,243,11,257,5,278,3,301,5,314,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputExtension.html#aa29be53ff33c5692655b56924c4ecde0" title="Called last, just before the instance is deleted and the library freed." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,43,165,46,165,41,200,43"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="input::DeviceRegistry::current" name="input::DeviceRegistry::current">
+<area shape="rect" id="Node000001" title="Returns the registry in use." alt="" coords="667,81,829,126"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,5,165,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="678,75,619,57,507,29,418,16,328,14,213,18,166,21,164,17,213,13,328,9,419,11,508,24,620,52,684,75"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga870b9fdc7134848d5aad7fbf1623a6c6" title="Resolves a keycode name like controller/left_stick." alt="" coords="453,90,606,118"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="649,104,607,106,607,101,655,103"/>
+<area shape="rect" id="Node000082" href="$classinput_1_1GamepadProvider.html#aee29468232a9c1b57259aa9661b59aef" title="Updates SDL, opens and closes pads, and sends GamepadChanged." alt="" coords="440,141,619,186"/>
+<area shape="poly" id="edge9_Node000001_Node000082" title=" " alt="" coords="655,129,614,143,613,138,650,130"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="565,74,554,71,530,68,507,70,495,75,491,81,497,90,492,88,486,81,491,71,506,65,530,63,555,66,571,75"/>
+<area shape="rect" id="Node000004" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="246,51,359,79"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="435,89,359,77,359,72,441,88"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1Bind.html#a935dd38f61ee68e176fe32198dc8d1f2" title="Reads a [[bind]] table." alt="" coords="222,127,383,155"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="435,119,384,130,383,125,441,118"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="228,54,166,44,165,39,233,52"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="338,36,327,32,302,30,280,32,267,37,264,42,270,51,265,50,259,42,264,33,279,27,302,25,328,27,343,36"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="338,112,327,108,302,106,280,108,267,113,264,118,270,127,265,126,259,118,264,109,279,103,302,101,328,103,343,112"/>
+<area shape="rect" id="Node000028" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="213,179,392,223"/>
+<area shape="poly" id="edge10_Node000082_Node000028" title=" " alt="" coords="427,181,393,189,392,184,422,181"/>
+</map>

@@ -1,0 +1,21 @@
+<map id="toast::ThreadPool::enqueue" name="toast::ThreadPool::enqueue">
+<area shape="rect" id="Node000001" title="Puts job on a queue and wakes one worker, or runs it inline with no pool." alt="" coords="699,105,843,150"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ThreadPool.html#ad5a1d0d4447d2762a6414c2fbaaccd10" title="Queues job on the low&#45;priority queue and returns its future." alt="" coords="492,5,636,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="715,97,650,65,625,53,625,48,652,60,721,97"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ThreadPool.html#ae487a0c1f023dbb53cad914dc527e6c9" title="Queues job on the low&#45;priority queue with no future." alt="" coords="492,75,636,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="681,115,636,110,636,105,686,115"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1ThreadPool.html#a4840f2494b2a12987c7817e1a945f4b4" title="Queues job on the normal queue and returns its future." alt="" coords="477,143,651,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="681,140,652,147,651,142,687,139"/>
+<area shape="rect" id="Node000038" href="$classtoast_1_1ThreadPool.html#a33a0838ca95de8adde211ca9ff5ae3f5" title="Queues job on the normal queue with no future." alt="" coords="492,213,636,258"/>
+<area shape="poly" id="edge9_Node000001_Node000038" title=" " alt="" coords="716,157,610,215,608,210,711,158"/>
+<area shape="rect" id="Node000005" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="5,94,176,122"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="489,138,476,134,452,118,442,111,428,105,364,92,297,88,233,90,177,96,175,91,233,85,297,83,364,87,430,100,445,106,455,114,478,129,494,138"/>
+<area shape="rect" id="Node000029" href="$classlogging_1_1Logger.html#a4da4896a73d23199cce57e9da13de9b5" title="Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected." alt="" coords="224,115,429,159"/>
+<area shape="poly" id="edge5_Node000004_Node000029" title=" " alt="" coords="459,149,430,148,429,143,464,148"/>
+<area shape="rect" id="Node000030" href="$classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning." alt="" coords="252,207,401,235"/>
+<area shape="poly" id="edge7_Node000004_Node000030" title=" " alt="" coords="498,175,381,209,380,204,493,176"/>
+<area shape="poly" id="edge6_Node000029_Node000005" title=" " alt="" coords="205,123,177,121,175,116,210,121"/>
+<area shape="poly" id="edge8_Node000030_Node000030" title=" " alt="" coords="365,192,353,188,326,186,302,188,288,193,285,198,291,207,286,206,279,198,285,189,301,183,326,181,354,183,370,192"/>
+<area shape="rect" id="Node000039" href="$wave__executor_8cpp.html#a59490122e2433902b39d7bf28a2a59de" title="Runs every job and returns when all items are done." alt="" coords="245,259,408,287"/>
+<area shape="poly" id="edge10_Node000038_Node000039" title=" " alt="" coords="480,249,408,263,408,258,475,249"/>
+</map>

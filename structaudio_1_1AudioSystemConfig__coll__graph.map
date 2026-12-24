@@ -1,0 +1,9 @@
+<map id="audio::AudioSystemConfig" name="audio::AudioSystemConfig">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,200,198,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="20,99,69,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="40,140,43,159,48,175,58,188,73,199,68,200,55,191,43,177,38,160,39,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="116,99,202,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,140,132,177,114,201,111,197,127,175,145,143"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="90,5,228,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="160,63,161,100,156,98,158,68"/>
+</map>

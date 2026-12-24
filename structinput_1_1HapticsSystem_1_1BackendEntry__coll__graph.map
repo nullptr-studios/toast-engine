@@ -1,0 +1,11 @@
+<map id="input::HapticsSystem::BackendEntry" name="input::HapticsSystem::BackendEntry">
+<area shape="rect" id="Node000001" title="A backend and who added it." alt="" coords="109,224,269,268"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="22,106,188,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,161,176,223,170,223,128,166"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,46,103,105,98,105,88,51"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="222,114,345,142"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,153,208,225,205,221,261,155"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="243,5,345,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="293,47,287,115,282,113,290,51"/>
+</map>

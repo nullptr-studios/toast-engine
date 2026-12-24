@@ -1,0 +1,5 @@
+<map id="toast::Volume::drawDebug" name="toast::Volume::drawDebug">
+<area shape="rect" id="Node000001" title="Draws the box in debug_color; skipped while hidden or global." alt="" coords="194,5,387,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#add0ccf96dc8ae66953ecd9cf4f9051fb" title="Lifecycle: registers the debug drawer." alt="" coords="5,5,146,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,19,146,22,146,17,181,19"/>
+</map>

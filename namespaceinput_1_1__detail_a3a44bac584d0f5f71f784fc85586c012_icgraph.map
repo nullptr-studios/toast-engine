@@ -1,0 +1,6 @@
+<map id="input::_detail::deltaToNDC" name="input::_detail::deltaToNDC">
+<area shape="rect" id="Node000001" title="Converts a movement in pixels to the same units as toNDC()." alt="" coords="202,29,392,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="332,14,321,10,297,8,274,10,262,15,259,20,264,30,259,28,253,20,258,11,273,5,297,3,322,5,338,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1CursorTrigger.html#a2d2349c9099e0e8faadfa8c1255ec20e" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,21,154,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="183,43,154,46,154,41,189,43"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::Node::rid" name="toast::Node::rid">
+<area shape="rect" id="Node000001" title="Returns the runtime id: the address of this node&#39;s control block." alt="" coords="203,5,324,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a2bfba9d591b13766a18b2a10087887ea" title="Virtual so World can free a derived node through a Node*, runs a frame after destroy()." alt="" coords="5,5,155,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,19,155,22,155,17,190,19"/>
+</map>

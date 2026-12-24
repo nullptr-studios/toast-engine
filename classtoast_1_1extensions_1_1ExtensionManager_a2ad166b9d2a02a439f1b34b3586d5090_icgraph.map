@@ -1,0 +1,4 @@
+<map id="toast::extensions::ExtensionManager::setOverride" name="toast::extensions::ExtensionManager::setOverride">
+<area shape="rect" id="Node000001" title="Uses a local folder instead of the git checkout for one extension, and recompiles it." alt="" coords="5,29,232,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="154,14,142,10,118,8,97,10,84,15,79,21,80,30,75,28,74,19,81,10,96,5,119,3,143,5,159,14"/>
+</map>

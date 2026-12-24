@@ -1,0 +1,6 @@
+<map id="toast_settings_restore" name="toast_settings_restore">
+<area shape="rect" id="Node000001" title="Throws away unsaved changes by reloading every layer from disk, waits up to 2 s." alt="" coords="5,29,172,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="48,29,42,20,48,11,63,5,89,3,116,5,132,14,127,14,114,10,88,8,64,10,51,15,48,20,54,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="220,29,421,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,41,207,43,201,43,172,46"/>
+</map>

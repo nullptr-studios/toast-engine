@@ -1,0 +1,19 @@
+<map id="scripting::LuaCallback::LuaCallback" name="scripting::LuaCallback::LuaCallback">
+<area shape="rect" id="Node000001" title="Empty callback; operator bool is false and every call returns false/nullopt." alt="" coords="660,99,825,143"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaCallback.html#a8049cbbce9b6e6bc18e74f57b7c7fb5f" title="Captures a Lua function value." alt="" coords="433,99,597,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="642,130,598,132,598,127,648,130"/>
+<area shape="rect" id="Node000156" href="$namespacescripting.html#a74ed9ce52148058d701275eae0cc9c30" title="Drops every Lua event subscription in the process, called when the interpreter pool shuts down." alt="" coords="418,201,612,246"/>
+<area shape="poly" id="edge8_Node000001_Node000156" title=" " alt="" coords="680,149,567,203,566,198,675,151"/>
+<area shape="poly" id="edge4_Node000002_Node000001" title=" " alt="" coords="613,109,663,112,657,113,613,115"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Function.html#a5a3b6f0ac6f8e46b0fc3052c5e58e9a8" title="Captures the function at a stack slot." alt="" coords="210,29,356,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="421,94,356,76,356,71,426,93"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,120,148,165"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="416,128,148,142,148,136,418,123"/>
+<area shape="rect" id="Node000155" href="$classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" title="listener:subscribe(Events.X, &quot;method&quot; | fn)" alt="" coords="196,149,370,194"/>
+<area shape="poly" id="edge6_Node000002_Node000155" title=" " alt="" coords="415,143,371,155,370,150,421,141"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="314,14,303,10,283,8,264,10,252,15,247,21,248,30,243,28,242,19,249,10,262,5,283,3,305,5,320,13"/>
+<area shape="poly" id="edge7_Node000155_Node000006" title=" " alt="" coords="177,158,149,155,148,150,183,156"/>
+<area shape="poly" id="edge9_Node000156_Node000156" title=" " alt="" coords="551,186,538,182,515,180,494,182,481,187,476,193,476,202,472,199,470,191,478,182,493,177,515,175,540,177,556,186"/>
+<area shape="rect" id="Node000157" href="$classscripting_1_1LuaState.html#a978a3d4d59979d461f39cd9e1c9e9ba8" title="Drops every event subscription, runs pending destroyers and closes every interpreter." alt="" coords="212,219,354,263"/>
+<area shape="poly" id="edge10_Node000156_Node000157" title=" " alt="" coords="400,232,355,238,354,233,405,232"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="assets::HandleBase::~HandleBase" name="assets::HandleBase::~HandleBase">
+<area shape="rect" id="Node000001" title="Releases the reference unless the manager is in its final teardown." alt="" coords="5,24,155,68"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html#a5a6fbaa6a2f4e86ae48cfe525b40e07b" title="Reads the flag set by setFreeingAll()." alt="" coords="203,5,381,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,34,189,32,184,33,156,39"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Asset.html#ac41a41e7fef77cf4dd08c6bb3c357a04" title="Drops the reference count, doesn&#39;t free." alt="" coords="210,57,374,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,52,197,59,192,60,155,57"/>
+</map>

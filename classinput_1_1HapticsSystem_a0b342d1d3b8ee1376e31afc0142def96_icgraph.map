@@ -1,0 +1,5 @@
+<map id="input::HapticsSystem::addMode" name="input::HapticsSystem::addMode">
+<area shape="rect" id="Node000001" title="Adds a mode, logging an error if its name is empty or taken." alt="" coords="214,5,374,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#af5ffa7f0576eddb59460356d3efb1aa0" title="Adds standard and curve." alt="" coords="5,5,166,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,28,166,30,166,25,201,27"/>
+</map>

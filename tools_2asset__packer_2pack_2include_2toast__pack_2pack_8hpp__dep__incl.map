@@ -1,0 +1,24 @@
+<map id="tools/asset_packer/pack/include/toast_pack/pack.hpp" name="tools/asset_packer/pack/include/toast_pack/pack.hpp">
+<area shape="rect" id="Node000001" title="The .pak archive format: header and file&#45;table I/O, LZ4 helpers and PackReader." alt="" coords="619,5,763,67"/>
+<area shape="rect" id="Node000002" href="$engine_2src_2toast_2assets_2pack_8hpp.html" title="PackArchive: a mounted .pak file that serves reads for one URI scheme." alt="" coords="251,115,422,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="601,63,415,117,413,112,606,61"/>
+<area shape="rect" id="Node000014" href="$tools_2asset__packer_2pack_2src_2pack_8cpp.html" title=" " alt="" coords="446,115,589,160"/>
+<area shape="poly" id="edge8_Node000001_Node000014" title=" " alt="" coords="628,74,557,117,554,112,623,76"/>
+<area shape="rect" id="Node000015" href="$pack__viewer_8cpp.html" title="Use it when a packaged game can&#39;t find a file, or after changing the pack format." alt="" coords="613,115,769,160"/>
+<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="693,81,693,116,689,113,689,85"/>
+<area shape="rect" id="Node000016" href="$packer_8cpp.html" title="The editor runs this once per asset database when you build the game (Compile Game),..." alt="" coords="793,115,936,160"/>
+<area shape="poly" id="edge10_Node000001_Node000016" title=" " alt="" coords="757,72,829,115,824,114,756,78"/>
+<area shape="rect" id="Node000017" href="$unpacker_8cpp.html" title="Handy for checking what the editor actually shipped." alt="" coords="960,115,1102,160"/>
+<area shape="poly" id="edge11_Node000001_Node000017" title=" " alt="" coords="778,60,962,115,957,116,778,65"/>
+<area shape="rect" id="Node000003" href="$asset__manager_8hpp.html" title="AssetManager: the manifest, the cache of loaded assets, pack mounts and hot reload." alt="" coords="5,208,177,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="262,167,151,210,149,205,265,163"/>
+<area shape="rect" id="Node000007" href="$extension__manager_8cpp.html" title="Folder layout under the cache, per extension id:" alt="" coords="52,300,252,345"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="290,167,241,210,199,257,168,302,164,298,195,254,237,206,286,170"/>
+<area shape="rect" id="Node000011" href="$engine_2src_2toast_2assets_2pack_8cpp.html" title=" " alt="" coords="251,208,422,252"/>
+<area shape="poly" id="edge4_Node000002_Node000011" title=" " alt="" coords="338,173,339,209,334,206,335,177"/>
+<area shape="rect" id="Node000012" href="$pack__source_8cpp.html" title=" " alt="" coords="446,208,627,252"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="398,164,491,207,486,207,398,169"/>
+<area shape="rect" id="Node000013" href="$project_8cpp.html" title=" " alt="" coords="651,208,832,252"/>
+<area shape="poly" id="edge7_Node000002_Node000013" title=" " alt="" coords="437,158,653,208,648,209,437,164"/>
+<area shape="poly" id="edge3_Node000003_Node000007" title=" " alt="" coords="115,263,141,300,135,300,113,268"/>
+</map>

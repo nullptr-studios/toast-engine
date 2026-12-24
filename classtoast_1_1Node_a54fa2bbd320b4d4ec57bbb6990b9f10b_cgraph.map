@@ -1,0 +1,5 @@
+<map id="toast::Node::scriptVm" name="toast::Node::scriptVm">
+<area shape="rect" id="Node000001" title="Returns the interpreter this node runs Lua on while it executes func, or nothing when it runs none." alt="" coords="5,5,168,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aa2b47a6351d243ca19d68558f62ca048" title="Names the Lua interpreter a C++ node needs while it ticks, if any." alt="" coords="216,5,387,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,17,203,19,197,19,168,22"/>
+</map>

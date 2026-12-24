@@ -1,0 +1,10 @@
+<map id="toast::World::moveToGlobal" name="toast::World::moveToGlobal">
+<area shape="rect" id="Node000001" title="Moves a cached tree into the global list and starts it (begin, onEnable)." alt="" coords="5,60,206,88"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="254,52,499,97"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,72,241,74,236,75,207,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="547,5,700,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="498,49,529,46,534,45,499,54"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="548,99,699,143"/>
+<area shape="poly" id="edge3_Node000002_Node000018" title=" " alt="" coords="498,95,536,104,531,104,498,100"/>
+<area shape="poly" id="edge4_Node000018_Node000018" title=" " alt="" coords="577,97,575,89,583,80,599,74,624,72,650,75,668,84,663,83,649,80,624,77,601,79,586,84,580,90,581,100"/>
+</map>

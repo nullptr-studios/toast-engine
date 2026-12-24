@@ -1,0 +1,29 @@
+<map id="toast::extensions::ExtensionManager::deactivate" name="toast::extensions::ExtensionManager::deactivate">
+<area shape="rect" id="Node000001" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="5,175,225,219"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="67,174,65,164,73,155,90,150,115,148,142,150,160,158,155,160,141,156,115,153,91,155,76,160,70,166,72,174"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#acd4865fed2a37eb4b94ea453d36bf2b6" title="Drains the event queue completely, then flushes deferred deletes." alt="" coords="283,33,456,78"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="147,172,204,134,271,95,300,83,296,86,274,99,207,139,150,176"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2645219c2bafadc7e6e56caae19cdef8" title="Runs every delete that deferDelete() postponed while a dispatch was running." alt="" coords="769,51,976,79"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="169,172,219,154,272,138,397,115,496,106,595,101,721,88,778,81,773,83,722,93,595,106,496,112,398,120,273,144,220,159,172,176"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="273,152,466,180"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="224,181,260,179,255,181,226,186"/>
+<area shape="rect" id="Node000043" href="$classassets_1_1AssetManager.html#a8764ea4e9d7d1350b24d2301d959aa87" title="Tells you whether get() is safe to call." alt="" coords="287,204,452,249"/>
+<area shape="poly" id="edge12_Node000001_Node000043" title=" " alt="" coords="225,207,274,214,269,216,226,212"/>
+<area shape="rect" id="Node000044" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="299,273,440,318"/>
+<area shape="poly" id="edge13_Node000001_Node000044" title=" " alt="" coords="171,217,274,258,292,267,287,268,272,263,171,223"/>
+<area shape="rect" id="Node000047" href="$namespacetoast_1_1modules.html#a69977d05157c222b6bd1be89ac090fa3" title="Runs every unload step for id, then drops the steps id registered." alt="" coords="284,366,454,393"/>
+<area shape="poly" id="edge16_Node000001_Node000047" title=" " alt="" coords="140,217,200,271,274,328,325,359,319,358,271,333,196,275,139,222"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="322,32,321,23,329,14,345,9,369,7,396,9,414,18,408,19,395,14,369,12,346,14,332,19,326,25,327,33"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="437,30,514,13,618,3,664,5,722,13,776,26,826,45,821,45,774,31,721,18,663,10,618,8,514,18,439,35"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#a072cd5a842b73a99ca0a79d266801737" title="Delivers every event queued since the last call." alt="" coords="550,51,685,79"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="456,56,537,61,532,63,457,61"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="829,50,822,42,828,32,845,27,873,24,902,27,920,36,915,36,901,32,872,30,846,32,831,37,827,42,834,51"/>
+<area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="685,62,756,64,751,66,686,68"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="575,50,568,42,574,32,591,27,618,24,647,27,664,36,659,36,645,32,618,30,592,32,577,37,574,42,580,51"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="536,153,700,198"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="466,167,522,171,517,173,467,173"/>
+<area shape="rect" id="Node000045" href="$namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="514,273,721,318"/>
+<area shape="poly" id="edge14_Node000044_Node000045" title=" " alt="" coords="440,293,501,295,496,296,441,298"/>
+<area shape="poly" id="edge15_Node000045_Node000045" title=" " alt="" coords="571,271,569,263,577,254,593,249,618,247,644,249,662,258,657,258,643,254,618,252,594,254,580,259,574,265,575,274"/>
+<area shape="poly" id="edge17_Node000047_Node000047" title=" " alt="" coords="327,364,320,357,326,347,342,341,369,339,398,342,416,351,410,350,397,347,369,344,343,346,329,351,325,357,332,366"/>
+</map>

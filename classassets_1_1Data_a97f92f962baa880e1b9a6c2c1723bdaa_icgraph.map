@@ -1,0 +1,9 @@
+<map id="assets::Data::Data" name="assets::Data::Data">
+<area shape="rect" id="Node000001" title="Builds the root from table, shaped by schema if it has a value." alt="" coords="208,74,349,102"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ActionAsset.html#a541d3eef65d9c1a05cea4c726f826b6e" title="Reads an action from a parsed file." alt="" coords="13,5,152,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,70,153,52,153,46,219,68"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Haptic.html#a93ba8cb0c0850610f73208da22b95a0e" title="Reads an effect from a parsed file." alt="" coords="5,74,160,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,88,160,90,160,85,195,87"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputLayout.html#aa0e730f782fa1314aa72adad21c13b06" title="Reads a layout from a parsed file." alt="" coords="13,125,152,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,106,154,129,152,124,214,107"/>
+</map>

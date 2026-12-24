@@ -1,0 +1,14 @@
+<map id="toast::extensions::git::latestTag" name="toast::extensions::git::latestTag">
+<area shape="rect" id="Node000001" title="Returns the highest tag by version number." alt="" coords="5,73,147,118"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="35,72,34,63,41,54,55,48,76,46,99,49,115,57,109,58,98,54,76,51,56,53,44,58,39,64,40,72"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1process.html#a6f642e13043903633087d8ceb65e28f8" title="Runs program and returns its output." alt="" coords="206,29,375,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,75,218,60,213,63,148,81"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/getline.html#" title=" " alt="" coords="243,81,338,109"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="147,93,230,94,225,96,148,98"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/max_element.html#" title=" " alt="" coords="195,133,386,161"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="147,110,218,128,213,130,147,115"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="253,28,248,20,252,11,267,5,290,3,316,5,331,14,325,14,314,10,290,8,268,10,256,15,253,20,258,29"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1process.html#aa6c7f52a05923800e2703727afe7ca3a" title="Runs program and waits for it." alt="" coords="434,29,575,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="375,41,421,43,416,44,376,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="468,28,462,20,467,11,481,5,505,3,530,5,545,14,540,14,528,10,505,8,482,10,470,15,467,20,473,30"/>
+</map>

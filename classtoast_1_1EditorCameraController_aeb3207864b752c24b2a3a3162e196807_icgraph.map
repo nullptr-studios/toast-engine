@@ -1,0 +1,5 @@
+<map id="toast::EditorCameraController::view" name="toast::EditorCameraController::view">
+<area shape="rect" id="Node000001" title="Returns the current state." alt="" coords="276,5,491,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ad36a4ab305656fcd677c65b8560affec" title="Returns the editor camera state, saved across a hot reload." alt="" coords="5,14,228,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,28,228,30,228,25,263,28"/>
+</map>

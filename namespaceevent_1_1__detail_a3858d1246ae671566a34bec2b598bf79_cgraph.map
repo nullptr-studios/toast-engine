@@ -1,0 +1,13 @@
+<map id="event::_detail::registerProtoEntry" name="event::_detail::registerProtoEntry">
+<area shape="rect" id="Node000001" title="Adds or replaces the entry for a protobuf message name." alt="" coords="5,97,174,142"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="44,96,43,87,51,78,66,72,90,70,115,73,132,81,127,82,114,78,89,75,67,77,54,82,48,88,50,96"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="232,29,420,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,94,221,67,252,60,247,63,222,72,149,99"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#af12b9c15a7d2cafbe0e93e882db7fbf6" title="Refreshes s.names from the registry, caller holds s.mutex." alt="" coords="222,105,431,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="174,117,208,118,203,120,175,122"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="251,181,402,209"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="162,139,269,175,264,177,161,145"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="286,28,279,20,285,11,300,5,326,3,354,5,371,14,365,14,353,10,326,8,302,10,288,15,285,20,291,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="286,104,279,96,285,87,300,81,326,79,354,81,371,90,365,90,353,86,326,84,302,86,288,91,285,96,291,105"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="286,180,279,172,285,163,300,157,326,155,354,157,371,166,365,166,353,162,326,160,302,162,288,167,285,172,291,182"/>
+</map>

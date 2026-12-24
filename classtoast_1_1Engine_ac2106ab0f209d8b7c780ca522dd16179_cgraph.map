@@ -1,0 +1,11 @@
+<map id="toast::Engine::get" name="toast::Engine::get">
+<area shape="rect" id="Node000001" title="Returns the live engine." alt="" coords="5,65,141,93"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="189,65,347,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,77,175,78,170,80,141,82"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="395,5,565,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="319,62,411,38,416,37,320,67"/>
+<area shape="rect" id="Node000034" href="$classtoast_1_1ThreadPool.html#aaaf2e9235265347d1915ec2d963e70ac" title="Creates the pool and its workers; the engine calls this once; asserts on a second call." alt="" coords="408,57,552,102"/>
+<area shape="poly" id="edge3_Node000002_Node000034" title=" " alt="" coords="347,77,396,79,390,79,347,82"/>
+<area shape="rect" id="Node000035" href="$classTime.html#a4245e409c7347d1d671858962c2ca3b5" title="Starts every clock at now and registers the instance; only the Engine creates one,..." alt="" coords="432,125,528,153"/>
+<area shape="poly" id="edge4_Node000002_Node000035" title=" " alt="" coords="320,91,420,121,415,122,319,96"/>
+</map>

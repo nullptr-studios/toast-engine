@@ -1,0 +1,7 @@
+<map id="_detail::currentValue" name="_detail::currentValue">
+<area shape="rect" id="Node000001" title="Returns what a param will be once the queue is applied: the newest pending write, or its snapshot." alt="" coords="5,36,161,64"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="209,5,410,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,37,196,34,191,36,162,42"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#ad43e331362495ecfd69d8fc430bca96d" title="Returns a copy of the last value written to the field." alt="" coords="213,57,406,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,57,200,64,195,65,161,63"/>
+</map>

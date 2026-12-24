@@ -1,0 +1,8 @@
+<map id="toast::uri::unregisterScheme" name="toast::uri::unregisterScheme">
+<area shape="rect" id="Node000001" title="Removes a scheme, unknown names are ignored." alt="" coords="466,29,671,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="607,14,595,10,569,8,544,10,531,15,528,20,534,30,529,28,522,20,528,11,543,5,569,3,596,5,612,14"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a4ad9f6dabfcc5b71a0d7b51bcf1d9b35" title="Unregisters every scheme added by registerDatabase(), used when project settings reload." alt="" coords="254,21,418,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="448,43,418,46,418,41,453,43"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a172f7a2ac76708196ccfcc4de99d6e60" title="Re&#45;reads the project file and re&#45;registers its asset databases." alt="" coords="5,21,206,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="236,43,206,46,206,41,241,43"/>
+</map>

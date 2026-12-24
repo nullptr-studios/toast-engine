@@ -1,0 +1,9 @@
+<map id="discord::_detail::read" name="discord::_detail::read">
+<area shape="rect" id="Node000001" title="Reads an optional field of a table." alt="" coords="5,80,163,108"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a6a659c1915d57f723cd8d341ccdcfe6c" title="Pushes table[key]." alt="" coords="227,29,361,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,77,214,67,209,69,156,82"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a25901a4106ef07b7ab01cba23b317a2d" title="Pops values." alt="" coords="211,122,377,150"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="158,106,208,118,203,119,158,111"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="254,28,252,19,259,10,273,5,294,3,317,5,332,14,326,14,315,10,294,8,274,10,262,15,257,21,259,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="258,120,252,113,257,103,271,97,294,95,319,98,333,107,328,106,317,103,294,100,272,102,260,107,257,113,262,122"/>
+</map>

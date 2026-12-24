@@ -1,0 +1,16 @@
+<map id="toast::modules::allocate" name="toast::modules::allocate">
+<area shape="rect" id="Node000001" title="Hands out a fresh, never&#45;reused module id." alt="" coords="527,131,705,159"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="656,116,643,112,616,110,591,112,577,117,574,122,580,132,575,130,569,122,574,113,590,107,616,105,644,107,661,116"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab1d7dfeb206291118109194c894022e4" title="Loads an entry&#39;s library, checks its ABI, registers its types, mounts its assets and calls init()." alt="" coords="276,123,479,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="509,145,480,148,479,142,514,145"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="415,107,402,104,377,101,355,103,341,108,336,114,337,123,332,121,330,113,338,104,354,98,377,96,403,99,420,107"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6cc98f784bc24adbf8dae285d9393465" title="Loads and initializes every inactive, enabled extension, in order, then sends ExtensionsChanged." alt="" coords="6,29,227,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="304,117,227,89,193,77,193,72,229,84,309,116"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="9,123,224,167"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="257,146,225,148,224,142,262,144"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="5,216,228,261"/>
+<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="301,172,182,218,180,213,296,173"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="158,15,143,10,116,8,92,10,77,15,71,21,72,29,67,29,66,19,74,10,91,5,117,3,145,5,163,13"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="158,108,143,104,116,101,92,103,77,108,71,114,72,122,67,122,66,112,74,104,91,98,117,96,145,98,163,107"/>
+<area shape="poly" id="edge8_Node000010_Node000010" title=" " alt="" coords="158,201,143,197,116,195,92,197,77,201,71,207,72,216,67,215,66,206,74,197,91,191,117,189,145,192,163,201"/>
+</map>

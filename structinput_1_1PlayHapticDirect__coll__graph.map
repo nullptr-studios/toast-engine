@@ -1,0 +1,27 @@
+<map id="input::PlayHapticDirect" name="input::PlayHapticDirect">
+<area shape="rect" id="Node000001" title="Send it to play an effect without a PlayerController, like input::playHaptic() from any thread." alt="" coords="1068,195,1239,222"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="783,72,972,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="948,120,1120,194,1115,194,947,125"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="210,5,369,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="384,9,466,6,560,8,661,17,760,35,802,50,841,71,835,71,800,55,759,40,660,22,560,13,466,12,385,14"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="440,44,581,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="384,33,442,45,437,46,385,38"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="260,76,319,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="334,94,433,106,526,109,619,108,785,101,780,103,620,113,526,114,433,111,335,100"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="334,82,409,72,442,69,437,71,409,77,335,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="597,64,785,84,780,85,597,69"/>
+<area shape="rect" id="Node000006" href="$structinput_1_1HapticTarget.html" title="Which device an effect plays on, the defaults mean the one in the player&#39;s hands." alt="" coords="217,269,362,297"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="377,279,643,269,807,257,971,241,1085,223,1090,223,972,246,808,263,643,274,377,284"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="9,223,96,250"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="110,252,124,255,219,273,215,276,123,260,111,257"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1HandleBase.html" title="Untyped, reference&#45;counting pointer to a loaded asset, plus its UID and virtual path." alt="" coords="215,195,364,222"/>
+<area shape="poly" id="edge12_Node000011_Node000007" title=" " alt="" coords="111,227,216,215,212,219,112,232"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,307,100,334"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="115,321,185,316,221,307,253,298,258,297,223,312,186,321,115,326"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1Handle.html" title=" " alt="" coords="795,186,960,231"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="976,206,1070,208,1065,209,976,211"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="379,206,796,206,793,211,379,211"/>
+<area shape="rect" id="Node000020" href="$classassets_1_1Handle.html" title="Typed handle to an asset of class T." alt="" coords="433,168,588,196"/>
+<area shape="poly" id="edge14_Node000020_Node000011" title=" " alt="" coords="379,195,435,191,430,192,380,200"/>
+<area shape="poly" id="edge13_Node000010_Node000020" title=" " alt="" coords="604,186,797,202,792,203,604,191"/>
+</map>

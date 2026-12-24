@@ -1,0 +1,11 @@
+<map id="logging::_detail::stdoutEnabled" name="logging::_detail::stdoutEnabled">
+<area shape="rect" id="Node000001" title="Returns whether TOAST_LOG_STDOUT is set to something other than empty or 0." alt="" coords="448,56,618,101"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="570,40,557,37,533,35,511,37,498,41,492,47,493,57,489,54,487,46,495,37,510,31,533,29,558,32,575,41"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second." alt="" coords="201,38,400,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,67,400,66,401,60,435,67"/>
+<area shape="rect" id="Node000004" href="$namespacelogging_1_1__detail.html#a22e8673d93d865ef096d9ce79fbc745c" title="Same as the other overload, with a details block the log viewer shows under the message." alt="" coords="226,90,375,118"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="435,89,376,98,375,93,430,90"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1diagnostics.html#a0bdbf18046026f17c0547f477042dbe7" title="Logs a critical &quot;Crash&quot; record with trace and pushes it to the log server, waiting at most a second." alt="" coords="5,29,153,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="183,52,153,54,152,49,188,51"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="114,15,102,10,79,8,58,10,46,15,40,21,42,29,37,29,35,19,43,10,57,5,79,3,103,5,119,13"/>
+</map>

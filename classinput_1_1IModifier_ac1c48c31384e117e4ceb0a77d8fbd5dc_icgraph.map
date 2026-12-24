@@ -1,0 +1,9 @@
+<map id="input::IModifier::IModifier" name="input::IModifier::IModifier">
+<area shape="rect" id="Node000001" title="Makes a modifier." alt="" coords="247,57,431,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1IModifier.html#a7061b5edd313e36386cfe0230ebcae5f" title="Copies a modifier, with its state." alt="" coords="10,5,194,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="255,54,169,36,169,31,260,52"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1IModifier.html#a420c071c6c6e00e30efcf47e79a137ae" title="Returns the name the asset uses for it." alt="" coords="20,57,184,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,72,185,74,184,69,234,71"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1IModifier.html#aa3604ddc0416083618d858167221e056" title="Copies a modifier, with its state." alt="" coords="5,109,199,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="260,88,169,111,168,106,255,89"/>
+</map>

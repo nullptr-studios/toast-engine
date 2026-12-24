@@ -1,0 +1,9 @@
+<map id="toast::lua::Table::Table" name="toast::lua::Table::Table">
+<area shape="rect" id="Node000001" title="Views nothing; converts to false." alt="" coords="199,64,331,108"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Table.html#ad235de77c3b86b7da842b897ed89812f" title="t[position] as a nested table view; same stack caveat as table()" alt="" coords="5,29,151,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,68,142,60,141,55,186,66"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Table.html#ad8e44f7480a6ad5b3343939b0cfddd95" title="t[key] as a nested table view" alt="" coords="12,105,144,150"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="181,105,145,115,144,110,186,103"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="108,15,99,10,78,8,59,10,48,15,46,20,51,28,45,29,40,20,44,11,57,5,78,3,100,5,113,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="106,90,96,86,78,83,61,85,50,90,46,96,47,105,42,104,41,95,47,86,59,80,78,78,98,81,112,89"/>
+</map>

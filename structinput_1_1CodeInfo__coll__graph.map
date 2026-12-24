@@ -1,0 +1,11 @@
+<map id="input::CodeInfo" name="input::CodeInfo">
+<area shape="rect" id="Node000001" title="One keycode a device offers." alt="" coords="124,200,244,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,99,118,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,136,135,174,167,199,161,199,132,178,95,141"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,99,72,98,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="142,99,226,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,141,186,201,181,198,182,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="250,99,344,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="274,137,200,202,198,197,268,138"/>
+</map>

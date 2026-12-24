@@ -1,9 +1,37 @@
 <map id="toast::World" name="toast::World">
-<area shape="rect" id="Node000001" title=" " alt="" coords="113,207,212,234"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html" title=" " alt="" coords="14,106,157,134"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,144,155,206,150,206,104,148"/>
-<area shape="rect" id="Node000003" href="$classphysics_1_1Accumulator.html" title=" " alt="" coords="5,5,166,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,46,88,106,83,105,84,51"/>
-<area shape="rect" id="Node000004" href="$classevent_1_1Listener.html" title="manages the lifetime, subscription, and unsubscription of callbacks" alt="" coords="181,106,299,134"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="223,145,175,208,171,204,218,147"/>
+<area shape="rect" id="Node000001" title="The runtime node owner, there&#39;s exactly one, and the engine creates it at startup." alt="" coords="698,569,797,597"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="723,551,732,545,748,542,763,545,773,551,776,560,771,570,768,567,770,560,768,554,761,550,748,548,734,550,725,556"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html" title="Base class for anything that allocates nodes and owns their memory." alt="" coords="379,516,522,543"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="536,530,605,536,675,550,720,568,715,569,673,555,604,542,537,535"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="68,372,159,399"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="173,395,260,418,306,434,351,454,398,483,436,515,431,515,395,488,348,459,304,439,258,423,175,400"/>
+<area shape="rect" id="Node000061" href="$classtoast_1_1TickScheduler.html" title="Builds the wave schedule from node dependencies and runs it on the thread pool." alt="" coords="374,264,527,291"/>
+<area shape="poly" id="edge12_Node000061_Node000003" title=" " alt="" coords="173,377,258,361,349,335,392,313,431,290,428,294,395,318,351,340,260,366,176,381"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="70,517,157,545"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="172,528,380,528,377,532,173,533"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="42,570,185,598"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="199,578,273,571,349,559,413,543,408,545,350,564,274,576,201,583"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,448,222,493"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="237,482,350,500,403,514,398,516,349,505,238,487"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="393,569,508,597"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="523,580,700,582,695,584,524,585"/>
+<area shape="rect" id="Node000009" href="$structtoast_1_1World_1_1Trees.html" title="The world&#39;s trees, changes are made under the tree write lock." alt="" coords="380,629,521,657"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="536,634,604,625,673,611,715,598,720,596,675,616,605,631,537,639"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Box.html" title=" " alt="" coords="42,622,185,666"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="200,641,381,641,377,645,201,646"/>
+<area shape="rect" id="Node000048" title=" " alt="" coords="26,743,201,788"/>
+<area shape="poly" id="edge10_Node000009_Node000048" title=" " alt="" coords="216,767,283,760,317,751,348,739,377,721,402,699,437,659,442,656,406,702,380,726,351,744,318,756,284,765,216,772"/>
+<area shape="poly" id="edge11_Node000001_Node000061" title=" " alt="" coords="477,300,735,568,730,569,475,305"/>
+<area shape="rect" id="Node000062" href="$structtoast_1_1TickScheduler_1_1DependencyGraph.html" title="Dependency edges in both directions, an edge from A to B means B ticks after A." alt="" coords="37,227,190,272"/>
+<area shape="poly" id="edge13_Node000061_Node000062" title=" " alt="" coords="205,255,375,269,371,273,207,260"/>
+<area shape="rect" id="Node000065" href="$structtoast_1_1__detail_1_1TickSchedule.html" title="The computed schedule: for each phase, an ordered list of waves." alt="" coords="13,296,214,323"/>
+<area shape="poly" id="edge14_Node000061_Node000065" title=" " alt="" coords="228,305,349,296,391,290,386,293,350,301,230,310"/>
+<area shape="rect" id="Node000067" title=" " alt="" coords="15,5,212,67"/>
+<area shape="poly" id="edge15_Node000061_Node000067" title=" " alt="" coords="210,71,223,76,291,113,351,160,404,214,441,263,436,263,400,217,348,163,288,117,220,81,212,76"/>
+<area shape="rect" id="Node000068" title=" " alt="" coords="20,90,207,203"/>
+<area shape="poly" id="edge16_Node000061_Node000068" title=" " alt="" coords="221,180,351,228,423,262,418,264,349,233,222,185"/>
+<area shape="rect" id="Node000069" title=" " alt="" coords="374,746,526,774"/>
+<area shape="poly" id="edge17_Node000001_Node000069" title=" " alt="" coords="516,738,594,708,634,687,672,663,709,629,735,598,739,595,713,632,676,667,637,692,596,713,518,744"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="47,812,180,839"/>
+<area shape="poly" id="edge18_Node000069_Node000013" title=" " alt="" coords="195,831,271,830,310,826,349,817,394,797,429,775,434,774,397,801,351,822,311,831,271,836,195,836"/>
 </map>

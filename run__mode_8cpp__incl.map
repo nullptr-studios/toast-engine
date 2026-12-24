@@ -1,0 +1,26 @@
+<map id="engine/src/toast/run_mode.cpp" name="engine/src/toast/run_mode.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="374,5,525,50"/>
+<area shape="rect" id="Node000002" href="$run__mode_8hpp.html" title="Which host started the engine: the editor, a dev player or a shipped game." alt="" coords="162,98,276,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="386,52,271,95,269,90,391,50"/>
+<area shape="rect" id="Node000007" href="$engine_8hpp.html" title="Toast Engine." alt="" coords="351,98,444,126"/>
+<area shape="poly" id="edge4_Node000001_Node000007" title=" " alt="" coords="438,49,416,87,412,83,434,52"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/atomic.html" title=" " alt="" coords="468,98,535,126"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="464,48,488,85,482,84,462,53"/>
+<area shape="rect" id="Node000012" href="$engine_8h.html" title="The C API hosts use to run the engine: lifecycle, assets and extensions." alt="" coords="609,98,740,126"/>
+<area shape="poly" id="edge10_Node000001_Node000012" title=" " alt="" coords="510,48,627,92,622,92,509,53"/>
+<area shape="rect" id="Node000003" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="5,174,134,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="195,126,111,169,109,164,189,126"/>
+<area shape="rect" id="Node000004" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="158,174,280,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="221,124,221,159,217,157,217,128"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="368,126,266,170,264,165,363,127"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/filesystem.html" title=" " alt="" coords="304,174,393,201"/>
+<area shape="poly" id="edge5_Node000007_Node000008" title=" " alt="" coords="391,125,367,163,364,158,386,127"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="417,174,493,201"/>
+<area shape="poly" id="edge6_Node000007_Node000009" title=" " alt="" coords="409,124,438,162,433,161,407,129"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="517,174,614,201"/>
+<area shape="poly" id="edge7_Node000007_Node000010" title=" " alt="" coords="428,124,525,167,519,167,427,129"/>
+<area shape="rect" id="Node000013" href="$export_8h.html" title="Export and noexcept macros for the plain C API headers." alt="" coords="637,174,712,201"/>
+<area shape="poly" id="edge11_Node000012_Node000013" title=" " alt="" coords="677,124,677,160,673,156,673,128"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="737,174,807,201"/>
+<area shape="poly" id="edge12_Node000012_Node000014" title=" " alt="" coords="693,124,746,165,741,164,691,129"/>
+</map>

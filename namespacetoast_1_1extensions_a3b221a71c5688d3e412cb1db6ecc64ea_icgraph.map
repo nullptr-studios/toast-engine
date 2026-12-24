@@ -1,0 +1,7 @@
+<map id="toast::extensions::writeDisabled" name="toast::extensions::writeDisabled">
+<area shape="rect" id="Node000001" title="Writes extensions_disabled.json." alt="" coords="276,29,417,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="382,14,370,10,346,8,325,10,312,15,306,21,307,30,303,27,301,19,309,10,324,5,346,3,371,5,388,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="5,29,228,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,52,228,54,228,49,263,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="152,14,140,10,116,8,95,10,82,15,76,21,78,30,73,28,71,19,79,10,94,5,117,3,141,5,158,14"/>
+</map>

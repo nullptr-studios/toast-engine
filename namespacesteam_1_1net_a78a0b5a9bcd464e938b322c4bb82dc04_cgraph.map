@@ -1,0 +1,17 @@
+<map id="steam::net::broadcast" name="steam::net::broadcast">
+<area shape="rect" id="Node000001" title="Sends a message to everybody else in the lobby." alt="" coords="5,68,169,96"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="49,68,44,59,48,49,63,43,87,41,113,44,128,52,123,53,111,49,87,47,64,49,52,53,49,59,55,67"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#ac60be7c3e0546c1e0201ee96055f7ce5" title=" " alt="" coords="217,29,392,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="168,65,210,59,205,61,169,70"/>
+<area shape="rect" id="Node000005" href="$namespacesteam_1_1net.html#ad919916f63548943ea239b38d8d9d511" title="Sends a message, connecting first when needed." alt="" coords="239,105,370,133"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="169,93,227,105,221,106,169,99"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="268,28,262,20,267,11,281,5,304,3,329,5,344,14,339,14,328,10,304,8,282,10,270,15,267,20,273,30"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="641,29,801,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="392,32,440,29,517,26,593,29,628,33,623,33,593,34,517,31,440,34,393,37"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1lobby.html#ad74f9bd23817c78cdd1d13430bcf1f2e" title=" " alt="" coords="440,67,593,94"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="387,55,428,64,422,64,387,60"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="686,28,680,20,685,11,699,5,721,3,745,5,760,14,754,14,744,10,721,8,700,10,688,15,685,20,691,30"/>
+<area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="593,64,624,61,629,60,594,69"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="481,65,476,58,480,48,494,42,517,40,541,43,555,52,550,51,539,48,517,45,496,47,484,52,481,57,486,67"/>
+<area shape="poly" id="edge10_Node000005_Node000005" title=" " alt="" coords="268,104,262,96,267,87,281,81,304,79,329,81,344,90,339,90,328,86,304,84,282,86,270,91,267,96,273,106"/>
+</map>

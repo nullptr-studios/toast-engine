@@ -1,0 +1,28 @@
+<map id="audio::MusicPlayer::tick" name="audio::MusicPlayer::tick">
+<area shape="rect" id="Node000001" title="Lifecycle: sends the queued events, advances the fades and drops finished tracks." alt="" coords="5,130,150,175"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="225,5,314,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,128,141,86,196,44,213,37,209,41,199,48,144,90,101,131"/>
+<area shape="rect" id="Node000003" href="$classTime.html#a5d8b05a35a919de63363f69777337cba" title="Returns the simulation delta of the current frame." alt="" coords="222,57,318,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="131,127,223,89,220,93,134,132"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="414,101,565,146"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,145,400,127,397,132,151,150"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="400,172,580,200"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="110,173,152,196,198,214,258,222,320,221,378,213,431,203,426,205,378,218,320,226,258,228,197,219,150,201,111,178"/>
+<area shape="rect" id="Node000012" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="221,303,318,330"/>
+<area shape="poly" id="edge6_Node000001_Node000012" title=" " alt="" coords="104,173,199,258,240,293,235,293,196,263,102,178"/>
+<area shape="rect" id="Node000016" href="$classaudio_1_1MusicPlayer.html#a88d27b1c613dc4c4a5e7de01c2739b25" title="Unhooks a track&#39;s callbacks and stops it." alt="" coords="198,160,342,204"/>
+<area shape="poly" id="edge13_Node000001_Node000016" title=" " alt="" coords="149,161,185,167,180,170,151,166"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="637,164,789,208"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="580,183,624,185,619,186,581,188"/>
+<area shape="poly" id="edge12_Node000012_Node000012" title=" " alt="" coords="236,301,231,294,235,284,249,278,270,276,293,279,306,287,301,287,291,284,270,281,250,283,239,288,236,293,241,303"/>
+<area shape="rect" id="Node000013" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="404,251,575,278"/>
+<area shape="poly" id="edge7_Node000012_Node000013" title=" " alt="" coords="318,303,416,282,411,283,320,308"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="440,303,539,330"/>
+<area shape="poly" id="edge9_Node000012_Node000014" title=" " alt="" coords="319,314,427,316,422,317,319,319"/>
+<area shape="rect" id="Node000015" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="390,379,589,406"/>
+<area shape="poly" id="edge10_Node000012_Node000015" title=" " alt="" coords="313,328,435,373,430,373,312,334"/>
+<area shape="poly" id="edge8_Node000013_Node000013" title=" " alt="" coords="452,249,446,242,451,232,466,226,490,224,516,227,531,235,526,235,514,232,490,229,467,231,454,236,451,241,457,251"/>
+<area shape="poly" id="edge11_Node000015_Node000015" title=" " alt="" coords="452,377,446,370,451,360,466,354,490,352,516,355,531,364,526,363,514,360,490,357,467,359,454,364,451,369,457,379"/>
+<area shape="poly" id="edge14_Node000016_Node000004" title=" " alt="" coords="341,160,402,146,397,148,343,165"/>
+<area shape="poly" id="edge15_Node000016_Node000005" title=" " alt="" coords="342,181,387,183,381,185,343,186"/>
+</map>

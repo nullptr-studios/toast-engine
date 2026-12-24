@@ -1,0 +1,5 @@
+<map id="engine/src/toast/ffi/settings.h" name="engine/src/toast/ffi/settings.h">
+<area shape="rect" id="Node000001" title="C access to the settings registry, for the editor&#39;s settings windows." alt="" coords="25,5,167,50"/>
+<area shape="rect" id="Node000002" href="$params__ffi_8cpp.html" title="The editor calls these from its own threads." alt="" coords="5,98,187,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,64,99,99,93,97,94,68"/>
+</map>

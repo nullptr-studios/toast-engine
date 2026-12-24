@@ -1,0 +1,7 @@
+<map id="audio::StringsEntry" name="audio::StringsEntry">
+<area shape="rect" id="Node000001" title="One line of a strings bank." alt="" coords="5,222,150,250"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,99,121,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,141,80,222,75,221,75,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="8,5,147,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="78,63,80,99,75,98,77,68"/>
+</map>

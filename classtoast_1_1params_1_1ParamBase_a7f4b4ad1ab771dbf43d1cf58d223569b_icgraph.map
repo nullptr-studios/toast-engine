@@ -1,0 +1,20 @@
+<map id="toast::params::ParamBase::isArray" name="toast::params::ParamBase::isArray">
+<area shape="rect" id="Node000001" title="Says whether the field is a std::vector." alt="" coords="452,144,644,189"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="585,129,572,125,548,123,526,125,513,129,507,135,509,145,504,142,502,134,510,125,525,119,548,117,573,120,590,129"/>
+<area shape="rect" id="Node000002" href="$model_8cpp.html#ac5788eb2006ce950f9f2e72abb2bf2a5" title="Completes the arguments of set." alt="" coords="233,5,397,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="505,134,458,100,403,65,380,53,380,48,405,60,461,95,511,134"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#a159b04fc659fe318fec45c6189041d7b" title="Runs one console line." alt="" coords="235,75,395,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="454,140,393,123,393,117,459,139"/>
+<area shape="rect" id="Node000008" href="$params__ffi_8cpp.html#a3e380cee3816d0ec1cd55ddccbd9b15d" title="Returns the asset type an asset&#45;reference setting takes, declared in toast/ffi/settings...." alt="" coords="244,144,386,189"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="434,167,386,169,385,164,439,166"/>
+<area shape="rect" id="Node000009" href="$params__ffi_8cpp.html#a1bdaed08bb265313ba326f5143f815ac" title="Fills out with the descriptor of the param at index, declared in toast/ffi/settings...." alt="" coords="226,212,404,240"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="442,194,372,214,371,209,447,192"/>
+<area shape="rect" id="Node000010" href="$params__ffi_8cpp.html#a9badd67015f025c7fa79f096c75e19f0" title="Parses text and writes it to the setting, works for every type, vectors included." alt="" coords="228,288,402,316"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="498,196,405,254,342,291,340,286,403,249,493,198"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="5,75,178,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="217,98,179,100,177,94,222,96"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="351,273,340,269,315,267,292,269,279,274,276,279,281,289,276,287,270,280,275,270,290,264,315,262,341,264,357,274"/>
+<area shape="rect" id="Node000011" href="$settings_8h.html#a1a0e47dedfce5da88825f7264f9419aa" title="Writes an integer setting, also works on float settings." alt="" coords="9,288,174,316"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="210,302,174,305,174,300,215,302"/>
+<area shape="poly" id="edge9_Node000011_Node000011" title=" " alt="" coords="128,273,116,269,91,267,68,269,55,274,52,279,58,288,53,288,47,280,52,270,67,264,92,262,118,264,133,273"/>
+</map>

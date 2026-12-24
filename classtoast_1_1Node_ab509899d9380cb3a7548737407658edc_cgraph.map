@@ -1,0 +1,20 @@
+<map id="toast::Node::loadScripts" name="toast::Node::loadScripts">
+<area shape="rect" id="Node000001" title="Throws away the script runtime and builds a new one from m_scripts." alt="" coords="5,218,182,246"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a4808a2de43f42a53b25bfd031285622e" title="Invalidates cached tick plans (toast::lua::invalidatePlacement() calls this)." alt="" coords="241,5,448,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,216,118,184,147,142,184,98,228,60,240,55,236,59,231,64,188,102,151,145,123,187,105,219"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/exchange.html#" title=" " alt="" coords="288,74,400,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="104,216,155,164,190,135,229,111,275,96,271,99,231,115,193,139,158,168,109,219"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="273,149,416,194"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="153,215,260,190,256,194,155,220"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="259,218,430,246"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="182,229,246,230,241,233,183,234"/>
+<area shape="rect" id="Node000111" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="276,270,412,298"/>
+<area shape="poly" id="edge7_Node000001_Node000111" title=" " alt="" coords="164,243,263,265,258,268,164,249"/>
+<area shape="rect" id="Node000189" href="$classtoast_1_1Node.html#a04e96b6dfe562c1a432322121410255a" title="Called before the script runtime is torn down for a rebuild; drop anything that points into the old s..." alt="" coords="230,322,459,350"/>
+<area shape="poly" id="edge8_Node000001_Node000189" title=" " alt="" coords="115,243,167,275,231,307,256,317,251,317,229,311,165,280,115,249"/>
+<area shape="rect" id="Node000190" href="$classscripting_1_1ScriptRuntime.html#a24a2e427ccab3a90b5066f1fdd854973" title="Destroys a runtime, or parks it if it&#39;s still executing (a script that reloads its own node)." alt="" coords="256,373,433,418"/>
+<area shape="poly" id="edge9_Node000001_Node000190" title=" " alt="" coords="107,243,157,300,192,331,231,359,244,367,239,367,228,363,189,336,154,303,105,249"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="300,148,298,139,306,130,321,125,344,123,370,125,386,134,381,135,368,130,344,128,322,130,309,135,303,141,305,150"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="507,209,649,254"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="430,229,494,231,489,232,431,234"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="toast::owners::_detail::Entry" name="toast::owners::_detail::Entry">
+<area shape="rect" id="Node000001" title="One registered owner." alt="" coords="213,224,374,268"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="15,114,101,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,148,183,197,239,223,234,224,181,202,91,153"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="58,46,60,114,55,114,56,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="127,106,293,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,161,259,198,278,224,273,222,254,201,230,166"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="132,5,288,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="211,46,212,106,207,105,208,51"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="317,114,439,142"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="362,153,311,225,308,221,357,156"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="348,5,450,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="395,46,383,115,378,112,392,50"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="462,114,512,142"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="467,152,439,179,407,202,359,226,357,221,404,197,436,175,462,154"/>
+</map>

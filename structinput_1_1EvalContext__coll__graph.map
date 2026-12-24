@@ -1,0 +1,9 @@
+<map id="input::EvalContext" name="input::EvalContext">
+<area shape="rect" id="Node000001" title="The frame&#39;s shared state that triggers and modifiers may need." alt="" coords="58,128,200,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,56,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="44,44,63,74,85,103,113,128,107,128,81,106,59,77,43,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="80,5,178,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="131,47,132,128,127,127,127,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="203,5,255,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,46,202,77,180,106,152,130,149,126,177,102,198,74,214,49"/>
+</map>

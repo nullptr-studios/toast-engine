@@ -1,0 +1,5 @@
+<map id="Time::renderTick" name="Time::renderTick">
+<area shape="rect" id="Node000001" title="Advances the render clock and publishes render delta and render frame." alt="" coords="5,14,137,42"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/high_resolution_clock/now.html#" title=" " alt="" coords="185,5,386,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,25,172,27,167,28,137,30"/>
+</map>

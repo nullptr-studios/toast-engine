@@ -1,0 +1,8 @@
+<map id="input::PulseTrigger::evaluate" name="input::PulseTrigger::evaluate">
+<area shape="rect" id="Node000001" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,48,147,93"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1ITrigger_1_1Result.html#a9091f32b971039474b7754fb843981c1" title="Adds an event to signals." alt="" coords="196,5,355,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,53,183,47,178,49,148,58"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#a68670ce0eef815e8ff2e765c912305e7" title="Returns how far an input is pushed, to compare with a threshold." alt="" coords="195,98,356,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,82,193,94,188,95,147,88"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="241,96,235,89,240,79,253,73,275,71,299,74,313,83,308,82,297,79,275,76,255,78,243,83,241,89,246,98"/>
+</map>

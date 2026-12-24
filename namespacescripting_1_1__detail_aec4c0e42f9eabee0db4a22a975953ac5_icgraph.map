@@ -1,0 +1,11 @@
+<map id="scripting::_detail::expectedTypeFor" name="scripting::_detail::expectedTypeFor">
+<area shape="rect" id="Node000001" title="Asset type name a field like std::vector&lt;assets::Handle&lt;ns::MeshData&gt;&gt; expects." alt="" coords="479,48,618,93"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="579,32,568,29,549,27,530,29,519,33,515,39,515,49,511,46,510,38,516,29,529,23,549,21,570,24,584,33"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1AssetProxy.html#ab6fdeaaece5e33098204a5b0b2a1ec9f" title="Checks the asset against a reflected field type like assets::Handle&lt;Texture&gt;." alt="" coords="273,48,431,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="461,71,432,73,431,68,466,70"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="36,5,194,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,54,195,45,195,39,260,53"/>
+<area shape="rect" id="Node000163" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="5,98,225,126"/>
+<area shape="poly" id="edge3_Node000002_Node000163" title=" " alt="" coords="260,86,199,100,198,95,255,87"/>
+<area shape="poly" id="edge4_Node000163_Node000163" title=" " alt="" coords="154,83,141,79,115,76,90,78,77,83,73,89,79,98,74,97,68,89,73,79,89,73,115,71,143,74,159,82"/>
+</map>

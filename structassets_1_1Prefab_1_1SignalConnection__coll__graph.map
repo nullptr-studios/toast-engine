@@ -1,5 +1,15 @@
 <map id="assets::Prefab::SignalConnection" name="assets::Prefab::SignalConnection">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,106,240,134"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title=" " alt="" coords="79,5,166,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,47,125,106,120,104,120,50"/>
+<area shape="rect" id="Node000001" title="One connection of a saved signal." alt="" coords="83,241,318,268"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="31,132,117,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,168,150,215,183,240,178,240,146,219,96,173"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,14,108,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="62,54,75,131,69,131,60,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="157,132,244,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="203,173,203,241,198,239,198,177"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="131,5,270,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="202,64,203,132,198,130,199,68"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="276,123,427,168"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="319,177,269,219,228,243,226,238,266,214,314,179"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="294,14,422,42"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="358,55,355,124,350,121,355,59"/>
 </map>

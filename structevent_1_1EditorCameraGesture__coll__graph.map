@@ -1,10 +1,15 @@
 <map id="event::EditorCameraGesture" name="event::EditorCameraGesture">
-<area shape="rect" id="Node000001" title=" " alt="" coords="6,277,212,305"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,213,228"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,241,111,278,107,275,107,245"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="24,5,183,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="106,47,111,183,106,182,103,50"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="125,82,266,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="131,40,182,81,177,83,131,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="178,120,129,184,125,181,174,124"/>
+<area shape="rect" id="Node000001" title="App to engine: trackpad or middle&#45;mouse pan and scroll&#45;wheel zoom." alt="" coords="82,369,288,397"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,213,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,263,181,368,176,369,125,268"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="40,5,199,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,50,93,106,91,133,94,160,104,206,99,206,88,160,86,133,88,106,109,45"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="102,106,244,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="134,44,168,105,163,106,133,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="251,5,311,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="293,45,304,78,309,114,307,151,301,168,291,185,264,197,214,210,212,205,262,192,287,181,296,166,301,150,304,114,299,79,291,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="254,45,189,107,186,104,258,41"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="124,145,113,159,106,182,107,207,102,206,101,182,109,156,126,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="237,215,288,243"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="252,256,194,370,189,367,246,257"/>
 </map>

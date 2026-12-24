@@ -1,0 +1,5 @@
+<map id="toast::Volume::closestPointOnBounds" name="toast::Volume::closestPointOnBounds">
+<area shape="rect" id="Node000001" title="Returns the point of the volume nearest to point; point itself when it&#39;s inside." alt="" coords="5,5,204,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#ad21b7f07416975ec8b680c77607cb251" title="Returns the world matrix as of the last sync." alt="" coords="252,14,497,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,25,239,27,233,28,204,30"/>
+</map>

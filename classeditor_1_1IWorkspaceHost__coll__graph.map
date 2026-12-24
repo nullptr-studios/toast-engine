@@ -1,0 +1,7 @@
+<map id="editor::IWorkspaceHost" name="editor::IWorkspaceHost">
+<area shape="rect" id="Node000001" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks." alt="" coords="5,200,178,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="29,99,154,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,141,94,200,89,199,89,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="9,5,174,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="92,63,94,99,89,98,91,68"/>
+</map>

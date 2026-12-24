@@ -1,0 +1,28 @@
+var classeditor_1_1WorkspaceHost =
+[
+    [ "Finder", "classeditor_1_1WorkspaceHost.html#ab73e1af198be55d18c0db351c796747a", null ],
+    [ "WorkspaceHost", "classeditor_1_1WorkspaceHost.html#a88f069bb348f185d8cbf8e4b098463b6", null ],
+    [ "current", "classeditor_1_1WorkspaceHost.html#a1c499f85e2a65277c086c1919eb5d976", null ],
+    [ "install", "classeditor_1_1WorkspaceHost.html#ae560ed3475657749eaee1307571836e4", null ],
+    [ "instance", "classeditor_1_1WorkspaceHost.html#aa67d4f70b8d0375798058d6b70600017", null ],
+    [ "active", "classeditor_1_1WorkspaceHost.html#a5ca8f2c020b35a7a26ea30c71a523ac7", null ],
+    [ "find", "classeditor_1_1WorkspaceHost.html#a951a329873e70ade9c1cdb5b53ed6d22", null ],
+    [ "registerTool", "classeditor_1_1WorkspaceHost.html#a1b134359872d857309e14cd842f03c09", null ],
+    [ "unregisterTool", "classeditor_1_1WorkspaceHost.html#a8adc3f51b43794e37b3b614dc413ae03", null ],
+    [ "registerPreviewTicker", "classeditor_1_1WorkspaceHost.html#a199f183d5904041a5ff14f4b11d1e7de", null ],
+    [ "registerPlayHook", "classeditor_1_1WorkspaceHost.html#a6223cae0ba80b934043fe0787d0957ff", null ],
+    [ "unregister", "classeditor_1_1WorkspaceHost.html#aa70102bd4639c52108aaf6f76f1fa83b", null ],
+    [ "setRulerSnapStep", "classeditor_1_1WorkspaceHost.html#a9a31255a7180efb84da488b195e7182c", null ],
+    [ "tools", "classeditor_1_1WorkspaceHost.html#ac8e5c7b00c1903d8b86f85ac1a1dbced", null ],
+    [ "tickPreviews", "classeditor_1_1WorkspaceHost.html#aa20288d9523101fb9673956d339b9125", null ],
+    [ "runPlayHooks", "classeditor_1_1WorkspaceHost.html#a40d32cf6fea026bb32e5d6a03704fe32", null ],
+    [ "rulerSnapStep", "classeditor_1_1WorkspaceHost.html#aad812e569c172fbe7396a58c965b2cc9", null ],
+    [ "m_find", "classeditor_1_1WorkspaceHost.html#a3a39cb91467322ad3f730b1f6037ab98", null ],
+    [ "m_instance", "classeditor_1_1WorkspaceHost.html#a7a853793678ad815e14395336ce4b401", null ],
+    [ "m_ruler_snap_step", "classeditor_1_1WorkspaceHost.html#a10dbe246fda0ab7fc0942bac0b6c07c5", null ],
+    [ "m_mutex", "classeditor_1_1WorkspaceHost.html#aa63c4e8ca4df778a9a38e7d31271a0b5", null ],
+    [ "m_next_id", "classeditor_1_1WorkspaceHost.html#ad0d0563b706e7ec79c4548415d6b729d", null ],
+    [ "m_tools", "classeditor_1_1WorkspaceHost.html#a51b6034cb4d12b267c838f8a021e9b30", null ],
+    [ "m_tickers", "classeditor_1_1WorkspaceHost.html#a01bc2576ae1d11eb9b062ffd20648aae", null ],
+    [ "m_play_hooks", "classeditor_1_1WorkspaceHost.html#aec8c723c48d3c2a2e2dc8b06a47474be", null ]
+];

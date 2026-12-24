@@ -1,0 +1,13 @@
+<map id="toast_generate_asset_type_stubs" name="toast_generate_asset_type_stubs">
+<area shape="rect" id="Node000001" title="Writes one LuaLS class per registered asset type, so scripts get Texture, Prefab and friends." alt="" coords="5,48,167,93"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="44,47,42,38,50,29,64,23,86,21,110,24,126,32,121,34,109,29,86,27,65,29,53,33,48,39,49,48"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="224,5,390,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,52,211,46,206,48,168,57"/>
+<area shape="rect" id="Node000003" href="$namespaceassets_1_1registry.html#ad88149719546859d56ab4c8a356d0749" title="Builds LuaLS annotations declaring one &#45;&#45;&#45;@class &lt;LuaName&gt; : Asset per registered type." alt="" coords="215,98,399,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,83,217,94,212,95,167,88"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="272,96,266,89,271,79,284,73,307,71,331,74,345,83,340,82,329,79,307,76,286,78,274,83,271,89,277,98"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="464,71,557,99"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="399,97,446,93,451,93,399,102"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/sort.html#" title=" " alt="" coords="447,123,573,151"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="399,120,434,127,429,127,399,126"/>
+</map>

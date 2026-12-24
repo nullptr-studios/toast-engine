@@ -1,0 +1,4 @@
+<map id="Services" name="Services">
+<area shape="rect" id="Node000002" href="$group__api__engine.html" title="The engine runtime: everything in toast_engine, what extensions link against." alt="" coords="5,5,71,33"/>
+<area shape="rect" id="Node000001" title="The process&#45;wide registry where extensions publish and find each other&#39;s interfaces." alt="" coords="119,5,195,33"/>
+</map>

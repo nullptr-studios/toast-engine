@@ -1,0 +1,8 @@
+<map id="toast::EnumFieldAccess::set" name="toast::EnumFieldAccess::set">
+<area shape="rect" id="Node000001" title="Writes the enum from any built&#45;in integer type, other types are ignored." alt="" coords="5,5,209,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="471,5,578,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,17,456,17,454,22,209,22"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1FieldAccess.html#a30d4db5fde101d41042a71f231ac3985" title="Assigns the field from value." alt="" coords="257,31,423,58"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,28,244,34,238,34,209,33"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="423,30,453,29,458,28,423,36"/>
+</map>

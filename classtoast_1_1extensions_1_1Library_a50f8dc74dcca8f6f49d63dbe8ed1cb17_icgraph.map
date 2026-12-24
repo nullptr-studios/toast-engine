@@ -1,0 +1,14 @@
+<map id="toast::extensions::Library::Library" name="toast::extensions::Library::Library">
+<area shape="rect" id="Node000001" title="An empty handle." alt="" coords="446,75,587,119"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="545,59,535,56,517,53,499,55,488,60,484,66,485,76,480,73,479,65,485,56,498,50,517,48,537,50,551,59"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1Library.html#a7cd848cba72e025b6c3585b0ba2e47f5" title="Takes over other&#39;s handle." alt="" coords="257,5,398,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="437,69,390,53,390,48,442,69"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1Library.html#ad932a97768dd53d2a2cefd5067a09699" title="Copies a library and its neighbors into shadow and loads the copy." alt="" coords="257,75,398,119"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="428,106,398,108,398,103,433,106"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1extensions_1_1Library.html#a6619a0122d12f930ef7d9d0b1db002a9" title="Unloads this library, then takes over other&#39;s handle." alt="" coords="257,144,398,189"/>
+<area shape="poly" id="edge7_Node000001_Node000013" title=" " alt="" coords="442,125,391,146,390,141,437,126"/>
+<area shape="poly" id="edge6_Node000003_Node000001" title=" " alt="" coords="413,85,448,88,443,89,414,91"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab1d7dfeb206291118109194c894022e4" title="Loads an entry&#39;s library, checks its ABI, registers its types, mounts its assets and calls init()." alt="" coords="5,75,209,119"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="239,98,210,100,209,94,244,96"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="141,60,130,56,107,53,86,55,74,60,69,66,70,74,65,74,64,65,71,56,85,50,107,48,131,51,147,59"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="logging::_detail::moduleDirectory" name="logging::_detail::moduleDirectory">
+<area shape="rect" id="Node000001" title="Returns the folder of the library this code lives in (toast_engine), not the executable&#39;s." alt="" coords="430,29,608,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="554,14,542,10,519,8,498,10,486,15,480,21,481,30,477,27,475,19,483,10,497,5,519,3,543,5,559,15"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="212,38,382,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="412,52,382,54,382,49,417,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="5,38,164,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="194,52,164,54,164,49,199,51"/>
+</map>

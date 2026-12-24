@@ -1,0 +1,14 @@
+<map id="toast::FlyCamera::sendMovement" name="toast::FlyCamera::sendMovement">
+<area shape="rect" id="Node000001" title="Sends the held key state as EditorCameraMoveState." alt="" coords="5,81,248,109"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="296,81,393,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,93,283,95,278,96,248,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="310,80,305,72,309,63,323,57,344,55,368,57,382,66,376,66,366,62,344,60,324,62,313,67,310,72,315,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="456,29,626,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="393,80,468,62,473,61,394,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="491,81,590,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="393,93,478,95,473,96,394,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="441,157,640,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="383,107,491,151,486,151,382,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="507,28,501,20,506,11,519,5,541,3,564,5,578,14,573,14,562,10,541,8,520,10,509,15,507,20,512,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="507,156,501,148,506,139,519,133,541,131,564,133,578,143,573,142,562,138,541,136,520,138,509,143,507,148,511,158"/>
+</map>

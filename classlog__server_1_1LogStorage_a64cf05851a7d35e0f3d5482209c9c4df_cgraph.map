@@ -1,0 +1,20 @@
+<map id="log_server::LogStorage::beginSession" name="log_server::LogStorage::beginSession">
+<area shape="rect" id="Node000001" title="Opens a new session CSV in the first usable candidate folder." alt="" coords="5,195,176,240"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/absolute.html#" title=" " alt="" coords="227,5,408,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,194,119,160,147,119,181,77,222,42,233,38,229,42,225,47,185,81,151,122,124,163,105,196"/>
+<area shape="rect" id="Node000003" href="$classlog__server_1_1LogStorage.html#a121c2f06f35acb88fe85e8649a357e22" title="Adds one row; same as addLogs() with a batch of one." alt="" coords="232,57,402,101"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="114,193,162,152,222,112,236,107,232,110,225,116,166,157,118,197"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="234,126,400,171"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="165,193,229,174,225,178,167,197"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="245,195,390,240"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="175,215,231,217,227,219,177,220"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/system_clock/now.html#" title=" " alt="" coords="243,265,392,310"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="166,238,230,259,225,261,166,243"/>
+<area shape="rect" id="Node000008" href="$classlog__server_1_1SessionWriter.html#a59e699b62dd3e0a893a438220212171b" title="Takes ownership of a new file and writes the CSV header." alt="" coords="224,334,411,379"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="116,238,166,279,225,320,237,327,231,327,222,324,162,283,116,243"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/error/unexpected.html#" title=" " alt="" coords="482,372,607,400"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="102,238,121,275,147,317,182,358,202,375,225,389,256,401,288,409,356,415,420,411,475,404,480,403,421,416,355,421,287,415,254,406,222,394,199,379,178,362,143,320,116,278,100,243"/>
+<area shape="rect" id="Node000004" href="$classlog__server_1_1LogStorage.html#a5b238e5829dfe16237a3e8a568218716" title="Writes a batch to the session file, hands each row to the subscribers and keeps it." alt="" coords="459,57,629,101"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="402,77,446,78,441,80,404,82"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="411,366,469,376,463,376,411,371"/>
+</map>

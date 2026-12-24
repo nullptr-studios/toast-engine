@@ -1,0 +1,7 @@
+<map id="assets::HandleBase::operator=" name="assets::HandleBase::operator=">
+<area shape="rect" id="Node000001" title="Releases the current asset, takes other&#39;s and runs the change callbacks." alt="" coords="5,36,155,81"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a3fb641d558f69b75a7d892d8c6bd1165" title="Moves the pending callbacks into the active list, then runs every active one." alt="" coords="216,5,368,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,45,203,40,198,42,156,50"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Asset.html#a5a6fbaa6a2f4e86ae48cfe525b40e07b" title="Reads the flag set by setFreeingAll()." alt="" coords="203,74,381,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,66,190,73,184,73,155,71"/>
+</map>

@@ -1,0 +1,28 @@
+<map id="toast::Workspace::~Workspace" name="toast::Workspace::~Workspace">
+<area shape="rect" id="Node000001" title="Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees t..." alt="" coords="5,193,147,238"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a1cee0f1b2a6da3cc157afb8e2b57d980" title="Returns the extension&#45;facing view of this workspace, created on first use." alt="" coords="210,5,395,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,191,100,158,124,117,155,77,193,42,204,38,200,42,196,47,159,80,128,120,105,160,89,193"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1WorkspaceHost.html#a1c499f85e2a65277c086c1919eb5d976" title="Returns the host installed by the editor extension." alt="" coords="218,57,386,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="96,191,139,151,193,112,208,106,204,110,196,116,142,155,100,194"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="195,125,410,153"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="125,190,194,163,224,156,220,159,196,168,128,195"/>
+<area shape="rect" id="Node000010" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="230,201,375,229"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="146,213,216,214,212,217,148,218"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#ae6802d076b1b8578fb571724eb0a46e9" title="Returns whether this is the active workspace." alt="" coords="206,253,399,298"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="146,231,203,247,198,249,147,236"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1INodeOwner.html#a1832650eb165dcb42f1c94df72fd4f1f" title="Frees control blocks whose node is gone and that no Box references." alt="" coords="227,322,378,367"/>
+<area shape="poly" id="edge12_Node000001_Node000014" title=" " alt="" coords="100,235,144,272,196,308,216,318,210,319,193,312,141,277,100,241"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1INodeOwner.html#a31dec7a07937b3e8e4c21b208d1df7a4" title="Marks a control block dead after its node was deleted, the block is freed later by reapTombstones()." alt="" coords="227,392,378,436"/>
+<area shape="poly" id="edge13_Node000001_Node000015" title=" " alt="" coords="89,235,130,306,160,344,196,377,216,390,210,390,193,381,156,348,126,309,87,240"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="483,5,619,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,17,470,18,465,20,396,22"/>
+<area shape="rect" id="Node000005" href="$classeditor_1_1WorkspaceHost.html#a88f069bb348f185d8cbf8e4b098463b6" title="Creates the host with a fresh instance() id (steady clock ticks XOR the object&#39;s address)." alt="" coords="467,57,635,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="386,77,454,78,449,80,388,82"/>
+<area shape="rect" id="Node000009" href="$structtoast_1_1__detail_1_1ControlBox.html#ae5c89cfc65bf858f8067263761b19900" title="Binds a new block to a freshly allocated node and points the node&#39;s own Box at it." alt="" coords="458,126,644,171"/>
+<area shape="poly" id="edge6_Node000008_Node000009" title=" " alt="" coords="410,141,445,144,440,145,411,146"/>
+<area shape="poly" id="edge8_Node000010_Node000010" title=" " alt="" coords="263,201,257,192,262,183,278,177,302,175,329,177,345,186,340,186,328,182,302,180,279,182,266,187,263,192,269,201"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at." alt="" coords="460,225,642,270"/>
+<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="399,262,448,258,442,260,400,267"/>
+<area shape="rect" id="Node000013" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="490,293,613,321"/>
+<area shape="poly" id="edge11_Node000011_Node000013" title=" " alt="" coords="399,285,477,297,471,298,400,290"/>
+</map>

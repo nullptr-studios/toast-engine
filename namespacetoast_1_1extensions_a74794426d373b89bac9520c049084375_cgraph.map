@@ -1,0 +1,12 @@
+<map id="toast::extensions::readManifestText" name="toast::extensions::readManifestText">
+<area shape="rect" id="Node000001" title="Parses manifest text that isn&#39;t on disk, such as one read from configs.pak in a shipped game." alt="" coords="5,40,147,84"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="39,39,38,29,44,21,57,15,76,13,97,15,110,23,105,25,95,20,76,18,58,20,47,25,43,31,44,39"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions.html#a8b3c91f500a2242e235d762d267161ef" title="Builds an ExtensionManifest from a parsed TOML table and validates it." alt="" coords="195,40,341,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,59,182,61,177,63,148,64"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="231,38,230,29,236,21,249,15,268,13,288,15,302,24,297,24,287,20,268,18,250,20,239,25,235,31,236,40"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="415,5,504,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="341,43,402,32,397,33,342,48"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1extensions.html#a526e56e8d3c8a498adb58f6def5f6c22" title="Parses one dependencies string." alt="" coords="389,81,530,126"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="341,75,376,85,371,85,341,80"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="423,79,421,71,428,62,441,56,460,54,480,57,494,66,489,65,479,62,460,59,442,61,431,66,427,72,427,82"/>
+</map>

@@ -1,0 +1,21 @@
+<map id="event::ExtensionReloadProgress" name="event::ExtensionReloadProgress">
+<area shape="rect" id="Node000001" title="Progress of a build, reload, enable or disable." alt="" coords="299,364,530,391"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="35,224,263,268"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,273,390,362,385,364,206,278"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="71,50,62,81,53,121,53,162,59,181,68,198,96,222,91,224,64,201,54,183,48,163,48,120,57,80,73,44"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="68,114,209,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="98,44,134,113,129,114,98,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="229,5,288,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="272,44,287,79,296,120,296,162,291,182,281,201,268,215,253,226,250,221,264,211,276,198,286,181,291,161,291,120,282,81,271,49"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="231,45,155,116,151,112,234,41"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="95,153,87,163,78,176,74,187,78,198,87,211,101,222,96,224,83,215,73,201,69,187,73,173,83,160,98,149"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="324,232,411,260"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="362,273,360,307,367,339,377,351,391,364,386,363,373,355,363,341,355,307,358,277"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="337,106,476,151"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="396,164,374,233,370,230,392,168"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="437,232,496,260"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="462,273,439,341,425,365,422,361,435,339,457,276"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="520,232,570,260"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="541,273,528,310,506,342,487,355,466,366,464,361,484,351,502,338,523,307,536,277"/>
+</map>

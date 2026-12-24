@@ -1,0 +1,22 @@
+<map id="toast::PlayWorkspace::computeSchedule" name="toast::PlayWorkspace::computeSchedule">
+<area shape="rect" id="Node000001" title="Collects every live node and recomputes the tick schedule." alt="" coords="5,260,167,305"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="215,213,368,258"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,262,202,255,197,258,168,266"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="216,307,366,351"/>
+<area shape="poly" id="edge9_Node000001_Node000017" title=" " alt="" coords="166,298,204,308,199,309,167,303"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#a67386bcbc95e835f61e97b64803d3dfa" title="Levels every item by its longest chain of predecessors and buckets items by level." alt="" coords="422,5,576,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,211,345,139,377,97,414,60,423,57,419,60,418,64,381,101,349,142,306,215"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1TickScheduler.html#ab6e2bdb44fe364fde6f8c0a06d006408" title="Builds the edges between the nodes that stay in the schedule." alt="" coords="416,75,582,119"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="313,211,358,171,415,129,426,125,422,128,417,134,362,175,317,215"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1TickScheduler.html#a356dd3d2fa442a1b823f7b28e952a43f" title="Guards latestScheduler()." alt="" coords="422,144,576,189"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="359,210,418,193,413,195,362,215"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1TickScheduler.html#a7c06e1266c484459a653766333bfc83b" title="The scheduler that ran compute() last, cleared by its destructor." alt="" coords="422,213,576,258"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="368,233,410,235,404,236,369,238"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1TickScheduler.html#a12f933c2c2e16a17eedb613af236387e" title="Copies the waves into each phase, keeping only items that run in it, and records each node&#39;s wave ind..." alt="" coords="422,283,576,327"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="360,256,418,277,413,278,360,261"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1TickScheduler.html#a6a7084990bcd72424c1b0f2bbe951fc6" title="Splits the nodes into weakly connected components with a BFS over both edge directions." alt="" coords="420,352,579,397"/>
+<area shape="poly" id="edge7_Node000002_Node000012" title=" " alt="" coords="351,256,370,268,386,287,394,304,402,321,418,338,423,344,418,343,414,342,398,324,389,306,381,289,366,272,351,261"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1TickScheduler.html#a786063ebb5fbd7952b717710f378d88a" title="Finds strongly connected components in each subgraph." alt="" coords="422,421,576,466"/>
+<area shape="poly" id="edge8_Node000002_Node000014" title=" " alt="" coords="354,256,370,269,383,287,390,305,394,340,398,373,405,390,418,407,421,412,416,411,414,411,401,393,393,375,389,340,385,306,378,289,366,272,354,261"/>
+<area shape="poly" id="edge10_Node000017_Node000017" title=" " alt="" coords="252,305,251,297,257,288,271,282,291,280,313,282,328,291,323,291,312,288,291,285,272,287,261,292,256,298,257,307"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="events_listener_subscribe" name="events_listener_subscribe">
+<area shape="rect" id="Node000001" title="Subscribes a C callback to an exposed event." alt="" coords="5,29,196,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="63,29,57,20,62,11,77,5,101,3,126,5,142,14,136,14,125,10,100,8,78,10,65,15,62,20,68,29"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="244,29,395,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="196,41,231,43,226,43,196,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="282,28,276,20,281,11,295,5,319,3,345,5,360,14,355,14,344,10,319,8,297,10,284,15,281,20,287,30"/>
+</map>

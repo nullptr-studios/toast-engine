@@ -1,5 +1,5 @@
 <map id="input::Axis1DTrigger" name="input::Axis1DTrigger">
-<area shape="rect" id="Node000001" title="Continuous 1D axis input." alt="" coords="5,81,158,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Polymorphic base for all triggers." alt="" coords="26,5,137,33"/>
+<area shape="rect" id="Node000001" title="axis1d: passes one number through, for triggers, single stick axes and the wheel" alt="" coords="5,81,158,109"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Decides when a keycode&#39;s reading counts and what value it gives, listed as trigger in a bind." alt="" coords="26,5,137,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,47,84,81,79,80,80,51"/>
 </map>

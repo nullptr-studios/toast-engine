@@ -1,0 +1,7 @@
+<map id="curves::Spline" name="curves::Spline">
+<area shape="rect" id="Node000001" title="One spline over x, y control points, evaluated as y = f(x)." alt="" coords="37,246,150,274"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,128,182,173"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,187,96,246,91,245,91,190"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="15,5,172,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="95,46,96,128,91,128,92,51"/>
+</map>

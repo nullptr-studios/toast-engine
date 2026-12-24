@@ -1,0 +1,9 @@
+<map id="steam::_detail::Image" name="steam::_detail::Image">
+<area shape="rect" id="Node000001" title="An RGBA picture." alt="" coords="15,229,178,257"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,108,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,147,95,228,89,229,64,150"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,106,325,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,143,140,207,113,231,110,226,136,203,202,145"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="164,5,293,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="230,46,231,106,226,104,227,51"/>
+</map>

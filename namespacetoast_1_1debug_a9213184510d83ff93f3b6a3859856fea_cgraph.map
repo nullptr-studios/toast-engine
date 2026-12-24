@@ -1,0 +1,10 @@
+<map id="toast::debug::runDrawers" name="toast::debug::runDrawers">
+<area shape="rect" id="Node000001" title="Runs the registered drawers, called by the debug&#45;draw provider, usually once a frame." alt="" coords="5,29,191,57"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="60,29,54,20,59,11,74,5,98,3,124,5,140,14,134,14,123,10,98,8,75,10,62,15,59,20,65,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#a334b39b4c68fb78fceb7944e2c088bfe" title="Returns whether anything provides debug drawing right now." alt="" coords="239,29,401,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,41,226,43,221,43,191,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="285,28,279,20,284,11,298,5,320,3,344,5,358,14,353,14,342,10,320,8,299,10,288,15,285,20,290,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="449,29,594,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="402,41,436,43,431,43,402,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="487,28,481,20,486,11,499,5,522,3,546,5,560,14,555,14,544,10,522,8,501,10,489,15,487,20,492,30"/>
+</map>

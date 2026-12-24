@@ -1,7 +1,21 @@
 <map id="toast::TickScheduler" name="toast::TickScheduler">
-<area shape="rect" id="Node000001" title=" " alt="" coords="105,123,259,151"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1TickScheduler_1_1DependencyGraph.html" title=" " alt="" coords="5,5,159,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,59,173,122,167,123,111,64"/>
-<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1TickSchedule.html" title=" " alt="" coords="183,14,384,42"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,52,196,124,193,120,258,54"/>
+<area shape="rect" id="Node000001" title="Builds the wave schedule from node dependencies and runs it on the thread pool." alt="" coords="1261,147,1414,175"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="973,15,1064,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1079,36,1157,55,1198,69,1238,85,1285,115,1323,147,1318,146,1282,119,1235,90,1196,74,1155,60,1079,42"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1TickScheduler_1_1DependencyGraph.html" title="Dependency edges in both directions, an edge from A to B means B ticks after A." alt="" coords="942,67,1095,112"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1110,107,1275,147,1270,147,1110,112"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="437,38,674,117"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="689,78,944,86,939,88,690,83"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,132,157,177"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="131,123,180,103,245,88,312,79,439,73,434,76,312,84,246,93,181,108,134,127"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="698,124,894,185"/>
+<area shape="poly" id="edge8_Node000009_Node000005" title=" " alt="" coords="171,155,181,155,462,156,700,155,695,158,462,162,181,161,174,160"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="702,192,890,304"/>
+<area shape="poly" id="edge10_Node000010_Node000005" title=" " alt="" coords="99,188,134,238,156,260,182,277,247,302,316,317,387,322,458,321,526,314,591,304,704,279,699,280,592,309,527,320,458,327,387,328,315,322,246,307,179,282,153,264,130,241,99,193"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1__detail_1_1TickSchedule.html" title="The computed schedule: for each phase, an ordered list of waves." alt="" coords="918,349,1119,376"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1107,342,1173,319,1205,304,1235,285,1265,259,1291,228,1326,177,1331,174,1296,231,1269,262,1238,290,1208,309,1175,324,1109,347"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="456,394,655,456"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="671,439,780,443,838,438,894,428,923,417,951,404,996,378,1001,376,954,408,925,422,895,433,838,443,780,448,671,444"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="909,153,1263,160,1258,161,910,159"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="905,228,1263,173,1258,174,906,233"/>
 </map>

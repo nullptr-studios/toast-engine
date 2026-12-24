@@ -1,0 +1,30 @@
+<map id="assets::AssetTypeInfo" name="assets::AssetTypeInfo">
+<area shape="rect" id="Node000001" title="Everything the engine needs to know about one asset type." alt="" coords="715,332,877,360"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="377,71,502,98"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="516,72,560,72,606,77,651,90,693,112,719,136,740,164,757,195,771,227,788,287,796,333,791,330,783,288,766,229,752,197,735,167,715,139,689,116,649,95,605,82,560,77,518,77"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,62,171,107"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="185,82,379,83,375,87,187,87"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="407,127,472,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="487,139,601,146,655,154,692,168,714,185,733,205,762,251,782,296,794,333,789,330,777,298,758,254,729,209,710,189,690,172,654,159,600,151,488,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="406,179,472,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="488,192,601,202,654,211,692,224,725,247,753,277,790,332,785,331,749,280,722,251,690,228,653,216,600,208,489,198"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="352,230,527,275"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="513,278,561,293,717,331,712,332,559,298,514,283"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="10,239,166,266"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="181,250,353,251,349,254,183,255"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="63,355,113,382"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="127,365,195,362,715,346,714,351,195,367,129,370"/>
+<area shape="rect" id="Node000011" href="$structassets_1_1ImportResult.html" title="What an importer returns, the editor shows error in the import window when ok is false." alt="" coords="362,393,517,421"/>
+<area shape="poly" id="edge11_Node000011_Node000008" title=" " alt="" coords="127,375,195,387,363,402,359,406,194,392,128,380"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="343,445,536,473"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="551,462,621,455,656,447,690,435,719,419,744,398,782,361,786,359,748,402,722,423,692,440,658,452,622,460,552,467"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="24,489,152,517"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="167,491,344,469,341,474,168,496"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="532,405,610,400,690,387,731,374,765,361,770,359,733,379,692,392,611,406,533,411"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="45,433,131,461"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="146,443,228,438,318,428,375,421,370,423,319,434,228,443,147,448"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="384,497,494,525"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="510,519,553,521,599,518,646,509,690,491,726,462,754,425,775,388,788,362,792,358,779,391,759,428,730,466,692,496,648,514,600,524,553,526,510,524"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="403,551,476,578"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="492,574,537,580,589,581,642,572,666,564,690,551,713,532,733,508,763,453,781,400,791,362,795,358,786,401,768,456,738,511,717,536,692,556,669,569,643,578,589,586,537,585,491,579"/>
+</map>

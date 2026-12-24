@@ -1,5 +1,13 @@
 <map id="logging::Pending" name="logging::Pending">
-<area shape="rect" id="Node000001" title="log plus its raw trace" alt="" coords="26,106,155,134"/>
-<area shape="rect" id="Node000002" href="$structlogging_1_1RawBacktrace.html" title=" " alt="" coords="5,5,176,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,93,106,88,105,88,50"/>
+<area shape="rect" id="Node000001" title="A log record waiting to be sent." alt="" coords="23,224,152,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="17,123,92,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,163,86,223,81,223,62,167"/>
+<area shape="rect" id="Node000003" href="$structlogging_1_1RawBacktrace.html" title="Raw return addresses." alt="" coords="116,123,286,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,161,104,225,101,221,172,160"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,14,93,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="55,54,67,78,82,97,101,110,125,122,120,123,98,115,78,101,62,80,55,59"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="116,5,286,50"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="203,63,204,124,198,122,199,68"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="310,14,404,42"/>
+<area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="330,50,262,101,225,125,222,120,260,97,326,52"/>
 </map>

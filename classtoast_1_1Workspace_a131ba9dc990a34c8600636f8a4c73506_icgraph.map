@@ -1,0 +1,15 @@
+<map id="toast::Workspace::gizmoOrigin" name="toast::Workspace::gizmoOrigin">
+<area shape="rect" id="Node000001" title="Returns where the gizmo sits." alt="" coords="809,83,1030,111"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="269,5,496,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="815,80,761,74,497,42,497,37,762,69,821,80"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#a88b398b8eda1b1b3c037738631423c37" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="545,83,761,111"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="791,97,762,100,762,94,797,97"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="269,144,497,189"/>
+<area shape="poly" id="edge7_Node000001_Node000018" title=" " alt="" coords="821,114,762,125,498,157,497,152,761,120,815,114"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ae91de8b7ec06e7305e33b761e852bae6" title="Fills a draw list with this frame&#39;s gizmo and size dots." alt="" coords="5,14,221,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,29,222,30,221,25,256,27"/>
+<area shape="poly" id="edge4_Node000005_Node000002" title=" " alt="" coords="579,79,473,53,473,48,584,79"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="269,75,497,119"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="527,97,498,100,497,94,532,97"/>
+<area shape="poly" id="edge6_Node000005_Node000018" title=" " alt="" coords="584,115,473,146,472,141,579,116"/>
+</map>

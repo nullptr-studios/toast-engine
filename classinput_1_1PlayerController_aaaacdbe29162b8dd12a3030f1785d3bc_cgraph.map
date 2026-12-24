@@ -1,0 +1,56 @@
+<map id="input::PlayerController::init" name="input::PlayerController::init">
+<area shape="rect" id="Node000001" title="Applies the defaults and starts listening." alt="" coords="5,624,173,668"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1PlayerController.html#acb2058e6e314bcac1ad55e39ec411341" title="Calls the parent&#39;s function for an event, logging a warning if it can&#39;t." alt="" coords="234,144,401,188"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,622,297,201,301,203,103,624"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="241,391,394,418"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="102,622,151,553,183,512,219,473,282,425,279,429,222,477,187,515,155,556,107,625"/>
+<area shape="rect" id="Node000013" href="$classinput_1_1PlayerController.html#a73bcc1a447688213c7df2234769151e6" title="Tells whether an event is meant for this controller." alt="" coords="234,488,401,532"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="113,621,160,582,219,542,233,537,230,541,222,547,164,586,117,625"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Node.html#aad1cba24836e1465fdab22b27e71bf27" title="Returns the parent and makes this node tick after it." alt="" coords="244,556,390,584"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="146,621,220,594,249,587,245,590,222,599,149,625"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1Node.html#a80dc9b4b0c1421f7f69798d19446b7cc" title="Asks the owner whether this node takes part in rendering, runtime input or gameplay ticks." alt="" coords="221,632,414,660"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="172,643,207,644,203,647,174,648"/>
+<area shape="rect" id="Node000019" href="$classinput_1_1PlayerController.html#ae4f08a946860210bd35ff0da9b2b22d6" title="Plays an effect on this controller&#39;s device." alt="" coords="234,684,401,728"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="172,665,221,679,216,681,174,670"/>
+<area shape="rect" id="Node000070" href="$classinput_1_1PlayerController.html#a15d9596c691efc7fca6f665c95be067e" title="Works out which actions the current layout and layer let through." alt="" coords="476,804,651,848"/>
+<area shape="poly" id="edge25_Node000001_Node000070" title=" " alt="" coords="115,666,164,703,222,738,464,800,460,803,220,743,161,708,115,671"/>
+<area shape="rect" id="Node000072" href="$classinput_1_1PlayerController.html#ad7ceb03e46aff032ec4a78e87a8ceed6" title="Switches to another layer of the same layout, for menus or vehicles." alt="" coords="234,804,401,848"/>
+<area shape="poly" id="edge27_Node000001_Node000072" title=" " alt="" coords="107,666,157,724,188,755,222,782,242,796,237,796,219,787,184,759,153,727,107,671"/>
+<area shape="rect" id="Node000073" href="$classinput_1_1PlayerController.html#aeca34c716ba4147bcd9980882dbe0c9e" title="Switches to another layout." alt="" coords="234,873,401,918"/>
+<area shape="poly" id="edge29_Node000001_Node000073" title=" " alt="" coords="99,666,118,708,143,760,178,812,222,859,229,865,223,864,219,862,174,816,139,762,113,711,98,671"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a7ec23f634f735c37e65ce4d258e7e082" title="Calls a method by name on the C++ type chain and on every attached script." alt="" coords="500,5,627,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="337,141,390,91,424,65,461,42,487,33,483,37,463,47,427,69,393,95,341,145"/>
+<area shape="rect" id="Node000005" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="492,57,636,102"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="380,141,461,111,483,105,479,109,463,116,383,145"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1Action.html#aff4fd5c8c4695f9b23bbadb7e72c2359" title="Returns the function a PlayerController calls on its parent." alt="" coords="462,125,665,153"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="400,155,449,150,444,153,403,159"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node.html#a25d28b613360ff4d7356599316440ec0" title="Returns true if call() with this name would reach something." alt="" coords="474,177,654,205"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="400,172,460,179,456,182,403,177"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="499,229,628,257"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="379,186,463,214,493,224,488,226,461,219,381,191"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="713,280,855,308"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="627,24,649,31,667,42,692,67,713,94,746,155,768,215,780,265,775,264,763,217,741,158,709,97,688,70,664,47,646,36,629,29"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="335,388,389,351,424,332,461,317,522,302,584,293,700,289,695,291,584,298,523,307,463,322,426,337,392,355,338,392"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="496,331,632,358"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="376,388,491,361,487,364,378,392"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1INodeOwner.html#a3a4daa20a490917a424910e3b9d1b297" title="Returns whether node listeners under this owner should receive events." alt="" coords="488,382,639,427"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="393,402,475,403,470,406,395,407"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="502,451,626,478"/>
+<area shape="poly" id="edge12_Node000009_Node000012" title=" " alt="" coords="377,416,491,445,486,447,378,421"/>
+<area shape="poly" id="edge14_Node000013_Node000004" title=" " alt="" coords="401,523,463,528,531,527,600,515,633,503,664,488,686,472,705,452,736,407,758,361,773,325,777,320,763,363,741,410,709,456,689,476,667,492,635,508,602,520,532,532,463,534,402,528"/>
+<area shape="poly" id="edge15_Node000013_Node000012" title=" " alt="" coords="400,492,488,477,484,480,403,497"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="496,552,631,580"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="390,566,483,566,478,568,392,571"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="494,604,633,632"/>
+<area shape="poly" id="edge18_Node000014_Node000016" title=" " alt="" coords="391,581,481,601,476,602,392,587"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1INodeOwner.html#aacdb77b9edd3de819c61c2502c088ff3" title="Records that to must tick after from." alt="" coords="488,656,640,700"/>
+<area shape="poly" id="edge19_Node000014_Node000017" title=" " alt="" coords="386,582,415,594,431,606,440,618,449,630,463,641,476,650,471,650,461,645,446,633,436,621,427,610,413,599,387,587"/>
+<area shape="poly" id="edge21_Node000018_Node000018" title=" " alt="" coords="278,631,272,623,277,613,292,607,317,605,344,608,360,616,355,617,343,613,317,611,294,613,280,617,277,623,283,632"/>
+<area shape="rect" id="Node000020" href="$group__api__ext__input.html#ga6fca828b83f9a886455704e6b0897ff9" title="Plays an effect." alt="" coords="498,748,630,776"/>
+<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="401,722,487,743,482,744,402,728"/>
+<area shape="poly" id="edge24_Node000020_Node000020" title=" " alt="" coords="526,747,520,739,525,729,540,723,564,721,590,724,605,733,600,733,588,729,564,727,541,729,528,733,525,739,531,748"/>
+<area shape="rect" id="Node000071" href="$classinput_1_1InputLayout.html#adddc6595904c8253f1cf58ce7f284d1f" title="Tells whether an action works in a layer." alt="" coords="714,804,854,848"/>
+<area shape="poly" id="edge26_Node000070_Node000071" title=" " alt="" coords="651,823,701,826,696,826,651,828"/>
+<area shape="poly" id="edge28_Node000072_Node000070" title=" " alt="" coords="401,823,464,825,458,826,402,828"/>
+<area shape="poly" id="edge30_Node000073_Node000070" title=" " alt="" coords="399,870,465,853,470,852,400,875"/>
+</map>

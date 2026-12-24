@@ -1,0 +1,7 @@
+<map id="steam::lobby::Result" name="steam::lobby::Result">
+<area shape="rect" id="Node000001" title="A lobby found by search()." alt="" coords="41,128,195,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,45,114,127,109,128,68,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,226,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,46,127,129,122,126,163,48"/>
+</map>

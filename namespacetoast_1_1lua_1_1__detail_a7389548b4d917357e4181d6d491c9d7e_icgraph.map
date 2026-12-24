@@ -1,0 +1,8 @@
+<map id="toast::lua::_detail::toQuat" name="toast::lua::_detail::toQuat">
+<area shape="rect" id="Node000001" title="Reads a quat, or a vec4 as (x, y, z, w)." alt="" coords="196,29,330,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="291,14,281,10,263,8,246,10,235,15,231,21,232,30,227,27,226,19,232,10,244,5,263,3,283,5,296,14"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="16,7,137,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,39,137,34,137,28,183,37"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert_3_01glm_1_1quat_01_4.html#ab44de5c9c1579e8d836b6300d926f4d3" title=" " alt="" coords="5,59,148,103"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,65,148,72,147,67,183,64"/>
+</map>

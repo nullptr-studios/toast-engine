@@ -1,0 +1,6 @@
+<map id="steam::net::connection" name="steam::net::connection">
+<area shape="rect" id="Node000001" title="Looks at the connection to a peer." alt="" coords="278,29,448,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="403,14,390,10,363,8,337,10,323,15,320,20,326,30,321,28,314,20,320,11,336,5,363,3,392,5,409,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,29,230,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,43,230,46,230,41,265,43"/>
+</map>

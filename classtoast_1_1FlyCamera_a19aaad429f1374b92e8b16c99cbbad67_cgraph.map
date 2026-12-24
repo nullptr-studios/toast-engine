@@ -1,0 +1,30 @@
+<map id="toast::FlyCamera::FlyCamera" name="toast::FlyCamera::FlyCamera">
+<area shape="rect" id="Node000001" title="Subscribes to window input, does nothing until the setting is on." alt="" coords="5,156,218,184"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="596,105,694,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,153,265,142,436,127,583,120,578,123,437,132,266,147,192,158"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1FlyCamera.html#aa9a6135c7f2c8dd8eccf4c0beadb7fa6" title="Sends the held key state as EditorCameraMoveState." alt="" coords="266,156,508,184"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="217,167,253,169,248,171,219,172"/>
+<area shape="rect" id="Node000007" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="293,256,481,284"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="152,182,334,249,330,252,152,187"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="604,104,598,96,603,87,619,81,645,79,673,81,690,90,684,90,672,86,645,84,620,86,607,91,603,96,610,105"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="797,29,967,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="683,102,782,67,812,61,807,63,783,72,685,107"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="832,157,932,185"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="694,127,820,157,815,157,694,132"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="782,105,982,133"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="694,117,770,119,764,120,695,122"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="841,28,835,20,840,11,856,5,882,3,910,5,926,14,921,14,908,10,882,8,857,10,844,15,840,20,846,29"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="841,104,835,96,840,87,856,81,882,79,910,81,926,90,921,90,908,86,882,84,857,86,844,91,840,96,846,106"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="460,153,583,131,579,133,462,158"/>
+<area shape="poly" id="edge13_Node000007_Node000004" title=" " alt="" coords="412,253,475,221,515,205,555,193,624,179,695,171,819,169,814,170,695,177,625,184,557,198,516,210,477,226,414,258"/>
+<area shape="rect" id="Node000008" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="556,231,734,258"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="481,258,543,254,538,255,482,263"/>
+<area shape="rect" id="Node000009" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="814,332,950,360"/>
+<area shape="poly" id="edge14_Node000007_Node000009" title=" " alt="" coords="482,280,735,318,801,331,796,331,734,323,481,285"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="599,332,691,360"/>
+<area shape="poly" id="edge15_Node000007_Node000013" title=" " alt="" coords="437,282,587,328,582,328,437,287"/>
+<area shape="rect" id="Node000014" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="558,384,732,412"/>
+<area shape="poly" id="edge16_Node000007_Node000014" title=" " alt="" coords="409,281,474,324,557,369,577,379,572,378,555,374,471,328,407,287"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="604,229,598,222,603,212,619,206,645,204,673,207,690,215,684,215,672,212,645,209,620,211,607,216,603,221,610,231"/>
+<area shape="poly" id="edge17_Node000014_Node000009" title=" " alt="" coords="711,381,798,364,803,363,712,386"/>
+</map>

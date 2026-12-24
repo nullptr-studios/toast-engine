@@ -1,0 +1,22 @@
+<map id="toast::params::Registry::waitForApply" name="toast::params::Registry::waitForApply">
+<area shape="rect" id="Node000001" title="Blocks until one full applyPending() pass that started after this call has finished." alt="" coords="5,161,179,206"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#a76cd12b9e51a9f4c8c8d267414e50b08" title="Applies every queued write, then runs pending restore, save and per&#45;group save requests." alt="" coords="235,126,408,171"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,168,222,162,218,165,180,172"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/get_id.html#" title=" " alt="" coords="476,5,646,33"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="130,158,176,134,226,111,291,87,344,72,464,42,493,36,488,39,466,47,345,77,293,92,228,116,178,139,134,163"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="249,196,394,240"/>
+<area shape="poly" id="edge9_Node000001_Node000016" title=" " alt="" coords="179,194,236,203,231,206,180,199"/>
+<area shape="rect" id="Node000017" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/sleep_for.html#" title=" " alt="" coords="227,264,417,292"/>
+<area shape="poly" id="edge10_Node000001_Node000017" title=" " alt="" coords="132,203,178,228,228,250,247,259,242,259,226,255,176,232,132,209"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Registry.html#adb2bcdbefd3a2e9a7241a59e4c984bbe" title="Finds a param by full path." alt="" coords="474,57,648,102"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,123,470,105,465,107,402,128"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="350,124,411,77,464,42,482,37,477,40,466,47,414,82,353,128"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1ParamBase.html#a45da5a64406ccb011224b384fcdbfac5" title="Returns the group this param belongs to." alt="" coords="465,126,657,171"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="408,146,452,148,447,149,410,151"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1params_1_1Registry.html#a3e60724615e7b9a1d574a3b26251a4c6" title="Returns every live group in construction order &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;safe&lt;/spa..." alt="" coords="474,196,648,240"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="401,169,470,190,465,191,401,174"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1params_1_1ParamBase.html#abf2996f20c0679992a96638643e2975d" title="Returns the display and storage kind." alt="" coords="465,265,657,310"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="398,169,419,181,435,199,443,217,451,234,467,251,473,257,468,256,463,254,447,237,439,219,431,202,415,185,398,174"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1params_1_1ParamBase.html#a90fd56d9f827075f3e5ca95c70af4efc" title="Sets or clears one layer&#39;s value and resolves which value is in effect." alt="" coords="465,334,657,379"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="403,169,419,181,433,199,440,217,444,252,447,286,454,303,467,320,471,326,465,324,463,324,449,306,442,288,438,253,435,219,428,202,415,185,402,174"/>
+</map>

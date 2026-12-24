@@ -1,0 +1,17 @@
+<map id="input::LastInputType" name="input::LastInputType">
+<area shape="rect" id="Node000001" title="Sent when the player switches to another device, the moment to change button prompts." alt="" coords="160,347,312,374"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="36,224,259,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,262,229,346,223,346,165,266"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,50,55,97,53,124,58,150,71,172,88,192,127,222,122,224,85,196,67,175,53,152,48,124,50,95,71,44"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="68,114,209,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="98,44,134,113,129,114,98,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="209,5,268,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,46,257,81,261,121,257,163,250,183,240,201,227,215,210,225,207,221,224,211,236,198,246,181,252,162,255,121,252,82,246,51"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="214,47,153,116,149,112,217,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="119,153,112,177,113,199,120,211,132,223,126,223,116,214,108,200,106,176,117,158"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="303,224,390,251"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="327,262,249,348,246,344,322,263"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="297,106,436,151"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="361,164,351,225,346,222,358,168"/>
+</map>

@@ -1,0 +1,37 @@
+<map id="_detail::run" name="_detail::run">
+<area shape="rect" id="Node000001" title="Extracts the pack named on the command line." alt="" coords="5,204,100,232"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/absolute.html#" title=" " alt="" coords="161,5,342,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,203,65,170,83,127,110,82,146,44,157,38,154,42,149,48,114,85,88,129,70,172,60,204"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/canonical.html#" title=" " alt="" coords="158,57,345,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="58,203,91,149,116,119,146,94,157,90,154,94,149,99,120,123,95,152,63,205"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="168,109,334,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="75,202,147,163,165,157,161,161,149,168,79,205"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/current_path.html#" title=" " alt="" coords="148,177,355,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="99,209,134,205,130,209,102,214"/>
+<area shape="rect" id="Node000006" href="$classpack_1_1PackReader.html#a2b3568d5a098dfc7cd3ad84856783394" title="All entries, in file&#45;table order (sorted by hash for packs the packer wrote)." alt="" coords="157,229,346,257"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="99,222,143,227,139,231,102,226"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="590,393,684,421"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="74,230,110,249,149,266,207,281,258,286,348,283,392,282,437,284,487,295,544,317,586,346,618,381,613,381,582,350,541,322,486,300,437,290,392,287,348,288,258,291,206,286,147,271,107,254,76,235"/>
+<area shape="rect" id="Node000008" href="$classpack_1_1PackReader.html#a8474a624423de6d975cb3be3e9d54ebd" title="Reads one entry&#39;s bytes, decompressing them if needed." alt="" coords="148,355,355,382"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="65,229,102,268,149,310,207,346,202,348,146,315,99,272,66,235"/>
+<area shape="rect" id="Node000011" href="$classconsole_1_1Progress.html#abcbb268beaf72746aa95f4e87a6a1db8" title="Redraws the bar." alt="" coords="180,549,323,594"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="62,229,150,393,231,535,226,536,145,395,61,235"/>
+<area shape="rect" id="Node000009" href="$namespacepack.html#aa0689cd7d91124f600e0e831456f3e11" title="Decompresses one LZ4 block." alt="" coords="403,355,542,382"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="355,366,390,367,385,370,357,371"/>
+<area shape="rect" id="Node000010" href="$namespacepack.html#a21abbe9d350e0f16cd68950f3ba33c95" title="Reads size bytes at an absolute offset." alt="" coords="406,431,539,458"/>
+<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="294,380,418,424,413,426,294,386"/>
+<area shape="poly" id="edge10_Node000009_Node000007" title=" " alt="" coords="534,380,578,392,573,393,535,386"/>
+<area shape="poly" id="edge9_Node000009_Node000009" title=" " alt="" coords="444,354,439,346,443,336,454,330,473,328,492,331,504,339,499,340,491,336,473,333,456,335,447,340,445,345,449,355"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="536,428,577,420,573,422,537,433"/>
+<area shape="poly" id="edge13_Node000010_Node000010" title=" " alt="" coords="444,430,439,422,443,412,454,406,473,404,492,407,504,415,499,415,491,412,473,409,456,411,447,416,445,421,449,431"/>
+<area shape="poly" id="edge16_Node000011_Node000007" title=" " alt="" coords="320,546,453,500,541,467,603,432,608,429,544,472,455,505,322,551"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/io/manip/flush.html#" title=" " alt="" coords="432,532,513,560"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="323,560,419,551,414,553,324,566"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="434,584,512,612"/>
+<area shape="poly" id="edge17_Node000011_Node000013" title=" " alt="" coords="323,577,421,591,416,592,324,582"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="436,636,510,664"/>
+<area shape="poly" id="edge18_Node000011_Node000014" title=" " alt="" coords="317,591,423,631,418,632,316,597"/>
+<area shape="rect" id="Node000015" href="$namespaceconsole.html#ad49dc153a2899f62678916fb1185e1f1" title="Width of the terminal window in columns." alt="" coords="415,712,530,740"/>
+<area shape="poly" id="edge19_Node000011_Node000015" title=" " alt="" coords="286,592,442,702,436,704,284,596"/>
+<area shape="poly" id="edge20_Node000015_Node000015" title=" " alt="" coords="444,710,439,703,443,694,454,687,473,685,492,688,504,697,499,696,491,693,473,691,456,693,447,697,445,703,449,713"/>
+</map>

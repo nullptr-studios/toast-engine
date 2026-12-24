@@ -1,0 +1,9 @@
+<map id="engine/src/toast/extensions/extension_events.hpp" name="engine/src/toast/extensions/extension_events.hpp">
+<area shape="rect" id="Node000001" title="Events the extension manager sends: build and reload progress, updates, missing types." alt="" coords="229,5,430,50"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html" title=" " alt="" coords="5,106,206,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="264,57,139,108,137,103,259,55"/>
+<area shape="rect" id="Node000003" href="$extension__events_8cpp.html" title=" " alt="" coords="229,98,430,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="331,64,332,99,327,96,328,68"/>
+<area shape="rect" id="Node000004" href="$extension__manager_8cpp.html" title="Folder layout under the cache, per extension id:" alt="" coords="453,98,654,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="398,54,503,97,497,98,397,59"/>
+</map>

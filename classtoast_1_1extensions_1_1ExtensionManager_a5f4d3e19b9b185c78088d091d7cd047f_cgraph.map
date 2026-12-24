@@ -1,0 +1,13 @@
+<map id="toast::extensions::ExtensionManager::order" name="toast::extensions::ExtensionManager::order">
+<area shape="rect" id="Node000001" title="Sorts m_entries into load order: dependencies first, after_dependencies ones as late as they can go; ..." alt="" coords="5,77,190,122"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a09859d2748d45eda6f0f6754f7fc1a63" title="Finds an extension by manifest id." alt="" coords="238,5,442,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,74,250,53,246,56,176,79"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="490,86,631,114"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="190,104,476,104,473,109,190,110"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="190,90,476,90,473,95,190,95"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="293,148,386,176"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="187,120,280,146,275,147,187,125"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="253,200,426,228"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="129,120,180,154,239,185,261,196,255,195,237,190,177,158,128,125"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="411,48,504,80,499,81,411,53"/>
+</map>

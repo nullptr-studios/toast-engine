@@ -1,0 +1,15 @@
+<map id="discord::lobby::chat" name="discord::lobby::chat">
+<area shape="rect" id="Node000001" title="Sends a message to the lobby." alt="" coords="5,81,153,109"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="49,81,44,72,48,63,60,57,79,55,99,57,112,65,106,67,98,62,79,60,62,62,52,67,50,72,54,81"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="201,81,298,109"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="152,93,188,94,183,96,153,98"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="219,80,215,72,219,63,230,57,249,55,270,57,282,66,277,66,268,62,249,60,232,62,222,67,220,72,224,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="360,29,531,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="298,80,378,61,373,62,299,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="396,81,495,109"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="298,93,383,95,378,96,299,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="346,157,545,185"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="288,107,396,151,391,152,287,112"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="411,28,406,20,411,11,424,5,446,3,469,5,483,14,478,14,467,10,446,8,425,10,414,15,412,20,417,30"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="412,156,406,148,411,139,424,133,446,131,469,133,483,142,478,142,467,138,446,136,425,138,414,143,412,148,416,158"/>
+</map>

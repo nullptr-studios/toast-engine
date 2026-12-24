@@ -1,5 +1,5 @@
 <map id="toast::World" name="toast::World">
-<area shape="rect" id="Node000001" title=" " alt="" coords="27,81,126,109"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html" title=" " alt="" coords="5,5,148,33"/>
+<area shape="rect" id="Node000001" title="The runtime node owner, there&#39;s exactly one, and the engine creates it at startup." alt="" coords="27,81,126,109"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html" title="Base class for anything that allocates nodes and owns their memory." alt="" coords="5,5,148,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,47,79,81,74,80,75,51"/>
 </map>

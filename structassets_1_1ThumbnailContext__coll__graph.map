@@ -1,0 +1,15 @@
+<map id="assets::ThumbnailContext" name="assets::ThumbnailContext">
+<area shape="rect" id="Node000001" title="In/out block for AssetTypeInfo::thumbnail, filled by the editor&#39;s asset browser." alt="" coords="219,207,410,234"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,160,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,139,205,180,272,206,267,206,202,185,118,144"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="183,106,270,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,143,305,206,300,206,247,148"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="175,5,278,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="228,46,229,106,224,104,225,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="294,106,396,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="339,147,321,208,317,204,334,150"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="420,106,614,134"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="479,140,342,209,341,204,474,141"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="453,5,581,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="519,47,519,107,515,104,515,51"/>
+</map>

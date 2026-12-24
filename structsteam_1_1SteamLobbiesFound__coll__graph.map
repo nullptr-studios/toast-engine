@@ -1,0 +1,15 @@
+<map id="steam::SteamLobbiesFound" name="steam::SteamLobbiesFound">
+<area shape="rect" id="Node000001" title="lobby::search() finished" alt="" coords="98,324,299,352"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,216,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,261,191,324,185,324,136,266"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="42,5,201,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="110,45,94,106,93,133,95,160,106,206,100,206,90,160,87,133,89,106,108,50"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="104,106,245,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="136,44,170,105,165,106,135,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="248,5,307,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="288,45,298,78,302,114,299,151,293,168,283,185,258,196,214,209,211,204,257,191,279,181,288,166,294,150,297,114,293,79,286,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="251,46,190,107,186,104,255,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="124,145,114,159,108,182,108,207,103,206,102,182,110,156,127,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="239,215,334,243"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="269,254,211,326,208,322,264,256"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="toast::gizmo::translateShape" name="toast::gizmo::translateShape">
+<area shape="rect" id="Node000001" title="Builds the standard move gizmo: three axis arrows (handles 0&#45;2) and three plane quads (3&#45;5),..." alt="" coords="5,29,214,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="73,28,68,20,72,11,87,5,110,3,134,5,149,14,143,14,133,10,109,8,88,10,76,15,73,20,79,29"/>
+</map>

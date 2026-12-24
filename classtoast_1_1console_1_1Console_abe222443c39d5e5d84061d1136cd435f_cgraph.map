@@ -1,0 +1,5 @@
+<map id="toast::console::Console::setRestart" name="toast::console::Console::setRestart">
+<area shape="rect" id="Node000001" title="Forwards to Model::setRestart()." alt="" coords="5,5,178,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#aedde381b62568b5d9962816f24b7f96d" title="Sets what reload runs." alt="" coords="226,5,386,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,25,213,27,207,28,178,30"/>
+</map>

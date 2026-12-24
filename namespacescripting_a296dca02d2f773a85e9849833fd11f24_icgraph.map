@@ -1,0 +1,8 @@
+<map id="scripting::assetProxyNewindex" name="scripting::assetProxyNewindex">
+<area shape="rect" id="Node000001" title="__newindex for Asset: always raises &quot;Asset &#39;...&#39; is read&#45;only&quot;" alt="" coords="386,29,608,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="535,14,523,10,497,8,473,10,460,15,457,20,462,30,458,28,451,20,456,11,472,5,497,3,524,5,540,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,21,338,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="368,43,338,46,338,41,373,43"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,21,148,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="177,43,148,46,148,41,183,43"/>
+</map>

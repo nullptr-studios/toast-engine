@@ -1,0 +1,4 @@
+<map id="editor::IWorkspace::allocateNode" name="editor::IWorkspace::allocateNode">
+<area shape="rect" id="Node000001" title="Allocates a node that belongs to the workspace but sits in no tree." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="48,28,47,19,52,11,62,5,77,3,92,5,103,14,97,14,90,10,76,8,64,10,56,14,53,20,53,29"/>
+</map>

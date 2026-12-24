@@ -1,0 +1,19 @@
+<map id="assets::AssetManager::load" name="assets::AssetManager::load">
+<area shape="rect" id="Node000001" title="Returns the cached asset or loads it." alt="" coords="5,229,170,274"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a991890cd450725d5426da953133cca5c" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="218,140,382,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,226,233,189,228,192,143,231"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1AssetManager.html#a6ed5a36465e5266bee9aa3c19a7e34d3" title="Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures." alt="" coords="430,229,594,274"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="170,249,415,249,413,254,170,254"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="642,260,807,304"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="170,259,293,273,430,283,512,285,594,283,629,285,624,285,594,288,512,290,430,288,292,278,170,264"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="450,5,574,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="319,137,366,90,396,65,429,44,445,38,440,41,431,48,399,70,370,94,323,141"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="430,57,594,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="341,136,429,94,448,89,444,92,431,99,343,141"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1AssetManager.html#a352f8eab5e30bac2eab41b1e73516353" title="Returns the virtual path of uid." alt="" coords="430,109,594,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="382,147,417,145,412,146,383,153"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="444,177,580,205"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="382,171,431,179,426,180,382,176"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="355,182,446,222,440,222,354,187"/>
+<area shape="poly" id="edge7_Node000007_Node000009" title=" " alt="" coords="595,260,630,268,624,268,594,266"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="steam::net::accept" name="steam::net::accept">
+<area shape="rect" id="Node000001" title="Accepts a peer that isn&#39;t in the lobby, after SteamSessionRequest." alt="" coords="278,36,420,64"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="387,20,375,17,349,15,325,17,311,21,308,27,314,36,309,35,303,27,308,17,324,11,349,9,376,12,392,21"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,5,230,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="260,39,227,36,227,31,265,38"/>
+<area shape="rect" id="Node000003" href="$structsteam_1_1__detail_1_1Net.html#ace0e63ff3f7a307d697a661fb8f5f974" title="A peer wants to talk." alt="" coords="45,57,190,102"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="259,61,191,73,190,67,265,60"/>
+</map>

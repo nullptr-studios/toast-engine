@@ -1,0 +1,10 @@
+<map id="steam::_detail::Boards" name="steam::_detail::Boards">
+<area shape="rect" id="Node000001" title=" " alt="" coords="817,56,984,84"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="451,5,710,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="726,44,819,59,814,59,726,50"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,52,157,97"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="171,52,180,50,319,36,453,30,448,32,320,41,181,56,173,57"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="475,78,686,156"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="132,102,181,120,257,132,334,136,408,135,472,132,477,132,408,140,334,142,256,138,180,125,132,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="701,97,793,83,814,83,820,82,793,89,702,102"/>
+</map>

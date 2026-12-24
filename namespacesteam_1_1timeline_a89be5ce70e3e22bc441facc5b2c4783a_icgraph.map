@@ -1,0 +1,6 @@
+<map id="steam::timeline::setPhaseAttribute" name="steam::timeline::setPhaseAttribute">
+<area shape="rect" id="Node000001" title="Sets a text of the current phase, such as a final score." alt="" coords="260,29,451,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="394,14,381,10,355,8,332,10,318,15,312,21,313,30,309,27,307,19,315,10,331,5,355,3,382,5,399,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,38,212,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,52,212,54,212,49,247,51"/>
+</map>

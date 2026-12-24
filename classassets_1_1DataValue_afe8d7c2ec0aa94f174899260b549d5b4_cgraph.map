@@ -1,0 +1,5 @@
+<map id="assets::DataValue::UID" name="assets::DataValue::UID">
+<area shape="rect" id="Node000001" title="Reads a node_t or asset_t, asserts on any other type." alt="" coords="5,5,176,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="224,5,331,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,17,211,19,206,19,176,22"/>
+</map>

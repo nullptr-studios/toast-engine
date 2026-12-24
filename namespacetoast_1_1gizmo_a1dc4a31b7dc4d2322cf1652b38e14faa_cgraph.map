@@ -1,0 +1,13 @@
+<map id="toast::gizmo::translate" name="toast::gizmo::translate">
+<area shape="rect" id="Node000001" title="Shows a move gizmo." alt="" coords="5,68,174,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="49,68,43,59,48,49,64,43,90,41,117,44,134,52,128,53,116,49,89,47,65,49,51,53,48,59,54,67"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo.html#a58aa3c31df15ab36113642cac9f183fa" title="Shows a custom gizmo, see IGizmos::custom()." alt="" coords="247,29,405,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,65,234,58,229,59,174,71"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1gizmo.html#a02de4843ce2b3df896e45554f74b16e0" title="Builds the standard move gizmo: three axis arrows (handles 0&#45;2) and three plane quads (3&#45;5),..." alt="" coords="222,105,430,133"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="174,92,221,102,216,103,174,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="287,28,281,20,286,11,301,5,326,3,352,5,368,14,363,14,351,10,326,8,302,10,290,15,286,20,292,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="478,29,623,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="405,41,465,43,460,44,406,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="512,28,506,20,511,11,526,5,551,3,577,5,593,14,588,14,576,10,551,8,527,10,514,15,511,20,517,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="287,104,281,96,286,87,301,81,326,79,352,81,368,90,363,90,351,86,326,84,302,86,290,91,286,96,292,106"/>
+</map>

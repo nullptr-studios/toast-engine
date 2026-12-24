@@ -1,0 +1,14 @@
+<map id="toast::console::Model::describe" name="toast::console::Model::describe">
+<area shape="rect" id="Node000001" title="Reads a pin&#39;s current label and value." alt="" coords="5,61,166,106"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="504,5,597,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,58,172,43,213,31,287,20,361,14,491,15,486,17,361,19,287,25,214,36,174,48,136,63"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="450,120,651,148"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,98,214,106,327,118,437,129,432,129,327,124,213,111,166,103"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="214,69,402,97"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="166,81,201,83,195,84,167,86"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="362,66,486,36,492,35,364,71"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="378,95,469,116,463,116,377,100"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="269,68,264,60,268,51,283,45,308,43,334,45,350,54,344,54,333,50,308,48,285,50,272,55,269,60,275,70"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="478,68,623,96"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="402,80,465,82,459,83,403,85"/>
+</map>

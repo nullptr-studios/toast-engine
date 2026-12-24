@@ -1,0 +1,9 @@
+<map id="toast::EditorCameraController::View" name="toast::EditorCameraController::View">
+<area shape="rect" id="Node000001" title="Plain&#45;data camera state, saved across a hot reload by the editor extension." alt="" coords="14,285,230,329"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,58,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="28,46,27,92,28,147,37,205,46,233,59,259,82,283,77,285,55,262,41,235,32,206,22,147,21,92,27,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="97,5,147,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="125,48,125,284,120,284,120,49"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="212,5,307,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,46,271,93,270,149,259,208,248,237,232,262,219,276,203,286,201,282,216,272,228,259,243,234,254,207,265,149,266,93,263,51"/>
+</map>

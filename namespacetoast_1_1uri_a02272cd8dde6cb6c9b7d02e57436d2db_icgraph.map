@@ -1,0 +1,32 @@
+<map id="toast::uri::root" name="toast::uri::root">
+<area shape="rect" id="Node000001" title="Returns a folder scheme&#39;s root." alt="" coords="672,183,786,211"/>
+<area shape="poly" id="edge16_Node000001_Node000001" title=" " alt="" coords="761,168,751,164,729,162,708,164,697,168,694,174,699,184,694,182,689,174,693,165,707,159,729,157,753,159,767,168"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a52180ecd7a8c888acbabca20730c8104" title="Returns the folder behind config://." alt="" coords="206,5,370,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="714,168,700,141,680,109,654,79,623,55,593,41,561,30,495,18,429,15,371,18,370,13,429,10,495,13,563,25,595,36,626,51,658,75,684,106,704,139,719,170"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1uri.html#a8584101f40116f60d76f17bf594592c8" title="Turns a path back into a URI, using the folder that contains it most closely." alt="" coords="456,88,603,116"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="696,173,662,152,623,130,595,119,595,114,625,125,665,147,701,174"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1AssetManager.html#a8bbd0dc814b6dfb7f48abd8918beab81" title="Returns the folder behind cache://." alt="" coords="448,140,612,185"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="654,185,612,179,612,174,660,184"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1AssetManager.html#a3cb1484819c93ddb448a11a703fda0a5" title="Returns the folder behind project://." alt="" coords="448,209,612,254"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="654,210,613,220,612,215,660,209"/>
+<area shape="rect" id="Node000011" href="$namespacetoast_1_1uri.html#aa2644554019f6e0a060892d12e76fbb6" title="Registers (or replaces) a scheme backed by a folder." alt="" coords="435,302,624,330"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="698,219,626,269,561,304,559,299,623,264,693,221"/>
+<area shape="rect" id="Node000017" href="$classassets_1_1AssetManager.html#a45ef9e2d7e13245edcf4d4a54700ed49" title="Returns the folder behind saved://." alt="" coords="448,353,612,398"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="716,224,681,285,655,316,626,343,606,355,605,350,623,339,651,312,676,282,712,226"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="5,128,141,156"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,58,190,65,136,98,94,130,90,126,133,94,187,60,202,55"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="562,73,552,69,530,67,509,69,498,74,495,79,500,89,495,87,490,80,494,70,508,64,530,62,553,64,567,73"/>
+<area shape="rect" id="Node000005" href="$engine_8cpp.html#a43c41d55a12762e7cd3f834ef26c03f2" title="Runs an asset type&#39;s importer on a source file." alt="" coords="215,98,361,126"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="438,107,362,111,361,106,443,105"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="323,83,312,79,288,76,266,78,253,83,250,89,256,97,251,97,245,89,250,79,264,73,288,71,313,74,328,82"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="189,164,387,209"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="429,214,388,208,387,202,435,213"/>
+<area shape="poly" id="edge14_Node000011_Node000011" title=" " alt="" coords="562,286,552,283,530,280,509,282,498,287,495,293,500,302,495,300,490,293,494,283,508,277,530,275,553,278,567,287"/>
+<area shape="rect" id="Node000012" href="$classassets_1_1AssetManager.html#a7e57e78b70e4a015b227f3fd75bb7211" title="Registers a project asset database as a URI scheme, e.g." alt="" coords="206,233,370,278"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="454,298,370,279,371,273,459,297"/>
+<area shape="rect" id="Node000014" href="$namespacetoast_1_1uri.html#ae08cdc3b43a435c70f393c4f45ef357e" title="Registers (or replaces) a scheme backed by a function, such schemes are skipped by fromPath()." alt="" coords="193,302,382,330"/>
+<area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="417,316,383,318,383,313,422,315"/>
+<area shape="rect" id="Node000015" href="$classassets_1_1AssetManager.html#acde6c14665443b8bec3a3a58e5619ba7" title="Registers the built&#45;in URI schemes (project, artwork, cache, saved, core, config)." alt="" coords="206,353,370,398"/>
+<area shape="poly" id="edge15_Node000011_Node000015" title=" " alt="" coords="459,333,371,358,370,353,454,334"/>
+<area shape="poly" id="edge12_Node000012_Node000003" title=" " alt="" coords="199,227,187,223,133,191,92,159,92,154,136,186,190,219,204,226"/>
+</map>

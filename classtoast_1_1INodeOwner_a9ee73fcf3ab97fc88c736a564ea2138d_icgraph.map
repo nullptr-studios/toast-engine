@@ -1,0 +1,10 @@
+<map id="toast::INodeOwner::isEditing" name="toast::INodeOwner::isEditing">
+<area shape="rect" id="Node000001" title="Returns whether the owner is an editor workspace in edit mode." alt="" coords="402,40,552,85"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="507,24,497,21,477,19,459,21,448,25,443,31,444,41,439,38,438,30,444,21,457,15,477,13,498,16,513,25"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a2e48e3ff7c9140306edb434cc1d2024c" title="Returns whether game time moves forward in this owner." alt="" coords="204,5,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="384,47,354,43,354,38,390,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#aca04da31435994da0447b93edf2079ec" title="Calls Node::reloadScripts() on every node that uses a script." alt="" coords="204,75,354,119"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="390,78,355,87,354,81,384,78"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" title="Implements Node::search()." alt="" coords="5,75,156,119"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="186,97,156,100,156,94,191,97"/>
+</map>

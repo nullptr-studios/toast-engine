@@ -1,0 +1,23 @@
+<map id="input::Bind" name="input::Bind">
+<area shape="rect" id="Node000001" title="One [[bind]] of an action: a keycode, the triggers that decide when it counts, and the modifiers that..." alt="" coords="844,248,935,276"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="214,203,300,231"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="316,218,820,254,846,258,840,259,819,259,316,223"/>
+<area shape="rect" id="Node000004" href="$structinput_1_1KeyCode.html" title="A parsed keycode, everything needed to sample it." alt="" coords="552,124,672,152"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="315,203,493,166,560,152,555,153,494,171,316,208"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,194,144,239"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="158,214,216,215,212,218,160,219"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="671,155,744,182,821,217,870,248,864,247,818,222,742,187,671,160"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="216,12,299,40"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="314,25,401,34,448,44,494,58,552,89,597,124,591,124,549,93,492,63,447,49,400,39,315,30"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="210,68,304,96"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="319,85,494,109,555,123,550,124,493,114,320,91"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="232,124,282,152"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="297,135,554,136,550,140,298,141"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="522,286,702,331"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="717,296,819,279,840,277,846,276,820,284,718,301"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="193,332,321,360"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="336,335,345,334,524,318,519,319,346,339,337,340"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="517,360,707,404"/>
+<area shape="poly" id="edge11_Node000010_Node000009" title=" " alt="" coords="298,365,346,381,389,388,433,391,520,392,514,392,433,397,388,393,345,387,297,370"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="721,360,771,345,818,323,850,300,874,277,879,275,854,304,821,328,773,350,722,366"/>
+</map>

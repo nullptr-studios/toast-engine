@@ -1,0 +1,19 @@
+<map id="audio::MusicMarker" name="audio::MusicMarker">
+<area shape="rect" id="Node000001" title="Sent when a track passes a named marker on its timeline." alt="" coords="274,324,422,352"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="45,224,261,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,256,324,323,319,325,191,261"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,49,62,71,55,97,52,124,58,150,72,172,90,192,131,222,126,224,87,196,68,175,53,152,47,124,49,96,57,69,70,44"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="68,114,209,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="99,44,134,113,129,114,98,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="209,5,268,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,46,257,81,260,121,256,163,241,201,227,215,210,225,208,221,224,211,236,198,251,161,255,121,252,82,246,51"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="214,47,153,116,149,112,217,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="123,154,118,178,120,199,138,223,133,223,115,201,113,177,121,159"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="304,224,391,251"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="350,265,350,325,345,322,346,269"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="297,106,436,151"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="362,164,352,225,348,222,358,168"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="415,224,510,251"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="442,261,400,302,368,326,366,321,397,298,437,263"/>
+</map>

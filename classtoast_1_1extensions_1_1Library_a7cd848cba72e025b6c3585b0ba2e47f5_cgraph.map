@@ -1,0 +1,14 @@
+<map id="toast::extensions::Library::Library" name="toast::extensions::Library::Library">
+<area shape="rect" id="Node000001" title="Takes over other&#39;s handle." alt="" coords="5,35,147,79"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1Library.html#a50f8dc74dcca8f6f49d63dbe8ed1cb17" title="An empty handle." alt="" coords="195,35,336,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,54,182,56,177,58,147,60"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="229,33,228,25,234,16,247,10,265,8,286,10,299,19,294,19,284,16,265,13,248,15,237,20,233,26,234,35"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1Library.html#a52594c46d71a4dd4d38661618df35fb5" title=" " alt="" coords="573,5,715,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="332,31,384,20,473,14,561,19,555,19,474,19,384,25,333,37"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1Library.html#ad932a97768dd53d2a2cefd5067a09699" title="Copies a library and its neighbors into shadow and loads the copy." alt="" coords="384,35,525,79"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="336,63,371,66,366,66,336,68"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="384,104,525,149"/>
+<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="329,77,380,98,375,98,328,83"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="381,49,352,51,351,45,386,48"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="525,43,561,40,556,41,526,49"/>
+</map>

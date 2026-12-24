@@ -1,0 +1,6 @@
+<map id="scripting::_detail::pushBinding" name="scripting::_detail::pushBinding">
+<area shape="rect" id="Node000001" title="Pushes a userdata holding a shared_ptr copy of the binding; __gc releases it." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="36,28,35,19,41,10,53,5,70,3,89,5,101,13,96,14,87,10,70,8,54,10,45,14,41,21,42,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/destroy_at.html#" title=" " alt="" coords="183,38,301,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,49,170,51,164,52,135,54"/>
+</map>

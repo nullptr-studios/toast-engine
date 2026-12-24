@@ -1,0 +1,9 @@
+<map id="input::CursorTrigger::CursorTrigger" name="input::CursorTrigger::CursorTrigger">
+<area shape="rect" id="Node000001" title="Reads space (1) and delta (false)." alt="" coords="5,21,154,66"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="202,29,366,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,41,189,43,184,43,154,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="253,28,248,20,252,11,264,5,284,3,305,5,318,14,313,14,304,10,284,8,265,10,255,15,253,20,257,30"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="414,29,512,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="366,41,401,43,396,43,366,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="432,28,427,20,431,11,443,5,463,3,485,5,497,15,492,14,483,10,463,8,445,10,435,15,432,20,437,30"/>
+</map>

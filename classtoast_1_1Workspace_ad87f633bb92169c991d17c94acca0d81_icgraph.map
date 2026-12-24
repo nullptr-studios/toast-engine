@@ -1,5 +1,9 @@
 <map id="toast::Workspace::Workspace" name="toast::Workspace::Workspace">
-<area shape="rect" id="Node000001" title="Creates a new workspace rooted at a single fresh node of the given type." alt="" coords="281,5,493,33"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a3d51ba78b03318129802006b5267f5cc" title="Downcast helper for owners that need Workspace&#45;specific state." alt="" coords="5,5,233,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,19,233,22,233,17,268,19"/>
+<area shape="rect" id="Node000001" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="281,65,493,93"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a7adb6e072c702677ca7eecbd2f274535" title="Returns this as a Workspace, for code holding an INodeOwner." alt="" coords="5,5,233,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="304,62,232,47,185,36,184,31,233,42,310,61"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a73c6361bd37178c8a8f84caa7cdc441d" title="Starts this workspace&#39;s editor camera where another&#39;s is." alt="" coords="27,57,211,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,80,212,82,211,77,268,78"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="38,126,200,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="318,97,201,130,199,125,313,98"/>
 </map>

@@ -1,0 +1,6 @@
+<map id="toast::gizmo_layout::planeAlpha" name="toast::gizmo_layout::planeAlpha">
+<area shape="rect" id="Node000001" title="Returns how visible a plane square is, fading it out as it turns edge&#45;on to the camera." alt="" coords="247,29,397,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="356,14,344,10,322,8,301,10,289,15,284,21,285,30,280,27,278,19,286,10,300,5,322,3,346,5,361,14"/>
+<area shape="rect" id="Node000002" href="$gizmo__builder_8hpp.html#ade4ad373334bd1a3ad9d6b7d9f56f94a" title="Appends the gizmo and size dots described by state to out." alt="" coords="5,38,199,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,52,199,54,199,49,234,51"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="scripting::_detail::noteBusyTarget" name="scripting::_detail::noteBusyTarget">
+<area shape="rect" id="Node000001" title="Logs once per caller/target pair (at most 32 pairs) that a call was queued, suggesting interactsWith(..." alt="" coords="681,75,812,119"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="777,59,767,56,746,53,728,55,716,60,712,66,712,76,708,73,706,65,713,56,727,50,747,48,768,50,783,59"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a6e654ef65c2d5cf52e61fcc317a75c75" title="Calls self:&lt;fn_name&gt;() on every script that has it, or queues it." alt="" coords="456,5,633,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="664,70,612,53,612,48,669,70"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#ae32366e45abd75badff314bcbe51e955" title="Calls a script function on every script with converted arguments, or queues it." alt="" coords="456,75,633,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="663,97,634,100,634,94,669,97"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptRuntime.html#ada7db9b5af14e687342683c436ff4a7a" title="Sets a top&#45;level var on the first script that has it, or queues the write." alt="" coords="231,135,408,179"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="669,123,634,134,517,150,409,158,408,152,516,145,633,129,663,124"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptRuntime.html#a6d7debcb045c7072682e90f2c57c0389" title="Calls a script function with arguments taken from another Lua stack." alt="" coords="231,15,408,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="441,70,406,63,406,57,446,70"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptRuntime.html#a167c2cd32b4cc951e5caf171cb3f5394" title="Not copyable." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="439,99,183,100,183,94,441,95"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="216,65,182,77,180,72,221,63"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="216,130,181,123,181,117,221,130"/>
+</map>

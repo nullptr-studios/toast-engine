@@ -1,0 +1,13 @@
+<map id="input::InputSystem::addBuiltinDevices" name="input::InputSystem::addBuiltinDevices">
+<area shape="rect" id="Node000001" title="Adds the keyboard, the mouse and the gamepads." alt="" coords="5,65,153,110"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#ad1db1c1dac0c736eb48b2c6cdf303c89" title="Adds a device, logging an error if its prefix is bad or taken." alt="" coords="201,23,393,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,68,222,53,217,56,154,73"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="454,74,590,102"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="153,85,439,85,437,90,153,90"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1InputSystem.html#acc920069a03a7bd956363acf4be6a95b" title="Returns the built&#45;in gamepad device, for its rumble backend." alt="" coords="225,149,369,194"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="140,108,225,142,220,144,139,113"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1DeviceRegistry.html#a09bead07cf8d7e979eef7e8b63ed5852" title="Finds a device." alt="" coords="441,5,602,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="393,30,428,31,423,32,394,36"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="361,49,445,69,440,70,361,54"/>
+<area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="255,147,254,139,261,130,275,125,297,123,321,125,336,134,331,134,319,130,297,128,277,130,264,135,259,141,260,150"/>
+</map>

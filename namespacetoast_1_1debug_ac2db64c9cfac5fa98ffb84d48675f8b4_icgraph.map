@@ -1,0 +1,14 @@
+<map id="toast::debug::box" name="toast::debug::box">
+<area shape="rect" id="Node000001" title="Draws a transformed unit cube, see IDebugDraw::box()." alt="" coords="437,57,571,85"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="539,42,528,38,504,36,482,38,470,43,467,48,473,58,468,56,462,48,467,39,481,33,504,31,529,33,544,42"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#a0aed69b3d6575075774e4467b1b9605f" title="Draws an axis&#45;aligned box between two corners." alt="" coords="225,5,360,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="427,53,352,36,352,31,433,53"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html#ab6d4babd69f8434823d6885f67272f95" title="Draws the box in debug_color; skipped while hidden or global." alt="" coords="196,57,389,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="419,71,390,74,389,69,424,71"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="221,109,364,154"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="441,89,365,114,363,108,436,90"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Volume.html#add0ccf96dc8ae66953ecd9cf4f9051fb" title="Lifecycle: registers the debug drawer." alt="" coords="6,57,147,85"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="177,72,148,74,147,69,182,70"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,109,148,154"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="203,132,148,134,148,129,208,131"/>
+</map>

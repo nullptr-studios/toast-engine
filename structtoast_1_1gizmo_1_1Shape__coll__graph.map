@@ -1,0 +1,13 @@
+<map id="toast::gizmo::Shape" name="toast::gizmo::Shape">
+<area shape="rect" id="Node000001" title="A whole gizmo: handles placed by a transform." alt="" coords="138,224,288,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,114,61,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="49,153,68,177,91,197,115,211,144,223,139,223,113,216,87,202,64,181,48,158"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="85,106,224,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,163,179,198,200,224,195,223,174,201,161,168"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="90,5,218,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="156,46,157,106,152,105,153,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="248,114,298,142"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="262,155,238,201,223,225,220,221,233,198,257,158"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="355,114,404,142"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="372,155,359,181,340,202,316,216,289,227,288,222,313,212,337,198,355,178,367,158"/>
+</map>

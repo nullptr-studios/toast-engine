@@ -1,0 +1,5 @@
+<map id="assets::resolveURI" name="assets::resolveURI">
+<area shape="rect" id="Node000001" title="Maps a virtual path to its UID using the manifest." alt="" coords="5,14,148,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8597a361135d8f4c4d430ed1cc165dd3" title="Maps a virtual path to its UID." alt="" coords="196,5,360,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,25,183,27,177,28,148,30"/>
+</map>

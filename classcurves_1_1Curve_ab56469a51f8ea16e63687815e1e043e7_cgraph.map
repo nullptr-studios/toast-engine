@@ -1,0 +1,11 @@
+<map id="curves::Curve::eval2D" name="curves::Curve::eval2D">
+<area shape="rect" id="Node000001" title="Returns the x and y channels at t." alt="" coords="5,81,170,109"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#a33d8a7f4bcab5e54de99f678de483793" title="Returns how many channels there are, as a dimension." alt="" coords="218,29,404,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,78,236,60,231,62,151,83"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Curve.html#a246ee8282cc5e34e7c9e0c1c90e16628" title="Returns the first channel at t." alt="" coords="229,81,393,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="170,93,216,95,211,96,170,98"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Curve.html#a5015dc398fa19b7239da392698829c72" title="Returns one channel at t." alt="" coords="452,107,651,134"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="150,107,218,118,330,124,439,126,434,126,330,129,217,123,149,112"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="272,28,266,20,271,11,286,5,311,3,337,5,353,14,347,14,336,10,311,8,288,10,275,15,272,20,277,29"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="394,101,439,108,434,108,393,106"/>
+</map>

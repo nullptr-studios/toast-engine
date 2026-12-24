@@ -1,0 +1,14 @@
+<map id="toast::WorkspaceHistory::sendInitial" name="toast::WorkspaceHistory::sendInitial">
+<area shape="rect" id="Node000001" title="Sends WorkspaceHistoryInitialSnapshot with the current tree, the root of the app&#39;s graph." alt="" coords="5,73,186,118"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="234,81,331,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,93,221,94,216,96,187,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="250,80,245,72,249,63,262,57,282,55,305,57,318,66,313,66,303,62,282,60,263,62,253,67,250,72,255,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="394,29,564,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,80,411,61,406,62,332,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="429,81,528,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="331,93,416,95,411,96,332,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="379,157,578,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="321,107,429,151,424,151,320,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="445,28,439,20,444,11,457,5,479,3,502,5,516,14,511,14,500,10,479,8,458,10,447,15,445,20,450,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="445,156,439,148,444,139,457,133,479,131,502,133,516,143,511,142,500,138,479,136,458,138,447,143,445,148,449,158"/>
+</map>

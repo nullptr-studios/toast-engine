@@ -1,0 +1,11 @@
+<map id="toast::INodeOwner::uniqueChildName" name="toast::INodeOwner::uniqueChildName">
+<area shape="rect" id="Node000001" title="Returns base, or base 2, base 3, ... if a child of parent already has the name." alt="" coords="5,76,156,120"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="229,5,366,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,73,203,43,230,37,225,39,205,48,133,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#ae2e7444c35a4d002d324903d23cb32d4" title="Returns a label for logs and tools." alt="" coords="204,57,391,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,86,191,84,186,86,157,91"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/stol.html#" title=" " alt="" coords="261,109,334,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="156,104,247,116,243,118,156,109"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="244,161,350,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="133,118,205,146,232,157,227,157,203,151,132,123"/>
+</map>

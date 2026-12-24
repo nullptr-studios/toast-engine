@@ -1,0 +1,6 @@
+<map id="toast::INodeOwner::isAdvancing" name="toast::INodeOwner::isAdvancing">
+<area shape="rect" id="Node000001" title="Returns whether game time moves forward in this owner." alt="" coords="5,29,156,74"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a9ee73fcf3ab97fc88c736a564ea2138d" title="Returns whether the owner is an editor workspace in edit mode." alt="" coords="204,29,354,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,49,191,51,186,52,156,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="241,27,239,19,246,10,259,5,279,3,300,5,314,14,309,13,299,10,279,8,260,10,249,15,245,21,245,30"/>
+</map>

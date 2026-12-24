@@ -1,0 +1,13 @@
+<map id="scripting::Vec3FieldProxy::commit" name="scripting::Vec3FieldProxy::commit">
+<area shape="rect" id="Node000001" title="Stores value locally and sets the node field." alt="" coords="428,75,612,119"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1Vec3FieldProxy.html#a10b862780d70cb7aa7d5fafba2166a6f" title="Writes x back to the node field." alt="" coords="196,5,380,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="426,70,365,53,365,48,431,70"/>
+<area shape="rect" id="Node000160" href="$classscripting_1_1Vec3FieldProxy.html#a17d3e58dea2862e122a3d34f5e1cffb2" title="Writes y back to the node field." alt="" coords="196,75,380,119"/>
+<area shape="poly" id="edge3_Node000001_Node000160" title=" " alt="" coords="409,97,381,100,380,94,415,97"/>
+<area shape="rect" id="Node000161" href="$classscripting_1_1Vec3FieldProxy.html#af3a0b7f35a8e1502036d52a7c30e42a2" title="Writes z back to the node field." alt="" coords="196,144,380,189"/>
+<area shape="poly" id="edge5_Node000001_Node000161" title=" " alt="" coords="431,124,366,146,365,141,426,125"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,75,148,119"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="201,57,148,76,146,72,206,54"/>
+<area shape="poly" id="edge4_Node000160_Node000003" title=" " alt="" coords="178,98,148,100,147,94,183,96"/>
+<area shape="poly" id="edge6_Node000161_Node000003" title=" " alt="" coords="201,139,147,123,147,117,206,138"/>
+</map>

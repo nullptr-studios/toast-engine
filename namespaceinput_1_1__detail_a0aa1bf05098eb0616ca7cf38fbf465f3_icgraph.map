@@ -1,0 +1,20 @@
+<map id="input::_detail::normalize" name="input::_detail::normalize">
+<area shape="rect" id="Node000001" title="Puts a keycode name in the form the tables use." alt="" coords="441,126,620,154"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="568,110,556,107,531,104,507,106,494,111,491,117,497,126,492,124,486,117,491,107,506,101,531,99,557,102,573,111"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#ab3d72e331a42ae6036e601fc6f13de42" title="Applies an axis trigger&#39;s [min, max] threshold." alt="" coords="215,75,393,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="436,123,393,116,393,111,441,122"/>
+<area shape="rect" id="Node000005" href="$group__api__ext__input.html#ga870b9fdc7134848d5aad7fbf1623a6c6" title="Resolves a keycode name like controller/left_stick." alt="" coords="227,167,380,195"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="434,157,381,170,380,164,439,156"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="338,60,326,56,304,53,284,55,271,60,266,66,267,75,262,73,261,65,268,56,282,50,304,48,328,51,343,59"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Axis1DTrigger.html#ae1c978703dade5244e04b85453b4635d" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="10,5,162,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="215,71,159,53,158,48,219,68"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Axis2DTrigger.html#ac10ca18873524bca7d52a8302a81ac0f" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="10,75,162,119"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="197,98,163,100,162,94,202,96"/>
+<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="339,152,328,148,304,146,281,148,269,153,266,158,271,167,266,166,260,158,265,149,280,143,304,141,329,143,345,152"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="29,167,143,195"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="209,182,144,184,143,178,214,180"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1Bind.html#a935dd38f61ee68e176fe32198dc8d1f2" title="Reads a [[bind]] table." alt="" coords="5,243,167,271"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="250,202,129,245,127,240,245,199"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="122,153,110,148,86,146,63,148,51,153,48,158,54,166,48,167,43,158,47,149,62,143,86,141,112,143,127,151"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="122,228,110,224,86,222,63,224,51,229,48,234,54,243,48,243,43,234,47,225,62,219,86,217,112,219,127,228"/>
+</map>

@@ -1,8 +1,23 @@
 <map id="assets::Prefab::Prefab" name="assets::Prefab::Prefab">
-<area shape="rect" id="Node000001" title="Parses a prefab from a text (.tnode) stream." alt="" coords="217,32,380,60"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="333,16,322,13,298,11,276,13,264,17,261,23,267,32,262,31,256,23,261,13,275,7,298,5,323,8,338,17"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a3de64fe76f794078d83b87c3de91467f" title="Serializes a live node tree into a Prefab object." alt="" coords="5,5,169,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,34,169,32,169,27,204,33"/>
-<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a46610436e751d4c0598853829b36bf91" title="Parses a prefab from a binary (.tbnode) byte span." alt="" coords="5,57,169,85"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="199,58,169,64,169,59,204,57"/>
+<area shape="rect" id="Node000001" title="Parses the text format." alt="" coords="771,158,935,186"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a84021b3f405e0baaf7569bd8077809d5" title="Adds ~override entries for every interior node of instance whose fields differ from interiorBase()." alt="" coords="264,29,475,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="832,145,787,93,757,67,722,47,661,30,596,23,532,25,475,31,473,26,532,19,596,18,662,25,724,43,760,63,791,89,837,146"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#ad9ef2bfe22c14fa1a2e3583ab50fc432" title="Returns the root chunk of source with every field inherited along its m_source_prefab chain." alt="" coords="280,99,459,143"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="769,154,723,149,584,135,460,127,459,122,585,129,724,144,774,154"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Prefab.html#a46ad27aa13729802a43a7067845dcaad" title="Returns the effective saved values of a node inside a nested instance." alt="" coords="523,56,723,84"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="813,150,722,105,675,87,675,82,724,100,818,150"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#ae3ce5985c22ef3e3d4bf1885454cd002" title=" " alt="" coords="530,158,717,186"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="753,172,718,174,717,169,758,171"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Prefab.html#a0a8dcab8261c62ebc0d774340c2e2c9a" title=" " alt="" coords="530,210,717,238"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="776,189,688,212,687,207,771,190"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1Prefab.html#a0a8addd28a71950efbc2f4debfbc2479" title=" " alt="" coords="542,262,705,290"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="822,194,776,225,724,251,689,264,688,259,722,247,773,220,817,196"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1Prefab.html#a55d9cedc8b17ede6fe24c8c66f2165c8" title=" " alt="" coords="542,314,705,342"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="835,197,788,253,758,280,725,303,697,316,695,311,722,299,755,276,784,249,830,199"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="409,15,395,10,369,8,346,10,331,15,325,21,326,30,321,28,320,19,328,10,344,5,369,3,397,5,415,14"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#acb9cdfc2e6effa702d5339da335d066f" title="Appends the chunk for node and, unless it&#39;s a reference, recurses into its children." alt="" coords="5,72,216,100"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="246,69,217,75,215,70,250,66"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="154,58,140,54,110,51,83,53,68,58,65,63,71,71,66,73,59,64,65,54,82,48,111,46,141,48,158,56"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="262,108,217,103,215,98,267,106"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="505,63,476,62,475,57,510,61"/>
 </map>

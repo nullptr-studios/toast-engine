@@ -1,0 +1,13 @@
+<map id="logging::Logger::stop" name="logging::Logger::stop">
+<area shape="rect" id="Node000001" title="Claims the drain slot, flushes synchronously, sends the goodbye frame and closes the socket." alt="" coords="5,110,163,138"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#a3bc0ffdd161317cea498758c73a1d114" title="Sends batches until target records are out or deadline passes, caller holds send_mutex." alt="" coords="211,83,402,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,112,198,110,193,111,163,117"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/yield.html#" title=" " alt="" coords="225,135,388,163"/>
+<area shape="poly" id="edge5_Node000001_Node000019" title=" " alt="" coords="163,130,212,138,207,138,163,135"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="466,5,638,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="357,80,453,55,458,54,359,85"/>
+<area shape="rect" id="Node000017" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="479,75,624,119"/>
+<area shape="poly" id="edge3_Node000002_Node000017" title=" " alt="" coords="402,94,466,97,461,97,403,100"/>
+<area shape="rect" id="Node000018" href="$classlogging_1_1Logger.html#a4172626f9ec5a0aede198a771b1e2454" title="Writes one length&#45;prefixed frame, caller holds send_mutex." alt="" coords="450,143,653,171"/>
+<area shape="poly" id="edge4_Node000002_Node000018" title=" " alt="" coords="366,109,480,139,474,139,365,114"/>
+</map>

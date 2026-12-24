@@ -1,0 +1,31 @@
+<map id="toast::lua::_detail::registerStruct" name="toast::lua::_detail::registerStruct">
+<area shape="rect" id="Node000001" title="Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it)." alt="" coords="5,313,140,358"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="35,312,34,303,40,294,53,288,73,286,93,289,107,296,102,298,92,294,72,291,55,293,44,298,39,304,41,312"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="198,130,332,175"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,311,230,183,230,188,100,314"/>
+<area shape="rect" id="Node000187" href="$namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" title="Identity key for a C++ type (its typeid name)." alt="" coords="627,130,762,175"/>
+<area shape="poly" id="edge19_Node000001_Node000187" title=" " alt="" coords="140,336,249,340,377,339,496,329,543,320,578,307,611,283,638,252,660,219,676,191,680,187,664,222,642,255,615,287,581,312,545,325,497,335,377,344,249,345,141,341"/>
+<area shape="rect" id="Node000192" href="$namespacetoast_1_1lua_1_1__detail.html#aff93f46044f8538a1001114ae4cdc528" title="Records a struct&#39;s fields so the generic Convert pushes and reads it as a table." alt="" coords="188,397,343,442"/>
+<area shape="poly" id="edge13_Node000001_Node000192" title=" " alt="" coords="126,355,201,389,196,391,126,361"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="228,129,227,120,233,111,246,106,265,104,286,106,300,114,295,115,284,111,265,109,248,111,237,115,232,121,233,130"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="432,5,539,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="285,128,331,85,359,63,390,43,419,33,415,36,392,48,362,67,334,89,289,131"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="400,57,570,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="321,127,390,101,428,89,424,92,392,106,324,132"/>
+<area shape="poly" id="edge11_Node000002_Node000187" title=" " alt="" coords="332,147,391,145,579,145,614,147,609,149,579,150,391,150,334,152"/>
+<area shape="rect" id="Node000188" href="$structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="414,160,556,204"/>
+<area shape="poly" id="edge6_Node000002_Node000188" title=" " alt="" coords="332,159,402,169,397,171,334,164"/>
+<area shape="rect" id="Node000191" href="$namespacetoast_1_1lua_1_1__detail.html#ac458e6f19fc26a37ef4a9429e0ed56ad" title="Records an AnyConverter under a C++ type spelling (also without an MSVC class /struct /enum &#160;prefix)." alt="" coords="401,253,569,298"/>
+<area shape="poly" id="edge9_Node000002_Node000191" title=" " alt="" coords="307,173,433,244,428,246,307,178"/>
+<area shape="poly" id="edge4_Node000004_Node000187" title=" " alt="" coords="530,83,580,101,631,123,626,124,578,106,531,88"/>
+<area shape="poly" id="edge5_Node000187_Node000187" title=" " alt="" coords="654,128,653,120,660,111,674,106,695,104,717,106,732,115,727,115,716,111,694,109,675,111,663,115,658,121,659,131"/>
+<area shape="poly" id="edge7_Node000188_Node000187" title=" " alt="" coords="556,169,614,163,609,165,557,174"/>
+<area shape="poly" id="edge10_Node000191_Node000191" title=" " alt="" coords="445,251,444,243,451,234,464,228,485,226,508,229,523,238,518,238,506,234,485,231,466,233,454,238,449,244,450,253"/>
+<area shape="poly" id="edge16_Node000192_Node000192" title=" " alt="" coords="228,395,227,387,233,378,246,372,265,370,286,373,300,381,295,381,284,378,265,375,248,377,237,382,232,388,233,397"/>
+<area shape="rect" id="Node000185" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="391,400,579,428"/>
+<area shape="poly" id="edge14_Node000192_Node000185" title=" " alt="" coords="343,415,378,416,373,417,344,420"/>
+<area shape="rect" id="Node000009" href="$namespacetoast_1_1lua_1_1__detail.html#ac633a52fe35cd9bf12dac120b9bbc13d" title=" " alt="" coords="418,476,552,520"/>
+<area shape="poly" id="edge17_Node000192_Node000009" title=" " alt="" coords="330,439,409,470,403,470,330,445"/>
+<area shape="poly" id="edge15_Node000185_Node000185" title=" " alt="" coords="449,399,443,391,448,381,462,375,485,373,510,376,525,385,519,384,508,381,485,379,463,381,452,385,449,391,454,400"/>
+<area shape="poly" id="edge18_Node000009_Node000009" title=" " alt="" coords="445,473,444,465,451,456,464,451,485,449,508,451,523,461,518,460,506,456,485,454,466,456,454,461,449,467,450,477"/>
+</map>

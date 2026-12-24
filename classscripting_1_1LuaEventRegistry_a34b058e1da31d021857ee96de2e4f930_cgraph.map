@@ -1,0 +1,5 @@
+<map id="scripting::LuaEventRegistry::installDescriptors" name="scripting::LuaEventRegistry::installDescriptors">
+<area shape="rect" id="Node000001" title="Rebuilds the global Events table on one interpreter." alt="" coords="5,5,205,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaEventRegistry.html#a3bd0d9fe3ad2e680d24f4059a2aa08bb" title=" " alt="" coords="253,5,452,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,25,240,27,235,28,205,30"/>
+</map>

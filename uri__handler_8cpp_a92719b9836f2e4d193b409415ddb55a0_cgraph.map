@@ -1,0 +1,6 @@
+<map id="toast::uri::_detail::hook" name="toast::uri::_detail::hook">
+<area shape="rect" id="Node000001" title="Installs the module unload hook (order 400) the first time something registers, caller holds the lock..." alt="" coords="5,21,137,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="185,29,373,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,41,172,43,166,43,137,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="243,28,237,20,242,11,256,5,279,3,303,5,318,14,313,14,302,10,279,8,257,10,245,15,243,20,248,30"/>
+</map>

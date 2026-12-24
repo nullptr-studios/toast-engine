@@ -1,0 +1,8 @@
+<map id="assets::_detail::Reader::readArray" name="assets::_detail::Reader::readArray">
+<area shape="rect" id="Node000001" title="Reads a u32 count followed by that many T, in one memcpy." alt="" coords="5,5,175,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/byte/memcpy.html#" title=" " alt="" coords="440,14,546,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,21,223,20,392,20,427,23,422,24,392,25,223,25,175,26"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1__detail_1_1Reader.html#a8c7321b366033efad0c639c76f520e93" title="Reads one T." alt="" coords="223,35,392,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,36,210,43,205,44,175,42"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="392,41,422,39,427,38,393,46"/>
+</map>

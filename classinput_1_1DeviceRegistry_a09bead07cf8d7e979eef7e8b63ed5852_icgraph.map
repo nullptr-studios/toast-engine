@@ -1,0 +1,25 @@
+<map id="input::DeviceRegistry::find" name="input::DeviceRegistry::find">
+<area shape="rect" id="Node000001" title="Finds a device." alt="" coords="634,187,796,231"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#ad1db1c1dac0c736eb48b2c6cdf303c89" title="Adds a device, logging an error if its prefix is bad or taken." alt="" coords="394,75,586,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="675,176,634,146,585,117,558,106,559,101,588,112,637,142,681,177"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1DeviceRegistry.html#a89e328aac4ac7d314abbb54302ee8cc3" title="Resolves a name within a device." alt="" coords="410,127,571,171"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="617,184,571,173,571,168,622,184"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga870b9fdc7134848d5aad7fbf1623a6c6" title="Resolves a keycode name like controller/left_stick." alt="" coords="180,195,333,223"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="617,211,334,212,333,206,621,207"/>
+<area shape="rect" id="Node000049" href="$classinput_1_1DeviceRegistry.html#aced37e6dce4e100bcf39c75dbca58119" title="Reads a keycode from this frame." alt="" coords="410,247,571,291"/>
+<area shape="poly" id="edge11_Node000001_Node000049" title=" " alt="" coords="622,234,572,250,571,245,617,235"/>
+<area shape="rect" id="Node000086" href="$group__api__ext__input.html#gaf6fc8b2a67191a8ba21c021b9ddc4de7" title="Turns a device off or on again." alt="" coords="167,292,346,320"/>
+<area shape="poly" id="edge12_Node000001_Node000086" title=" " alt="" coords="684,241,640,279,614,294,587,306,526,321,463,327,402,327,347,323,347,318,402,322,462,322,525,316,585,301,612,290,637,274,679,243"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a919f3b4bf79afc0dfc6d64cb3a9d542d" title="Adds the keyboard, the mouse and the gamepads." alt="" coords="183,5,330,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="417,72,331,50,330,44,422,70"/>
+<area shape="rect" id="Node000004" href="$group__api__ext__input.html#ga47b6df0a5efff746ac6afffc5a96297d" title="Adds a device, whose keycodes work from the next frame on." alt="" coords="191,98,322,126"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="376,101,323,108,322,103,381,99"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="288,83,278,79,256,76,236,78,225,83,223,89,228,98,222,97,217,89,222,79,235,73,256,71,279,74,293,82"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="392,174,314,197,313,192,397,173"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="288,180,278,176,256,174,236,176,225,180,223,186,228,195,222,194,217,186,222,177,235,171,256,169,279,171,293,180"/>
+<area shape="rect" id="Node000007" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="5,255,119,283"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="193,230,110,257,109,252,197,226"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="94,240,83,236,62,234,42,236,31,240,28,246,33,254,28,255,23,246,27,237,41,231,62,229,85,231,99,239"/>
+<area shape="poly" id="edge13_Node000086_Node000007" title=" " alt="" coords="164,290,119,282,119,277,169,288"/>
+<area shape="poly" id="edge14_Node000086_Node000086" title=" " alt="" coords="288,277,278,273,256,271,236,273,225,278,223,283,227,293,223,291,217,284,222,274,235,268,256,266,279,268,293,278"/>
+</map>

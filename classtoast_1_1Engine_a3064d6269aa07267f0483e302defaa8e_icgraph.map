@@ -1,0 +1,5 @@
+<map id="toast::Engine::shutdown" name="toast::Engine::shutdown">
+<area shape="rect" id="Node000001" title="Closes the project, safe to call more than once." alt="" coords="223,5,400,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a206ce461103f2e57b607298456489d66" title="Calls shutdown(), then destroys the window, Time, the thread pool and the logger, in that order." alt="" coords="5,5,175,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,19,175,22,175,17,210,19"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="toast::_detail::fieldText" name="toast::_detail::fieldText">
+<area shape="rect" id="Node000001" title="Formats a field value for the conflict dialog." alt="" coords="5,57,175,85"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#aa79fa1e6cdac1b8d43240967d205aed4" title="Formats a field value the way the text format writes it." alt="" coords="223,49,397,94"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,69,210,71,205,72,176,74"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="466,5,574,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="397,47,449,37,454,35,398,52"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="474,57,567,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="397,69,461,71,455,71,398,74"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="445,109,595,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="398,90,449,105,444,105,397,95"/>
+</map>

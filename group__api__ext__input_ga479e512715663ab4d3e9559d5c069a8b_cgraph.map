@@ -1,0 +1,8 @@
+<map id="input::removeHapticBackend" name="input::removeHapticBackend">
+<area shape="rect" id="Node000001" title="Stops what&#39;s playing on a backend and destroys it." alt="" coords="5,29,215,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="70,29,64,20,69,11,85,5,110,3,137,5,154,14,148,14,136,10,110,8,86,10,72,15,69,20,75,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="263,21,423,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,41,250,43,244,43,215,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="471,21,631,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="423,41,458,43,453,43,423,46"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="scripting::ScriptRuntime::getVarByPath" name="scripting::ScriptRuntime::getVarByPath">
+<area shape="rect" id="Node000001" title="Reads a var of one script by path; locks." alt="" coords="5,181,183,226"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a99bcaa2147072e93ebd457385b5c89e3" title="Suffix for &quot;busy&quot; warnings naming the calling script node." alt="" coords="252,125,381,170"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,178,239,166,234,168,184,183"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="231,219,402,246"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="183,212,218,219,213,220,183,218"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="274,123,272,115,280,106,294,100,316,98,340,101,356,110,351,110,339,106,316,103,296,105,283,110,278,116,279,125"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#adb308a932ff4c0741501a97ae9abf603" title="Returns the node whose script is running on this thread, or an empty box when no script is." alt="" coords="450,29,652,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="350,122,396,94,449,67,474,61,469,63,451,72,398,99,352,127"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="484,81,618,109"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="380,130,473,112,468,114,382,136"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="504,133,598,161"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="381,145,492,147,486,148,381,150"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Box.html#a3487793d8c563021195d00ae1a13a1f1" title="Returns the runtime id, the control block address." alt="" coords="495,185,607,213"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="381,159,482,183,477,184,381,164"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="511,28,505,20,510,11,526,5,551,3,579,5,595,14,590,14,577,10,551,8,527,10,513,15,510,20,516,29"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="480,237,622,282"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="402,240,467,249,462,249,402,245"/>
+</map>

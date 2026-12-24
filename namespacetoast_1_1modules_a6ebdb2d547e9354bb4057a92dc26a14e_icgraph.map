@@ -1,0 +1,79 @@
+<map id="toast::modules::onUnload" name="toast::modules::onUnload">
+<area shape="rect" id="Node000001" title="Registers an unload step owned by the engine itself." alt="" coords="753,583,942,610"/>
+<area shape="poly" id="edge30_Node000001_Node000001" title=" " alt="" coords="888,568,875,564,847,561,822,563,807,568,804,573,810,582,805,582,798,574,804,564,821,558,848,556,877,558,894,567"/>
+<area shape="rect" id="Node000002" href="$owners_8cpp.html#a4985d59a1f65f1e7d757276e75417cd2" title="Hands an owner to the engine, which ticks it from the next frame on." alt="" coords="529,5,670,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="840,566,824,453,795,297,776,218,754,146,730,87,703,48,688,36,671,28,670,23,691,32,707,44,735,84,759,144,781,216,800,296,829,453,845,568"/>
+<area shape="rect" id="Node000003" href="$picking_8cpp.html#a67d95959566cc397d36b4d6bfbd1811f" title="Registers a picker." alt="" coords="529,57,670,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="845,566,842,476,836,416,825,350,808,282,782,216,748,154,704,100,688,88,672,81,670,76,691,84,707,96,753,151,787,214,813,281,830,349,841,415,847,476,850,568"/>
+<area shape="rect" id="Node000004" href="$commands_8cpp.html#a9b6e067abf8a57c14b17875485640438" title="Adds a console command, owned by the module that calls it." alt="" coords="494,109,705,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="844,566,838,485,831,431,818,373,801,313,776,254,744,199,704,152,688,140,687,135,707,148,749,196,781,252,806,311,824,372,836,430,843,485,849,568"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1debug.html#a41230fe90045968be9d6bc7d1981fc6b" title="Registers drawer to run for node whenever debug drawers run, replaces an earlier one for the same nod..." alt="" coords="509,185,690,213"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="842,566,832,497,809,405,791,356,768,309,739,265,704,227,690,216,689,211,707,222,743,261,773,306,796,354,814,403,837,496,847,568"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="518,237,682,282"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="837,567,822,513,796,442,757,368,732,333,704,303,679,285,678,279,707,298,736,330,761,365,800,440,827,512,843,569"/>
+<area shape="rect" id="Node000035" href="$namespacetoast_1_1lua.html#a013b20a6279d7fb2d009a6dc52d52b38" title="Adds asset:name(...) for assets of one type." alt="" coords="5,383,180,410"/>
+<area shape="poly" id="edge11_Node000001_Node000035" title=" " alt="" coords="837,567,823,517,797,455,779,424,758,394,733,368,704,347,667,328,628,314,587,305,546,299,461,298,378,308,300,324,229,345,127,384,123,380,227,340,298,319,377,302,461,293,546,294,588,299,629,309,669,323,707,342,736,364,762,391,783,421,801,453,828,515,843,568"/>
+<area shape="rect" id="Node000036" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="532,381,667,426"/>
+<area shape="poly" id="edge13_Node000001_Node000036" title=" " alt="" coords="827,570,777,506,742,471,704,440,668,422,667,417,707,436,746,467,781,502,832,570"/>
+<area shape="rect" id="Node000192" href="$uri__handler_8cpp.html#a92719b9836f2e4d193b409415ddb55a0" title="Installs the module unload hook (order 400) the first time something registers, caller holds the lock..." alt="" coords="534,450,665,495"/>
+<area shape="poly" id="edge21_Node000001_Node000192" title=" " alt="" coords="812,574,763,542,704,510,666,494,665,489,706,505,766,538,817,573"/>
+<area shape="rect" id="Node000193" href="$namespacetoast_1_1lua_1_1__detail.html#a16200a97a3af388632213b8943666f47" title="Installs the unload cleanup for node hooks once (priority 21)." alt="" coords="532,544,667,588"/>
+<area shape="poly" id="edge22_Node000001_Node000193" title=" " alt="" coords="735,584,668,577,667,572,740,582"/>
+<area shape="rect" id="Node000197" href="$application_8cpp.html#a16f9dab6d25bbb72910eb8b6b1a970be" title="Puts layer on top of the stack and calls its onPush()." alt="" coords="535,612,664,640"/>
+<area shape="poly" id="edge31_Node000001_Node000197" title=" " alt="" coords="735,611,666,621,664,616,740,608"/>
+<area shape="rect" id="Node000198" href="$classtoast_1_1NodeRegistry.html#a9149378465933fc664b41a64a323f941" title="Makes old_name resolve to new_name, so scenes saved before a rename still load." alt="" coords="524,664,675,708"/>
+<area shape="poly" id="edge32_Node000001_Node000198" title=" " alt="" coords="794,618,706,654,673,665,670,661,704,649,799,615"/>
+<area shape="rect" id="Node000199" href="$classscripting_1_1LuaEventRegistry.html#a213adb6efa0509793c32aa7e58e929be" title="Adds or replaces an event binding, tagging it with the current module." alt="" coords="500,733,699,778"/>
+<area shape="poly" id="edge33_Node000001_Node000199" title=" " alt="" coords="825,620,774,674,741,700,707,723,682,735,680,730,704,718,738,696,770,670,821,624"/>
+<area shape="rect" id="Node000200" href="$node__handles_8hpp.html#ad72fbd9b2a32fc1aeda462e7ce1cd19e" title="Stores a handles implementation with its type test, use registerNodeHandles() instead." alt="" coords="522,802,677,847"/>
+<area shape="poly" id="edge36_Node000001_Node000200" title=" " alt="" coords="835,622,815,663,786,707,750,753,707,792,679,808,676,803,704,788,746,749,782,704,811,660,831,626"/>
+<area shape="rect" id="Node000201" href="$classtoast_1_1NodeRegistry.html#a4a9ef3b39caa392455019764ca175b42" title="Registers a type, generated code calls it when a module loads." alt="" coords="524,872,675,916"/>
+<area shape="poly" id="edge37_Node000001_Node000201" title=" " alt="" coords="840,623,824,677,797,740,758,805,734,835,707,861,677,879,674,875,704,857,730,831,754,802,792,737,819,675,837,628"/>
+<area shape="rect" id="Node000202" href="$namespaceevent_1_1__detail.html#a3858d1246ae671566a34bec2b598bf79" title="Adds or replaces the entry for a protobuf message name." alt="" coords="516,965,684,1010"/>
+<area shape="poly" id="edge38_Node000001_Node000202" title=" " alt="" coords="842,624,828,687,801,767,762,852,736,893,707,930,684,951,658,967,656,962,681,946,703,927,732,890,757,850,796,765,823,686,839,628"/>
+<area shape="rect" id="Node000204" href="$namespacetoast_1_1lua_1_1__detail.html#aff93f46044f8538a1001114ae4cdc528" title="Records a struct&#39;s fields so the generic Convert pushes and reads it as a table." alt="" coords="522,1058,677,1103"/>
+<area shape="poly" id="edge41_Node000001_Node000204" title=" " alt="" coords="845,624,836,702,812,806,794,863,771,920,742,974,707,1024,686,1044,660,1060,658,1055,682,1040,703,1020,738,971,766,917,789,861,807,805,830,701,842,628"/>
+<area shape="rect" id="Node000205" href="$asset__registry_8cpp.html#a3c269d2ea1348099fdb034d773dbec90" title="Adds info to the registry, owned by the module that&#39;s currently running." alt="" coords="524,1127,675,1154"/>
+<area shape="poly" id="edge45_Node000001_Node000205" title=" " alt="" coords="844,623,828,734,798,881,779,956,758,1024,734,1079,707,1117,693,1128,676,1135,675,1130,690,1123,703,1113,729,1077,753,1022,774,955,793,880,822,733,841,628"/>
+<area shape="rect" id="Node000206" href="$services_8cpp.html#a4be254378355716e94c1eba3946969ef" title="Finds or creates slot name, the caller holds s.mutex." alt="" coords="516,1178,684,1223"/>
+<area shape="poly" id="edge46_Node000001_Node000206" title=" " alt="" coords="844,624,829,743,800,905,781,988,759,1063,735,1125,707,1168,685,1184,683,1179,703,1164,730,1122,754,1061,776,986,795,904,824,743,841,628"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="641,171,627,166,600,164,574,166,559,171,556,176,562,185,557,185,551,176,556,167,573,161,600,159,629,161,646,169"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Volume.html#add0ccf96dc8ae66953ecd9cf4f9051fb" title="Lifecycle: registers the debug drawer." alt="" coords="267,133,407,161"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="509,183,409,163,406,159,513,180"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="240,185,434,213"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="500,238,402,216,400,211,505,236"/>
+<area shape="rect" id="Node000034" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="255,237,419,282"/>
+<area shape="poly" id="edge9_Node000007_Node000034" title=" " alt="" coords="500,269,421,270,418,265,504,266"/>
+<area shape="poly" id="edge10_Node000034_Node000007" title=" " alt="" coords="433,248,519,249,515,252,436,253"/>
+<area shape="poly" id="edge12_Node000035_Node000035" title=" " alt="" coords="133,369,120,364,92,361,67,363,53,368,49,373,56,381,51,383,44,374,49,364,66,358,93,356,121,358,138,366"/>
+<area shape="poly" id="edge15_Node000036_Node000036" title=" " alt="" coords="639,366,625,362,600,359,576,361,562,366,556,372,558,381,553,380,551,371,559,362,575,356,600,354,626,357,644,365"/>
+<area shape="rect" id="Node000037" href="$classtoast_1_1lua_1_1Namespace.html#a9e7cede80a485466c9275e526dcfbff4" title="Records a class and installs its metatable." alt="" coords="253,357,420,402"/>
+<area shape="poly" id="edge14_Node000036_Node000037" title=" " alt="" coords="515,397,422,389,420,384,519,394"/>
+<area shape="rect" id="Node000038" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="270,450,404,495"/>
+<area shape="poly" id="edge16_Node000036_Node000038" title=" " alt="" coords="515,427,406,457,403,453,519,423"/>
+<area shape="rect" id="Node000191" href="$namespacetoast_1_1lua_1_1__detail.html#ac458e6f19fc26a37ef4a9429e0ed56ad" title="Records an AnyConverter under a C++ type spelling (also without an MSVC class /struct /enum &#160;prefix)." alt="" coords="253,544,421,588"/>
+<area shape="poly" id="edge19_Node000036_Node000191" title=" " alt="" coords="517,425,496,440,480,456,472,473,463,490,448,509,421,529,394,545,390,541,418,525,444,505,459,488,467,470,476,453,492,436,520,422"/>
+<area shape="poly" id="edge17_Node000038_Node000035" title=" " alt="" coords="253,449,141,413,139,409,257,446"/>
+<area shape="poly" id="edge18_Node000038_Node000038" title=" " alt="" coords="375,436,362,431,337,429,314,431,300,436,294,442,296,450,290,449,289,440,297,431,313,425,337,424,363,426,380,434"/>
+<area shape="poly" id="edge20_Node000191_Node000191" title=" " alt="" coords="375,529,362,525,337,522,314,524,300,529,294,535,296,543,290,543,289,533,297,524,313,519,337,517,363,519,380,527"/>
+<area shape="poly" id="edge23_Node000193_Node000193" title=" " alt="" coords="639,529,625,525,600,522,576,524,562,529,556,535,558,544,553,542,551,533,559,524,575,519,600,517,626,519,644,528"/>
+<area shape="rect" id="Node000194" href="$namespacetoast_1_1lua.html#a07bb0054c6e61230cc1bd63e950436b3" title="Adds a handler for assignments to node keys that aren&#39;t reflected fields." alt="" coords="228,636,446,664"/>
+<area shape="poly" id="edge24_Node000193_Node000194" title=" " alt="" coords="516,594,384,638,381,633,520,590"/>
+<area shape="rect" id="Node000195" href="$namespacetoast_1_1lua.html#a4ebde3a5f9a2a4a4df1332e2e7de5d89" title="Adds a catch&#45;all for node keys nothing else resolved, every fallback runs in registration order until..." alt="" coords="249,712,424,740"/>
+<area shape="poly" id="edge26_Node000193_Node000195" title=" " alt="" coords="516,588,496,603,480,620,472,638,464,657,448,677,417,698,385,713,381,709,414,694,444,673,459,655,467,636,475,617,492,598,520,584"/>
+<area shape="rect" id="Node000196" href="$namespacetoast_1_1lua.html#a784f37e9f9585123b72d2cad4cefd7bb" title="Adds a computed key to every Node in Lua, node.KEY (and self.KEY in scripts)." alt="" coords="248,788,426,816"/>
+<area shape="poly" id="edge28_Node000193_Node000196" title=" " alt="" coords="517,585,496,602,482,620,475,638,472,675,469,713,462,733,448,753,421,775,391,790,388,785,418,770,444,749,457,730,463,712,466,675,470,637,477,618,492,599,521,581"/>
+<area shape="poly" id="edge25_Node000194_Node000194" title=" " alt="" coords="377,622,364,617,337,615,311,617,297,621,294,627,300,635,295,636,288,627,294,617,310,611,337,609,365,612,382,620"/>
+<area shape="poly" id="edge27_Node000195_Node000195" title=" " alt="" coords="377,697,364,693,337,691,311,693,297,697,294,703,300,711,295,712,288,703,294,693,310,687,337,685,365,688,382,696"/>
+<area shape="poly" id="edge29_Node000196_Node000196" title=" " alt="" coords="377,773,364,769,337,767,311,769,297,773,294,779,300,787,295,788,288,779,294,769,310,763,337,761,365,764,382,772"/>
+<area shape="rect" id="Node000140" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="239,864,434,892"/>
+<area shape="poly" id="edge34_Node000199_Node000140" title=" " alt="" coords="504,786,495,792,471,810,447,829,375,866,372,861,445,825,468,806,493,788,508,783"/>
+<area shape="poly" id="edge35_Node000140_Node000140" title=" " alt="" coords="377,849,364,845,337,843,311,845,297,849,294,855,300,863,295,863,288,855,294,845,310,839,337,837,365,840,382,848"/>
+<area shape="poly" id="edge40_Node000202_Node000202" title=" " alt="" coords="639,950,625,946,600,943,576,945,562,950,556,956,557,965,553,963,551,955,559,946,575,940,600,938,626,941,644,950"/>
+<area shape="rect" id="Node000203" href="$structevent_1_1__detail_1_1ProtoAutoRegister.html#a21e3e65d1483b0857c0b2b183f3c1f0a" title="Registers T under its message name, owned by the module that is loading." alt="" coords="236,965,438,1010"/>
+<area shape="poly" id="edge39_Node000202_Node000203" title=" " alt="" coords="497,988,438,990,437,985,502,986"/>
+<area shape="poly" id="edge44_Node000204_Node000204" title=" " alt="" coords="639,1043,625,1039,600,1037,576,1039,562,1044,556,1050,557,1059,553,1056,551,1048,559,1039,575,1033,600,1032,626,1034,644,1043"/>
+<area shape="rect" id="Node000150" href="$namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f" title="Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it)." alt="" coords="270,1058,404,1103"/>
+<area shape="poly" id="edge42_Node000204_Node000150" title=" " alt="" coords="504,1081,405,1083,404,1078,509,1080"/>
+<area shape="poly" id="edge43_Node000150_Node000150" title=" " alt="" coords="375,1043,362,1039,337,1037,314,1039,300,1044,294,1050,295,1059,290,1057,289,1048,297,1039,313,1033,337,1032,363,1034,381,1043"/>
+</map>

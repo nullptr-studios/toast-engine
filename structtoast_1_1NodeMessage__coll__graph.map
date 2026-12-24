@@ -1,0 +1,11 @@
+<map id="toast::NodeMessage" name="toast::NodeMessage">
+<area shape="rect" id="Node000001" title="A warning or error a node shows in the editor&#39;s inspector." alt="" coords="75,200,230,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,81,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,138,88,174,124,199,119,200,84,178,57,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="105,99,200,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,141,155,200,150,198,150,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="224,99,310,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="243,137,169,202,166,197,238,138"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="198,5,336,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="269,63,269,100,265,98,265,68"/>
+</map>

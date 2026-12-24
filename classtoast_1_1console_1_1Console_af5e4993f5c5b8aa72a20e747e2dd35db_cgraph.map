@@ -1,0 +1,5 @@
+<map id="toast::console::Console::setPassControl" name="toast::console::Console::setPassControl">
+<area shape="rect" id="Node000001" title="Lets set list and toggle a renderer&#39;s passes under renderer.pass." alt="" coords="5,5,178,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#a13f5acf25d570ac48690f1de8c3a9b0b" title="Installs or clears the render pass hooks." alt="" coords="226,5,386,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,25,213,27,207,28,178,30"/>
+</map>

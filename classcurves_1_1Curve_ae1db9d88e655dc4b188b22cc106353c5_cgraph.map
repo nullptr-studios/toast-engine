@@ -1,0 +1,5 @@
+<map id="curves::Curve::Curve" name="curves::Curve::Curve">
+<area shape="rect" id="Node000001" title="Builds a curve in code." alt="" coords="5,5,162,33"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#ab0c9ad19924a946f237fe25163efa1e2" title="Returns the asset type name, which Lua methods are registered under." alt="" coords="210,5,357,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,17,197,19,192,19,162,22"/>
+</map>

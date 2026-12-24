@@ -1,0 +1,17 @@
+<map id="toast::extensions::ExtensionManager::checkoutVersion" name="toast::extensions::ExtensionManager::checkoutVersion">
+<area shape="rect" id="Node000001" title="Checks out the commit an entry should be at." alt="" coords="540,90,748,152"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa84bf8afc661661f86e3ed8a11db5aa7" title="Goes back to the git checkout (cloning again if needed) and recompiles." alt="" coords="254,29,492,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,91,463,77,463,72,528,90"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="274,99,472,143"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="522,121,473,124,472,118,527,121"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abe313db0bc61d059a73c1559d5580945" title="Moves an extension to the newest commit of its requested version and recompiles it." alt="" coords="275,192,470,237"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="540,157,441,194,439,189,535,158"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="415,14,400,10,373,8,348,10,332,15,326,21,327,30,322,28,321,19,329,10,347,5,373,3,402,5,420,14"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,52,193,97"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="256,102,193,92,193,87,261,100"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,145,206,190"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="256,142,207,153,206,148,261,140"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="148,38,133,33,105,31,80,33,65,37,58,43,60,52,55,51,53,42,62,33,79,27,106,25,134,28,153,36"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="148,131,133,126,105,124,80,126,65,131,58,137,60,145,55,144,53,135,62,126,79,121,106,119,134,121,153,130"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="415,177,400,173,373,171,348,173,332,177,326,183,327,193,323,190,321,182,329,173,347,167,373,165,402,168,420,177"/>
+</map>

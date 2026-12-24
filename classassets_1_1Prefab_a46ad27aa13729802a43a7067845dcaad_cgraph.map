@@ -1,0 +1,19 @@
+<map id="assets::Prefab::interiorBase" name="assets::Prefab::interiorBase">
+<area shape="rect" id="Node000001" title="Returns the effective saved values of a node inside a nested instance." alt="" coords="5,45,206,73"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="728,100,869,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,42,256,23,380,7,449,3,519,4,589,12,657,26,689,38,720,54,771,90,766,90,717,58,687,43,656,31,588,17,519,10,449,8,381,12,256,28,162,47"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="254,100,417,128"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,71,261,95,257,97,167,76"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/getline.html#" title=" " alt="" coords="514,40,608,68"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="389,97,464,77,501,69,496,71,466,82,391,102"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a2da162dd26a83a9323ca5734a567cabd" title="Parses name @type = value, logs and returns nullopt on malformed lines." alt="" coords="704,156,893,184"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="381,126,465,146,580,160,691,168,686,169,580,165,465,151,381,131"/>
+<area shape="rect" id="Node000013" href="$classassets_1_1Prefab.html#a589ed16491a9b2c043aedc32947ffa03" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="465,92,656,136"/>
+<area shape="poly" id="edge5_Node000003_Node000013" title=" " alt="" coords="417,111,452,113,447,114,417,117"/>
+<area shape="rect" id="Node000021" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="474,235,648,262"/>
+<area shape="poly" id="edge9_Node000003_Node000021" title=" " alt="" coords="361,126,466,190,524,227,519,226,464,195,359,131"/>
+<area shape="poly" id="edge6_Node000013_Node000002" title=" " alt="" coords="657,120,715,122,710,123,657,125"/>
+<area shape="poly" id="edge7_Node000013_Node000002" title=" " alt="" coords="657,102,715,105,710,106,657,108"/>
+<area shape="poly" id="edge8_Node000013_Node000005" title=" " alt="" coords="657,134,724,152,719,152,657,139"/>
+<area shape="poly" id="edge10_Node000021_Node000021" title=" " alt="" coords="522,233,516,226,521,216,536,210,561,208,587,211,603,220,598,219,586,216,561,213,537,215,524,220,521,226,527,235"/>
+</map>

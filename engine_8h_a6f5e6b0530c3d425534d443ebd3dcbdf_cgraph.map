@@ -1,0 +1,15 @@
+<map id="toast_reload_manifest" name="toast_reload_manifest">
+<area shape="rect" id="Node000001" title="Queues a ReloadAssetsManifest event so the asset index is rebuilt on the next tick." alt="" coords="5,81,173,109"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="57,81,53,72,57,63,69,57,89,55,110,57,123,65,118,67,109,62,89,60,70,62,60,67,58,72,63,81"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="221,81,318,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,93,207,94,202,96,173,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="238,80,233,72,237,63,249,57,269,55,291,57,304,66,298,66,289,62,269,60,251,62,241,67,238,72,243,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="380,29,551,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="318,80,398,61,393,62,319,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="416,81,515,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="318,93,403,95,398,96,319,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="366,157,565,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="308,107,416,151,411,151,307,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="431,28,426,20,431,11,444,5,466,3,489,5,503,14,498,14,487,10,466,8,445,10,434,15,432,20,437,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="432,156,426,148,431,139,444,133,466,131,489,133,503,142,498,142,487,138,466,136,445,138,434,143,432,148,436,158"/>
+</map>

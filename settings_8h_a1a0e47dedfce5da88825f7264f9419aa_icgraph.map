@@ -1,0 +1,6 @@
+<map id="toast_settings_set_int" name="toast_settings_set_int">
+<area shape="rect" id="Node000001" title="Writes an integer setting, also works on float settings." alt="" coords="218,29,382,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="335,14,323,10,300,8,278,10,266,15,263,20,268,30,263,28,257,20,262,11,277,5,300,3,325,5,340,14"/>
+<area shape="rect" id="Node000002" href="$params__ffi_8cpp.html#a1832d61e107c97497ca4185ec0f7caed" title="Writes an integer setting to the authoring layer and waits briefly for it to apply,..." alt="" coords="5,29,170,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,43,170,46,170,41,205,43"/>
+</map>

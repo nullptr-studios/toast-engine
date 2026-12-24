@@ -1,0 +1,17 @@
+<map id="discord::DiscordLobbyMember" name="discord::DiscordLobbyMember">
+<area shape="rect" id="Node000001" title="Somebody entered or left the lobby." alt="" coords="178,324,396,352"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,212,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,257,268,323,263,325,157,262"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="32,5,191,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,46,92,106,92,144,100,182,106,206,100,206,95,183,87,145,87,106,102,51"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="102,106,243,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="127,43,167,105,162,106,127,48"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="236,5,296,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="281,44,296,76,306,113,306,150,301,168,292,185,264,197,213,210,211,205,262,192,288,181,297,166,301,149,301,113,291,78,280,49"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="242,46,187,107,183,104,245,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="122,145,112,159,105,182,106,207,101,206,100,182,108,156,125,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="236,215,338,243"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="289,257,289,325,285,322,285,260"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="362,215,412,243"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="382,256,372,281,357,302,341,316,322,326,321,321,338,311,353,299,367,278,377,259"/>
+</map>

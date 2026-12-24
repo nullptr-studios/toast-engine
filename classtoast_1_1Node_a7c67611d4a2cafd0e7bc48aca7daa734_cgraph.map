@@ -1,0 +1,10 @@
+<map id="toast::Node::changeNodeState" name="toast::Node::changeNodeState">
+<area shape="rect" id="Node000001" title="Sets the state of this node and every descendant." alt="" coords="5,44,225,72"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#ac36bc21f37d1f46f50f0f24d725a51c5" title="Copies the children under the tree read lock." alt="" coords="273,5,489,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,41,269,35,263,37,215,46"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a44a0915d7ee137736f0cc5db015cb6c1" title="Returns which world tree the node is in." alt="" coords="312,81,450,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,70,299,83,294,84,218,75"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="537,5,675,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="489,17,524,19,519,19,490,22"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="342,80,336,72,341,63,356,57,381,55,407,57,423,66,418,66,406,62,381,60,357,62,344,67,341,72,347,82"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="input::devices" name="input::devices">
+<area shape="rect" id="Node000001" title="Lists the prefixes of every device, enabled or not." alt="" coords="5,38,118,66"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="29,38,24,29,28,19,41,13,62,11,83,14,97,22,91,23,82,19,61,16,42,18,32,23,30,29,34,37"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#ad57dca07a5cc46021ca56e74f33b04eb" title="Returns every device." alt="" coords="166,29,327,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="118,49,153,51,148,52,118,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="211,27,209,19,215,10,228,5,246,3,266,5,280,14,274,13,265,10,246,8,229,10,219,15,215,21,215,30"/>
+</map>

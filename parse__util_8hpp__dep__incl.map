@@ -1,17 +1,16 @@
-<map id="engine/src/toast/input/parse_util.hpp" name="engine/src/toast/input/parse_util.hpp">
-<area shape="rect" id="Node000001" title="Small helpers shared by the TOML parsing paths of triggers, modifiers and binds." alt="" coords="99,5,261,50"/>
-<area shape="rect" id="Node000002" href="$modifier_8hpp.html" title="Modifiers post&#45;process a value in place before it reaches the action." alt="" coords="5,98,168,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,63,111,99,106,96,148,58"/>
-<area shape="rect" id="Node000007" href="$input_2trigger_8hpp.html" title="Triggers turn a raw input sample into an action value and discrete events." alt="" coords="192,98,354,143"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="212,58,254,97,249,98,213,63"/>
-<area shape="rect" id="Node000003" href="$action_8hpp.html" title="Maps a group of binds to a function and a value." alt="" coords="64,283,226,328"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,155,114,234,136,283,131,283,109,236,92,161"/>
-<area shape="rect" id="Node000006" href="$bind_8hpp.html" title="A bind maps one keycode to a set of triggers and per&#45;bind modifiers." alt="" coords="124,191,286,235"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="126,150,179,189,174,191,127,155"/>
-<area shape="rect" id="Node000004" href="$input__system_8hpp.html" title="Owns all runtime input state and dispatches input events." alt="" coords="64,376,226,421"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="146,341,148,377,143,375,144,346"/>
-<area shape="rect" id="Node000005" href="$input__system_8cpp.html" title="Implementation of the input system singleton." alt="" coords="64,469,226,513"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="147,434,148,470,143,467,143,438"/>
-<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="184,246,162,285,157,282,181,250"/>
-<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="246,157,223,192,219,189,249,153"/>
+<map id="toast&#45;input/src/input/parse_util.hpp" name="toast&#45;input/src/input/parse_util.hpp">
+<area shape="rect" id="Node000001" title="Readers for the TOML values of triggers and modifiers, each with a fallback." alt="" coords="269,5,422,50"/>
+<area shape="rect" id="Node000002" href="$modifier_8hpp.html" title="The modifiers a bind or an action can list, one class per name." alt="" coords="181,98,334,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="316,60,280,100,277,96,312,63"/>
+<area shape="rect" id="Node000006" href="$trigger_8hpp.html" title="The triggers a bind can list, one class per name." alt="" coords="357,98,510,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="378,58,415,98,410,98,376,64"/>
+<area shape="rect" id="Node000003" href="$action_8cpp.html" title=" " alt="" coords="5,191,158,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="204,149,124,193,122,188,199,151"/>
+<area shape="rect" id="Node000004" href="$bind_8cpp.html" title=" " alt="" coords="357,191,510,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="314,148,394,190,389,190,313,153"/>
+<area shape="rect" id="Node000005" href="$modifier_8cpp.html" title=" " alt="" coords="181,191,334,235"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="259,156,260,192,255,189,256,160"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="435,156,436,192,431,189,432,160"/>
+<area shape="rect" id="Node000007" href="$trigger_8cpp.html" title=" " alt="" coords="533,191,686,235"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="490,148,570,191,565,190,489,153"/>
 </map>

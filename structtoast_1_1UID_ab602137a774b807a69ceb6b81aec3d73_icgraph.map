@@ -1,12 +1,17 @@
 <map id="toast::UID::get" name="toast::UID::get">
-<area shape="rect" id="Node000001" title="Encodes the 64&#45;bit value as an 11&#45;character base64url string." alt="" coords="454,69,569,97"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Begins asynchronous loading of a prefab into the cache." alt="" coords="237,43,406,70"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="436,73,407,71,407,66,441,73"/>
-<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html#af68e9f3b607ddad3575c72fb22f2094d" title="Implicit conversion to std::string." alt="" coords="256,95,387,122"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="441,93,387,102,387,97,436,93"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#ac27d4d5140a79069209fe3fb86fe0fac" title="Begins asynchronous loading of a prefab into the cache." alt="" coords="12,5,182,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="219,40,182,36,182,31,224,39"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57" title="Creates the World, then loads and activates the init_scene from project settings." alt="" coords="5,81,189,109"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="220,74,182,83,181,78,225,73"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="134,66,122,62,97,60,74,62,61,67,58,72,64,81,58,81,52,72,57,63,72,57,97,55,123,57,139,66"/>
+<area shape="rect" id="Node000001" title="Returns the 11&#45;character text form." alt="" coords="454,165,569,193"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="237,109,406,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="445,161,371,140,371,135,450,160"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="239,191,404,218"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="436,189,405,196,404,191,441,188"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="29,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="284,101,240,75,188,48,156,36,154,31,190,43,242,70,289,100"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#ac27d4d5140a79069209fe3fb86fe0fac" title="Loads a prefab by URI, logs a warning and does nothing when the URI doesn&#39;t resolve." alt="" coords="12,57,182,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="241,106,160,88,160,83,246,104"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57" title="Loads the project&#39;s start scene, the gameplay.init_scene setting." alt="" coords="5,109,189,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="218,124,190,126,189,121,223,122"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1World.html#a2dc00aff3cd712501e57c940a3b4f0fa" title="Becomes the global instance and subscribes to the world events." alt="" coords="25,161,169,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="241,142,161,163,159,158,246,140"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="16,213,178,258"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="221,218,178,227,178,222,226,217"/>
 </map>

@@ -1,5 +1,9 @@
 <map id="toast::params::PackConfigSource" name="toast::params::PackConfigSource">
-<area shape="rect" id="Node000001" title=" " alt="" coords="12,81,203,126"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ConfigSource.html" title=" " alt="" coords="5,5,210,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,47,110,81,105,79,106,51"/>
+<area shape="rect" id="Node000001" title="Read&#45;only ConfigSource over &lt;group&gt;.bson entries in a pack made by cookConfigs()." alt="" coords="76,224,267,268"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ConfigSource.html" title="Somewhere group documents come from: a folder or a pack." alt="" coords="5,114,210,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,153,162,223,157,223,120,158"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="233,106,408,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="283,160,201,225,198,221,278,161"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="243,5,399,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="322,47,323,106,318,104,319,51"/>
 </map>

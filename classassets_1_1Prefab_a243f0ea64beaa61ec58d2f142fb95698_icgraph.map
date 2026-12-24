@@ -1,4 +1,29 @@
 <map id="assets::Prefab::valueFromString" name="assets::Prefab::valueFromString">
-<area shape="rect" id="Node000001" title="Parses a text value back into a typed std::any for a reflected field." alt="" coords="5,29,196,74"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="129,14,119,10,100,8,83,10,72,15,68,21,69,30,64,28,63,19,69,10,82,5,101,3,121,5,135,14"/>
+<area shape="rect" id="Node000001" title="Parses the text after = &#160;into a value, the inverse of stringifyValue()." alt="" coords="1030,281,1220,326"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="716,136,982,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1067,273,875,167,877,162,1072,273"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1Prefab.html#a589ed16491a9b2c043aedc32947ffa03" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="217,256,408,300"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="1013,302,408,283,408,278,1015,297"/>
+<area shape="rect" id="Node000022" href="$classassets_1_1Prefab.html#affde914f8b63d5d35c312b05d937e6d4" title="Forwards to valueFromString()." alt="" coords="752,315,946,342"/>
+<area shape="poly" id="edge9_Node000001_Node000022" title=" " alt="" coords="1012,314,946,322,946,317,1017,313"/>
+<area shape="rect" id="Node000026" href="$classtoast_1_1WorkspaceHistory.html#ab60e247a8e77fd44e03c33985d6fcfec" title="Finishes a pending merge with the user&#39;s conflict picks." alt="" coords="759,366,939,411"/>
+<area shape="poly" id="edge13_Node000001_Node000026" title=" " alt="" coords="1052,331,982,356,940,369,939,363,981,351,1046,332"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="456,5,668,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="812,127,747,88,667,48,632,36,631,31,669,43,750,83,817,127"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="456,57,668,85"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="782,131,668,100,622,88,622,83,669,95,787,131"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="456,109,668,137"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="698,136,669,136,668,130,703,136"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="456,161,668,189"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="698,164,669,168,668,163,703,162"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="456,213,668,241"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="781,169,669,203,622,215,621,210,668,198,786,168"/>
+<area shape="rect" id="Node000012" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="5,295,169,322"/>
+<area shape="poly" id="edge8_Node000011_Node000012" title=" " alt="" coords="199,294,170,300,168,295,204,292"/>
+<area shape="rect" id="Node000023" href="$classassets_1_1Prefab.html#a2da162dd26a83a9323ca5734a567cabd" title="Parses name @type = value, logs and returns nullopt on malformed lines." alt="" coords="468,315,656,342"/>
+<area shape="poly" id="edge10_Node000022_Node000023" title=" " alt="" coords="734,329,657,331,657,326,739,328"/>
+<area shape="poly" id="edge11_Node000023_Node000011" title=" " alt="" coords="473,311,408,300,409,295,479,311"/>
+<area shape="poly" id="edge12_Node000023_Node000012" title=" " alt="" coords="451,326,169,315,169,309,453,321"/>
+<area shape="rect" id="Node000027" href="$classtoast_1_1WorkspaceHistory.html#a24490bdf15eda77eb0f34b95c7a762a5" title="Diffs the three snapshots node by node and collects conflicts." alt="" coords="472,366,652,411"/>
+<area shape="poly" id="edge14_Node000026_Node000027" title=" " alt="" coords="741,389,653,391,653,386,746,388"/>
 </map>

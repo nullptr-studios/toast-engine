@@ -1,0 +1,24 @@
+<map id="toast::World::drainDestroyQueue" name="toast::World::drainDestroyQueue">
+<area shape="rect" id="Node000001" title="Frees every node queued by destroyNode() and scrubs them from the dependency graph,..." alt="" coords="5,249,197,294"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="245,77,490,122"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,248,170,190,205,159,243,132,258,127,254,130,246,137,208,163,173,194,122,251"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="300,146,434,174"/>
+<area shape="poly" id="edge5_Node000001_Node000019" title=" " alt="" coords="132,247,183,214,244,184,287,172,283,175,246,189,186,219,135,251"/>
+<area shape="rect" id="Node000020" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="260,198,475,226"/>
+<area shape="poly" id="edge6_Node000001_Node000020" title=" " alt="" coords="193,246,244,234,282,228,278,231,245,240,196,251"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1INodeOwner.html#a1832650eb165dcb42f1c94df72fd4f1f" title="Frees control blocks whose node is gone and that no Box references." alt="" coords="292,249,442,294"/>
+<area shape="poly" id="edge8_Node000001_Node000022" title=" " alt="" coords="196,269,279,270,274,273,198,274"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1INodeOwner.html#a31dec7a07937b3e8e4c21b208d1df7a4" title="Marks a control block dead after its node was deleted, the block is freed later by reapTombstones()." alt="" coords="292,319,442,363"/>
+<area shape="poly" id="edge9_Node000001_Node000023" title=" " alt="" coords="190,292,279,316,274,319,190,297"/>
+<area shape="rect" id="Node000024" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="301,387,434,415"/>
+<area shape="poly" id="edge10_Node000001_Node000024" title=" " alt="" coords="127,292,180,334,212,355,246,373,288,389,283,389,244,378,209,360,177,339,126,297"/>
+<area shape="rect" id="Node000025" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/swap.html#" title=" " alt="" coords="326,439,409,467"/>
+<area shape="poly" id="edge11_Node000001_Node000025" title=" " alt="" coords="117,292,169,359,205,394,246,424,278,438,313,448,308,448,276,443,243,429,202,398,165,362,115,297"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="554,5,708,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="451,74,542,51,537,54,453,79"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="556,99,706,143"/>
+<area shape="poly" id="edge3_Node000002_Node000018" title=" " alt="" coords="490,107,543,113,538,114,491,112"/>
+<area shape="poly" id="edge4_Node000018_Node000018" title=" " alt="" coords="581,97,580,88,588,80,605,74,631,72,660,74,678,83,673,84,658,80,631,77,606,79,591,84,585,90,586,99"/>
+<area shape="rect" id="Node000021" href="$structtoast_1_1__detail_1_1ControlBox.html#ae5c89cfc65bf858f8067263761b19900" title="Binds a new block to a freshly allocated node and points the node&#39;s own Box at it." alt="" coords="538,189,724,234"/>
+<area shape="poly" id="edge7_Node000020_Node000021" title=" " alt="" coords="475,209,525,211,520,212,476,214"/>
+</map>

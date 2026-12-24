@@ -1,0 +1,11 @@
+<map id="input::HapticsSystem::stopAll" name="input::HapticsSystem::stopAll">
+<area shape="rect" id="Node000001" title="Stops every effect and every motor, when the project closes." alt="" coords="5,40,166,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a5705c9dd2de2188676c8148dc8b0df2b" title="Finds a backend." alt="" coords="214,5,374,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,46,201,43,195,44,166,52"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1HapticsSystem.html#ae5ac3e6131826f1d4d6b177064e9407f" title="Stops effects, see input::stopHaptics()." alt="" coords="214,75,374,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="166,73,201,81,195,81,166,78"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="448,14,589,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="374,25,435,27,430,28,375,30"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1HapticsSystem.html#a0aae14a69c02d697bef5477c4890fdfe" title="Tells an effect&#39;s mode it ended, without taking it off the list." alt="" coords="422,83,614,111"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="374,94,409,97,404,97,375,100"/>
+</map>

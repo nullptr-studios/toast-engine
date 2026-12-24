@@ -1,0 +1,14 @@
+<map id="toast::window::endStartupProgress" name="toast::window::endStartupProgress">
+<area shape="rect" id="Node000001" title="Hides the splash or overlay started by startupProgress()." alt="" coords="5,73,196,118"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="244,81,341,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,93,231,94,226,96,196,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="259,80,254,72,258,63,271,57,292,55,315,57,329,66,323,66,314,62,292,60,273,62,262,67,259,72,264,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="404,29,574,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="341,80,421,61,416,62,342,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="439,81,538,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="341,93,426,95,421,96,342,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="389,157,588,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="331,107,439,151,434,151,330,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="455,28,449,20,454,11,467,5,489,3,512,5,526,14,521,14,510,10,489,8,468,10,457,15,455,20,460,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="455,156,449,148,454,139,467,133,489,131,512,133,526,143,521,142,510,138,489,136,468,138,457,143,455,148,459,158"/>
+</map>

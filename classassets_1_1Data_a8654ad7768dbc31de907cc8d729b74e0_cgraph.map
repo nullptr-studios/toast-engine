@@ -1,0 +1,21 @@
+<map id="assets::Data::Data" name="assets::Data::Data">
+<area shape="rect" id="Node000001" title="Keeps every key in table (except schema) and only applies the schema&#39;s min/max clamps." alt="" coords="5,199,147,227"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html#a80e798d2ad80119a5cbf718321b998e4" title="Builds the root object from TOML." alt="" coords="195,174,367,202"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,202,181,199,176,201,148,207"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1Data.html#ab4cd9468832780a3c7dde82f47357eca" title="Returns the schema this asset was loaded with." alt="" coords="415,251,576,279"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="147,219,401,251,399,256,147,224"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1DataValue.html#a32b046ee5e9b0f8e2392574c198dc963" title="Converts a TOML table to an object, shaped by fields." alt="" coords="422,80,569,125"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="317,171,421,132,426,130,319,176"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1DataValue.html#ae0f64d1cb0037bdeb6c73ba43b674f75" title="Converts one TOML node, coerced to field&#39;s type when there is one." alt="" coords="624,29,771,74"/>
+<area shape="poly" id="edge8_Node000002_Node000004" title=" " alt="" coords="291,171,339,117,374,88,414,65,462,50,513,42,563,39,611,41,606,43,563,44,514,47,464,55,416,70,377,92,343,121,294,175"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1DataValue.html#a2babb743aa2e68967a387f4de9f791dc" title="Returns an empty object value." alt="" coords="819,89,965,134"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="367,174,804,120,802,125,368,180"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Data.html#af9b043d044beaf26d773098b3fe9dc57" title="Returns the whole tree, an object value." alt="" coords="428,199,564,227"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="367,195,415,203,409,203,367,200"/>
+<area shape="poly" id="edge11_Node000002_Node000009" title=" " alt="" coords="321,199,368,217,416,236,439,246,433,245,414,241,366,222,320,205"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="569,90,626,78,621,80,570,95"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="569,101,806,109,801,110,569,107"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="621,62,570,78,568,73,626,61"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="660,27,659,19,665,10,678,5,698,3,718,5,732,14,727,14,717,10,697,8,680,10,669,15,664,21,665,30"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="771,72,807,85,802,85,771,77"/>
+</map>

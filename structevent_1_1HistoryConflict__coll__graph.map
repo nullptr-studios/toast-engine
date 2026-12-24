@@ -1,5 +1,19 @@
 <map id="event::HistoryConflict" name="event::HistoryConflict">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,106,168,134"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title=" " alt="" coords="43,5,130,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,47,89,106,84,105,84,50"/>
+<area shape="rect" id="Node000001" title="One merge conflict, with all three values as text." alt="" coords="245,335,408,363"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,80,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="46,163,54,200,66,239,85,277,113,309,135,320,167,328,248,342,243,343,166,334,133,325,110,313,81,280,61,241,49,201,45,169"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="103,123,190,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="142,164,140,199,141,238,150,276,158,294,169,309,181,317,199,324,248,338,242,338,197,329,178,322,166,313,154,297,145,278,136,238,135,199,140,169"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="79,14,182,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="135,55,147,123,142,122,134,60"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="214,123,300,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="250,163,245,198,242,235,245,274,259,310,271,323,287,335,282,334,267,327,255,313,240,275,237,235,240,197,247,168"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="205,5,344,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="270,63,262,124,257,122,267,68"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="324,123,470,151"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="400,165,395,236,386,275,370,313,348,337,345,332,366,310,381,274,390,235,396,169"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="495,123,569,151"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="523,164,485,248,462,288,442,313,420,327,396,337,395,332,418,323,438,309,458,285,480,246,518,167"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="604,123,654,151"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="635,164,638,199,636,239,625,279,615,297,602,313,569,330,521,341,408,350,408,345,520,336,568,325,598,309,610,294,620,277,630,238,633,199,632,168"/>
 </map>

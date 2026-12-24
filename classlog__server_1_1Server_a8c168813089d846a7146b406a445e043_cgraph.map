@@ -1,0 +1,7 @@
+<map id="log_server::Server::runTuiListener" name="log_server::Server::runTuiListener">
+<area shape="rect" id="Node000001" title="Accepts log viewers (the editor&#39;s Logs panel) on a TCP port, forever." alt="" coords="5,36,145,81"/>
+<area shape="rect" id="Node000002" href="$classlog__server_1_1Server.html#abab275a1fc31eaf98a8e37ebddaf2204" title="Serves one viewer until it disconnects or a write fails." alt="" coords="193,5,357,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,45,180,42,174,43,146,50"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="222,74,328,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,66,209,77,204,78,145,71"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::extensions::ExtensionManager::resolve" name="toast::extensions::ExtensionManager::resolve">
+<area shape="rect" id="Node000001" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="254,76,452,121"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,29,193,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,77,193,71,193,65,241,76"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,123,206,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="235,120,207,129,206,123,241,119"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="144,15,131,10,105,8,82,10,68,15,62,21,64,29,58,29,57,19,65,10,81,5,106,3,132,5,150,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="144,108,131,104,105,101,82,103,68,108,62,114,64,123,58,121,57,113,65,104,81,98,106,96,132,99,150,107"/>
+</map>

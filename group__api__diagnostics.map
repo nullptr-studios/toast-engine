@@ -1,0 +1,4 @@
+<map id="Logging, diagnostics and profiling" name="Logging, diagnostics and profiling">
+<area shape="rect" id="Node000001" title="Log macros, asserts, crash backtraces, Tracy zones and profiler phases." alt="" coords="119,5,273,50"/>
+<area shape="rect" id="Node000002" href="$group__api__engine.html" title="The engine runtime: everything in toast_engine, what extensions link against." alt="" coords="5,14,71,42"/>
+</map>

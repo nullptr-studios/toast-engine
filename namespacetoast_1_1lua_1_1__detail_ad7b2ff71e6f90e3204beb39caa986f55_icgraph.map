@@ -1,0 +1,6 @@
+<map id="toast::lua::_detail::pushNumber" name="toast::lua::_detail::pushNumber">
+<area shape="rect" id="Node000001" title="Pushes a float." alt="" coords="175,29,309,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="268,13,259,10,242,8,226,10,216,14,212,21,212,30,208,27,207,19,212,10,224,5,242,3,261,5,274,14"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="5,38,127,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,52,127,54,127,49,162,51"/>
+</map>

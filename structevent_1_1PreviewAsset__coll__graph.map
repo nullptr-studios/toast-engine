@@ -1,0 +1,17 @@
+<map id="event::PreviewAsset" name="event::PreviewAsset">
+<area shape="rect" id="Node000001" title="Sent by the editor while you edit an asset, to show unsaved changes live." alt="" coords="160,347,314,374"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="38,224,260,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,262,230,346,225,346,166,266"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,50,55,97,53,124,58,150,71,172,89,192,128,222,123,224,85,196,67,175,53,152,47,124,50,96,70,44"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="68,114,209,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="98,44,134,113,129,114,98,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="209,5,268,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,46,257,81,261,121,257,163,241,201,227,215,210,225,207,221,224,211,236,198,251,161,255,121,252,82,246,51"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="214,47,153,116,149,112,217,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="121,153,113,177,115,199,122,211,134,223,128,224,118,214,110,200,108,177,118,158"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="303,224,390,251"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="327,262,251,348,247,344,322,263"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="297,106,436,151"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="361,164,351,225,346,222,358,168"/>
+</map>

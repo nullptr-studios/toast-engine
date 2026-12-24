@@ -1,0 +1,10 @@
+<map id="input::PulseTrigger::PulseTrigger" name="input::PulseTrigger::PulseTrigger">
+<area shape="rect" id="Node000001" title="Reads the options of hold plus rate (1.0), the seconds between pulses." alt="" coords="5,46,147,91"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="195,29,359,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,57,182,55,176,56,148,62"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="407,55,505,82"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="147,66,392,66,391,71,147,71"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="245,28,241,20,245,11,257,5,277,3,298,5,311,14,306,14,297,10,277,8,258,10,248,15,246,20,250,30"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="359,52,394,59,389,59,359,57"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="425,53,420,46,424,36,436,30,456,28,478,31,490,40,485,39,476,36,456,33,438,35,428,40,425,45,430,55"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="assets::AssetManager::setPaths" name="assets::AssetManager::setPaths">
+<area shape="rect" id="Node000001" title="Registers the built&#45;in URI schemes (project, artwork, cache, saved, core, config)." alt="" coords="5,21,170,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#aa2644554019f6e0a060892d12e76fbb6" title="Registers (or replaces) a scheme backed by a folder." alt="" coords="218,29,407,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,41,205,43,199,43,170,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="278,28,272,20,277,11,290,5,312,3,336,5,350,14,345,14,334,10,312,8,292,10,280,15,278,20,283,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#a02272cd8dde6cb6c9b7d02e57436d2db" title="Returns a folder scheme&#39;s root." alt="" coords="455,29,568,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="407,41,442,43,437,43,407,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="477,28,472,20,476,11,490,5,512,3,535,5,549,14,544,14,534,10,512,8,491,10,480,15,477,20,482,30"/>
+</map>

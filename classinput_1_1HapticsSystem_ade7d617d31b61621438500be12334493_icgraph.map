@@ -1,0 +1,20 @@
+<map id="input::HapticsSystem::findMode" name="input::HapticsSystem::findMode">
+<area shape="rect" id="Node000001" title="Finds a mode." alt="" coords="454,184,614,229"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a0b342d1d3b8ee1376e31afc0142def96" title="Adds a mode, logging an error if its name is empty or taken." alt="" coords="230,45,390,90"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="481,176,347,93,348,88,486,175"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1HapticsSystem.html#a0aae14a69c02d697bef5477c4890fdfe" title="Tells an effect&#39;s mode it ended, without taking it off the list." alt="" coords="214,158,406,186"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="436,192,404,189,403,183,441,191"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1HapticsSystem.html#a1a94640ebcc10e63c933d6b1e232d9a9" title="Advances and mixes the effects, once a frame." alt="" coords="5,213,166,258"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="438,215,166,233,166,228,439,210"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="230,273,390,318"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="465,234,369,275,367,270,460,235"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#af5ffa7f0576eddb59460356d3efb1aa0" title="Adds standard and curve." alt="" coords="5,5,166,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,52,167,44,165,39,217,49"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1HapticsSystem.html#a637619f4034b204958badf6c9db942ad" title="Stops what&#39;s playing on a backend and destroys it." alt="" coords="5,75,166,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="249,154,155,123,155,117,254,151"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1HapticsSystem.html#ae5ac3e6131826f1d4d6b177064e9407f" title="Stops effects, see input::stopHaptics()." alt="" coords="5,144,166,189"/>
+<area shape="poly" id="edge5_Node000004_Node000007" title=" " alt="" coords="196,170,167,171,165,166,200,168"/>
+<area shape="poly" id="edge6_Node000004_Node000009" title=" " alt="" coords="242,192,167,215,165,210,246,189"/>
+<area shape="rect" id="Node000011" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="5,283,166,327"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="211,300,166,304,166,299,217,299"/>
+</map>

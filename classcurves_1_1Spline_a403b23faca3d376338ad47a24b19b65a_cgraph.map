@@ -1,0 +1,7 @@
+<map id="curves::Spline::Spline" name="curves::Spline::Spline">
+<area shape="rect" id="Node000001" title="Builds a spline from its control points." alt="" coords="5,32,166,60"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Spline.html#a6ef0a8d2d0321b21315902329ff8cc84" title="Returns the control points as they were given." alt="" coords="214,5,374,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,33,201,31,195,32,166,38"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Spline.html#a477b634621965869b8103b0bcd7b59ee" title="Returns the interpolation it was asked for." alt="" coords="219,57,368,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,53,206,60,201,60,166,58"/>
+</map>

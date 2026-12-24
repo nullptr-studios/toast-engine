@@ -1,0 +1,5 @@
+<map id="toast::TickScheduler::runPhaseSerial" name="toast::TickScheduler::runPhaseSerial">
+<area shape="rect" id="Node000001" title="Runs a phase on this thread, wave by wave, item by item; used for fixed_tick when time...." alt="" coords="5,5,159,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/holds_alternative.html#" title=" " alt="" coords="207,14,369,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,25,194,27,188,28,159,30"/>
+</map>

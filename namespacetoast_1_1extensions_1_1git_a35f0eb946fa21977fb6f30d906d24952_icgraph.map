@@ -1,0 +1,20 @@
+<map id="toast::extensions::git::latestTag" name="toast::extensions::git::latestTag">
+<area shape="rect" id="Node000001" title="Returns the highest tag by version number." alt="" coords="582,200,723,245"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="690,185,677,181,653,179,630,181,616,185,611,191,612,201,607,198,606,190,613,181,629,175,653,173,679,176,696,185"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a95adac3a132af6341645b2291f58bf0f" title="Checks out the commit an entry should be at." alt="" coords="309,90,517,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="593,193,533,166,506,155,506,150,535,161,598,193"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a60a77861ce69482aea7901a90d5fadb1" title="Fetches every git dependency that isn&#39;t pinned to a tag and sends ExtensionUpdateAvailable for newer ..." alt="" coords="292,200,534,245"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="564,223,535,225,534,220,569,222"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ac00ec9ff402481de529c7aeee05cda24" title="Remembers the newest commit as skipped so checkUpdates() stops offering it." alt="" coords="301,293,525,338"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="582,250,473,295,472,290,576,251"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa84bf8afc661661f86e3ed8a11db5aa7" title="Goes back to the git checkout (cloning again if needed) and recompiles." alt="" coords="5,29,244,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="291,94,221,77,220,72,296,91"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="25,99,224,143"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="291,122,225,124,223,118,296,120"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abe313db0bc61d059a73c1559d5580945" title="Moves an extension to the newest commit of its requested version and recompiles it." alt="" coords="27,192,222,237"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="299,159,197,194,195,189,303,156"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="170,15,154,10,124,8,97,10,80,15,73,21,75,29,70,29,68,19,78,10,96,5,125,3,155,5,175,13"/>
+<area shape="poly" id="edge6_Node000007_Node000007" title=" " alt="" coords="170,177,154,173,124,171,97,173,80,177,73,183,75,192,70,191,68,182,78,173,96,167,125,165,155,168,175,176"/>
+<area shape="poly" id="edge8_Node000008_Node000008" title=" " alt="" coords="450,185,437,181,413,179,390,181,376,185,371,191,372,201,367,198,366,190,374,181,389,175,413,173,439,176,456,185"/>
+<area shape="poly" id="edge11_Node000009_Node000009" title=" " alt="" coords="450,278,437,274,413,272,390,274,376,279,371,285,372,294,368,291,366,283,374,274,389,269,413,267,439,269,456,278"/>
+</map>

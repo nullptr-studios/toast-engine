@@ -1,0 +1,27 @@
+<map id="toast::WorkspaceHistory::beginMerge" name="toast::WorkspaceHistory::beginMerge">
+<area shape="rect" id="Node000001" title="Diffs the three snapshots node by node and collects conflicts." alt="" coords="5,166,186,211"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a9c8c31b79fbede2190d1de901c5112ba" title="Restores a snapshot for undo, redo or checkout, and answers with WorkspaceHistorySnapshotApplied." alt="" coords="234,29,414,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,164,174,128,232,90,258,79,254,82,235,95,177,132,128,168"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="508,105,606,133"/>
+<area shape="poly" id="edge13_Node000001_Node000003" title=" " alt="" coords="144,163,187,147,233,134,302,123,372,117,496,116,491,118,372,122,303,128,234,139,189,152,147,168"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="256,148,392,176"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="185,175,242,170,238,173,187,180"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="256,200,392,228"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="186,196,243,204,238,206,186,201"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1WorkspaceHistory.html#ab60e247a8e77fd44e03c33985d6fcfec" title="Finishes a pending merge with the user&#39;s conflict picks." alt="" coords="234,252,414,296"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="158,209,250,244,245,247,157,214"/>
+<area shape="rect" id="Node000018" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/sort.html#" title=" " alt="" coords="261,320,387,348"/>
+<area shape="poly" id="edge14_Node000001_Node000018" title=" " alt="" coords="118,209,169,258,201,284,235,306,249,315,244,314,232,311,197,288,165,262,116,214"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,71,496,100,491,101,403,77"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="470,29,644,57"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="414,46,457,46,452,48,415,51"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="517,104,511,96,516,87,532,81,557,79,585,81,601,90,596,90,583,86,557,84,533,86,519,91,516,96,522,105"/>
+<area shape="poly" id="edge5_Node000007_Node000007" title=" " alt="" coords="517,28,511,20,516,11,532,5,557,3,585,5,601,14,596,14,583,10,557,8,533,10,519,15,516,20,522,29"/>
+<area shape="poly" id="edge11_Node000010_Node000003" title=" " alt="" coords="395,249,412,237,428,221,436,204,445,187,460,168,504,141,509,139,464,172,449,189,441,206,432,224,416,241,397,253"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="494,320,620,348"/>
+<area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="413,294,488,316,483,316,413,299"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1WorkspaceHistory.html#a918515cfd118f1d942054fecc8f7300d" title="Compares two snapshots by their binary form." alt="" coords="467,182,647,227"/>
+<area shape="poly" id="edge10_Node000010_Node000012" title=" " alt="" coords="401,248,462,232,468,231,402,254"/>
+<area shape="rect" id="Node000013" href="$classassets_1_1Prefab.html#a243f0ea64beaa61ec58d2f142fb95698" title="Parses the text after = &#160;into a value, the inverse of stringifyValue()." alt="" coords="462,252,652,296"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="414,271,449,274,444,274,415,276"/>
+</map>

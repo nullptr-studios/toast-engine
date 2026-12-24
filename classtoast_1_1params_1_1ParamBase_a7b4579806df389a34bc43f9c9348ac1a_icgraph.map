@@ -1,0 +1,7 @@
+<map id="toast::params::ParamBase::unit" name="toast::params::ParamBase::unit">
+<area shape="rect" id="Node000001" title="Returns the display unit." alt="" coords="246,36,438,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a83edbb67fbb7ebddff7c80de40f03a8b" title="Builds the full id from the Sub prefixes around the anchor and joins the enclosing group." alt="" coords="5,5,198,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,44,198,43,198,37,233,44"/>
+<area shape="rect" id="Node000003" href="$params__ffi_8cpp.html#a25e1656f7e14da382a05289229a152e4" title="Returns a setting&#39;s unit label, declared in toast/ffi/settings.h." alt="" coords="15,74,188,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,72,189,80,188,74,233,72"/>
+</map>

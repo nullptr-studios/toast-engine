@@ -1,0 +1,26 @@
+<map id="event::TOAST_PROTO_EVENT" name="event::TOAST_PROTO_EVENT">
+<area shape="rect" id="Node000001" title="Makes the event above reachable from the C API under its message name." alt="" coords="215,352,376,397"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="328,337,317,333,295,331,276,333,264,337,259,343,260,352,255,351,254,342,261,333,275,327,295,325,318,328,333,336"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#a3dc8296c7b6afdbac8e044c45ca19d2a" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,5,167,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="285,336,272,279,249,206,214,131,191,96,165,64,153,53,151,48,169,60,196,93,219,128,254,204,277,277,291,337"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#ab88bc126014a047e62297d68e281a4e2" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,75,167,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="280,337,264,292,239,238,207,182,165,134,152,122,150,117,168,130,211,179,244,235,269,290,286,337"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#ae120a49a6048eedb707796d8e3c835d9" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,144,167,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="273,339,229,271,199,235,165,203,150,192,148,187,168,199,203,231,233,268,278,338"/>
+<area shape="rect" id="Node000005" href="$namespaceevent.html#acdc3198f5f4ef9a5672c3099885691ca" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,213,167,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="256,342,215,307,165,273,146,261,144,256,168,268,218,303,262,341"/>
+<area shape="rect" id="Node000006" href="$namespaceevent.html#a82ca591c0350c339733c79b49dddcffc" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,283,167,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="209,348,157,331,155,325,214,345"/>
+<area shape="rect" id="Node000007" href="$namespaceevent.html#a7121fcf952d7b952fa93b3048d79b430" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,352,167,397"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="197,376,168,377,166,372,201,373"/>
+<area shape="rect" id="Node000008" href="$namespaceevent.html#a0276fd8f3680c912c84afad75f151315" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,421,167,466"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="209,404,157,423,154,419,213,400"/>
+<area shape="rect" id="Node000009" href="$namespaceevent.html#a6b4555fb2725768d684924ae45407438" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,491,167,535"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="257,409,218,446,168,481,147,492,143,488,165,476,215,441,261,405"/>
+<area shape="rect" id="Node000010" href="$namespaceevent.html#ae221ac35630a7b9ddb7ccb83a8eaccb7" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,560,167,605"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="277,408,233,480,203,517,168,550,151,561,147,557,165,546,199,514,229,477,274,412"/>
+<area shape="rect" id="Node000011" href="$namespaceevent.html#aa02f5db746d4e3eeb991749e3f40d397" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,629,167,674"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="285,409,269,459,244,514,211,569,168,619,152,631,149,627,165,615,207,566,239,511,264,457,282,414"/>
+<area shape="rect" id="Node000012" href="$namespaceevent.html#a52954f4e3ee64fd060f5862618d695bb" title="Makes the event above reachable from the C API under its message name." alt="" coords="5,699,167,743"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="289,410,277,472,254,545,219,621,196,656,169,688,153,700,151,696,165,684,191,653,214,618,249,543,272,470,287,414"/>
+</map>

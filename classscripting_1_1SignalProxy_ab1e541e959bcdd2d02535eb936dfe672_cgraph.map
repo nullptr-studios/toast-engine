@@ -1,0 +1,9 @@
+<map id="scripting::SignalProxy::connectSelf" name="scripting::SignalProxy::connectSelf">
+<area shape="rect" id="Node000001" title="Connects to a function on the signal&#39;s own node." alt="" coords="5,40,168,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1SignalProxy.html#af643d376860d1014436119a2b0834cf9" title="Connects the signal to a function on target." alt="" coords="216,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,46,203,43,198,44,169,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="219,75,375,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,73,206,81,200,82,168,78"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="426,83,613,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="375,94,413,97,408,97,375,100"/>
+</map>

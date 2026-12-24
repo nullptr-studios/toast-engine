@@ -1,10 +1,10 @@
 <map id="input::InputParams" name="input::InputParams">
-<area shape="rect" id="Node000001" title=" " alt="" coords="34,294,178,322"/>
+<area shape="rect" id="Node000001" title="The input settings group, on the player&#39;s settings page." alt="" coords="34,294,178,322"/>
 <area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="27,200,185,245"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,258,108,295,103,292,104,262"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title=" " alt="" coords="5,5,196,33"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="5,5,196,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,47,108,200,103,200,99,50"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="121,82,280,127"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1Group.html" title="Base for a struct of settings, the name is the file name and the first part of each param path." alt="" coords="121,82,280,127"/>
 <area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="175,137,126,201,122,198,171,141"/>
 </map>

@@ -1,0 +1,76 @@
+<map id="toast::extensions::ExtensionManager::update" name="toast::extensions::ExtensionManager::update">
+<area shape="rect" id="Node000001" title="Moves an extension to the newest commit of its requested version and recompiles it." alt="" coords="5,1252,201,1297"/>
+<area shape="poly" id="edge50_Node000001_Node000001" title=" " alt="" coords="55,1252,53,1242,62,1233,78,1227,103,1225,130,1228,148,1236,143,1238,129,1233,103,1231,79,1233,64,1237,59,1243,60,1251"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a95adac3a132af6341645b2291f58bf0f" title="Checks out the commit an entry should be at." alt="" coords="252,289,460,350"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,1251,340,365,346,366,113,1252"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a09859d2748d45eda6f0f6754f7fc1a63" title="Finds an extension by manifest id." alt="" coords="813,1439,1018,1483"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="134,1295,200,1340,291,1396,398,1450,455,1473,513,1490,590,1502,669,1503,744,1496,809,1488,815,1487,745,1501,669,1508,589,1508,511,1496,453,1478,396,1455,288,1401,198,1345,135,1300"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="249,1015,464,1059"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="126,1250,321,1067,320,1073,130,1253"/>
+<area shape="rect" id="Node000098" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab4142e0cc4a2f5b9107984b6634ddf3f" title="Writes extensions_lock.json." alt="" coords="251,1573,462,1618"/>
+<area shape="poly" id="edge46_Node000001_Node000098" title=" " alt="" coords="113,1295,134,1343,164,1403,203,1469,251,1528,272,1547,296,1566,291,1565,268,1551,247,1532,198,1472,159,1406,129,1345,112,1300"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions_1_1git.html#aabb9b47659ce799e4f5322bec736ca0d" title="Checks out a commit, detached." alt="" coords="568,504,709,549"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="384,348,442,407,514,465,567,496,562,498,510,470,439,411,385,354"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1extensions_1_1git.html#ad1611bb31f7f825195da3233e6d50f77" title="git fetch &#45;&#45;quiet &#45;&#45;tags &#45;&#45;force origin" alt="" coords="568,123,709,167"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="384,287,440,235,474,208,511,184,555,166,551,170,513,189,477,212,443,239,388,290"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="869,683,962,711"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="459,320,546,325,634,335,712,350,743,360,766,372,801,403,830,440,854,481,873,523,899,604,913,668,907,667,894,605,868,525,849,483,825,443,797,407,763,377,741,365,711,355,634,340,545,330,462,325"/>
+<area shape="rect" id="Node000006" href="$namespacetoast_1_1extensions_1_1git.html#af1a097a29fca3b3ec6cef6f796e0d0b2" title="Returns the checked&#45;out commit." alt="" coords="568,29,709,74"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="367,287,388,242,419,187,460,131,484,106,511,84,555,64,551,68,513,89,488,110,464,135,424,190,393,244,372,289"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1extensions_1_1git.html#a68e7990d8d1a6a9cbf6b7cef3274ea4f" title="git rev&#45;parse &#45;&#45;verify of ref^{commit}" alt="" coords="845,107,986,151"/>
+<area shape="poly" id="edge15_Node000002_Node000007" title=" " alt="" coords="400,287,452,255,511,228,580,207,637,198,693,192,764,177,840,155,836,159,765,182,694,197,637,204,582,212,513,233,455,260,404,290"/>
+<area shape="rect" id="Node000014" href="$namespacetoast_1_1extensions_1_1git.html#a56a14e5dba68d14eb53ccb3c4f4ddb49" title="Tells whether name is a tag (as opposed to a branch or commit)." alt="" coords="568,411,709,455"/>
+<area shape="poly" id="edge11_Node000002_Node000014" title=" " alt="" coords="434,349,569,403,564,406,436,354"/>
+<area shape="rect" id="Node000015" href="$namespacetoast_1_1extensions_1_1git.html#a35f0eb946fa21977fb6f30d906d24952" title="Returns the highest tag by version number." alt="" coords="568,267,709,311"/>
+<area shape="poly" id="edge13_Node000002_Node000015" title=" " alt="" coords="459,306,554,297,550,300,462,311"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="586,503,584,494,593,485,611,479,638,477,668,480,687,488,682,490,667,485,638,483,612,485,596,489,589,495,591,504"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="586,122,584,112,593,103,611,98,638,96,668,98,687,106,682,108,667,104,638,101,612,103,596,108,589,114,591,122"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="586,29,584,19,593,10,611,5,638,3,668,5,687,13,682,15,667,10,638,8,612,10,596,15,589,21,591,29"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="708,68,765,84,832,104,828,106,764,89,710,73"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="873,106,872,97,879,88,894,82,916,80,940,83,955,91,950,92,938,88,915,85,895,87,882,92,877,98,878,107"/>
+<area shape="poly" id="edge12_Node000014_Node000014" title=" " alt="" coords="586,410,584,400,593,391,611,386,638,384,668,386,687,394,682,396,667,392,638,389,612,391,596,396,589,402,591,410"/>
+<area shape="poly" id="edge14_Node000015_Node000015" title=" " alt="" coords="586,266,584,256,593,247,611,242,638,240,668,242,687,250,682,252,667,248,638,245,612,247,596,252,589,258,591,266"/>
+<area shape="rect" id="Node000018" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="1067,1447,1208,1475"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="1018,1458,1054,1461,1049,1461,1018,1464"/>
+<area shape="poly" id="edge38_Node000019_Node000005" title=" " alt="" coords="365,1013,386,970,417,917,459,862,484,837,510,815,544,794,575,780,632,767,691,761,764,745,862,715,857,718,765,750,692,766,633,773,577,785,547,799,514,819,487,841,463,865,422,920,390,973,370,1015"/>
+<area shape="poly" id="edge37_Node000019_Node000017" title=" " alt="" coords="359,1057,369,1134,378,1184,392,1238,411,1293,437,1346,471,1394,514,1434,545,1453,580,1468,616,1478,653,1484,728,1487,801,1484,795,1485,728,1493,653,1489,615,1483,578,1473,543,1458,510,1438,467,1397,433,1349,406,1295,386,1240,373,1185,364,1135,358,1062"/>
+<area shape="poly" id="edge44_Node000019_Node000019" title=" " alt="" coords="308,1014,307,1004,315,996,332,990,356,988,384,991,401,999,396,1000,382,996,356,993,333,995,318,1000,312,1006,313,1014"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab1d7dfeb206291118109194c894022e4" title="Loads an entry&#39;s library, checks its ABI, registers its types, mounts its assets and calls init()." alt="" coords="536,597,740,642"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="357,1013,369,943,394,846,414,794,440,742,471,694,510,652,525,644,521,648,514,656,476,697,444,745,419,796,399,848,374,945,362,1015"/>
+<area shape="rect" id="Node000070" href="$classtoast_1_1extensions_1_1ExtensionManager.html#af55dda748c4099b91abbe51fa9acb2f5" title="Calls on_after_reload, then Extension::afterReload() on every loaded extension." alt="" coords="526,1379,751,1423"/>
+<area shape="poly" id="edge22_Node000019_Node000070" title=" " alt="" coords="364,1057,384,1114,413,1189,457,1269,483,1307,514,1340,533,1356,557,1372,552,1372,530,1361,510,1344,479,1310,452,1272,409,1191,379,1116,363,1062"/>
+<area shape="rect" id="Node000071" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa330ebb25dfca0d23363ea3100dbcee3" title="Calls Extension::beforeReload() on every loaded extension, then on_before_reload." alt="" coords="520,691,757,735"/>
+<area shape="poly" id="edge24_Node000019_Node000071" title=" " alt="" coords="361,1013,379,960,409,890,452,816,479,782,510,752,531,741,527,745,514,756,483,786,457,819,414,893,384,962,366,1015"/>
+<area shape="rect" id="Node000072" href="$classtoast_1_1extensions_1_1ExtensionManager.html#adc3600d29d389b7fff146f9d896bc879" title="Builds and installs one extension, reporting progress in the range base to base + span." alt="" coords="534,861,742,906"/>
+<area shape="poly" id="edge26_Node000019_Node000072" title=" " alt="" coords="379,1012,437,964,473,938,511,916,528,910,524,914,513,921,475,943,440,968,383,1016"/>
+<area shape="rect" id="Node000079" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a1c002c70a873f3f0e9cd2317bf28efe0" title="Sends an ExtensionReloadProgress event and calls on_progress." alt="" coords="812,861,1019,906"/>
+<area shape="poly" id="edge39_Node000019_Node000079" title=" " alt="" coords="366,1013,387,974,418,927,460,882,484,862,511,847,552,831,596,823,640,819,685,821,770,834,843,855,838,857,768,839,684,826,641,825,597,828,554,836,513,851,487,867,463,885,422,930,391,977,370,1015"/>
+<area shape="rect" id="Node000039" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="1089,947,1186,975"/>
+<area shape="poly" id="edge45_Node000019_Node000039" title=" " alt="" coords="463,1030,607,1022,764,1009,932,989,1076,970,1071,972,932,994,765,1014,607,1027,465,1035"/>
+<area shape="rect" id="Node000081" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="528,955,748,999"/>
+<area shape="poly" id="edge33_Node000019_Node000081" title=" " alt="" coords="463,1012,518,1002,513,1005,466,1016"/>
+<area shape="rect" id="Node000091" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ad87428b8d0f435fd5961fff78afdf360" title="Expands a set of ids with everything that depends on them, directly or not." alt="" coords="518,1099,759,1143"/>
+<area shape="poly" id="edge35_Node000019_Node000091" title=" " alt="" coords="433,1057,548,1093,544,1095,434,1063"/>
+<area shape="rect" id="Node000092" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a259180aaf34314efdd4cf3b6c9335199" title="Deletes the cached reflection of extensions that aren&#39;t active, so the editor stops offering their ty..." alt="" coords="512,1192,764,1237"/>
+<area shape="poly" id="edge40_Node000019_Node000092" title=" " alt="" coords="384,1057,443,1104,513,1153,570,1185,565,1185,511,1158,439,1108,384,1063"/>
+<area shape="rect" id="Node000094" href="$namespacetoast_1_1extensions.html#a04a6218349c13352517beba8a2d0f178" title="Finds and parses the manifest of a folder, logging what&#39;s wrong if it can&#39;t." alt="" coords="568,1285,709,1330"/>
+<area shape="poly" id="edge42_Node000019_Node000094" title=" " alt="" coords="369,1057,394,1098,426,1148,466,1200,514,1247,561,1278,556,1279,510,1251,462,1204,422,1151,389,1101,369,1062"/>
+<area shape="poly" id="edge21_Node000020_Node000005" title=" " alt="" coords="722,640,765,652,856,679,851,681,764,657,723,645"/>
+<area shape="poly" id="edge20_Node000020_Node000020" title=" " alt="" coords="586,596,584,587,593,578,611,573,638,571,668,573,687,581,682,583,667,578,638,576,612,578,596,583,589,589,591,597"/>
+<area shape="poly" id="edge23_Node000070_Node000070" title=" " alt="" coords="586,1377,584,1368,593,1359,611,1354,638,1352,668,1354,687,1363,682,1363,667,1360,638,1357,612,1359,596,1364,589,1370,591,1379"/>
+<area shape="poly" id="edge25_Node000071_Node000071" title=" " alt="" coords="586,690,584,680,593,671,611,666,638,664,668,666,687,674,682,676,667,672,638,669,612,671,596,676,589,682,591,691"/>
+<area shape="poly" id="edge28_Node000072_Node000005" title=" " alt="" coords="672,859,882,718,878,722,675,863"/>
+<area shape="poly" id="edge27_Node000072_Node000017" title=" " alt="" coords="742,900,766,916,793,955,818,1011,840,1080,860,1156,892,1307,911,1424,906,1422,887,1308,855,1157,835,1082,813,1013,788,958,762,920,743,905"/>
+<area shape="poly" id="edge29_Node000072_Node000079" title=" " alt="" coords="742,881,799,883,794,885,744,886"/>
+<area shape="poly" id="edge30_Node000079_Node000079" title=" " alt="" coords="873,860,872,851,879,842,894,837,916,835,940,837,955,846,950,847,938,842,915,840,895,842,882,847,877,853,878,862"/>
+<area shape="poly" id="edge31_Node000079_Node000039" title=" " alt="" coords="982,904,1084,941,1079,942,982,909"/>
+<area shape="poly" id="edge32_Node000039_Node000039" title=" " alt="" coords="1099,946,1093,938,1098,929,1113,923,1137,921,1163,923,1179,932,1174,932,1162,928,1137,926,1114,928,1102,933,1098,938,1104,947"/>
+<area shape="poly" id="edge34_Node000081_Node000081" title=" " alt="" coords="586,953,584,944,593,935,611,930,638,928,668,930,687,939,682,940,667,936,638,933,612,935,596,940,589,946,591,955"/>
+<area shape="poly" id="edge36_Node000091_Node000091" title=" " alt="" coords="586,1097,584,1088,593,1079,611,1074,638,1072,668,1074,687,1083,682,1084,667,1080,638,1077,612,1079,596,1084,589,1090,591,1099"/>
+<area shape="poly" id="edge41_Node000092_Node000092" title=" " alt="" coords="586,1190,584,1182,593,1173,611,1167,638,1165,668,1168,687,1176,682,1177,667,1173,638,1171,612,1173,596,1177,589,1183,591,1192"/>
+<area shape="poly" id="edge43_Node000094_Node000094" title=" " alt="" coords="586,1284,584,1275,593,1266,611,1261,638,1259,668,1261,687,1270,682,1270,667,1266,638,1264,612,1266,596,1271,589,1277,591,1286"/>
+<area shape="poly" id="edge47_Node000098_Node000098" title=" " alt="" coords="309,1571,307,1563,315,1554,332,1549,356,1547,384,1549,402,1558,396,1558,382,1554,356,1552,333,1554,318,1559,312,1565,313,1574"/>
+<area shape="rect" id="Node000099" href="$namespacetoast_1_1extensions.html#a6805e6b795c6251c90a168846c8f3252" title="Writes extensions_lock.json, pretty&#45;printed with 2 spaces." alt="" coords="568,1573,709,1618"/>
+<area shape="poly" id="edge48_Node000098_Node000099" title=" " alt="" coords="462,1593,554,1596,549,1596,462,1598"/>
+<area shape="poly" id="edge49_Node000099_Node000099" title=" " alt="" coords="586,1571,584,1563,593,1554,611,1549,638,1547,668,1549,687,1558,682,1558,667,1554,638,1552,612,1554,596,1559,589,1565,590,1574"/>
+</map>

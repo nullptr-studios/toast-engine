@@ -1,0 +1,7 @@
+<map id="toast::params::DirectoryConfigSource::read" name="toast::params::DirectoryConfigSource::read">
+<area shape="rect" id="Node000001" title="Reads one group&#39;s document." alt="" coords="5,40,185,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/is_regular_file.html#" title=" " alt="" coords="254,5,390,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,46,241,40,236,41,186,51"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1DirectoryConfigSource.html#acfd2c89d2723b5d3aa828fce529054a3" title="Returns the file a group is stored in." alt="" coords="233,75,412,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,73,220,81,214,81,185,79"/>
+</map>

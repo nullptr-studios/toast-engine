@@ -1,0 +1,30 @@
+<map id="event::Event::info" name="event::Event::info">
+<area shape="rect" id="Node000001" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="722,155,859,183"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1ThreadListener.html#abdaf6bbe2f4f23ac9dc17abfa27da11b" title="Registers the hidden receiver for TEvent if it isn&#39;t there yet." alt="" coords="269,55,432,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="759,145,721,119,673,96,612,81,549,73,488,71,434,72,432,67,488,66,549,68,613,76,675,91,724,114,765,145"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1ThreadListener.html#a0f615bfeb8b655d5a6a9c8e7773a433c" title="Subscribes to TEvent with a label; the callback runs in this object&#39;s pollEvents()." alt="" coords="21,7,185,52"/>
+<area shape="poly" id="edge12_Node000001_Node000003" title=" " alt="" coords="767,143,727,102,702,81,673,65,611,42,545,26,478,15,412,10,287,11,186,19,184,14,287,5,412,5,479,10,546,20,612,37,675,60,705,77,731,98,772,144"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html#a3cb81c476f86f26a48e1ddd859dfc2fe" title="Runs the callbacks for T in priority order until one returns true." alt="" coords="514,257,662,284"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="758,191,676,241,633,259,631,254,673,236,753,193"/>
+<area shape="rect" id="Node000006" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="501,105,674,132"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="715,151,646,136,646,130,720,151"/>
+<area shape="rect" id="Node000007" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="257,139,445,167"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="704,167,446,159,445,154,709,165"/>
+<area shape="rect" id="Node000133" href="$classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" title="Removes every subscription to TEvent made with this label." alt="" coords="249,206,453,234"/>
+<area shape="poly" id="edge13_Node000001_Node000133" title=" " alt="" coords="704,180,454,211,453,206,710,178"/>
+<area shape="rect" id="Node000135" href="$classevent_1_1ThreadListener.html#adee91cc858efd726b49de39f71ce4b50" title="Removes your callbacks for TEvent with this label." alt="" coords="506,308,669,353"/>
+<area shape="poly" id="edge17_Node000001_Node000135" title=" " alt="" coords="773,195,732,248,705,275,676,298,655,310,654,305,673,294,701,271,728,244,768,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="252,60,186,48,185,43,256,57"/>
+<area shape="poly" id="edge5_Node000006_Node000002" title=" " alt="" coords="487,102,433,94,433,89,492,101"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="483,134,446,142,445,137,488,133"/>
+<area shape="rect" id="Node000127" href="$namespaceevent_1_1__detail.html#a94355e0d70122e6504ce08389d681784" title="Builds the ProtoEntry for one exposed event." alt="" coords="9,114,197,158"/>
+<area shape="poly" id="edge7_Node000007_Node000127" title=" " alt="" coords="239,147,198,145,197,140,243,144"/>
+<area shape="rect" id="Node000130" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="5,206,201,234"/>
+<area shape="poly" id="edge9_Node000007_Node000130" title=" " alt="" coords="280,174,158,208,156,203,284,170"/>
+<area shape="poly" id="edge8_Node000127_Node000127" title=" " alt="" coords="142,99,128,95,103,92,80,94,65,99,60,105,61,113,56,113,54,103,62,94,79,89,103,87,130,89,147,97"/>
+<area shape="poly" id="edge10_Node000130_Node000130" title=" " alt="" coords="144,192,131,187,103,185,77,187,63,192,59,197,66,205,60,206,54,197,59,187,76,182,103,179,132,182,149,190"/>
+<area shape="poly" id="edge15_Node000133_Node000127" title=" " alt="" coords="291,202,171,162,171,156,295,199"/>
+<area shape="poly" id="edge16_Node000133_Node000130" title=" " alt="" coords="230,221,202,223,200,217,235,219"/>
+<area shape="rect" id="Node000134" href="$classtoast_1_1console_1_1Console.html#ad37cce8bd12a0be751243d6d43d6c787" title="Unsubscribes from window input." alt="" coords="17,258,189,302"/>
+<area shape="poly" id="edge14_Node000133_Node000134" title=" " alt="" coords="274,239,190,262,189,257,278,237"/>
+</map>

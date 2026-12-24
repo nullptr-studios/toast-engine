@@ -1,0 +1,5 @@
+<map id="toast::params::_detail::formatFloat" name="toast::params::_detail::formatFloat">
+<area shape="rect" id="Node000001" title="Prints a number in its shortest round&#45;trip form, as f32 when it fits exactly." alt="" coords="5,5,169,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/to_chars.html#" title=" " alt="" coords="217,14,321,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,25,203,27,198,28,169,30"/>
+</map>

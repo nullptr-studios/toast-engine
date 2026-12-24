@@ -1,0 +1,17 @@
+<map id="event::pollEvents" name="event::pollEvents">
+<area shape="rect" id="Node000001" title="Delivers every event queued since the last call." alt="" coords="494,155,628,183"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="594,139,584,136,561,134,540,136,529,141,526,146,531,156,526,154,521,146,525,137,539,131,561,129,585,131,599,140"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#acd4865fed2a37eb4b94ea453d36bf2b6" title="Drains the event queue completely, then flushes deferred deletes." alt="" coords="273,87,446,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="495,150,437,135,437,129,500,150"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="47,151,183,179"/>
+<area shape="poly" id="edge7_Node000001_Node000012" title=" " alt="" coords="477,171,183,168,183,163,479,166"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="290,206,428,234"/>
+<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="492,187,418,208,417,203,486,187"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="390,71,379,68,359,65,341,67,329,72,324,78,325,87,321,85,319,77,326,68,339,62,359,60,381,62,395,71"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="5,29,225,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,86,213,77,213,72,260,84"/>
+<area shape="poly" id="edge5_Node000002_Node000012" title=" " alt="" coords="255,133,180,153,178,148,260,131"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" title="Closes the project, safe to call more than once." alt="" coords="26,98,204,126"/>
+<area shape="poly" id="edge6_Node000002_Node000013" title=" " alt="" coords="254,111,205,113,203,108,259,109"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="154,15,140,10,115,8,92,10,78,15,72,21,74,29,68,29,67,19,75,10,91,5,115,3,141,5,159,13"/>
+</map>

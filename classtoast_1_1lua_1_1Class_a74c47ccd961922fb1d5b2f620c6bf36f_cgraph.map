@@ -1,0 +1,25 @@
+<map id="toast::lua::Class::property" name="toast::lua::Class::property">
+<area shape="rect" id="Node000001" title="Adds a readable and writable field, obj.name." alt="" coords="5,100,139,145"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Class.html#a47caa599771ca99813876e2c7e31a0d0" title="Registers the class; use Namespace::type()." alt="" coords="187,184,320,229"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,143,192,176,187,178,122,148"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="550,68,721,96"/>
+<area shape="poly" id="edge13_Node000001_Node000005" title=" " alt="" coords="138,114,186,110,536,86,534,91,187,116,140,119"/>
+<area shape="rect" id="Node000187" href="$namespacetoast_1_1lua_1_1__detail.html#a4c668942c41ed1f7eb3497f685fe5dc7" title="The object inside a pushObject() userdata." alt="" coords="769,29,903,74"/>
+<area shape="poly" id="edge15_Node000001_Node000187" title=" " alt="" coords="138,98,186,86,342,64,499,52,640,47,755,49,750,50,641,52,499,57,343,69,187,92,141,103"/>
+<area shape="rect" id="Node000188" href="$namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" title="Identity key for a C++ type (its typeid name)." alt="" coords="769,189,903,234"/>
+<area shape="poly" id="edge16_Node000001_Node000188" title=" " alt="" coords="88,142,129,194,157,219,188,239,262,270,328,290,388,299,446,299,505,293,568,282,720,252,768,240,773,240,721,257,569,287,506,299,447,305,388,304,327,295,261,275,185,243,153,223,125,197,87,148"/>
+<area shape="rect" id="Node000189" href="$structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="565,129,706,174"/>
+<area shape="poly" id="edge14_Node000001_Node000189" title=" " alt="" coords="139,123,550,145,548,150,139,128"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="368,184,502,229"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="320,204,355,206,350,207,321,209"/>
+<area shape="poly" id="edge12_Node000002_Node000188" title=" " alt="" coords="318,227,368,238,472,247,576,245,672,236,750,227,756,227,673,241,576,250,471,252,368,244,318,232"/>
+<area shape="poly" id="edge10_Node000003_Node000003" title=" " alt="" coords="400,182,399,174,405,165,417,159,435,157,455,160,468,169,463,168,453,165,435,163,418,165,408,169,404,175,405,185"/>
+<area shape="poly" id="edge3_Node000003_Node000005" title=" " alt="" coords="460,181,500,148,549,115,576,104,581,102,552,119,503,152,463,186"/>
+<area shape="poly" id="edge11_Node000003_Node000188" title=" " alt="" coords="503,205,756,210,750,211,503,210"/>
+<area shape="poly" id="edge8_Node000003_Node000189" title=" " alt="" coords="502,185,547,176,552,174,504,191"/>
+<area shape="poly" id="edge4_Node000005_Node000187" title=" " alt="" coords="721,67,756,64,751,65,722,72"/>
+<area shape="poly" id="edge6_Node000005_Node000188" title=" " alt="" coords="679,94,722,115,765,145,803,179,797,178,761,149,719,119,678,99"/>
+<area shape="poly" id="edge5_Node000187_Node000187" title=" " alt="" coords="798,27,796,19,803,10,816,5,836,3,857,5,872,14,866,14,856,10,836,8,817,10,806,15,801,21,802,30"/>
+<area shape="poly" id="edge7_Node000188_Node000188" title=" " alt="" coords="798,187,796,179,803,170,816,165,836,163,857,165,872,174,866,173,856,170,836,168,817,170,806,175,801,181,802,190"/>
+<area shape="poly" id="edge9_Node000189_Node000188" title=" " alt="" coords="707,170,756,187,751,187,706,175"/>
+</map>

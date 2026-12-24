@@ -1,0 +1,14 @@
+<map id="input::InputFrame::axis2d" name="input::InputFrame::axis2d">
+<area shape="rect" id="Node000001" title="Writes a vector, for axis2d and cursor codes." alt="" coords="5,36,150,80"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFrame.html#af0e493b0c91fbf46b41714596b5e50df" title="Writes a sample, replacing one already there." alt="" coords="198,5,362,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,42,191,35,187,38,151,47"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="231,81,329,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,68,218,83,213,84,150,74"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="245,80,239,72,244,63,258,57,280,55,304,57,318,66,313,66,302,62,280,60,259,62,247,67,245,72,250,82"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="410,43,589,70"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="329,84,405,73,399,74,330,89"/>
+<area shape="rect" id="Node000039" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="417,119,582,146"/>
+<area shape="poly" id="edge6_Node000003_Node000039" title=" " alt="" coords="330,101,404,116,399,116,329,106"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="462,41,456,34,461,24,476,18,500,16,526,19,541,28,536,27,524,24,500,21,477,23,464,28,461,33,467,43"/>
+<area shape="poly" id="edge7_Node000039_Node000039" title=" " alt="" coords="462,117,456,110,461,100,476,94,500,92,526,95,541,104,536,103,524,100,500,97,477,99,464,104,461,109,467,119"/>
+</map>

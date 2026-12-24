@@ -1,0 +1,31 @@
+<map id="toast::Workspace::access" name="toast::Workspace::access">
+<area shape="rect" id="Node000001" title="Returns the extension&#45;facing view of this workspace, created on first use." alt="" coords="851,200,1037,228"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,109,531,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="919,188,870,141,838,118,802,100,755,87,706,80,656,79,607,81,517,94,447,111,445,106,516,89,607,76,656,73,706,75,756,82,804,95,841,113,874,137,924,189"/>
+<area shape="rect" id="Node000011" href="$classeditor_1_1WorkspaceHost.html#a951a329873e70ade9c1cdb5b53ed6d22" title="Looks up an open workspace by handle." alt="" coords="607,281,775,326"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="897,233,804,271,769,283,768,278,802,266,891,235"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#a7257349a6f67492796cbc66d8a1408e0" title="Returns the first extension tool that wants mouse moves." alt="" coords="579,109,803,137"/>
+<area shape="poly" id="edge10_Node000001_Node000015" title=" " alt="" coords="901,192,855,172,802,151,766,140,766,135,804,146,857,167,906,193"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="608,229,774,257"/>
+<area shape="poly" id="edge12_Node000001_Node000017" title=" " alt="" coords="833,227,775,236,774,231,839,226"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Workspace.html#ae7374e99d242614592939c66a0534e50" title="Offers a mouse button to extension tools in order." alt="" coords="586,161,796,206"/>
+<area shape="poly" id="edge13_Node000001_Node000020" title=" " alt="" coords="833,201,797,199,796,193,838,201"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1Workspace.html#a11eedd2cd8fcf5bd1895aa8cf82ba915" title="Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees t..." alt="" coords="620,350,762,395"/>
+<area shape="poly" id="edge15_Node000001_Node000022" title=" " alt="" coords="923,238,871,291,839,317,805,340,763,358,762,353,802,335,836,313,868,287,918,241"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,103,289,76,217,48,177,36,176,31,219,43,291,71,356,102"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="301,107,193,88,192,83,305,104"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="248,124,219,126,217,121,252,122"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="301,142,193,163,191,158,305,139"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,213,218,241"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="352,145,291,175,219,203,178,215,175,210,217,198,289,170,356,143"/>
+<area shape="rect" id="Node000012" href="$classeditor_1_1WorkspaceHost.html#a5ca8f2c020b35a7a26ea30c71a523ac7" title="Returns the workspace of the focused tab." alt="" coords="314,316,482,360"/>
+<area shape="poly" id="edge8_Node000011_Node000012" title=" " alt="" coords="589,315,483,331,482,325,594,315"/>
+<area shape="rect" id="Node000013" href="$classeditor_1_1WorkspaceHost.html#a88f069bb348f185d8cbf8e4b098463b6" title="Creates the host with a fresh instance() id (steady clock ticks XOR the object&#39;s address)." alt="" coords="314,246,482,291"/>
+<area shape="poly" id="edge9_Node000011_Node000013" title=" " alt="" coords="589,292,483,281,483,276,594,291"/>
+<area shape="poly" id="edge11_Node000015_Node000002" title=" " alt="" coords="561,124,532,126,531,121,566,123"/>
+<area shape="poly" id="edge14_Node000020_Node000002" title=" " alt="" coords="569,159,470,140,470,135,574,158"/>
+</map>

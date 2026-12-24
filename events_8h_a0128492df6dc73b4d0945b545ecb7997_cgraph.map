@@ -1,0 +1,7 @@
+<map id="events_listener_unsubscribe" name="events_listener_unsubscribe">
+<area shape="rect" id="Node000001" title="Removes the listener&#39;s subscription to name, unknown names are ignored." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="69,28,63,20,68,11,84,5,109,3,135,5,151,14,146,14,134,10,108,8,85,10,72,15,69,20,75,29"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="260,29,411,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="212,41,247,43,241,43,212,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="296,28,290,20,295,11,311,5,335,3,362,5,378,14,373,14,361,10,335,8,312,10,299,15,296,20,301,30"/>
+</map>

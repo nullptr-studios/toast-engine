@@ -1,0 +1,10 @@
+<map id="scripting::_detail::markFinished" name="scripting::_detail::markFinished">
+<area shape="rect" id="Node000001" title="Uncounts a job once it ran or was dropped." alt="" coords="475,40,604,85"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="572,24,561,21,540,19,520,21,508,25,503,31,504,41,500,38,498,30,505,21,519,15,540,13,563,16,578,25"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDispatch.html#a6b99001e35a02e05d7bd0610d3b460c2" title="Drops every queued job without running it, the engine calls it on shutdown once the node owners are g..." alt="" coords="239,5,418,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="457,49,419,45,419,40,463,49"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1__detail_1_1FinishedJob.html#a337d069be97151214afe035251108cf7" title="Drops the counter." alt="" coords="231,75,427,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="462,75,428,83,427,78,457,76"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" title="Closes the project, safe to call more than once." alt="" coords="5,14,183,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="221,28,184,30,183,25,226,27"/>
+</map>

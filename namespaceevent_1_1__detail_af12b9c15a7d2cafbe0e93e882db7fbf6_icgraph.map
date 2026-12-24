@@ -1,0 +1,9 @@
+<map id="event::_detail::rebuildNames" name="event::_detail::rebuildNames">
+<area shape="rect" id="Node000001" title="Refreshes s.names from the registry, caller holds s.mutex." alt="" coords="471,38,680,66"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="615,22,602,19,576,16,551,18,537,23,534,29,540,38,535,36,529,29,534,19,550,13,576,11,603,14,620,23"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a3858d1246ae671566a34bec2b598bf79" title="Adds or replaces the entry for a protobuf message name." alt="" coords="255,29,423,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="453,52,424,54,423,49,458,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="375,14,363,10,339,8,317,10,304,15,298,21,299,30,295,27,293,19,301,10,316,5,339,3,364,5,381,14"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1ProtoAutoRegister.html#a21e3e65d1483b0857c0b2b183f3c1f0a" title="Registers T under its message name, owned by the module that is loading." alt="" coords="5,29,207,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="236,52,207,54,207,49,242,51"/>
+</map>

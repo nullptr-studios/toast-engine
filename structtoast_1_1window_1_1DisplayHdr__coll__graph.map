@@ -1,0 +1,7 @@
+<map id="toast::window::DisplayHdr" name="toast::window::DisplayHdr">
+<area shape="rect" id="Node000001" title="HDR state of the display the window is on." alt="" coords="5,128,197,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,5,80,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="51,46,53,76,59,103,68,116,81,128,75,128,64,119,55,105,47,76,50,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,5,172,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,46,119,105,109,129,105,126,115,103,135,49"/>
+</map>

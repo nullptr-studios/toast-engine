@@ -1,0 +1,26 @@
+<map id="scripting::LuaState::lastOwnedIndex" name="scripting::LuaState::lastOwnedIndex">
+<area shape="rect" id="Node000001" title=" " alt="" coords="907,133,1049,177"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#afbdab921916ec6d89430c9a02eb64f51" title="Picks an interpreter and loads every script on it, in order." alt="" coords="681,133,859,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="889,155,859,158,859,152,894,155"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a6e654ef65c2d5cf52e61fcc317a75c75" title="Calls self:&lt;fn_name&gt;() on every script that has it, or queues it." alt="" coords="231,101,408,145"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="676,129,633,123,516,116,409,118,408,113,516,111,634,118,681,128"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptRuntime.html#ad638c7dd7e12427bd1ddf53ee0f545ca" title="Runs one lifecycle phase on every script that defines it, in attach order." alt="" coords="231,31,408,76"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="706,126,633,100,516,76,409,62,408,57,517,71,634,95,712,125"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptRuntime.html#a167c2cd32b4cc951e5caf171cb3f5394" title="Not copyable." alt="" coords="5,101,183,145"/>
+<area shape="poly" id="edge13_Node000002_Node000005" title=" " alt="" coords="728,122,684,93,632,65,572,43,523,32,408,22,318,9,279,10,232,21,198,37,166,58,118,102,114,98,163,54,195,32,230,16,278,4,318,4,408,16,524,27,573,38,634,60,687,88,733,123"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptRuntime.html#ae32366e45abd75badff314bcbe51e955" title="Calls a script function on every script with converted arguments, or queues it." alt="" coords="231,170,408,215"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="675,182,634,192,516,200,409,200,408,194,516,195,633,187,680,181"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1ScriptRuntime.html#a9694b2a7f4c4478e746a69732db7306e" title="Queues work on ScriptDispatch for this runtime&#39;s interpreter." alt="" coords="456,133,633,177"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="664,155,634,158,633,152,669,154"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1ScriptRuntime.html#ada7db9b5af14e687342683c436ff4a7a" title="Sets a top&#45;level var on the first script that has it, or queues the write." alt="" coords="231,239,408,284"/>
+<area shape="poly" id="edge15_Node000002_Node000009" title=" " alt="" coords="701,182,634,207,517,233,409,252,408,247,516,228,633,202,696,184"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1ScriptRuntime.html#a7eeb7bf9b76e0ff10a38e7f4bb5b9977" title="Not copyable." alt="" coords="456,303,633,348"/>
+<area shape="poly" id="edge14_Node000002_Node000010" title=" " alt="" coords="741,188,693,239,635,286,602,305,601,300,632,282,690,235,736,190"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="228,83,171,102,168,98,232,79"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="228,166,169,149,169,143,232,164"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="438,141,409,138,408,133,443,140"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="483,126,407,91,380,79,380,74,409,86,488,125"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="439,173,409,180,408,175,444,171"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="492,184,409,229,382,241,380,236,407,224,487,186"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="238,232,229,229,168,188,120,148,120,143,171,184,232,225,243,232"/>
+</map>

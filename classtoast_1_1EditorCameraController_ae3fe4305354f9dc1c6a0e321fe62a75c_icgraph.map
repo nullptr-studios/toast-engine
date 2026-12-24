@@ -1,0 +1,14 @@
+<map id="toast::EditorCameraController::writeLens" name="toast::EditorCameraController::writeLens">
+<area shape="rect" id="Node000001" title="Copies the lens into a camera view." alt="" coords="713,91,929,135"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#afc6efb2f4e085cdec3eacc135a8145e8" title="Applies held movement keys and writes the result into the camera." alt="" coords="450,91,665,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="695,113,666,116,665,110,700,113"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a73c6361bd37178c8a8f84caa7cdc441d" title="Starts this workspace&#39;s editor camera where another&#39;s is." alt="" coords="219,5,402,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="474,85,377,53,378,48,479,85"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1FlyCamera.html#a96f3292bf6ee8cf7767f09a0dcdc9ab7" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="225,74,396,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="432,101,396,99,396,94,437,100"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1FlyCamera.html#a995bc6dc74f2fd6540b5d41c6394f179" title="Starts or stops with the setting, then moves and pushes the camera." alt="" coords="5,99,171,127"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="434,115,171,116,171,110,436,111"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="228,175,393,203"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="471,140,359,177,357,172,466,141"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="207,100,172,106,170,101,212,98"/>
+</map>

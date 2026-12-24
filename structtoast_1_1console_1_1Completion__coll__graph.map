@@ -1,0 +1,13 @@
+<map id="toast::console::Completion" name="toast::console::Completion">
+<area shape="rect" id="Node000001" title="Suggestions for the word under the cursor." alt="" coords="114,263,310,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,144,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,178,126,208,155,237,190,263,185,262,152,241,122,212,98,183"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="10,14,139,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,54,77,123,72,122,74,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="168,132,256,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="214,173,214,263,209,261,210,176"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="298,132,384,159"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="341,173,333,209,325,226,314,241,296,255,275,265,274,260,293,250,310,237,320,223,328,207,337,177"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="272,5,410,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="343,64,344,132,339,130,340,68"/>
+</map>

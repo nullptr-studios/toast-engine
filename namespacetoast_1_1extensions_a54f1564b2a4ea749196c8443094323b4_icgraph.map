@@ -1,0 +1,6 @@
+<map id="toast::extensions::readLock" name="toast::extensions::readLock">
+<area shape="rect" id="Node000001" title="Reads extensions_lock.json." alt="" coords="268,29,409,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="374,14,361,10,338,8,317,10,304,15,299,21,300,30,296,27,294,19,301,10,316,5,338,3,363,5,379,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afc7b013c6f2e9cb904ad7922b758f518" title="Reads the lock, overrides and disabled list from the cache folder, loads nothing yet." alt="" coords="5,21,220,82"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,52,220,54,220,49,255,51"/>
+</map>

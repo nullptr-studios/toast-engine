@@ -1,0 +1,23 @@
+<map id="input::ActionAsset" name="input::ActionAsset">
+<area shape="rect" id="Node000001" title="An input action as it&#39;s saved: names, type, binds and modifiers." alt="" coords="698,253,837,281"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html" title="A TOML asset whose keys and types come from a Schema." alt="" coords="404,136,506,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="521,143,597,149,637,157,675,171,702,189,726,210,760,254,754,252,722,214,699,193,673,176,636,162,596,154,522,149"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="58,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,22,269,38,316,52,362,70,408,101,443,136,438,135,405,105,359,75,315,57,268,43,181,27"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1ISaveable.html" title="An asset that can be written back to its file, AssetManager::save() requires it." alt="" coords="44,57,179,85"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="193,72,276,82,361,101,399,116,433,135,428,136,397,121,360,106,275,87,195,77"/>
+<area shape="rect" id="Node000007" href="$structassets_1_1Data_1_1KeepAllKeysTag.html" title="Tag type for the keep&#45;all&#45;keys constructor." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="233,130,405,144,401,147,234,135"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1DataValue.html" title="One node of a Data tree: a scalar, a vector, an array or an object." alt="" coords="42,163,181,190"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="195,177,276,176,360,170,406,163,401,165,361,175,276,181,197,182"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1Handle.html" title=" " alt="" coords="24,214,199,259"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="214,233,287,225,360,207,402,186,435,165,439,163,405,190,362,212,288,230,215,239"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="87,283,136,310"/>
+<area shape="poly" id="edge7_Node000002_Node000021" title=" " alt="" coords="152,299,198,301,252,298,308,286,335,275,359,261,368,251,372,240,375,227,382,212,408,184,433,165,437,163,411,188,387,215,380,229,377,241,373,253,362,265,337,280,310,291,253,304,198,307,152,304"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="412,225,498,253"/>
+<area shape="poly" id="edge8_Node000001_Node000015" title=" " alt="" coords="514,242,700,261,695,261,514,247"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="391,281,519,309"/>
+<area shape="poly" id="edge9_Node000001_Node000022" title=" " alt="" coords="534,294,602,292,674,286,708,282,714,281,674,291,603,297,534,299"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="385,337,525,365"/>
+<area shape="poly" id="edge10_Node000001_Node000023" title=" " alt="" coords="540,348,606,341,673,324,715,303,747,282,752,280,718,308,675,329,607,346,540,353"/>
+</map>

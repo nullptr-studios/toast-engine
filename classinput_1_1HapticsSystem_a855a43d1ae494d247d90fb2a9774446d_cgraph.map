@@ -1,0 +1,16 @@
+<map id="input::HapticsSystem::resolve" name="input::HapticsSystem::resolve">
+<area shape="rect" id="Node000001" title="Turns a request for a device into a real one." alt="" coords="5,129,166,174"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1IHapticBackend.html#a59515b877c791174f38c5634f4f12d67" title="Returns the device to use when nobody asks for a specific one." alt="" coords="219,29,382,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,127,213,84,229,79,224,82,215,89,130,131"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a5705c9dd2de2188676c8148dc8b0df2b" title="Finds a backend." alt="" coords="220,99,380,143"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="165,138,207,133,202,136,167,143"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="214,167,387,195"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="166,160,201,166,195,168,166,165"/>
+<area shape="rect" id="Node000038" href="$structinput_1_1IHapticBackend.html#a7ed18bccef1a566c5347de4b0a86cb2d" title="Returns the name targets use." alt="" coords="219,219,382,263"/>
+<area shape="poly" id="edge7_Node000001_Node000038" title=" " alt="" coords="140,172,215,204,231,212,225,212,213,209,139,177"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="261,28,259,19,266,10,280,5,300,3,323,5,338,14,332,14,321,10,300,8,281,10,269,15,264,21,266,30"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="436,107,578,135"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="380,118,424,120,419,122,381,124"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="435,159,579,203"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="387,178,422,181,417,181,388,184"/>
+</map>

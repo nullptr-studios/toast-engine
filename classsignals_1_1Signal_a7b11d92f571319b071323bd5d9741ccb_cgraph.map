@@ -1,0 +1,24 @@
+<map id="signals::Signal::connect" name="signals::Signal::connect">
+<area shape="rect" id="Node000001" title="Connects a function of node by name: a reflected C++ method, a Lua function, or both." alt="" coords="5,133,180,161"/>
+<area shape="rect" id="Node000002" href="$namespacesignals.html#a5b7354078e39bdba002b8c96688254bd" title="Builds the argument list from resolved bindings and calls the target." alt="" coords="238,81,397,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,130,241,111,237,115,157,135"/>
+<area shape="rect" id="Node000006" href="$classsignals_1_1Signal.html#a3ccf6cc4430b05cd56946923c4488f56" title="Copies the list, applies edit to the copy and publishes it, all under the lock." alt="" coords="233,133,402,161"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="179,145,220,146,215,148,180,150"/>
+<area shape="rect" id="Node000008" href="$namespacesignals.html#a3b8e1308667cab973109c9fa520f5ac8" title="Checks a binding list against a target function and parses its literals." alt="" coords="228,209,407,237"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="136,159,262,202,258,205,136,164"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="278,81,273,72,278,63,293,57,317,55,344,57,360,66,354,66,342,62,317,60,294,62,281,67,278,72,284,81"/>
+<area shape="rect" id="Node000003" href="$namespacesignals.html#ae662071901b9777e07b0a2e48e67baaf" title="Converts between the arithmetic types with static_cast." alt="" coords="484,29,602,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="380,78,471,59,466,61,382,83"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="478,81,607,109"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="397,93,465,94,460,96,398,98"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="504,28,498,20,503,11,518,5,543,3,569,5,585,14,580,14,568,10,543,8,519,10,506,15,503,20,509,29"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="474,133,611,161"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="401,145,461,147,456,148,402,150"/>
+<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="279,208,273,200,278,191,293,185,317,183,344,185,360,194,354,194,342,190,317,188,294,190,281,195,278,200,284,210"/>
+<area shape="rect" id="Node000009" href="$namespacesignals.html#a3e167e09833b39047e5b35e0d4c671ae" title="Parses literal text into a value of a C++ type." alt="" coords="466,209,619,237"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="407,221,453,223,448,223,408,226"/>
+<area shape="rect" id="Node000010" href="$namespacesignals.html#a9af60829635299819f1e05ec75350c41" title="Parses literal text for a Lua parameter." alt="" coords="455,285,630,313"/>
+<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="362,235,488,280,482,280,361,240"/>
+<area shape="poly" id="edge10_Node000009_Node000009" title=" " alt="" coords="504,208,498,200,503,191,518,185,543,183,569,185,585,194,580,194,568,190,543,188,519,190,506,195,503,200,509,210"/>
+<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="504,284,498,276,503,267,518,261,543,259,569,261,585,270,580,270,568,266,543,264,519,266,506,271,503,276,509,286"/>
+</map>

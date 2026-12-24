@@ -1,0 +1,15 @@
+<map id="toast::extensions::writeLock" name="toast::extensions::writeLock">
+<area shape="rect" id="Node000001" title="Writes extensions_lock.json, pretty&#45;printed with 2 spaces." alt="" coords="537,99,678,143"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="643,83,631,80,608,77,587,79,574,84,569,90,570,100,565,97,563,89,571,80,586,74,608,72,632,75,648,84"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab4142e0cc4a2f5b9107984b6634ddf3f" title="Writes extensions_lock.json." alt="" coords="278,99,489,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="519,121,490,124,489,118,524,121"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="418,83,406,80,383,77,362,79,349,84,344,90,345,99,341,97,339,89,346,80,361,74,383,72,408,75,424,84"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="18,5,217,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="308,93,229,65,194,53,194,48,231,60,314,92"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ac00ec9ff402481de529c7aeee05cda24" title="Remembers the newest commit as skipped so checkUpdates() stops offering it." alt="" coords="5,99,230,143"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="260,122,231,124,230,118,265,120"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abe313db0bc61d059a73c1559d5580945" title="Moves an extension to the newest commit of its requested version and recompiles it." alt="" coords="20,192,215,237"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="306,149,184,194,182,189,300,150"/>
+<area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="160,84,145,80,117,77,93,79,77,84,71,90,72,98,67,98,66,88,74,80,92,74,118,72,146,74,165,83"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="159,177,145,173,117,171,93,173,77,177,71,183,72,192,67,191,66,182,74,173,92,167,118,165,146,168,165,177"/>
+</map>

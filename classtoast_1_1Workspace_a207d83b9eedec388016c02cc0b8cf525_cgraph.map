@@ -1,0 +1,6 @@
+<map id="toast::Workspace::extensionGizmoCaptures" name="toast::Workspace::extensionGizmoCaptures">
+<area shape="rect" id="Node000001" title="Returns whether an extension gizmo is under the pointer and wants the press." alt="" coords="5,21,211,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="259,29,404,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,41,246,43,240,43,211,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="293,28,287,20,292,11,307,5,331,3,358,5,373,14,368,14,356,10,331,8,308,10,295,15,292,20,298,30"/>
+</map>

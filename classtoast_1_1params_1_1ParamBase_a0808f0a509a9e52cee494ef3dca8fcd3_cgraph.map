@@ -1,0 +1,13 @@
+<map id="toast::params::ParamBase::accepts" name="toast::params::ParamBase::accepts">
+<area shape="rect" id="Node000001" title="Checks whether a value has the right type and shape and is finite." alt="" coords="5,39,198,83"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="56,38,54,29,62,20,78,14,102,12,127,15,144,23,139,24,126,20,101,17,79,19,65,24,59,30,61,38"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a90fd56d9f827075f3e5ca95c70af4efc" title="Sets or clears one layer&#39;s value and resolves which value is in effect." alt="" coords="246,39,438,83"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="198,67,233,69,228,71,198,72"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1ParamBase.html#aba26654d06a7ec392a70bb79b4bcc6ad" title="Reads the field and converts it to a Value." alt="" coords="486,99,678,143"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="187,81,246,93,362,107,473,117,468,117,361,112,245,98,187,87"/>
+<area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="243,53,214,55,213,49,248,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a341266ce6b181fe851092065101effcf" title="Applies the highest acceptable layer value, or the default, skips Layer::project for Kind::user param..." alt="" coords="486,5,678,50"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="438,45,473,43,468,44,439,50"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="434,81,478,94,473,94,434,87"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="537,97,535,89,543,80,559,74,582,72,608,75,625,84,620,83,607,80,582,77,560,79,546,84,540,90,541,100"/>
+</map>

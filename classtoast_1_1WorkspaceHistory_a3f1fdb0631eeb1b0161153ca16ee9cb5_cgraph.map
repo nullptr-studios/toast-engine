@@ -1,0 +1,15 @@
+<map id="toast::WorkspaceHistory::beginAtomic" name="toast::WorkspaceHistory::beginAtomic">
+<area shape="rect" id="Node000001" title="Starts a one&#45;edit step, or folds the edit into the step that&#39;s open." alt="" coords="5,40,186,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a49f2b4ffab99080ffac0472241179d7e" title="Opens a step and takes the &quot;before&quot; snapshot." alt="" coords="234,5,414,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,46,221,43,216,45,187,51"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1WorkspaceHistory.html#a430c5052601387892ea792848b759fd9" title="Closes the open step and sends WorkspaceHistoryCommitted if the tree changed." alt="" coords="234,75,414,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,73,221,80,216,82,186,79"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="484,16,620,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="414,26,471,29,466,30,415,31"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="402,72,490,48,485,50,404,77"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1WorkspaceHistory.html#a918515cfd118f1d942054fecc8f7300d" title="Compares two snapshots by their binary form." alt="" coords="462,72,642,117"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="414,93,449,95,444,96,415,99"/>
+<area shape="rect" id="Node000006" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="504,164,601,192"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="389,117,499,159,494,159,388,122"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="513,163,507,156,512,146,527,140,552,138,579,140,595,150,590,149,578,146,552,143,528,145,515,150,512,155,518,165"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="assets::Prefab::BasicNode::findLuaVar" name="assets::Prefab::BasicNode::findLuaVar">
+<area shape="rect" id="Node000001" title="Finds a ~lua override by path." alt="" coords="491,21,681,66"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#ad9ef2bfe22c14fa1a2e3583ab50fc432" title="Returns the root chunk of source with every field inherited along its m_source_prefab chain." alt="" coords="264,21,443,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="473,43,444,46,444,41,478,43"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#acb9cdfc2e6effa702d5339da335d066f" title="Appends the chunk for node and, unless it&#39;s a reference, recurses into its children." alt="" coords="5,29,216,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,43,216,46,216,41,251,43"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="151,14,138,10,110,8,85,10,71,15,68,20,74,29,69,29,62,20,68,11,84,5,111,3,139,5,156,14"/>
+</map>

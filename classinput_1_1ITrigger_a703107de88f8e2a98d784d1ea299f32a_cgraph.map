@@ -1,0 +1,9 @@
+<map id="input::ITrigger::name" name="input::ITrigger::name">
+<area shape="rect" id="Node000001" title="Returns the name the asset uses for it." alt="" coords="5,32,161,60"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html#a40c24837fc1e08e3d04a8725bf96e3aa" title="Makes the trigger a table describes." alt="" coords="209,5,389,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,34,196,32,191,33,162,39"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1ITrigger.html#adb0b856544675343c3388f968db85586" title="Makes a trigger." alt="" coords="216,57,382,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,52,203,59,197,60,161,58"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="437,5,573,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="389,17,424,19,419,19,390,22"/>
+</map>

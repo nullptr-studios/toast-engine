@@ -1,0 +1,6 @@
+<map id="steam::lobby::chat" name="steam::lobby::chat">
+<area shape="rect" id="Node000001" title="Sends a chat message, the sender gets it too as SteamLobbyChat." alt="" coords="278,29,419,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="386,14,374,10,348,8,324,10,311,15,308,20,314,30,309,28,302,20,308,11,323,5,348,3,375,5,392,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,29,230,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,43,230,46,230,41,265,43"/>
+</map>

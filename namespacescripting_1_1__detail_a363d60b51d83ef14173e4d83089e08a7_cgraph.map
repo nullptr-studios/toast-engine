@@ -1,0 +1,12 @@
+<map id="scripting::_detail::luaArrayTableToAny" name="scripting::_detail::luaArrayTableToAny">
+<area shape="rect" id="Node000001" title="Reads a Lua array table into a typed std::vector, inferring the element type from element 1." alt="" coords="5,48,163,92"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="43,47,42,37,49,28,63,23,84,21,107,23,122,32,117,33,106,28,84,26,64,28,52,33,47,39,49,47"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="211,29,380,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="163,57,198,55,193,56,164,63"/>
+<area shape="rect" id="Node000185" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/transform.html#" title=" " alt="" coords="213,81,378,109"/>
+<area shape="poly" id="edge6_Node000001_Node000185" title=" " alt="" coords="163,77,200,83,194,84,163,82"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="259,28,253,20,258,11,272,5,295,3,320,5,335,14,330,14,319,10,295,8,273,10,261,15,258,20,264,30"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#ad16c6748a7988545ba49c3db828524b7" title="The node behind a script&#39;s self table." alt="" coords="428,29,619,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="380,41,415,43,410,43,380,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="484,28,478,20,483,11,499,5,524,3,550,5,566,14,561,14,549,10,524,8,500,10,487,15,484,20,489,30"/>
+</map>

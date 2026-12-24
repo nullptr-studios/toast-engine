@@ -1,0 +1,11 @@
+<map id="scripting::LuaState::Lock::operator=" name="scripting::LuaState::Lock::operator=">
+<area shape="rect" id="Node000001" title="Releases the current interpreter, then takes the other&#39;s." alt="" coords="5,29,148,74"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState_1_1Lock.html#a707843dc28f41081f49448efbcde3feb" title="Holds nothing; converts to false." alt="" coords="196,29,338,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,58,183,60,178,61,149,63"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState_1_1Lock.html#a60535b1bed88129410d66067c2209e3c" title="Releases early; safe to call twice." alt="" coords="196,99,338,143"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="140,72,192,92,187,93,140,77"/>
+<area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="193,44,164,45,163,40,198,42"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="230,28,229,19,235,10,248,5,267,3,287,5,301,14,296,14,286,10,267,8,249,10,238,15,234,21,235,30"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a3b4c8b77b7de478c387004aba255aa33" title="Undoes acquire(); runs pending destroyers first when it&#39;s the outermost lock." alt="" coords="386,99,528,143"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="339,118,373,121,368,121,339,124"/>
+</map>

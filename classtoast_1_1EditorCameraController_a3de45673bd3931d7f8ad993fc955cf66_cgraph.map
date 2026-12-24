@@ -1,0 +1,40 @@
+<map id="toast::EditorCameraController::EditorCameraController" name="toast::EditorCameraController::EditorCameraController">
+<area shape="rect" id="Node000001" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="5,191,221,235"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#ab7a9f7d678bcfc6ec1a4322649902813" title="Turns the camera, or orbits it in orbit mode." alt="" coords="532,5,747,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,188,196,146,231,125,268,107,330,83,394,65,519,41,514,44,395,70,331,89,270,111,234,129,199,151,144,192"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1EditorCameraController.html#acb762b1c43071f67e13f3315949b69ea" title="Slides the camera on its view plane; in orbit mode it orbits instead." alt="" coords="269,121,484,166"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="199,188,276,169,272,172,202,192"/>
+<area shape="rect" id="Node000006" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="282,519,470,547"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="134,233,356,506,351,508,131,238"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1EditorCameraController.html#a0e99754312a1e47c363cd59d6c388e74" title="Recomputes orbit radius, yaw and elevation from the current position." alt="" coords="269,191,484,235"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="220,211,255,212,251,214,222,215"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1EditorCameraController.html#a80b0218f35fed9f9072c956b31547969" title="Zooms like a scroll wheel step: moves along the view, or scales the orbit radius in orbit mode." alt="" coords="269,272,484,317"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="187,233,289,266,285,268,189,239"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="819,44,908,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="747,40,806,49,801,51,748,45"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="421,119,531,67,565,55,561,58,533,71,424,123"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1EditorCameraController.html#a6f2e1ba9df80afe4b0b5c323964591cc" title="Builds the rotation from yaw and pitch (or elevation in orbit mode)." alt="" coords="532,125,747,170"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="483,143,519,145,514,147,485,148"/>
+<area shape="rect" id="Node000007" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="550,494,729,522"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="471,521,537,517,532,518,472,527"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="590,546,689,574"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="471,540,577,553,572,553,471,545"/>
+<area shape="rect" id="Node000009" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="795,622,932,650"/>
+<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="415,545,470,564,533,582,662,608,783,627,777,627,662,613,531,588,469,569,414,550"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="594,418,686,446"/>
+<area shape="poly" id="edge11_Node000006_Node000013" title=" " alt="" coords="402,516,460,486,531,456,581,444,576,445,533,461,462,491,404,521"/>
+<area shape="rect" id="Node000014" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="553,647,726,675"/>
+<area shape="poly" id="edge12_Node000006_Node000014" title=" " alt="" coords="397,545,457,585,533,627,569,642,563,642,531,631,454,589,396,550"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="601,492,595,485,600,475,615,469,640,467,666,470,682,479,676,478,665,475,640,472,616,474,604,479,600,485,606,494"/>
+<area shape="poly" id="edge13_Node000014_Node000009" title=" " alt="" coords="726,649,777,645,782,645,727,654"/>
+<area shape="poly" id="edge17_Node000015_Node000003" title=" " alt="" coords="462,188,482,176,497,160,505,144,514,127,531,111,581,92,653,78,806,62,801,64,654,83,582,97,533,115,518,130,510,146,502,163,486,180,466,192"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/asin.html#" title=" " alt="" coords="602,194,678,222"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="484,208,588,208,583,210,485,213"/>
+<area shape="rect" id="Node000017" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/atan2.html#" title=" " alt="" coords="596,246,683,274"/>
+<area shape="poly" id="edge16_Node000015_Node000017" title=" " alt="" coords="484,229,584,249,579,250,485,235"/>
+<area shape="poly" id="edge20_Node000018_Node000005" title=" " alt="" coords="443,269,482,246,497,229,505,213,514,197,530,180,541,176,536,180,534,184,518,200,510,216,501,232,486,250,446,274"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/exp.html#" title=" " alt="" coords="603,298,676,326"/>
+<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="484,299,590,307,585,309,485,304"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1EditorCameraController.html#a6fb2639bbace109b7cf366fc909dc922" title="Sets the orthographic height, clamped to the allowed range." alt="" coords="532,349,747,394"/>
+<area shape="poly" id="edge21_Node000018_Node000020" title=" " alt="" coords="455,315,549,344,544,345,455,320"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="toast_should_close" name="toast_should_close">
+<area shape="rect" id="Node000001" title="Returns whether the host should stop ticking." alt="" coords="5,29,151,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="45,29,40,20,44,11,57,5,78,3,100,5,114,14,108,14,99,10,78,8,59,10,48,15,45,20,50,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="199,29,334,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,41,186,43,180,43,151,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="382,29,540,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="334,41,369,43,364,43,334,46"/>
+</map>

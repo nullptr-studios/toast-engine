@@ -1,0 +1,11 @@
+<map id="toast::Workspace::rulerPoint" name="toast::Workspace::rulerPoint">
+<area shape="rect" id="Node000001" title="Returns the snapped point under the mouse for the ruler." alt="" coords="581,44,785,72"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ad0e651869665c302fe20c1a478a8db93" title="Handles a mouse button while the ruler tool is selected." alt="" coords="319,5,533,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="563,44,534,43,534,38,568,44"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#aa60c8a987a10436babe8a129b6376f21" title="Updates the preview, draws the ruler and sends RulerChanged if labels moved." alt="" coords="327,74,525,102"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="568,72,526,79,525,74,563,72"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,14,271,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,28,271,30,271,25,306,27"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="55,74,221,102"/>
+<area shape="poly" id="edge4_Node000012_Node000013" title=" " alt="" coords="309,88,221,90,221,85,314,88"/>
+</map>

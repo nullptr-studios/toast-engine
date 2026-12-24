@@ -1,0 +1,19 @@
+<map id="logging::formatBacktrace" name="logging::formatBacktrace">
+<area shape="rect" id="Node000001" title="Symbolizes trace into at most 16 lines, skipping leading logger frames." alt="" coords="492,153,678,181"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="625,138,612,134,585,132,560,134,546,139,543,144,549,154,544,152,537,144,543,135,559,129,585,127,613,129,630,138"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="258,73,430,118"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="519,149,421,121,422,115,524,148"/>
+<area shape="rect" id="Node000032" href="$classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second." alt="" coords="245,153,444,181"/>
+<area shape="poly" id="edge5_Node000001_Node000032" title=" " alt="" coords="474,168,445,170,444,165,479,167"/>
+<area shape="rect" id="Node000034" href="$namespacetoast_1_1diagnostics.html#a1fbf35e0698859d467447128802231ef" title="Turns a backtrace into text." alt="" coords="275,229,414,274"/>
+<area shape="poly" id="edge9_Node000001_Node000034" title=" " alt="" coords="531,186,411,231,410,226,526,187"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#a60105c9e5ad8ded03eebfe53c0c0dac1" title="The drain job: sends batches until the queue is empty, then releases the slot." alt="" coords="20,29,182,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,75,170,60,169,55,245,72"/>
+<area shape="rect" id="Node000029" href="$classlogging_1_1Logger.html#a3bc0ffdd161317cea498758c73a1d114" title="Sends batches until target records are out or deadline passes, caller holds send_mutex." alt="" coords="5,81,197,109"/>
+<area shape="poly" id="edge4_Node000002_Node000029" title=" " alt="" coords="240,96,198,98,197,93,245,94"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="141,15,128,10,101,8,76,10,62,15,58,20,64,28,59,29,53,20,58,11,74,5,101,3,129,5,146,13"/>
+<area shape="rect" id="Node000033" href="$namespacetoast_1_1diagnostics.html#a0bdbf18046026f17c0547f477042dbe7" title="Logs a critical &quot;Crash&quot; record with trace and pushes it to the log server, waiting at most a second." alt="" coords="27,157,175,202"/>
+<area shape="poly" id="edge6_Node000032_Node000033" title=" " alt="" coords="226,174,176,178,175,173,231,172"/>
+<area shape="poly" id="edge7_Node000033_Node000033" title=" " alt="" coords="139,142,126,138,101,135,78,137,64,142,58,148,60,157,55,156,53,147,61,138,77,132,101,130,127,133,144,141"/>
+<area shape="poly" id="edge10_Node000034_Node000034" title=" " alt="" coords="382,213,369,210,344,207,322,209,308,214,302,220,303,230,299,227,297,219,305,210,321,204,344,202,370,205,387,214"/>
+</map>

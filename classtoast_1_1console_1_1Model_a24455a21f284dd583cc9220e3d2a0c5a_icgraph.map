@@ -1,0 +1,26 @@
+<map id="toast::console::Model::pin" name="toast::console::Model::pin">
+<area shape="rect" id="Node000001" title="Runs show." alt="" coords="654,143,843,171"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="785,128,773,124,748,122,725,124,713,129,710,134,715,144,710,142,704,134,709,125,724,119,749,117,775,119,790,128"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#af606ec6224e3375f73e60e8f898a9630" title="Completes the argument of hide from the current pins." alt="" coords="232,5,392,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="724,131,674,83,641,58,605,39,552,24,496,17,442,16,393,19,392,14,442,11,497,12,553,19,607,35,644,54,678,78,729,132"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1console_1_1Model.html#ac724e89c2bcb92a55d212b8773bf871d" title="Reads a pin&#39;s current label and value." alt="" coords="446,49,606,94"/>
+<area shape="poly" id="edge3_Node000001_Node000013" title=" " alt="" coords="693,137,586,97,587,92,698,137"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1console_1_1Model.html#ae55d070c3b408e4c33d307d60f50b14d" title="Formats every pin as label = value." alt="" coords="232,100,392,145"/>
+<area shape="poly" id="edge12_Node000001_Node000014" title=" " alt="" coords="637,150,393,131,393,126,641,147"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1console_1_1Model.html#a159b04fc659fe318fec45c6189041d7b" title="Runs one console line." alt="" coords="232,169,392,214"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="637,167,393,188,392,183,642,165"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1console_1_1Model.html#a72df3bea4042d54a1189f50228c0fd18" title="Runs hide." alt="" coords="446,220,606,265"/>
+<area shape="poly" id="edge9_Node000001_Node000017" title=" " alt="" coords="698,176,587,222,586,217,693,178"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1console_1_1Model.html#accd572ae0a892ec1b34fe6a20187ce07" title="Sets how node paths find the world root, and drops pins of node variables, which named the old tree." alt="" coords="446,289,606,334"/>
+<area shape="poly" id="edge13_Node000001_Node000018" title=" " alt="" coords="725,181,673,231,608,279,586,291,584,286,605,275,669,227,720,183"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="11,5,172,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,29,173,30,171,25,218,26"/>
+<area shape="poly" id="edge4_Node000013_Node000002" title=" " alt="" coords="428,53,393,47,392,41,433,51"/>
+<area shape="poly" id="edge5_Node000013_Node000014" title=" " alt="" coords="428,95,393,106,391,101,433,93"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="5,135,178,179"/>
+<area shape="poly" id="edge6_Node000014_Node000010" title=" " alt="" coords="214,139,179,146,177,141,219,136"/>
+<area shape="poly" id="edge8_Node000016_Node000010" title=" " alt="" coords="214,178,179,173,178,168,219,176"/>
+<area shape="poly" id="edge10_Node000017_Node000016" title=" " alt="" coords="428,220,392,213,392,208,433,220"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1console_1_1Console.html#a9e5b2645a8d18b2bbfa9ea35d426bc86" title="Forwards to Model::setNodeRoot()." alt="" coords="226,289,398,334"/>
+<area shape="poly" id="edge14_Node000018_Node000019" title=" " alt="" coords="427,312,398,314,398,309,433,312"/>
+</map>

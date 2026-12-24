@@ -1,0 +1,7 @@
+<map id="log_server::Server::handleTuiConnection" name="log_server::Server::handleTuiConnection">
+<area shape="rect" id="Node000001" title="Serves one viewer until it disconnects or a write fails." alt="" coords="295,5,459,50"/>
+<area shape="rect" id="Node000002" href="$classlog__server_1_1Server.html#a8c168813089d846a7146b406a445e043" title="Accepts log viewers (the editor&#39;s Logs panel) on a TCP port, forever." alt="" coords="108,5,247,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="277,28,247,30,247,25,282,28"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Runs the server, or a single upload when started with &#45;&#45;upload." alt="" coords="5,14,60,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,29,61,30,60,25,95,27"/>
+</map>

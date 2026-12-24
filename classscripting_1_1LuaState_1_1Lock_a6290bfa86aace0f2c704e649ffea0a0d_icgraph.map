@@ -1,0 +1,23 @@
+<map id="scripting::LuaState::Lock::state" name="scripting::LuaState::Lock::state">
+<area shape="rect" id="Node000001" title=" " alt="" coords="432,168,574,213"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a99abd7f567832bb69c4d28739758b61a" title="Runs two full GC cycles on every interpreter this thread can lock (two so finalizers&#39; garbage goes to..." alt="" coords="231,29,373,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="468,157,429,123,383,89,363,77,362,72,385,84,432,119,473,158"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="220,99,384,143"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="419,163,369,147,369,141,424,162"/>
+<area shape="rect" id="Node000160" href="$classscripting_1_1LuaState_1_1Lock.html#a6fb2823e02810f627782780f226fbf4d" title="Wraps an already&#45;acquired entry." alt="" coords="231,168,373,213"/>
+<area shape="poly" id="edge7_Node000001_Node000160" title=" " alt="" coords="414,191,374,193,373,188,419,190"/>
+<area shape="rect" id="Node000161" href="$classscripting_1_1LuaState.html#a807b197acc8a7fe9cd79f5fcc20b57f7" title="Rebuilds Events, the node/asset type markers and Schemas everywhere, after extensions load or unload." alt="" coords="223,261,380,306"/>
+<area shape="poly" id="edge8_Node000001_Node000161" title=" " alt="" coords="442,219,353,263,351,258,437,221"/>
+<area shape="rect" id="Node000162" href="$classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,..." alt="" coords="231,331,373,375"/>
+<area shape="poly" id="edge10_Node000001_Node000162" title=" " alt="" coords="479,224,438,274,386,320,365,333,363,328,382,316,434,271,474,226"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="333,14,322,10,302,8,283,10,272,15,267,21,268,29,263,28,262,19,268,10,282,5,302,3,323,5,338,13"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaCallback.html#a82ce12945d3382b63615de5d45000ae6" title="Calls the function with no arguments, ignoring its result." alt="" coords="6,29,171,74"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="214,95,160,77,159,72,219,92"/>
+<area shape="rect" id="Node000158" href="$classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" title="Calls the function and reads a boolean result, never queues." alt="" coords="6,99,171,143"/>
+<area shape="poly" id="edge5_Node000003_Node000158" title=" " alt="" coords="201,122,172,123,170,119,206,120"/>
+<area shape="rect" id="Node000159" href="$classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="5,168,172,213"/>
+<area shape="poly" id="edge6_Node000003_Node000159" title=" " alt="" coords="215,150,161,170,158,165,219,147"/>
+<area shape="poly" id="edge9_Node000161_Node000161" title=" " alt="" coords="333,246,322,242,302,240,283,242,272,247,267,253,268,262,263,260,262,251,268,242,282,237,302,235,323,237,338,246"/>
+<area shape="rect" id="Node000163" href="$classscripting_1_1LuaState.html#adb7c5ed87bf47c6f6d74d050af0d1ffe" title="runStringOn() interpreter 0" alt="" coords="17,331,160,375"/>
+<area shape="poly" id="edge11_Node000162_Node000163" title=" " alt="" coords="213,353,160,356,160,350,218,353"/>
+</map>

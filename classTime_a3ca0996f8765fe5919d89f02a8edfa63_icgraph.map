@@ -1,0 +1,9 @@
+<map id="Time::scale" name="Time::scale">
+<area shape="rect" id="Node000001" title="Returns the time scale." alt="" coords="386,36,482,64"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="199,5,334,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,38,335,34,335,29,373,38"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="196,57,338,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="373,61,338,69,338,64,368,61"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,57,148,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="177,79,148,82,148,77,183,79"/>
+</map>

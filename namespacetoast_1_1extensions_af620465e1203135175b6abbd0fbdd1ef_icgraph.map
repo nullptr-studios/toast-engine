@@ -1,0 +1,23 @@
+<map id="toast::extensions::normalizeUrl" name="toast::extensions::normalizeUrl">
+<area shape="rect" id="Node000001" title="Reduces a git url to a comparable key." alt="" coords="771,143,913,187"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="875,127,863,124,842,121,822,123,810,128,806,134,806,144,802,141,800,133,807,124,821,118,842,116,865,119,880,128"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,29,193,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="806,131,769,101,722,73,655,48,584,31,511,22,439,18,304,23,194,37,192,32,303,18,439,13,512,16,585,26,656,43,724,68,772,97,812,132"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a566c69f3d2c132dc484af1c814c1a515" title="Clones a url into a staging folder, reads its manifest and moves it to extensions/&lt;id&gt;/src." alt="" coords="540,83,723,127"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="754,141,712,131,713,125,759,141"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="274,137,472,182"/>
+<area shape="poly" id="edge14_Node000001_Node000005" title=" " alt="" coords="753,165,473,163,472,158,758,163"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,168,206,213"/>
+<area shape="poly" id="edge13_Node000001_Node000006" title=" " alt="" coords="754,175,632,188,492,197,373,199,254,197,206,196,205,191,254,192,373,194,492,192,631,183,759,174"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa57c3d573c30d12e2e6ee01c0a871637" title="Predicts which extensions the next startup will build, without cloning, building or loading." alt="" coords="542,281,721,326"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="797,196,668,283,666,278,791,197"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="148,15,133,10,105,8,80,10,65,15,58,21,60,29,55,29,53,19,62,10,79,5,106,3,134,5,153,13"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa84bf8afc661661f86e3ed8a11db5aa7" title="Goes back to the git checkout (cloning again if needed) and recompiles." alt="" coords="254,68,492,113"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="522,99,493,100,492,94,527,98"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="522,128,473,141,472,136,527,127"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="414,53,400,49,373,47,349,49,333,53,327,59,329,68,324,67,322,58,331,49,348,43,373,41,401,44,419,52"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="270,133,253,127,197,103,148,77,147,72,199,98,255,123,275,132"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="256,174,207,181,205,176,261,172"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="148,154,133,149,105,147,80,149,65,153,58,159,60,168,55,167,53,158,62,149,79,143,106,141,134,144,153,152"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="664,266,653,262,632,260,612,262,600,267,595,273,596,282,592,279,590,271,597,262,611,257,632,255,655,257,670,267"/>
+</map>

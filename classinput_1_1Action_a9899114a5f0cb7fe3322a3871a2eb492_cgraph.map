@@ -1,0 +1,5 @@
+<map id="input::Action::~Action" name="input::Action::~Action">
+<area shape="rect" id="Node000001" title="Destroys its binds and modifiers." alt="" coords="5,5,169,33"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Action.html#a4b8f5597fc79ad2f130c645c7b8d87f5" title="Makes an empty action, fromAsset() makes the useful ones." alt="" coords="217,5,369,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,17,204,19,198,19,169,22"/>
+</map>

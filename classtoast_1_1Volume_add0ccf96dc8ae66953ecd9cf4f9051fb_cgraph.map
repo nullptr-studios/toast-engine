@@ -1,0 +1,20 @@
+<map id="toast::Volume::init" name="toast::Volume::init">
+<area shape="rect" id="Node000001" title="Lifecycle: registers the debug drawer." alt="" coords="5,139,146,166"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#a41230fe90045968be9d6bc7d1981fc6b" title="Registers drawer to run for node whenever debug drawers run, replaces an earlier one for the same nod..." alt="" coords="200,49,381,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,136,242,81,240,86,112,141"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Volume.html#ab6d4babd69f8434823d6885f67272f95" title="Draws the box in debug_color; skipped while hidden or global." alt="" coords="194,139,387,166"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="146,150,180,152,175,153,147,155"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Node.html#acb8f86f0c18d3e148e39d24c5c577b24" title="Returns true when the node and every ancestor are enabled." alt="" coords="212,191,368,218"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="136,164,217,185,213,187,136,170"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="253,48,247,40,252,31,267,25,290,23,316,25,331,34,325,34,314,30,290,28,268,30,256,35,253,40,258,49"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="464,29,652,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="381,54,450,51,445,52,382,59"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="512,28,505,20,511,11,529,5,558,3,589,5,607,14,602,14,588,10,558,8,530,10,514,15,510,20,517,29"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1debug.html#ac2db64c9cfac5fa98ffb84d48675f8b4" title="Draws a transformed unit cube, see IDebugDraw::box()." alt="" coords="490,105,625,133"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="387,138,478,129,473,130,388,143"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node3D.html#ad21b7f07416975ec8b680c77607cb251" title="Returns the world matrix as of the last sync." alt="" coords="435,157,680,185"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="387,157,422,161,417,162,388,162"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="449,209,666,237"/>
+<area shape="poly" id="edge9_Node000004_Node000007" title=" " alt="" coords="346,164,388,177,436,194,471,205,466,205,434,199,386,182,346,170"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="512,104,505,96,511,87,529,81,558,79,589,81,607,90,602,90,588,86,558,84,530,86,514,91,510,96,517,106"/>
+</map>

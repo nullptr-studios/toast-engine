@@ -1,0 +1,10 @@
+<map id="steam::net::send" name="steam::net::send">
+<area shape="rect" id="Node000001" title="Sends a message, connecting first when needed." alt="" coords="489,29,619,57"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="586,14,576,10,554,8,534,10,523,15,520,20,525,30,520,28,515,20,519,11,533,5,554,3,577,5,591,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,29,230,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="471,34,441,34,359,31,278,34,231,36,230,31,278,29,359,26,441,29,476,33"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1net.html#a78a0b5a9bcd464e938b322c4bb82dc04" title="Sends a message to everybody else in the lobby." alt="" coords="278,67,441,94"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="477,58,435,69,435,63,471,59"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="259,66,212,60,212,55,265,65"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="391,51,381,48,359,45,339,47,328,52,326,57,330,67,326,65,320,58,325,48,338,42,359,40,382,43,396,52"/>
+</map>

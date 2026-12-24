@@ -1,0 +1,6 @@
+<map id="toast::Workspace::viewportSize" name="toast::Workspace::viewportSize">
+<area shape="rect" id="Node000001" title="Asks the renderer&#39;s viewport for its size." alt="" coords="5,29,231,57"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="279,29,424,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,41,266,43,261,43,231,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="311,28,305,20,310,11,326,5,351,3,379,5,395,14,390,14,377,10,351,8,327,10,314,15,310,20,316,30"/>
+</map>

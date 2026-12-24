@@ -1,0 +1,13 @@
+<map id="toast_settings_get_asset_type" name="toast_settings_get_asset_type">
+<area shape="rect" id="Node000001" title="Returns the asset type an asset&#45;reference setting takes, declared in toast/ffi/settings...." alt="" coords="5,145,147,190"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#ae7c40cff1cadc113f0f9d21a231841b5" title="Returns the asset type an AssetRef param points at." alt="" coords="195,5,387,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,143,138,101,193,60,206,55,202,59,196,65,142,105,100,146"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a7f4b4ad1ab771dbf43d1cf58d223569b" title="Says whether the field is a std::vector." alt="" coords="195,99,387,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,150,181,144,177,147,148,155"/>
+<area shape="rect" id="Node000004" href="$settings_8h.html#ab142779b9711a67355305ece5a4774f3" title="Returns the asset type an asset&#45;reference setting accepts." alt="" coords="220,192,362,237"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="147,180,207,195,203,197,147,186"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1ParamBase.html#a871af2b0a4ccc4db7c42e3aff084d0fb" title="Returns the value Typed." alt="" coords="195,261,387,306"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="106,188,148,218,196,247,209,255,204,255,193,251,145,222,105,193"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="250,97,248,89,255,80,270,74,291,72,314,75,330,83,324,84,313,80,291,77,271,79,259,84,254,90,255,99"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="250,190,248,182,255,173,270,167,291,165,314,168,330,177,324,177,313,173,291,171,271,173,259,177,254,183,255,193"/>
+</map>

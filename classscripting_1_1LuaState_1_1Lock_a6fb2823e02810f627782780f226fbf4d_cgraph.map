@@ -1,0 +1,7 @@
+<map id="scripting::LuaState::Lock::Lock" name="scripting::LuaState::Lock::Lock">
+<area shape="rect" id="Node000001" title="Wraps an already&#45;acquired entry." alt="" coords="5,40,148,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState_1_1Lock.html#a3f51a3d7b95796d35e2922251dc3ad89" title=" " alt="" coords="196,5,338,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,47,183,42,178,44,149,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="196,75,338,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,73,183,81,178,82,148,78"/>
+</map>

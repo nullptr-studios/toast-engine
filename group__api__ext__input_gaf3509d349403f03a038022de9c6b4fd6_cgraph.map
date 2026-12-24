@@ -1,0 +1,8 @@
+<map id="input::mousePosition" name="input::mousePosition">
+<area shape="rect" id="Node000001" title="Returns where the cursor is." alt="" coords="5,29,164,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="47,29,42,20,47,11,61,5,85,3,110,5,125,14,119,14,108,10,84,8,62,10,50,15,47,20,53,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="212,29,385,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,41,199,43,193,43,164,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="433,21,577,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,41,420,43,415,43,386,46"/>
+</map>

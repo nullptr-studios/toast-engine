@@ -1,0 +1,45 @@
+var namespacetoast_1_1gizmo =
+[
+    [ "Handle", "structtoast_1_1gizmo_1_1Handle.html", "structtoast_1_1gizmo_1_1Handle" ],
+    [ "IGizmos", "structtoast_1_1gizmo_1_1IGizmos.html", "structtoast_1_1gizmo_1_1IGizmos" ],
+    [ "INodeHandles", "classtoast_1_1gizmo_1_1INodeHandles.html", "classtoast_1_1gizmo_1_1INodeHandles" ],
+    [ "Pointer", "structtoast_1_1gizmo_1_1Pointer.html", "structtoast_1_1gizmo_1_1Pointer" ],
+    [ "Primitive", "structtoast_1_1gizmo_1_1Primitive.html", "structtoast_1_1gizmo_1_1Primitive" ],
+    [ "Result", "structtoast_1_1gizmo_1_1Result.html", "structtoast_1_1gizmo_1_1Result" ],
+    [ "Shape", "structtoast_1_1gizmo_1_1Shape.html", "structtoast_1_1gizmo_1_1Shape" ],
+    [ "SizeDrag", "structtoast_1_1gizmo_1_1SizeDrag.html", "structtoast_1_1gizmo_1_1SizeDrag" ],
+    [ "SizeHandle", "structtoast_1_1gizmo_1_1SizeHandle.html", "structtoast_1_1gizmo_1_1SizeHandle" ],
+    [ "Constraint", "namespacetoast_1_1gizmo.html#ab5868864f9780d6619730a1c80471714", [
+      [ "none", "namespacetoast_1_1gizmo.html#ab5868864f9780d6619730a1c80471714a334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
+      [ "axis", "namespacetoast_1_1gizmo.html#ab5868864f9780d6619730a1c80471714a433169d5d9bcbb6d43f0d288e68f0cad", null ],
+      [ "plane", "namespacetoast_1_1gizmo.html#ab5868864f9780d6619730a1c80471714abb302c9b5204d593ba3657055842a5fb", null ],
+      [ "free", "namespacetoast_1_1gizmo.html#ab5868864f9780d6619730a1c80471714aaa2d6e4f578eb0cfaba23beef76c2194", null ],
+      [ "ring", "namespacetoast_1_1gizmo.html#ab5868864f9780d6619730a1c80471714a1a5df958e0f29d35594c7cf057fe4bd1", null ],
+      [ "screen", "namespacetoast_1_1gizmo.html#ab5868864f9780d6619730a1c80471714a599eba19aa93a929cb8589f148b8a6c4", null ]
+    ] ],
+    [ "DragKind", "namespacetoast_1_1gizmo.html#af2cc0ee3cee4229b55514762767f740b", [
+      [ "axis", "namespacetoast_1_1gizmo.html#af2cc0ee3cee4229b55514762767f740ba433169d5d9bcbb6d43f0d288e68f0cad", null ],
+      [ "angle", "namespacetoast_1_1gizmo.html#af2cc0ee3cee4229b55514762767f740ba899186f7879ef9f1cf011b415f548c03", null ]
+    ] ],
+    [ "active", "namespacetoast_1_1gizmo.html#a0f30e42eeeb9bf16577e680915941af3", null ],
+    [ "custom", "namespacetoast_1_1gizmo.html#a58aa3c31df15ab36113642cac9f183fa", null ],
+    [ "icon", "namespacetoast_1_1gizmo.html#a8736a620df9b81d277afa0e72b0a8153", null ],
+    [ "outline", "namespacetoast_1_1gizmo.html#aea535495a502b33e1c01e6d40348eb53", null ],
+    [ "translateShape", "namespacetoast_1_1gizmo.html#a02de4843ce2b3df896e45554f74b16e0", null ],
+    [ "rotateShape", "namespacetoast_1_1gizmo.html#ab500069e2c053dfdd85413d131f3f41b", null ],
+    [ "scaleShape", "namespacetoast_1_1gizmo.html#ae946b49cd3210af139b3734e0caab456", null ],
+    [ "translate", "namespacetoast_1_1gizmo.html#a1dc4a31b7dc4d2322cf1652b38e14faa", null ],
+    [ "rotate", "namespacetoast_1_1gizmo.html#aa15d611e49a091d9e217ee4fc77859ef", null ],
+    [ "scale", "namespacetoast_1_1gizmo.html#a083049c1a6b99e22a849dbe4c9f65363", null ],
+    [ "nodeHandlesFor", "namespacetoast_1_1gizmo.html#ad13e38b05bf135cd39d60157bf68b0e6", null ],
+    [ "sizeAxis", "namespacetoast_1_1gizmo.html#a4d634434bb0e05d7ff638b9da11c0fba", null ],
+    [ "sizeSign", "namespacetoast_1_1gizmo.html#abea41248a2d2b37ddbc398b7a78ebcd9", null ],
+    [ "registerNodeHandles", "namespacetoast_1_1gizmo.html#a041e074134d1a7aa04e1d04ac8df2b5d", null ],
+    [ "size_neg_x", "namespacetoast_1_1gizmo.html#a9d5843c6937d39704d7c95c77754cd9b", null ],
+    [ "size_pos_x", "namespacetoast_1_1gizmo.html#a3a06cb051e1f05910c67a72956e7def3", null ],
+    [ "size_neg_y", "namespacetoast_1_1gizmo.html#a6752a7ed4b46c2a9836aedd9c072f908", null ],
+    [ "size_pos_y", "namespacetoast_1_1gizmo.html#adfe403d6cbfc9aaa7d61bfa902625ae1", null ],
+    [ "size_neg_z", "namespacetoast_1_1gizmo.html#ae4fa2087631cb8b28e00259f55437b62", null ],
+    [ "size_pos_z", "namespacetoast_1_1gizmo.html#a8250eb024f9d4eb7ff922ab3a0ecb7e6", null ],
+    [ "k_max_size_handles", "namespacetoast_1_1gizmo.html#aa25edd8168af6eaa3e0893ea21257320", null ]
+];

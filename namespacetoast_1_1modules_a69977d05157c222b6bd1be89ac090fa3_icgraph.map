@@ -1,0 +1,19 @@
+<map id="toast::modules::unload" name="toast::modules::unload">
+<area shape="rect" id="Node000001" title="Runs every unload step for id, then drops the steps id registered." alt="" coords="557,178,727,206"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="682,162,669,159,642,156,617,158,603,163,599,169,606,178,600,177,594,169,599,159,616,153,642,151,671,154,688,163"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="290,169,509,214"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="539,192,510,194,509,189,544,191"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="437,154,424,150,399,148,377,150,362,155,357,161,358,170,353,168,352,159,360,150,376,145,399,143,426,145,443,154"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a25dab13dbc10cb13877080349ede6284" title="Deactivates every extension in reverse order: unload(), destroy(), module cleanup,..." alt="" coords="5,29,242,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="356,160,303,124,241,89,213,77,212,72,243,84,306,120,361,160"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="16,123,231,167"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="272,171,232,166,231,161,277,170"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="23,216,224,261"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="272,214,225,224,223,219,277,212"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="12,309,235,354"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="343,221,243,275,172,311,170,306,240,271,338,223"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="167,15,152,10,123,8,98,10,81,15,75,21,77,29,71,29,70,19,79,10,97,5,124,3,153,5,172,13"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="167,108,152,104,123,101,98,103,81,108,75,114,77,122,71,122,70,112,79,103,97,98,124,96,153,98,172,106"/>
+<area shape="poly" id="edge8_Node000009_Node000009" title=" " alt="" coords="167,201,152,197,123,195,98,197,81,201,75,207,77,216,71,215,70,206,79,197,97,191,124,189,153,192,172,200"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="167,294,152,290,123,288,98,290,81,295,75,301,76,310,71,308,70,299,79,290,97,285,124,283,153,285,172,294"/>
+</map>

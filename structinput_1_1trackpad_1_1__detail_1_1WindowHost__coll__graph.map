@@ -1,0 +1,15 @@
+<map id="input::trackpad::_detail::WindowHost" name="input::trackpad::_detail::WindowHost">
+<area shape="rect" id="Node000001" title="What the trackers of a window share." alt="" coords="886,126,1057,171"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="558,5,622,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="638,19,743,32,804,46,863,66,910,93,949,126,944,125,907,98,861,71,803,51,742,37,638,24"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="484,57,696,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="712,90,863,115,897,126,892,126,861,120,712,96"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="484,126,696,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="711,146,888,148,883,149,712,151"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="460,194,720,273"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="735,204,861,176,889,172,894,171,863,181,736,209"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,212,157,256"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="172,231,460,231,459,236,172,236"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="565,297,614,325"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="630,303,737,279,800,259,861,231,906,201,944,172,949,170,910,205,863,236,802,264,739,285,630,308"/>
+</map>

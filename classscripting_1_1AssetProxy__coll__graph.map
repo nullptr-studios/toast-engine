@@ -1,0 +1,15 @@
+<map id="scripting::AssetProxy" name="scripting::AssetProxy">
+<area shape="rect" id="Node000001" title="What Lua gets for any asset: toast.load(&quot;...&quot;), an asset field on a node, an asset script var." alt="" coords="623,120,781,148"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html" title="Untyped, reference&#45;counting pointer to a loaded asset, plus its UID and virtual path." alt="" coords="354,120,503,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="518,132,625,134,620,135,519,137"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="45,8,152,36"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="167,22,248,32,290,43,331,57,379,87,416,120,411,120,376,91,329,62,289,48,247,38,169,27"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="55,64,142,92"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="157,81,239,90,330,105,382,119,377,120,329,110,239,95,158,86"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="55,120,142,148"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="157,132,355,132,352,136,158,137"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="5,191,192,235"/>
+<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="206,207,268,199,329,184,370,167,404,150,408,148,372,171,331,189,269,204,207,212"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="36,259,161,287"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="177,271,253,261,292,251,328,236,357,216,382,192,416,150,421,147,386,196,360,220,331,240,293,256,254,267,177,276"/>
+</map>

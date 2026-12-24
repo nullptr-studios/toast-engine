@@ -1,0 +1,9 @@
+<map id="assets::_detail::Emitter::emitStruct" name="assets::_detail::Emitter::emitStruct">
+<area shape="rect" id="Node000001" title="Emits the class for an object field once and returns its name." alt="" coords="444,60,615,105"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1__detail_1_1Emitter.html#aedcb67d8b47a2c5be37721ff6622f125" title="Returns the LuaLS type of a field, emitting nested classes as a side effect." alt="" coords="225,29,396,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="426,68,396,66,397,61,431,68"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="344,14,333,10,310,8,290,10,277,15,272,21,273,30,269,27,267,19,274,10,289,5,310,3,334,5,350,14"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1__detail_1_1Emitter.html#ab6e59f6fc88c4948143db9aeb8c0d391" title="Writes one LuaLS class block with a field annotation per field." alt="" coords="5,60,177,105"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="207,66,178,73,177,68,212,65"/>
+<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="192,83,225,84,396,84,446,85,441,85,396,89,225,89,192,88"/>
+</map>

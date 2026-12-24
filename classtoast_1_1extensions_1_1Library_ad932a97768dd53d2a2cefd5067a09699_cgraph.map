@@ -1,0 +1,25 @@
+<map id="toast::extensions::Library::load" name="toast::extensions::Library::load">
+<area shape="rect" id="Node000001" title="Copies a library and its neighbors into shadow and loads the copy." alt="" coords="5,168,147,212"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/copy_file.html#" title=" " alt="" coords="195,5,378,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,166,129,104,159,71,193,42,204,38,200,42,196,47,162,75,133,107,92,168"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="203,57,370,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="112,165,193,118,221,107,217,110,196,123,115,169"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1Library.html#a52594c46d71a4dd4d38661618df35fb5" title=" " alt="" coords="426,150,567,195"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="146,170,194,162,307,157,413,163,408,165,307,162,195,167,148,175"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/exists.html#" title=" " alt="" coords="204,176,368,204"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="146,187,191,189,186,191,148,192"/>
+<area shape="rect" id="Node000006" href="$namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="615,282,823,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="92,210,135,262,163,287,196,306,246,324,300,335,354,342,408,345,512,340,602,330,607,330,513,345,408,350,353,347,299,341,245,329,194,311,160,292,131,266,90,215"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1extensions_1_1Library.html#a50f8dc74dcca8f6f49d63dbe8ed1cb17" title="An empty handle." alt="" coords="216,252,357,296"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="116,210,203,247,199,250,116,215"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="677,280,675,272,682,263,697,258,719,256,743,258,759,267,754,267,742,263,719,261,698,263,685,267,680,273,681,283"/>
+<area shape="rect" id="Node000007" href="$namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="871,282,1044,327"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="823,302,858,304,852,305,823,307"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="912,280,911,272,918,263,934,257,957,256,983,258,1000,267,995,267,982,263,957,261,935,263,921,268,916,274,917,283"/>
+<area shape="poly" id="edge12_Node000008_Node000001" title=" " alt="" coords="244,252,161,218,162,212,248,250"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="334,248,432,203,437,201,336,253"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="246,250,245,241,252,232,266,227,286,225,309,227,324,236,319,236,308,232,286,230,267,232,255,237,250,243,251,252"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="426,252,567,296"/>
+<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="357,271,413,274,408,274,358,276"/>
+<area shape="poly" id="edge14_Node000009_Node000006" title=" " alt="" coords="568,281,603,288,597,288,567,286"/>
+</map>

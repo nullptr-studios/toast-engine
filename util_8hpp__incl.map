@@ -1,0 +1,13 @@
+<map id="toast&#45;discord/src/discord/util.hpp" name="toast&#45;discord/src/discord/util.hpp">
+<area shape="rect" id="Node000001" title="Small pieces that don&#39;t need Discord&#39;s SDK." alt="" coords="46,5,226,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="5,98,64,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,53,65,90,61,86,111,48"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="88,98,184,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="137,48,138,83,133,82,135,53"/>
+<area shape="rect" id="Node000004" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="208,98,330,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="172,48,238,89,233,90,171,53"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="188,174,257,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="263,125,241,163,237,159,259,128"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="282,174,347,201"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="279,124,301,161,296,159,276,129"/>
+</map>

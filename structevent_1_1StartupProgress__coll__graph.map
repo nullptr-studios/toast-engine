@@ -1,0 +1,25 @@
+<map id="event::StartupProgress" name="event::StartupProgress">
+<area shape="rect" id="Node000001" title="Long startup work (opening a project, first builds) for the splash screen or the editor overlay." alt="" coords="902,212,1072,240"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="559,67,795,94"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="774,96,828,112,880,134,934,172,975,212,970,211,931,176,877,139,826,117,774,101"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,12,347,12,442,18,536,31,592,46,644,66,639,66,591,51,534,36,441,24,347,17,181,17"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="229,44,370,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,34,231,44,226,46,181,39"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,76,115,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="129,94,229,106,317,108,407,105,569,94,564,96,407,111,317,113,228,111,131,100"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,82,204,72,230,70,226,72,205,77,132,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="385,60,561,72,556,75,385,66"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="634,147,720,174"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="736,157,805,161,879,174,924,190,964,212,958,211,922,195,878,179,805,167,736,162"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="230,169,368,214"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="384,182,636,163,631,165,384,187"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="626,212,728,240"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="744,223,905,226,900,226,744,228"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="584,268,770,296"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="785,268,878,254,937,241,943,240,879,259,786,274"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="235,268,364,296"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="379,279,586,281,581,282,379,284"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="652,324,702,352"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="717,331,793,319,836,308,877,294,927,267,966,241,971,239,930,271,879,299,837,313,794,324,717,337"/>
+</map>

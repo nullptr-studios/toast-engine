@@ -1,0 +1,17 @@
+<map id="assets::Schema::fields" name="assets::Schema::fields">
+<area shape="rect" id="Node000001" title="Returns the top&#45;level fields in JSON object order (nlohmann sorts keys, so alphabetical)." alt="" coords="531,150,697,178"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html#a97f92f962baa880e1b9a6c2c1723bdaa" title="Builds the root from table, shaped by schema if it has a value." alt="" coords="289,74,430,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="563,144,482,117,430,104,431,98,484,112,568,144"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Schema.html#a285d9d5b09b80201f83376f9fb7b7117" title="Copies definition fields into object fields that name a struct_type, recursively." alt="" coords="237,150,483,178"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="513,164,484,166,483,161,518,163"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Schema.html#a00c410f14655d0688d7a30e41c641f36" title=" " alt="" coords="5,196,189,224"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="536,181,483,192,328,205,189,211,189,206,328,200,483,186,531,181"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1ActionAsset.html#a541d3eef65d9c1a05cea4c726f826b6e" title="Reads an action from a parsed file." alt="" coords="27,5,167,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,71,167,46,167,41,284,69"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Haptic.html#a93ba8cb0c0850610f73208da22b95a0e" title="Reads an effect from a parsed file." alt="" coords="20,74,174,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="271,89,175,90,174,85,276,86"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputLayout.html#aa0e730f782fa1314aa72adad21c13b06" title="Reads a layout from a parsed file." alt="" coords="27,125,167,170"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="274,106,237,117,168,133,166,128,236,112,279,104"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="402,134,388,131,360,128,333,130,318,135,315,141,321,150,316,149,310,141,315,131,332,125,360,123,390,126,407,135"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="266,180,179,199,178,193,260,181"/>
+</map>

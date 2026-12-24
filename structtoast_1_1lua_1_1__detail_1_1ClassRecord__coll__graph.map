@@ -1,0 +1,19 @@
+<map id="toast::lua::_detail::ClassRecord" name="toast::lua::_detail::ClassRecord">
+<area shape="rect" id="Node000001" title="A Namespace::type() class: its metatable lookups by key." alt="" coords="823,140,957,185"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="483,33,569,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="585,44,688,54,745,66,800,86,839,110,871,140,866,139,836,114,798,90,744,71,687,59,585,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="14,23,153,68"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="168,43,483,44,481,49,169,48"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="465,93,587,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="603,109,697,119,799,135,825,143,820,143,799,140,696,124,603,115"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="32,91,135,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="150,103,465,104,463,109,151,108"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="421,173,630,251"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="646,218,722,216,798,204,825,195,849,186,854,185,827,200,800,210,723,221,647,224"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="17,214,150,242"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="166,222,422,213,420,218,166,228"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="414,276,638,321"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="654,305,728,296,764,286,798,272,823,254,845,231,875,187,880,184,849,234,827,258,800,276,766,291,729,301,654,310"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,293,162,320"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="177,304,390,302,416,304,410,304,390,307,177,310"/>
+</map>

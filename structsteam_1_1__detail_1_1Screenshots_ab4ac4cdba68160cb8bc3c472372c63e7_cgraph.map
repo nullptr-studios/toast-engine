@@ -1,0 +1,14 @@
+<map id="steam::_detail::Screenshots::onReady" name="steam::_detail::Screenshots::onReady">
+<area shape="rect" id="Node000001" title="One was saved." alt="" coords="5,73,207,118"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="255,81,352,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,93,242,95,236,96,207,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="269,80,264,72,268,63,282,57,303,55,327,57,341,66,335,66,325,62,303,60,283,62,272,67,269,72,274,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="414,29,585,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="352,80,432,61,427,62,353,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="450,81,549,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="352,93,437,95,432,96,353,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="400,157,599,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="342,107,450,151,445,151,341,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="466,28,460,20,465,11,478,5,500,3,523,5,537,14,532,14,521,10,500,8,479,10,468,15,466,20,471,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="466,156,460,148,465,139,478,133,500,131,523,133,537,143,532,142,521,138,500,136,479,138,468,143,466,148,470,158"/>
+</map>

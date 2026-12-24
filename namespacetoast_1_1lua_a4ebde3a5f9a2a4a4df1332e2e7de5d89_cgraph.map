@@ -1,0 +1,14 @@
+<map id="toast::lua::nodeFallback" name="toast::lua::nodeFallback">
+<area shape="rect" id="Node000001" title="Adds a catch&#45;all for node keys nothing else resolved, every fallback runs in registration order until..." alt="" coords="5,80,181,108"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="58,80,52,72,57,62,71,56,93,54,117,56,131,65,126,66,115,61,93,59,72,61,61,66,58,71,63,80"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a16200a97a3af388632213b8943666f47" title="Installs the unload cleanup for node hooks once (priority 21)." alt="" coords="229,113,363,158"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,106,216,119,211,119,164,111"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a1d584d9c2151443b938c1af3f5e93501" title=" " alt="" coords="438,29,572,74"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="180,80,228,74,424,57,420,60,229,80,182,85"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="257,111,256,103,262,94,276,89,296,87,317,89,332,98,327,97,316,94,296,92,277,94,265,99,261,105,262,114"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="348,110,410,84,424,81,429,79,412,89,349,115"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="411,122,599,150"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="363,133,398,136,393,136,363,138"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="465,27,464,19,471,10,484,5,505,3,528,5,543,14,538,14,526,10,505,8,486,10,474,15,469,21,470,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="469,120,463,113,468,103,482,97,505,95,530,98,545,107,539,106,528,103,505,100,483,102,472,107,469,113,474,122"/>
+</map>

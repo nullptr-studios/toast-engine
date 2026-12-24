@@ -1,0 +1,7 @@
+<map id="toast::debug::enabled" name="toast::debug::enabled">
+<area shape="rect" id="Node000001" title="Returns whether anything provides debug drawing right now." alt="" coords="5,29,168,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="51,29,46,20,51,11,64,5,87,3,110,5,125,14,119,14,109,10,86,8,66,10,54,15,51,20,57,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="216,29,361,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="168,41,203,43,197,43,168,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="253,28,248,20,252,11,266,5,288,3,312,5,326,14,321,14,311,10,288,8,267,10,256,15,253,20,258,30"/>
+</map>

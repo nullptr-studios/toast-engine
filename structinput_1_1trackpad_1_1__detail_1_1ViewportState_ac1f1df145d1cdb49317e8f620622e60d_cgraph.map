@@ -1,0 +1,5 @@
+<map id="input::trackpad::_detail::ViewportState::acceptTransform" name="input::trackpad::_detail::ViewportState::acceptTransform">
+<area shape="rect" id="Node000001" title="Adds a new transform to the movement." alt="" coords="5,5,243,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1TrackpadGesture.html#a27f6cf34ef43c809e7d5338a8633e3d4" title="Takes the next transform." alt="" coords="291,5,462,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,25,278,28,273,28,243,30"/>
+</map>

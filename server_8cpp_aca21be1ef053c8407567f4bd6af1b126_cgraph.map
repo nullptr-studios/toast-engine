@@ -1,0 +1,9 @@
+<map id="log_server::note" name="log_server::note">
+<area shape="rect" id="Node000001" title="Prints a status line for whoever runs the server by hand, flushed at once." alt="" coords="5,57,132,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/io/c/fflush.html#" title=" " alt="" coords="180,5,266,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,54,168,37,163,40,113,59"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/io/c/fputc.html#" title=" " alt="" coords="182,57,264,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,69,169,70,164,72,132,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/io/c/fwrite.html#" title=" " alt="" coords="180,109,266,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="112,83,168,103,163,105,112,88"/>
+</map>

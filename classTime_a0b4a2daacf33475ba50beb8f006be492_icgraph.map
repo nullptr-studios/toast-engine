@@ -1,0 +1,11 @@
+<map id="Time::rawDelta" name="Time::rawDelta">
+<area shape="rect" id="Node000001" title="Returns the wall time of the last frame, ignoring scale, clamp and pause." alt="" coords="413,83,534,111"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="209,5,352,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="416,78,344,53,345,48,421,77"/>
+<area shape="rect" id="Node000159" href="$classeditor_1_1EditorExtension.html#ad70ebb448017f672e769b4a1dc0e8568" title="Pushes the active workspace&#39;s state to the viewport, or flies the debug camera when none is open." alt="" coords="196,75,365,119"/>
+<area shape="poly" id="edge3_Node000001_Node000159" title=" " alt="" coords="395,97,366,100,365,94,400,97"/>
+<area shape="rect" id="Node000056" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="211,143,350,171"/>
+<area shape="poly" id="edge4_Node000001_Node000056" title=" " alt="" coords="417,115,366,134,330,145,329,140,364,129,412,116"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="5,5,148,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="191,29,149,30,147,25,196,26"/>
+</map>

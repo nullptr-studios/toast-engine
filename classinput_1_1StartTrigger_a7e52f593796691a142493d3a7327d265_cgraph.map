@@ -1,0 +1,10 @@
+<map id="input::StartTrigger::StartTrigger" name="input::StartTrigger::StartTrigger">
+<area shape="rect" id="Node000001" title="Reads threshold (0.5), value and countdown (0 seconds)." alt="" coords="5,46,143,91"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="191,29,355,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,57,178,55,173,56,143,62"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="403,55,501,82"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="143,66,388,66,388,71,143,71"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="241,28,237,20,241,11,253,5,273,3,294,5,307,14,302,14,293,10,273,8,254,10,244,15,242,20,246,30"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="355,52,390,59,385,59,355,57"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="421,53,416,46,420,36,432,30,452,28,474,31,486,40,481,39,472,36,452,33,434,35,424,40,421,45,426,55"/>
+</map>

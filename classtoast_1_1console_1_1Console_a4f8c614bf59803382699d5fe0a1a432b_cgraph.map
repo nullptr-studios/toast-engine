@@ -1,0 +1,19 @@
+<map id="toast::console::Console::navigateHistory" name="toast::console::Console::navigateHistory">
+<area shape="rect" id="Node000001" title="Steps through history, saving the unfinished line on the way in." alt="" coords="5,164,178,209"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="252,35,412,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,161,166,125,224,89,241,84,236,87,227,94,169,129,121,165"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1console_1_1LineEditor.html#a785ef92d2e20402d1e3f2ae633dbd8de" title="Returns the cursor." alt="" coords="240,104,425,149"/>
+<area shape="poly" id="edge5_Node000001_Node000011" title=" " alt="" coords="177,162,228,152,223,154,179,167"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="293,172,372,200"/>
+<area shape="poly" id="edge6_Node000001_Node000012" title=" " alt="" coords="178,184,280,185,275,188,178,189"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1console_1_1LineEditor.html#ab40454a9203ac654f868d218959e6c1d" title="Replaces the whole line and puts the cursor at the end." alt="" coords="226,224,439,252"/>
+<area shape="poly" id="edge7_Node000001_Node000013" title=" " alt="" coords="178,202,253,220,248,221,178,208"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="487,241,672,286"/>
+<area shape="poly" id="edge9_Node000001_Node000014" title=" " alt="" coords="122,206,170,237,197,251,226,261,288,273,352,279,414,279,469,278,474,278,414,284,352,284,288,279,225,266,195,256,167,242,121,212"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#af606ec6224e3375f73e60e8f898a9630" title="Completes the argument of hide from the current pins." alt="" coords="500,5,660,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="412,45,486,38,481,40,414,50"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="720,44,795,72"/>
+<area shape="poly" id="edge4_Node000002_Node000010" title=" " alt="" coords="412,58,487,60,672,60,707,61,702,62,672,65,487,65,413,63"/>
+<area shape="poly" id="edge3_Node000003_Node000010" title=" " alt="" coords="660,39,708,49,702,50,661,44"/>
+<area shape="poly" id="edge8_Node000013_Node000014" title=" " alt="" coords="440,247,474,253,469,253,440,252"/>
+</map>

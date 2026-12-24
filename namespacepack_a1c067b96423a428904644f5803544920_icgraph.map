@@ -1,0 +1,6 @@
+<map id="pack::writeTable" name="pack::writeTable">
+<area shape="rect" id="Node000001" title="Writes the file table: a u32 count followed by one record per entry." alt="" coords="148,29,275,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="237,14,229,10,211,8,195,10,186,14,184,20,188,30,183,28,179,20,182,11,194,5,211,3,230,5,242,14"/>
+<area shape="rect" id="Node000002" href="$packer_8cpp.html#a3ea30632066f1fae03d3af4bb438c457" title="Packs the folder named on the command line." alt="" coords="5,29,100,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,43,100,46,100,41,135,43"/>
+</map>

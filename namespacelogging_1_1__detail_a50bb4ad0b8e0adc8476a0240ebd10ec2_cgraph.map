@@ -1,0 +1,21 @@
+<map id="logging::_detail::cachedLine" name="logging::_detail::cachedLine">
+<area shape="rect" id="Node000001" title="resolveLine() with a cache in front" alt="" coords="5,157,208,185"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="63,157,57,148,62,139,79,133,107,131,136,133,153,141,148,143,135,138,106,136,80,138,66,143,62,148,69,156"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#ac3ab52f4b9c2d571eccd1e943aea8a46" title="Formats one address as the best line we can get." alt="" coords="256,157,460,185"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="207,169,243,170,238,172,209,174"/>
+<area shape="poly" id="edge12_Node000002_Node000002" title=" " alt="" coords="315,156,308,148,314,139,330,133,358,131,387,133,405,142,399,142,386,138,358,136,332,138,317,143,313,148,320,157"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="584,5,678,33"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="370,155,425,100,464,69,507,43,537,32,572,25,567,28,539,37,509,48,467,74,429,104,373,159"/>
+<area shape="rect" id="Node000004" href="$namespacelogging_1_1__detail.html#a77171d1a2c59eb7ea2b64ae0c273dba6" title="Strips the directories from a path at compile time, for __FILE__." alt="" coords="522,81,741,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="398,154,507,119,546,112,541,114,509,124,400,159"/>
+<area shape="rect" id="Node000005" href="$namespacelogging_1_1__detail.html#a9e39adf37ef740ff66a0acf6ae60588c" title="Asks cpptrace to load symbols for module, once per module base." alt="" coords="508,157,754,185"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="460,169,495,171,490,172,461,174"/>
+<area shape="rect" id="Node000006" href="$namespacelogging_1_1__detail.html#ad98989f7f56b9ba0740623371f0ecada" title="Finds the module containing address." alt="" coords="534,233,728,261"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="411,183,566,228,561,229,411,188"/>
+<area shape="rect" id="Node000007" href="$namespacelogging_1_1__detail.html#af6e6c340010819d660325d506a859cf1" title="Resolves one address with cpptrace." alt="" coords="542,309,720,354"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="379,183,437,224,509,270,567,302,562,301,507,275,434,228,378,188"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="585,80,577,72,583,63,601,57,631,55,663,57,682,66,677,66,662,62,631,60,602,62,587,67,583,72,590,81"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="585,156,577,148,583,139,601,133,631,131,663,133,682,142,677,142,662,138,631,136,602,138,587,143,583,148,590,157"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="585,232,577,224,583,215,601,209,631,207,663,209,682,218,677,218,662,214,631,212,602,214,587,219,583,224,590,234"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="580,307,578,299,587,290,604,284,631,282,660,285,679,294,674,293,659,290,631,287,605,289,589,294,583,300,584,310"/>
+</map>

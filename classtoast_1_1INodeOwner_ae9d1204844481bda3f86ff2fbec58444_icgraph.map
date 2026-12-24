@@ -1,0 +1,5 @@
+<map id="toast::INodeOwner::rebindAssetHandles" name="toast::INodeOwner::rebindAssetHandles">
+<area shape="rect" id="Node000001" title="Re&#45;assigns every reflected asset handle field that points at an asset, so it picks up a reloaded copy..." alt="" coords="204,5,355,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" title="Implements Node::search()." alt="" coords="5,5,156,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,28,156,30,156,25,191,27"/>
+</map>

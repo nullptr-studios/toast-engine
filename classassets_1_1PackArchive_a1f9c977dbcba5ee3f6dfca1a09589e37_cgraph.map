@@ -1,0 +1,7 @@
+<map id="assets::PackArchive::path" name="assets::PackArchive::path">
+<area shape="rect" id="Node000001" title="Returns the archive&#39;s path on disk." alt="" coords="5,29,156,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="40,28,39,19,46,10,60,5,81,3,103,5,118,14,113,14,102,10,80,8,61,10,49,15,44,21,45,29"/>
+<area shape="rect" id="Node000002" href="$classpack_1_1PackReader.html#abd1d4d8ec53fcf0df07f4db5e0a74bc4" title="Path the reader was opened with." alt="" coords="204,38,377,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="156,49,191,51,185,52,156,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="254,36,248,29,253,19,267,13,290,11,315,14,330,23,325,22,314,19,290,16,269,18,257,23,254,29,259,38"/>
+</map>

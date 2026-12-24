@@ -1,5 +1,15 @@
 <map id="input::PulseTrigger" name="input::PulseTrigger">
-<area shape="rect" id="Node000001" title="Like a hold, but reports a hold once every rate seconds instead of every frame." alt="" coords="5,81,147,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Polymorphic base for all triggers." alt="" coords="21,5,131,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,47,79,81,73,80,74,51"/>
+<area shape="rect" id="Node000001" title="pulse: fires once when pressed and then again every rate seconds while held" alt="" coords="180,318,322,346"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Decides when a keycode&#39;s reading counts and what value it gives, listed as trigger in a bind." alt="" coords="5,106,116,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,146,78,181,93,220,115,259,144,292,163,306,186,318,181,318,160,310,140,296,111,262,89,222,73,183,66,151"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="139,106,190,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,147,152,181,149,219,153,258,168,293,181,306,198,318,193,317,177,310,164,296,148,259,144,219,147,181,155,151"/>
+<area shape="rect" id="Node000004" href="$structinput_1_1Value.html" title="An action&#39;s value, always stored as two floats plus how many of them count." alt="" coords="289,106,387,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="342,147,343,181,339,219,330,259,312,296,299,310,284,320,282,315,296,306,308,293,325,257,334,218,337,181,339,151"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="265,5,317,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="303,45,321,81,333,106,328,105,316,83,302,50"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="341,5,428,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="374,45,346,107,342,104,370,49"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="410,106,460,134"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="441,147,443,183,440,222,430,261,408,296,394,305,374,313,323,324,322,319,372,308,392,301,404,292,425,259,435,221,438,182,438,151"/>
 </map>

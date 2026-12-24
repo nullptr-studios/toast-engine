@@ -1,0 +1,9 @@
+<map id="toast::uri::registerScheme" name="toast::uri::registerScheme">
+<area shape="rect" id="Node000001" title="Registers (or replaces) a scheme backed by a function, such schemes are skipped by fromPath()." alt="" coords="5,29,195,57"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#aa2644554019f6e0a060892d12e76fbb6" title="Registers (or replaces) a scheme backed by a folder." alt="" coords="243,29,432,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,41,230,43,224,43,195,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="303,28,297,20,302,11,315,5,337,3,361,5,375,14,370,14,359,10,337,8,317,10,305,15,303,20,308,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#a02272cd8dde6cb6c9b7d02e57436d2db" title="Returns a folder scheme&#39;s root." alt="" coords="480,29,593,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="432,41,467,43,462,43,432,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="502,28,497,20,501,11,515,5,537,3,560,5,574,15,569,14,559,10,537,8,516,10,505,15,502,20,507,30"/>
+</map>

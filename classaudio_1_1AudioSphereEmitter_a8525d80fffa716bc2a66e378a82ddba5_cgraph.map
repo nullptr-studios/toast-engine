@@ -1,0 +1,13 @@
+<map id="audio::AudioSphereEmitter::emitterPosition" name="audio::AudioSphereEmitter::emitterPosition">
+<area shape="rect" id="Node000001" title="Returns the closest point of the sphere." alt="" coords="5,80,201,124"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="249,88,402,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,99,236,101,231,103,202,104"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="457,5,593,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="356,85,449,43,466,40,471,38,451,48,358,90"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="454,57,596,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="402,87,441,84,436,85,403,93"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1INodeOwner.html#a3a4daa20a490917a424910e3b9d1b297" title="Returns whether node listeners under this owner should receive events." alt="" coords="450,109,600,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="402,110,437,118,432,118,402,116"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="463,177,587,205"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="352,114,451,163,467,172,461,171,449,168,351,119"/>
+</map>

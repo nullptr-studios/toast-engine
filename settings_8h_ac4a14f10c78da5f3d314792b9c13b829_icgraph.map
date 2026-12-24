@@ -1,0 +1,6 @@
+<map id="toast_settings_set_bool" name="toast_settings_set_bool">
+<area shape="rect" id="Node000001" title="Writes a boolean setting, ignored for unknown keys or values the param rejects." alt="" coords="229,29,404,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="353,14,341,10,316,8,293,10,280,15,277,20,283,30,278,28,272,20,277,11,292,5,316,3,343,5,358,14"/>
+<area shape="rect" id="Node000002" href="$params__ffi_8cpp.html#ae9aa73932beb9b816d80088ff80cdd63" title="Writes a boolean setting to the authoring layer and waits briefly for it to apply,..." alt="" coords="5,29,181,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,43,181,46,181,41,216,43"/>
+</map>

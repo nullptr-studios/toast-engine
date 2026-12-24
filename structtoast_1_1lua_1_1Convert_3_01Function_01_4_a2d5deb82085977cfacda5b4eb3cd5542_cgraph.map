@@ -1,0 +1,16 @@
+<map id="toast::lua::Convert&lt; Function &gt;::get" name="toast::lua::Convert&lt; Function &gt;::get">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,112,147,157"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Function.html#a5a3b6f0ac6f8e46b0fc3052c5e58e9a8" title="Captures the function at a stack slot." alt="" coords="195,65,340,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,115,182,108,177,110,148,120"/>
+<area shape="rect" id="Node000189" href="$namespacetoast_1_1lua_1_1__detail.html#a714fb3a401c8c3b14d9159ecd2ebbcce" title=" " alt="" coords="200,159,334,203"/>
+<area shape="poly" id="edge7_Node000001_Node000189" title=" " alt="" coords="147,149,188,161,182,161,147,154"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="231,64,229,55,235,46,248,41,267,39,288,41,302,50,296,50,286,46,267,44,250,46,239,51,234,57,235,66"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaCallback.html#a8049cbbce9b6e6bc18e74f57b7c7fb5f" title="Captures a Lua function value." alt="" coords="388,5,552,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="339,64,380,54,375,56,341,69"/>
+<area shape="rect" id="Node000173" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="600,44,737,72"/>
+<area shape="poly" id="edge6_Node000002_Node000173" title=" " alt="" coords="340,80,588,63,583,66,341,85"/>
+<area shape="rect" id="Node000188" href="$classtoast_1_1lua_1_1Function.html#a2c8dec150c8d6bfc913b29c573d5f544" title="Holds nothing; converts to false." alt="" coords="398,125,543,170"/>
+<area shape="poly" id="edge5_Node000002_Node000188" title=" " alt="" coords="341,106,385,122,380,122,340,112"/>
+<area shape="poly" id="edge3_Node000003_Node000173" title=" " alt="" coords="553,38,588,45,583,46,553,43"/>
+<area shape="poly" id="edge8_Node000189_Node000189" title=" " alt="" coords="231,157,229,149,235,140,248,134,267,132,288,134,302,143,296,143,286,140,267,137,250,139,239,144,234,150,235,160"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="editor::WorkspaceHost::WorkspaceHost" name="editor::WorkspaceHost::WorkspaceHost">
+<area shape="rect" id="Node000001" title="Creates the host with a fresh instance() id (steady clock ticks XOR the object&#39;s address)." alt="" coords="5,40,174,85"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1WorkspaceHost.html#a951a329873e70ade9c1cdb5b53ed6d22" title="Looks up an open workspace by handle." alt="" coords="222,5,390,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,46,209,43,204,44,175,51"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="233,75,378,119"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="174,73,220,83,215,83,174,79"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a1cee0f1b2a6da3cc157afb8e2b57d980" title="Returns the extension&#45;facing view of this workspace, created on first use." alt="" coords="438,14,623,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="390,25,425,27,420,28,391,30"/>
+</map>

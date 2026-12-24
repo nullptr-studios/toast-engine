@@ -1,0 +1,18 @@
+<map id="toast::SDLWindow::pollEvents" name="toast::SDLWindow::pollEvents">
+<area shape="rect" id="Node000001" title="Drains the SDL event queue and sends engine events, see the class docs." alt="" coords="5,57,219,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#a73c4816f0939a7557833b62661739d58" title="Returns the console." alt="" coords="293,5,494,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,54,302,35,298,38,192,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1SDLWindow.html#ac115845bf80d9cb5edea0890f4bb36ae" title="Reads the HDR state of window." alt="" coords="267,57,521,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,69,253,70,248,72,220,74"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="345,133,442,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="167,83,332,129,328,132,166,88"/>
+<area shape="poly" id="edge9_Node000004_Node000004" title=" " alt="" coords="347,132,340,124,346,115,364,109,394,107,426,109,445,118,440,118,425,114,394,112,365,114,349,119,345,124,352,133"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="584,81,754,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="442,135,579,112,574,113,443,141"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="619,133,718,161"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="442,145,606,147,601,148,443,150"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="569,209,768,237"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="443,158,604,205,599,205,442,163"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="622,80,615,72,621,63,639,57,669,55,701,57,720,66,714,66,700,62,669,60,640,62,624,67,620,72,627,82"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="622,208,615,200,621,191,639,185,669,183,701,185,720,194,714,194,700,190,669,188,640,190,624,195,620,200,627,210"/>
+</map>

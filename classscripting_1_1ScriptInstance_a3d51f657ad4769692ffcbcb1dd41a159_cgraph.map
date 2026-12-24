@@ -1,0 +1,11 @@
+<map id="scripting::ScriptInstance::setVar" name="scripting::ScriptInstance::setVar">
+<area shape="rect" id="Node000001" title="Overwrites a top&#45;level key, only if it already exists in the table." alt="" coords="5,60,183,105"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#afb0070094e9417f78b1013800fdce599" title="Converts a C++ value in a std::any to Lua." alt="" coords="231,38,435,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,68,218,66,213,67,184,74"/>
+<area shape="rect" id="Node000031" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="244,89,422,134"/>
+<area shape="poly" id="edge5_Node000001_Node000031" title=" " alt="" coords="183,91,231,99,226,99,183,96"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="294,37,287,29,293,19,308,13,333,11,360,14,376,23,370,22,358,19,333,16,309,18,296,23,293,29,299,38"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="483,29,638,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="435,49,470,51,465,52,436,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="517,27,516,19,523,10,538,5,561,3,585,5,602,14,596,14,584,10,561,8,539,10,526,15,521,21,522,30"/>
+</map>

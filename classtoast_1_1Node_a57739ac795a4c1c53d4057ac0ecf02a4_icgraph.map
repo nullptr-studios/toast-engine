@@ -1,0 +1,7 @@
+<map id="toast::Node::onScriptsReloaded" name="toast::Node::onScriptsReloaded">
+<area shape="rect" id="Node000001" title="Called after the script runtime was rebuilt by reloadScripts() or setScripts()." alt="" coords="243,32,468,60"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a8ce8c9cb4ecb09ecac5364cddf3af491" title="Rebuilds the script runtime and replays the lifecycle the node had already reached." alt="" coords="5,5,195,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,33,195,32,195,26,230,32"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#adb1a4e905fb787cf144cf6f230f14fba" title="Replaces the attached scripts and rebuilds the runtime." alt="" coords="16,57,184,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,59,185,65,184,60,230,58"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="input::DeviceRegistry::current" name="input::DeviceRegistry::current">
+<area shape="rect" id="Node000001" title="Returns the registry in use." alt="" coords="5,5,167,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#a07afb18246f7b17a8385c7e90a7bc0f9" title="Makes an empty registry and the current one." alt="" coords="215,5,376,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,25,202,27,197,28,167,30"/>
+</map>

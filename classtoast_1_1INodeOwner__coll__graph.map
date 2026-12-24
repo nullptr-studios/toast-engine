@@ -1,5 +1,13 @@
 <map id="toast::INodeOwner" name="toast::INodeOwner">
-<area shape="rect" id="Node000001" title=" " alt="" coords="14,106,157,134"/>
-<area shape="rect" id="Node000002" href="$classphysics_1_1Accumulator.html" title=" " alt="" coords="5,5,166,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,47,88,106,83,105,83,50"/>
+<area shape="rect" id="Node000001" title="Base class for anything that allocates nodes and owns their memory." alt="" coords="765,89,907,117"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="460,5,552,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="567,21,651,32,742,54,780,69,814,89,808,88,777,74,740,59,650,38,567,26"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="462,61,550,89"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="565,77,767,97,762,98,565,83"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="435,117,577,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="593,131,665,129,741,123,780,118,785,117,741,128,665,134,593,136"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="398,169,614,214"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="629,184,685,175,740,160,782,139,815,119,820,117,785,144,742,165,686,181,629,189"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,177,187,205"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="202,189,399,189,395,193,203,194"/>
 </map>

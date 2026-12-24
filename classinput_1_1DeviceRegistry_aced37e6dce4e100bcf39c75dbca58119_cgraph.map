@@ -1,0 +1,20 @@
+<map id="input::DeviceRegistry::sample" name="input::DeviceRegistry::sample">
+<area shape="rect" id="Node000001" title="Reads a keycode from this frame." alt="" coords="5,96,167,141"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#a09bead07cf8d7e979eef7e8b63ed5852" title="Finds a device." alt="" coords="218,5,380,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,93,214,60,230,55,226,58,216,65,140,98"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputFrame.html#af2f128d0967499ba8853f4a3923a4276" title="Returns the sample written for a code." alt="" coords="215,74,383,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="166,104,201,101,197,103,168,109"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputFrame.html#a4c9e930c2a74a893132f208551d66607" title="Tells whether there was a device to read." alt="" coords="227,125,371,170"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="166,127,214,135,209,137,167,132"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="250,218,348,246"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="131,139,260,209,256,212,129,144"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="450,14,591,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="379,25,437,27,432,29,381,30"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="262,216,256,209,261,199,275,193,299,191,324,194,339,203,334,202,322,199,299,196,277,198,265,203,262,209,267,218"/>
+<area shape="rect" id="Node000007" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="431,179,610,207"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="348,221,420,211,425,210,349,226"/>
+<area shape="rect" id="Node000040" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="438,255,603,283"/>
+<area shape="poly" id="edge9_Node000006_Node000040" title=" " alt="" coords="348,237,425,252,420,253,348,243"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="482,178,476,170,481,161,496,155,521,153,547,155,562,164,557,164,545,160,521,158,498,160,485,165,482,170,487,180"/>
+<area shape="poly" id="edge10_Node000040_Node000040" title=" " alt="" coords="483,254,476,246,481,237,496,231,521,229,547,231,562,240,557,239,545,236,521,234,498,236,485,241,482,246,487,256"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="toast::lua::nodeProperty" name="toast::lua::nodeProperty">
+<area shape="rect" id="Node000001" title="Adds a computed key to every Node in Lua, node.KEY (and self.KEY in scripts)." alt="" coords="5,80,183,108"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="58,80,53,72,58,62,72,56,94,54,118,56,132,65,127,66,117,61,94,59,73,61,61,66,58,71,64,80"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a16200a97a3af388632213b8943666f47" title="Installs the unload cleanup for node hooks once (priority 21)." alt="" coords="231,113,365,158"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,106,218,119,213,119,166,111"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a1d584d9c2151443b938c1af3f5e93501" title=" " alt="" coords="440,29,574,74"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="182,80,230,74,427,57,422,60,231,80,184,85"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="259,111,257,103,264,94,278,89,298,87,320,89,334,98,329,97,318,94,298,92,279,94,267,99,263,105,263,114"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="350,110,412,84,426,81,431,79,414,89,351,115"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="413,122,601,150"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="365,133,400,136,395,136,365,138"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="467,27,466,19,473,10,486,5,507,3,530,5,545,14,540,14,528,10,507,8,488,10,476,15,471,21,472,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="471,120,465,113,470,103,484,97,507,95,532,98,547,107,541,106,530,103,507,100,485,102,474,107,471,113,476,122"/>
+</map>

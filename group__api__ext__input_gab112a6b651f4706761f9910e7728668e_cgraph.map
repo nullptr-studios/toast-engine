@@ -1,0 +1,16 @@
+<map id="input::isPressed" name="input::isPressed">
+<area shape="rect" id="Node000001" title="Tells whether an action has a value right now." alt="" coords="5,91,130,118"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="350,29,530,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,88,131,69,177,53,257,40,337,38,332,40,257,45,178,58,133,73,95,92"/>
+<area shape="rect" id="Node000037" href="$group__api__ext__input.html#ga91ac89030dcadfba24a2dc4b00ec0a9a" title="Tells whether an action has a value right now." alt="" coords="178,91,302,118"/>
+<area shape="poly" id="edge4_Node000001_Node000037" title=" " alt="" coords="130,102,165,104,160,105,130,107"/>
+<area shape="rect" id="Node000038" href="$namespaceinput_1_1__detail.html#a3303c0602d3738814efad0fd2dc2ccc2" title="Reads an action as a button." alt="" coords="350,117,530,145"/>
+<area shape="poly" id="edge9_Node000001_Node000038" title=" " alt="" coords="120,116,178,127,257,133,337,136,332,136,257,138,177,132,120,122"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="405,28,400,20,404,11,418,5,440,3,464,5,478,14,473,14,462,10,440,8,419,10,408,15,405,20,410,30"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="578,29,752,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="530,41,565,43,560,43,530,46"/>
+<area shape="poly" id="edge5_Node000037_Node000002" title=" " alt="" coords="287,88,376,63,381,61,288,93"/>
+<area shape="poly" id="edge6_Node000037_Node000037" title=" " alt="" coords="210,89,205,82,209,72,221,66,240,64,260,67,273,76,268,75,259,72,240,69,222,71,213,76,210,81,215,91"/>
+<area shape="poly" id="edge7_Node000037_Node000038" title=" " alt="" coords="303,110,337,117,332,117,303,115"/>
+<area shape="poly" id="edge8_Node000038_Node000038" title=" " alt="" coords="405,116,400,108,404,99,418,93,440,91,464,93,478,102,473,102,462,98,440,96,419,98,408,103,405,108,410,118"/>
+</map>

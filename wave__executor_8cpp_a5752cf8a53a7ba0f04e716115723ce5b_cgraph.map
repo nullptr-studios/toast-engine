@@ -1,0 +1,5 @@
+<map id="toast::_detail::cpuRelax" name="toast::_detail::cpuRelax">
+<area shape="rect" id="Node000001" title="Tells the CPU we&#39;re spinning (pause on x86&#45;64, a yield elsewhere)." alt="" coords="5,5,180,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/yield.html#" title=" " alt="" coords="228,5,390,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,17,214,19,209,19,180,22"/>
+</map>

@@ -1,5 +1,11 @@
 <map id="toast::console::Scored" name="toast::console::Scored">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,106,170,134"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1console_1_1Entry.html" title=" " alt="" coords="10,5,165,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,47,90,106,85,105,85,50"/>
+<area shape="rect" id="Node000001" title="A completion entry and its fuzzyScore()." alt="" coords="81,251,245,279"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1console_1_1Entry.html" title="One completion suggestion." alt="" coords="26,151,180,178"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,190,158,251,152,251,118,194"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,92,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="57,46,86,126,98,150,93,150,81,128,55,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="116,5,200,33"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="154,46,146,87,131,128,116,152,112,149,126,125,141,85,152,51"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="204,151,242,178"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="211,190,189,229,174,253,170,249,185,226,206,193"/>
 </map>

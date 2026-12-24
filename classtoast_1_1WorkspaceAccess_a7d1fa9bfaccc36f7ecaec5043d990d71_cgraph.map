@@ -1,0 +1,7 @@
+<map id="toast::WorkspaceAccess::record" name="toast::WorkspaceAccess::record">
+<area shape="rect" id="Node000001" title="Runs a change as one undo step." alt="" coords="5,5,184,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2cc797dece10562b440834a15677e85" title="Runs a change as one undo step, or as part of the step already open." alt="" coords="232,5,414,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,25,219,27,213,28,184,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="462,14,561,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="414,25,449,28,444,28,415,30"/>
+</map>

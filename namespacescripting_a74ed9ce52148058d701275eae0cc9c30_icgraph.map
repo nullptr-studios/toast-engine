@@ -1,0 +1,6 @@
+<map id="scripting::clearAllLuaEventSubscriptions" name="scripting::clearAllLuaEventSubscriptions">
+<area shape="rect" id="Node000001" title="Drops every Lua event subscription in the process, called when the interpreter pool shuts down." alt="" coords="196,29,390,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="327,14,315,10,293,8,273,10,260,15,255,21,256,30,252,27,250,19,257,10,271,5,293,3,316,5,332,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a978a3d4d59979d461f39cd9e1c9e9ba8" title="Drops every event subscription, runs pending destroyers and closes every interpreter." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="178,52,148,54,148,49,183,51"/>
+</map>

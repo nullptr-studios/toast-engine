@@ -1,0 +1,9 @@
+<map id="audio::MusicPlayer::getTimelinePosition" name="audio::MusicPlayer::getTimelinePosition">
+<area shape="rect" id="Node000001" title="Returns where a playing track is on its timeline." alt="" coords="5,36,165,81"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="227,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,44,214,40,209,41,166,50"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="213,74,393,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,66,200,73,194,74,165,72"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="441,65,592,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="393,85,428,88,423,88,393,90"/>
+</map>

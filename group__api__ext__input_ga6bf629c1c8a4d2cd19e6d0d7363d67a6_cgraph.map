@@ -1,0 +1,8 @@
+<map id="input::removeHapticMode" name="input::removeHapticMode">
+<area shape="rect" id="Node000001" title="Stops a mode&#39;s effects and destroys it." alt="" coords="5,29,196,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="62,29,56,20,61,11,76,5,101,3,127,5,142,14,137,14,125,10,100,8,77,10,64,15,61,20,67,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="244,21,404,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,41,231,43,225,43,196,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="452,21,612,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="404,41,439,43,434,43,404,46"/>
+</map>

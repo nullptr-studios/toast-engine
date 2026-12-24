@@ -1,0 +1,11 @@
+<map id="event::InspectorContent::InspectorField" name="event::InspectorContent::InspectorField">
+<area shape="rect" id="Node000001" title="One field&#39;s current value." alt="" coords="64,246,242,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,123,118,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,162,143,245,138,246,89,166"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,123,72,122,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="142,123,327,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="221,163,169,248,165,244,216,165"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="170,14,299,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="236,55,237,123,232,121,233,59"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="curves::Spline::operator=" name="curves::Spline::operator=">
+<area shape="rect" id="Node000001" title="Not copyable, build a new one from points()." alt="" coords="5,56,192,84"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Spline.html#a6ef0a8d2d0321b21315902329ff8cc84" title="Returns the control points as they were given." alt="" coords="240,5,400,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,53,244,36,239,38,163,58"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Spline.html#af54db937af0e53e5381aadd95f0af34c" title="Creates an empty spline, valid() is false and eval() returns 0." alt="" coords="448,93,608,121"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,75,400,93,435,98,429,98,400,98,192,80"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Spline.html#af663177a84a62148e437a1a006275cbf" title="Tells whether the spline was built." alt="" coords="244,131,396,158"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="142,82,264,124,260,127,142,87"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="396,128,430,125,436,124,397,133"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="284,129,278,122,283,112,297,106,320,104,344,107,359,116,354,115,343,112,320,109,298,111,286,116,283,121,289,131"/>
+</map>

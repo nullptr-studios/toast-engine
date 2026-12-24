@@ -1,0 +1,5 @@
+<map id="scripting::SignalProxy::clear" name="scripting::SignalProxy::clear">
+<area shape="rect" id="Node000001" title="Removes every connection made by source." alt="" coords="5,5,168,50"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="216,5,360,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,25,203,27,198,28,168,30"/>
+</map>

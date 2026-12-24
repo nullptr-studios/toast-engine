@@ -1,0 +1,10 @@
+<map id="scripting::LuaState::retireOrLeak" name="scripting::LuaState::retireOrLeak">
+<area shape="rect" id="Node000001" title="retire() if the pool exists; after shutdown, leaks the destroyer so it never touches a closed state" alt="" coords="5,60,148,105"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="210,29,352,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,69,197,64,192,65,149,74"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="196,98,367,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="148,90,182,97,177,97,148,95"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="242,28,241,19,247,10,261,5,281,3,303,5,318,14,313,14,302,10,281,8,262,10,251,15,246,21,247,30"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="415,89,557,134"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="367,109,402,112,397,112,367,114"/>
+</map>

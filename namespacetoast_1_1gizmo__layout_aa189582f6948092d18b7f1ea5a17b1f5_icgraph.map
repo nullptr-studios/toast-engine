@@ -1,0 +1,8 @@
+<map id="toast::gizmo_layout::sizeHandleAxis" name="toast::gizmo_layout::sizeHandleAxis">
+<area shape="rect" id="Node000001" title="Returns the local axis a size handle moves along." alt="" coords="616,29,766,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="730,14,717,10,691,8,668,10,654,15,648,21,649,30,644,27,643,19,651,10,667,5,691,3,718,5,735,15"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="319,38,568,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="598,52,569,54,568,49,603,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,38,271,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,52,271,54,271,49,306,52"/>
+</map>

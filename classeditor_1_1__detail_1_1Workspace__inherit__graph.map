@@ -1,0 +1,7 @@
+<map id="editor::_detail::Workspace" name="editor::_detail::Workspace">
+<area shape="rect" id="Node000001" title="One open tab: a node tree the editor edits, plus the viewport state that goes with it." alt="" coords="5,81,196,109"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1PlayWorkspace.html" title="A workspace that runs gameplay on a clone of an editing workspace&#39;s tree." alt="" coords="20,157,181,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="102,123,103,157,98,155,99,126"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html" title="Base class for anything that allocates nodes and owns their memory." alt="" coords="29,5,172,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,46,103,81,98,80,99,51"/>
+</map>

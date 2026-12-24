@@ -1,0 +1,5 @@
+<map id="audio::SnapshotVolume::resetAccumulators" name="audio::SnapshotVolume::resetAccumulators">
+<area shape="rect" id="Node000001" title="Clears the weight, before a new round." alt="" coords="5,5,180,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioVolume.html#af4c3ee6c6168d8dd80b9ac7196bd3441" title="Forgets this frame&#39;s targets, before a new round." alt="" coords="228,5,379,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,25,215,27,209,28,180,30"/>
+</map>

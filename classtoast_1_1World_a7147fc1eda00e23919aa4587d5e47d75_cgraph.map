@@ -1,0 +1,23 @@
+<map id="toast::World::swapRoot" name="toast::World::swapRoot">
+<area shape="rect" id="Node000001" title="setRoot() implementation" alt="" coords="5,167,177,195"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="225,99,470,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,164,236,146,232,149,154,169"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/replace.html#" title=" " alt="" coords="273,167,422,195"/>
+<area shape="poly" id="edge5_Node000001_Node000019" title=" " alt="" coords="177,178,260,180,255,182,178,184"/>
+<area shape="rect" id="Node000020" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="299,243,396,271"/>
+<area shape="poly" id="edge6_Node000001_Node000020" title=" " alt="" coords="141,193,286,237,282,240,140,198"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="541,5,694,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="413,96,539,54,534,57,416,101"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="542,99,693,143"/>
+<area shape="poly" id="edge3_Node000002_Node000018" title=" " alt="" coords="470,118,530,120,524,122,471,124"/>
+<area shape="poly" id="edge4_Node000018_Node000018" title=" " alt="" coords="567,97,565,88,574,80,591,74,618,72,646,74,665,83,660,83,645,80,618,77,592,79,576,84,570,90,571,99"/>
+<area shape="poly" id="edge12_Node000020_Node000020" title=" " alt="" coords="303,242,297,234,302,224,319,219,347,217,377,219,395,228,390,228,376,224,347,222,320,224,306,229,302,234,309,243"/>
+<area shape="rect" id="Node000021" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="532,191,703,219"/>
+<area shape="poly" id="edge7_Node000020_Node000021" title=" " alt="" coords="396,245,530,222,525,223,397,250"/>
+<area shape="rect" id="Node000022" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="568,243,667,271"/>
+<area shape="poly" id="edge9_Node000020_Node000022" title=" " alt="" coords="396,254,555,257,550,257,397,260"/>
+<area shape="rect" id="Node000023" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="518,319,717,347"/>
+<area shape="poly" id="edge10_Node000020_Node000023" title=" " alt="" coords="397,268,554,314,549,315,396,273"/>
+<area shape="poly" id="edge8_Node000021_Node000021" title=" " alt="" coords="572,190,564,182,570,172,588,167,618,165,649,167,668,176,663,176,648,172,618,170,589,172,574,177,570,182,577,191"/>
+<area shape="poly" id="edge11_Node000023_Node000023" title=" " alt="" coords="572,318,564,310,570,300,588,295,618,293,649,295,668,304,663,303,648,300,618,298,589,300,574,305,570,310,577,320"/>
+</map>

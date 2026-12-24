@@ -1,0 +1,15 @@
+<map id="event::_detail::CSubscription" name="event::_detail::CSubscription">
+<area shape="rect" id="Node000001" title="A subscription made through events_listener_subscribe(), kept so it can be made again after a reload." alt="" coords="156,200,363,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,108,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,135,105,156,133,174,163,187,197,199,192,199,161,192,130,178,102,160,80,141"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,99,218,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,139,212,174,241,200,235,199,208,178,186,143"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="106,5,244,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="177,63,178,100,173,98,174,68"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="243,99,281,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="263,141,262,201,257,198,259,144"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="322,99,383,127"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="346,140,337,161,325,178,292,202,289,197,321,174,333,158,341,144"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="412,99,498,127"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="446,140,435,162,418,178,392,193,364,203,363,198,390,188,415,174,430,158,442,143"/>
+</map>

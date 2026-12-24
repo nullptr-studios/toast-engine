@@ -1,0 +1,32 @@
+<map id="toast::TickScheduler::compute" name="toast::TickScheduler::compute">
+<area shape="rect" id="Node000001" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="5,213,159,258"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#a67386bcbc95e835f61e97b64803d3dfa" title="Levels every item by its longest chain of predecessors and buckets items by level." alt="" coords="213,5,366,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,212,135,139,167,97,205,60,214,56,210,60,208,64,171,101,140,142,97,214"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1TickScheduler.html#ab6e2bdb44fe364fde6f8c0a06d006408" title="Builds the edges between the nodes that stay in the schedule." alt="" coords="207,75,373,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="104,211,149,171,205,129,217,125,213,129,208,134,152,175,108,215"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1TickScheduler.html#a356dd3d2fa442a1b823f7b28e952a43f" title="Guards latestScheduler()." alt="" coords="213,144,366,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="150,211,208,192,204,196,153,215"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1TickScheduler.html#a7c06e1266c484459a653766333bfc83b" title="The scheduler that ran compute() last, cleared by its destructor." alt="" coords="213,213,366,258"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="158,233,200,234,195,237,160,238"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1TickScheduler.html#a12f933c2c2e16a17eedb613af236387e" title="Copies the waves into each phase, keeping only items that run in it, and records each node&#39;s wave ind..." alt="" coords="213,283,366,327"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="151,256,208,276,204,278,152,261"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1TickScheduler.html#a6a7084990bcd72424c1b0f2bbe951fc6" title="Splits the nodes into weakly connected components with a BFS over both edge directions." alt="" coords="210,352,370,397"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="106,256,152,297,208,337,218,344,212,345,205,342,149,301,106,261"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1TickScheduler.html#a786063ebb5fbd7952b717710f378d88a" title="Finds strongly connected components in each subgraph." alt="" coords="213,421,366,466"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="95,256,140,330,171,371,208,407,215,413,209,413,205,411,167,374,135,333,94,261"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="479,14,557,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="366,25,466,26,461,29,368,30"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/visit.html#" title=" " alt="" coords="480,126,557,154"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="346,48,374,60,481,117,476,119,372,65,347,53"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="350,280,372,268,440,215,492,167,496,163,443,219,374,273,353,284"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="446,247,591,275"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="366,288,433,277,428,279,368,293"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/holds_alternative.html#" title=" " alt="" coords="437,299,599,327"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="366,305,424,309,419,310,367,310"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/make_move_iterator.html#" title=" " alt="" coords="426,360,610,388"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="370,372,413,374,408,375,371,377"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="481,420,555,448"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="367,438,468,436,463,437,367,443"/>
+<area shape="rect" id="Node000015" href="$structtoast_1_1__detail_1_1NodeCluster.html#aac15b5114a7339250de28edb2aac2a1b" title="Takes the nodes of one strongly connected component." alt="" coords="421,472,615,517"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="367,458,408,469,403,469,367,463"/>
+</map>

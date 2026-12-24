@@ -1,5 +1,16 @@
 <map id="event::Listener::unsubscribe" name="event::Listener::unsubscribe">
-<area shape="rect" id="Node000001" title="unsubscribes every event in type TEvent with that name" alt="" coords="249,5,453,33"/>
-<area shape="rect" id="Node000002" href="$lua__event_8hpp.html#a705d9fe8f9b6ac3f16a71b983a83414a" title=" " alt="" coords="5,5,201,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,19,201,22,201,17,236,19"/>
+<area shape="rect" id="Node000001" title="Removes every subscription to TEvent made with this label." alt="" coords="498,107,702,135"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#ad37cce8bd12a0be751243d6d43d6c787" title="Unsubscribes from window input." alt="" coords="266,5,438,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="547,101,449,65,418,53,418,48,451,60,552,101"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a94355e0d70122e6504ce08389d681784" title="Builds the ProtoEntry for one exposed event." alt="" coords="258,99,446,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="480,121,447,124,447,118,485,121"/>
+<area shape="rect" id="Node000005" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="255,191,450,219"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="545,140,396,193,395,188,540,141"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="391,83,378,80,352,77,329,79,315,84,309,90,310,99,306,97,304,89,312,80,328,74,352,72,379,75,396,83"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1__detail_1_1ProtoAutoRegister.html#a21e3e65d1483b0857c0b2b183f3c1f0a" title="Registers T under its message name, owned by the module that is loading." alt="" coords="5,99,207,143"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="240,122,207,124,206,118,245,120"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="393,176,380,172,352,170,327,172,312,177,309,182,315,192,310,190,304,182,309,173,325,167,352,165,381,167,398,176"/>
+<area shape="rect" id="Node000006" href="$namespaceinput_1_1__detail.html#a138583bad6fce3c61e54dcbb271c097b" title="Registers InputEvent and PlayHapticDirect, whose fields the generator can&#39;t read." alt="" coords="13,191,199,219"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="237,205,200,208,199,202,242,205"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="147,176,134,172,106,170,80,172,66,177,63,182,69,191,64,190,57,182,63,173,79,167,106,165,135,167,152,176"/>
 </map>

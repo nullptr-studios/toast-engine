@@ -1,0 +1,9 @@
+<map id="toast::debug::enabled" name="toast::debug::enabled">
+<area shape="rect" id="Node000001" title="Returns whether anything provides debug drawing right now." alt="" coords="269,44,431,72"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="389,28,376,25,350,23,325,25,311,29,308,35,314,44,309,43,303,35,308,25,324,19,350,17,378,20,394,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a9b22dbe6816de181f30d35d489606361" title="Draws the gizmo; the extension calls it each tick when not playing." alt="" coords="5,5,221,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,43,202,36,202,31,256,42"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1debug.html#a9213184510d83ff93f3b6a3859856fea" title="Runs the registered drawers, called by the debug&#45;draw provider, usually once a frame." alt="" coords="20,81,206,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="256,73,206,83,205,78,251,73"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="152,66,139,62,113,60,88,62,75,67,71,72,77,81,72,80,66,72,71,63,87,57,113,55,141,57,157,66"/>
+</map>

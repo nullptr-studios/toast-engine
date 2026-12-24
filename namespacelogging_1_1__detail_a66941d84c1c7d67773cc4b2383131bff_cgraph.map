@@ -1,0 +1,4 @@
+<map id="logging::_detail::utf8SequenceAt" name="logging::_detail::utf8SequenceAt">
+<area shape="rect" id="Node000001" title="Checks the UTF&#45;8 sequence at the start of text against the strict RFC 3629 table." alt="" coords="5,29,238,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="81,28,75,20,80,11,96,5,122,3,149,5,165,14,160,14,147,10,121,8,97,10,84,15,81,20,87,29"/>
+</map>

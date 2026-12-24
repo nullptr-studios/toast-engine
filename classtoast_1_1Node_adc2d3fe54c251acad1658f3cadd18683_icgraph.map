@@ -1,0 +1,11 @@
+<map id="toast::Node::callTick" name="toast::Node::callTick">
+<area shape="rect" id="Node000001" title="Runs one lifecycle or tick function: the C++ chain, then the scripts." alt="" coords="276,84,430,112"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#acb6427d0ba7ad03f5c6ff47baff650a2" title="Turns the node on or off and tells its children." alt="" coords="38,5,195,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="305,78,227,48,185,36,184,31,229,43,310,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#addee5aabcd4b601411c796088602ecbf" title="Updates the flag inherited from the parent and fires enable callbacks if the effective state changed." alt="" coords="9,57,224,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="258,88,225,86,224,81,263,87"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a0dd1acd99d9f31eaa7c8a04e0f510bcc" title="Runs a stage on this node, then on each child recursively, serially." alt="" coords="5,109,228,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="258,108,229,114,228,109,263,107"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html#ad868d04a499c53cc76a9ccf3c4ef13f6" title="Fires onEnable down an already&#45;enabled subtree." alt="" coords="9,161,224,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="309,118,229,151,185,163,184,158,227,146,304,119"/>
+</map>

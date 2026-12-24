@@ -1,0 +1,11 @@
+<map id="event::Event::notify" name="event::Event::notify">
+<area shape="rect" id="Node000001" title="Runs the callbacks for T in priority order until one returns true." alt="" coords="5,68,154,96"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="202,68,338,96"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,79,189,81,184,82,154,84"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a1f76784899b13861827601d355b2c0e8" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="389,29,569,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,67,389,60,383,61,339,72"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a3865902eeeb9839103d3f3e25ab5b622" title="Returns the key an event type is registered under." alt="" coords="386,105,572,133"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="338,91,385,102,380,102,338,97"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="443,28,437,20,442,11,456,5,479,3,504,5,519,14,513,14,502,10,479,8,457,10,446,15,443,20,448,30"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="443,104,437,96,442,87,456,81,479,79,504,81,519,90,513,90,502,86,479,84,457,86,446,91,443,96,448,106"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="steam::_detail::Net" name="steam::_detail::Net">
+<area shape="rect" id="Node000001" title=" " alt="" coords="632,65,777,93"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="337,22,517,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="533,50,634,68,629,68,532,55"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="18,14,126,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="142,27,338,32,335,36,142,32"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="344,83,510,144"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="525,108,608,100,650,94,655,93,608,105,526,113"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,114,139,142"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="154,122,344,114,343,120,154,127"/>
+</map>

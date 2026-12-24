@@ -1,0 +1,16 @@
+<map id="steam::lobby::leave" name="steam::lobby::leave">
+<area shape="rect" id="Node000001" title="Leaves the lobby and closes the connections to its members &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thre..." alt="" coords="515,93,664,121"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="625,77,614,74,590,72,567,74,555,78,552,84,557,93,552,92,546,84,551,74,566,69,590,66,615,69,631,78"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,54,230,82"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="561,82,520,49,494,33,466,21,424,12,380,8,335,10,292,16,213,35,154,56,151,51,212,30,291,11,335,5,380,3,424,6,468,16,496,29,523,45,567,82"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1lobby.html#a54be5a7905c3c092c9450019a995b5e0" title="Creates a lobby and enters it, SteamLobbyJoined follows." alt="" coords="295,54,450,82"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="497,91,450,85,450,79,502,91"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1lobby.html#a5546da4c9756cc46ee45c367f2757725" title="Enters a lobby, leaving the current one, SteamLobbyJoined follows." alt="" coords="304,130,441,158"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="497,123,442,135,441,130,502,122"/>
+<area shape="rect" id="Node000005" href="$toast-steamworks_2src_2steam_2sdk_2internal_8hpp.html#a380f599856722772c03b7e123adab694" title="Leaves the lobby and drops the callbacks." alt="" coords="278,182,467,210"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="554,128,468,172,432,184,430,179,466,167,548,129"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="277,69,231,71,230,66,282,67"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="408,39,397,35,372,33,350,35,337,40,334,45,340,55,335,53,329,45,334,36,349,30,372,28,398,30,413,39"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="306,127,166,85,167,80,311,124"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="408,115,397,111,372,109,350,111,337,116,334,121,340,131,335,129,329,121,334,112,349,106,372,104,398,106,413,115"/>
+</map>

@@ -1,0 +1,25 @@
+<map id="toast::console::Model" name="toast::console::Model">
+<area shape="rect" id="Node000001" title="Parses and runs console lines, and completes them as you type." alt="" coords="1093,251,1253,278"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="588,78,734,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="749,106,857,122,916,136,973,153,1025,175,1076,201,1154,251,1148,250,1073,205,1023,180,971,158,914,141,856,128,749,111"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,244,108,272"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="60,228,69,198,82,165,102,133,130,108,186,80,247,61,309,52,372,49,433,52,491,58,590,79,585,81,490,64,433,57,372,54,310,57,248,67,188,85,133,112,107,136,87,167,74,200,66,230"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="571,150,751,195"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="74,230,99,205,131,185,167,174,214,167,331,160,458,161,573,167,568,168,458,166,331,166,215,172,168,180,133,190,103,209,79,233"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="359,208,547,270"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="122,258,223,259,334,254,361,254,356,255,335,260,223,264,124,263"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="366,294,540,355"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="82,280,106,298,133,312,191,327,252,335,311,336,368,335,362,337,311,341,252,340,190,333,131,317,103,303,82,285"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="586,336,736,380"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="68,284,94,330,111,351,133,367,190,391,250,406,312,413,374,413,434,408,491,400,585,381,590,380,492,405,435,413,374,418,312,418,249,411,188,396,130,372,108,355,89,333,67,289"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="767,182,911,202,1069,231,1130,250,1125,250,1068,237,910,207,767,187"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1console_1_1PassControl.html" title="Hooks that let set list and toggle render passes under renderer.pass." alt="" coords="775,251,972,278"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="987,262,1095,264,1090,265,988,267"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="562,243,777,258,772,259,563,248"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="555,311,751,284,800,279,795,280,752,290,556,316"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="751,346,857,331,971,312,1118,280,1123,279,972,318,858,337,752,351"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="788,388,959,432"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="974,405,1022,396,1067,378,1099,356,1125,328,1161,280,1166,278,1129,332,1102,360,1070,383,1023,401,974,411"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="389,429,517,457"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="533,445,637,445,751,437,788,433,793,433,752,443,637,451,533,450"/>
+</map>

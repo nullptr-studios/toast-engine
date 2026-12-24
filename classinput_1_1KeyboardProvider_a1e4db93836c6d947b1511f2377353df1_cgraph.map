@@ -1,0 +1,11 @@
+<map id="input::KeyboardProvider::resolve" name="input::KeyboardProvider::resolve">
+<area shape="rect" id="Node000001" title="Finds a key by its keycode name, an alias, or the name SDL has for it." alt="" coords="5,36,183,80"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a8203b4f7378a6d972fad6a464632b665" title="Parses a whole number." alt="" coords="231,44,375,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,55,217,57,212,58,183,60"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="271,42,266,35,270,26,283,19,303,17,324,20,337,29,332,28,323,25,303,23,284,25,274,29,272,35,276,44"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/from_chars.html#" title=" " alt="" coords="423,5,545,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="370,41,405,36,411,35,371,46"/>
+<area shape="rect" id="Node000004" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="435,81,533,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="373,70,422,82,417,82,373,75"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="453,80,448,72,452,63,464,57,484,55,506,57,519,67,513,65,504,62,484,60,466,62,455,67,453,72,457,82"/>
+</map>

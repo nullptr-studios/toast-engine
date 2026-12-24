@@ -1,0 +1,11 @@
+<map id="toast::lua::Convert&lt; assets::Handle&lt; T &gt; &gt;::get" name="toast::lua::Convert&lt; assets::Handle&lt; T &gt; &gt;::get">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,161,93"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="214,5,338,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,42,201,35,196,37,162,47"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#ab6b5b1cbeb09f26e75fdb98557eb2f66" title="Reads an Asset&#39;s UID; nil gives 0." alt="" coords="209,81,343,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,76,196,85,191,86,161,81"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="241,79,239,71,245,62,258,56,276,54,295,57,309,66,303,65,294,62,276,59,259,61,249,66,245,72,245,82"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#aead0edce7f15ba16e11f978490b4ff63" title=" " alt="" coords="391,81,525,126"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="343,101,378,103,373,103,344,106"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="423,79,422,71,428,62,440,56,458,54,478,57,491,66,486,65,476,62,458,59,441,61,431,66,427,72,428,82"/>
+</map>

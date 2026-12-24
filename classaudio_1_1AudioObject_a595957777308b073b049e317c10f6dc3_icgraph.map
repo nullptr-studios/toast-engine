@@ -1,0 +1,13 @@
+<map id="audio::AudioObject::guid" name="audio::AudioObject::guid">
+<area shape="rect" id="Node000001" title="Returns the id FMOD finds the object by, which survives a rename in FMOD Studio." alt="" coords="259,135,403,179"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSnapshot.html#ace97019a496435128cb2be1b0db223c0" title="Starts or stops the snapshot." alt="" coords="27,5,189,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="293,125,254,94,209,65,186,53,185,48,212,60,258,90,298,124"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSnapshot.html#aaf07314dc0d6f144fafa326240f454d0" title="Sets how strongly the snapshot applies, call setEnabled() first." alt="" coords="27,75,189,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="241,134,190,122,189,116,246,133"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioBus.html#a442fdb6cdca62b82e8650e98e8a03bec" title="Sets the volume of everything routed through the bus." alt="" coords="6,143,210,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="240,158,211,160,210,154,246,156"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioPort.html#a4647625fd4851ea3c169541be43aa336" title="Sets the volume of everything routed to the port." alt="" coords="5,195,211,223"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="241,178,171,197,170,192,246,176"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioVca.html#aae463518f76ea0e04589f0ad3a33ebfe" title="Sets the volume of every bus the VCA controls." alt="" coords="6,247,210,275"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="291,188,253,215,212,237,177,249,176,244,210,232,250,211,286,190"/>
+</map>

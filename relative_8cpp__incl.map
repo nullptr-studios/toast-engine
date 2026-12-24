@@ -1,0 +1,30 @@
+<map id="engine/src/toast/settings/console/relative.cpp" name="engine/src/toast/settings/console/relative.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="623,5,804,50"/>
+<area shape="rect" id="Node000002" href="$relative_8hpp.html" title="Relative values in the console: ~ for &quot;what it is now&quot;, ~+1, ~*2, !~." alt="" coords="239,98,338,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="620,48,354,101,353,95,625,45"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="74,249,148,277"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="620,34,464,48,278,73,190,91,113,114,52,142,29,158,13,175,9,185,8,193,18,211,38,227,64,241,59,244,35,231,14,214,3,194,4,183,9,172,26,154,49,137,111,109,189,86,278,67,463,43,625,32"/>
+<area shape="rect" id="Node000017" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="539,249,601,277"/>
+<area shape="poly" id="edge15_Node000001_Node000017" title=" " alt="" coords="697,49,661,99,635,150,611,203,588,239,585,234,606,200,631,148,657,97,693,52"/>
+<area shape="rect" id="Node000018" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/algorithm.html" title=" " alt="" coords="672,98,756,126"/>
+<area shape="poly" id="edge10_Node000001_Node000018" title=" " alt="" coords="715,48,716,84,712,81,712,52"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/charconv.html" title=" " alt="" coords="780,98,861,126"/>
+<area shape="poly" id="edge11_Node000001_Node000019" title=" " alt="" coords="742,48,794,89,789,88,741,53"/>
+<area shape="rect" id="Node000020" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cmath.html" title=" " alt="" coords="885,98,948,126"/>
+<area shape="poly" id="edge12_Node000001_Node000020" title=" " alt="" coords="768,48,874,92,868,92,767,53"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="972,98,1037,126"/>
+<area shape="poly" id="edge13_Node000001_Node000021" title=" " alt="" coords="791,48,960,97,954,97,791,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="313,174,394,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,124,335,162,330,162,299,129"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="362,249,420,277"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="236,115,159,121,77,135,46,146,25,160,20,168,19,177,22,188,30,199,51,215,84,228,170,246,266,255,349,261,344,261,265,260,169,251,82,233,49,220,27,203,18,190,14,178,15,167,21,157,43,141,76,130,158,116,240,112"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="40,174,137,201"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="251,128,139,170,137,166,255,124"/>
+<area shape="rect" id="Node000006" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="160,174,289,201"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="279,125,248,164,244,160,275,128"/>
+<area shape="rect" id="Node000007" href="$engine_2src_2toast_2settings_2value_8hpp.html" title="The type&#45;erased value every param is stored and moved around as." alt="" coords="418,174,596,201"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="328,124,456,168,451,169,327,129"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="489,201,426,243,424,238,484,203"/>
+<area shape="poly" id="edge7_Node000007_Node000012" title=" " alt="" coords="436,205,164,255,163,249,435,199"/>
+<area shape="poly" id="edge9_Node000007_Node000017" title=" " alt="" coords="519,199,551,238,546,237,517,204"/>
+</map>

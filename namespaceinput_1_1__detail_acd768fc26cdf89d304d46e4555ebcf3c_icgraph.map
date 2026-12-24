@@ -1,0 +1,6 @@
+<map id="input::_detail::gamepadName" name="input::_detail::gamepadName">
+<area shape="rect" id="Node000001" title="Returns the name input::lastDeviceName() gives a pad." alt="" coords="233,29,447,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="380,14,367,10,340,8,314,10,300,15,297,20,303,30,298,28,291,20,297,11,313,5,340,3,368,5,386,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="5,21,185,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="214,43,185,46,185,41,220,43"/>
+</map>

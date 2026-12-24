@@ -1,0 +1,9 @@
+<map id="scripting::Vec3FieldProxy::getX" name="scripting::Vec3FieldProxy::getX">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,28,190,72"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1Vec3FieldProxy.html#aa04d03d0986b9cc525d4d182b12fb264" title=" " alt="" coords="238,28,422,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,47,224,49,219,50,191,52"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="488,5,596,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,34,476,29,471,29,423,39"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="470,57,614,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="423,60,458,67,452,67,422,65"/>
+</map>

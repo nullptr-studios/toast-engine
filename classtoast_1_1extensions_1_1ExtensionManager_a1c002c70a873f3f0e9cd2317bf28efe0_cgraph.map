@@ -1,0 +1,17 @@
+<map id="toast::extensions::ExtensionManager::progress" name="toast::extensions::ExtensionManager::progress">
+<area shape="rect" id="Node000001" title="Sends an ExtensionReloadProgress event and calls on_progress." alt="" coords="5,36,212,80"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="70,35,69,25,75,17,89,11,109,9,130,11,144,19,139,21,128,16,108,14,90,16,79,21,74,27,75,35"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="264,5,353,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,35,250,30,246,32,213,40"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="260,81,357,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="212,74,247,83,242,84,212,80"/>
+<area shape="poly" id="edge9_Node000003_Node000003" title=" " alt="" coords="274,80,269,72,273,63,287,57,308,55,332,57,346,66,340,66,330,62,308,60,288,62,277,67,274,72,279,82"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="420,29,590,57"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="357,80,437,61,432,62,358,85"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="455,81,554,109"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="357,93,442,95,437,96,358,98"/>
+<area shape="rect" id="Node000006" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="405,157,604,185"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="347,107,455,151,450,151,346,112"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="471,28,465,20,470,11,483,5,505,3,528,5,542,14,537,14,526,10,505,8,484,10,473,15,471,20,476,30"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="471,156,465,148,470,139,483,133,505,131,528,133,542,143,537,142,526,138,505,136,484,138,473,143,471,148,475,158"/>
+</map>

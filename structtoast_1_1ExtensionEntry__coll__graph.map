@@ -1,0 +1,11 @@
+<map id="toast::ExtensionEntry" name="toast::ExtensionEntry">
+<area shape="rect" id="Node000001" title="What toast_extension_entry() returns: the ABI check and the three functions the engine needs." alt="" coords="170,128,330,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,44,90,76,116,102,142,116,172,129,166,129,140,121,113,106,86,79,68,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,232,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="198,44,245,128,240,128,195,49"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Extension.html" title="Base class of the one object every extension library exports." alt="" coords="256,5,382,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="315,46,307,77,292,106,269,130,266,126,288,103,302,75,311,50"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="406,5,472,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="425,44,399,78,366,107,340,120,312,130,311,125,338,115,363,102,395,74,420,47"/>
+</map>

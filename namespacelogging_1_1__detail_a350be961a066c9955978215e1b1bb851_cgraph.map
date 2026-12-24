@@ -1,0 +1,6 @@
+<map id="logging::_detail::stdoutEnabled" name="logging::_detail::stdoutEnabled">
+<area shape="rect" id="Node000001" title="Returns whether TOAST_LOG_STDOUT is set to something other than empty or 0." alt="" coords="5,29,176,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="56,28,54,19,60,10,72,5,91,3,110,5,123,13,118,14,108,10,90,8,74,10,64,14,60,21,61,30"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/getenv.html#" title=" " alt="" coords="224,38,318,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,49,211,51,205,52,176,54"/>
+</map>

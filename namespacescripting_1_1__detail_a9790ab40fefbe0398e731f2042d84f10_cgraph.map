@@ -1,0 +1,6 @@
+<map id="scripting::_detail::resolveMarker" name="scripting::_detail::resolveMarker">
+<area shape="rect" id="Node000001" title="Reflection entry for a node type marker, the bare Node marker means toast::Node; raises for asset mar..." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="34,28,33,19,39,10,51,5,70,3,90,5,104,13,98,14,89,10,70,8,53,10,42,15,38,21,39,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1NodeRegistry.html#aadae75ae8709fbd9daddf1c2f38453db" title="Looks a type up by name, following aliases." alt="" coords="183,29,333,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,49,170,51,165,52,135,54"/>
+</map>

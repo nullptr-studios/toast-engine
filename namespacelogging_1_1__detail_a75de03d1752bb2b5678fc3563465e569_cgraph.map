@@ -1,0 +1,7 @@
+<map id="logging::_detail::sanitizeField" name="logging::_detail::sanitizeField">
+<area shape="rect" id="Node000001" title="Makes text safe to put in a protobuf string field." alt="" coords="5,29,186,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="47,28,46,19,54,10,71,5,96,3,123,5,141,14,136,14,122,10,95,8,72,10,57,15,51,21,52,29"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#a66941d84c1c7d67773cc4b2383131bff" title="Checks the UTF&#45;8 sequence at the start of text against the strict RFC 3629 table." alt="" coords="234,38,466,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="186,49,221,51,215,52,186,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="306,36,300,29,305,19,322,13,350,11,380,14,397,23,392,22,378,19,350,16,323,18,308,23,305,29,311,38"/>
+</map>

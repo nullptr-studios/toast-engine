@@ -1,0 +1,20 @@
+<map id="editor::EditorExtension::afterReload" name="editor::EditorExtension::afterReload">
+<area shape="rect" id="Node000001" title="Rebuilds the workspaces saved by beforeReload() and restores the active one." alt="" coords="5,169,175,214"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a348470f345ecd36a31947177a9fe33ee" title="Registers a workspace as a node owner under the editor module and remembers its handle." alt="" coords="223,43,424,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,167,159,123,189,100,221,81,241,74,237,78,224,86,192,105,162,127,115,170"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="255,95,392,122"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="139,166,222,133,250,126,246,129,224,138,142,170"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/byte/memcpy.html#" title=" " alt="" coords="270,147,376,174"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="174,177,257,168,253,171,176,183"/>
+<area shape="rect" id="Node000010" href="$classeditor_1_1__detail_1_1Workspace.html#acdccb6aa34a88d336a1375b370a351e9" title="Changes the active workspace, the extension calls this on SetActiveWorkspace." alt="" coords="228,198,418,243"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="175,199,215,206,210,208,176,204"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1ExtensionContext.html#a2d60b6b6eb212b0af3392d8af554ff29" title="Takes stashed bytes back out, removing them from the store." alt="" coords="235,268,412,312"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="135,211,224,253,242,262,237,262,222,258,135,217"/>
+<area shape="rect" id="Node000012" href="$structeditor_1_1__detail_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="236,336,411,364"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="108,211,157,268,189,297,224,322,236,330,230,329,221,327,185,301,153,272,106,216"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="472,5,595,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="404,40,459,32,454,34,406,45"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="485,81,582,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="402,68,472,83,467,84,402,74"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="497,80,492,72,496,63,511,57,534,55,558,57,573,66,568,66,557,62,534,60,512,62,500,67,497,72,502,81"/>
+</map>

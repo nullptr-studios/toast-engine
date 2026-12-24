@@ -1,0 +1,5 @@
+<map id="toast::console::_detail::scalarOf" name="toast::console::_detail::scalarOf">
+<area shape="rect" id="Node000001" title="Converts a reflected field value into a settings Scalar so it can be printed with toText()." alt="" coords="5,5,170,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="218,14,325,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,25,205,27,199,28,170,30"/>
+</map>

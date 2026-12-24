@@ -1,0 +1,8 @@
+<map id="scripting::scriptSchemaVersion" name="scripting::scriptSchemaVersion">
+<area shape="rect" id="Node000001" title="Returns a number that changes every time the node&#39;s scripts are (re)loaded." alt="" coords="428,29,649,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="578,14,566,10,539,8,513,10,500,15,496,20,502,30,497,28,491,20,496,11,512,5,539,3,567,5,584,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="215,29,380,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="410,43,381,46,380,41,415,43"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="5,21,167,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="196,43,167,46,167,41,201,43"/>
+</map>

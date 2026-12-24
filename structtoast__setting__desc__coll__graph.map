@@ -1,0 +1,9 @@
+<map id="toast_setting_desc" name="toast_setting_desc">
+<area shape="rect" id="Node000001" title="Static description of one setting, filled by toast_settings_get_desc(), strings are owned by the engi..." alt="" coords="69,240,212,268"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,55,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="26,46,26,85,27,129,37,174,45,195,57,214,71,228,90,239,84,240,68,232,53,218,41,198,32,175,22,129,20,85,25,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="108,5,174,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,48,143,240,138,239,138,49"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="249,5,315,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="288,46,291,85,289,130,278,176,268,198,255,218,236,234,214,244,212,239,233,229,251,214,264,195,273,175,284,129,286,85,285,50"/>
+</map>

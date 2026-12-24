@@ -1,0 +1,12 @@
+<map id="scripting::luaEventField" name="scripting::luaEventField">
+<area shape="rect" id="Node000001" title="Makes a LuaEventField from explicit accessors (what the generator emits)." alt="" coords="401,56,574,84"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="525,40,513,37,488,35,464,37,451,41,448,47,453,57,448,54,442,47,447,37,463,31,488,29,514,32,530,41"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a138583bad6fce3c61e54dcbb271c097b" title="Registers InputEvent and PlayHapticDirect, whose fields the generator can&#39;t read." alt="" coords="167,29,353,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,58,353,57,353,51,388,58"/>
+<area shape="rect" id="Node000005" href="$namespacescripting.html#a1f406aa99a92fc2f2a203fdfaa6fef1c" title="Makes a LuaEventField from a data member pointer, for hand&#45;written registrations." alt="" coords="173,81,346,109"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="388,81,347,88,347,83,383,81"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="292,14,282,10,260,8,239,10,228,15,225,20,231,30,225,28,220,20,225,11,238,5,260,3,283,5,297,14"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="5,29,119,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="148,44,119,46,118,41,153,42"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="94,15,84,10,62,8,42,10,30,15,28,20,33,28,28,29,22,20,27,11,40,5,62,3,85,5,99,13"/>
+</map>

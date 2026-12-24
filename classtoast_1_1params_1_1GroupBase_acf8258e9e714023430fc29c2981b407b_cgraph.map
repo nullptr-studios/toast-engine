@@ -1,0 +1,5 @@
+<map id="toast::params::GroupBase::adopt" name="toast::params::GroupBase::adopt">
+<area shape="rect" id="Node000001" title="Takes ownership of a param, which already indexed itself in its constructor." alt="" coords="5,5,196,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1GroupBase.html#a8524029ee3ba268a3172f3b65db7bc65" title="Declares a param for a field of this group, same as declare(), shorter to type inside a Group." alt="" coords="244,5,434,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,25,231,27,226,28,196,30"/>
+</map>

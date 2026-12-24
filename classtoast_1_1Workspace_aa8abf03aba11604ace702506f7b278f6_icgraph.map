@@ -1,0 +1,11 @@
+<map id="toast::Workspace::collectSizeHandles" name="toast::Workspace::collectSizeHandles">
+<area shape="rect" id="Node000001" title="Asks the focused node&#39;s type for its size handle dots." alt="" coords="595,40,779,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="319,5,546,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="577,48,547,46,547,41,582,48"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="319,75,547,119"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="582,77,548,84,547,79,577,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ae91de8b7ec06e7305e33b761e852bae6" title="Fills a draw list with this frame&#39;s gizmo and size dots." alt="" coords="30,14,246,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,28,247,30,246,25,306,27"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,83,271,111"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="300,97,271,100,271,94,305,97"/>
+</map>

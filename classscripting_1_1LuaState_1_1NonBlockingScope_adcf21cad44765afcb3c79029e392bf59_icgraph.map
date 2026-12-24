@@ -1,0 +1,11 @@
+<map id="scripting::LuaState::NonBlockingScope::NonBlockingScope" name="scripting::LuaState::NonBlockingScope::NonBlockingScope">
+<area shape="rect" id="Node000001" title="Enters the scope (they nest)." alt="" coords="212,133,370,195"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState_1_1NonBlockingScope.html#ab5b4b1d98b93c6e60f203675b47dbf43" title="Not copyable." alt="" coords="5,5,164,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,125,162,81,145,70,144,65,165,77,236,123"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState_1_1NonBlockingScope.html#a71f0a5c868fb5e396afb3834b0307ea0" title="Not movable." alt="" coords="5,91,164,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,146,165,141,164,135,199,144"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState_1_1NonBlockingScope.html#ab812efb805d08e853de19a9fc27fbaa2" title="Not copyable." alt="" coords="5,176,164,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,185,165,193,163,188,199,182"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState_1_1NonBlockingScope.html#a47b6188316b7eb379e0a2b2d1de2b026" title="Not movable." alt="" coords="5,261,164,323"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="236,203,165,252,146,263,143,258,162,247,231,205"/>
+</map>

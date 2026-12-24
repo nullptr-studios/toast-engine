@@ -1,0 +1,5 @@
+<map id="toast::EditorCameraController::copyViewFrom" name="toast::EditorCameraController::copyViewFrom">
+<area shape="rect" id="Node000001" title="Copies position, angles, speed and mode from another controller." alt="" coords="237,5,452,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a73c6361bd37178c8a8f84caa7cdc441d" title="Starts this workspace&#39;s editor camera where another&#39;s is." alt="" coords="5,5,189,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,28,189,30,189,25,224,27"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="logging::Logger::stop" name="logging::Logger::stop">
+<area shape="rect" id="Node000001" title="Claims the drain slot, flushes synchronously, sends the goodbye frame and closes the socket." alt="" coords="238,5,395,33"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#aa1f35bde87a2974ef3e9c87c55f324c6" title="Stops the logger: flushes what&#39;s left, sends the goodbye frame and closes the socket." alt="" coords="5,5,190,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,19,190,22,190,17,225,19"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="toast::WorkspaceHistory::commit" name="toast::WorkspaceHistory::commit">
+<area shape="rect" id="Node000001" title="Closes the open step and sends WorkspaceHistoryCommitted if the tree changed." alt="" coords="234,40,414,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a3f1fdb0631eeb1b0161153ca16ee9cb5" title="Starts a one&#45;edit step, or folds the edit into the step that&#39;s open." alt="" coords="5,5,186,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,47,186,44,186,39,221,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceHistory.html#ad92fd068f5a46fdcd693691dc113dc2d" title="Commits the step if beginAtomic() opened it." alt="" coords="5,75,186,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,79,187,86,186,81,221,78"/>
+</map>

@@ -1,15 +1,41 @@
 <map id="assets::Prefab::validate" name="assets::Prefab::validate">
-<area shape="rect" id="Node000001" title="Checks structural invariants." alt="" coords="441,80,615,108"/>
-<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="565,64,553,61,528,59,505,61,492,65,489,71,495,80,490,79,484,71,489,61,504,55,528,53,554,56,570,65"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses a prefab from a text (.tnode) stream." alt="" coords="223,29,386,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="447,76,369,60,369,55,452,76"/>
-<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#a46610436e751d4c0598853829b36bf91" title="Parses a prefab from a binary (.tbnode) byte span." alt="" coords="5,80,169,108"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="425,96,169,96,169,91,427,91"/>
-<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a931fb83c5d2514520089edca16028f78" title="Convenience wrapper that delegates to toFile() or toBinary() based on mode." alt="" coords="217,155,393,182"/>
-<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="473,113,350,157,348,151,467,113"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="341,14,329,10,305,8,282,10,270,15,267,20,272,29,267,28,261,20,266,11,281,5,305,3,330,5,346,14"/>
-<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a3de64fe76f794078d83b87c3de91467f" title="Serializes a live node tree into a Prefab object." alt="" coords="5,28,169,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,44,170,45,168,40,210,41"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="225,62,150,82,149,77,230,60"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="341,139,329,136,305,133,282,135,270,140,267,145,272,155,267,153,261,146,266,136,281,130,305,128,330,131,346,140"/>
+<area shape="rect" id="Node000001" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="825,272,1000,300"/>
+<area shape="poly" id="edge22_Node000001_Node000001" title=" " alt="" coords="949,257,938,254,912,251,889,253,876,258,873,263,879,273,874,271,868,264,873,254,888,248,913,246,939,248,955,257"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a9c8c31b79fbede2190d1de901c5112ba" title="Restores a snapshot for undo, redo or checkout, and answers with WorkspaceHistorySnapshotApplied." alt="" coords="597,92,777,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="878,263,717,140,718,134,883,262"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="606,246,769,274"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="807,275,770,272,769,267,812,274"/>
+<area shape="rect" id="Node000015" href="$classassets_1_1Prefab.html#ae149505b7994dbe13f5bd3d12d947497" title="Parses the binary format written by toBinary()." alt="" coords="606,298,769,326"/>
+<area shape="poly" id="edge13_Node000001_Node000015" title=" " alt="" coords="807,299,770,305,769,300,812,297"/>
+<area shape="rect" id="Node000016" href="$classassets_1_1Prefab.html#a48df66b81c31d860079a0d662d00c4ca" title="Returns toFile() for SaveMode::editor or toBinary() for SaveMode::game, after validate()." alt="" coords="599,503,775,531"/>
+<area shape="poly" id="edge14_Node000001_Node000016" title=" " alt="" coords="890,310,704,505,701,500,885,312"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceHistory.html#a24490bdf15eda77eb0f34b95c7a762a5" title="Diffs the three snapshots node by node and collects conflicts." alt="" coords="344,5,524,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="602,87,502,53,501,48,607,85"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Prefab.html#a84021b3f405e0baaf7569bd8077809d5" title="Adds ~override entries for every interior node of instance whose fields differ from interiorBase()." alt="" coords="32,125,244,170"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="663,233,605,165,574,134,548,115,504,101,458,93,410,90,363,93,275,107,203,127,200,123,274,102,363,87,410,85,458,87,505,95,550,111,577,130,609,162,668,233"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1Prefab.html#ad9ef2bfe22c14fa1a2e3583ab50fc432" title="Returns the root chunk of source with every field inherited along its m_source_prefab chain." alt="" coords="344,125,524,170"/>
+<area shape="poly" id="edge6_Node000005_Node000009" title=" " alt="" coords="648,237,602,212,548,185,518,173,518,168,550,180,605,207,654,237"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1Prefab.html#a46ad27aa13729802a43a7067845dcaad" title="Returns the effective saved values of a node inside a nested instance." alt="" coords="334,194,534,222"/>
+<area shape="poly" id="edge7_Node000005_Node000010" title=" " alt="" coords="599,243,506,225,505,220,604,241"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1Prefab.html#ae3ce5985c22ef3e3d4bf1885454cd002" title=" " alt="" coords="340,246,528,274"/>
+<area shape="poly" id="edge9_Node000005_Node000011" title=" " alt="" coords="587,261,529,262,527,257,592,259"/>
+<area shape="rect" id="Node000012" href="$classassets_1_1Prefab.html#a0a8dcab8261c62ebc0d774340c2e2c9a" title=" " alt="" coords="340,298,528,326"/>
+<area shape="poly" id="edge10_Node000005_Node000012" title=" " alt="" coords="599,278,506,300,504,295,603,276"/>
+<area shape="rect" id="Node000013" href="$classassets_1_1Prefab.html#a0a8addd28a71950efbc2f4debfbc2479" title=" " alt="" coords="352,350,516,378"/>
+<area shape="poly" id="edge11_Node000005_Node000013" title=" " alt="" coords="607,281,599,289,584,301,575,313,566,327,550,339,517,353,515,349,548,335,562,323,571,310,580,297,595,284,611,278"/>
+<area shape="rect" id="Node000014" href="$classassets_1_1Prefab.html#a55d9cedc8b17ede6fe24c8c66f2165c8" title=" " alt="" coords="352,402,516,430"/>
+<area shape="poly" id="edge12_Node000005_Node000014" title=" " alt="" coords="605,280,599,288,588,300,581,313,576,339,570,365,563,378,551,391,517,409,515,404,547,387,559,375,565,363,571,338,576,311,583,297,595,284,601,283"/>
+<area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="185,111,168,106,138,104,110,106,93,111,86,117,87,125,82,125,81,115,90,106,109,101,138,99,169,101,190,109"/>
+<area shape="poly" id="edge8_Node000010_Node000006" title=" " alt="" coords="345,192,245,172,243,167,349,189"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,478,271,506"/>
+<area shape="poly" id="edge15_Node000016_Node000017" title=" " alt="" coords="604,500,549,494,405,487,272,488,271,483,406,482,549,489,609,499"/>
+<area shape="rect" id="Node000026" href="$classtoast_1_1Workspace.html#a4f886721377dca3327628f7e178192b1" title="Saves a subtree as a prefab file and replaces it with an instance of that file." alt="" coords="319,503,549,531"/>
+<area shape="poly" id="edge16_Node000016_Node000026" title=" " alt="" coords="581,517,550,520,549,514,586,517"/>
+<area shape="rect" id="Node000028" href="$editor__extension_8cpp.html#ade72144d310cac6efd55674a9a6e94b6" title="Writes a prefab asset in game format for a build." alt="" coords="367,579,501,607"/>
+<area shape="poly" id="edge18_Node000016_Node000028" title=" " alt="" coords="626,535,483,581,482,576,621,536"/>
+<area shape="rect" id="Node000029" href="$editor__extension_8cpp.html#aa237411349820495d4b7d2be9b6ad5bc" title="Writes a new prefab file holding one node of a type, named after the file." alt="" coords="361,655,507,683"/>
+<area shape="poly" id="edge20_Node000016_Node000029" title=" " alt="" coords="660,540,610,581,550,621,474,657,472,652,548,616,606,577,655,542"/>
+<area shape="poly" id="edge17_Node000026_Node000017" title=" " alt="" coords="301,507,272,506,271,500,306,505"/>
+<area shape="poly" id="edge19_Node000028_Node000028" title=" " alt="" coords="476,564,462,560,434,558,407,560,393,565,389,570,396,579,390,578,384,570,389,560,406,555,434,553,463,555,481,564"/>
+<area shape="poly" id="edge21_Node000029_Node000029" title=" " alt="" coords="476,640,462,636,434,634,407,636,393,641,389,646,395,656,391,654,384,646,389,636,406,631,434,629,463,631,481,640"/>
 </map>

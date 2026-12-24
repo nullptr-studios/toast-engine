@@ -1,0 +1,5 @@
+<map id="audio::AudioEmitterBase::isPlaying" name="audio::AudioEmitterBase::isPlaying">
+<area shape="rect" id="Node000001" title="Tells whether this node&#39;s event is starting or playing." alt="" coords="236,5,418,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitterBase.html#aaaaecea7eb7f12364a531246a8e63dd2" title="Lifecycle: moves the playing instance after everything else moved." alt="" coords="5,5,188,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,28,188,30,188,25,223,27"/>
+</map>

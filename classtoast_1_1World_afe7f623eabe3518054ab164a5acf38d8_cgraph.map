@@ -1,0 +1,9 @@
+<map id="toast::World::findNode" name="toast::World::findNode">
+<area shape="rect" id="Node000001" title="Finds a node by a /&#45;separated path of instance&#45;root UIDs, as produced by uidPath()." alt="" coords="5,57,171,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a1c6123c31cd2f4e80eae20a40b54f604" title="Finds a node by UID, depth&#45;first, not entering nested prefab instances below scope." alt="" coords="219,5,384,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,54,229,36,224,39,149,59"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="220,57,383,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,207,71,201,72,171,74"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="242,109,360,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="148,83,229,104,224,106,148,88"/>
+</map>

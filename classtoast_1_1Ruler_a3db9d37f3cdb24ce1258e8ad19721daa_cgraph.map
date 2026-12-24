@@ -1,0 +1,5 @@
+<map id="toast::Ruler::clear" name="toast::Ruler::clear">
+<area shape="rect" id="Node000001" title="Drops everything." alt="" coords="5,5,142,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Ruler.html#aeffe36c71c19bc57898fdcb1c0caf9f5" title="Drops the start point and the preview and keeps finished segments, bound to Escape." alt="" coords="190,5,388,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,17,177,19,171,19,142,22"/>
+</map>

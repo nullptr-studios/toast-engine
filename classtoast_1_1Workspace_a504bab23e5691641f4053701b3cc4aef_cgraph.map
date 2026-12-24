@@ -1,0 +1,30 @@
+<map id="toast::Workspace::gizmoUpdateHover" name="toast::Workspace::gizmoUpdateHover">
+<area shape="rect" id="Node000001" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="5,180,234,224"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#aa8abf03aba11604ace702506f7b278f6" title="Asks the focused node&#39;s type for its size handle dots." alt="" coords="604,17,789,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,177,203,131,241,108,281,89,359,65,440,49,519,40,592,38,586,40,519,46,441,54,360,70,283,94,243,112,206,135,147,181"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#ad742cb5e02090e3bb61caff6f84a7bcc" title="Returns the gizmo&#39;s axes as a rotation." alt="" coords="282,136,536,164"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="233,179,315,166,310,168,235,184"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a131ba9dc990a34c8600636f8a4c73506" title="Returns where the gizmo sits." alt="" coords="586,85,807,113"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="156,177,214,147,281,122,355,107,430,97,573,93,568,95,431,103,356,112,282,127,216,152,159,181"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a88b398b8eda1b1b3c037738631423c37" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="301,188,517,216"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="234,199,287,201,282,203,235,204"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="598,238,796,283"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="234,218,282,225,439,240,584,253,579,254,438,246,281,230,234,223"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a494f5affeb72e1dd235fce5b3ce5a0ef" title="Asks the renderer&#39;s viewport for its size." alt="" coords="584,307,809,334"/>
+<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="182,222,282,253,430,283,571,306,566,306,429,288,281,258,182,227"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/max.html#" title=" " alt="" coords="317,340,500,368"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="146,222,206,272,243,297,283,319,319,335,314,335,281,324,241,302,203,276,144,227"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1gizmo.html#ad13e38b05bf135cd39d60157bf68b0e6" title="Finds the handles for node." alt="" coords="858,29,1074,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="789,38,845,41,840,42,790,43"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="857,85,1075,113"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="789,57,888,81,883,82,789,62"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="920,28,913,20,919,11,937,5,966,3,997,5,1016,14,1011,14,996,10,966,8,938,10,922,15,918,20,925,29"/>
+<area shape="poly" id="edge6_Node000007_Node000004" title=" " alt="" coords="536,142,668,135,809,122,873,115,868,117,810,127,668,140,537,148"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="766,82,884,60,879,61,768,87"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="807,97,844,99,839,100,808,102"/>
+<area shape="poly" id="edge12_Node000009_Node000008" title=" " alt="" coords="491,185,535,173,599,146,654,122,659,120,602,151,537,178,493,190"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="652,187,741,214"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="517,199,639,200,634,201,518,204"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="480,214,585,237,580,238,480,219"/>
+<area shape="poly" id="edge14_Node000009_Node000013" title=" " alt="" coords="433,214,500,253,585,293,607,302,602,302,583,298,497,258,432,219"/>
+</map>

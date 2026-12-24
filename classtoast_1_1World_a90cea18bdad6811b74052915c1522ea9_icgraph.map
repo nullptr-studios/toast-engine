@@ -1,0 +1,5 @@
+<map id="toast::World::hotReloadScripts" name="toast::World::hotReloadScripts">
+<area shape="rect" id="Node000001" title="Recomputes the tick schedule after a script changed, since a script can add or remove tick functions." alt="" coords="189,5,406,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="5,5,141,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,19,141,22,141,17,176,19"/>
+</map>

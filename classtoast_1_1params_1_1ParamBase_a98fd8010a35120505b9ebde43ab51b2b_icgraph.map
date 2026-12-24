@@ -1,0 +1,8 @@
+<map id="toast::params::ParamBase::apply" name="toast::params::ParamBase::apply">
+<area shape="rect" id="Node000001" title="Clamps a value, writes it into the field and runs the callbacks if it changed." alt="" coords="486,29,678,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="620,14,607,10,582,8,560,10,546,15,540,21,541,30,537,27,535,19,543,10,559,5,582,3,608,5,625,15"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a341266ce6b181fe851092065101effcf" title="Applies the highest acceptable layer value, or the default, skips Layer::project for Kind::user param..." alt="" coords="246,29,438,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="468,52,439,54,438,49,473,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a90fd56d9f827075f3e5ca95c70af4efc" title="Sets or clears one layer&#39;s value and resolves which value is in effect." alt="" coords="5,29,198,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="228,52,198,54,198,49,233,51"/>
+</map>

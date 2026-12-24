@@ -1,0 +1,18 @@
+<map id="audio::_detail::Settings" name="audio::_detail::Settings">
+<area shape="rect" id="Node000001" title=" " alt="" coords="255,318,426,345"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="63,200,221,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,250,260,291,312,317,307,317,258,296,188,256"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="5,5,196,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,46,112,126,135,199,130,199,107,128,100,51"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Group.html" title="Base for a struct of settings, the name is the file name and the first part of each param path." alt="" coords="121,82,280,127"/>
+<area shape="poly" id="edge4_Node000013_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
+<area shape="poly" id="edge3_Node000002_Node000013" title=" " alt="" coords="184,139,155,201,151,198,181,143"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="245,208,295,236"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="266,250,267,273,274,292,286,305,302,318,297,317,282,309,270,295,262,274,263,254"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="386,208,436,236"/>
+<area shape="poly" id="edge6_Node000001_Node000015" title=" " alt="" coords="405,249,384,295,360,319,357,315,380,292,401,252"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="483,208,569,236"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="518,249,505,275,486,296,458,312,427,323,426,317,456,307,483,292,501,272,514,252"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="457,82,595,127"/>
+<area shape="poly" id="edge8_Node000016_Node000017" title=" " alt="" coords="528,141,528,209,524,207,524,145"/>
+</map>

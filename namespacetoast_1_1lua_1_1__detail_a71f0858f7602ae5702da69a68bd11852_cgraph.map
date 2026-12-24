@@ -1,0 +1,7 @@
+<map id="toast::lua::_detail::objectGc" name="toast::lua::_detail::objectGc">
+<area shape="rect" id="Node000001" title="__gc for objects: destroys the heap object unless its module already unloaded" alt="" coords="5,29,140,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="37,28,36,19,42,10,54,5,73,3,92,5,105,13,100,14,90,10,72,8,56,10,45,14,41,21,42,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="188,29,322,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="140,49,175,51,170,52,140,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="220,27,218,19,224,10,237,5,255,3,274,5,288,14,282,13,273,10,255,8,238,10,228,14,224,21,224,30"/>
+</map>

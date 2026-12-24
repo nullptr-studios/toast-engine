@@ -1,0 +1,17 @@
+<map id="scripting::_detail::luaArrayTableToAny" name="scripting::_detail::luaArrayTableToAny">
+<area shape="rect" id="Node000001" title="Reads a Lua array table into a typed std::vector, inferring the element type from element 1." alt="" coords="481,144,638,189"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="595,129,583,125,560,123,538,125,525,129,520,135,521,145,516,142,515,134,522,125,537,119,560,117,584,120,601,129"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="231,152,433,180"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="463,167,434,169,433,164,468,166"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="369,137,357,134,332,131,308,133,295,138,292,143,298,152,292,151,286,144,292,134,307,128,332,126,359,128,375,137"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a6d7debcb045c7072682e90f2c57c0389" title="Calls a script function with arguments taken from another Lua stack." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="299,143,246,105,181,65,159,53,158,48,184,60,249,101,304,142"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="265,149,173,123,173,117,270,146"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1ScriptInstance.html#a27aa55c793eb92f4990793529b64ac43" title=" " alt="" coords="5,144,183,189"/>
+<area shape="poly" id="edge5_Node000002_Node000011" title=" " alt="" coords="213,167,184,169,182,164,217,165"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1ScriptInstance.html#ac17dd39df78a5035cfe037ba38cbf166" title=" " alt="" coords="5,213,183,258"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="265,186,174,215,172,210,269,184"/>
+<area shape="rect" id="Node000013" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="23,283,165,327"/>
+<area shape="poly" id="edge8_Node000002_Node000013" title=" " alt="" coords="304,189,249,232,184,273,159,285,157,280,181,268,246,228,299,191"/>
+</map>

@@ -1,19 +1,15 @@
 var searchData=
 [
-  ['backtrace_2ehpp_0',['backtrace.hpp',['../backtrace_8hpp.html',1,'']]],
-  ['base_5fwindow_2ehpp_1',['base_window.hpp',['../base__window_8hpp.html',1,'']]],
-  ['binary_5fio_2ehpp_2',['binary_io.hpp',['../binary__io_8hpp.html',1,'']]],
-  ['bind_2ehpp_3',['bind.hpp',['../bind_8hpp.html',1,'']]],
-  ['bind_5fdefinitions_2ehpp_4',['bind_definitions.hpp',['../bind__definitions_8hpp.html',1,'']]],
-  ['bind_5fvalue_2ehpp_5',['bind_value.hpp',['../bind__value_8hpp.html',1,'']]],
-  ['bloom_5fpass_2ecpp_6',['bloom_pass.cpp',['../bloom__pass_8cpp.html',1,'']]],
-  ['bloom_5fpass_2ehpp_7',['bloom_pass.hpp',['../bloom__pass_8hpp.html',1,'']]],
-  ['blue_5fnoise_2ehpp_8',['blue_noise.hpp',['../blue__noise_8hpp.html',1,'']]],
-  ['body_2ehpp_9',['body.hpp',['../body_8hpp.html',1,'']]],
-  ['bone_5fattachment_2ehpp_10',['bone_attachment.hpp',['../bone__attachment_8hpp.html',1,'']]],
-  ['box_2ehpp_11',['box.hpp',['../box_8hpp.html',1,'']]],
-  ['brick_2ehpp_12',['brick.hpp',['../brick_8hpp.html',1,'']]],
-  ['brick_5fpool_2ehpp_13',['brick_pool.hpp',['../brick__pool_8hpp.html',1,'']]],
-  ['broad_5fphase_2ehpp_14',['broad_phase.hpp',['../broad__phase_8hpp.html',1,'']]],
-  ['brush_5fcomposer_2ehpp_15',['brush_composer.hpp',['../brush__composer_8hpp.html',1,'']]]
+  ['backtrace_2ecpp_0',['backtrace.cpp',['../backtrace_8cpp.html',1,'']]],
+  ['backtrace_2ehpp_1',['backtrace.hpp',['../backtrace_8hpp.html',1,'']]],
+  ['base_5fwindow_2ehpp_2',['base_window.hpp',['../base__window_8hpp.html',1,'']]],
+  ['binary_5fio_2ehpp_3',['binary_io.hpp',['../binary__io_8hpp.html',1,'']]],
+  ['bind_2ecpp_4',['bind.cpp',['../bind_8cpp.html',1,'']]],
+  ['bind_2ehpp_5',['bind.hpp',['../bind_8hpp.html',1,'']]],
+  ['bit_6',['bit',['https://en.cppreference.com/w/cpp/header/bit.html',1,'']]],
+  ['bitset_7',['bitset',['https://en.cppreference.com/w/cpp/header/bitset.html',1,'']]],
+  ['box_2ehpp_8',['box.hpp',['../box_8hpp.html',1,'']]],
+  ['box_2einl_9',['box.inl',['../box_8inl.html',1,'']]],
+  ['builtin_5fdevices_2ecpp_10',['builtin_devices.cpp',['../builtin__devices_8cpp.html',1,'']]],
+  ['builtin_5fdevices_2ehpp_11',['builtin_devices.hpp',['../builtin__devices_8hpp.html',1,'']]]
 ];

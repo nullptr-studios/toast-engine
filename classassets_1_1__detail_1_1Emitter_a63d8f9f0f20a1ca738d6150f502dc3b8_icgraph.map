@@ -1,0 +1,5 @@
+<map id="assets::_detail::Emitter::text" name="assets::_detail::Emitter::text">
+<area shape="rect" id="Node000001" title="Returns everything emitted so far." alt="" coords="266,5,437,50"/>
+<area shape="rect" id="Node000002" href="$data__schema__codegen_8cpp.html#ac98484c298a79241a78799de0bb01fb1" title="Writes a LuaLS annotation file declaring one class per schema, such as Schemas.EnemyStats : Asset." alt="" coords="5,5,218,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,28,218,30,218,25,253,28"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="input::IDeviceProvider::poll" name="input::IDeviceProvider::poll">
+<area shape="rect" id="Node000001" title="Reads the hardware, once a frame before the actions." alt="" coords="5,29,171,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="113,14,104,10,88,8,73,10,64,14,60,21,61,30,56,28,55,19,60,10,71,5,88,3,106,5,118,14"/>
+</map>

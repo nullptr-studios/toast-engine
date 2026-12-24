@@ -1,0 +1,17 @@
+<map id="audio::AudioSystem::tick" name="audio::AudioSystem::tick">
+<area shape="rect" id="Node000001" title="Updates FMOD once a frame." alt="" coords="5,91,157,135"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a7db36b2b168dc934b5261f74c7d53d22" title="Moves a 3D instance to the first listener, so it&#39;s heard at full volume." alt="" coords="205,31,356,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,88,192,79,188,82,159,92"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#a3c319c90d80712c1b54d3fc75e55e4bf" title="Finds and loads the strings bank and then the master bank." alt="" coords="205,125,356,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,124,192,131,187,133,158,129"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#ab89f68c5c23a5d7807fbf5990c0fdfee" title="Returns the stored listener positions." alt="" coords="404,5,555,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="356,41,391,38,386,40,358,46"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Handle.html#a665d032c8bfc123000da80e346bf6fc6" title="Returns the asset as T, undefined if empty." alt="" coords="406,74,553,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="356,122,419,106,414,108,358,127"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="405,125,554,170"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="356,145,393,147,387,148,357,150"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioSystem.html#ac21055b61ce4b8a6851ad55cad4111ed" title="Loads a bank from memory, logs an error when FMOD refuses it." alt="" coords="404,195,555,239"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="347,168,401,189,396,189,346,173"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="405,264,554,309"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="305,168,351,208,405,249,414,257,409,256,403,254,347,213,304,173"/>
+</map>

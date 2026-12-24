@@ -1,0 +1,10 @@
+<map id="_detail::writeLayerElement" name="_detail::writeLayerElement">
+<area shape="rect" id="Node000001" title="Replaces, or resets to its default, one element of a physics layer list." alt="" coords="5,98,202,126"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#ad650c2351e2c5a59ebef9b1587718e2c" title="Returns the declared default." alt="" coords="254,29,446,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,95,243,77,239,79,164,100"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="250,98,451,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="202,109,237,111,232,112,202,114"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/holds_alternative.html#" title=" " alt="" coords="269,150,432,178"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="173,123,269,145,264,147,173,129"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="304,28,302,19,310,10,326,5,350,3,377,5,394,14,389,14,376,10,350,8,327,10,313,15,307,21,308,30"/>
+</map>

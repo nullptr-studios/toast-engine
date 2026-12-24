@@ -1,0 +1,5 @@
+<map id="toast::Node::isInstanceRoot" name="toast::Node::isInstanceRoot">
+<area shape="rect" id="Node000001" title="Returns true when this node is the root of an instanced prefab." alt="" coords="5,5,206,33"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="254,5,431,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,17,240,19,235,19,206,22"/>
+</map>

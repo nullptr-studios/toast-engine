@@ -1,0 +1,22 @@
+<map id="signals::Signal::modify" name="signals::Signal::modify">
+<area shape="rect" id="Node000001" title="Copies the list, applies edit to the copy and publishes it, all under the lock." alt="" coords="477,133,645,161"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#a8a8a2e248455a7a3bb6c4324b390c681" title="Removes every connection made by one source." alt="" coords="255,5,410,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="532,123,486,85,428,48,399,36,398,31,430,43,489,81,537,123"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#a26fe46b4219b27a8e2b83462a0a6c872" title="Connects a C++ callable whose lifetime is tied to node." alt="" coords="245,81,420,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="480,130,397,112,397,107,485,129"/>
+<area shape="rect" id="Node000005" href="$classsignals_1_1Signal.html#a7b11d92f571319b071323bd5d9741ccb" title="Connects a function of node by name: a reflected C++ method, a Lua function, or both." alt="" coords="245,133,420,161"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="459,148,421,150,420,145,465,147"/>
+<area shape="rect" id="Node000006" href="$classsignals_1_1Signal.html#ae668ceba0b04d9c098bea6da7ac607a2" title="Removes every connection to node with this identifier and source." alt="" coords="236,185,429,213"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="480,166,397,187,396,182,485,164"/>
+<area shape="rect" id="Node000007" href="$classsignals_1_1Signal.html#a9be6ba0969c61ae1bc925cc9ddfa5986" title="Calls every live connection, in connection order, on this thread." alt="" coords="260,237,404,265"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="529,169,483,200,430,227,395,239,394,234,428,222,480,196,524,171"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="370,66,358,62,332,60,308,62,295,67,292,72,298,81,293,81,287,72,292,63,307,57,332,55,359,57,375,66"/>
+<area shape="rect" id="Node000004" href="$classsignals_1_1Signal.html#a8e8a0585aac9f8e211f634d1319524df" title="Drops this signal&#39;s reference to the list, connected nodes aren&#39;t told." alt="" coords="9,81,184,109"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="227,97,185,98,183,93,232,94"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioEmitter.html#a2c6563a37ce20694810ca6ad525b29d9" title="Pauses or resumes the event." alt="" coords="21,160,172,204"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="261,233,235,227,171,207,171,202,236,222,266,232"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioEmitterBase.html#acc15acd5c0c67641b56f6e00770c5bcc" title="Pauses or resumes the event." alt="" coords="5,229,188,274"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="242,252,188,254,188,249,247,250"/>
+<area shape="rect" id="Node000010" href="$classaudio_1_1MusicPlayer.html#a86aa68a69ef0bfe23e33563a892a9536" title="Pauses or resumes every playing track." alt="" coords="24,298,169,343"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="271,269,170,302,168,297,266,270"/>
+</map>

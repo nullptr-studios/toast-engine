@@ -1,0 +1,5 @@
+<map id="_detail::BinaryReader::readValue" name="_detail::BinaryReader::readValue">
+<area shape="rect" id="Node000001" title="Reads one value." alt="" coords="215,5,376,50"/>
+<area shape="rect" id="Node000002" href="$struct__detail_1_1BinaryReader.html#a9dddf75bf5f43ff4ceb5c6c11524f7a4" title="Reads a u32&#45;prefixed string." alt="" coords="5,5,167,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,28,167,30,167,25,202,27"/>
+</map>

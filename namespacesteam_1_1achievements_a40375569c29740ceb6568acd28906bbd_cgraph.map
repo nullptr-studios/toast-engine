@@ -1,0 +1,7 @@
+<map id="steam::achievements::unlock" name="steam::achievements::unlock">
+<area shape="rect" id="Node000001" title="Gives the user an achievement and stores it right away." alt="" coords="5,29,168,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="48,28,47,19,53,10,67,5,87,3,108,5,122,13,117,14,106,10,86,8,68,10,56,15,52,21,53,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1stats.html#aed2cab9ba59eb7b8b8c2da00f42bd1ea" title="Sends changed stats to Steam now." alt="" coords="216,38,359,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,49,203,51,198,52,168,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="253,36,247,29,252,19,265,13,287,11,311,14,325,23,320,22,310,19,287,16,267,18,255,23,252,29,257,38"/>
+</map>

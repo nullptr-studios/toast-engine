@@ -1,0 +1,7 @@
+<map id="toast::TickScheduler::tickItem" name="toast::TickScheduler::tickItem">
+<area shape="rect" id="Node000001" title="Runs one stage on one schedule item: a node, or each node of a cluster in order." alt="" coords="408,5,561,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" title="Runs one wave through runJobs() and waits for it." alt="" coords="207,5,360,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="390,28,360,30,360,25,395,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="5,5,159,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="189,28,159,30,159,25,194,27"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="input::Action::updateTiming" name="input::Action::updateTiming">
+<area shape="rect" id="Node000001" title="Moves the timers forward and remembers this frame&#39;s state." alt="" coords="5,29,207,57"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a8038981018467a666fb0b179a50691aa" title="Tells whether a list has an event." alt="" coords="255,29,424,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,41,242,43,236,43,207,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="299,28,293,20,298,11,314,5,339,3,367,5,383,14,378,14,365,10,339,8,315,10,302,15,298,20,304,30"/>
+</map>

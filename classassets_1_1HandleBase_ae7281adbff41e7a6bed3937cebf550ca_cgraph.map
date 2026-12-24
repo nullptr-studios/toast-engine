@@ -1,0 +1,5 @@
+<map id="assets::HandleBase::HandleBase" name="assets::HandleBase::HandleBase">
+<area shape="rect" id="Node000001" title="Steals other&#39;s reference, runs this handle&#39;s change callbacks." alt="" coords="5,5,155,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a3fb641d558f69b75a7d892d8c6bd1165" title="Moves the pending callbacks into the active list, then runs every active one." alt="" coords="203,5,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,25,190,27,185,28,155,30"/>
+</map>

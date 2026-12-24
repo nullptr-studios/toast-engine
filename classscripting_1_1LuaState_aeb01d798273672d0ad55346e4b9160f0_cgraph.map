@@ -1,0 +1,9 @@
+<map id="scripting::LuaState::assign" name="scripting::LuaState::assign">
+<area shape="rect" id="Node000001" title="Picks an interpreter for a new script runtime." alt="" coords="5,40,148,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a27985e66ea59ee5b0587da81ddbb8363" title="Locks an interpreter, waiting only when that can&#39;t deadlock." alt="" coords="196,40,338,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,60,183,62,178,63,149,65"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a80edf18f5b2009a7096f8a4834d98a38" title="Locks an entry and records ownership on this thread; runs pending destroyers on the outermost lock." alt="" coords="406,5,548,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,48,393,41,388,42,339,53"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#ae9ded139b7ea7b6f4841cd12ae50a0a5" title=" " alt="" coords="386,75,568,119"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="339,71,373,79,368,79,338,77"/>
+</map>

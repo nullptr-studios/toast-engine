@@ -1,0 +1,10 @@
+<map id="toast::FlyCamera::~FlyCamera" name="toast::FlyCamera::~FlyCamera">
+<area shape="rect" id="Node000001" title="Clears the camera override if it was flying." alt="" coords="5,52,147,96"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1FlyCamera.html#a2b002b4a0abb4271c2d8c7398baeaefe" title="Hands the camera back to the game and lets go of WASD, does nothing when it isn&#39;t flying." alt="" coords="195,60,364,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,71,182,73,176,74,147,76"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="447,29,592,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="364,60,434,54,429,55,365,66"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1EditorCameraController.html#a4843b42c5a2a31e724445b0175ef74e3" title="Turns input on or off, turning it off releases every held key and stops mouse look." alt="" coords="412,81,627,126"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="365,82,399,88,394,88,364,87"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="478,28,472,20,477,11,493,5,520,3,548,5,565,14,559,14,547,10,520,8,495,10,481,15,477,20,483,30"/>
+</map>

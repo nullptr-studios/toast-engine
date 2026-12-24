@@ -1,0 +1,21 @@
+<map id="toast::gizmo_layout::isSizeHandle" name="toast::gizmo_layout::isSizeHandle">
+<area shape="rect" id="Node000001" title="Tells size handles from transform handles." alt="" coords="616,142,766,187"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="730,127,717,123,691,121,668,123,654,128,648,134,649,143,644,140,643,132,651,123,667,117,691,116,718,118,735,127"/>
+<area shape="rect" id="Node000002" href="$gizmo__builder_8hpp.html#ade4ad373334bd1a3ad9d6b7d9f56f94a" title="Appends the gizmo and size dots described by state to out." alt="" coords="347,5,540,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="661,129,620,86,595,65,567,47,540,36,540,30,569,42,598,61,624,83,667,130"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a3ccace297cb3233acdb89c5fd2e0b082" title="Hands a size drag step to the node type&#39;s INodeHandles::drag." alt="" coords="334,57,552,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="611,137,567,123,514,105,514,99,569,118,616,136"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="24,82,252,127"/>
+<area shape="poly" id="edge9_Node000001_Node000004" title=" " alt="" coords="599,157,252,119,252,114,602,153"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="319,176,568,204"/>
+<area shape="poly" id="edge4_Node000001_Node000016" title=" " alt="" coords="598,174,569,180,568,174,603,173"/>
+<area shape="rect" id="Node000017" href="$workspace_8cpp.html#a803197f4d229dc1fe7d6db7a1f2848d4" title="Finds the field a drag changes, for the history entry." alt="" coords="377,228,510,256"/>
+<area shape="poly" id="edge6_Node000001_Node000017" title=" " alt="" coords="630,193,569,218,511,232,510,227,567,213,624,194"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="330,280,557,324"/>
+<area shape="poly" id="edge7_Node000001_Node000018" title=" " alt="" coords="661,197,619,236,569,270,542,282,540,276,567,265,616,232,656,199"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="316,91,253,98,252,92,321,88"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,176,271,204"/>
+<area shape="poly" id="edge5_Node000016_Node000006" title=" " alt="" coords="300,191,271,192,270,187,306,189"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1Workspace.html#ae91de8b7ec06e7305e33b761e852bae6" title="Fills a draw list with this frame&#39;s gizmo and size dots." alt="" coords="30,288,246,316"/>
+<area shape="poly" id="edge8_Node000018_Node000019" title=" " alt="" coords="312,302,246,304,246,299,317,302"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="input::Bind::Bind" name="input::Bind::Bind">
+<area shape="rect" id="Node000001" title="Makes an empty bind that never fires, fromToml() makes the useful ones." alt="" coords="445,160,573,188"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Bind.html#a36327565c74c5ff9bf04d9402f75b874" title="Moves the bind." alt="" coords="250,5,378,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="488,147,450,97,424,71,396,48,373,36,373,31,398,44,428,67,454,94,494,147"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Bind.html#aeb5e3d2ca67ed14539a42af895fe56e1" title="Copies the bind, sharing its triggers and modifiers." alt="" coords="250,57,378,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="476,150,439,126,396,100,367,88,367,83,398,95,442,121,481,151"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Bind.html#a935dd38f61ee68e176fe32198dc8d1f2" title="Reads a [[bind]] table." alt="" coords="234,133,395,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="427,163,396,161,395,156,432,163"/>
+<area shape="rect" id="Node000083" href="$classinput_1_1Bind.html#ae878059d91835feffd71f2a21abd4996" title="Moves the bind." alt="" coords="232,185,397,213"/>
+<area shape="poly" id="edge7_Node000001_Node000083" title=" " alt="" coords="427,185,398,191,397,186,432,184"/>
+<area shape="rect" id="Node000084" href="$classinput_1_1Bind.html#a5dbfd27d49526798fb98fbc360656216" title="Copies the bind, sharing its triggers and modifiers." alt="" coords="232,237,397,265"/>
+<area shape="poly" id="edge8_Node000001_Node000084" title=" " alt="" coords="468,194,398,227,364,239,362,234,396,222,463,195"/>
+<area shape="rect" id="Node000085" href="$classinput_1_1Bind.html#a571ce774d01cd93aa1b88b737f315b9b" title="Drops its share of the triggers and modifiers." alt="" coords="245,289,384,317"/>
+<area shape="poly" id="edge9_Node000001_Node000085" title=" " alt="" coords="489,198,449,241,398,279,371,291,370,286,396,274,445,237,484,200"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="346,118,336,114,314,112,294,114,283,119,281,124,286,133,280,132,275,124,280,115,293,109,314,107,337,109,351,118"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1Action.html#a4f3e83fb89a3f934a58db944d28f8dfd" title="Builds an action from its asset." alt="" coords="5,133,184,161"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="216,148,185,150,183,145,221,146"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="131,119,119,114,94,112,72,114,59,119,56,124,62,132,56,133,51,124,56,115,70,109,95,107,120,109,136,117"/>
+</map>

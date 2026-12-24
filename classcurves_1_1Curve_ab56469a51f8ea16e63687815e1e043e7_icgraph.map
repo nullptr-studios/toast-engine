@@ -1,0 +1,5 @@
+<map id="curves::Curve::eval2D" name="curves::Curve::eval2D">
+<area shape="rect" id="Node000001" title="Returns the x and y channels at t." alt="" coords="255,5,419,33"/>
+<area shape="rect" id="Node000002" href="$curves__extension_8cpp.html#a0f256513ddc771ae450968852eb3bf02" title="Makes the function behind curve:eval(t) and its typed versions." alt="" coords="5,5,207,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,19,207,22,207,17,242,19"/>
+</map>

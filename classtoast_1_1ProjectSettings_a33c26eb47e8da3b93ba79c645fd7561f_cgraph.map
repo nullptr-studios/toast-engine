@@ -1,0 +1,22 @@
+<map id="toast::ProjectSettings::fromPack" name="toast::ProjectSettings::fromPack">
+<area shape="rect" id="Node000001" title="Reads name and version from project.toast.bson in a baked configs.pak." alt="" coords="5,127,166,171"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="45,126,44,117,51,108,65,102,86,100,108,103,123,111,118,112,107,108,85,105,66,107,54,112,49,118,51,126"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ProjectSettings.html#a5bc722800aee15a4d4f7a50db39ae541" title="Reads file; an empty path gives the defaults, &quot;Toast Engine&quot; v0.1.0." alt="" coords="214,44,374,89"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="142,124,223,93,219,97,145,129"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1PackArchive.html#a53d6c0411c81168067af8201f37e0d05" title="Returns the bytes of one entry." alt="" coords="219,127,369,171"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="165,146,206,148,201,150,166,152"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1ProjectSettings.html#ac3c9bf89c7a4d6b791fc8774fdd37e21" title="Returns the version as text." alt="" coords="214,232,374,277"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="132,169,236,223,232,226,131,174"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ProjectSettings.html#a02bfdd9f2ad3fd216f5ed340b7b13dd1" title="Returns the project file path." alt="" coords="422,29,582,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="373,58,409,58,404,59,375,63"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="462,28,461,19,468,10,482,5,502,3,525,5,540,14,534,14,523,10,502,8,483,10,471,15,466,21,467,30"/>
+<area shape="rect" id="Node000005" href="$namespacepack.html#a32c54ce7f7073724be46ad61cb13c607" title="Hashes a path with 64&#45;bit FNV&#45;1a, the key packs are indexed by." alt="" coords="446,122,559,150"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="369,142,433,140,428,141,370,147"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1PackArchive.html#a1f9c977dbcba5ee3f6dfca1a09589e37" title="Returns the archive&#39;s path on disk." alt="" coords="427,197,577,242"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="362,169,422,192,417,192,362,175"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="466,121,460,113,465,103,479,97,502,95,527,98,541,107,536,106,525,103,502,100,481,102,469,107,466,113,471,122"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="463,195,461,187,468,178,482,173,502,171,525,173,540,182,534,182,523,178,502,176,483,178,471,183,466,189,467,198"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="254,230,253,222,259,213,273,207,294,205,317,208,331,217,326,217,315,213,294,211,275,213,263,217,258,223,259,233"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="456,266,549,294"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="374,261,443,272,437,272,374,267"/>
+</map>

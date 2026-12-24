@@ -1,0 +1,17 @@
+<map id="input::ITrigger::Result::emit" name="input::ITrigger::Result::emit">
+<area shape="rect" id="Node000001" title="Adds an event to signals." alt="" coords="212,213,371,258"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Axis1DTrigger.html#ae1c978703dade5244e04b85453b4635d" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="8,5,161,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="269,200,225,133,196,97,162,64,147,53,145,48,165,60,200,93,230,130,274,200"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Axis2DTrigger.html#ac10ca18873524bca7d52a8302a81ac0f" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="8,75,161,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,203,211,169,162,134,143,122,141,117,165,129,214,165,258,202"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1CursorTrigger.html#a2d2349c9099e0e8faadfa8c1255ec20e" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="10,144,159,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="206,209,154,192,153,187,211,207"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1HoldTrigger.html#a4b679f643c46edaff67c817ad8afb954" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="16,213,153,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="194,237,154,238,152,233,198,234"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1PulseTrigger.html#a2cbf9a935b2cf0b1eedb65161a53a95b" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="14,283,155,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="206,265,155,284,152,280,210,262"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1ReleaseTrigger.html#a42a39b3919e6f140b66a310332fdaea0" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,352,164,397"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="257,267,214,307,165,342,144,354,141,349,162,337,211,303,253,270"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1StartTrigger.html#a5178315f0def28ca4bb2f9ec15a6a8db" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="16,421,153,466"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="274,270,230,342,200,378,165,411,147,423,145,418,162,407,196,375,225,339,269,273"/>
+</map>

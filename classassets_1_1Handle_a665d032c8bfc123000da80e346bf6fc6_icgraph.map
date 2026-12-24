@@ -1,0 +1,19 @@
+<map id="assets::Handle::get" name="assets::Handle::get">
+<area shape="rect" id="Node000001" title="Returns the asset as T, undefined if empty." alt="" coords="456,152,602,180"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a3c319c90d80712c1b54d3fc75e55e4bf" title="Finds and loads the strings bank and then the master bank." alt="" coords="244,75,395,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="468,148,389,123,389,117,473,147"/>
+<area shape="rect" id="Node000078" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="231,213,408,258"/>
+<area shape="poly" id="edge4_Node000001_Node000078" title=" " alt="" coords="468,187,390,215,388,210,473,184"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="18,5,170,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="228,71,170,53,168,48,232,68"/>
+<area shape="rect" id="Node000077" href="$classaudio_1_1AudioSystem.html#afedfa9f65b20a84f80593ede2e063c23" title="Updates FMOD once a frame." alt="" coords="18,75,170,119"/>
+<area shape="poly" id="edge3_Node000002_Node000077" title=" " alt="" coords="226,99,171,99,169,95,230,95"/>
+<area shape="rect" id="Node000079" href="$classscripting_1_1ScriptInstance.html#a82d2cd379d50d6f37ff7c585dfbbab96" title="Not copyable." alt="" coords="5,144,183,189"/>
+<area shape="poly" id="edge5_Node000078_Node000079" title=" " alt="" coords="228,209,169,192,169,187,232,207"/>
+<area shape="rect" id="Node000080" href="$classscripting_1_1ScriptInstance.html#a8d9fdb8162d3d079715216e05898c3c1" title="Not movable." alt="" coords="5,213,183,258"/>
+<area shape="poly" id="edge6_Node000078_Node000080" title=" " alt="" coords="213,237,184,238,182,233,218,235"/>
+<area shape="rect" id="Node000081" href="$classscripting_1_1ScriptInstance.html#af43ce79a01e0e7647ce99709cdf405b6" title="Not copyable." alt="" coords="5,283,183,327"/>
+<area shape="poly" id="edge7_Node000078_Node000081" title=" " alt="" coords="228,264,170,284,168,280,232,262"/>
+<area shape="rect" id="Node000082" href="$classscripting_1_1ScriptInstance.html#acf5d91f9c8bde723bc13bb92e9095f5b" title="Not movable." alt="" coords="5,352,183,397"/>
+<area shape="poly" id="edge8_Node000078_Node000082" title=" " alt="" coords="284,267,237,307,184,342,160,354,158,349,181,337,234,302,279,269"/>
+</map>

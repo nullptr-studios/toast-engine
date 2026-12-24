@@ -1,0 +1,7 @@
+<map id="editor::EditorExtension::clearViewport" name="editor::EditorExtension::clearViewport">
+<area shape="rect" id="Node000001" title="Detaches every workspace from the viewport: owner, secondary owner, camera override,..." alt="" coords="223,40,392,85"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#ad6c6140a975c6673995806ddc9faa9f1" title="Saves every editing workspace to the reload stash, then removes them all." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,47,175,44,175,39,210,46"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1EditorExtension.html#af72fa512f4b340886c951fa581588700" title="Clears the viewport and withdraws the host so extensions drop their registrations; the context is unu..." alt="" coords="5,75,175,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,79,176,86,175,81,210,78"/>
+</map>

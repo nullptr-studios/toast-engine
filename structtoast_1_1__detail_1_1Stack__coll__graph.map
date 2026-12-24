@@ -1,0 +1,9 @@
+<map id="toast::_detail::Stack" name="toast::_detail::Stack">
+<area shape="rect" id="Node000001" title="The whole stack plus a flag for the one&#45;time unload hook." alt="" coords="79,224,229,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,172,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,162,149,223,143,223,108,166"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="24,5,153,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,46,91,106,86,105,88,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="196,114,245,142"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="211,155,187,201,168,225,164,221,182,198,206,158"/>
+</map>

@@ -1,0 +1,26 @@
+var asset__manager_8cpp =
+[
+    [ "assets::_detail::SqliteCloser", "structassets_1_1__detail_1_1SqliteCloser.html", "structassets_1_1__detail_1_1SqliteCloser" ],
+    [ "assets::_detail::StmtFinalizer", "structassets_1_1__detail_1_1StmtFinalizer.html", "structassets_1_1__detail_1_1StmtFinalizer" ],
+    [ "assets::_detail::SqliteDb", "asset__manager_8cpp.html#aa346d5be04658da7d59fbcb23db38dc9", null ],
+    [ "assets::_detail::SqliteStmt", "asset__manager_8cpp.html#aaf96a6375b600396c6ce2a128215333e", null ],
+    [ "assets::_detail::columnText", "asset__manager_8cpp.html#a1f461f670ac5e96a680e31df4f0f77cb", null ],
+    [ "assets::_detail::openReadOnly", "asset__manager_8cpp.html#aa2ebb60bf424d0bb3626df09100a6641", null ],
+    [ "assets::_detail::prepare", "asset__manager_8cpp.html#a12c86e5fa2e2379e85b0b219c6f09943", null ],
+    [ "assets::_detail::hasTable", "asset__manager_8cpp.html#a3cf7adfd9abfc697dbaaa424e760864d", null ],
+    [ "assets::_detail::keepsSchema", "asset__manager_8cpp.html#aabf191d76446d897584d37e4978723d7", null ],
+    [ "assets::_detail::reloadPolicy", "asset__manager_8cpp.html#a2929e0925ce79aad1df619add109814a", null ],
+    [ "assets::load", "asset__manager_8cpp.html#a0fd20404003add7788e595ecdbfd332c", null ],
+    [ "assets::load", "asset__manager_8cpp.html#a2bd646f507644670eb98b22440cbf927", null ],
+    [ "assets::resolveURI", "asset__manager_8cpp.html#afdc2804f691c33e05bb37f6759a52598", null ],
+    [ "assets::save", "asset__manager_8cpp.html#a7092a94b515dd0729d2eb4f1c69d924e", null ],
+    [ "assets::isReady", "asset__manager_8cpp.html#acf784577cfe163f6a6ad03416081cdde", null ],
+    [ "assets::tryLoadBytes", "asset__manager_8cpp.html#a827301b638a5f2e8b3cf43634913ff5c", null ],
+    [ "assets::saveBytes", "asset__manager_8cpp.html#aedc6a82fe444b592082d1ab830630fd0", null ],
+    [ "assets::replacePrefab", "asset__manager_8cpp.html#a23f9e232d6837421b497e975d65a9b0b", null ],
+    [ "assets::listByType", "asset__manager_8cpp.html#ae4ec2dc629d554f52f68e61bf2324413", null ],
+    [ "assets::typeOf", "asset__manager_8cpp.html#a2d9c4ea64a56a1d2011e45dad5aad086", null ],
+    [ "assets::uriOf", "asset__manager_8cpp.html#a3976e47e69b3dcf628e30ee5cd65568b", null ],
+    [ "assets::findByName", "asset__manager_8cpp.html#a275c79e3eb596dcf1b2e6dabbadd19e6", null ],
+    [ "assets::_detail::database_names", "asset__manager_8cpp.html#a320e257b37ff7b066eb6b8ee4abc8c5f", null ]
+];

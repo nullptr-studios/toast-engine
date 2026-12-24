@@ -1,0 +1,9 @@
+<map id="toast::TickScheduler::optimizeWaves" name="toast::TickScheduler::optimizeWaves">
+<area shape="rect" id="Node000001" title="Copies the waves into each phase, keeping only items that run in it, and records each node&#39;s wave ind..." alt="" coords="5,49,159,94"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="215,5,360,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,49,218,36,214,38,160,54"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/holds_alternative.html#" title=" " alt="" coords="207,57,369,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,69,194,71,188,72,159,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/visit.html#" title=" " alt="" coords="249,109,326,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="159,88,237,109,232,110,159,93"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::Accumulator::now" name="toast::Accumulator::now">
+<area shape="rect" id="Node000001" title="Returns steady&#45;clock time in seconds." alt="" coords="5,14,185,42"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="233,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,25,220,27,215,28,185,30"/>
+</map>

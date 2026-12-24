@@ -1,0 +1,54 @@
+<map id="scripting::registerLuaEvent" name="scripting::registerLuaEvent">
+<area shape="rect" id="Node000001" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="5,366,201,394"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="61,366,54,357,59,347,76,341,103,339,132,342,149,349,144,352,131,347,103,344,77,346,63,351,59,357,66,365"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="283,140,419,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,365,126,327,156,276,197,223,221,198,247,177,270,167,266,171,250,182,224,202,201,226,160,279,131,329,113,366"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#ab7ef96f198aeb1822d1c182446be588d" title="Pushes an event as a table with one key per field, what a Lua subscriber receives." alt="" coords="286,216,416,261"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,363,298,267,295,271,131,367"/>
+<area shape="rect" id="Node000197" href="$classscripting_1_1LuaEventRegistry.html#a213adb6efa0509793c32aa7e58e929be" title="Adds or replaces an event binding, tagging it with the current module." alt="" coords="251,321,450,366"/>
+<area shape="poly" id="edge10_Node000001_Node000197" title=" " alt="" coords="200,363,238,359,234,362,203,368"/>
+<area shape="rect" id="Node000198" href="$namespacescripting_1_1__detail.html#a227a9b75c4b2fadeb17dfa19d8164266" title="Reads every field from a payload table and sends the event, the body of event.send." alt="" coords="286,425,416,470"/>
+<area shape="poly" id="edge14_Node000001_Node000198" title=" " alt="" coords="156,392,273,424,269,428,157,397"/>
+<area shape="rect" id="Node000212" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="257,679,445,707"/>
+<area shape="poly" id="edge22_Node000001_Node000212" title=" " alt="" coords="117,392,331,666,326,668,114,396"/>
+<area shape="rect" id="Node000220" href="$classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" title="Removes every subscription to TEvent made with this label." alt="" coords="249,858,453,886"/>
+<area shape="poly" id="edge30_Node000001_Node000220" title=" " alt="" coords="110,391,163,527,204,622,251,717,293,787,333,846,327,845,288,789,246,720,199,624,158,529,109,396"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="304,215,302,206,310,197,327,191,351,189,378,192,395,200,390,202,376,197,351,195,328,197,313,201,307,207,309,216"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#aa0218f1f7488cf495b93ebe248df8e84" title="Pushes an empty table sized for the event&#39;s fields." alt="" coords="552,29,683,74"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="402,214,428,197,451,178,467,154,473,131,481,107,499,84,539,64,535,68,503,88,485,110,478,132,471,156,455,181,431,202,406,217"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#a82df0e952f8c7c9c95252ad397140e7d" title="Pushes any supported event field value; the mirror of readEventIndex()." alt="" coords="551,123,684,167"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="406,213,500,177,538,166,534,170,502,182,409,217"/>
+<area shape="rect" id="Node000196" href="$namespacescripting_1_1__detail.html#ab37c5e8cf55c40ab3fbc1c96a071045e" title="Pops the top value into the table below it." alt="" coords="542,216,693,261"/>
+<area shape="poly" id="edge8_Node000003_Node000196" title=" " alt="" coords="415,236,529,237,524,240,417,241"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="573,28,572,19,579,10,595,5,618,3,643,5,659,13,654,15,642,10,618,8,596,10,582,15,577,21,578,29"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="573,122,572,113,579,104,595,98,618,96,643,99,659,107,654,108,642,104,618,101,596,103,582,108,577,114,578,123"/>
+<area shape="poly" id="edge9_Node000196_Node000196" title=" " alt="" coords="573,215,572,206,579,197,595,191,618,189,643,192,659,200,654,201,642,197,618,195,596,197,582,201,577,207,578,216"/>
+<area shape="rect" id="Node000188" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="524,308,712,336"/>
+<area shape="poly" id="edge11_Node000197_Node000188" title=" " alt="" coords="450,333,510,330,506,332,452,338"/>
+<area shape="poly" id="edge12_Node000188_Node000188" title=" " alt="" coords="577,308,571,300,577,290,592,284,618,282,645,284,661,293,656,294,644,290,618,287,593,289,580,294,577,299,583,308"/>
+<area shape="poly" id="edge21_Node000198_Node000198" title=" " alt="" coords="304,424,302,415,310,406,327,401,351,399,378,401,395,409,390,411,376,406,351,404,328,406,313,411,307,417,309,425"/>
+<area shape="rect" id="Node000199" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/apply.html#" title=" " alt="" coords="575,360,660,388"/>
+<area shape="poly" id="edge15_Node000198_Node000199" title=" " alt="" coords="415,423,500,397,562,384,558,387,502,402,417,428"/>
+<area shape="rect" id="Node000200" href="$namespacescripting_1_1__detail.html#a6e16af626036d05e2cbe160957d8b9a8" title="Reads one named field of the payload table." alt="" coords="552,436,683,481"/>
+<area shape="poly" id="edge16_Node000198_Node000200" title=" " alt="" coords="415,448,539,454,534,456,417,453"/>
+<area shape="rect" id="Node000208" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="569,528,666,556"/>
+<area shape="poly" id="edge18_Node000198_Node000208" title=" " alt="" coords="416,468,564,522,559,524,416,473"/>
+<area shape="poly" id="edge17_Node000200_Node000200" title=" " alt="" coords="573,435,572,426,579,417,595,411,618,409,643,412,659,420,654,421,642,417,618,415,596,417,582,421,577,427,578,436"/>
+<area shape="poly" id="edge20_Node000208_Node000208" title=" " alt="" coords="578,528,571,520,577,510,592,504,618,502,645,504,661,513,656,513,644,510,618,507,593,509,580,514,577,519,583,528"/>
+<area shape="rect" id="Node000210" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="801,554,900,582"/>
+<area shape="poly" id="edge19_Node000208_Node000210" title=" " alt="" coords="666,545,788,560,783,561,667,550"/>
+<area shape="poly" id="edge25_Node000212_Node000210" title=" " alt="" coords="374,676,430,645,500,616,575,596,652,582,787,570,782,572,653,588,577,601,502,621,432,650,376,681"/>
+<area shape="rect" id="Node000213" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="528,654,707,682"/>
+<area shape="poly" id="edge23_Node000212_Node000213" title=" " alt="" coords="445,681,515,677,510,678,446,687"/>
+<area shape="rect" id="Node000214" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="782,807,919,835"/>
+<area shape="poly" id="edge26_Node000212_Node000214" title=" " alt="" coords="445,691,511,695,585,704,661,719,735,741,783,766,824,797,819,796,780,770,733,746,660,724,584,709,510,700,446,696"/>
+<area shape="rect" id="Node000218" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="572,755,664,783"/>
+<area shape="poly" id="edge27_Node000212_Node000218" title=" " alt="" coords="400,705,502,734,559,752,554,753,500,740,400,710"/>
+<area shape="rect" id="Node000219" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="531,807,704,835"/>
+<area shape="poly" id="edge28_Node000212_Node000219" title=" " alt="" coords="369,705,427,748,463,772,502,792,524,802,519,802,500,797,461,776,424,753,368,710"/>
+<area shape="poly" id="edge24_Node000213_Node000213" title=" " alt="" coords="578,653,571,645,577,635,592,629,618,627,645,630,661,638,656,639,644,635,618,632,593,634,580,639,577,645,583,654"/>
+<area shape="poly" id="edge29_Node000219_Node000214" title=" " alt="" coords="705,818,769,821,764,821,705,824"/>
+<area shape="poly" id="edge31_Node000220_Node000214" title=" " alt="" coords="453,866,587,859,734,844,774,839,779,838,735,849,588,864,454,872"/>
+<area shape="rect" id="Node000221" href="$classevent_1_1Listener.html#ae8a10a8d10e2492a5b9d40f8aee0f2d1" title="Non&#45;template body of unsubscribe()." alt="" coords="501,908,734,936"/>
+<area shape="poly" id="edge32_Node000220_Node000221" title=" " alt="" coords="428,883,529,905,523,905,427,889"/>
+</map>

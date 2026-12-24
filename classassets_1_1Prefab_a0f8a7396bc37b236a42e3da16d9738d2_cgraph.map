@@ -1,0 +1,16 @@
+<map id="assets::Prefab::writeField" name="assets::Prefab::writeField">
+<area shape="rect" id="Node000001" title="Writes one field line; arrays longer than 90 columns are split one element per continuation line." alt="" coords="5,61,191,89"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="500,5,593,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,58,238,38,369,23,486,20,481,21,370,29,239,43,149,63"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#aa79fa1e6cdac1b8d43240967d205aed4" title="Formats a field value the way the text format writes it." alt="" coords="244,53,418,98"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,73,230,74,225,76,191,78"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Prefab.html#ad7702a30d5affbd148da6960f76b7646" title="Returns the text type name, e.g." alt="" coords="239,145,423,173"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="139,87,278,138,274,141,138,92"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="418,50,487,34,482,36,419,55"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="492,61,600,89"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="418,73,480,75,474,76,419,78"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="471,129,621,157"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="404,95,488,124,483,124,403,101"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="423,150,453,150,458,150,424,155"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="294,144,288,136,293,127,307,121,331,119,356,121,371,130,366,130,355,126,331,124,308,126,296,131,293,136,299,146"/>
+</map>

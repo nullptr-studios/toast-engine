@@ -1,0 +1,5 @@
+<map id="event::ProtoTraits&lt; StartupProgress &gt;" name="event::ProtoTraits&lt; StartupProgress &gt;">
+<area shape="rect" id="Node000001" title="Conversion between this event and the proto.events message of the same name." alt="" coords="15,106,169,151"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1ProtoTraits.html" title="Conversion between an event and its protobuf message, specialize it for each exposed event." alt="" coords="5,5,179,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,47,95,106,89,105,90,50"/>
+</map>

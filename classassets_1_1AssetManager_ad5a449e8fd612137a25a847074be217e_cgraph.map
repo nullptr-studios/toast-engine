@@ -1,0 +1,9 @@
+<map id="assets::AssetManager::openDatabase" name="assets::AssetManager::openDatabase">
+<area shape="rect" id="Node000001" title="Uses db_file as the manifest and mounts the paks it lists." alt="" coords="5,28,170,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/exists.html#" title=" " alt="" coords="218,5,382,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,35,205,33,200,34,170,41"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a16c283ab842fb49f453107c80c3576cd" title="Serves every &lt;scheme&gt;:// read from a .pak archive instead of the disk." alt="" coords="218,57,382,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,59,205,65,200,66,170,64"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="430,65,566,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="382,77,417,79,412,79,383,82"/>
+</map>

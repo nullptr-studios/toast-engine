@@ -1,0 +1,12 @@
+<map id="toast::Volume::isGlobal" name="toast::Volume::isGlobal">
+<area shape="rect" id="Node000001" title="Returns whether the volume applies everywhere, ignoring its bounds." alt="" coords="566,44,738,72"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AmbienceVolume.html#ad60324866b34d9cbcd7b681d07233dea" title="Picks a spot inside the box." alt="" coords="308,5,487,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="548,46,487,41,487,36,553,46"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Volume.html#a8d8c96f573821593933f7cbcbad31176" title="Clears what evaluateTarget() accumulated, before a new evaluation round." alt="" coords="277,74,518,102"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="553,70,519,76,518,71,548,70"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AmbienceVolume.html#a99a8bd16e034691f91173ab59f7d45cb" title="Plays one random event at a random spot." alt="" coords="27,5,207,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="290,28,207,30,207,25,295,27"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Volume.html#a42bc75e0355f4ebcad846572fca2dd3b" title="Runs one evaluation round for a set of targets." alt="" coords="5,74,229,102"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="258,97,229,99,229,94,264,97"/>
+<area shape="poly" id="edge5_Node000006_Node000005" title=" " alt="" coords="244,76,279,79,274,79,244,81"/>
+</map>

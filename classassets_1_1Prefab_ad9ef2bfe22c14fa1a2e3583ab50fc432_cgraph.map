@@ -1,0 +1,24 @@
+<map id="assets::Prefab::flattenedRootFields" name="assets::Prefab::flattenedRootFields">
+<area shape="rect" id="Node000001" title="Returns the root chunk of source with every field inherited along its m_source_prefab chain." alt="" coords="5,75,185,119"/>
+<area shape="rect" id="Node000002" href="$structassets_1_1Prefab_1_1BasicNode.html#a19861ef1410a58c9d1b7fe71f3d6d441" title="Finds a field anywhere in the chunk: ungrouped first, then groups and subgroups." alt="" coords="233,5,423,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,72,238,53,234,57,174,76"/>
+<area shape="rect" id="Node000004" href="$structassets_1_1Prefab_1_1BasicNode.html#a4d557c2e0b3816d093522f378652d489" title="Finds a ~lua override by path." alt="" coords="233,75,423,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,95,219,96,214,98,186,99"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="246,175,410,203"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="154,117,279,168,274,170,154,123"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="734,147,875,175"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="423,29,540,43,602,56,663,75,724,103,775,138,770,138,721,108,661,79,601,62,539,49,424,34"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="423,87,539,87,601,92,663,101,716,117,765,140,760,140,715,122,662,106,601,97,538,92,424,92"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/getline.html#" title=" " alt="" coords="520,115,614,143"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="385,172,507,143,502,145,387,177"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Prefab.html#a2da162dd26a83a9323ca5734a567cabd" title="Parses name @type = value, logs and returns nullopt on malformed lines." alt="" coords="710,203,899,231"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="376,201,422,212,471,221,586,227,697,226,692,227,586,233,471,226,421,218,376,206"/>
+<area shape="rect" id="Node000015" href="$classassets_1_1Prefab.html#a589ed16491a9b2c043aedc32947ffa03" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="471,167,662,211"/>
+<area shape="poly" id="edge8_Node000005_Node000015" title=" " alt="" coords="409,186,458,188,453,190,410,192"/>
+<area shape="rect" id="Node000023" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="480,310,654,338"/>
+<area shape="poly" id="edge12_Node000005_Node000023" title=" " alt="" coords="355,201,530,302,525,303,354,206"/>
+<area shape="poly" id="edge9_Node000015_Node000003" title=" " alt="" coords="663,184,735,177,730,178,663,189"/>
+<area shape="poly" id="edge10_Node000015_Node000003" title=" " alt="" coords="663,166,721,162,716,163,663,171"/>
+<area shape="poly" id="edge11_Node000015_Node000007" title=" " alt="" coords="663,198,697,204,692,204,663,203"/>
+<area shape="poly" id="edge13_Node000023_Node000023" title=" " alt="" coords="526,308,519,301,525,291,541,285,567,283,595,286,611,295,606,294,593,291,567,288,542,290,528,295,525,301,531,310"/>
+</map>

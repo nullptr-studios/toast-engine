@@ -1,0 +1,7 @@
+<map id="toast::WorkspaceAccess::reparent" name="toast::WorkspaceAccess::reparent">
+<area shape="rect" id="Node000001" title="Moves a node under another parent at a given index." alt="" coords="5,5,184,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#abc7a49bdbebb2b0f891b5c03e0622844" title="Moves a node under a parent at a child index." alt="" coords="232,14,462,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,25,219,27,213,28,184,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="510,14,584,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,25,497,28,491,28,463,30"/>
+</map>

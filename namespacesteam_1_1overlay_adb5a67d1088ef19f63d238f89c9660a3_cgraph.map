@@ -1,0 +1,7 @@
+<map id="steam::overlay::openUrl" name="steam::overlay::openUrl">
+<area shape="rect" id="Node000001" title="Opens a web page in the overlay&#39;s browser." alt="" coords="5,29,183,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="53,29,47,20,52,11,68,5,94,3,122,5,138,14,133,14,120,10,94,8,69,10,56,15,53,20,59,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1overlay.html#a3d820e4680cfac7278467021007cfedb" title=" " alt="" coords="231,29,428,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,41,218,43,212,43,183,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="289,28,283,20,288,11,304,5,329,3,357,5,373,14,368,14,356,10,329,8,305,10,291,15,288,20,294,30"/>
+</map>

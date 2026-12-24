@@ -1,0 +1,5 @@
+<map id="audio::AudioSystem::set3DOverrideAttenuation" name="audio::AudioSystem::set3DOverrideAttenuation">
+<area shape="rect" id="Node000001" title="Replaces the distances the event was authored with." alt="" coords="230,5,429,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#acf05455fde4c509bbb91fc5539ceec6c" title="Same as set3DOverrideAttenuation()." alt="" coords="5,5,182,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,28,182,30,182,25,217,27"/>
+</map>

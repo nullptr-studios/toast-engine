@@ -1,0 +1,9 @@
+<map id="signals::literalToAny" name="signals::literalToAny">
+<area shape="rect" id="Node000001" title="Parses literal text into a value of a C++ type." alt="" coords="455,29,607,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="566,14,555,10,531,8,509,10,497,15,494,20,499,30,494,28,488,20,493,11,508,5,531,3,556,5,571,14"/>
+<area shape="rect" id="Node000002" href="$namespacesignals.html#a3b8e1308667cab973109c9fa520f5ac8" title="Checks a binding list against a target function and parses its literals." alt="" coords="228,29,407,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="437,43,408,46,408,41,442,43"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="352,14,341,10,317,8,295,10,283,15,280,20,285,30,280,28,275,20,279,11,294,5,317,3,343,5,358,14"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#a7b11d92f571319b071323bd5d9741ccb" title="Connects a function of node by name: a reflected C++ method, a Lua function, or both." alt="" coords="5,29,180,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="210,43,180,46,180,41,215,43"/>
+</map>

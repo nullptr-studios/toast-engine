@@ -1,0 +1,6 @@
+<map id="scripting::LuaEventRegistry::registerBinding" name="scripting::LuaEventRegistry::registerBinding">
+<area shape="rect" id="Node000001" title="Adds or replaces an event binding, tagging it with the current module." alt="" coords="5,21,205,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="253,29,441,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,41,240,43,234,43,205,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="305,28,299,20,304,11,320,5,347,3,375,5,392,14,387,14,374,10,347,8,322,10,308,15,304,20,310,30"/>
+</map>

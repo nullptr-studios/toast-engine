@@ -1,0 +1,7 @@
+<map id="editor::ViewportFrame" name="editor::ViewportFrame">
+<area shape="rect" id="Node000001" title="Description of a CPU readback frame copied by IViewport::getFrame()." alt="" coords="36,151,202,178"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,46,70,86,85,125,105,150,100,150,81,128,64,87,58,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,234,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,46,173,87,156,128,136,152,133,148,152,125,168,86,178,50"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="input::_detail::MotorMode" name="input::_detail::MotorMode">
+<area shape="rect" id="Node000001" title="The built&#45;in modes, both read their levels from Haptic::sample()." alt="" coords="5,200,194,228"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1IHapticMode.html" title="A kind of haptic effect, picked by the mode key of a .thaptic file." alt="" coords="6,99,150,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,140,99,200,94,199,82,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="175,99,299,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,137,119,202,116,197,204,136"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="154,5,320,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="238,63,239,100,234,98,235,68"/>
+</map>

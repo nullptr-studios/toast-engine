@@ -1,0 +1,8 @@
+<map id="scripting::ScriptDepthGuard::ScriptDepthGuard" name="scripting::ScriptDepthGuard::ScriptDepthGuard">
+<area shape="rect" id="Node000001" title="Not movable." alt="" coords="5,21,206,66"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDepthGuard.html#a2d17b616cab4ad9f88276867afd9779f" title="Enters one level if there&#39;s room, otherwise marks the guard as refused." alt="" coords="254,21,454,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,41,241,43,236,43,206,46"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#abe6a80b36873b6e5457a828c803c94aa" title="Returns the process&#45;wide scripting settings." alt="" coords="502,29,691,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="455,41,489,43,483,43,455,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="555,28,549,20,554,11,570,5,597,3,625,5,642,14,637,14,624,10,597,8,571,10,557,15,554,20,560,30"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="assets::registry::typesOf" name="assets::registry::typesOf">
+<area shape="rect" id="Node000001" title="Lists the type ids a module registered, AssetManager uses it to evict a module&#39;s assets on unload." alt="" coords="459,65,638,93"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="585,50,573,46,549,44,526,46,513,51,510,56,516,66,511,64,505,56,510,47,525,41,549,39,575,41,590,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="247,57,411,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="441,79,412,82,412,77,446,79"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="5,5,199,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,53,198,47,158,36,158,31,199,42,234,53"/>
+<area shape="rect" id="Node000029" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="20,57,184,102"/>
+<area shape="poly" id="edge3_Node000002_Node000029" title=" " alt="" coords="229,88,185,91,184,85,234,88"/>
+<area shape="poly" id="edge4_Node000029_Node000002" title=" " alt="" coords="199,68,249,70,244,71,200,73"/>
+</map>

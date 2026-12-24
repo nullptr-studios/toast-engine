@@ -1,0 +1,16 @@
+<map id="scripting::assetProxyIndex" name="scripting::assetProxyIndex">
+<area shape="rect" id="Node000001" title="__index fallback for Asset: extension methods first, then data asset fields" alt="" coords="5,131,199,159"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="65,131,59,122,64,113,78,107,102,105,127,107,142,115,137,116,126,112,102,110,80,112,67,117,64,122,70,130"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1bindings.html#a2f0ed53bd940afd45bd805e2ca29f91f" title="Resolves asset.key to a method registered with toast::lua::assetMethod() for the asset&#39;s type." alt="" coords="247,76,387,121"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,128,234,116,229,118,169,133"/>
+<area shape="rect" id="Node000031" href="$namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" title="Top&#45;level field name of a loaded data asset." alt="" coords="252,169,382,214"/>
+<area shape="poly" id="edge8_Node000001_Node000031" title=" " alt="" coords="169,157,240,174,235,175,169,162"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="280,74,279,66,285,57,298,51,317,49,337,52,351,60,346,60,336,57,317,55,299,57,288,61,284,67,285,77"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a5f23202acde2b0491b3b32c5691e5682" title="Pushes the extension method key for the asset&#39;s type, if any." alt="" coords="435,29,580,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="386,79,423,72,417,74,388,84"/>
+<area shape="rect" id="Node000022" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="440,123,575,167"/>
+<area shape="poly" id="edge5_Node000002_Node000022" title=" " alt="" coords="387,113,428,125,423,125,387,118"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="471,27,470,19,476,10,489,5,508,3,528,5,542,14,537,14,527,10,508,8,490,10,479,15,475,21,476,30"/>
+<area shape="poly" id="edge6_Node000022_Node000022" title=" " alt="" coords="471,121,470,113,476,104,489,98,508,96,528,98,542,107,537,107,527,104,508,101,490,103,479,108,475,114,476,124"/>
+<area shape="poly" id="edge9_Node000031_Node000031" title=" " alt="" coords="280,167,279,159,285,150,298,145,317,143,337,145,351,154,346,153,336,150,317,148,299,150,288,155,284,161,285,170"/>
+</map>

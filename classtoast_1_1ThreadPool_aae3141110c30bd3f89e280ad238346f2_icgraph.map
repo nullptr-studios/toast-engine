@@ -1,26 +1,41 @@
 <map id="toast::ThreadPool::onWorkerThread" name="toast::ThreadPool::onWorkerThread">
-<area shape="rect" id="Node000001" title=" " alt="" coords="950,115,1093,159"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Allocates and initializes a full node tree from a prefab asset." alt="" coords="745,29,896,74"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="950,108,875,77,875,72,956,108"/>
-<area shape="rect" id="Node000006" href="$namespacetoast_1_1__detail.html#a1611d2383fe6b4b0f815c29dbe7d4095" title="Runs the jobs of a plan in parallel and returns once every item has run." alt="" coords="739,148,902,176"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="937,148,902,155,902,149,932,148"/>
-<area shape="rect" id="Node000008" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage on root and every node below it, parents before their children." alt="" coords="265,135,418,179"/>
-<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="932,135,734,136,496,144,419,150,418,145,496,138,734,131,937,135"/>
-<area shape="rect" id="Node000011" href="$classtoast_1_1ThreadPool.html#a669212d700e0b596c6b23ce2f78dfea5" title="Blocks until no low&#45;priority job is queued or running; no&#45;op on a worker thread or without a pool." alt="" coords="747,200,894,245"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="956,165,876,202,874,197,951,166"/>
-<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="851,14,840,10,820,8,802,10,790,15,786,21,787,30,782,27,781,19,787,10,801,5,821,3,842,5,856,14"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#acecbe8833a3838a8a3fe77aa661b2d1d" title="instantiates the prefab and sets up the root node" alt="" coords="496,29,691,74"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="727,52,692,54,691,49,733,51"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens an existing workspace by loading the prefab at the given UID." alt="" coords="236,8,448,36"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="478,39,449,37,448,32,483,38"/>
-<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace bound to the given asset UID but loading its content from another file." alt="" coords="236,60,448,88"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="478,62,449,67,448,62,483,61"/>
-<area shape="rect" id="Node000007" href="$classscripting_1_1ScriptDispatch.html#a0edcaee096f36a3d503be1a736a06cba" title="Runs the queued work." alt="" coords="504,200,683,245"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="753,180,681,202,680,197,748,181"/>
-<area shape="poly" id="edge11_Node000006_Node000008" title=" " alt="" coords="721,162,419,161,419,155,726,160"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="487,196,419,180,419,174,493,196"/>
-<area shape="rect" id="Node000009" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Dispatches a single phase of the tick schedule." alt="" coords="265,204,418,249"/>
-<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="486,224,419,228,419,222,491,224"/>
-<area shape="rect" id="Node000010" href="$classtoast_1_1TickScheduler.html#a002172089ec3f1e7d6d24789c4547bb4" title="Runs the four frame phases (early_tick → tick → post_physics → late_tick) of the schedule." alt="" coords="5,212,188,240"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="247,227,188,229,188,224,253,226"/>
+<area shape="rect" id="Node000001" title="Returns true when called from one of the pool&#39;s workers." alt="" coords="812,495,956,540"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="608,279,758,324"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="849,484,704,327,706,322,854,484"/>
+<area shape="rect" id="Node000029" href="$wave__executor_8cpp.html#a59490122e2433902b39d7bf28a2a59de" title="Runs every job and returns when all items are done." alt="" coords="602,533,764,561"/>
+<area shape="poly" id="edge14_Node000001_Node000029" title=" " alt="" coords="794,531,765,538,764,533,799,530"/>
+<area shape="rect" id="Node000030" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="606,465,760,509"/>
+<area shape="poly" id="edge15_Node000001_Node000030" title=" " alt="" coords="794,505,760,501,760,496,799,504"/>
+<area shape="rect" id="Node000032" href="$classtoast_1_1ThreadPool.html#a669212d700e0b596c6b23ce2f78dfea5" title="Blocks until the low&#45;priority queue is empty and none of its jobs is running." alt="" coords="610,614,756,659"/>
+<area shape="poly" id="edge20_Node000001_Node000032" title=" " alt="" coords="834,548,724,616,722,611,829,549"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="714,264,703,260,683,258,665,260,653,265,648,271,650,280,645,278,643,269,650,260,663,255,683,253,705,255,719,264"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a7351a8ad0e60cfe34d6f2be7cb8294e4" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="319,55,554,82"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="667,264,650,225,625,179,593,134,552,96,535,85,534,80,556,92,597,130,630,176,655,223,672,265"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,55,271,82"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="673,263,660,212,638,151,622,120,602,91,579,66,553,45,505,23,453,11,400,8,347,12,296,20,249,32,176,56,172,52,247,27,295,15,346,6,400,3,454,6,507,18,555,41,583,62,607,88,626,117,642,149,666,211,678,265"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="348,175,524,220"/>
+<area shape="poly" id="edge5_Node000002_Node000014" title=" " alt="" coords="629,272,553,235,523,223,522,218,555,230,634,271"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#acecbe8833a3838a8a3fe77aa661b2d1d" title="Instantiates a prefab as the world root and runs init and begin." alt="" coords="339,245,534,289"/>
+<area shape="poly" id="edge6_Node000002_Node000016" title=" " alt="" coords="590,290,535,283,534,278,595,288"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="352,383,521,410"/>
+<area shape="poly" id="edge8_Node000002_Node000017" title=" " alt="" coords="631,334,596,355,555,374,519,384,517,380,553,369,594,351,636,331"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="356,434,517,479"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="656,334,611,382,555,424,518,440,516,436,553,419,608,378,652,337"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="352,106,520,151"/>
+<area shape="poly" id="edge10_Node000002_Node000022" title=" " alt="" coords="656,267,612,215,584,188,553,165,521,150,520,145,555,161,587,184,616,211,661,267"/>
+<area shape="rect" id="Node000027" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="343,314,530,359"/>
+<area shape="poly" id="edge12_Node000002_Node000027" title=" " alt="" coords="591,315,531,326,529,321,596,313"/>
+<area shape="rect" id="Node000028" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="362,503,511,530"/>
+<area shape="poly" id="edge13_Node000002_Node000028" title=" " alt="" coords="669,336,652,376,627,418,595,459,556,493,535,504,512,512,510,507,532,499,552,489,591,455,622,415,647,374,665,340"/>
+<area shape="poly" id="edge3_Node000003_Node000005" title=" " alt="" coords="301,70,272,71,270,66,305,67"/>
+<area shape="poly" id="edge11_Node000022_Node000005" title=" " alt="" coords="335,110,211,85,209,80,339,107"/>
+<area shape="poly" id="edge16_Node000030_Node000017" title=" " alt="" coords="628,457,553,424,518,414,517,408,555,419,634,457"/>
+<area shape="poly" id="edge17_Node000030_Node000009" title=" " alt="" coords="588,476,518,469,517,464,593,475"/>
+<area shape="poly" id="edge18_Node000030_Node000028" title=" " alt="" coords="588,499,512,510,511,505,593,497"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="356,554,517,599"/>
+<area shape="poly" id="edge19_Node000030_Node000031" title=" " alt="" coords="618,515,555,544,518,556,517,551,553,539,613,517"/>
+<area shape="rect" id="Node000033" href="$classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" title="Closes the project, safe to call more than once." alt="" coords="348,623,525,650"/>
+<area shape="poly" id="edge21_Node000032_Node000033" title=" " alt="" coords="592,637,526,639,525,634,597,636"/>
+<area shape="rect" id="Node000035" href="$classtoast_1_1PlayWorkspace.html#aa0a37df10dbf7a5626a8871a35bc66c7" title="Waits for low&#45;priority game jobs to finish, then tears the tree down and sends SceneChanged." alt="" coords="356,674,517,719"/>
+<area shape="poly" id="edge22_Node000032_Node000035" title=" " alt="" coords="598,657,518,679,517,674,593,658"/>
 </map>

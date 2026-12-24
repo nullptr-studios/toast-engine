@@ -1,0 +1,28 @@
+<map id="scripting::nodeOfSelfTable" name="scripting::nodeOfSelfTable">
+<area shape="rect" id="Node000001" title="The node behind a script&#39;s self table." alt="" coords="5,68,197,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="63,69,57,60,62,50,77,44,101,42,127,44,142,52,138,54,126,49,101,47,78,49,65,54,62,59,68,67"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#ac668d41d32f89de80ba79dce4ee90481" title=" " alt="" coords="687,29,817,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,66,317,52,449,41,544,38,639,41,674,45,669,46,639,46,544,43,449,46,317,57,198,71"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a61e3ff876becbc8d0f0cfdc4777883f6" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="245,140,401,185"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="142,94,247,133,243,136,142,99"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="718,28,716,19,722,10,734,5,752,3,771,5,784,14,779,14,769,10,752,8,736,10,726,14,722,21,723,30"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a63789cbf02ba831f6e44791f4ec63cc8" title=" " alt="" coords="865,29,994,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="816,49,852,51,847,52,817,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="895,28,894,19,900,10,912,5,929,3,948,5,961,14,956,14,947,10,929,8,913,10,903,14,899,21,900,30"/>
+<area shape="poly" id="edge11_Node000004_Node000002" title=" " alt="" coords="348,137,392,103,419,87,448,74,505,59,564,50,674,46,669,48,564,55,506,64,450,80,422,92,395,108,351,141"/>
+<area shape="poly" id="edge14_Node000004_Node000004" title=" " alt="" coords="280,139,279,130,286,121,301,115,323,113,347,116,363,124,357,125,345,121,323,119,302,121,289,125,284,131,286,140"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="450,88,638,116"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="400,138,448,125,477,119,472,122,450,130,403,143"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1NodeProxy.html#ae8348f57125dbf86959ec7b7ce430243" title="node:exists()" alt="" coords="466,140,622,185"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="401,160,453,161,448,163,402,165"/>
+<area shape="rect" id="Node000008" href="$namespacescripting_1_1__detail.html#af8a29be8094c5ebe4d34c8ad5ad6dc37" title="true if self.KEY should resolve to a callable method (a Node built&#45;in or reflected method) rather tha..." alt="" coords="467,233,621,278"/>
+<area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="378,183,478,226,473,227,378,188"/>
+<area shape="rect" id="Node000009" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="449,326,639,354"/>
+<area shape="poly" id="edge12_Node000004_Node000009" title=" " alt="" coords="343,183,390,234,451,288,499,319,493,318,447,292,387,238,342,188"/>
+<area shape="rect" id="Node000185" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="464,401,624,446"/>
+<area shape="poly" id="edge15_Node000004_Node000185" title=" " alt="" coords="335,183,380,268,413,318,451,363,487,393,482,392,447,367,408,321,375,271,333,188"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="504,232,503,223,510,214,524,209,544,207,567,209,582,218,576,218,565,214,544,212,525,214,513,219,508,225,509,234"/>
+<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="508,324,503,317,507,307,521,301,544,299,569,302,583,311,578,310,567,307,544,304,523,306,511,311,508,317,513,326"/>
+<area shape="poly" id="edge16_Node000185_Node000002" title=" " alt="" coords="595,398,617,383,637,363,661,330,681,294,711,219,731,147,744,92,747,88,737,148,716,220,685,297,665,333,641,367,621,387,597,403"/>
+<area shape="poly" id="edge17_Node000185_Node000185" title=" " alt="" coords="505,399,503,391,510,382,524,377,544,375,567,377,582,387,576,386,565,382,544,380,525,382,513,387,508,393,509,402"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::_detail::TickProfile::begin" name="toast::_detail::TickProfile::begin">
+<area shape="rect" id="Node000001" title="Starts timing the first phase of a tick." alt="" coords="5,40,188,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1__detail_1_1TickProfile.html#a4aea86bbf919b481162cadc224d02bba" title=" " alt="" coords="236,5,418,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,46,223,43,217,44,188,51"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="254,75,400,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="188,73,241,83,236,84,188,79"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/getenv.html#" title=" " alt="" coords="466,14,560,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="418,25,453,27,448,28,419,30"/>
+</map>

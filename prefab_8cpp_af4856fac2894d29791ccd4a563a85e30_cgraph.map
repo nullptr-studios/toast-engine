@@ -1,0 +1,5 @@
+<map id="_detail::extractIntegerValue" name="_detail::extractIntegerValue">
+<area shape="rect" id="Node000001" title="Reads any integer type out of a std::any as i64, u64 values above INT64_MAX wrap." alt="" coords="5,5,207,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="255,5,362,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,17,242,19,236,19,207,22"/>
+</map>

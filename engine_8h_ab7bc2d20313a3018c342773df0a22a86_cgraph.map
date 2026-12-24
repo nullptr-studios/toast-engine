@@ -1,0 +1,8 @@
+<map id="toast_asset_thumbnail" name="toast_asset_thumbnail">
+<area shape="rect" id="Node000001" title="Renders an asset thumbnail into a caller&#45;owned RGBA8 buffer." alt="" coords="5,32,175,60"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="53,32,47,23,52,13,66,7,90,5,115,8,130,16,125,17,114,13,90,11,68,13,56,17,53,23,58,31"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="223,5,386,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,33,210,31,204,32,175,38"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/byte/memcpy.html#" title=" " alt="" coords="251,57,358,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,53,239,63,233,63,175,59"/>
+</map>

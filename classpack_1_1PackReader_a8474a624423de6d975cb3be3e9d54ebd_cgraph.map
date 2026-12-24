@@ -1,0 +1,12 @@
+<map id="pack::PackReader::readEntry" name="pack::PackReader::readEntry">
+<area shape="rect" id="Node000001" title="Reads one entry&#39;s bytes, decompressing them if needed." alt="" coords="5,68,213,96"/>
+<area shape="rect" id="Node000002" href="$namespacepack.html#aa0689cd7d91124f600e0e831456f3e11" title="Decompresses one LZ4 block." alt="" coords="261,29,400,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,65,248,57,242,59,192,70"/>
+<area shape="rect" id="Node000004" href="$namespacepack.html#a21abbe9d350e0f16cd68950f3ba33c95" title="Reads size bytes at an absolute offset." alt="" coords="264,105,396,133"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="195,94,251,105,246,106,195,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="301,28,297,20,301,11,312,5,330,3,350,5,362,14,357,14,348,10,330,8,314,10,305,15,302,20,306,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="448,68,541,96"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="392,55,436,67,430,67,392,60"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="394,102,430,96,435,95,395,107"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="301,104,297,96,301,87,312,81,330,79,350,81,362,91,357,90,348,86,330,84,314,86,305,91,302,96,306,106"/>
+</map>

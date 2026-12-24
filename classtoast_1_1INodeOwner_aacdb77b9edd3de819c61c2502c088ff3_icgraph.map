@@ -1,0 +1,17 @@
+<map id="toast::INodeOwner::registerDependency" name="toast::INodeOwner::registerDependency">
+<area shape="rect" id="Node000001" title="Records that to must tick after from." alt="" coords="561,92,713,136"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a9a1d8f9fee15e8480d860f1b921ddde7" title="Makes this node tick after other in every phase." alt="" coords="295,48,498,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="543,94,464,79,464,74,548,94"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#aad1cba24836e1465fdab22b27e71bf27" title="Returns the parent and makes this node tick after it." alt="" coords="323,100,470,128"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="543,114,470,116,470,111,548,113"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node3D.html#a2d7716ab7cff9a3c78a236c7d27439f6" title="Finds the nearest Node3D ancestor again and moves the tick dependency to it." alt="" coords="280,152,513,196"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="548,136,489,153,488,148,543,137"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node3D.html#af46856718db9f2bbdee03b8f20026fe0" title="Sets the world position and rotation directly, the fast path for physics write&#45;back." alt="" coords="5,5,232,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="306,99,278,90,263,79,254,68,245,57,230,47,205,36,204,31,233,42,248,53,258,64,267,75,281,85,311,99"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc" title="Applies the defaults and starts listening." alt="" coords="35,57,202,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="305,104,203,92,202,87,310,102"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1PlayerController.html#a589027a5fed8023f927f5d4173d894d4" title="Warns in the Inspector about a missing parent or layout." alt="" coords="19,126,218,171"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="305,126,219,139,218,133,310,124"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Node3D.html#a497a95970b5ecf040765b59637507141" title="Finds the transform parent and registers the tick dependency on it; runs before any derived init()." alt="" coords="47,195,190,222"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="267,190,191,202,190,197,262,191"/>
+</map>

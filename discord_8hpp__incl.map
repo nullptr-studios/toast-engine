@@ -1,0 +1,15 @@
+<map id="toast&#45;discord/src/discord/discord.hpp" name="toast&#45;discord/src/discord/discord.hpp">
+<area shape="rect" id="Node000001" title="Presence, invites, sign&#45;in, friends, messages, lobbies and voice." alt="" coords="76,5,257,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/map.html" title=" " alt="" coords="5,98,56,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,53,67,92,64,88,132,48"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="80,98,138,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,48,129,87,125,83,150,52"/>
+<area shape="rect" id="Node000004" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="163,98,285,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="182,48,209,85,203,85,181,53"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="309,98,371,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="213,48,301,90,296,92,212,53"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="142,174,212,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="218,125,195,163,192,159,213,128"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="236,174,302,201"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="233,124,256,161,251,160,231,129"/>
+</map>

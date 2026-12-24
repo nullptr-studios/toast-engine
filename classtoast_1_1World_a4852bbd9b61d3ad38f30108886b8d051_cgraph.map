@@ -1,0 +1,9 @@
+<map id="toast::World::graphviz" name="toast::World::graphviz">
+<area shape="rect" id="Node000001" title="Returns the tick schedule as a Graphviz dot graph, one cluster per phase and wave." alt="" coords="5,48,169,76"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#ae5665305d2f23eceece0d4ed8c9b8506" title="graphviz() of the scheduler that ran compute() most recently and still exists" alt="" coords="217,40,370,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,60,204,62,198,63,169,65"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#a356dd3d2fa442a1b823f7b28e952a43f" title="Guards latestScheduler()." alt="" coords="418,5,571,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="370,47,406,43,400,44,371,52"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1TickScheduler.html#a7c06e1266c484459a653766333bfc83b" title="The scheduler that ran compute() last, cleared by its destructor." alt="" coords="418,75,571,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="370,73,406,81,400,81,370,78"/>
+</map>

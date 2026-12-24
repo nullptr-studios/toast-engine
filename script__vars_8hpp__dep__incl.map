@@ -1,0 +1,7 @@
+<map id="engine/src/toast/scripting/script_vars.hpp" name="engine/src/toast/scripting/script_vars.hpp">
+<area shape="rect" id="Node000001" title="Exported functions for reading and writing a node&#39;s script vars and script signals from C++." alt="" coords="109,5,295,50"/>
+<area shape="rect" id="Node000002" href="$script__vars_8cpp.html" title=" " alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,59,124,100,121,95,163,61"/>
+<area shape="rect" id="Node000003" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="214,106,398,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,58,294,106,288,106,237,63"/>
+</map>

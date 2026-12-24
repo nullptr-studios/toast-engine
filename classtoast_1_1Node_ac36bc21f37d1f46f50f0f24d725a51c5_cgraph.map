@@ -1,0 +1,5 @@
+<map id="toast::Node::childrenSnapshot" name="toast::Node::childrenSnapshot">
+<area shape="rect" id="Node000001" title="Copies the children under the tree read lock." alt="" coords="5,5,222,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="270,5,408,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,17,257,19,252,19,222,22"/>
+</map>

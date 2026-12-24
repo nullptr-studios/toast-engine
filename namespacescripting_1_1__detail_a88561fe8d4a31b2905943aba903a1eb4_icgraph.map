@@ -1,0 +1,8 @@
+<map id="scripting::_detail::applyFieldAnnotations" name="scripting::_detail::applyFieldAnnotations">
+<area shape="rect" id="Node000001" title="Applies @name, @readonly, @hidden, @unit, @range and @enum to a var; bad ones warn and are skipped." alt="" coords="456,29,630,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="578,14,566,10,543,8,522,10,509,15,504,21,505,30,501,27,499,19,506,10,521,5,543,3,567,5,583,15"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="231,29,408,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="438,52,408,54,408,49,443,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="213,52,183,54,183,49,218,51"/>
+</map>

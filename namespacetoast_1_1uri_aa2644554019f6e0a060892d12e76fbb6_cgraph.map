@@ -1,0 +1,7 @@
+<map id="toast::uri::registerScheme" name="toast::uri::registerScheme">
+<area shape="rect" id="Node000001" title="Registers (or replaces) a scheme backed by a folder." alt="" coords="5,29,195,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="65,28,60,20,64,11,78,5,100,3,124,5,138,14,132,14,122,10,100,8,79,10,68,15,65,20,71,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#a02272cd8dde6cb6c9b7d02e57436d2db" title="Returns a folder scheme&#39;s root." alt="" coords="243,29,356,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="195,41,230,43,225,43,195,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="265,28,259,20,264,11,277,5,299,3,323,5,337,14,332,14,321,10,299,8,279,10,267,15,265,20,270,30"/>
+</map>

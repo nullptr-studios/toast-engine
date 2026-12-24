@@ -1,0 +1,30 @@
+<map id="logging::_detail::log" name="logging::_detail::log">
+<area shape="rect" id="Node000001" title="Same as the other overload, with a details block the log viewer shows under the message." alt="" coords="5,325,155,353"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/io/c/fflush.html#" title=" " alt="" coords="245,148,330,176"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,323,129,258,162,219,201,186,232,173,228,177,204,191,166,223,134,261,91,326"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning." alt="" coords="213,224,362,252"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="109,323,246,256,243,261,112,327"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="660,213,735,241"/>
+<area shape="poly" id="edge13_Node000001_Node000005" title=" " alt="" coords="112,351,204,386,265,404,333,419,404,427,476,426,546,412,579,400,611,384,641,357,663,323,678,287,688,258,692,254,683,289,668,326,645,361,614,388,581,405,547,417,477,431,404,432,332,424,264,409,202,391,112,356"/>
+<area shape="rect" id="Node000016" href="$namespacelogging_1_1__detail.html#a350be961a066c9955978215e1b1bb851" title="Returns whether TOAST_LOG_STDOUT is set to something other than empty or 0." alt="" coords="203,473,373,518"/>
+<area shape="poly" id="edge14_Node000001_Node000016" title=" " alt="" coords="101,351,247,462,242,465,99,356"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="252,223,246,215,251,205,265,199,288,197,312,200,327,208,322,209,311,205,288,203,266,205,254,209,252,215,257,224"/>
+<area shape="rect" id="Node000004" href="$namespacelogging.html#ae9a1309f136c7dac59aada924c2b3707" title="Captures the calling thread&#39;s stack." alt="" coords="421,29,612,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="322,221,348,206,371,185,382,170,387,155,392,126,398,97,406,82,419,68,429,63,425,67,423,72,411,85,403,99,398,127,393,157,386,173,375,189,351,210,325,226"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/duration/duration_cast.html#" title=" " alt="" coords="422,81,611,109"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="317,221,345,205,371,185,385,168,394,152,403,136,419,120,433,114,429,117,423,124,407,139,398,154,390,171,375,189,348,210,321,226"/>
+<area shape="rect" id="Node000007" href="$classlogging_1_1Logger.html#a7a674469be18ed094b0828d04a7b1b7d" title="Sends everything queued so far, giving up after 500 ms &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;s..." alt="" coords="436,133,597,161"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="313,221,362,196,420,170,442,165,438,167,422,175,364,200,316,226"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/system_clock/now.html#" title=" " alt="" coords="442,185,591,230"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="362,225,429,218,424,220,364,230"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1ThreadPool.html#a4840f2494b2a12987c7817e1a945f4b4" title="Queues job on the normal queue and returns its future." alt="" coords="430,253,604,281"/>
+<area shape="poly" id="edge10_Node000003_Node000010" title=" " alt="" coords="362,245,416,253,411,255,363,250"/>
+<area shape="rect" id="Node000014" href="$namespacelogging_1_1__detail.html#a75de03d1752bb2b5678fc3563465e569" title="Makes text safe to put in a protobuf string field." alt="" coords="426,329,607,374"/>
+<area shape="poly" id="edge11_Node000003_Node000014" title=" " alt="" coords="318,250,459,321,454,322,317,255"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="485,28,480,20,484,11,497,5,517,3,538,5,551,14,546,14,537,10,517,8,498,10,488,15,485,20,490,29"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="592,55,614,68,642,97,664,132,691,199,686,198,660,135,638,101,611,72,592,60"/>
+<area shape="poly" id="edge12_Node000014_Node000014" title=" " alt="" coords="482,327,480,319,486,310,499,304,517,302,536,305,549,313,544,313,534,310,517,307,500,309,490,314,486,320,486,330"/>
+<area shape="poly" id="edge16_Node000016_Node000016" title=" " alt="" coords="248,471,247,463,253,454,267,448,288,446,310,449,325,458,320,457,309,454,288,451,269,453,257,458,252,464,253,474"/>
+<area shape="rect" id="Node000017" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/getenv.html#" title=" " alt="" coords="470,481,564,509"/>
+<area shape="poly" id="edge15_Node000016_Node000017" title=" " alt="" coords="373,493,457,495,451,495,373,498"/>
+</map>

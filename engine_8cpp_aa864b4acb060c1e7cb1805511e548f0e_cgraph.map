@@ -1,0 +1,5 @@
+<map id="toast::window::displayHdr" name="toast::window::displayHdr">
+<area shape="rect" id="Node000001" title="Returns the display&#39;s HDR state, changes also arrive as event::WindowHdr." alt="" coords="5,5,195,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1SDLWindow.html#ac115845bf80d9cb5edea0890f4bb36ae" title="Reads the HDR state of window." alt="" coords="243,5,497,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,17,230,19,224,19,195,22"/>
+</map>

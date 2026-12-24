@@ -1,0 +1,45 @@
+<map id="toast&#45;input/src/input/value.hpp" name="toast&#45;input/src/input/value.hpp">
+<area shape="rect" id="Node000001" title="Values, events and samples that flow from a device to an action." alt="" coords="355,5,507,50"/>
+<area shape="rect" id="Node000002" href="$action_8hpp.html" title="An action at run time: its binds, its value and its timers." alt="" coords="468,191,620,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="482,57,504,75,521,97,533,120,540,145,546,192,541,189,535,146,528,122,517,99,500,79,481,62"/>
+<area shape="rect" id="Node000012" href="$input__system_8hpp.html" title="Polls the devices and evaluates the actions, behind the functions in input.hpp." alt="" coords="811,283,963,328"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="486,55,549,96,579,126,616,166,653,206,684,233,747,264,813,288,808,287,745,269,681,238,649,210,612,170,575,129,545,100,486,61"/>
+<area shape="rect" id="Node000015" href="$bind_8hpp.html" title="One keycode of an action, with its triggers and modifiers." alt="" coords="355,98,507,143"/>
+<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="432,63,433,99,428,97,430,68"/>
+<area shape="rect" id="Node000017" href="$devices_8hpp.html" title="Devices: the interface an extension implements to add its own, and what they write every frame." alt="" coords="783,98,935,143"/>
+<area shape="poly" id="edge12_Node000001_Node000017" title=" " alt="" coords="522,45,785,102,780,104,522,51"/>
+<area shape="rect" id="Node000022" href="$modifier_8hpp.html" title="The modifiers a bind or an action can list, one class per name." alt="" coords="183,191,335,235"/>
+<area shape="poly" id="edge19_Node000001_Node000022" title=" " alt="" coords="385,61,345,100,305,148,274,192,270,189,301,144,341,96,389,58"/>
+<area shape="rect" id="Node000024" href="$parse__util_8hpp.html" title="Readers for the TOML values of triggers and modifiers, each with a fallback." alt="" coords="128,98,280,143"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="361,58,260,100,257,95,365,54"/>
+<area shape="rect" id="Node000025" href="$trigger_8hpp.html" title="The triggers a bind can list, one class per name." alt="" coords="7,191,159,235"/>
+<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="337,41,210,64,154,80,133,90,118,100,103,120,93,144,86,191,80,190,88,143,98,118,114,96,130,85,152,75,209,58,341,37"/>
+<area shape="rect" id="Node000003" href="$action_8cpp.html" title=" " alt="" coords="357,283,510,328"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="509,244,461,285,459,281,504,246"/>
+<area shape="rect" id="Node000004" href="$input__events_8hpp.html" title="Events the input extension sends, and the ones it listens to." alt="" coords="584,283,736,328"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="584,242,635,283,630,282,583,247"/>
+<area shape="rect" id="Node000009" href="$toast-input_2src_2input_2lua__bindings_8cpp.html" title=" " alt="" coords="697,376,850,421"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="635,233,704,255,732,268,750,282,764,304,773,329,777,377,772,374,767,330,760,306,746,285,729,273,702,260,635,238"/>
+<area shape="rect" id="Node000011" href="$player__controller_8cpp.html" title=" " alt="" coords="457,376,661,421"/>
+<area shape="poly" id="edge8_Node000002_Node000011" title=" " alt="" coords="549,249,559,377,555,375,545,253"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="635,236,813,284,807,284,635,241"/>
+<area shape="poly" id="edge4_Node000004_Node000009" title=" " alt="" coords="700,335,749,376,744,375,698,340"/>
+<area shape="poly" id="edge5_Node000004_Node000011" title=" " alt="" coords="628,337,584,378,582,373,623,339"/>
+<area shape="poly" id="edge10_Node000015_Node000002" title=" " alt="" coords="470,150,520,190,514,190,469,155"/>
+<area shape="rect" id="Node000016" href="$bind_8cpp.html" title=" " alt="" coords="5,283,158,328"/>
+<area shape="poly" id="edge11_Node000015_Node000016" title=" " alt="" coords="416,155,388,200,369,220,348,238,279,258,159,288,157,283,277,253,346,233,366,216,384,196,412,158"/>
+<area shape="poly" id="edge17_Node000017_Node000009" title=" " alt="" coords="950,133,999,154,1020,169,1037,189,1043,201,1044,212,1037,236,1028,266,1016,289,1000,309,976,330,947,349,915,365,851,386,850,381,913,360,944,345,973,326,997,306,1012,287,1023,264,1032,235,1038,212,1038,203,1033,192,1016,173,996,158,950,138"/>
+<area shape="rect" id="Node000018" href="$builtin__devices_8hpp.html" title="The devices the extension comes with: keyboard, mouse and gamepads." alt="" coords="695,191,847,235"/>
+<area shape="poly" id="edge13_Node000017_Node000018" title=" " alt="" coords="830,152,793,193,790,188,825,155"/>
+<area shape="rect" id="Node000019" href="$device__registry_8hpp.html" title="The list of devices and gamepad filters behind the functions in devices.hpp." alt="" coords="871,191,1023,235"/>
+<area shape="poly" id="edge15_Node000017_Node000019" title=" " alt="" coords="891,151,929,191,924,190,889,156"/>
+<area shape="poly" id="edge14_Node000018_Node000012" title=" " alt="" coords="811,242,862,283,857,282,809,247"/>
+<area shape="poly" id="edge16_Node000019_Node000012" title=" " alt="" coords="926,247,902,285,899,281,922,250"/>
+<area shape="poly" id="edge20_Node000022_Node000003" title=" " alt="" coords="315,240,395,283,389,283,314,245"/>
+<area shape="poly" id="edge21_Node000022_Node000016" title=" " alt="" coords="201,245,125,285,122,281,205,241"/>
+<area shape="rect" id="Node000023" href="$modifier_8cpp.html" title=" " alt="" coords="181,283,334,328"/>
+<area shape="poly" id="edge22_Node000022_Node000023" title=" " alt="" coords="260,249,260,284,255,282,257,253"/>
+<area shape="poly" id="edge24_Node000024_Node000022" title=" " alt="" coords="226,153,249,191,243,190,224,159"/>
+<area shape="poly" id="edge25_Node000024_Node000025" title=" " alt="" coords="162,154,114,192,110,188,165,150"/>
+<area shape="poly" id="edge26_Node000025_Node000016" title=" " alt="" coords="83,248,84,284,79,283,81,253"/>
+</map>

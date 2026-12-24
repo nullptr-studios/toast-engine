@@ -1,0 +1,13 @@
+<map id="event::Listener::unsubscribe" name="event::Listener::unsubscribe">
+<area shape="rect" id="Node000001" title="Removes every subscription to TEvent made with this label." alt="" coords="5,93,210,121"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="306,67,442,94"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,94,293,88,288,89,211,100"/>
+<area shape="rect" id="Node000006" href="$classevent_1_1Listener.html#ae8a10a8d10e2492a5b9d40f8aee0f2d1" title="Non&#45;template body of unsubscribe()." alt="" coords="258,119,491,146"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="210,114,245,120,240,120,210,120"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a1f76784899b13861827601d355b2c0e8" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="542,29,722,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="443,68,529,58,524,59,443,73"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a3865902eeeb9839103d3f3e25ab5b622" title="Returns the key an event type is registered under." alt="" coords="539,105,725,133"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="443,88,526,103,521,103,443,93"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="588,28,581,20,587,11,604,5,632,3,662,5,680,14,675,14,661,10,632,8,605,10,590,15,587,20,593,30"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="588,104,581,96,587,87,604,81,632,79,662,81,680,90,675,90,661,86,632,84,605,86,590,91,587,96,593,106"/>
+</map>

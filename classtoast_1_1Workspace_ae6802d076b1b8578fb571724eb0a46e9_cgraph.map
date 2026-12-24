@@ -1,0 +1,7 @@
+<map id="toast::Workspace::isActiveWorkspace" name="toast::Workspace::isActiveWorkspace">
+<area shape="rect" id="Node000001" title="Returns whether this is the active workspace." alt="" coords="5,36,199,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at." alt="" coords="247,5,428,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,43,234,41,229,42,200,48"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="276,74,399,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,68,263,78,257,78,199,73"/>
+</map>

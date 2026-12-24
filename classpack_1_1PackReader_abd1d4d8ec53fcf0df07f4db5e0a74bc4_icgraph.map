@@ -1,0 +1,13 @@
+<map id="pack::PackReader::path" name="pack::PackReader::path">
+<area shape="rect" id="Node000001" title="Path the reader was opened with." alt="" coords="472,48,645,76"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="599,32,586,29,559,27,533,29,519,33,515,39,522,48,517,47,510,39,516,29,532,23,559,21,587,24,604,33"/>
+<area shape="rect" id="Node000002" href="$classpack_1_1PackReader.html#ab6072468c46047579faf55a0054910f1" title="Opens a pack and reads its table." alt="" coords="204,5,424,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="458,45,397,36,397,31,463,44"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1PackArchive.html#a1f9c977dbcba5ee3f6dfca1a09589e37" title="Returns the archive&#39;s path on disk." alt="" coords="239,81,389,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="455,79,390,93,389,88,460,78"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="350,66,338,62,314,59,292,61,279,66,273,72,274,82,270,79,268,71,276,62,291,56,314,54,339,57,356,66"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1PackArchive.html#aadc038523f48fd46a49290d0a8d60fd0" title="Opens path and reads its file table." alt="" coords="5,46,156,91"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="221,91,156,82,156,77,226,89"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1PackArchive.html#a53d6c0411c81168067af8201f37e0d05" title="Returns the bytes of one entry." alt="" coords="5,116,156,160"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="221,117,156,129,156,124,226,116"/>
+</map>

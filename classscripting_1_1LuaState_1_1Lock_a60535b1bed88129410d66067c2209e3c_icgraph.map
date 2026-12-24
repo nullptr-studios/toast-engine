@@ -1,0 +1,11 @@
+<map id="scripting::LuaState::Lock::unlock" name="scripting::LuaState::Lock::unlock">
+<area shape="rect" id="Node000001" title="Releases early; safe to call twice." alt="" coords="386,64,528,109"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState_1_1Lock.html#a5191fbe24c467aa4ed9aa90b8943dc6d" title="Releases the current interpreter, then takes the other&#39;s." alt="" coords="196,29,338,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,71,338,67,338,62,373,70"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState_1_1Lock.html#adf3eaafda968befeb5befcc3efd7a03d" title="Releases the interpreter if held." alt="" coords="196,99,338,143"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="373,102,339,111,338,105,368,102"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState_1_1Lock.html#a707843dc28f41081f49448efbcde3feb" title="Holds nothing; converts to false." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="178,61,149,63,148,58,183,60"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="162,40,198,42,193,44,164,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="105,14,95,10,76,8,59,10,48,15,44,21,45,29,40,29,39,19,45,10,58,5,77,3,97,5,111,13"/>
+</map>

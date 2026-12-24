@@ -1,0 +1,28 @@
+<map id="scripting::ScriptInstance::name" name="scripting::ScriptInstance::name">
+<area shape="rect" id="Node000001" title=" " alt="" coords="681,197,859,242"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#ae96d13ed9ada4699bf69deaf4e30594f" title="Calls self:&lt;name&gt;(event) for a listener:subscribe by method name." alt="" coords="231,5,408,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="745,184,699,125,668,95,632,71,577,49,519,35,461,28,409,26,408,21,462,23,520,30,579,44,635,67,671,91,703,122,750,185"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a82d2cd379d50d6f37ff7c585dfbbab96" title="Not copyable." alt="" coords="5,195,183,239"/>
+<area shape="poly" id="edge12_Node000001_Node000003" title=" " alt="" coords="711,190,619,152,561,132,498,114,432,102,364,96,297,100,232,116,198,131,166,152,118,196,114,193,163,148,195,127,230,110,296,95,364,91,433,96,500,109,563,126,621,147,716,190"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptInstance.html#a4ceb52ee91e90d6c9e913fd0d77b1aa0" title="Calls self:&lt;name&gt;(...) converting each std::any with anyValueToLuaRef()." alt="" coords="231,125,408,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="663,202,633,198,409,163,408,158,634,193,669,201"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptInstance.html#a2b592654aa52c3e3e1337ca44ad2353a" title="Calls self:&lt;name&gt;(...) with arguments copied from a stack slot range of the same interpreter." alt="" coords="231,195,408,239"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="663,216,633,217,409,218,408,212,633,212,669,215"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="456,227,633,271"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="664,234,634,240,633,235,669,232"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1ScriptInstance.html#a27aa55c793eb92f4990793529b64ac43" title=" " alt="" coords="456,365,633,410"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="743,252,695,306,635,355,613,367,611,362,632,351,692,302,739,255"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1ScriptInstance.html#a3d51f657ad4769692ffcbcb1dd41a159" title="Overwrites a top&#45;level key, only if it already exists in the table." alt="" coords="456,435,633,479"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="755,255,735,296,708,341,675,385,635,424,616,437,615,432,632,420,671,382,704,338,731,293,751,258"/>
+<area shape="rect" id="Node000013" href="$classscripting_1_1ScriptInstance.html#a3f635871e26f6d1bb6ccdda65a1847b0" title="Sets m_tick_mask from the lifecycle function names present at load." alt="" coords="456,296,633,341"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="711,248,634,286,606,298,604,293,632,281,706,250"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,60,232,71,196,102,163,136,114,196,109,193,159,132,192,98,229,67,250,56"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="228,177,171,196,168,192,232,173"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="213,218,184,219,182,215,218,216"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="231,264,408,309"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="439,267,409,274,408,269,444,265"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="228,260,170,243,169,237,232,258"/>
+<area shape="poly" id="edge11_Node000011_Node000003" title=" " alt="" coords="438,378,336,360,282,344,230,323,197,305,166,284,118,242,118,237,169,280,199,301,232,319,283,339,337,355,443,377"/>
+<area shape="poly" id="edge14_Node000012_Node000003" title=" " alt="" coords="438,447,389,440,334,426,280,406,229,379,189,348,154,310,108,243,109,237,158,307,193,344,232,375,282,401,336,420,390,435,443,447"/>
+<area shape="poly" id="edge16_Node000013_Node000007" title=" " alt="" coords="438,304,409,302,408,296,443,303"/>
+</map>

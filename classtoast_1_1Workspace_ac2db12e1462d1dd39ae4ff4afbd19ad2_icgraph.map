@@ -1,0 +1,19 @@
+<map id="toast::Workspace::eventSubscriptions" name="toast::Workspace::eventSubscriptions">
+<area shape="rect" id="Node000001" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="541,169,806,197"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="281,65,493,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="627,162,565,136,492,108,452,96,452,91,494,103,567,131,632,162"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="281,117,493,145"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="575,166,467,148,467,143,581,166"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="281,169,493,197"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="523,184,494,186,493,181,528,183"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="281,221,493,249"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="581,200,468,223,467,218,575,201"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="281,273,493,301"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="632,203,567,235,494,263,452,275,451,270,492,258,565,230,627,205"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a7adb6e072c702677ca7eecbd2f274535" title="Returns this as a Workspace, for code holding an INodeOwner." alt="" coords="5,5,233,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="305,62,232,47,185,36,184,31,233,42,309,60"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#a73c6361bd37178c8a8f84caa7cdc441d" title="Starts this workspace&#39;s editor camera where another&#39;s is." alt="" coords="27,57,211,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="263,80,212,82,210,77,268,78"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="38,126,200,171"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="311,99,281,108,201,130,199,125,280,103,316,96"/>
+</map>

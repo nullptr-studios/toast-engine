@@ -1,0 +1,15 @@
+<map id="toast::extensions::build" name="toast::extensions::build">
+<area shape="rect" id="Node000001" title="Runs xmake f, xmake build and xmake install in the extension folder." alt="" coords="532,123,673,167"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="637,107,625,104,603,101,582,103,569,108,564,114,565,124,560,121,559,113,566,104,581,98,603,96,627,99,643,108"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#adc3600d29d389b7fff146f9d896bc879" title="Builds and installs one extension, reporting progress in the range base to base + span." alt="" coords="276,123,484,167"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="514,145,485,148,484,142,519,145"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a108b2c200930346b503c8ecbeefbe454" title="Builds every inactive extension that needs it, in load order." alt="" coords="17,29,216,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="306,117,227,89,193,77,192,72,229,84,311,116"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#afeee04ab46a1932fbb4764ca00f8a704" title="Rebuilds some extensions and hot&#45;reloads them and everything that depends on them." alt="" coords="9,123,224,167"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="257,146,225,148,224,142,262,144"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="5,216,228,261"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="303,172,183,218,181,213,298,174"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="158,15,144,10,116,8,92,10,76,15,70,21,72,29,66,29,65,19,74,10,91,5,117,3,145,5,163,13"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="158,108,144,104,116,101,92,103,76,108,70,114,72,122,67,122,65,112,74,104,91,98,117,96,145,98,163,107"/>
+<area shape="poly" id="edge8_Node000009_Node000009" title=" " alt="" coords="158,201,144,197,116,195,92,197,76,201,70,207,72,216,67,215,65,206,74,197,91,191,117,189,145,192,163,201"/>
+</map>

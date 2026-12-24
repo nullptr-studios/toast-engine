@@ -1,0 +1,12 @@
+<map id="toast::Workspace::mouseRay" name="toast::Workspace::mouseRay">
+<area shape="rect" id="Node000001" title="Builds a world ray through a viewport pixel." alt="" coords="532,74,742,102"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#a4379e20382bcdeda6e3a00d69d1b8d6a" title="Builds a world&#45;space ray through a viewport pixel." alt="" coords="282,5,460,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="555,70,460,50,461,45,560,70"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ab5dbcd504b7eb244945401bdf1ec3319" title="Casts the mouse ray into the scene with toast::picking." alt="" coords="258,74,484,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="514,88,484,90,484,85,519,87"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#aa02c33f1ff71e2705407007535cd5a01" title="Returns the snapped point under the mouse for the ruler." alt="" coords="5,124,210,152"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="546,104,484,116,341,129,210,137,210,132,341,124,484,110,541,105"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#aec3257e51c9cb3d9fbaf4a52d200f849" title="Picks the node under the mouse, climbing out of prefab internals to the instance." alt="" coords="6,56,209,101"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="239,84,209,85,209,79,245,83"/>
+<area shape="poly" id="edge4_Node000003_Node000014" title=" " alt="" coords="283,105,184,126,183,121,278,105"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="toast&#45;discord/src/discord/session.hpp" name="toast&#45;discord/src/discord/session.hpp">
+<area shape="rect" id="Node000001" title="The connection to Discord, driven by the extension and the editor." alt="" coords="203,5,383,50"/>
+<area shape="rect" id="Node000002" href="$toast-discord_2src_2discord_2settings_8hpp.html" title="The discord settings group." alt="" coords="154,98,256,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,49,232,89,229,85,268,52"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="5,249,64,277"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="209,52,165,72,118,98,75,132,57,152,42,175,33,204,33,234,28,234,28,204,37,173,53,149,71,128,115,93,163,67,213,49"/>
+<area shape="rect" id="Node000020" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="227,249,349,277"/>
+<area shape="poly" id="edge9_Node000001_Node000020" title=" " alt="" coords="295,49,291,235,286,233,290,52"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/mutex.html" title=" " alt="" coords="376,98,440,126"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="324,48,380,88,374,89,323,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="152,125,105,144,82,158,62,175,46,204,39,235,34,233,41,202,58,172,79,153,103,139,156,121"/>
+<area shape="rect" id="Node000004" href="$group_8hpp.html" title="The structs you declare params in, one TOML file each, plus Sub for nested prefixes." alt="" coords="72,174,251,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="199,124,179,162,175,159,195,128"/>
+<area shape="poly" id="edge6_Node000002_Node000020" title=" " alt="" coords="221,123,245,145,265,172,278,203,286,236,281,233,273,205,260,175,241,149,220,129"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="140,204,71,244,68,239,137,200"/>
+<area shape="poly" id="edge5_Node000004_Node000020" title=" " alt="" coords="185,199,255,241,250,242,183,204"/>
+</map>

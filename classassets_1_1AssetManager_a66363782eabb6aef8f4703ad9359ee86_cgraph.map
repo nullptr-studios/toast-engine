@@ -1,0 +1,8 @@
+<map id="assets::AssetManager::activeDatabasePath" name="assets::AssetManager::activeDatabasePath">
+<area shape="rect" id="Node000001" title="Returns the database the manifest reads: db_path, else cache://assets.db in editor mode." alt="" coords="5,21,170,66"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="218,21,382,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,41,205,43,200,43,170,46"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#ae82fd3b69bb2d34c9108dca210a10a5e" title="Turns a URI into a path." alt="" coords="430,29,565,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,41,417,43,412,43,382,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="463,28,458,20,462,11,476,5,498,3,521,5,535,14,530,14,520,10,498,8,477,10,466,15,463,20,468,30"/>
+</map>

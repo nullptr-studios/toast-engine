@@ -1,0 +1,7 @@
+<map id="logging::Logger::initNetworkRetry" name="logging::Logger::initNetworkRetry">
+<area shape="rect" id="Node000001" title="Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected." alt="" coords="430,5,635,50"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#aa9e80cc95ca58b9adb7e3a8323313e51" title="Creates the logger and starts the background connect job." alt="" coords="212,14,382,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="412,28,382,30,382,25,417,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="5,14,164,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="194,28,164,30,164,25,199,27"/>
+</map>

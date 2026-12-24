@@ -1,0 +1,7 @@
+<map id="scripting::bindings::converterFor" name="scripting::bindings::converterFor">
+<area shape="rect" id="Node000001" title="Finds the std::any converter registered for a C++ type name." alt="" coords="5,29,146,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="40,28,38,19,45,10,57,5,76,3,95,5,109,13,104,14,94,10,75,8,58,10,48,15,44,21,45,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="194,29,328,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="146,49,181,51,176,52,146,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="225,27,224,19,230,10,242,5,261,3,281,5,294,14,289,13,279,10,261,8,244,10,233,15,229,21,230,30"/>
+</map>

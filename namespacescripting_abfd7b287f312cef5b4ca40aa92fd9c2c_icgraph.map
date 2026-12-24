@@ -1,0 +1,12 @@
+<map id="scripting::dataValueToLuaRef" name="scripting::dataValueToLuaRef">
+<area shape="rect" id="Node000001" title="Converts a data asset value into a Lua value." alt="" coords="424,56,633,84"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="564,40,553,37,529,35,506,37,494,41,491,47,496,57,491,54,485,47,490,37,505,31,529,29,554,32,570,41"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" title="Top&#45;level field name of a loaded data asset." alt="" coords="247,48,376,92"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="406,70,377,72,377,67,411,70"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="344,32,333,28,311,26,292,28,280,33,275,39,276,48,271,46,270,37,277,28,291,23,311,21,334,23,349,33"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#aae522b48927a300c7789a0be7f8a413f" title="__index fallback for Asset: extension methods first, then data asset fields" alt="" coords="5,29,199,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,60,199,58,199,53,234,59"/>
+<area shape="rect" id="Node000160" href="$classscripting_1_1AssetProxy.html#a77417849a5498f37c7bba18c4f4704c0" title="asset:get(&quot;field&quot;): a top&#45;level field of a data asset" alt="" coords="9,81,195,109"/>
+<area shape="poly" id="edge5_Node000002_Node000160" title=" " alt="" coords="229,80,196,86,195,81,234,79"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="136,14,125,10,102,8,80,10,68,15,65,20,71,29,66,29,60,20,65,11,79,5,102,3,127,5,141,14"/>
+</map>

@@ -1,0 +1,33 @@
+<map id="toast::lua::_detail::metatableName" name="toast::lua::_detail::metatableName">
+<area shape="rect" id="Node000001" title=" " alt="" coords="596,192,732,237"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="692,176,682,173,664,171,647,173,637,177,633,183,633,193,629,190,627,182,633,173,646,167,664,165,684,168,697,176"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a0d749b0472341b54314c473ee024bd04" title="Creates the class metatable in this interpreter if it isn&#39;t there yet." alt="" coords="413,116,548,161"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="592,186,536,164,536,158,597,185"/>
+<area shape="rect" id="Node000158" href="$namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one)." alt="" coords="213,192,347,237"/>
+<area shape="poly" id="edge9_Node000001_Node000158" title=" " alt="" coords="578,216,348,217,347,212,583,213"/>
+<area shape="rect" id="Node000159" href="$namespacetoast_1_1lua_1_1__detail.html#a4c668942c41ed1f7eb3497f685fe5dc7" title="The object inside a pushObject() userdata." alt="" coords="414,353,548,398"/>
+<area shape="poly" id="edge10_Node000001_Node000159" title=" " alt="" coords="628,246,509,355,506,351,624,249"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="508,101,499,97,481,95,464,97,453,101,449,107,450,116,445,115,444,106,450,97,462,91,481,89,500,92,514,100"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Namespace.html#a9e7cede80a485466c9275e526dcfbff4" title="Records a class and installs its metatable." alt="" coords="196,5,364,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="434,108,364,65,341,53,340,48,366,60,439,106"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1bindings.html#ab015f1e3702c36995f20ebaa81e4fb7f" title="Installs every registered function, value, table and class metatable into one interpreter." alt="" coords="210,99,350,143"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="396,132,352,130,350,125,400,130"/>
+<area shape="poly" id="edge6_Node000002_Node000158" title=" " alt="" coords="404,168,342,194,339,189,408,165"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="311,84,300,80,280,77,261,79,250,84,245,90,246,99,241,98,240,89,247,80,260,74,280,72,301,74,316,82"/>
+<area shape="poly" id="edge7_Node000158_Node000158" title=" " alt="" coords="311,177,300,173,280,171,261,173,250,177,245,183,246,192,241,191,240,182,247,173,260,167,280,165,301,168,316,176"/>
+<area shape="poly" id="edge19_Node000159_Node000159" title=" " alt="" coords="508,338,499,334,481,332,464,334,453,338,449,345,450,354,445,352,444,343,450,334,462,329,481,327,500,329,514,338"/>
+<area shape="rect" id="Node000099" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="195,311,365,339"/>
+<area shape="poly" id="edge11_Node000159_Node000099" title=" " alt="" coords="396,356,338,342,337,337,401,354"/>
+<area shape="rect" id="Node000100" href="$structtoast_1_1lua_1_1Convert_3_01T_01_4.html#ae726a7629e7da54a6a8dbd7909ddadcb" title=" " alt="" coords="5,260,147,305"/>
+<area shape="poly" id="edge14_Node000159_Node000100" title=" " alt="" coords="439,344,405,321,364,302,309,288,251,281,148,279,146,274,252,275,310,283,366,297,408,317,445,343"/>
+<area shape="rect" id="Node000083" href="$classtoast_1_1lua_1_1Class.html#a74c47ccd961922fb1d5b2f620c6bf36f" title="Adds a readable and writable field, obj.name." alt="" coords="9,337,143,382"/>
+<area shape="poly" id="edge18_Node000159_Node000083" title=" " alt="" coords="396,375,144,365,143,360,399,370"/>
+<area shape="rect" id="Node000092" href="$classtoast_1_1lua_1_1Class.html#a6d61784469f9d293ff963354ecb6403c" title="Handles reads of keys that aren&#39;t methods or properties." alt="" coords="213,413,346,458"/>
+<area shape="poly" id="edge15_Node000159_Node000092" title=" " alt="" coords="397,401,348,418,346,413,401,399"/>
+<area shape="rect" id="Node000093" href="$classtoast_1_1lua_1_1Class.html#a34f0316df3723bc90170af80d8838bf6" title="Adds obj:name(...)." alt="" coords="213,483,346,527"/>
+<area shape="poly" id="edge16_Node000159_Node000093" title=" " alt="" coords="447,408,409,443,366,473,344,485,342,480,364,468,406,438,442,410"/>
+<area shape="rect" id="Node000094" href="$classtoast_1_1lua_1_1Class.html#a80cb8e501a7aad42df5cbfde9f86a225" title="Handles assignments to keys without a property setter." alt="" coords="213,552,346,597"/>
+<area shape="poly" id="edge17_Node000159_Node000094" title=" " alt="" coords="464,410,425,478,398,512,367,542,348,554,346,549,363,538,394,508,420,475,460,413"/>
+<area shape="poly" id="edge12_Node000099_Node000100" title=" " alt="" coords="193,309,148,300,146,295,198,306"/>
+<area shape="poly" id="edge13_Node000099_Node000083" title=" " alt="" coords="178,344,145,351,142,346,182,340"/>
+</map>

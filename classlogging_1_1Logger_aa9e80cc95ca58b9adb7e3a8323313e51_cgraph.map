@@ -1,0 +1,37 @@
+<map id="logging::Logger::create" name="logging::Logger::create">
+<area shape="rect" id="Node000001" title="Creates the logger and starts the background connect job." alt="" coords="5,245,176,273"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/exists.html#" title=" " alt="" coords="244,5,408,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,244,110,206,137,153,174,97,197,72,222,49,244,38,241,42,225,53,201,75,178,101,141,156,115,208,99,246"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#a4da4896a73d23199cce57e9da13de9b5" title="Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected." alt="" coords="224,108,429,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="106,243,157,204,222,162,238,157,234,160,225,167,160,208,110,247"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1ThreadPool.html#a4840f2494b2a12987c7817e1a945f4b4" title="Queues job on the normal queue and returns its future." alt="" coords="491,40,665,68"/>
+<area shape="poly" id="edge13_Node000001_Node000020" title=" " alt="" coords="96,244,113,212,141,170,177,127,222,93,284,67,350,51,415,44,478,45,473,47,416,50,351,57,286,72,225,97,181,131,145,173,118,214,101,246"/>
+<area shape="rect" id="Node000026" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/is_regular_file.html#" title=" " alt="" coords="258,177,394,222"/>
+<area shape="poly" id="edge8_Node000001_Node000026" title=" " alt="" coords="146,243,245,218,241,222,149,247"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/make_move_iterator.html#" title=" " alt="" coords="234,245,418,273"/>
+<area shape="poly" id="edge9_Node000001_Node000016" title=" " alt="" coords="175,257,221,258,216,261,177,262"/>
+<area shape="rect" id="Node000027" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="258,297,394,325"/>
+<area shape="poly" id="edge10_Node000001_Node000027" title=" " alt="" coords="156,271,247,292,243,295,157,276"/>
+<area shape="rect" id="Node000028" href="$namespacelogging_1_1__detail.html#aaae8ce546be5dd18f9cb249d6cda7498" title="Returns the folder of the library this code lives in (toast_engine), not the executable&#39;s." alt="" coords="237,373,416,418"/>
+<area shape="poly" id="edge11_Node000001_Node000028" title=" " alt="" coords="116,271,225,334,275,364,270,365,222,339,116,276"/>
+<area shape="rect" id="Node000029" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/system.html#" title=" " alt="" coords="278,441,375,469"/>
+<area shape="poly" id="edge14_Node000001_Node000029" title=" " alt="" coords="98,271,118,304,146,347,182,391,225,428,265,446,260,447,222,432,178,394,141,350,114,307,99,276"/>
+<area shape="rect" id="Node000030" href="$namespacelogging.html#ad056346234b0083926239a49efd834a3" title="Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them." alt="" coords="228,517,425,545"/>
+<area shape="poly" id="edge15_Node000001_Node000030" title=" " alt="" coords="97,271,116,312,143,366,179,425,225,479,247,495,273,511,267,510,244,499,222,482,175,429,138,369,111,314,97,276"/>
+<area shape="rect" id="Node000004" href="$classlogging_1_1Logger.html#a60105c9e5ad8ded03eebfe53c0c0dac1" title="The drain job: sends batches until the queue is empty, then releases the slot." alt="" coords="497,116,659,144"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="428,127,484,129,479,131,430,132"/>
+<area shape="poly" id="edge5_Node000003_Node000020" title=" " alt="" coords="393,105,476,78,508,71,504,74,478,83,396,109"/>
+<area shape="rect" id="Node000024" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/sleep_for.html#" title=" " alt="" coords="483,168,673,196"/>
+<area shape="poly" id="edge6_Node000003_Node000024" title=" " alt="" coords="429,148,495,163,490,165,430,154"/>
+<area shape="rect" id="Node000025" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="525,220,631,248"/>
+<area shape="poly" id="edge7_Node000003_Node000025" title=" " alt="" coords="405,150,430,162,445,173,455,184,464,195,478,205,513,220,508,221,476,210,461,199,451,188,442,177,428,167,405,155"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="535,115,528,107,534,97,551,91,578,89,608,92,625,100,620,101,606,97,578,95,552,97,537,101,534,107,540,116"/>
+<area shape="poly" id="edge12_Node000028_Node000028" title=" " alt="" coords="281,371,280,363,288,354,303,348,326,346,352,349,369,357,363,358,351,354,326,351,304,353,291,358,285,364,286,373"/>
+<area shape="poly" id="edge20_Node000030_Node000030" title=" " alt="" coords="286,516,279,508,285,499,301,493,326,491,354,493,370,502,365,502,353,498,326,496,302,498,288,503,285,508,291,518"/>
+<area shape="rect" id="Node000007" href="$namespacelogging_1_1__detail.html#a50bb4ad0b8e0adc8476a0240ebd10ec2" title="resolveLine() with a cache in front" alt="" coords="477,479,679,506"/>
+<area shape="poly" id="edge16_Node000030_Node000007" title=" " alt="" coords="420,514,471,509,466,510,421,519"/>
+<area shape="rect" id="Node000031" href="$namespacelogging.html#ae9a1309f136c7dac59aada924c2b3707" title="Captures the calling thread&#39;s stack." alt="" coords="482,555,674,582"/>
+<area shape="poly" id="edge18_Node000030_Node000031" title=" " alt="" coords="424,543,469,552,464,552,424,548"/>
+<area shape="poly" id="edge17_Node000007_Node000007" title=" " alt="" coords="535,477,528,470,534,460,551,454,578,452,608,454,625,464,620,463,606,460,578,457,552,459,537,464,534,469,540,479"/>
+<area shape="poly" id="edge19_Node000031_Node000031" title=" " alt="" coords="535,553,528,546,534,536,551,530,578,528,608,530,625,540,620,539,606,536,578,533,552,535,537,540,534,545,540,555"/>
+</map>

@@ -1,5 +1,7 @@
 <map id="input::InvertModifier" name="input::InvertModifier">
-<area shape="rect" id="Node000001" title="Negates the configured axes." alt="" coords="5,81,159,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1IModifier.html" title="Polymorphic base for all modifiers." alt="" coords="22,5,142,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,47,85,81,79,80,80,51"/>
+<area shape="rect" id="Node000001" title="invert: flips the sign of a component" alt="" coords="42,128,195,156"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1IModifier.html" title="Something that changes a value after the triggers, listed as modifier in an action asset." alt="" coords="5,5,125,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,45,115,127,110,128,75,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="148,5,198,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,46,126,129,122,126,158,48"/>
 </map>

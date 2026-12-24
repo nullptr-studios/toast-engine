@@ -1,0 +1,9 @@
+<map id="toast::Workspace::rootNode" name="toast::Workspace::rootNode">
+<area shape="rect" id="Node000001" title="Returns the root." alt="" coords="220,68,421,96"/>
+<area shape="rect" id="Node000002" href="$editor__extension_8cpp.html#aa237411349820495d4b7d2be9b6ad5bc" title="Writes a new prefab file holding one node of a type, named after the file." alt="" coords="15,29,162,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,66,162,58,162,53,221,64"/>
+<area shape="rect" id="Node000003" href="$editor__extension_8cpp.html#a48f9540957ba867a2cde5194bfdc3f9d" title="Starts play&#45;in&#45;editor: clones a workspace into a new PlayWorkspace with a fresh handle." alt="" coords="5,105,172,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="213,99,173,108,172,103,218,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="127,15,114,10,88,8,64,10,51,15,48,20,54,28,49,29,42,20,48,11,63,5,89,3,116,5,132,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="127,90,114,86,88,84,64,86,51,91,48,96,54,105,48,105,42,96,48,87,63,81,89,79,116,81,132,90"/>
+</map>

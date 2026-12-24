@@ -1,0 +1,7 @@
+<map id="input::allKeycodes" name="input::allKeycodes">
+<area shape="rect" id="Node000001" title="Lists every keycode of every device, for a controls menu." alt="" coords="5,38,146,66"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="41,37,36,29,40,19,54,13,76,11,99,14,113,22,108,23,98,19,75,16,55,18,44,23,41,29,46,37"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#ad57dca07a5cc46021ca56e74f33b04eb" title="Returns every device." alt="" coords="194,29,355,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="146,49,181,51,175,52,146,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="236,27,235,19,241,10,255,5,274,3,296,5,310,14,305,13,294,10,274,8,256,10,245,15,240,21,241,30"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="scripting::_detail::parseNumber" name="scripting::_detail::parseNumber">
+<area shape="rect" id="Node000001" title="Reads one number from the front of text and advances past it." alt="" coords="453,29,582,74"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="548,13,538,10,518,8,499,10,488,15,483,21,484,30,480,27,478,19,485,10,498,5,518,3,539,5,553,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a88561fe8d4a31b2905943aba903a1eb4" title="Applies @name, @readonly, @hidden, @unit, @range and @enum to a var; bad ones warn and are skipped." alt="" coords="231,29,405,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="435,52,406,54,405,49,440,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="348,13,338,10,318,8,299,10,288,15,283,21,284,30,280,27,278,19,285,10,298,5,318,3,339,5,354,14"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="213,52,183,54,183,49,218,51"/>
+</map>

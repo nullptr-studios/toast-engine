@@ -1,0 +1,5 @@
+<map id="toast::params::detail::isFinite" name="toast::params::detail::isFinite">
+<area shape="rect" id="Node000001" title="Checks a float, or every component of a vector or quaternion, for NaN and infinity." alt="" coords="5,5,162,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/isfinite.html#" title=" " alt="" coords="210,14,303,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,25,197,27,191,28,162,30"/>
+</map>

@@ -1,0 +1,32 @@
+<map id="toast&#45;fmod/src/audio/assets/audio_object.hpp" name="toast&#45;fmod/src/audio/assets/audio_object.hpp">
+<area shape="rect" id="Node000001" title="AudioObject, the base of every asset that names something inside an FMOD project." alt="" coords="415,5,597,50"/>
+<area shape="rect" id="Node000002" href="$audio__bus_8hpp.html" title="AudioBus, a mixer bus as an asset." alt="" coords="613,98,778,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="565,54,653,98,648,98,564,60"/>
+<area shape="rect" id="Node000005" href="$audio__event_8hpp.html" title="AudioEvent, an FMOD event as an asset." alt="" coords="806,98,985,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="613,51,808,98,803,99,612,56"/>
+<area shape="rect" id="Node000022" href="$audio__port_8hpp.html" title="AudioPort, an output port as an asset." alt="" coords="231,98,400,143"/>
+<area shape="poly" id="edge10_Node000001_Node000022" title=" " alt="" coords="449,56,362,100,360,95,444,58"/>
+<area shape="rect" id="Node000023" href="$audio__snapshot_8hpp.html" title="AudioSnapshot, a mixer snapshot as an asset." alt="" coords="5,98,207,143"/>
+<area shape="poly" id="edge12_Node000001_Node000023" title=" " alt="" coords="398,55,203,100,201,95,401,51"/>
+<area shape="rect" id="Node000026" href="$audio__vca_8hpp.html" title="AudioVca, a VCA as an asset." alt="" coords="423,98,589,143"/>
+<area shape="poly" id="edge15_Node000001_Node000026" title=" " alt="" coords="508,63,508,99,504,96,504,68"/>
+<area shape="rect" id="Node000003" href="$audio__data_8cpp.html" title=" " alt="" coords="232,199,402,244"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="600,144,416,193,388,201,387,196,415,188,595,145"/>
+<area shape="rect" id="Node000004" href="$audio__facade_8cpp.html" title=" " alt="" coords="428,199,584,244"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="643,150,548,201,547,196,638,151"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="793,143,597,193,571,201,570,196,596,188,788,144"/>
+<area shape="rect" id="Node000006" href="$audio__ambience__volume_8hpp.html" title="AmbienceVolume, random one&#45;shots inside a region." alt="" coords="1209,191,1384,252"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="1000,141,1197,188,1211,194,1206,194,1196,193,1000,147"/>
+<area shape="rect" id="Node000008" href="$audio__emitter_8hpp.html" title="AudioEmitter, the emitter without a position." alt="" coords="609,199,795,244"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="842,149,745,201,744,196,837,151"/>
+<area shape="rect" id="Node000010" href="$audio__emitter__base_8hpp.html" title="AudioEmitterBase, what every emitter with a position in the world shares." alt="" coords="820,191,979,252"/>
+<area shape="poly" id="edge8_Node000005_Node000010" title=" " alt="" coords="899,156,900,192,896,189,895,160"/>
+<area shape="rect" id="Node000020" href="$music__player_8hpp.html" title="MusicPlayer, a list of tracks with fades and crossfades." alt="" coords="1003,199,1185,244"/>
+<area shape="poly" id="edge9_Node000005_Node000020" title=" " alt="" coords="953,147,1053,199,1048,198,952,153"/>
+<area shape="poly" id="edge11_Node000022_Node000003" title=" " alt="" coords="318,156,319,200,314,197,314,160"/>
+<area shape="poly" id="edge13_Node000023_Node000003" title=" " alt="" coords="167,147,273,198,268,200,165,152"/>
+<area shape="rect" id="Node000024" href="$audio__snapshot__volume_8hpp.html" title="SnapshotVolume, a mixer snapshot that applies in a region." alt="" coords="21,191,191,252"/>
+<area shape="poly" id="edge14_Node000023_Node000024" title=" " alt="" coords="108,156,109,191,103,189,104,160"/>
+<area shape="poly" id="edge16_Node000026_Node000003" title=" " alt="" coords="453,150,359,201,357,196,448,151"/>
+<area shape="poly" id="edge17_Node000026_Node000004" title=" " alt="" coords="508,156,508,200,504,197,504,160"/>
+</map>

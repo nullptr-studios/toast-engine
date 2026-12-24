@@ -1,0 +1,22 @@
+<map id="scripting::LuaState::Lock" name="scripting::LuaState::Lock">
+<area shape="rect" id="Node000001" title="RAII ownership of one interpreter, from lock() or tryLock()." alt="" coords="622,168,764,212"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1LuaState_1_1Entry.html" title="One interpreter and its lock state." alt="" coords="368,168,510,212"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="525,187,624,189,619,191,526,193"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="61,13,155,41"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="168,16,253,11,299,14,344,21,437,50,525,89,602,130,660,167,655,167,599,134,523,93,435,55,343,26,298,19,253,17,171,21"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="169,36,269,59,313,73,345,86,369,104,391,125,425,167,420,167,387,128,366,108,342,91,312,78,267,64,170,42"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="29,92,187,120"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="202,112,273,123,345,141,401,166,395,167,343,146,272,128,203,117"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,148,211,176"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="226,169,369,182,365,185,226,174"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="89,204,127,232"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="142,217,233,217,343,210,370,207,365,209,344,215,234,222,143,222"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="62,257,154,285"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="169,274,210,275,254,271,300,263,342,247,354,236,366,223,384,214,389,211,369,227,358,240,345,252,301,268,255,277,210,280,170,279"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="10,309,206,354"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="221,341,253,339,285,332,315,321,342,304,354,286,355,267,355,245,366,223,378,214,383,211,370,226,360,247,360,267,359,288,346,307,318,326,286,337,254,344,221,346"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="13,377,203,405"/>
+<area shape="poly" id="edge8_Node000002_Node000011" title=" " alt="" coords="187,405,227,408,268,405,308,393,342,372,355,355,360,338,357,303,351,264,355,244,366,223,378,214,382,211,370,226,360,245,357,264,362,302,365,339,360,358,345,376,310,398,269,410,227,413,186,410"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="395,236,482,264"/>
+<area shape="poly" id="edge10_Node000001_Node000012" title=" " alt="" coords="497,238,597,218,627,212,622,214,599,223,499,243"/>
+</map>

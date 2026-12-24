@@ -1,0 +1,7 @@
+<map id="audio::AmbienceVolume::randomSpawnPosition" name="audio::AmbienceVolume::randomSpawnPosition">
+<area shape="rect" id="Node000001" title="Picks a spot inside the box." alt="" coords="5,24,185,68"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#ad21b7f07416975ec8b680c77607cb251" title="Returns the world matrix as of the last sync." alt="" coords="233,5,478,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,34,220,33,215,34,185,39"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html#a67f15cd66ef218e19d4d896cd050f267" title="Returns whether the volume applies everywhere, ignoring its bounds." alt="" coords="269,57,442,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,52,257,61,251,62,185,57"/>
+</map>

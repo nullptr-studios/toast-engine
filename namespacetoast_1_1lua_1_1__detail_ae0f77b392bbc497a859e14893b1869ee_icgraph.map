@@ -1,0 +1,10 @@
+<map id="toast::lua::_detail::stubType" name="toast::lua::_detail::stubType">
+<area shape="rect" id="Node000001" title="LuaLS type name for a C++ type, used by stubs()." alt="" coords="403,29,537,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="498,13,488,10,470,8,453,10,443,14,439,21,440,30,435,27,434,19,440,10,452,5,470,3,490,5,503,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a9c0665b1b0881dafb612790402d09e3b" title="Binds a C++ callable as path.name(...)." alt="" coords="5,29,173,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="385,38,355,37,288,34,221,37,174,42,173,36,220,32,288,28,355,32,391,38"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a6f163ffec807fb0bf20fc5262b66a187" title="LuaLS types of every argument in a signature." alt="" coords="221,71,355,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="390,70,356,80,355,75,385,71"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="203,76,173,72,173,66,208,76"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="315,55,306,52,288,49,271,51,261,56,257,62,257,72,253,69,251,61,257,52,270,46,288,44,307,46,321,55"/>
+</map>

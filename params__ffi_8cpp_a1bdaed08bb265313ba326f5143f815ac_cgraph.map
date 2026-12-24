@@ -1,0 +1,23 @@
+<map id="toast_settings_get_desc" name="toast_settings_get_desc">
+<area shape="rect" id="Node000001" title="Fills out with the descriptor of the param at index, declared in toast/ffi/settings...." alt="" coords="5,328,184,356"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a7f4b4ad1ab771dbf43d1cf58d223569b" title="Says whether the field is a std::vector." alt="" coords="232,29,424,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,327,111,281,138,216,177,146,201,113,230,84,238,81,235,85,233,88,206,117,181,149,142,218,116,283,102,329"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#abf2996f20c0679992a96638643e2975d" title="Returns the display and storage kind." alt="" coords="232,99,424,143"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="100,327,118,292,147,246,184,197,230,154,240,149,236,153,233,158,188,200,151,249,123,295,105,329"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1ParamBase.html#a148039b22cf7631e787f040c63e1015c" title="Returns Meta::max as a Scalar." alt="" coords="232,192,424,237"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="111,326,163,288,230,247,245,242,241,245,233,251,166,292,115,330"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1ParamBase.html#a25503ef4c78a94d08b5e5769dae6892f" title="Returns Meta::min as a Scalar." alt="" coords="232,285,424,330"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="182,327,219,323,214,326,185,331"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1ParamBase.html#a90ac73a1b53fa4f1cd590c5f0fcc96b4" title="Returns the names of an integer param&#39;s values." alt="" coords="232,355,424,399"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="183,353,219,359,214,362,185,358"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1params_1_1ParamBase.html#a7f8b9326ba7938cfe4f875a2476d751b" title="Says whether the editor should warn that a change needs a restart." alt="" coords="232,424,424,469"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="121,354,233,409,250,418,244,419,231,414,121,359"/>
+<area shape="rect" id="Node000008" href="$settings_8h.html#a83478798bfdb6c5c9ecb850817b4a9d5" title="Fills out with the description of setting index." alt="" coords="239,516,417,544"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="108,354,160,413,195,447,233,479,282,509,276,510,230,483,192,451,156,416,107,359"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1params_1_1ParamBase.html#a871af2b0a4ccc4db7c42e3aff084d0fb" title="Returns the value Typed." alt="" coords="232,568,424,613"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="101,354,120,394,148,448,186,504,208,530,233,554,240,560,234,559,230,558,204,534,181,507,143,450,115,397,101,359"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="283,28,282,19,290,10,305,5,328,3,353,5,370,13,364,15,352,10,328,8,306,10,293,15,287,21,289,29"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="283,191,282,182,290,173,305,167,328,165,353,168,370,176,364,178,352,173,328,171,306,173,293,177,287,183,288,192"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="283,284,282,275,290,266,305,261,328,259,353,261,370,270,364,271,352,266,328,264,306,266,293,271,287,277,288,285"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="288,515,281,508,287,498,302,492,328,490,355,492,372,501,366,501,354,498,328,495,303,497,290,502,287,507,293,517"/>
+</map>

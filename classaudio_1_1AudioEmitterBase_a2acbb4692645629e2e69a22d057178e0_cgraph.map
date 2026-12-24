@@ -1,0 +1,25 @@
+<map id="audio::AudioEmitterBase::onEnable" name="audio::AudioEmitterBase::onEnable">
+<area shape="rect" id="Node000001" title="Lifecycle: plays if m_play_on_enable is on, but not in a scene that&#39;s being edited." alt="" coords="5,153,188,198"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aa3cb3efd8b2995f499fa25e7154ce422" title="Returns the owner that allocated this node: the World, or an editor workspace." alt="" coords="255,131,399,158"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,161,241,155,237,158,189,166"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioEmitterBase.html#a235636c6e255ac828d463cb1e3223ac1" title="Starts the event, stopping the instance this node was already playing." alt="" coords="236,182,418,227"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,184,222,190,217,192,188,189"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioEmitterBase.html#a168f83cf196fbc2f77bd5a1c362348e1" title="Sends the attenuation override to FMOD, if it&#39;s on." alt="" coords="466,53,648,98"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="397,179,416,168,431,153,440,139,449,123,464,108,470,107,475,104,468,112,453,127,444,141,435,156,420,172,400,184"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="711,24,862,68"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="402,179,416,168,428,152,434,136,437,102,441,69,449,53,464,38,492,23,521,12,583,3,645,6,703,19,698,20,644,12,583,9,522,18,494,28,468,43,453,56,446,70,442,102,439,137,433,154,420,172,404,184"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="696,131,877,158"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="418,199,528,191,648,177,725,162,720,163,649,182,529,197,419,204"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Node.html#aed7afc30ec9f981478931f186551dbbb" title="Reads a reflected field, or a script variable when no field has that name." alt="" coords="494,241,620,269"/>
+<area shape="poly" id="edge8_Node000003_Node000013" title=" " alt="" coords="418,222,482,238,477,238,418,227"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="716,292,857,320"/>
+<area shape="poly" id="edge10_Node000003_Node000015" title=" " alt="" coords="345,225,395,281,429,309,467,330,501,340,535,346,607,346,674,336,728,325,733,324,675,342,607,351,535,351,499,345,465,335,426,314,391,285,343,229"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="495,293,619,321"/>
+<area shape="poly" id="edge11_Node000003_Node000017" title=" " alt="" coords="365,225,413,252,467,278,489,288,484,288,465,283,411,257,364,230"/>
+<area shape="rect" id="Node000018" href="$classaudio_1_1AudioEmitterBase.html#a6cf66accbba96353b08a12ba6076fce5" title="Sends position, velocity and direction to FMOD, using the candidate closest to any listener." alt="" coords="466,122,648,167"/>
+<area shape="poly" id="edge12_Node000003_Node000018" title=" " alt="" coords="414,179,457,170,451,172,416,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="648,61,698,57,693,58,649,66"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="633,95,726,125,721,126,633,101"/>
+<area shape="poly" id="edge9_Node000013_Node000015" title=" " alt="" coords="621,266,708,288,703,288,620,272"/>
+<area shape="poly" id="edge13_Node000018_Node000006" title=" " alt="" coords="648,142,684,144,678,145,649,147"/>
+</map>

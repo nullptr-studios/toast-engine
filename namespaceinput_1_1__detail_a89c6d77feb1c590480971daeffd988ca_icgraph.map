@@ -1,0 +1,8 @@
+<map id="input::_detail::gamepadInfo" name="input::_detail::gamepadInfo">
+<area shape="rect" id="Node000001" title="Collects what filters and GamepadChanged need." alt="" coords="460,29,660,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="599,14,587,10,560,8,535,10,522,15,518,20,524,30,519,28,513,20,518,11,534,5,560,3,588,5,605,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1GamepadProvider.html#aee29468232a9c1b57259aa9661b59aef" title="Updates SDL, opens and closes pads, and sends GamepadChanged." alt="" coords="233,21,412,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="442,43,413,46,413,41,447,43"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="5,21,185,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="215,43,185,46,185,41,220,43"/>
+</map>

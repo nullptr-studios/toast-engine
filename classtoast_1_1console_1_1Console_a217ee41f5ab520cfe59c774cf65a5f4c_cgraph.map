@@ -1,0 +1,17 @@
+<map id="toast::console::Console::updatePins" name="toast::console::Console::updatePins">
+<area shape="rect" id="Node000001" title="Re&#45;reads pinned values, at most every 100 ms, the engine calls it every frame &#160;&lt;span class=&quot;toast&#45;bad..." alt="" coords="5,40,178,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="233,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,46,220,41,215,43,179,51"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#ae55d070c3b408e4c33d307d60f50b14d" title="Formats every pin as label = value." alt="" coords="226,75,386,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,74,213,81,208,82,178,79"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Model.html#ac724e89c2bcb92a55d212b8773bf871d" title="Reads a pin&#39;s current label and value." alt="" coords="434,15,594,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="385,72,417,65,422,64,386,77"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="879,83,972,111"/>
+<area shape="poly" id="edge8_Node000003_Node000005" title=" " alt="" coords="387,107,478,118,589,127,710,129,830,120,863,116,868,115,831,125,710,134,588,132,477,123,386,112"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="642,83,831,111"/>
+<area shape="poly" id="edge9_Node000003_Node000007" title=" " alt="" coords="386,94,629,97,624,97,386,100"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="594,27,708,27,770,33,831,45,863,57,893,75,888,74,861,62,830,50,769,38,707,32,595,33"/>
+<area shape="poly" id="edge5_Node000004_Node000007" title=" " alt="" coords="595,56,671,79,665,79,595,61"/>
+<area shape="poly" id="edge6_Node000007_Node000005" title=" " alt="" coords="831,94,866,97,861,97,831,100"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="704,81,698,74,703,65,716,59,737,57,759,59,772,68,767,67,757,64,736,62,717,64,706,68,704,74,708,84"/>
+</map>

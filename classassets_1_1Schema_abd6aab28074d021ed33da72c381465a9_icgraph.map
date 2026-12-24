@@ -1,0 +1,8 @@
+<map id="assets::Schema::parseFields" name="assets::Schema::parseFields">
+<area shape="rect" id="Node000001" title="Parses every object&#45;valued member of a properties object into out." alt="" coords="247,14,452,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Schema.html#a19ca66170c37e7a27de5925d361d02b8" title="Turns one JSON property into a SchemaField." alt="" coords="5,5,199,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,37,200,39,199,34,233,36"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Schema.html#a00c410f14655d0688d7a30e41c641f36" title=" " alt="" coords="10,74,194,102"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="278,45,163,76,162,71,272,46"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="214,16,249,18,243,19,215,21"/>
+</map>

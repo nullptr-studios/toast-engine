@@ -1,0 +1,4 @@
+<map id="toast_set_network" name="toast_set_network">
+<area shape="rect" id="Node000001" title="Allows (1) or forbids (0) network access while resolving extensions, call before toast_init()." alt="" coords="5,29,147,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="98,14,91,10,76,8,62,10,54,14,52,20,56,29,51,28,47,20,50,11,60,5,76,3,93,5,103,14"/>
+</map>

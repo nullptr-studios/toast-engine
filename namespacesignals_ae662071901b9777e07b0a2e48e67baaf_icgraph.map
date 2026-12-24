@@ -1,0 +1,9 @@
+<map id="signals::coerce" name="signals::coerce">
+<area shape="rect" id="Node000001" title="Converts between the arithmetic types with static_cast." alt="" coords="435,29,553,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="524,14,515,10,494,8,475,10,464,15,462,20,466,30,462,28,457,20,461,11,474,5,494,3,516,5,530,15"/>
+<area shape="rect" id="Node000002" href="$namespacesignals.html#a5b7354078e39bdba002b8c96688254bd" title="Builds the argument list from resolved bindings and calls the target." alt="" coords="228,29,387,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="417,43,387,46,387,41,422,43"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="338,14,328,10,307,8,288,10,278,15,275,20,280,30,275,28,270,20,274,11,287,5,307,3,330,5,343,14"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#a7b11d92f571319b071323bd5d9741ccb" title="Connects a function of node by name: a reflected C++ method, a Lua function, or both." alt="" coords="5,29,180,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="210,43,180,46,180,41,215,43"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="input::Haptic::~Haptic" name="input::Haptic::~Haptic">
+<area shape="rect" id="Node000001" title="Destroys the curves." alt="" coords="5,57,171,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Haptic.html#a6cf2557564f42af43a0fdce2130efead" title="Makes the contents of a new file: both motors at half for 200 ms." alt="" coords="219,5,372,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,54,225,36,220,39,147,59"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Haptic.html#ad677d4f38eba53b0b828008ccfb70ab1" title="Loader for the asset manager." alt="" coords="225,57,366,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,212,71,207,72,171,74"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Data.html#ab4cd9468832780a3c7dde82f47357eca" title="Returns the schema this asset was loaded with." alt="" coords="420,108,581,136"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="156,83,219,94,407,114,403,117,218,99,156,88"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="432,56,569,84"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="366,68,419,70,414,71,366,73"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="354,83,429,104,424,104,354,88"/>
+</map>

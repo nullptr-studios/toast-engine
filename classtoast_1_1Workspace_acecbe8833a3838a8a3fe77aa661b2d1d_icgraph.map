@@ -1,0 +1,7 @@
+<map id="toast::Workspace::initFromPrefab" name="toast::Workspace::initFromPrefab">
+<area shape="rect" id="Node000001" title="Instantiates a prefab as the world root and runs init and begin." alt="" coords="266,24,461,68"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,34,218,33,218,28,253,34"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="248,57,218,63,218,58,253,57"/>
+</map>

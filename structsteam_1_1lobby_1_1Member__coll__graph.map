@@ -1,0 +1,11 @@
+<map id="steam::lobby::Member" name="steam::lobby::Member">
+<area shape="rect" id="Node000001" title="Someone in the lobby." alt="" coords="92,200,259,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,108,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,134,162,198,157,200,82,139"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,99,218,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,141,178,201,173,198,173,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="106,5,244,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="177,63,178,100,173,98,174,68"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="242,99,292,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="255,139,228,178,198,202,195,197,224,174,250,141"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::Workspace::toolsPickNodes" name="toast::Workspace::toolsPickNodes">
+<area shape="rect" id="Node000001" title="Returns whether clicking may select nodes." alt="" coords="5,28,206,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="269,5,406,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,34,256,30,251,31,207,39"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1WorkspaceHost.html#a1c499f85e2a65277c086c1919eb5d976" title="Returns the host installed by the editor extension." alt="" coords="254,57,422,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,60,241,66,235,67,206,65"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1WorkspaceHost.html#a88f069bb348f185d8cbf8e4b098463b6" title="Creates the host with a fresh instance() id (steady clock ticks XOR the object&#39;s address)." alt="" coords="470,57,638,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="422,77,457,79,452,79,422,82"/>
+</map>

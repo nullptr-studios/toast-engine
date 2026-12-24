@@ -1,0 +1,5 @@
+<map id="audio::AudioStrings" name="audio::AudioStrings">
+<area shape="rect" id="Node000001" title="The bytes of a .strings.bank, whose import also creates the event, bus, VCA, port and snapshot assets..." alt="" coords="5,81,153,109"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="25,5,133,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,47,82,81,76,80,77,51"/>
+</map>

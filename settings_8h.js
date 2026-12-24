@@ -1,0 +1,46 @@
+var settings_8h =
+[
+    [ "toast_setting_desc", "structtoast__setting__desc.html", "structtoast__setting__desc" ],
+    [ "toast_setting_type", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63", [
+      [ "TOAST_SETTING_BOOL", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63a30ba17277dc0df5f846fe8a06afa9534", null ],
+      [ "TOAST_SETTING_INT", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63a283830974818292919fa6564698cacfa", null ],
+      [ "TOAST_SETTING_FLOAT", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63a125d859c8709d4abb003d95a176ee8fd", null ],
+      [ "TOAST_SETTING_STRING", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63abdba34ed4f043cd6adf4efb47c8c655e", null ],
+      [ "TOAST_SETTING_VEC2", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63a505a01332c8c124ce9afc06871732247", null ],
+      [ "TOAST_SETTING_VEC3", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63a72761b3e51d5b12ff20359dd948a7a1b", null ],
+      [ "TOAST_SETTING_VEC4", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63a377719129a81186365f0b70e81f42564", null ],
+      [ "TOAST_SETTING_QUAT", "settings_8h.html#a229d2937bbe3b0fb319cb76b3846ae63a9941adcaef7bd5a8fa1016948c279855", null ]
+    ] ],
+    [ "toast_setting_kind", "settings_8h.html#a741e10146f6edd6e0e23750f8d8e7847", [
+      [ "TOAST_SETTING_KIND_NORMAL", "settings_8h.html#a741e10146f6edd6e0e23750f8d8e7847adfbd7020cdbc71d66961278447a42611", null ],
+      [ "TOAST_SETTING_KIND_ADVANCED", "settings_8h.html#a741e10146f6edd6e0e23750f8d8e7847a2c72177d99cb8a08220d3b14628793c4", null ],
+      [ "TOAST_SETTING_KIND_DEBUG", "settings_8h.html#a741e10146f6edd6e0e23750f8d8e7847a94a84ece8d4fdc5467a333950a323b1a", null ],
+      [ "TOAST_SETTING_KIND_USER", "settings_8h.html#a741e10146f6edd6e0e23750f8d8e7847ad0b7a30b761b2b266163e9865cd42720", null ]
+    ] ],
+    [ "toast_settings_count", "settings_8h.html#ac72d4afee017111a661bd009482431aa", null ],
+    [ "toast_settings_get_desc", "settings_8h.html#a83478798bfdb6c5c9ecb850817b4a9d5", null ],
+    [ "toast_settings_get_asset_type", "settings_8h.html#ab142779b9711a67355305ece5a4774f3", null ],
+    [ "toast_settings_get_unit", "settings_8h.html#aead737a8d07b5479e8ab9ab1ccbc3408", null ],
+    [ "toast_settings_get_option", "settings_8h.html#ac9e19decb6a14570c71ef28b895f79cd", null ],
+    [ "toast_settings_get_bool", "settings_8h.html#a0f3c477a6d8472cf821390404ade72ac", null ],
+    [ "toast_settings_get_int", "settings_8h.html#a147452e07f9ebd51d0d10bd9d3f5c012", null ],
+    [ "toast_settings_get_float", "settings_8h.html#aec014de0e0dc8241aa9a3e077f73b0bb", null ],
+    [ "toast_settings_get_string", "settings_8h.html#abc3021de9bf90601778e770c42a4e424", null ],
+    [ "toast_settings_set_bool", "settings_8h.html#ac4a14f10c78da5f3d314792b9c13b829", null ],
+    [ "toast_settings_set_int", "settings_8h.html#a1a0e47dedfce5da88825f7264f9419aa", null ],
+    [ "toast_settings_set_float", "settings_8h.html#ae4a4d8afccf6a6a2ebf589d754a45586", null ],
+    [ "toast_settings_set_string", "settings_8h.html#a657b2614705349bae139bfdc8629789d", null ],
+    [ "toast_settings_reset", "settings_8h.html#ad00015009cd20278a0937e2ede640092", null ],
+    [ "toast_settings_reset_all", "settings_8h.html#a0818d3afdddfdacb34b70a2ca10e4b47", null ],
+    [ "toast_settings_save", "settings_8h.html#a67b6e427396b77c1587e8efd2f6e3f0d", null ],
+    [ "toast_settings_save_group", "settings_8h.html#af2f06c8fea37e6c5395178f08978b8ec", null ],
+    [ "toast_settings_is_dirty", "settings_8h.html#ab11a0ee6757ca55622145996bd592c28", null ],
+    [ "toast_settings_active_path", "settings_8h.html#a5dd6e76b9b513c2a02bf0163da4dbd1d", null ],
+    [ "toast_settings_get_text", "settings_8h.html#a5692dcb6b6ec2d837120273c03a8cf90", null ],
+    [ "toast_settings_get_default_text", "settings_8h.html#a0d0b2ec8f7d9b9e1626663e8409c7ec5", null ],
+    [ "toast_settings_set_text", "settings_8h.html#a98b8374e716a05651c99e89b136e96ba", null ],
+    [ "toast_settings_last_error", "settings_8h.html#a2bc895b98b354859f6ad01bf46d5cc0d", null ],
+    [ "toast_settings_is_overridden", "settings_8h.html#aa03239b57881d9f4bce3e1b35f23e371", null ],
+    [ "toast_settings_restore", "settings_8h.html#a5fa0f2d1c8cb46aac78e7db358a725c5", null ],
+    [ "toast_settings_cook", "settings_8h.html#aeebcccf09f9f347affedfefb547683dc", null ]
+];

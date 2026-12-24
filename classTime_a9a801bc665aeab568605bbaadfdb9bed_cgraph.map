@@ -1,0 +1,9 @@
+<map id="Time::snapshot" name="Time::snapshot">
+<area shape="rect" id="Node000001" title="Reads every value at once, retrying until both clocks give a consistent set." alt="" coords="5,44,127,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/atomic/atomic_thread_fence.html#" title=" " alt="" coords="175,5,318,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,45,162,42,157,43,128,51"/>
+<area shape="rect" id="Node000003" href="$classTime.html#af77c34d6a929724e080d98ada982a54f" title="Returns seconds since the engine started." alt="" coords="192,74,300,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,66,180,76,174,77,127,71"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/high_resolution_clock/now.html#" title=" " alt="" coords="366,65,567,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="301,85,353,88,348,88,301,90"/>
+</map>

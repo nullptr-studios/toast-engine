@@ -1,0 +1,11 @@
+<map id="steam::lobby::members" name="steam::lobby::members">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,181,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="56,29,51,20,55,11,70,5,93,3,118,5,133,14,128,14,117,10,93,8,71,10,59,15,56,20,61,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="430,29,589,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,32,229,29,305,26,382,29,417,33,412,33,382,34,305,31,229,34,182,37"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1lobby.html#ad74f9bd23817c78cdd1d13430bcf1f2e" title=" " alt="" coords="229,67,382,94"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="176,55,216,64,211,65,175,60"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="474,28,469,20,473,11,487,5,510,3,534,5,548,14,543,14,532,10,510,8,489,10,477,15,474,20,479,30"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="382,64,413,61,418,60,383,69"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="270,65,264,58,269,48,283,42,305,40,329,43,344,52,339,51,328,48,305,45,284,47,273,52,270,57,275,67"/>
+</map>

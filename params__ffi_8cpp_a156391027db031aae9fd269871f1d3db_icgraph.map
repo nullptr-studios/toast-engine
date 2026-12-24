@@ -1,0 +1,9 @@
+<map id="toast_settings_save_group" name="toast_settings_save_group">
+<area shape="rect" id="Node000001" title="Writes one group to disk, waits up to 2 s." alt="" coords="430,29,581,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="537,13,526,10,506,8,487,10,475,15,470,21,471,30,467,27,465,19,472,10,485,5,506,3,528,5,542,14"/>
+<area shape="rect" id="Node000002" href="$settings_8h.html#a1a0e47dedfce5da88825f7264f9419aa" title="Writes an integer setting, also works on float settings." alt="" coords="218,38,382,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="412,52,383,54,382,49,417,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="333,22,323,19,300,16,279,18,267,23,264,29,269,38,264,36,259,29,263,19,277,13,300,11,324,14,339,23"/>
+<area shape="rect" id="Node000003" href="$params__ffi_8cpp.html#a1832d61e107c97497ca4185ec0f7caed" title="Writes an integer setting to the authoring layer and waits briefly for it to apply,..." alt="" coords="5,38,170,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="200,52,170,54,170,49,205,51"/>
+</map>

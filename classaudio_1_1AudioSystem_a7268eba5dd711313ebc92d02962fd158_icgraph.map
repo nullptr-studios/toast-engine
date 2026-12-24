@@ -1,0 +1,5 @@
+<map id="audio::AudioSystem::getOrCreateInstance" name="audio::AudioSystem::getOrCreateInstance">
+<area shape="rect" id="Node000001" title="Returns the shared instance of an event, creating it the first time." alt="" coords="205,5,368,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#ad25151cfa9f13d2fb532adffcdab4be6" title="Starts the shared instance of an event, or restarts it if it&#39;s already playing." alt="" coords="5,5,157,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,28,157,30,157,25,192,27"/>
+</map>

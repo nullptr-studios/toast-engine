@@ -1,0 +1,17 @@
+<map id="toast::lua::_detail::pushTable" name="toast::lua::_detail::pushTable">
+<area shape="rect" id="Node000001" title="Pushes the table at a dotted global path, creating missing (or non&#45;table) links." alt="" coords="376,76,510,121"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="471,60,461,57,443,55,426,57,416,61,412,67,413,77,408,74,407,66,413,57,425,51,443,49,463,52,476,61"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a610d602194e3d2468d1b77ec2afe7727" title="Sets one entry in one interpreter." alt="" coords="194,29,328,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="358,77,328,72,328,66,363,77"/>
+<area shape="rect" id="Node000065" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="194,123,328,167"/>
+<area shape="poly" id="edge7_Node000001_Node000065" title=" " alt="" coords="363,119,329,130,328,125,358,120"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="288,14,279,10,261,8,244,10,234,14,230,21,230,30,226,28,224,19,230,10,243,5,261,3,280,5,294,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1bindings.html#ab015f1e3702c36995f20ebaa81e4fb7f" title="Installs every registered function, value, table and class metatable into one interpreter." alt="" coords="5,29,146,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="175,53,147,54,145,49,180,51"/>
+<area shape="rect" id="Node000066" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="8,123,143,167"/>
+<area shape="poly" id="edge5_Node000002_Node000066" title=" " alt="" coords="204,81,123,124,121,120,199,82"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="104,15,94,10,75,8,58,10,48,15,44,21,45,29,40,29,38,19,45,10,57,5,76,3,95,5,109,13"/>
+<area shape="poly" id="edge6_Node000066_Node000066" title=" " alt="" coords="104,107,94,104,75,101,58,103,48,108,44,114,45,123,40,122,38,113,45,104,57,98,76,96,95,98,109,107"/>
+<area shape="poly" id="edge9_Node000065_Node000066" title=" " alt="" coords="175,145,143,148,143,142,181,145"/>
+<area shape="poly" id="edge8_Node000065_Node000065" title=" " alt="" coords="288,107,279,104,261,101,244,103,234,108,230,114,230,124,226,121,224,113,230,104,243,98,261,96,280,98,294,107"/>
+</map>

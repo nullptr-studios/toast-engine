@@ -1,0 +1,7 @@
+<map id="toast::PlayWorkspace::registerInteraction" name="toast::PlayWorkspace::registerInteraction">
+<area shape="rect" id="Node000001" title="Keeps two nodes out of the same parallel batch." alt="" coords="5,5,167,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#ac51a700a6f5a28f42c3643f9f747b9e5" title="Records that two nodes touch each other&#39;s Lua, both ways." alt="" coords="215,5,368,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,25,202,27,196,28,167,30"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a4808a2de43f42a53b25bfd031285622e" title="Invalidates cached tick plans (toast::lua::invalidatePlacement() calls this)." alt="" coords="416,5,623,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,25,403,28,398,28,369,30"/>
+</map>

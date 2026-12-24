@@ -1,0 +1,9 @@
+<map id="editor::EditorExtension::sendDebugViews" name="editor::EditorExtension::sendDebugViews">
+<area shape="rect" id="Node000001" title="Sends the renderer&#39;s debug view names as ViewportDebugViews, empty with no viewport." alt="" coords="440,40,609,85"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="223,5,392,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="422,46,392,44,392,39,427,46"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1EditorExtension.html#a4950f4d844566280abdac2769cf5eb6b" title="Tells the renderer what to draw this frame." alt="" coords="223,75,392,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="427,78,393,86,392,81,422,79"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1EditorExtension.html#ad70ebb448017f672e769b4a1dc0e8568" title="Pushes the active workspace&#39;s state to the viewport, or flies the debug camera when none is open." alt="" coords="5,75,175,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="205,97,175,100,175,94,210,97"/>
+</map>

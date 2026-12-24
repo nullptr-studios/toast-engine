@@ -1,0 +1,7 @@
+<map id="scripting::LuaState::retireOrLeak" name="scripting::LuaState::retireOrLeak">
+<area shape="rect" id="Node000001" title="retire() if the pool exists; after shutdown, leaks the destroyer so it never touches a closed state" alt="" coords="231,40,373,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a3ab9f9b9a11b04107affcecec2c08b5e" title="Kills the token, drops event subscriptions, releases the placement and retires the instances." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,48,183,45,183,40,218,48"/>
+<area shape="rect" id="Node000003" href="$structscripting_1_1LuaCallback_1_1Shared.html#abbf193975d43292e1dc7702e63d2b655" title="Releases the registry reference on the owning interpreter, whichever thread drops the last copy." alt="" coords="12,75,176,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,77,177,86,176,81,218,76"/>
+</map>

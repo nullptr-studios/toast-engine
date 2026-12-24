@@ -1,0 +1,10 @@
+<map id="toast::Workspace::rulerMouseButton" name="toast::Workspace::rulerMouseButton">
+<area shape="rect" id="Node000001" title="Handles a mouse button while the ruler tool is selected." alt="" coords="5,5,220,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#aa02c33f1ff71e2705407007535cd5a01" title="Returns the snapped point under the mouse for the ruler." alt="" coords="268,14,472,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,25,255,27,249,28,220,30"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#abd714c25470ba4826abdbfd959b7693e" title="Builds a world ray through a viewport pixel." alt="" coords="794,14,1005,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="472,25,781,27,776,28,472,30"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#ab5dbcd504b7eb244945401bdf1ec3319" title="Casts the mouse ray into the scene with toast::picking." alt="" coords="520,39,746,67"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="472,35,507,41,502,41,472,40"/>
+<area shape="poly" id="edge4_Node000007_Node000003" title=" " alt="" coords="747,40,776,39,782,39,747,45"/>
+</map>

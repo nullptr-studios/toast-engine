@@ -1,0 +1,11 @@
+<map id="engine/src/toast/hash.hpp" name="engine/src/toast/hash.hpp">
+<area shape="rect" id="Node000001" title="Small constexpr hash helpers built on splitmix64." alt="" coords="5,5,194,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/bit.html" title=" " alt="" coords="28,81,67,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,36,68,70,63,67,92,31"/>
+<area shape="rect" id="Node000003" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="90,81,213,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="109,31,136,68,131,69,108,36"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="70,157,140,184"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="145,108,123,146,119,142,141,111"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="164,157,230,184"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="161,107,183,144,178,143,158,112"/>
+</map>

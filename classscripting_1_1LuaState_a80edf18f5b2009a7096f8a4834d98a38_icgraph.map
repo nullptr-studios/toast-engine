@@ -1,0 +1,29 @@
+<map id="scripting::LuaState::acquire" name="scripting::LuaState::acquire">
+<area shape="rect" id="Node000001" title="Locks an entry and records ownership on this thread; runs pending destroyers on the outermost lock." alt="" coords="401,344,543,389"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a27985e66ea59ee5b0587da81ddbb8363" title="Locks an interpreter, waiting only when that can&#39;t deadlock." alt="" coords="211,284,353,329"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="384,340,354,331,353,326,389,339"/>
+<area shape="rect" id="Node000016" href="$classscripting_1_1LuaState.html#ac76b46bd2452e86884ca708cb6d961f1" title="Runs cleanup that has to touch an interpreter (unref, destroy tables) without blocking." alt="" coords="13,539,155,583"/>
+<area shape="poly" id="edge13_Node000001_Node000016" title=" " alt="" coords="383,354,342,355,296,359,252,371,212,394,198,408,191,423,187,456,184,492,177,510,165,528,150,540,147,536,161,525,173,508,179,491,181,456,186,422,194,405,209,390,250,367,295,354,341,349,388,352"/>
+<area shape="rect" id="Node000020" href="$classscripting_1_1LuaState.html#a5f55000fae7abb622cd23029339332f1" title="Tries once, never waits." alt="" coords="211,404,353,449"/>
+<area shape="poly" id="edge14_Node000001_Node000020" title=" " alt="" coords="384,394,354,406,352,401,389,392"/>
+<area shape="rect" id="Node000021" href="$classscripting_1_1LuaState.html#a978a3d4d59979d461f39cd9e1c9e9ba8" title="Drops every event subscription, runs pending destroyers and closes every interpreter." alt="" coords="211,473,353,518"/>
+<area shape="poly" id="edge15_Node000001_Node000021" title=" " alt="" coords="437,397,398,432,354,463,334,475,332,470,352,459,395,428,432,400"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#aeb01d798273672d0ad55346e4b9160f0" title="Picks an interpreter for a new script runtime." alt="" coords="13,75,155,119"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="261,270,221,202,193,166,161,134,146,122,145,117,164,130,197,162,225,199,266,270"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a99abd7f567832bb69c4d28739758b61a" title="Runs two full GC cycles on every interpreter this thread can lock (two so finalizers&#39; garbage goes to..." alt="" coords="13,168,155,213"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="236,275,161,227,140,216,139,211,164,223,241,273"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a1455b0c92a2e8516e632c8373aa6cafb" title="Runs queued destroyers until none are left (a destroyer may queue more)." alt="" coords="13,5,155,50"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="264,270,215,156,187,101,161,64,148,53,147,48,165,60,191,98,220,154,269,269"/>
+<area shape="rect" id="Node000014" href="$classscripting_1_1LuaState.html#a1b20973bc0f8f4f552d7f66dcd156b2a" title=" " alt="" coords="13,237,155,282"/>
+<area shape="poly" id="edge7_Node000002_Node000014" title=" " alt="" coords="193,287,157,279,155,274,198,285"/>
+<area shape="rect" id="Node000015" href="$classscripting_1_1LuaState.html#a807b197acc8a7fe9cd79f5fcc20b57f7" title="Rebuilds Events, the node/asset type markers and Schemas everywhere, after extensions load or unload." alt="" coords="5,331,163,375"/>
+<area shape="poly" id="edge8_Node000002_Node000015" title=" " alt="" coords="193,328,164,337,162,332,198,325"/>
+<area shape="poly" id="edge10_Node000002_Node000016" title=" " alt="" coords="218,340,213,349,199,373,192,395,191,438,188,482,180,505,165,528,151,540,148,536,161,525,176,502,183,481,185,438,187,394,194,371,209,346,221,336"/>
+<area shape="rect" id="Node000017" href="$classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,..." alt="" coords="13,400,155,445"/>
+<area shape="poly" id="edge11_Node000002_Node000017" title=" " alt="" coords="225,339,212,350,189,370,164,390,143,402,140,397,161,385,185,366,209,346,229,335"/>
+<area shape="rect" id="Node000019" href="$classscripting_1_1LuaState.html#a2d25ff233ef480994b93f7d9872d9476" title="Undoes one assign()." alt="" coords="13,469,155,514"/>
+<area shape="poly" id="edge12_Node000002_Node000019" title=" " alt="" coords="219,340,213,349,196,377,190,404,183,431,165,459,150,471,146,467,161,455,179,429,185,402,191,375,209,346,223,336"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="114,154,104,149,84,147,66,149,54,153,50,159,51,167,46,167,45,158,51,149,64,143,84,141,105,144,119,151"/>
+<area shape="poly" id="edge6_Node000005_Node000001" title=" " alt="" coords="155,56,164,60,257,133,340,213,409,287,456,344,450,344,405,291,336,217,253,137,161,65,157,61"/>
+<area shape="poly" id="edge9_Node000015_Node000015" title=" " alt="" coords="114,316,104,312,84,309,66,311,54,316,50,322,51,330,46,330,45,321,51,312,64,306,84,304,105,306,119,314"/>
+</map>

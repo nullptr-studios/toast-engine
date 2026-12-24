@@ -1,0 +1,15 @@
+<map id="input::InputExtension::destroy" name="input::InputExtension::destroy">
+<area shape="rect" id="Node000001" title="Called last, just before the instance is deleted and the library freed." alt="" coords="5,72,165,117"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga10f654f0b4ac92cc14a2e2d86bb06061" title="Quits SDL and removes the windows and window classes it leaves behind on Windows." alt="" coords="243,40,373,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,77,230,68,225,70,166,83"/>
+<area shape="rect" id="Node000007" href="$group__api__ext__input.html#ga8b59532dd8f75995ac71c72bf75ae7e8" title="Destroys every tracker, before the library unloads." alt="" coords="213,118,403,146"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="165,105,209,114,204,115,165,110"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="269,39,263,32,268,22,283,16,308,14,334,16,350,25,344,25,333,21,308,19,285,21,272,26,269,31,275,41"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#ab6fe7181d5654257574c0af60039e169" title="Removes SDL&#39;s window classes that point into this library." alt="" coords="451,29,631,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="373,51,438,52,433,53,374,56"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="497,27,495,19,503,10,518,5,541,3,566,5,583,14,578,14,565,10,541,8,519,10,506,15,500,21,501,30"/>
+<area shape="poly" id="edge6_Node000007_Node000007" title=" " alt="" coords="269,116,263,109,268,99,283,93,308,91,334,94,350,103,344,102,333,99,308,96,285,98,272,103,269,109,274,118"/>
+<area shape="rect" id="Node000008" href="$trackpad_8cpp.html#a97873fd671133745d4fc5eb59187b2ab" title="Stops tracking and unhooks the window after its last tracker, from any thread." alt="" coords="454,122,628,150"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="404,131,441,134,436,134,404,136"/>
+<area shape="poly" id="edge8_Node000008_Node000008" title=" " alt="" coords="501,120,495,113,500,103,516,97,541,95,569,98,585,107,580,106,567,103,541,100,517,102,503,107,500,113,506,122"/>
+</map>

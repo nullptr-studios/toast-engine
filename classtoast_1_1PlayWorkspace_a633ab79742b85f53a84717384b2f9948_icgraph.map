@@ -1,0 +1,5 @@
+<map id="toast::PlayWorkspace::paused" name="toast::PlayWorkspace::paused">
+<area shape="rect" id="Node000001" title="Returns the pause state set by WorkspacePause." alt="" coords="215,5,376,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1PlayWorkspace.html#a2672890ad64d1ccf0a683d7496165a74" title="Tells the engine whether game time moves." alt="" coords="5,5,167,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,28,167,30,167,25,202,27"/>
+</map>

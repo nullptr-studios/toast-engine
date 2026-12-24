@@ -1,5 +1,19 @@
 <map id="event::SignalConnection" name="event::SignalConnection">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,106,185,134"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title=" " alt="" coords="52,5,138,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,47,98,106,92,105,93,50"/>
+<area shape="rect" id="Node000001" title="One connection as the signal panel lists it." alt="" coords="238,285,417,313"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="29,132,116,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,172,109,218,126,241,147,259,190,280,240,294,234,294,189,285,144,264,122,244,104,221,82,177"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,14,108,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="61,54,73,131,68,131,60,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="148,132,234,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="195,172,208,218,218,240,233,259,250,273,271,285,266,284,247,277,229,263,214,243,203,219,193,177"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="131,5,270,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="199,64,195,132,190,130,196,68"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="258,132,396,159"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="329,173,330,286,325,284,325,176"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="420,132,469,159"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="437,172,416,218,385,263,354,287,352,283,381,259,412,216,432,175"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="496,123,647,168"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="570,181,559,226,548,246,533,263,514,274,486,282,417,293,417,288,484,277,512,269,530,259,544,243,554,224,566,185"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="507,14,635,42"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="573,55,573,124,569,121,569,59"/>
 </map>

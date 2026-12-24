@@ -1,0 +1,16 @@
+<map id="toast::params::DirectoryConfigSource::write" name="toast::params::DirectoryConfigSource::write">
+<area shape="rect" id="Node000001" title="Replaces one group&#39;s document." alt="" coords="5,117,185,162"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/copy_file.html#" title=" " alt="" coords="233,5,416,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,114,171,77,231,42,249,37,244,40,234,47,174,82,125,118"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="241,57,408,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,114,228,104,224,106,184,119"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1DirectoryConfigSource.html#acfd2c89d2723b5d3aa828fce529054a3" title="Returns the file a group is stored in." alt="" coords="464,117,643,162"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="185,137,450,137,447,142,185,142"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1DirectoryConfigSource.html#ae7ba27300ef478f160bbc34156990495" title="Reads one group&#39;s document." alt="" coords="235,177,414,222"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="183,159,224,172,219,173,183,165"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/rename.html#" title=" " alt="" coords="237,245,412,273"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="124,159,174,196,234,231,249,240,244,239,231,236,171,201,123,165"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="411,174,448,167,454,165,413,179"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/is_regular_file.html#" title=" " alt="" coords="486,186,622,231"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="414,200,473,205,468,205,415,205"/>
+</map>

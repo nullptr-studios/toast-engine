@@ -1,0 +1,5 @@
+<map id="input::InputFrame::connected" name="input::InputFrame::connected">
+<area shape="rect" id="Node000001" title="Says whether there&#39;s a device to read, every frame starts as connected." alt="" coords="233,5,377,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="5,5,185,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,28,185,30,185,25,220,27"/>
+</map>

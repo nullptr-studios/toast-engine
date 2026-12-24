@@ -1,0 +1,21 @@
+<map id="audio::AmbienceVolume::onVolumeTick" name="audio::AmbienceVolume::onVolumeTick">
+<area shape="rect" id="Node000001" title="Counts down and plays the next event." alt="" coords="5,92,185,136"/>
+<area shape="rect" id="Node000002" href="$classTime.html#a5d8b05a35a919de63363f69777337cba" title="Returns the simulation delta of the current frame." alt="" coords="275,5,370,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,89,181,65,232,42,262,33,258,37,234,47,183,70,138,93"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioVolume.html#ae03364e83ce9633e52a6ed1144774699" title="Tells whether any listener is inside." alt="" coords="247,57,398,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,98,233,91,229,95,186,102"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AmbienceVolume.html#a99b68d8e4e03618274743734f216e2ac" title="Picks the wait until the next event." alt="" coords="233,126,412,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,125,220,131,215,134,186,130"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AmbienceVolume.html#a99a8bd16e034691f91173ab59f7d45cb" title="Plays one random event at a random spot." alt="" coords="233,221,412,266"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="136,134,271,211,266,214,136,139"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="511,109,589,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="412,136,498,128,493,130,413,141"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="474,161,626,206"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="409,218,462,206,457,208,410,223"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="460,229,640,257"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="412,241,447,243,441,244,413,246"/>
+<area shape="rect" id="Node000015" href="$classaudio_1_1AmbienceVolume.html#a11bd39466fc10eebc5a63d17e2814f1b" title="Picks one of the events that are loaded." alt="" coords="460,281,640,326"/>
+<area shape="poly" id="edge8_Node000006_Node000015" title=" " alt="" coords="409,263,451,276,445,276,409,269"/>
+<area shape="rect" id="Node000016" href="$classaudio_1_1AmbienceVolume.html#ad60324866b34d9cbcd7b681d07233dea" title="Picks a spot inside the box." alt="" coords="460,350,640,395"/>
+<area shape="poly" id="edge9_Node000006_Node000016" title=" " alt="" coords="353,263,403,300,461,336,474,344,468,343,459,340,400,304,352,269"/>
+</map>

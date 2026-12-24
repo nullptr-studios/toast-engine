@@ -1,0 +1,6 @@
+<map id="toast::extensions::writeRequirements" name="toast::extensions::writeRequirements">
+<area shape="rect" id="Node000001" title="Rewrites only the dependencies array of the project file." alt="" coords="5,29,151,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="47,28,46,19,51,11,62,5,78,3,95,5,107,13,101,14,93,10,78,8,64,10,55,14,51,21,52,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="199,38,273,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,49,186,51,181,52,151,54"/>
+</map>

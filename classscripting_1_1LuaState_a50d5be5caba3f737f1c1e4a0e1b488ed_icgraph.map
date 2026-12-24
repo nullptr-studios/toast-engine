@@ -1,0 +1,101 @@
+<map id="scripting::LuaState::get" name="scripting::LuaState::get">
+<area shape="rect" id="Node000001" title=" " alt="" coords="695,1190,867,1218"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a00a3d01ac6f3617d210919bd78ef9b20" title="Allocates the plain (non&#45;instance) nodes of a prefab on the thread pool and builds their scripts." alt="" coords="482,101,633,146"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="777,1173,774,1030,758,803,741,672,718,535,686,398,645,266,630,232,612,200,578,149,577,144,616,197,635,230,650,264,691,396,723,534,746,671,763,803,779,1030,782,1175"/>
+<area shape="rect" id="Node000030" href="$classscripting_1_1ScriptRuntime.html#ad638c7dd7e12427bd1ddf53ee0f545ca" title="Runs one lifecycle phase on every script that defines it, in attach order." alt="" coords="237,1560,414,1605"/>
+<area shape="poly" id="edge4_Node000001_Node000030" title=" " alt="" coords="780,1231,775,1304,756,1397,739,1445,716,1492,686,1533,649,1568,622,1585,594,1597,533,1609,471,1611,415,1605,414,1600,471,1605,532,1604,592,1592,620,1580,646,1564,682,1530,711,1489,734,1443,751,1395,770,1304,778,1235"/>
+<area shape="rect" id="Node000032" href="$classscripting_1_1ScriptRuntime.html#ad2b046c776b4ca96d550651c5c1d5fc6" title="Event delivery for method subscriptions." alt="" coords="237,1024,414,1069"/>
+<area shape="poly" id="edge6_Node000001_Node000032" title=" " alt="" coords="768,1174,752,1134,727,1085,692,1038,670,1018,646,1002,600,984,561,983,469,1002,425,1012,384,1025,381,1021,423,1007,467,997,561,978,601,979,649,997,673,1014,695,1034,731,1082,757,1132,774,1175"/>
+<area shape="rect" id="Node000033" href="$classscripting_1_1ScriptRuntime.html#a6d7debcb045c7072682e90f2c57c0389" title="Calls a script function with arguments taken from another Lua stack." alt="" coords="469,1012,646,1057"/>
+<area shape="poly" id="edge8_Node000001_Node000033" title=" " alt="" coords="757,1178,710,1125,679,1097,646,1071,627,1060,626,1055,649,1067,683,1093,714,1122,763,1178"/>
+<area shape="rect" id="Node000034" href="$classscripting_1_1LuaCallback.html#a8049cbbce9b6e6bc18e74f57b7c7fb5f" title="Captures a Lua function value." alt="" coords="476,277,640,322"/>
+<area shape="poly" id="edge10_Node000001_Node000034" title=" " alt="" coords="776,1173,766,1056,744,877,727,773,705,666,678,559,645,455,610,382,576,325,575,320,614,379,650,453,683,557,710,665,732,773,749,876,771,1056,781,1175"/>
+<area shape="rect" id="Node000045" href="$classscripting_1_1ScriptDispatch.html#ac9d818c9acc76d9a0a9b047873f18b20" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="468,467,647,511"/>
+<area shape="poly" id="edge18_Node000001_Node000045" title=" " alt="" coords="772,1174,756,1087,730,959,692,811,645,663,607,579,573,514,573,509,612,577,650,661,698,810,735,958,762,1086,778,1175"/>
+<area shape="rect" id="Node000056" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="476,675,640,719"/>
+<area shape="poly" id="edge22_Node000001_Node000056" title=" " alt="" coords="773,1174,759,1103,734,1004,697,894,673,839,645,788,617,751,588,722,587,717,621,748,650,785,678,837,702,892,739,1003,764,1102,778,1175"/>
+<area shape="rect" id="Node000060" href="$namespacetoast_1_1lua_1_1__detail.html#a6c44b9d029428a697df192696a6cd6f1" title="Runs fn on every interpreter this thread can lock right now." alt="" coords="484,823,631,867"/>
+<area shape="poly" id="edge27_Node000001_Node000060" title=" " alt="" coords="773,1174,761,1115,737,1036,721,995,700,954,675,916,645,882,632,870,632,865,649,878,679,912,704,951,725,993,742,1035,766,1113,778,1175"/>
+<area shape="rect" id="Node000136" href="$classscripting_1_1ScriptRuntime.html#a2432b12ed7d0969c21cc7ede835aa61a" title=" " alt="" coords="469,892,646,937"/>
+<area shape="poly" id="edge36_Node000001_Node000136" title=" " alt="" coords="768,1174,752,1129,726,1072,690,1011,646,958,622,940,621,934,649,954,695,1008,731,1069,757,1127,774,1176"/>
+<area shape="rect" id="Node000137" href="$classscripting_1_1ScriptRuntime.html#afee07c9c3710d3e3f10a56348deab676" title="Reads a var of one script by path; locks." alt="" coords="469,1151,646,1195"/>
+<area shape="poly" id="edge38_Node000001_Node000137" title=" " alt="" coords="677,1191,648,1188,646,1183,683,1189"/>
+<area shape="rect" id="Node000138" href="$classscripting_1_1ScriptRuntime.html#a1470ea349c6cd30616361224efeee61c" title=" " alt="" coords="469,1081,646,1126"/>
+<area shape="poly" id="edge39_Node000001_Node000138" title=" " alt="" coords="736,1183,646,1141,620,1129,619,1124,648,1136,741,1182"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="490,1271,625,1299"/>
+<area shape="poly" id="edge41_Node000001_Node000019" title=" " alt="" coords="731,1226,648,1261,611,1273,608,1268,646,1256,736,1223"/>
+<area shape="rect" id="Node000139" href="$namespacescripting_1_1__detail.html#adb16287b080a4de78acba35b14e9125b" title="Delivers one event to one Lua subscription; runs on whatever thread sent the event." alt="" coords="493,1347,622,1391"/>
+<area shape="poly" id="edge42_Node000001_Node000139" title=" " alt="" coords="749,1229,649,1312,597,1348,594,1344,646,1308,754,1226"/>
+<area shape="rect" id="Node000140" href="$classtoast_1_1Node.html#ab509899d9380cb3a7548737407658edc" title="Throws away the script runtime and builds a new one from m_scripts." alt="" coords="470,1219,646,1247"/>
+<area shape="poly" id="edge44_Node000001_Node000140" title=" " alt="" coords="677,1218,647,1224,645,1219,682,1216"/>
+<area shape="rect" id="Node000144" href="$namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="493,1440,622,1485"/>
+<area shape="poly" id="edge48_Node000001_Node000144" title=" " alt="" coords="768,1230,721,1314,687,1362,649,1406,602,1442,599,1437,646,1402,683,1358,716,1312,764,1233"/>
+<area shape="rect" id="Node000148" href="$classscripting_1_1LuaState.html#a2bef9ed3033e322f60872f4a31e16b44" title="retire() if the pool exists; after shutdown, leaks the destroyer so it never touches a closed state" alt="" coords="486,1629,629,1674"/>
+<area shape="poly" id="edge51_Node000001_Node000148" title=" " alt="" coords="779,1231,772,1307,751,1407,734,1461,712,1515,684,1566,649,1612,626,1631,623,1626,645,1608,679,1563,707,1513,729,1459,746,1406,767,1306,776,1235"/>
+<area shape="rect" id="Node000149" href="$classscripting_1_1ScriptRuntime.html#a3ab9f9b9a11b04107affcecec2c08b5e" title="Kills the token, drops event subscriptions, releases the placement and retires the instances." alt="" coords="237,1659,414,1703"/>
+<area shape="poly" id="edge58_Node000001_Node000149" title=" " alt="" coords="778,1231,764,1337,738,1475,720,1544,700,1606,676,1656,649,1688,620,1706,587,1718,554,1724,519,1726,451,1720,392,1707,392,1701,452,1715,519,1721,553,1719,586,1713,617,1701,646,1684,671,1653,695,1604,715,1543,733,1474,759,1336,775,1235"/>
+<area shape="rect" id="Node000151" href="$classscripting_1_1ScriptRuntime.html#afbdab921916ec6d89430c9a02eb64f51" title="Picks an interpreter and loads every script on it, in order." alt="" coords="469,1509,646,1554"/>
+<area shape="poly" id="edge53_Node000001_Node000151" title=" " alt="" coords="776,1231,763,1289,738,1360,701,1434,677,1468,649,1499,633,1511,630,1506,646,1495,673,1465,696,1431,733,1358,758,1288,773,1235"/>
+<area shape="rect" id="Node000154" href="$classscripting_1_1ScriptRuntime.html#a59d87391898f3dac45bbe86455a085e5" title="Writes a var of one script by path; locks." alt="" coords="469,1749,646,1794"/>
+<area shape="poly" id="edge57_Node000001_Node000154" title=" " alt="" coords="782,1230,781,1325,775,1388,764,1457,748,1529,724,1601,692,1670,649,1732,627,1751,624,1746,645,1729,687,1667,719,1599,743,1527,759,1456,770,1387,775,1325,779,1235"/>
+<area shape="rect" id="Node000157" href="$classtoast_1_1World.html#a992d98105709ad722f0f30bf1a879a42" title="Waits for running loads, then destroys the root and global trees." alt="" coords="480,1818,635,1846"/>
+<area shape="poly" id="edge59_Node000001_Node000157" title=" " alt="" coords="779,1231,767,1356,741,1529,724,1617,703,1697,678,1763,664,1788,649,1808,634,1820,632,1815,645,1804,660,1786,673,1761,698,1695,718,1615,736,1528,761,1356,776,1235"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="250,29,400,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="467,98,401,77,398,72,471,95"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="362,15,349,10,325,8,304,10,290,15,285,21,286,29,281,29,280,19,287,10,303,5,325,3,350,5,367,13"/>
+<area shape="rect" id="Node000031" href="$classscripting_1_1ScriptRuntime.html#a167c2cd32b4cc951e5caf171cb3f5394" title="Not copyable." alt="" coords="5,1109,183,1154"/>
+<area shape="poly" id="edge5_Node000030_Node000031" title=" " alt="" coords="239,1551,229,1543,192,1495,163,1442,140,1386,123,1330,102,1227,96,1157,97,1152,107,1226,128,1328,145,1384,168,1440,197,1492,233,1539,244,1551"/>
+<area shape="poly" id="edge7_Node000032_Node000031" title=" " alt="" coords="247,1077,159,1111,155,1107,250,1072"/>
+<area shape="poly" id="edge9_Node000033_Node000031" title=" " alt="" coords="480,1064,421,1084,297,1108,185,1124,182,1120,296,1103,419,1078,484,1061"/>
+<area shape="rect" id="Node000035" href="$classtoast_1_1lua_1_1Function.html#a5a3b6f0ac6f8e46b0fc3052c5e58e9a8" title="Captures the function at a stack slot." alt="" coords="253,243,398,287"/>
+<area shape="poly" id="edge11_Node000034_Node000035" title=" " alt="" coords="458,287,400,278,397,274,463,284"/>
+<area shape="rect" id="Node000038" href="$classscripting_1_1LuaCallback.html#ac983faf8667508a339cb5ba1b721c8f1" title="Empty callback; operator bool is false and every call returns false/nullopt." alt="" coords="243,312,408,357"/>
+<area shape="poly" id="edge13_Node000034_Node000038" title=" " alt="" coords="458,325,410,333,406,329,462,321"/>
+<area shape="rect" id="Node000041" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="23,159,165,203"/>
+<area shape="poly" id="edge15_Node000034_Node000041" title=" " alt="" coords="518,268,473,236,419,209,354,191,286,182,222,178,167,178,164,174,222,173,287,177,355,186,421,204,476,232,523,266"/>
+<area shape="rect" id="Node000044" href="$classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" title="listener:subscribe(Events.X, &quot;method&quot; | fn)" alt="" coords="238,99,412,143"/>
+<area shape="poly" id="edge16_Node000034_Node000044" title=" " alt="" coords="526,266,479,216,418,165,388,146,386,141,422,160,483,212,531,265"/>
+<area shape="poly" id="edge12_Node000035_Node000035" title=" " alt="" coords="362,229,349,224,325,221,304,223,290,228,285,234,286,242,281,242,280,233,287,224,303,218,325,216,350,219,367,226"/>
+<area shape="poly" id="edge14_Node000038_Node000034" title=" " alt="" coords="421,309,477,301,473,305,425,313"/>
+<area shape="poly" id="edge17_Node000044_Node000041" title=" " alt="" coords="221,150,168,164,164,161,225,145"/>
+<area shape="rect" id="Node000046" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="249,432,402,477"/>
+<area shape="poly" id="edge19_Node000045_Node000046" title=" " alt="" coords="451,475,404,468,401,463,455,472"/>
+<area shape="rect" id="Node000048" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="249,501,402,546"/>
+<area shape="poly" id="edge20_Node000045_Node000048" title=" " alt="" coords="451,506,404,514,401,510,455,503"/>
+<area shape="rect" id="Node000055" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="256,380,394,408"/>
+<area shape="poly" id="edge21_Node000045_Node000055" title=" " alt="" coords="501,460,419,422,388,411,386,406,421,417,506,458"/>
+<area shape="rect" id="Node000057" href="$classscripting_1_1LuaCallback.html#a82ce12945d3382b63615de5d45000ae6" title="Calls the function with no arguments, ignoring its result." alt="" coords="243,571,408,615"/>
+<area shape="poly" id="edge23_Node000056_Node000057" title=" " alt="" coords="499,668,419,630,392,618,390,613,421,625,504,666"/>
+<area shape="rect" id="Node000058" href="$classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" title="Calls the function and reads a boolean result, never queues." alt="" coords="243,709,408,754"/>
+<area shape="poly" id="edge25_Node000056_Node000058" title=" " alt="" coords="458,713,410,722,406,717,462,710"/>
+<area shape="rect" id="Node000059" href="$classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="242,640,408,685"/>
+<area shape="poly" id="edge26_Node000056_Node000059" title=" " alt="" coords="458,684,410,677,408,672,463,681"/>
+<area shape="poly" id="edge24_Node000057_Node000041" title=" " alt="" coords="231,562,229,560,194,517,165,469,142,418,125,367,103,272,97,206,97,201,109,271,130,365,147,417,170,467,198,514,233,557,236,560"/>
+<area shape="poly" id="edge29_Node000060_Node000060" title=" " alt="" coords="593,808,581,804,558,801,537,803,524,808,519,814,520,823,515,822,514,813,521,804,536,798,558,796,582,799,598,807"/>
+<area shape="rect" id="Node000061" href="$classtoast_1_1lua_1_1Namespace.html#a9e7cede80a485466c9275e526dcfbff4" title="Records a class and installs its metatable." alt="" coords="10,895,178,939"/>
+<area shape="poly" id="edge28_Node000060_Node000061" title=" " alt="" coords="478,876,469,882,446,899,436,906,421,913,359,927,295,933,233,933,180,930,177,925,233,928,294,927,358,921,419,908,433,902,443,894,467,877,482,872"/>
+<area shape="rect" id="Node000062" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="258,853,392,898"/>
+<area shape="poly" id="edge30_Node000060_Node000062" title=" " alt="" coords="467,858,395,869,392,865,471,855"/>
+<area shape="rect" id="Node000063" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="27,807,161,851"/>
+<area shape="poly" id="edge35_Node000060_Node000063" title=" " alt="" coords="467,826,420,820,351,816,282,816,163,823,160,819,282,811,351,810,420,814,471,823"/>
+<area shape="poly" id="edge31_Node000062_Node000061" title=" " alt="" coords="241,892,180,904,176,900,245,888"/>
+<area shape="poly" id="edge32_Node000062_Node000062" title=" " alt="" coords="362,839,349,834,325,832,304,834,290,839,285,845,286,853,281,853,280,843,287,834,303,829,325,827,350,829,367,837"/>
+<area shape="poly" id="edge33_Node000062_Node000063" title=" " alt="" coords="241,861,163,845,160,840,245,858"/>
+<area shape="poly" id="edge34_Node000063_Node000063" title=" " alt="" coords="131,793,118,788,94,785,72,787,59,792,54,798,55,806,50,806,48,797,56,788,71,782,94,780,119,783,135,790"/>
+<area shape="poly" id="edge37_Node000136_Node000031" title=" " alt="" coords="452,935,344,966,287,988,232,1014,198,1036,166,1062,117,1110,113,1108,163,1058,195,1032,229,1009,285,983,343,961,456,931"/>
+<area shape="poly" id="edge40_Node000138_Node000031" title=" " alt="" coords="451,1123,420,1128,296,1134,184,1135,182,1131,296,1129,420,1122,456,1120"/>
+<area shape="poly" id="edge43_Node000139_Node000139" title=" " alt="" coords="593,1332,581,1328,558,1325,537,1327,524,1332,519,1338,520,1347,515,1345,514,1337,521,1328,536,1322,558,1320,582,1323,598,1331"/>
+<area shape="rect" id="Node000141" href="$classtoast_1_1Node.html#aa86c1033316ca79b0a43b72cfa775157" title="Appends one script and rebuilds the runtime." alt="" coords="243,1246,408,1274"/>
+<area shape="poly" id="edge45_Node000140_Node000141" title=" " alt="" coords="452,1246,410,1252,407,1248,456,1243"/>
+<area shape="rect" id="Node000142" href="$classtoast_1_1Node.html#a8ce8c9cb4ecb09ecac5364cddf3af491" title="Rebuilds the script runtime and replays the lifecycle the node had already reached." alt="" coords="231,1298,420,1326"/>
+<area shape="poly" id="edge46_Node000140_Node000142" title=" " alt="" coords="486,1254,469,1262,421,1287,386,1299,383,1295,419,1283,467,1257,490,1250"/>
+<area shape="rect" id="Node000143" href="$classtoast_1_1Node.html#adb1a4e905fb787cf144cf6f230f14fba" title="Replaces the attached scripts and rebuilds the runtime." alt="" coords="241,1194,410,1222"/>
+<area shape="poly" id="edge47_Node000140_Node000143" title=" " alt="" coords="451,1223,411,1219,409,1214,456,1220"/>
+<area shape="poly" id="edge50_Node000144_Node000144" title=" " alt="" coords="593,1425,581,1421,558,1419,537,1421,524,1425,519,1431,520,1440,515,1438,514,1430,521,1421,536,1415,558,1413,582,1416,598,1425"/>
+<area shape="rect" id="Node000145" href="$classscripting_1_1ScriptRuntime.html#a6e654ef65c2d5cf52e61fcc317a75c75" title="Calls self:&lt;fn_name&gt;() on every script that has it, or queues it." alt="" coords="237,1440,414,1485"/>
+<area shape="poly" id="edge49_Node000144_Node000145" title=" " alt="" coords="475,1463,415,1465,414,1460,480,1461"/>
+<area shape="poly" id="edge52_Node000148_Node000149" title=" " alt="" coords="468,1663,415,1672,414,1667,474,1662"/>
+<area shape="poly" id="edge55_Node000151_Node000030" title=" " alt="" coords="452,1555,416,1565,414,1560,457,1553"/>
+<area shape="poly" id="edge56_Node000151_Node000031" title=" " alt="" coords="451,1534,324,1527,267,1516,229,1499,191,1462,160,1417,137,1369,120,1318,100,1224,96,1157,96,1152,105,1223,125,1317,142,1367,165,1415,195,1458,232,1495,269,1511,324,1521,456,1531"/>
+<area shape="poly" id="edge54_Node000151_Node000145" title=" " alt="" coords="464,1505,403,1488,402,1483,469,1504"/>
+</map>

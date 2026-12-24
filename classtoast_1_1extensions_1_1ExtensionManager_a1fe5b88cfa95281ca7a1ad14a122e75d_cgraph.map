@@ -1,0 +1,10 @@
+<map id="toast::extensions::ExtensionManager::engineChanged" name="toast::extensions::ExtensionManager::engineChanged">
+<area shape="rect" id="Node000001" title="Whether the entry&#39;s install was built against a different engine than the SDK holds now." alt="" coords="5,29,257,74"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions.html#aa1a03fa9c062286a020db8b33b5e82da" title="A string that changes whenever the SDK&#39;s engine does." alt="" coords="305,29,446,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,49,291,51,286,52,257,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="338,27,337,19,343,10,356,5,375,3,396,5,410,14,405,13,394,10,375,8,357,10,347,15,342,21,343,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="522,7,615,35"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="446,38,504,31,510,30,447,43"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/last_write_time.html#" title=" " alt="" coords="494,59,643,103"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="447,60,481,67,476,67,446,65"/>
+</map>

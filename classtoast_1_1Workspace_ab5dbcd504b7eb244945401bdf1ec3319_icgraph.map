@@ -1,0 +1,14 @@
+<map id="toast::Workspace::pickSceneHit" name="toast::Workspace::pickSceneHit">
+<area shape="rect" id="Node000001" title="Casts the mouse ray into the scene with toast::picking." alt="" coords="833,44,1060,72"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#aec3257e51c9cb3d9fbaf4a52d200f849" title="Picks the node under the mouse, climbing out of prefab internals to the instance." alt="" coords="582,5,784,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="815,43,785,42,785,37,820,43"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#aa02c33f1ff71e2705407007535cd5a01" title="Returns the snapped point under the mouse for the ruler." alt="" coords="581,74,785,102"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="820,72,786,79,786,74,815,73"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,44,271,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="565,36,271,54,271,48,568,32"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#ad0e651869665c302fe20c1a478a8db93" title="Handles a mouse button while the ruler tool is selected." alt="" coords="319,65,533,110"/>
+<area shape="poly" id="edge4_Node000012_Node000013" title=" " alt="" coords="562,88,534,90,533,85,568,87"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#aa60c8a987a10436babe8a129b6376f21" title="Updates the preview, draws the ruler and sends RulerChanged if labels moved." alt="" coords="327,134,525,162"/>
+<area shape="poly" id="edge6_Node000012_Node000014" title=" " alt="" coords="609,105,489,136,488,131,604,106"/>
+<area shape="poly" id="edge5_Node000013_Node000003" title=" " alt="" coords="301,76,271,75,271,69,306,75"/>
+</map>

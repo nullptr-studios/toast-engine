@@ -1,0 +1,19 @@
+<map id="event::_detail::EventInfo" name="event::_detail::EventInfo">
+<area shape="rect" id="Node000001" title="Subscriber list for one event type, shared by every module." alt="" coords="675,121,855,149"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="403,5,494,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="509,25,579,40,652,63,704,91,748,121,742,120,702,95,650,68,578,45,510,30"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="348,57,549,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="564,91,652,106,710,121,705,121,650,111,564,97"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,65,173,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="188,77,350,77,346,81,189,82"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="369,125,528,153"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="543,135,677,136,672,137,544,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="25,125,153,153"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="169,137,370,137,366,141,169,142"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="424,177,473,205"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="488,186,564,179,650,166,718,150,723,149,652,171,564,184,489,191"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="405,233,492,261"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="507,240,576,230,650,208,704,179,745,151,750,149,707,183,652,213,578,235,507,246"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="20,225,158,270"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="174,245,405,245,404,250,174,250"/>
+</map>

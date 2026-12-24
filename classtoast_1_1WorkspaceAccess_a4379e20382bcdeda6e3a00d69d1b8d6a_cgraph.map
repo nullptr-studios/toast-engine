@@ -1,0 +1,11 @@
+<map id="toast::WorkspaceAccess::mouseRay" name="toast::WorkspaceAccess::mouseRay">
+<area shape="rect" id="Node000001" title="Builds a world&#45;space ray through a viewport pixel." alt="" coords="5,36,184,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#ac0b1dd14b4b5c1ca7fc1f0015214fc6d" title="Returns the last mouse position over the viewport." alt="" coords="248,5,426,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,44,234,40,229,42,185,50"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#abd714c25470ba4826abdbfd959b7693e" title="Builds a world ray through a viewport pixel." alt="" coords="232,74,442,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,66,219,73,213,73,184,72"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="504,35,702,79"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="442,73,491,70,485,71,443,78"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a494f5affeb72e1dd235fce5b3ce5a0ef" title="Asks the renderer&#39;s viewport for its size." alt="" coords="490,103,715,131"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="443,97,477,103,472,103,442,102"/>
+</map>

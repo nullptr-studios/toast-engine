@@ -1,0 +1,11 @@
+<map id="toast::EditorCameraController::syncOrbitFromPosition" name="toast::EditorCameraController::syncOrbitFromPosition">
+<area shape="rect" id="Node000001" title="Recomputes orbit radius, yaw and elevation from the current position." alt="" coords="532,40,747,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="269,5,484,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="514,46,484,45,484,39,519,46"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1EditorCameraController.html#a3b9ad7bcc1cc22c189f9d66e01d2b90f" title="Changes mode, carrying the view across so the camera doesn&#39;t jump." alt="" coords="269,75,484,119"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="519,78,485,85,484,80,514,79"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#a94c848d3c47a4719dafc1a280d39aa9c" title="Copies position, angles, speed and mode from another controller." alt="" coords="5,5,221,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,28,221,30,221,25,256,27"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1EditorCameraController.html#a6ba3fd842d5144cef22f35179a827811" title="Applies the camera settings from the viewport toolbar (SetEditorCameraSettings)." alt="" coords="5,75,221,119"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="250,97,221,100,221,94,256,97"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="event::_detail::Pool" name="event::_detail::Pool">
+<area shape="rect" id="Node000001" title="One of the two queue buffers." alt="" coords="624,86,770,114"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="369,8,528,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="543,51,601,66,655,85,650,85,599,72,543,56"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="9,16,130,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="145,28,369,28,367,33,146,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="372,77,524,122"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="540,97,626,99,621,100,540,102"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="374,147,522,191"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="537,144,599,127,649,115,655,114,601,133,538,150"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,155,134,183"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="149,166,374,166,373,172,150,172"/>
+</map>

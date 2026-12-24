@@ -1,0 +1,21 @@
+<map id="editor::_detail::Node" name="editor::_detail::Node">
+<area shape="rect" id="Node000001" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree." alt="" coords="5,109,159,137"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioContext.html" title="Loads its banks when its scene loads and unloads them when it&#39;s destroyed." alt="" coords="207,5,360,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,98,157,70,206,43,238,32,234,35,208,48,159,75,117,102"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioEmitter.html" title="Plays an event that isn&#39;t anywhere in particular, such as UI or narration." alt="" coords="208,57,358,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,103,229,84,225,87,155,107"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1MusicPlayer.html" title="Plays the tracks of a list, several at once if you ask for it." alt="" coords="211,109,356,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,121,213,122,209,124,175,126"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1IController.html" title="Remembers the device the player used last, hidden from the editor&#39;s node list." alt="" coords="218,161,348,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="153,139,229,159,224,162,154,144"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node3D.html" title="A node that exists in the world with a position, rotation and scale." alt="" coords="226,227,340,254"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="118,143,208,198,256,226,251,227,205,203,118,148"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1PlayerController.html" title="Child node that calls its parent&#39;s functions when the player does something." alt="" coords="416,148,583,176"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="363,168,418,166,412,168,364,173"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioEmitterBase.html" title="Plays one event from a place in the world." alt="" coords="408,200,590,228"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="355,229,410,225,405,226,356,234"/>
+<area shape="rect" id="Node000013" href="$classaudio_1_1AudioListener.html" title="The place 3D sound is heard from, usually a child of the camera." alt="" coords="422,252,576,280"/>
+<area shape="poly" id="edge8_Node000007_Node000013" title=" " alt="" coords="356,246,424,256,419,257,356,252"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Volume.html" title="Abstract base for a region of space that contributes settings to whatever is inside or near it." alt="" coords="444,304,555,332"/>
+<area shape="poly" id="edge9_Node000007_Node000014" title=" " alt="" coords="331,258,409,289,448,304,443,303,407,294,330,263"/>
+</map>

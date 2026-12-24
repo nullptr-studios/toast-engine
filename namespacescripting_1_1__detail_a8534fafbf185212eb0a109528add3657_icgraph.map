@@ -1,0 +1,9 @@
+<map id="scripting::_detail::camelToSnake" name="scripting::_detail::camelToSnake">
+<area shape="rect" id="Node000001" title="MeshData to mesh_data; asset type names are the snake_case of their class" alt="" coords="399,29,528,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="491,13,482,10,464,8,447,10,437,14,432,21,433,30,429,27,427,19,433,10,445,5,464,3,483,5,496,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#aec4c0e42f9eabee0db4a22a975953ac5" title="Asset type name a field like std::vector&lt;assets::Handle&lt;ns::MeshData&gt;&gt; expects." alt="" coords="212,29,351,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="381,52,351,54,351,49,386,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="309,13,299,10,281,8,265,10,254,14,250,21,251,30,246,27,245,19,251,10,263,5,281,3,301,5,314,14"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1AssetProxy.html#ab6fdeaaece5e33098204a5b0b2a1ec9f" title="Checks the asset against a reflected field type like assets::Handle&lt;Texture&gt;." alt="" coords="5,29,164,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="194,52,164,54,164,49,199,51"/>
+</map>

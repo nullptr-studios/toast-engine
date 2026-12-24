@@ -1,0 +1,5 @@
+<map id="input::ITrigger::ITrigger" name="input::ITrigger::ITrigger">
+<area shape="rect" id="Node000001" title="Copies a trigger, with its state." alt="" coords="5,5,172,33"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html#adb0b856544675343c3388f968db85586" title="Makes a trigger." alt="" coords="220,5,386,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,17,207,19,202,19,172,22"/>
+</map>

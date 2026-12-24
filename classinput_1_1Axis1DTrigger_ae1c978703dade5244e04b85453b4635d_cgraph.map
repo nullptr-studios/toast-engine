@@ -1,0 +1,18 @@
+<map id="input::Axis1DTrigger::evaluate" name="input::Axis1DTrigger::evaluate">
+<area shape="rect" id="Node000001" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,122,158,167"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#ab3d72e331a42ae6036e601fc6f13de42" title="Applies an axis trigger&#39;s [min, max] threshold." alt="" coords="206,88,384,132"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,130,193,126,188,128,159,135"/>
+<area shape="rect" id="Node000042" href="$structinput_1_1ITrigger_1_1Result.html#a9091f32b971039474b7754fb843981c1" title="Adds an event to signals." alt="" coords="215,157,374,202"/>
+<area shape="poly" id="edge9_Node000001_Node000042" title=" " alt="" coords="158,154,202,163,197,164,158,160"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="254,86,253,77,260,68,274,63,295,61,318,63,333,72,328,72,317,68,295,66,275,68,263,73,258,79,259,88"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/copysign.html#" title=" " alt="" coords="468,5,575,33"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="339,85,431,43,456,37,451,39,433,48,341,90"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="482,57,561,85"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="383,92,470,80,465,81,385,97"/>
+<area shape="rect" id="Node000005" href="$namespaceinput_1_1__detail.html#a0aa1bf05098eb0616ca7cf38fbf465f3" title="Puts a keycode name in the form the tables use." alt="" coords="432,133,611,161"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="384,122,421,130,416,130,384,127"/>
+<area shape="rect" id="Node000008" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="472,209,571,237"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="358,130,385,142,433,170,485,202,480,201,431,175,383,147,357,135"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="483,132,477,124,482,115,497,109,522,107,548,109,564,118,559,118,547,114,522,112,498,114,485,119,482,124,488,134"/>
+<area shape="poly" id="edge8_Node000008_Node000008" title=" " alt="" coords="483,208,477,200,482,191,497,185,522,183,548,185,564,194,559,194,547,190,522,188,498,190,485,195,482,200,488,210"/>
+</map>

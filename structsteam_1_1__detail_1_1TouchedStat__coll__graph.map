@@ -1,0 +1,7 @@
+<map id="steam::_detail::TouchedStat" name="steam::_detail::TouchedStat">
+<area shape="rect" id="Node000001" title="A stat the game used since Steam connected, for the Steam tool." alt="" coords="5,106,207,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="33,5,99,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,46,76,81,94,106,89,106,72,83,65,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="123,5,172,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="139,46,114,107,109,104,134,48"/>
+</map>

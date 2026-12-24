@@ -1,0 +1,13 @@
+<map id="assets::DataValue::contains" name="assets::DataValue::contains">
+<area shape="rect" id="Node000001" title="Checks an object for a member." alt="" coords="390,109,536,154"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioObject.html#a1819c21496a0b05b63a2d25d8c97a1c7" title="Reads one string of the file." alt="" coords="198,109,342,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="372,132,342,134,342,129,377,131"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioObject.html#a595957777308b073b049e317c10f6dc3" title="Returns the id FMOD finds the object by, which survives a rename in FMOD Studio." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,102,148,65,127,53,126,48,151,60,220,100"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioObject.html#a0678831b757cbb7ee199dac101c7b7ca" title="Returns what the object is." alt="" coords="5,75,150,119"/>
+<area shape="poly" id="edge3_Node000002_Node000009" title=" " alt="" coords="180,117,150,113,149,107,185,115"/>
+<area shape="rect" id="Node000010" href="$classaudio_1_1AudioObject.html#ab27d7aecca537f54fb6086a8d22cfa13" title="Returns the last part of the path." alt="" coords="5,144,150,189"/>
+<area shape="poly" id="edge4_Node000002_Node000010" title=" " alt="" coords="180,149,151,156,149,151,185,146"/>
+<area shape="rect" id="Node000011" href="$classaudio_1_1AudioObject.html#adafdaa67594c5a41b11ab1a2461db32a" title="Returns the FMOD path when the strings bank was imported." alt="" coords="5,213,150,258"/>
+<area shape="poly" id="edge5_Node000002_Node000011" title=" " alt="" coords="220,161,151,203,128,215,126,210,148,199,215,163"/>
+</map>

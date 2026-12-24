@@ -1,0 +1,8 @@
+<map id="scripting::_detail::scriptInstanceNewindex" name="scripting::_detail::scriptInstanceNewindex">
+<area shape="rect" id="Node000001" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="456,29,641,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="585,14,572,10,549,8,527,10,514,15,509,21,510,30,505,27,504,19,511,10,526,5,549,3,574,5,590,15"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#af765d4cd1d80fbe7e4c47a99ae99bbde" title="Sets __index/__newindex on self so missing keys fall through to the node." alt="" coords="231,29,408,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,52,409,54,408,49,443,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,52,183,54,183,49,218,51"/>
+</map>

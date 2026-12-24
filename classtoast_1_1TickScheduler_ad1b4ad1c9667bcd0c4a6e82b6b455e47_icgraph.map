@@ -1,0 +1,24 @@
+<map id="toast::TickScheduler::compute" name="toast::TickScheduler::compute">
+<area shape="rect" id="Node000001" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="743,276,897,321"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="450,195,695,239"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="733,271,643,243,643,237,738,271"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1PlayWorkspace.html#afca0861cb1fa92f30187601058127d97" title="Collects every live node and recomputes the tick schedule." alt="" coords="492,311,653,355"/>
+<area shape="poly" id="edge10_Node000001_Node000014" title=" " alt="" coords="725,312,654,324,653,319,731,311"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a6c6f854368070a39369eaed85d3f1b11" title="Frees every node queued by destroyNode() and scrubs them from the dependency graph,..." alt="" coords="198,5,389,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="537,183,477,128,440,98,401,71,365,53,364,48,403,67,443,94,481,124,543,183"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="5,44,137,72"/>
+<area shape="poly" id="edge9_Node000002_Node000004" title=" " alt="" coords="527,185,470,149,401,115,332,94,261,80,138,64,136,59,262,74,334,89,403,111,472,144,532,185"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1World.html#a90cea18bdad6811b74052915c1522ea9" title="Recomputes the tick schedule after a script changed, since a script can add or remove tick functions." alt="" coords="185,124,402,152"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="483,190,401,168,355,155,355,150,403,162,488,189"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1World.html#a1c0ec3d9a77746eab80f1f44d1b5f001" title="cacheNode() implementation" alt="" coords="190,176,396,204"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="432,204,397,203,397,198,437,203"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1World.html#a55cf590ebd6e6fa2b4fab65a8b3ef6db" title="Reparents a node under a node of the scene." alt="" coords="198,228,389,256"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="432,230,390,236,389,231,437,229"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1World.html#a756d685d00031681e25dbe227af203b9" title="Moves a cached tree into the global list and starts it (begin, onEnable)." alt="" coords="193,280,394,308"/>
+<area shape="poly" id="edge7_Node000002_Node000012" title=" " alt="" coords="480,245,403,270,356,282,354,277,401,265,485,243"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1World.html#a7147fc1eda00e23919aa4587d5e47d75" title="setRoot() implementation" alt="" coords="208,332,379,360"/>
+<area shape="poly" id="edge8_Node000002_Node000013" title=" " alt="" coords="530,247,471,288,403,322,366,335,365,329,401,317,468,283,526,249"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="181,45,138,52,135,47,185,41"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="213,384,374,429"/>
+<area shape="poly" id="edge11_Node000014_Node000015" title=" " alt="" coords="480,358,375,388,374,383,474,358"/>
+</map>

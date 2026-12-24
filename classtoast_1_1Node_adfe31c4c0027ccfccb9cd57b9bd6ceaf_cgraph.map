@@ -1,0 +1,5 @@
+<map id="toast::Node::parentInternal" name="toast::Node::parentInternal">
+<area shape="rect" id="Node000001" title="Returns the parent without locking and without registering a dependency." alt="" coords="5,5,202,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="250,5,388,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,17,237,19,231,19,202,22"/>
+</map>

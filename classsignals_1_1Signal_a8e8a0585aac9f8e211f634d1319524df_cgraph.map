@@ -1,0 +1,10 @@
+<map id="signals::Signal::~Signal" name="signals::Signal::~Signal">
+<area shape="rect" id="Node000001" title="Drops this signal&#39;s reference to the list, connected nodes aren&#39;t told." alt="" coords="5,32,180,60"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#a26fe46b4219b27a8e2b83462a0a6c872" title="Connects a C++ callable whose lifetime is tied to node." alt="" coords="228,32,402,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,43,215,45,209,46,180,48"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="277,31,271,23,276,13,291,7,315,5,341,8,356,17,351,16,339,13,315,11,292,13,280,17,276,23,282,32"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="484,5,584,33"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="402,33,472,27,467,27,403,38"/>
+<area shape="rect" id="Node000004" href="$classsignals_1_1Signal.html#a3ccf6cc4430b05cd56946923c4488f56" title="Copies the list, applies edit to the copy and publishes it, all under the lock." alt="" coords="450,57,618,85"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="403,53,437,60,432,60,402,59"/>
+</map>

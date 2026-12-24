@@ -1,5 +1,15 @@
 <map id="input::ReleaseTrigger" name="input::ReleaseTrigger">
-<area shape="rect" id="Node000001" title="Fires once when the input goes from on to off." alt="" coords="5,81,164,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Polymorphic base for all triggers." alt="" coords="29,5,140,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,47,87,81,82,80,83,51"/>
+<area shape="rect" id="Node000001" title="release: active for the one frame the input is let go, raises release" alt="" coords="145,207,304,234"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Decides when a keycode&#39;s reading counts and what value it gives, listed as trigger in a bind." alt="" coords="5,106,116,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,140,151,180,198,206,193,206,148,185,89,146"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="139,106,190,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,147,158,166,163,181,174,194,190,206,185,206,171,198,158,184,153,166,155,151"/>
+<area shape="rect" id="Node000004" href="$structinput_1_1Value.html" title="An action&#39;s value, always stored as two floats plus how many of them count." alt="" coords="234,106,332,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="275,147,257,184,238,209,235,204,253,181,271,150"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="210,5,263,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="249,45,266,81,278,106,273,105,261,83,247,50"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="286,5,374,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="319,45,291,107,287,104,315,49"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="356,106,405,134"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="370,146,357,168,339,185,316,199,290,209,289,203,314,194,336,181,353,164,365,149"/>
 </map>

@@ -1,0 +1,7 @@
+<map id="log_server::_detail::envPath" name="log_server::_detail::envPath">
+<area shape="rect" id="Node000001" title="Reads an environment variable as a path, keeping non&#45;ASCII characters on Windows." alt="" coords="5,24,147,68"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/getenv.html#" title=" " alt="" coords="231,5,326,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,34,218,27,213,28,148,39"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/char_traits/length.html#" title=" " alt="" coords="195,57,362,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,52,182,59,176,59,147,57"/>
+</map>

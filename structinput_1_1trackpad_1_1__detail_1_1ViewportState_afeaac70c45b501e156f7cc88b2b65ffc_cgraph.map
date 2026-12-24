@@ -1,0 +1,7 @@
+<map id="input::trackpad::_detail::ViewportState::resetGesture" name="input::trackpad::_detail::ViewportState::resetGesture">
+<area shape="rect" id="Node000001" title="Ends the gesture and puts the fake viewport back to where it started." alt="" coords="5,40,219,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1TrackpadGesture.html#a44038d953cff97fd1c51631062b7b45a" title="Forgets the gesture, for the next one." alt="" coords="267,5,438,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,44,254,42,249,43,220,49"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1TrackpadGesture.html#a27917e2a59ee7ef888b7a52b81af466e" title="Tells whether the fingers have moved." alt="" coords="267,75,438,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,75,254,82,249,83,219,80"/>
+</map>

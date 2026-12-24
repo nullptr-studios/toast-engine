@@ -1,0 +1,5 @@
+<map id="audio::AudioEmitterBase::stop" name="audio::AudioEmitterBase::stop">
+<area shape="rect" id="Node000001" title="Stops the event, fading out if m_allow_fadeout is on." alt="" coords="236,5,418,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitterBase.html#ab8a3b3293e83cb09f7189e8a17b55d16" title="Lifecycle: stops the event." alt="" coords="5,5,188,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,28,188,30,188,25,223,27"/>
+</map>

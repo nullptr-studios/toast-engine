@@ -1,18 +1,19 @@
 var indexSectionsWithContent =
 {
-  0: "abcdefghijklmnopqrstuvw~",
-  1: "abcdefghijklmnopqrstuvw",
-  2: "ert",
-  3: "abcdefghijklmnprstuvw",
-  4: "abcdefghijklmnopqrstuvw~",
-  5: "abcdefghijklmnopqrstuvw",
-  6: "cdinpst",
-  7: "abcdgiklmnprstuvw",
-  8: "abcdefghiklmnoprstuvw",
-  9: "acdehiop",
-  10: "t",
-  11: "abcdefghiklmnoprstuvw",
-  12: "ef"
+  0: "123456789:_abcdefghijklmnopqrstuvwxyz~",
+  1: "abcdefghijklmnopqrstuvwyz",
+  2: "acdeilpst",
+  3: "abcdefghiklmnopqrstuvw",
+  4: "_abcdefghijklmnopqrstuvwxyz~",
+  5: "abcdefghijklmnopqrstuvwxyz",
+  6: "acdefghijklnoprstuvw",
+  7: "acdefghiklmnprstvw",
+  8: "abcdefghilmnopqrstuvw",
+  9: "aelt",
+  10: "dnt",
+  11: "acdefgilnoprstuw",
+  12: "123456789:abcdefghijklmnopqrstuvwxyz",
+  13: "efst"
 };
 
 var indexSectionNames =
@@ -26,10 +27,11 @@ var indexSectionNames =
   6: "typedefs",
   7: "enums",
   8: "enumvalues",
-  9: "properties",
+  9: "related",
   10: "defines",
-  11: "pages",
-  12: "concepts"
+  11: "groups",
+  12: "pages",
+  13: "concepts"
 };
 
 var indexSectionLabels =
@@ -43,9 +45,10 @@ var indexSectionLabels =
   6: "Typedefs",
   7: "Enumerations",
   8: "Enumerator",
-  9: "Properties",
+  9: "Friends",
   10: "Macros",
-  11: "Pages",
-  12: "Concepts"
+  11: "Modules",
+  12: "Pages",
+  13: "Concepts"
 };
 

@@ -1,0 +1,15 @@
+<map id="curves::Spline::eval" name="curves::Spline::eval">
+<area shape="rect" id="Node000001" title="Returns the height of the curve at x." alt="" coords="5,81,154,109"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="242,5,331,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,78,233,37,230,41,121,83"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Spline.html#a6ef0a8d2d0321b21315902329ff8cc84" title="Returns the control points as they were given." alt="" coords="419,81,579,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,93,404,93,402,98,154,98"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Spline.html#af663177a84a62148e437a1a006275cbf" title="Tells whether the spline was built." alt="" coords="210,183,362,210"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="110,107,245,174,240,177,109,112"/>
+<area shape="rect" id="Node000006" href="$classcurves_1_1Spline.html#a6fe85a3e7b4b5c916609cdc74cd54454" title="Returns the x of the first and last control points." alt="" coords="202,107,371,134"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="154,102,189,107,184,109,154,107"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="251,181,245,174,250,164,264,158,286,156,311,159,325,168,320,167,309,164,286,161,265,163,253,168,250,173,255,183"/>
+<area shape="rect" id="Node000005" href="$classcurves_1_1Spline.html#af54db937af0e53e5381aadd95f0af34c" title="Creates an empty spline, valid() is false and eval() returns 0." alt="" coords="419,183,579,210"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="363,194,406,196,401,197,363,199"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="371,108,406,106,401,107,372,113"/>
+</map>

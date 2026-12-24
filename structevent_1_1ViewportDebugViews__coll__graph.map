@@ -1,0 +1,17 @@
+<map id="event::ViewportDebugViews" name="event::ViewportDebugViews">
+<area shape="rect" id="Node000001" title="Engine to app: the renderer&#39;s view modes, for the viewport&#39;s View mode menu." alt="" coords="121,324,326,352"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="13,207,232,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,260,214,324,209,324,152,265"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="73,50,58,106,58,134,61,159,70,181,92,206,87,207,65,184,56,160,53,134,53,106,74,45"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="68,106,209,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="99,44,134,105,129,106,99,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="215,5,275,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="257,45,267,77,272,113,270,150,255,184,243,198,228,208,225,204,239,194,251,181,264,149,267,113,262,78,255,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="218,46,155,107,151,104,221,41"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="88,145,78,159,75,170,78,182,96,206,91,207,73,184,70,170,74,156,91,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="280,207,423,251"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="317,261,241,326,238,321,312,262"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="312,106,440,134"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="371,147,359,207,354,205,368,151"/>
+</map>

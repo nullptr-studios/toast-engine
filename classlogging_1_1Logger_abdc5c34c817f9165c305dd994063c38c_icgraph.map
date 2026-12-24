@@ -1,0 +1,6 @@
+<map id="logging::Logger::crashFlush" name="logging::Logger::crashFlush">
+<area shape="rect" id="Node000001" title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second." alt="" coords="201,38,400,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1diagnostics.html#a0bdbf18046026f17c0547f477042dbe7" title="Logs a critical &quot;Crash&quot; record with trace and pushes it to the log server, waiting at most a second." alt="" coords="5,29,153,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,52,153,54,153,49,188,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="114,15,102,10,79,8,58,10,46,15,40,21,42,29,37,28,35,19,43,10,57,5,79,3,103,5,119,14"/>
+</map>

@@ -1,0 +1,34 @@
+<map id="assets::AssetManager::get" name="assets::AssetManager::get">
+<area shape="rect" id="Node000001" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="5,503,199,530"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="247,345,411,390"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,500,282,396,280,401,126,504"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a5126d9072a6436bafaa12da75a140eb7" title="Frees every cached or retired asset whose reference count is zero &#160;&lt;span class=&quot;toast&#45;badge threadsaf..." alt="" coords="707,137,872,182"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="332,343,343,294,367,230,383,198,404,167,428,139,458,117,491,102,526,93,562,90,598,93,668,107,730,130,725,131,667,112,598,98,562,96,526,98,492,107,460,121,432,143,408,170,388,200,371,233,349,295,336,346"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1AssetManager.html#a71a60b45c621d086c08d379fd4a544d2" title="Drops every cached and retired asset of the given types, referenced or not." alt="" coords="477,132,641,176"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="339,343,383,267,417,224,457,186,467,182,463,186,461,191,421,227,388,270,343,346"/>
+<area shape="rect" id="Node000007" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="708,277,871,305"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="393,387,451,403,519,413,590,414,625,409,658,399,691,383,720,361,766,319,770,316,724,365,694,388,660,404,626,414,590,419,518,419,450,408,393,393"/>
+<area shape="rect" id="Node000008" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="465,293,653,321"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="410,343,458,330,489,324,484,327,460,335,413,348"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1AssetManager.html#af8f8393e5bb3af4eecd8153951ce663d" title="Applies unsaved bytes to a loaded asset through its type&#39;s reload_in_place." alt="" coords="477,345,641,390"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="410,365,464,366,459,368,412,370"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="477,201,641,246"/>
+<area shape="poly" id="edge8_Node000002_Node000010" title=" " alt="" coords="360,342,404,305,458,268,502,250,497,253,460,272,408,309,364,346"/>
+<area shape="rect" id="Node000019" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="510,488,608,516"/>
+<area shape="poly" id="edge12_Node000002_Node000019" title=" " alt="" coords="367,387,460,444,522,480,516,480,458,448,366,393"/>
+<area shape="rect" id="Node000023" href="$classassets_1_1Asset.html#af9011181d4db072e6dc065dccc406e9b" title="Stops handle destructors from touching assets, set by ~AssetManager just before it leaks the survivor..." alt="" coords="459,540,659,568"/>
+<area shape="poly" id="edge14_Node000002_Node000023" title=" " alt="" coords="343,388,390,457,422,494,461,525,472,534,467,533,457,529,419,498,385,460,341,393"/>
+<area shape="rect" id="Node000024" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="465,592,653,620"/>
+<area shape="poly" id="edge15_Node000002_Node000024" title=" " alt="" coords="342,387,399,492,432,544,461,577,470,585,464,584,457,581,427,547,394,495,340,392"/>
+<area shape="rect" id="Node000032" href="$classassets_1_1AssetManager.html#a267fe0e35247451a287e7a2313365fc4" title="Returns the manifest type of uid." alt="" coords="477,644,641,688"/>
+<area shape="poly" id="edge16_Node000002_Node000032" title=" " alt="" coords="343,388,413,526,425,557,432,583,441,606,461,629,467,636,462,635,457,633,436,608,427,584,420,559,409,528,341,392"/>
+<area shape="rect" id="Node000033" href="$namespaceassets_1_1registry.html#a36708e73d682e6882ee01f6030de90cb" title="Lists the type ids a module registered, AssetManager uses it to evict a module&#39;s assets on unload." alt="" coords="470,29,649,57"/>
+<area shape="poly" id="edge18_Node000002_Node000033" title=" " alt="" coords="331,343,343,289,366,217,383,178,403,140,428,104,457,73,476,62,473,66,461,77,432,108,408,143,388,180,371,219,348,291,336,346"/>
+<area shape="poly" id="edge6_Node000008_Node000008" title=" " alt="" coords="519,292,513,284,518,275,534,269,559,267,586,269,602,278,597,278,585,274,559,272,535,274,522,279,519,284,525,293"/>
+<area shape="poly" id="edge9_Node000010_Node000002" title=" " alt="" coords="474,239,460,248,402,290,356,335,352,331,399,286,458,244,479,235"/>
+<area shape="poly" id="edge10_Node000010_Node000003" title=" " alt="" coords="640,198,694,185,690,187,643,203"/>
+<area shape="poly" id="edge11_Node000010_Node000007" title=" " alt="" coords="637,243,728,272,723,273,637,249"/>
+<area shape="poly" id="edge13_Node000019_Node000019" title=" " alt="" coords="519,487,513,479,518,469,534,463,559,461,586,464,602,473,597,473,585,469,559,467,535,469,522,473,519,479,525,488"/>
+<area shape="poly" id="edge17_Node000032_Node000001" title=" " alt="" coords="486,645,161,538,162,533,490,641"/>
+<area shape="poly" id="edge19_Node000033_Node000033" title=" " alt="" coords="519,29,513,20,518,11,534,5,559,3,586,5,602,13,597,15,585,10,559,8,535,10,522,15,519,20,525,29"/>
+</map>

@@ -1,0 +1,43 @@
+<map id="input::InputEvent" name="input::InputEvent">
+<area shape="rect" id="Node000001" title="Sent for everything that happens to an action." alt="" coords="965,864,1098,892"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="666,84,869,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="781,125,1028,863,1023,863,777,128"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,10,277,6,394,8,519,17,643,39,697,58,744,83,739,84,695,63,641,44,518,23,393,13,277,11,182,14"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="281,48,422,76"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,32,282,49,278,52,181,37"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,89,115,117"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="129,104,257,110,476,109,668,102,664,106,476,114,257,115,132,108"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,94,282,71,279,75,132,98"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="436,67,668,87,664,91,438,72"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="308,863,394,890"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="410,876,470,878,746,879,968,879,962,879,746,884,470,883,411,882"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1Action.html" title="Something the player can do, built from an ActionAsset and evaluated every frame." alt="" coords="716,523,819,550"/>
+<area shape="poly" id="edge11_Node000008_Node000006" title=" " alt="" coords="410,877,540,875,601,867,624,861,640,853,675,820,702,781,724,737,739,693,757,609,764,553,767,549,762,609,744,694,728,739,707,784,679,824,644,857,626,866,602,873,540,880,410,882"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="34,863,136,890"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="151,874,310,875,306,878,152,879"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="790,560,1022,864,1017,864,788,565"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1Handle.html" title=" " alt="" coords="269,173,434,218"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="448,179,498,178,549,184,599,197,644,222,678,255,706,295,727,338,743,382,762,465,768,523,763,521,756,466,738,384,722,340,701,297,674,259,640,227,597,202,548,189,498,183,451,183"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="308,263,394,290"/>
+<area shape="poly" id="edge12_Node000008_Node000014" title=" " alt="" coords="409,283,643,322,670,344,692,370,728,426,752,481,765,523,760,521,747,483,723,429,688,373,666,348,641,327,410,288"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="41,352,129,380"/>
+<area shape="poly" id="edge13_Node000008_Node000020" title=" " alt="" coords="143,357,262,346,408,339,480,339,546,343,602,351,643,365,667,380,688,399,723,443,748,487,764,523,758,521,744,489,719,446,684,403,664,384,641,370,601,356,545,348,480,345,408,345,263,352,145,362"/>
+<area shape="rect" id="Node000024" href="$structinput_1_1Value.html" title="An action&#39;s value, always stored as two floats plus how many of them count." alt="" coords="302,387,400,414"/>
+<area shape="poly" id="edge18_Node000024_Node000020" title=" " alt="" coords="142,374,189,380,304,394,299,398,188,385,145,378"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="281,439,422,466"/>
+<area shape="poly" id="edge14_Node000008_Node000021" title=" " alt="" coords="436,456,536,467,643,487,692,503,737,522,732,522,690,508,641,492,535,472,438,461"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="282,490,420,535"/>
+<area shape="poly" id="edge15_Node000008_Node000022" title=" " alt="" coords="436,515,718,532,713,535,437,520"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="257,560,446,604"/>
+<area shape="poly" id="edge16_Node000008_Node000023" title=" " alt="" coords="460,573,642,556,718,546,713,548,642,561,462,578"/>
+<area shape="poly" id="edge17_Node000008_Node000024" title=" " alt="" coords="415,394,467,395,525,399,585,410,643,429,679,449,711,474,757,522,752,522,707,478,676,453,641,434,584,415,524,404,466,400,417,399"/>
+<area shape="rect" id="Node000026" title=" " alt="" coords="326,651,376,678"/>
+<area shape="poly" id="edge19_Node000008_Node000026" title=" " alt="" coords="392,668,444,673,507,674,575,666,641,648,677,627,710,600,754,552,758,549,713,604,680,631,643,653,576,672,508,679,444,678,393,673"/>
+<area shape="rect" id="Node000027" title=" " alt="" coords="302,707,400,734"/>
+<area shape="poly" id="edge20_Node000008_Node000027" title=" " alt="" coords="416,730,468,735,526,734,585,725,614,717,641,704,664,689,684,671,719,627,743,584,759,553,763,549,748,586,723,630,688,674,667,694,643,709,616,722,586,731,526,740,467,740,416,735"/>
+<area shape="rect" id="Node000028" title=" " alt="" coords="327,785,376,813"/>
+<area shape="poly" id="edge21_Node000008_Node000028" title=" " alt="" coords="391,807,445,817,510,821,544,819,578,814,610,804,641,788,670,764,695,734,715,700,731,665,752,599,763,553,766,549,757,600,736,667,720,703,699,737,674,768,643,793,613,809,579,819,545,825,510,827,444,822,391,812"/>
+<area shape="rect" id="Node000029" title=" " alt="" coords="718,947,817,974"/>
+<area shape="poly" id="edge22_Node000001_Node000029" title=" " alt="" coords="833,959,886,954,940,940,982,917,1013,893,1018,891,985,921,942,945,887,959,833,965"/>
+</map>

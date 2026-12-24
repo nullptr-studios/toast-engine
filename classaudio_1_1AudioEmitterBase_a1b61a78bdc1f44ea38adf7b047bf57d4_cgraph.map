@@ -1,0 +1,13 @@
+<map id="audio::AudioEmitterBase::updateInspectorMessages" name="audio::AudioEmitterBase::updateInspectorMessages">
+<area shape="rect" id="Node000001" title="Flags a missing event (id 10), bad attenuation distances (id 11) and a negative shape (id 12)." alt="" coords="5,92,205,137"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a3f5418e3ee4c9ab0524ce7b707952c64" title="Shows a message in the inspector, replacing any message with the same id." alt="" coords="266,5,454,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,89,252,60,276,54,271,57,254,65,171,94"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="296,74,424,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,101,282,95,278,97,206,106"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/isfinite.html#" title=" " alt="" coords="313,126,406,154"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="205,122,300,133,295,134,205,127"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node.html#afe05752a3572bacbdf0284462d3c2373" title="Removes a message added with addInspectorMessage(), matched by id." alt="" coords="253,177,467,222"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="172,135,254,162,276,172,271,172,252,168,171,140"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="515,74,653,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="424,85,502,87,497,88,424,90"/>
+</map>

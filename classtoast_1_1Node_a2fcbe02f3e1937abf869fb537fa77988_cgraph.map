@@ -1,0 +1,6 @@
+<map id="toast::Node::children" name="toast::Node::children">
+<area shape="rect" id="Node000001" title="Returns the children without locking." alt="" coords="5,29,162,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="49,29,44,20,49,11,62,5,84,3,107,5,121,14,115,14,105,10,83,8,63,10,52,15,50,20,55,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="210,29,348,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="162,41,197,43,192,43,162,46"/>
+</map>

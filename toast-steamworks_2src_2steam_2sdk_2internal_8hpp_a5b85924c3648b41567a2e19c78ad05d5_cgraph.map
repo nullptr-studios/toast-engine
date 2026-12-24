@@ -1,0 +1,6 @@
+<map id="steam::_detail::stopNet" name="steam::_detail::stopNet">
+<area shape="rect" id="Node000001" title="Closes every connection and drops the callbacks." alt="" coords="5,29,179,57"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1net.html#aebbf88b0971800003336bf97f790b568" title="Closes the connection to a peer." alt="" coords="227,29,360,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,41,214,43,208,43,179,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="258,28,253,20,257,11,271,5,293,3,317,5,331,14,326,14,316,10,293,8,272,10,261,15,258,20,263,30"/>
+</map>

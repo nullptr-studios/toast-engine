@@ -1,0 +1,15 @@
+<map id="toast::INodeOwner::InstantiateContext" name="toast::INodeOwner::InstantiateContext">
+<area shape="rect" id="Node000001" title="State threaded through a recursive prefab instantiation." alt="" coords="695,122,845,167"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="358,19,559,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="542,48,606,66,672,89,734,122,729,121,670,93,605,71,541,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,16,134,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="149,28,359,30,356,34,150,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="367,75,550,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="565,116,697,135,692,135,565,121"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="18,95,121,122"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="136,105,368,104,365,109,137,111"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="407,161,510,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="525,172,595,169,671,163,692,162,697,161,671,168,596,175,525,177"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="434,215,483,242"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="498,226,579,220,625,212,670,200,706,184,736,168,741,166,708,189,672,205,626,218,579,225,498,231"/>
+</map>

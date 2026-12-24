@@ -1,0 +1,11 @@
+<map id="toast::lua::_detail::Structs" name="toast::lua::_detail::Structs">
+<area shape="rect" id="Node000001" title="Registry of struct records, separate from State (own lock, unload priority 24)." alt="" coords="692,66,826,111"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="438,5,529,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="544,27,669,55,697,66,691,65,667,60,544,32"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="378,58,589,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="604,86,694,88,689,89,605,91"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,75,139,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="154,86,378,86,376,91,154,91"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="459,144,508,172"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="523,148,667,116,690,112,695,111,669,121,524,154"/>
+</map>

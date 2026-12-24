@@ -1,0 +1,7 @@
+<map id="log_server::_detail::writeSome" name="log_server::_detail::writeSome">
+<area shape="rect" id="Node000001" title="Writes part of a buffer, at most 1 GiB per call on Windows." alt="" coords="5,24,147,68"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="238,5,312,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,34,225,25,220,27,148,39"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/error/system_category.html#" title=" " alt="" coords="195,57,356,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,52,182,59,177,59,147,58"/>
+</map>

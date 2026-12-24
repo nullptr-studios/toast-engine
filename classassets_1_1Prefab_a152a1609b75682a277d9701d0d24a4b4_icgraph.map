@@ -1,0 +1,7 @@
+<map id="assets::Prefab::parseGroupChunk" name="assets::Prefab::parseGroupChunk">
+<area shape="rect" id="Node000001" title="Parses a .Group block and its subgroups." alt="" coords="456,5,652,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a589ed16491a9b2c043aedc32947ffa03" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="217,5,408,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,28,409,30,408,25,443,28"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="5,14,169,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,28,169,30,169,25,204,27"/>
+</map>

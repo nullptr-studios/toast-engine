@@ -1,0 +1,11 @@
+<map id="event::ProtoTraits&lt; SignalState &gt;::fromProto" name="event::ProtoTraits&lt; SignalState &gt;::fromProto">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,97,204,142"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#a7830099ae22a06285f7ee599fb259fc6" title="Reads a binding from the proto oneof; an unset oneof reads as signal argument 0." alt="" coords="252,29,432,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,94,251,67,280,61,275,63,252,72,173,99"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#aeba02737f648d8a9f8c362993e5d5992" title="Inverse of toProtoSource(), an out&#45;of&#45;range value from the wire isn&#39;t checked." alt="" coords="254,105,430,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="204,117,241,119,236,120,205,122"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="260,157,424,185"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="205,138,263,153,258,154,204,144"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="301,28,295,20,300,11,316,5,342,3,370,5,386,14,381,14,368,10,342,8,317,10,303,15,300,20,306,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="301,104,295,96,300,87,316,81,342,79,370,81,386,90,381,90,368,86,342,84,317,86,303,91,300,96,306,106"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="input::parse::vec2" name="input::parse::vec2">
+<area shape="rect" id="Node000001" title="Reads a pair of numbers." alt="" coords="196,29,333,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="295,14,285,10,264,8,245,10,234,15,232,20,236,30,232,28,226,20,231,11,244,5,264,3,287,5,300,14"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1parse.html#a78b15a0f4b1b7a933d56c14cd7fd0e85" title="Reads a trigger&#39;s value as the action&#39;s type." alt="" coords="5,29,148,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,43,148,46,148,41,182,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="107,14,97,10,76,8,57,10,47,15,44,20,49,29,44,29,39,20,43,11,56,5,77,3,99,5,112,14"/>
+</map>

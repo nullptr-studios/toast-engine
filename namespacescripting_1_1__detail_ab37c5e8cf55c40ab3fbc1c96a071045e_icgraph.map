@@ -1,0 +1,10 @@
+<map id="scripting::_detail::setEventTableField" name="scripting::_detail::setEventTableField">
+<area shape="rect" id="Node000001" title="Pops the top value into the table below it." alt="" coords="426,29,577,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="530,13,520,10,502,8,484,10,474,15,469,21,470,30,466,27,464,19,470,10,483,5,502,3,522,5,535,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#ab7ef96f198aeb1822d1c182446be588d" title="Pushes an event as a table with one key per field, what a Lua subscriber receives." alt="" coords="249,29,378,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="408,52,379,54,379,49,413,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="342,13,332,10,313,8,296,10,285,15,281,21,282,30,277,27,276,19,282,10,295,5,313,3,334,5,347,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="5,38,201,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="231,52,201,54,201,49,236,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="137,23,126,19,103,16,81,18,69,23,66,29,72,38,66,37,61,29,66,19,80,13,103,11,128,14,143,22"/>
+</map>

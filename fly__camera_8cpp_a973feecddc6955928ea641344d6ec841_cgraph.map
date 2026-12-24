@@ -1,0 +1,7 @@
+<map id="toast::_detail::parameterOn" name="toast::_detail::parameterOn">
+<area shape="rect" id="Node000001" title="Reads the renderer.editor_camera setting, which the renderer extension registers." alt="" coords="5,32,206,60"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="254,5,455,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,32,241,31,236,32,207,38"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="311,57,398,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,53,299,65,293,66,206,59"/>
+</map>

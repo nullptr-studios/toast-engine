@@ -1,0 +1,37 @@
+<map id="input::InputSystem::poll" name="input::InputSystem::poll">
+<area shape="rect" id="Node000001" title="Reads the devices and evaluates the actions, once a frame &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main ..." alt="" coords="5,288,150,333"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#ad57dca07a5cc46021ca56e74f33b04eb" title="Returns every device." alt="" coords="207,29,368,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,287,97,244,120,190,153,134,173,108,196,84,204,80,201,85,199,88,177,111,157,137,125,193,102,246,88,288"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a97bafb82f5553ab1fffe26aefb286365" title="Remembers the last used device and sends LastInputType if it changed." alt="" coords="215,99,360,143"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="90,286,133,225,163,191,196,160,216,149,213,153,199,164,166,195,137,228,95,289"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="466,134,563,162"/>
+<area shape="poly" id="edge17_Node000001_Node000004" title=" " alt="" coords="96,286,139,243,166,222,197,204,261,179,329,162,394,152,452,148,448,151,395,157,330,167,263,184,199,209,169,226,142,247,100,289"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="215,219,360,263"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="146,285,205,267,201,271,149,290"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1InputSystem.html#aaccb485c9b13d46f0416454eb1b0513d" title="Builds an action from every .taction in the asset database." alt="" coords="215,288,360,333"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="149,308,202,309,197,312,151,313"/>
+<area shape="rect" id="Node000030" href="$classinput_1_1DeviceRegistry.html#aec9b37ea6fbc470c796d5a634d49de67" title="Returns a number that changes when a device is added or removed." alt="" coords="434,288,595,333"/>
+<area shape="poly" id="edge20_Node000001_Node000030" title=" " alt="" coords="145,331,198,342,287,350,377,342,425,336,420,338,377,348,287,356,197,348,146,336"/>
+<area shape="rect" id="Node000031" href="$classinput_1_1DeviceRegistry.html#aced37e6dce4e100bcf39c75dbca58119" title="Reads a keycode from this frame." alt="" coords="207,408,368,453"/>
+<area shape="poly" id="edge11_Node000001_Node000031" title=" " alt="" coords="110,330,199,387,223,400,218,401,196,391,110,336"/>
+<area shape="rect" id="Node000048" href="$classinput_1_1GamepadProvider.html#a7f9e1b715cb19a7a7fd5852207de4900" title="Takes the player&#39;s gamepad.activity_threshold setting, once a frame." alt="" coords="198,477,377,522"/>
+<area shape="poly" id="edge18_Node000001_Node000048" title=" " alt="" coords="91,330,135,396,165,432,199,463,206,469,201,469,196,467,161,435,131,399,90,336"/>
+<area shape="rect" id="Node000049" href="$classinput_1_1MouseProvider.html#a03f1685c702cdfb1e78b28089b76b9a0" title="Takes the player&#39;s mouse settings, once a frame." alt="" coords="208,547,367,591"/>
+<area shape="poly" id="edge19_Node000001_Node000049" title=" " alt="" coords="85,330,102,374,125,428,157,484,177,509,199,532,205,538,199,538,196,536,173,513,153,487,120,430,97,376,85,336"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="247,28,246,19,253,10,267,5,287,3,310,5,325,13,320,15,309,10,287,8,268,10,256,15,251,21,252,29"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="359,127,452,139,448,141,360,132"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="475,133,469,125,474,115,489,109,514,107,541,110,557,118,551,119,539,115,514,112,491,114,478,119,474,125,480,134"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1Action.html#a4f3e83fb89a3f934a58db944d28f8dfd" title="Builds an action from its asset." alt="" coords="425,236,603,264"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="358,289,446,267,442,270,361,294"/>
+<area shape="poly" id="edge10_Node000009_Node000030" title=" " alt="" coords="359,308,421,309,416,311,360,313"/>
+<area shape="poly" id="edge9_Node000010_Node000010" title=" " alt="" coords="475,236,469,228,474,218,489,212,514,210,541,212,557,221,551,221,539,218,514,215,491,217,478,222,474,227,480,236"/>
+<area shape="rect" id="Node000021" href="$classinput_1_1DeviceRegistry.html#a09bead07cf8d7e979eef7e8b63ed5852" title="Finds a device." alt="" coords="434,357,595,402"/>
+<area shape="poly" id="edge12_Node000031_Node000021" title=" " alt="" coords="367,410,421,400,416,402,369,415"/>
+<area shape="rect" id="Node000032" href="$classinput_1_1InputFrame.html#af2f128d0967499ba8853f4a3923a4276" title="Returns the sample written for a code." alt="" coords="430,426,598,454"/>
+<area shape="poly" id="edge13_Node000031_Node000032" title=" " alt="" coords="368,431,417,435,412,436,369,436"/>
+<area shape="rect" id="Node000033" href="$classinput_1_1InputFrame.html#a4c9e930c2a74a893132f208551d66607" title="Tells whether there was a device to read." alt="" coords="442,477,586,522"/>
+<area shape="poly" id="edge14_Node000031_Node000033" title=" " alt="" coords="363,451,430,473,424,473,363,456"/>
+<area shape="rect" id="Node000034" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="465,570,563,598"/>
+<area shape="poly" id="edge15_Node000031_Node000034" title=" " alt="" coords="359,451,379,463,395,481,404,498,412,515,427,532,468,563,463,562,423,536,408,518,399,500,391,484,375,467,358,456"/>
+<area shape="poly" id="edge16_Node000034_Node000034" title=" " alt="" coords="475,568,469,561,474,551,489,545,514,543,541,546,557,555,551,554,539,551,514,548,491,550,478,555,474,561,480,570"/>
+</map>

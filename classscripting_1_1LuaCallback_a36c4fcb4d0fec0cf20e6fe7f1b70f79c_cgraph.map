@@ -1,0 +1,22 @@
+<map id="scripting::LuaCallback::invokeWithArgument" name="scripting::LuaCallback::invokeWithArgument">
+<area shape="rect" id="Node000001" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="5,185,172,230"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="220,185,384,230"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,205,206,206,202,209,173,210"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptDepthGuard.html#aae6e83aa8de9927ac9819c1c85ba732b" title=" " alt="" coords="432,5,632,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,183,362,122,394,89,430,60,443,56,438,59,434,65,398,93,366,126,320,187"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptDispatch.html#ac9694c99f5b01a2c896ffd938ae4d2cc" title="Queues work that has to run while holding interpreter vm_index." alt="" coords="442,75,622,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="342,182,431,136,462,124,457,127,433,141,345,187"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="680,191,823,235"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="384,187,432,180,532,172,633,180,668,188,662,188,632,185,532,178,432,185,385,192"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="446,194,618,222"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="383,205,434,207,428,208,385,210"/>
+<area shape="rect" id="Node000180" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="442,245,622,290"/>
+<area shape="poly" id="edge7_Node000002_Node000180" title=" " alt="" coords="384,226,432,240,427,241,384,232"/>
+<area shape="rect" id="Node000184" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="442,338,623,366"/>
+<area shape="poly" id="edge9_Node000002_Node000184" title=" " alt="" coords="332,228,379,264,433,300,488,331,482,331,431,305,376,268,331,233"/>
+<area shape="rect" id="Node000186" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="461,389,603,434"/>
+<area shape="poly" id="edge11_Node000002_Node000186" title=" " alt="" coords="316,228,362,300,395,340,434,375,450,387,445,386,430,379,391,344,358,304,314,233"/>
+<area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="710,189,708,181,715,172,730,166,752,164,775,167,791,176,786,175,774,172,751,169,731,171,718,176,713,182,714,191"/>
+<area shape="poly" id="edge8_Node000180_Node000006" title=" " alt="" coords="622,243,668,234,663,235,623,248"/>
+<area shape="poly" id="edge10_Node000184_Node000184" title=" " alt="" coords="494,336,488,329,493,319,508,313,532,311,558,314,573,323,568,322,557,319,532,316,509,318,497,323,494,329,499,338"/>
+</map>

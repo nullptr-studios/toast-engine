@@ -1,0 +1,9 @@
+<map id="toast::FunctionInfo::attributeMap" name="toast::FunctionInfo::attributeMap">
+<area shape="rect" id="Node000001" title="Returns the attributes as an object, accepting both {...} and [{...}]." alt="" coords="509,40,651,85"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1FunctionInfo.html#ac1608d2656b7cb4ab31fe896f1b5cd05" title="Returns the first argument of a named attribute." alt="" coords="319,5,461,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,47,461,43,461,38,496,47"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1FunctionInfo.html#a5fff6d88760f15290e511afe5597a4b8" title="Whether the method has a named attribute." alt="" coords="319,75,461,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="496,78,462,87,461,81,491,78"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,83,271,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="300,97,271,100,271,94,306,97"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="logging::_detail::isLoggerFrame" name="logging::_detail::isLoggerFrame">
+<area shape="rect" id="Node000001" title="Returns true for frames inside the logging machinery itself." alt="" coords="487,65,671,110"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="616,50,603,46,579,44,557,46,544,51,538,57,539,66,535,63,533,55,541,46,556,41,579,39,604,41,621,50"/>
+<area shape="rect" id="Node000002" href="$namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9" title="Symbolizes trace into at most 16 lines, skipping leading logger frames." alt="" coords="253,74,439,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="469,88,440,90,439,85,474,87"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="384,58,372,55,346,52,321,54,308,59,305,65,311,74,306,73,299,65,305,55,320,49,346,47,373,50,390,59"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="19,5,191,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="270,71,192,52,192,47,275,69"/>
+<area shape="rect" id="Node000033" href="$classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second." alt="" coords="5,74,205,102"/>
+<area shape="poly" id="edge3_Node000002_Node000033" title=" " alt="" coords="235,88,206,90,205,85,240,87"/>
+<area shape="rect" id="Node000035" href="$namespacetoast_1_1diagnostics.html#a1fbf35e0698859d467447128802231ef" title="Turns a backtrace into text." alt="" coords="36,149,174,194"/>
+<area shape="poly" id="edge5_Node000002_Node000035" title=" " alt="" coords="292,107,172,151,171,146,287,108"/>
+<area shape="poly" id="edge6_Node000035_Node000035" title=" " alt="" coords="143,134,130,130,105,128,82,130,68,135,63,141,64,149,59,148,58,139,66,130,81,125,105,123,131,125,148,134"/>
+</map>

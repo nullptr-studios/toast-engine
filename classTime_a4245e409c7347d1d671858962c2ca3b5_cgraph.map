@@ -1,0 +1,5 @@
+<map id="Time::Time" name="Time::Time">
+<area shape="rect" id="Node000001" title="Starts every clock at now and registers the instance; only the Engine creates one,..." alt="" coords="5,14,101,42"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/high_resolution_clock/now.html#" title=" " alt="" coords="149,5,350,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,25,136,27,130,28,101,30"/>
+</map>

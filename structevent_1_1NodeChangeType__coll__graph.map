@@ -1,12 +1,21 @@
 <map id="event::NodeChangeType" name="event::NodeChangeType">
-<area shape="rect" id="Node000001" title=" " alt="" coords="100,301,280,328"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,207,228"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,238,183,300,177,301,131,243"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="21,5,180,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,46,108,183,103,182,100,50"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="122,82,263,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="128,40,179,81,174,83,129,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="171,124,126,184,122,181,174,120"/>
-<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html" title=" " alt="" coords="231,192,317,219"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="257,231,202,302,199,298,252,233"/>
+<area shape="rect" id="Node000001" title="App to engine: change a node&#39;s type (the Change Type menu), undoable, fields aren&#39;t kept." alt="" coords="858,168,1038,196"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="569,68,770,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="754,115,906,167,901,167,754,120"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,10,259,8,351,9,449,17,546,34,588,47,628,67,623,67,586,52,544,39,449,23,351,15,259,13,181,15"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="229,44,370,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,34,231,44,226,46,181,39"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,76,115,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="130,94,229,106,318,108,409,107,571,99,566,101,409,112,318,114,228,111,131,100"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,82,204,72,231,70,226,72,205,77,131,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="385,63,571,80,566,82,386,68"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="626,168,713,196"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="729,179,861,182,855,182,729,184"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="248,168,350,196"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="366,179,629,181,623,183,366,184"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="626,227,713,254"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="728,229,834,210,895,197,900,196,835,215,728,235"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="230,220,368,264"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="384,239,629,240,624,241,384,244"/>
 </map>

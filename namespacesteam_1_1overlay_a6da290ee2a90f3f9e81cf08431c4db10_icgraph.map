@@ -1,0 +1,6 @@
+<map id="steam::overlay::openStore" name="steam::overlay::openStore">
+<area shape="rect" id="Node000001" title="Opens a store page." alt="" coords="260,29,452,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="397,14,384,10,356,8,330,10,316,15,312,20,318,30,314,28,307,20,312,11,329,5,356,3,385,5,402,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,43,212,46,212,41,247,43"/>
+</map>

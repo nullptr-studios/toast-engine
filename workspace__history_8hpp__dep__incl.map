@@ -1,0 +1,21 @@
+<map id="src/editor/workspace_history.hpp" name="src/editor/workspace_history.hpp">
+<area shape="rect" id="Node000001" title="The engine half of undo/redo: snapshots, transactions and three&#45;way merges." alt="" coords="444,5,600,50"/>
+<area shape="rect" id="Node000002" href="$workspace_8hpp.html" title="Workspace: one open scene or prefab tab in the editor, as an engine node owner." alt="" coords="333,106,517,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="490,59,441,108,437,104,486,62"/>
+<area shape="rect" id="Node000010" href="$workspace__history_8cpp.html" title="Snapshots are editor prefabs: a flat list of BasicNodes, each with its UID in the m_uid field and its..." alt="" coords="541,98,698,143"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="557,58,599,98,594,97,556,63"/>
+<area shape="rect" id="Node000003" href="$editor__extension_8cpp.html" title="The editor library is loaded by the engine like any other extension (TOAST_EXTENSION at the bottom of..." alt="" coords="19,283,241,311"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="315,126,230,133,140,145,63,165,35,177,16,192,10,203,8,212,16,234,29,249,44,262,82,281,77,284,42,267,25,253,12,237,3,213,5,201,12,189,32,173,61,160,139,140,229,128,320,123"/>
+<area shape="rect" id="Node000004" href="$gizmo__draw_8cpp.html" title="buildGizmoDrawList() turns a GizmoRenderState into world&#45;space lines and triangles." alt="" coords="26,199,218,227"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="365,142,167,201,165,196,367,137"/>
+<area shape="rect" id="Node000005" href="$play__workspace_8hpp.html" title="Play&#45;in&#45;editor: a workspace that runs the game on a copy of a scene." alt="" coords="242,199,461,227"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="407,145,364,201,360,197,402,148"/>
+<area shape="rect" id="Node000007" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="333,283,516,311"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="448,144,464,166,475,190,480,213,475,236,460,264,441,285,438,281,456,261,470,234,475,213,470,192,460,168,446,149"/>
+<area shape="rect" id="Node000008" href="$workspace__host_8cpp.html" title=" " alt="" coords="536,191,692,235"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="466,139,571,190,566,190,465,144"/>
+<area shape="rect" id="Node000009" href="$workspace__ruler_8cpp.html" title=" " alt="" coords="716,191,872,235"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="493,136,718,192,713,193,493,141"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="305,233,166,285,165,280,299,232"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="375,236,416,284,411,282,372,241"/>
+</map>

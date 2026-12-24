@@ -1,0 +1,17 @@
+<map id="curves::Curve" name="curves::Curve">
+<area shape="rect" id="Node000001" title="A curve asset." alt="" coords="364,224,474,251"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="54,114,162,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,145,382,221,378,225,160,150"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,211,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,46,111,114,105,113,107,51"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1ISaveable.html" title="An asset that can be written back to its file, AssetManager::save() requires it." alt="" coords="186,114,321,142"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="287,148,401,223,396,223,285,153"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="344,106,493,151"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="421,164,421,225,416,222,417,168"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="354,5,483,33"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="420,47,421,107,416,104,417,51"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="517,114,608,142"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="551,154,534,180,512,202,490,215,466,226,465,221,488,211,509,198,530,177,546,157"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="658,114,708,142"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="676,155,664,181,644,202,614,214,570,224,475,235,474,230,570,219,612,209,641,197,659,178,672,158"/>
+</map>

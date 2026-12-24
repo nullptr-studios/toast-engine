@@ -1,0 +1,6 @@
+<map id="toast::gizmo::_detail::registerHandles" name="toast::gizmo::_detail::registerHandles">
+<area shape="rect" id="Node000001" title="Stores a handles implementation with its type test, use registerNodeHandles() instead." alt="" coords="5,21,160,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="208,29,396,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,41,195,43,189,43,160,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="264,28,258,20,263,11,278,5,302,3,328,5,343,14,338,14,326,10,302,8,279,10,267,15,263,20,269,30"/>
+</map>

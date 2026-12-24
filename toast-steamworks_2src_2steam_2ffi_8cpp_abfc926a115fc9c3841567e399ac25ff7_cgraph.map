@@ -1,0 +1,7 @@
+<map id="toast_steam_watch_stat" name="toast_steam_watch_stat">
+<area shape="rect" id="Node000001" title="Reads a stat, which adds it to the snapshot." alt="" coords="5,29,186,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="60,28,55,20,59,11,73,5,96,3,120,5,134,14,129,14,118,10,95,8,74,10,63,15,60,20,65,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1stats.html#ad18391dfdcf95528defb5c074b6e8bbc" title="Reads a stat, whether it was declared as an integer or a float." alt="" coords="234,29,365,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,41,221,43,215,43,186,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="264,28,258,20,263,11,277,5,299,3,323,5,338,14,333,14,322,10,299,8,278,10,267,15,264,20,269,30"/>
+</map>

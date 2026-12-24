@@ -1,0 +1,5 @@
+<map id="assets::load" name="assets::load">
+<area shape="rect" id="Node000001" title="Loads the asset at virtual path uri, e.g." alt="" coords="5,14,105,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8597a361135d8f4c4d430ed1cc165dd3" title="Maps a virtual path to its UID." alt="" coords="153,5,317,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,25,140,27,134,28,105,30"/>
+</map>

@@ -1,0 +1,39 @@
+<map id="scripting::AssetProxy::uid" name="scripting::AssetProxy::uid">
+<area shape="rect" id="Node000001" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="739,355,925,383"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="502,226,661,271"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="792,347,690,293,648,274,648,269,692,288,797,346"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="245,374,388,419"/>
+<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="768,351,708,338,633,327,552,325,512,329,473,337,449,349,425,365,389,379,387,374,423,360,446,344,471,332,511,323,552,320,633,322,709,333,774,350"/>
+<area shape="rect" id="Node000171" href="$classscripting_1_1AssetProxy.html#ac211618aa11a7e71e8a00a990c562600" title="Loads (or reuses) the asset with this UID." alt="" coords="502,346,661,391"/>
+<area shape="poly" id="edge13_Node000001_Node000171" title=" " alt="" coords="721,369,662,371,661,366,726,368"/>
+<area shape="rect" id="Node000162" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="472,439,691,467"/>
+<area shape="poly" id="edge14_Node000001_Node000162" title=" " alt="" coords="777,387,626,441,625,436,772,389"/>
+<area shape="rect" id="Node000172" href="$namespacescripting.html#a082c0227a662f38a95572f1239e00286" title="Writes a script var value as override text." alt="" coords="483,515,680,543"/>
+<area shape="poly" id="edge18_Node000001_Node000172" title=" " alt="" coords="806,392,754,437,693,480,620,517,618,512,690,476,751,433,801,394"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="5,73,161,118"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="564,212,543,169,513,118,473,70,449,50,423,34,367,12,319,9,270,18,209,34,161,52,120,74,116,71,159,47,208,29,269,13,319,4,368,7,425,29,452,46,476,67,517,115,548,166,569,213"/>
+<area shape="rect" id="Node000165" href="$namespacescripting_1_1__detail.html#aa9174e62d9333011168bc7805072ec87" title="Converts a reflected field value to Lua, using the field&#39;s metadata (color attribute,..." alt="" coords="252,68,381,112"/>
+<area shape="poly" id="edge4_Node000002_Node000165" title=" " alt="" coords="544,216,490,171,423,127,382,110,381,104,425,122,493,167,549,216"/>
+<area shape="rect" id="Node000166" href="$namespacescripting_1_1__detail.html#ab8fead7e88a9777da0b586407c8fc873" title="Converts a std::vector of a known element type to a Lua array table." alt="" coords="240,161,393,206"/>
+<area shape="poly" id="edge6_Node000002_Node000166" title=" " alt="" coords="485,227,394,205,393,200,490,225"/>
+<area shape="rect" id="Node000167" href="$namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" title="Converts a data asset value into a Lua value." alt="" coords="212,254,421,281"/>
+<area shape="poly" id="edge9_Node000002_Node000167" title=" " alt="" coords="484,257,422,263,421,258,489,254"/>
+<area shape="rect" id="Node000170" href="$namespacescripting_1_1__detail.html#a9165c1450f5bd5a9037fa53fa8ebbfaf" title="Pushes an Asset." alt="" coords="238,305,394,350"/>
+<area shape="poly" id="edge11_Node000002_Node000170" title=" " alt="" coords="487,277,396,307,393,302,492,275"/>
+<area shape="poly" id="edge12_Node000002_Node000011" title=" " alt="" coords="487,280,474,292,458,310,451,327,442,346,426,364,389,384,387,379,422,360,438,343,446,325,454,307,470,288,491,277"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="120,59,107,54,83,52,61,54,48,58,42,64,44,72,38,73,37,63,45,54,60,48,83,46,108,49,125,57"/>
+<area shape="poly" id="edge5_Node000165_Node000165" title=" " alt="" coords="353,53,340,49,316,46,295,48,281,53,276,59,277,68,272,67,270,58,278,49,293,43,316,41,342,44,358,52"/>
+<area shape="poly" id="edge7_Node000166_Node000003" title=" " alt="" coords="239,157,145,121,144,116,243,154"/>
+<area shape="poly" id="edge8_Node000166_Node000166" title=" " alt="" coords="353,147,340,142,316,140,295,142,281,146,276,152,277,161,272,160,270,151,278,142,293,136,316,134,342,137,358,145"/>
+<area shape="poly" id="edge10_Node000167_Node000167" title=" " alt="" coords="355,239,342,235,316,232,292,234,279,239,275,244,281,253,276,253,270,245,275,235,291,229,316,227,344,229,360,238"/>
+<area shape="poly" id="edge16_Node000162_Node000011" title=" " alt="" coords="495,436,388,414,388,409,500,435"/>
+<area shape="poly" id="edge15_Node000162_Node000162" title=" " alt="" coords="623,424,610,420,582,418,555,420,541,424,537,430,544,439,539,438,532,430,538,420,554,414,582,412,611,415,628,424"/>
+<area shape="poly" id="edge23_Node000172_Node000172" title=" " alt="" coords="623,499,610,496,582,494,555,496,541,500,537,506,544,515,539,514,532,506,538,496,554,490,582,488,611,491,628,500"/>
+<area shape="rect" id="Node000173" href="$node__command_8cpp.html#a04729059faa585fbd0fed6419ea79723" title="Completes a node or show argument: node names, members, then values." alt="" coords="209,463,424,491"/>
+<area shape="poly" id="edge19_Node000172_Node000173" title=" " alt="" coords="490,512,391,494,391,489,495,511"/>
+<area shape="rect" id="Node000174" href="$node__command_8cpp.html#a131f303520b23888787c273e2c56bc56" title="Reads a node variable for a pin, given as a node path, a dot and the variable name." alt="" coords="212,515,421,543"/>
+<area shape="poly" id="edge20_Node000172_Node000174" title=" " alt="" coords="465,529,422,531,421,526,470,528"/>
+<area shape="rect" id="Node000175" href="$classassets_1_1Prefab.html#acb9cdfc2e6effa702d5339da335d066f" title="Appends the chunk for node and, unless it&#39;s a reference, recurses into its children." alt="" coords="211,591,422,619"/>
+<area shape="poly" id="edge21_Node000172_Node000175" title=" " alt="" coords="519,547,368,593,367,588,513,548"/>
+<area shape="poly" id="edge22_Node000175_Node000175" title=" " alt="" coords="355,575,342,572,316,570,292,572,279,576,275,582,281,591,276,589,270,582,275,572,291,566,316,564,344,567,360,576"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="toast::extensions::readManifest" name="toast::extensions::readManifest">
+<area shape="rect" id="Node000001" title="Finds and parses the manifest of a folder, logging what&#39;s wrong if it can&#39;t." alt="" coords="5,76,147,121"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="39,75,38,66,44,57,57,51,76,49,97,52,110,60,105,61,95,57,76,55,58,57,47,61,43,67,44,76"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions.html#ade630d886eb68851811fadcc0759d3a5" title="Finds the manifest file of a folder." alt="" coords="197,29,338,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,79,185,71,180,74,148,84"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions.html#a8b3c91f500a2242e235d762d267161ef" title="Builds an ExtensionManifest from a parsed TOML table and validates it." alt="" coords="195,123,341,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="147,113,182,123,177,124,147,118"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="231,28,230,19,236,10,249,5,268,3,288,5,302,13,297,14,287,10,268,8,250,10,239,15,235,21,236,30"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="231,121,230,113,236,104,249,98,268,96,288,98,302,107,297,107,287,104,268,101,250,103,239,108,235,114,236,123"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="415,88,504,116"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="341,126,402,115,397,116,342,131"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1extensions.html#a526e56e8d3c8a498adb58f6def5f6c22" title="Parses one dependencies string." alt="" coords="389,164,530,209"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="341,158,376,168,371,168,341,163"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="423,162,421,154,428,145,441,139,460,137,480,140,494,149,489,148,479,145,460,143,442,145,431,149,427,155,427,165"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="steam::SteamConnectionChanged" name="steam::SteamConnectionChanged">
+<area shape="rect" id="Node000001" title="Steam connected or disconnected." alt="" coords="5,277,248,305"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="10,183,243,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,241,129,278,124,275,125,245"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="42,5,201,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,46,129,183,123,182,120,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="142,82,284,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="149,40,200,81,195,83,149,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="195,120,146,184,142,181,191,124"/>
+</map>

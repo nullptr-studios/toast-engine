@@ -1,0 +1,7 @@
+<map id="toast::EditorCameraController::applyPan" name="toast::EditorCameraController::applyPan">
+<area shape="rect" id="Node000001" title="Slides the camera on its view plane; in orbit mode it orbits instead." alt="" coords="532,5,747,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="269,5,484,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="514,28,484,30,484,25,519,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#a94c848d3c47a4719dafc1a280d39aa9c" title="Copies position, angles, speed and mode from another controller." alt="" coords="5,5,221,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="250,28,221,30,221,25,256,28"/>
+</map>

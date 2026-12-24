@@ -1,0 +1,9 @@
+<map id="toast::World::setRoot" name="toast::World::setRoot">
+<area shape="rect" id="Node000001" title="Makes a cached or global tree the scene root." alt="" coords="446,32,603,60"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#ad46e9eab256d14c6d6a718b6f4375881" title="Moves finished async loads into the cache, and makes the first one the root if there&#39;s none." alt="" coords="185,5,398,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="428,35,399,34,399,29,433,35"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#a2dc00aff3cd712501e57c940a3b4f0fa" title="Becomes the global instance and subscribes to the world events." alt="" coords="219,57,364,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="433,56,364,66,364,61,428,56"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="5,5,137,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="167,20,137,22,136,17,172,18"/>
+</map>

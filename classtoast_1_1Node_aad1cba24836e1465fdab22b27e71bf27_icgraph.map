@@ -1,9 +1,9 @@
 <map id="toast::Node::parent" name="toast::Node::parent">
-<area shape="rect" id="Node000001" title="The immediate parent of this node." alt="" coords="532,36,678,64"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ab5dbcd504b7eb244945401bdf1ec3319" title="Nearest voxel or mesh surface under the mouse." alt="" coords="258,5,484,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="514,38,482,36,482,31,520,38"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1SkeletalNode.html#abc9e5425ee1adcd6bdb8faeb8495c8f7" title=" " alt="" coords="297,57,445,102"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="519,61,446,73,445,67,514,61"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#aa02c33f1ff71e2705407007535cd5a01" title="Surface point under the mouse or the ground plane, snapped like the translate tool." alt="" coords="5,5,210,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,20,211,22,210,17,245,19"/>
+<area shape="rect" id="Node000001" title="Returns the parent and makes this node tick after it." alt="" coords="280,65,426,93"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#af46856718db9f2bbdee03b8f20026fe0" title="Sets the world position and rotation directly, the fast path for physics write&#45;back." alt="" coords="5,5,232,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="287,61,231,47,187,36,187,31,232,42,292,60"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc" title="Applies the defaults and starts listening." alt="" coords="35,57,202,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="262,80,203,82,202,77,267,78"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1PlayerController.html#a589027a5fed8023f927f5d4173d894d4" title="Warns in the Inspector about a missing parent or layout." alt="" coords="19,126,218,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="292,97,197,128,196,123,287,98"/>
 </map>

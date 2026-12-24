@@ -1,0 +1,14 @@
+<map id="steam::_detail::Social::onOverlay" name="steam::_detail::Social::onOverlay">
+<area shape="rect" id="Node000001" title="The overlay opened or closed." alt="" coords="5,73,167,118"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="215,81,312,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,93,202,94,197,96,168,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="232,80,227,72,231,63,244,57,263,55,284,57,297,66,292,66,283,62,263,60,245,62,235,67,233,72,237,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="374,29,545,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="312,80,392,61,387,62,313,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="410,81,509,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="312,93,397,95,392,96,313,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="360,157,559,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="302,107,410,151,405,151,301,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="425,28,420,20,425,11,438,5,460,3,483,5,497,14,492,14,481,10,460,8,439,10,428,15,426,20,431,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="426,156,420,148,425,139,438,133,460,131,483,133,497,142,492,142,481,138,460,136,439,138,428,143,426,148,430,158"/>
+</map>

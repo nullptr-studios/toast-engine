@@ -1,0 +1,9 @@
+<map id="scripting::ScriptNodeContextScope" name="scripting::ScriptNodeContextScope">
+<area shape="rect" id="Node000001" title="RAII guard that sets the current script context and restores the previous one on exit." alt="" coords="68,224,275,268"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1ScriptContext.html" title="The script call that&#39;s currently on this thread&#39;s stack." alt="" coords="85,123,258,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,165,174,224,169,222,170,168"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Box.html" title=" " alt="" coords="5,5,149,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,59,163,122,158,123,106,65"/>
+<area shape="rect" id="Node000060" title=" " alt="" coords="173,5,362,50"/>
+<area shape="poly" id="edge3_Node000002_Node000060" title=" " alt="" coords="240,60,185,125,181,121,236,63"/>
+</map>

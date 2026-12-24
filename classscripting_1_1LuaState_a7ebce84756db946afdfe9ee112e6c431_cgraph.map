@@ -1,0 +1,15 @@
+<map id="scripting::LuaState::create" name="scripting::LuaState::create">
+<area shape="rect" id="Node000001" title="Builds the pool and installs the API in every interpreter, the engine calls it once at startup." alt="" coords="5,153,148,198"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="196,123,338,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,162,183,158,178,160,149,167"/>
+<area shape="rect" id="Node000109" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="199,191,335,219"/>
+<area shape="poly" id="edge7_Node000001_Node000109" title=" " alt="" coords="148,184,186,192,181,193,148,189"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#aa35ec361d60e9becec51a73d2aedd0eb" title="Lua print: joins the arguments with tabs (tostring on each) and logs at info, category &quot;Lua&quot;." alt="" coords="392,29,522,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="313,120,385,84,394,82,399,80,387,89,315,125"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a69fa9578c8be86759ec9d38c0ed85814" title="Lua warn: like print but logs at warning level, replaces Lua&#39;s own warn, so @on/@off control messages..." alt="" coords="392,123,522,167"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="338,142,380,145,374,145,339,148"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="386,192,528,237"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="331,165,382,186,377,186,330,171"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="421,28,419,19,425,10,438,5,457,3,478,5,491,14,486,14,476,10,457,8,440,10,429,15,424,21,425,30"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="421,121,419,113,425,104,438,98,457,96,478,98,491,107,486,107,476,104,457,101,440,103,429,108,424,114,425,124"/>
+</map>

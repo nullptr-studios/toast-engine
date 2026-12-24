@@ -1,0 +1,13 @@
+<map id="toast::params::Registry::Pending" name="toast::params::Registry::Pending">
+<area shape="rect" id="Node000001" title="A queued write or clear." alt="" coords="140,280,313,325"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,162,118,190"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,197,202,278,198,281,101,202"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="76,63,77,162,72,162,73,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,145,312,207"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="228,221,229,281,224,278,225,224"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="175,14,278,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="228,55,229,146,224,144,225,59"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="335,162,392,190"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="341,200,252,282,249,277,336,201"/>
+</map>

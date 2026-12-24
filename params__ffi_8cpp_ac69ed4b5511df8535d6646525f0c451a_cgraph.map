@@ -1,0 +1,20 @@
+<map id="toast_settings_get_option" name="toast_settings_get_option">
+<area shape="rect" id="Node000001" title="Returns one enum option name of a setting, declared in toast/ffi/settings.h." alt="" coords="5,101,147,146"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a90ac73a1b53fa4f1cd590c5f0fcc96b4" title="Returns the names of an integer param&#39;s values." alt="" coords="195,54,387,99"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,106,181,99,177,102,148,110"/>
+<area shape="rect" id="Node000003" href="$settings_8h.html#ac9e19decb6a14570c71ef28b895f79cd" title="Returns one enum option of a setting." alt="" coords="220,148,362,192"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,136,207,150,203,152,147,141"/>
+<area shape="poly" id="edge9_Node000003_Node000003" title=" " alt="" coords="250,146,248,137,255,128,270,123,291,121,314,123,330,132,324,133,313,128,291,126,271,128,259,133,254,139,255,148"/>
+<area shape="rect" id="Node000004" href="$params__ffi_8cpp.html#ab9396ac53851779fed4d958d3f0c81ba" title="Reads a boolean setting." alt="" coords="435,29,611,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="331,145,385,109,408,87,434,66,448,62,443,65,436,71,412,91,389,113,334,149"/>
+<area shape="rect" id="Node000006" href="$params__ffi_8cpp.html#a5e2ffb2b273af1891dae505ae1907c4b" title="Reads a float setting, integers are converted." alt="" coords="452,105,594,150"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="361,154,440,142,435,144,362,159"/>
+<area shape="rect" id="Node000007" href="$params__ffi_8cpp.html#aadc4c9987c4ff8eff2fd8b166abf6f97" title="Reads an integer setting." alt="" coords="440,197,606,225"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="362,180,429,194,424,194,362,185"/>
+<area shape="rect" id="Node000008" href="$params__ffi_8cpp.html#ac3a0a357c564c6089e2bc2ea732033bd" title="Reads a string, enum or asset setting." alt="" coords="452,273,594,318"/>
+<area shape="poly" id="edge10_Node000003_Node000008" title=" " alt="" coords="335,190,469,265,464,265,334,195"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="483,28,477,20,482,11,498,5,523,3,550,5,567,14,561,14,549,10,523,8,499,10,486,15,482,20,488,29"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="479,103,477,95,485,86,500,80,523,78,548,81,565,90,560,90,547,86,523,83,501,85,488,90,483,96,484,106"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="483,196,477,188,482,179,498,173,523,171,550,173,567,182,561,182,549,178,523,176,499,178,486,183,482,188,488,198"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="479,271,477,263,485,254,500,248,523,246,548,249,565,258,560,257,547,254,523,251,501,253,488,258,483,264,484,274"/>
+</map>

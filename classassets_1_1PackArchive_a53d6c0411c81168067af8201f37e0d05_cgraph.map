@@ -1,0 +1,12 @@
+<map id="assets::PackArchive::read" name="assets::PackArchive::read">
+<area shape="rect" id="Node000001" title="Returns the bytes of one entry." alt="" coords="5,64,156,108"/>
+<area shape="rect" id="Node000002" href="$namespacepack.html#a32c54ce7f7073724be46ad61cb13c607" title="Hashes a path with 64&#45;bit FNV&#45;1a, the key packs are indexed by." alt="" coords="222,29,336,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,67,209,58,204,60,157,72"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1PackArchive.html#a1f9c977dbcba5ee3f6dfca1a09589e37" title="Returns the archive&#39;s path on disk." alt="" coords="204,105,354,150"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="156,99,191,108,186,109,156,104"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="244,28,239,20,243,11,257,5,279,3,302,5,316,14,311,14,301,10,279,8,258,10,247,15,244,20,249,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="241,103,239,95,246,86,259,80,279,78,300,81,314,89,309,89,299,86,279,83,260,85,249,90,245,96,245,106"/>
+<area shape="rect" id="Node000004" href="$classpack_1_1PackReader.html#abd1d4d8ec53fcf0df07f4db5e0a74bc4" title="Path the reader was opened with." alt="" coords="402,113,575,141"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="354,125,389,127,384,127,354,130"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="452,112,447,104,451,95,466,89,489,87,513,89,528,98,523,98,512,94,489,92,467,94,455,99,452,104,457,114"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="toast::lua::Function" name="toast::lua::Function">
+<area shape="rect" id="Node000001" title="A Lua function captured so C++ can call it later, from any thread." alt="" coords="21,207,166,234"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,182,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,148,96,207,91,205,91,151"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="15,5,172,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="95,46,96,106,91,105,92,51"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="assets::_detail::Emitter::emitClass" name="assets::_detail::Emitter::emitClass">
+<area shape="rect" id="Node000001" title="Writes one LuaLS class block with a field annotation per field." alt="" coords="5,44,177,89"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1__detail_1_1Emitter.html#aedcb67d8b47a2c5be37721ff6622f125" title="Returns the LuaLS type of a field, emitting nested classes as a side effect." alt="" coords="225,85,396,130"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,80,212,88,207,89,177,85"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="269,83,267,75,274,66,289,61,310,59,334,61,350,70,344,70,333,66,310,64,290,66,277,71,272,77,273,86"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1__detail_1_1Emitter.html#aad87f27cb64357d226460d1ffa251556" title="Emits the class for an object field once and returns its name." alt="" coords="444,5,615,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="373,82,449,57,454,55,375,87"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1__detail_1_1Emitter.html#a0319ce1601b326f90b7ddbea53b41a75" title="Joins enum options into a LuaLS string&#45;literal union." alt="" coords="444,81,615,126"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="396,103,431,105,426,106,396,109"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="467,150,592,178"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="396,127,461,146,455,145,396,132"/>
+<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="442,34,225,52,193,55,192,50,224,46,446,30"/>
+</map>

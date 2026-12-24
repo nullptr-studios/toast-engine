@@ -1,0 +1,12 @@
+<map id="assets::Prefab::parseValue" name="assets::Prefab::parseValue">
+<area shape="rect" id="Node000001" title="Forwards to valueFromString()." alt="" coords="5,35,199,62"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="485,5,635,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,40,470,22,468,27,199,45"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a243f0ea64beaa61ec58d2f142fb95698" title="Parses the text after = &#160;into a value, the inverse of stringifyValue()." alt="" coords="247,56,437,100"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,58,234,64,229,65,199,63"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="427,52,489,38,494,37,428,58"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="506,61,614,89"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="437,74,494,76,488,76,437,79"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html#a7d0d703f28faf39d59b97ab48105df8b" title="Replaces the value with a decoded one." alt="" coords="492,113,628,141"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="437,97,484,109,478,109,437,102"/>
+</map>

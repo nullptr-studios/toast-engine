@@ -1,0 +1,28 @@
+<map id="assets::SchemaField" name="assets::SchemaField">
+<area shape="rect" id="Node000001" title="One property of a schema, flattened into what the loader and the editor need." alt="" coords="696,313,850,341"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="412,105,498,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="513,113,552,115,594,121,635,133,673,153,694,170,712,190,740,234,759,278,770,313,766,311,755,280,736,237,708,193,690,173,671,157,633,138,592,126,552,120,515,118"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,96,144,141"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,116,413,117,410,121,160,121"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="414,161,496,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="512,174,591,186,633,198,673,216,703,238,729,264,766,313,760,312,725,267,700,242,671,221,632,203,590,191,513,179"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="431,217,480,245"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="495,233,578,248,673,274,714,291,751,312,745,312,712,296,671,279,577,253,496,238"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="376,272,535,317"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="550,301,672,313,698,318,693,319,672,319,551,307"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="23,348,126,375"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="126,340,167,328,275,309,378,299,373,302,276,314,168,333,129,344"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="379,348,532,375"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="141,359,379,359,377,364,142,364"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="376,399,535,444"/>
+<area shape="poly" id="edge12_Node000011_Node000007" title=" " alt="" coords="127,378,168,389,276,406,378,417,373,419,276,412,167,394,128,383"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="547,371,609,373,671,366,710,354,743,342,748,340,712,359,673,371,609,378,548,376"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="363,485,548,513"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="563,504,619,496,646,488,671,476,706,446,733,408,753,370,765,343,769,339,758,372,738,411,710,449,673,480,648,493,620,501,564,509"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="10,514,139,542"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="154,519,363,503,361,508,155,525"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="382,536,529,581"/>
+<area shape="poly" id="edge14_Node000012_Node000010" title=" " alt="" coords="142,543,168,548,280,557,384,561,379,561,280,562,167,553,141,548"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="550,424,611,419,671,404,697,391,721,373,757,342,762,340,724,378,700,395,673,409,612,425,551,430"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="544,566,577,564,610,559,642,549,670,534,694,513,713,489,742,434,759,380,768,343,772,339,764,382,747,436,717,492,697,517,674,538,644,554,611,564,577,569,544,571"/>
+</map>

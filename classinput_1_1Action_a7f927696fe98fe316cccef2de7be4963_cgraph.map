@@ -1,0 +1,5 @@
+<map id="input::Action::Action" name="input::Action::Action">
+<area shape="rect" id="Node000001" title="Copies the action, its binds share their triggers with the original." alt="" coords="5,5,158,33"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Action.html#a4b8f5597fc79ad2f130c645c7b8d87f5" title="Makes an empty action, fromAsset() makes the useful ones." alt="" coords="206,5,358,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,17,193,19,188,19,158,22"/>
+</map>

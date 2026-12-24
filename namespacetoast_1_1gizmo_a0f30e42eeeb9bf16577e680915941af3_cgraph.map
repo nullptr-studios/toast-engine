@@ -1,0 +1,7 @@
+<map id="toast::gizmo::active" name="toast::gizmo::active">
+<area shape="rect" id="Node000001" title="Whether a provider exists and is showing gizmos." alt="" coords="5,29,156,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="46,29,41,20,46,11,59,5,81,3,104,5,118,14,112,14,102,10,80,8,60,10,49,15,46,20,52,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="204,29,349,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="156,41,191,43,186,43,156,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="242,28,237,20,241,11,255,5,276,3,300,5,313,14,308,14,298,10,276,8,256,10,245,15,242,20,247,30"/>
+</map>

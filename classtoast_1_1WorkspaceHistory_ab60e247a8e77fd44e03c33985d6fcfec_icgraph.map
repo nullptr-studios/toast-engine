@@ -1,0 +1,7 @@
+<map id="toast::WorkspaceHistory::resolve" name="toast::WorkspaceHistory::resolve">
+<area shape="rect" id="Node000001" title="Finishes a pending merge with the user&#39;s conflict picks." alt="" coords="462,5,642,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a24490bdf15eda77eb0f34b95c7a762a5" title="Diffs the three snapshots node by node and collects conflicts." alt="" coords="234,5,414,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="444,28,415,30,414,25,449,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceHistory.html#a537066c1cc0440a854400f6e90b46fce" title="Starts a three&#45;way merge for cherry&#45;pick or merge." alt="" coords="5,5,186,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="216,28,186,30,186,25,221,27"/>
+</map>

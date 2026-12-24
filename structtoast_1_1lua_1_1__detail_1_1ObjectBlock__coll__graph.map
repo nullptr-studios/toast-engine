@@ -1,0 +1,15 @@
+<map id="toast::lua::_detail::ObjectBlock" name="toast::lua::_detail::ObjectBlock">
+<area shape="rect" id="Node000001" title="Userdata payload of a pushObject() value." alt="" coords="90,224,224,268"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,114,66,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,151,105,198,133,223,128,223,102,202,57,156"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1__detail_1_1ObjectOps.html" title="Copy and destroy hooks for an object pushed as userdata, so the engine can own it without knowing its..." alt="" coords="90,106,224,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,165,159,224,154,222,155,168"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="44,5,121,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="98,44,124,80,142,106,137,106,120,84,98,49"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="145,5,211,33"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="174,46,164,106,159,104,171,50"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="248,114,370,142"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="282,151,187,226,184,221,277,152"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="258,5,360,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="310,47,311,115,306,113,307,51"/>
+</map>

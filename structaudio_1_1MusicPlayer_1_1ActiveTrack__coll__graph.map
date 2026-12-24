@@ -1,0 +1,9 @@
+<map id="audio::MusicPlayer::ActiveTrack" name="audio::MusicPlayer::ActiveTrack">
+<area shape="rect" id="Node000001" title="One playing track." alt="" coords="107,173,251,218"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,46,70,98,79,124,94,147,123,172,118,173,90,151,75,126,64,99,57,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,226,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,47,182,174,177,172,177,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="269,5,319,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="296,47,290,99,281,126,267,151,238,175,235,170,262,147,276,124,285,98,292,51"/>
+</map>

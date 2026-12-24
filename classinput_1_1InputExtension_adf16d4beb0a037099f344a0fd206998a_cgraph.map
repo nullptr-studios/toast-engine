@@ -1,0 +1,5 @@
+<map id="input::InputExtension::tick" name="input::InputExtension::tick">
+<area shape="rect" id="Node000001" title="Called every frame after all node ticks, before the layer stack ticks." alt="" coords="5,5,165,50"/>
+<area shape="rect" id="Node000002" href="$classTime.html#a5d8b05a35a919de63363f69777337cba" title="Returns the simulation delta of the current frame." alt="" coords="213,14,308,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,25,200,27,194,28,165,30"/>
+</map>

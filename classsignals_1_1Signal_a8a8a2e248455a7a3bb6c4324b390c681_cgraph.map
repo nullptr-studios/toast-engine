@@ -1,0 +1,7 @@
+<map id="signals::Signal::clear" name="signals::Signal::clear">
+<area shape="rect" id="Node000001" title="Removes every connection made by one source." alt="" coords="5,5,161,33"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#a3ccf6cc4430b05cd56946923c4488f56" title="Copies the list, applies edit to the copy and publishes it, all under the lock." alt="" coords="209,5,377,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,17,196,19,190,19,161,22"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="425,5,561,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,17,412,19,407,19,377,22"/>
+</map>

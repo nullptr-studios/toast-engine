@@ -1,0 +1,5 @@
+<map id="toast::INodeOwner::seedPrefabContext" name="toast::INodeOwner::seedPrefabContext">
+<area shape="rect" id="Node000001" title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent." alt="" coords="5,5,156,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a072187d69dc756e2a6ce2cc727d08028" title="Returns the prefab this owner is editing, so a workspace can&#39;t instance a prefab into itself." alt="" coords="204,5,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,25,191,27,186,28,156,30"/>
+</map>

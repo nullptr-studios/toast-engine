@@ -1,0 +1,14 @@
+<map id="toast::_detail::Registry" name="toast::_detail::Registry">
+<area shape="rect" id="Node000001" title="Registry state." alt="" coords="590,111,758,138"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="335,5,477,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="464,36,488,43,567,70,648,110,643,110,565,75,486,48,465,41"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="325,58,487,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="503,99,592,113,587,114,503,104"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,119,139,146"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="142,112,162,109,245,98,327,92,322,94,246,103,163,114,144,117"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="325,143,487,205"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="106,152,134,167,163,178,204,186,245,188,327,186,322,188,245,194,203,191,162,183,132,172,106,158"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="502,153,598,138,592,139,503,159"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="381,229,430,257"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="445,228,486,214,565,182,647,140,652,138,567,187,488,219,446,233"/>
+</map>

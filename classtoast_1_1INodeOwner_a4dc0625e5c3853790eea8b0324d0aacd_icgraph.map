@@ -1,0 +1,7 @@
+<map id="toast::INodeOwner::searchPath" name="toast::INodeOwner::searchPath">
+<area shape="rect" id="Node000001" title="Collects matches for a name path the way Node::search() does." alt="" coords="271,24,421,68"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ade3242f28337152796732d05f4b11738" title="Collects every node matching a name path, with the same rules as World::searchFrom()." alt="" coords="5,5,223,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,36,223,34,223,29,258,35"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#af849e094d50f81e8ee1212cf3326973b" title="Implements Node::search()." alt="" coords="22,57,206,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="252,56,206,64,206,58,258,55"/>
+</map>

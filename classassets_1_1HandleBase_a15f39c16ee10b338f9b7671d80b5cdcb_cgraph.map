@@ -1,0 +1,7 @@
+<map id="assets::HandleBase::HandleBase" name="assets::HandleBase::HandleBase">
+<area shape="rect" id="Node000001" title="Wraps asset and records where it came from." alt="" coords="5,24,155,68"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Asset.html#adf4e469c6d8670f499fdd6146c7a4bff" title="Bumps the reference count, only handles call it." alt="" coords="211,5,372,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,34,198,31,192,32,155,39"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="203,57,380,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,52,190,58,184,59,155,57"/>
+</map>

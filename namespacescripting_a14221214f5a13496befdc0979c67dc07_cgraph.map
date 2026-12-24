@@ -1,0 +1,6 @@
+<map id="scripting::clearLuaEventSubscriptions" name="scripting::clearLuaEventSubscriptions">
+<area shape="rect" id="Node000001" title="Drops every event subscription made by one script runtime, called from ~ScriptRuntime." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="49,28,48,19,55,10,71,5,94,3,120,5,136,14,131,14,118,10,94,8,72,10,58,15,53,21,54,29"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaEventRegistry.html#ad139a6f5c26b1fa2dea617c697cb35ee" title=" " alt="" coords="231,29,430,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="183,49,218,51,212,52,183,54"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="scripting::_detail::pushColorTable" name="scripting::_detail::pushColorTable">
+<area shape="rect" id="Node000001" title="Pushes a std::vector&lt;VecT&gt; color field as a table of color3/color4." alt="" coords="421,29,550,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="512,13,503,10,486,8,469,10,459,14,455,21,456,30,452,27,450,19,456,10,468,5,486,3,505,5,518,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#aa9174e62d9333011168bc7805072ec87" title="Converts a reflected field value to Lua, using the field&#39;s metadata (color attribute,..." alt="" coords="244,29,373,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,52,374,54,373,49,408,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="335,13,326,10,308,8,292,10,282,14,278,21,279,30,274,27,273,19,279,10,291,5,308,3,327,5,340,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="5,38,196,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="225,52,196,54,196,49,231,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="134,23,124,19,100,16,79,18,67,23,64,29,70,38,64,37,59,29,64,19,78,13,101,11,125,14,140,22"/>
+</map>

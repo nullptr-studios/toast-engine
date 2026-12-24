@@ -1,0 +1,15 @@
+<map id="engine/src/toast/scripting/lua_event.hpp" name="engine/src/toast/scripting/lua_event.hpp">
+<area shape="rect" id="Node000001" title="Bridges engine events (event::Event&lt;T&gt;) to Lua: Events.X, event.send and listener:subscribe." alt="" coords="415,5,600,50"/>
+<area shape="rect" id="Node000002" href="$lua__event__proxy_8hpp.html" title="node.listener, the Lua handle for subscribing a script to engine events" alt="" coords="319,98,504,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="476,59,435,100,432,96,471,62"/>
+<area shape="rect" id="Node000007" href="$toast-input_2src_2input_2lua__bindings_8cpp.html" title=" " alt="" coords="528,98,681,143"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="542,58,584,98,579,97,541,63"/>
+<area shape="rect" id="Node000003" href="$lua__event_8cpp.html" title=" " alt="" coords="5,191,191,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="325,147,174,193,172,188,319,148"/>
+<area shape="rect" id="Node000004" href="$lua__state_8cpp.html" title=" " alt="" coords="215,191,400,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="378,152,333,193,331,188,373,154"/>
+<area shape="rect" id="Node000005" href="$node__proxy_8cpp.html" title=" " alt="" coords="424,191,609,235"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="449,150,494,191,489,190,447,155"/>
+<area shape="rect" id="Node000006" href="$script__runtime_8cpp.html" title=" " alt="" coords="633,191,819,235"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="501,145,653,190,648,190,501,150"/>
+</map>

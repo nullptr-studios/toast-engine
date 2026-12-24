@@ -1,0 +1,9 @@
+<map id="toast::lua::Field&lt; S, M &gt;" name="toast::lua::Field&lt; S, M &gt;">
+<area shape="rect" id="Node000001" title="One struct field for StructTraits: Lua key and member pointer." alt="" coords="74,200,206,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,99,150,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,139,132,199,127,199,99,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,63,91,99,85,98,87,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="174,99,213,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="183,139,166,177,154,201,150,198,162,175,179,143"/>
+</map>

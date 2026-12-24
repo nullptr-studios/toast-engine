@@ -1,0 +1,21 @@
+<map id="toast_haptics_test" name="toast_haptics_test">
+<area shape="rect" id="Node000001" title="Plays an effect that isn&#39;t saved yet, for the Haptics Editor&#39;s test button." alt="" coords="5,121,146,149"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="43,121,38,112,43,103,55,97,76,95,97,97,110,105,105,107,96,102,75,100,57,102,46,107,44,112,49,120"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#adada3b160d2806edac823ece69251fa5" title="Generates a new id." alt="" coords="194,57,324,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,118,205,89,201,93,119,123"/>
+<area shape="rect" id="Node000006" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="210,159,308,186"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="146,147,198,159,193,161,147,152"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#a0cac3bb4c51173ed178e7b08b02b9b85" title="Replaces the value with a fresh one." alt="" coords="396,5,548,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="318,54,399,36,395,39,320,59"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="412,57,531,85"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="324,69,399,70,394,72,325,74"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="227,158,222,150,226,140,239,134,259,132,281,135,294,143,288,143,279,140,259,137,240,139,230,144,227,149,232,159"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="386,133,557,161"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="307,164,374,158,368,160,308,169"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="422,185,521,213"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="308,176,409,190,404,192,308,181"/>
+<area shape="rect" id="Node000009" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="372,261,571,289"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="291,184,430,254,425,255,289,190"/>
+<area shape="poly" id="edge6_Node000007_Node000007" title=" " alt="" coords="435,132,429,124,434,115,448,109,472,107,497,109,512,118,506,118,495,114,472,112,450,114,437,119,434,124,440,134"/>
+<area shape="poly" id="edge9_Node000009_Node000009" title=" " alt="" coords="435,260,429,252,434,243,448,237,472,235,497,237,512,246,506,246,495,242,472,240,450,242,437,247,434,252,440,262"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="toast::console::Console::setNodeRoot" name="toast::console::Console::setNodeRoot">
+<area shape="rect" id="Node000001" title="Forwards to Model::setNodeRoot()." alt="" coords="5,21,178,66"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#accd572ae0a892ec1b34fe6a20187ce07" title="Sets how node paths find the world root, and drops pins of node variables, which named the old tree." alt="" coords="226,21,386,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,41,213,43,207,43,178,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="434,29,622,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,41,421,43,416,43,387,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="490,28,484,20,489,11,504,5,528,3,554,5,570,14,565,14,553,10,528,8,505,10,492,15,489,20,495,30"/>
+</map>

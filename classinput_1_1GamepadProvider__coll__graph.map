@@ -1,0 +1,20 @@
+<map id="input::GamepadProvider" name="input::GamepadProvider">
+<area shape="rect" id="Node000001" title="The controller device: whichever pad has been connected the longest, through SDL." alt="" coords="710,169,889,197"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1IDeviceProvider.html" title="A source of input with its own keycode prefix, implement it to support new hardware." alt="" coords="342,5,507,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,20,605,33,647,46,687,64,721,87,751,116,792,170,787,168,747,119,718,91,685,68,646,51,604,38,523,25"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="355,57,494,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="508,87,596,103,687,127,734,146,775,169,770,169,732,151,685,132,594,108,509,93"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="8,56,136,84"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="151,69,357,75,353,79,152,75"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="343,126,506,171"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="521,155,712,174,707,176,521,160"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,173,139,201"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="153,176,344,155,341,160,155,181"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="332,196,517,240"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="113,205,163,223,205,229,249,231,334,230,329,231,249,236,205,234,162,228,113,211"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="532,212,686,200,726,197,720,198,686,205,533,217"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="399,264,450,292"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="465,275,566,267,626,257,685,242,735,220,775,199,780,197,738,224,687,247,628,262,567,272,466,280"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="400,340,449,368"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="464,355,512,357,569,355,628,344,685,322,721,294,752,259,774,224,790,199,794,196,779,227,756,262,725,298,687,326,630,349,569,360,512,363,464,361"/>
+</map>

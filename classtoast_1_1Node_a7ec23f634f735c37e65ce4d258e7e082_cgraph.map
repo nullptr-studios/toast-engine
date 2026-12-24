@@ -1,0 +1,5 @@
+<map id="toast::Node::call" name="toast::Node::call">
+<area shape="rect" id="Node000001" title="Calls a method by name on the C++ type chain and on every attached script." alt="" coords="5,5,133,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="181,5,322,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,17,168,19,162,19,133,22"/>
+</map>

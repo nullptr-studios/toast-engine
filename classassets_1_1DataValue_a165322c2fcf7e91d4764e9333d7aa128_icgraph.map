@@ -1,7 +1,11 @@
 <map id="assets::DataValue::asTomlTable" name="assets::DataValue::asTomlTable">
-<area shape="rect" id="Node000001" title=" " alt="" coords="200,40,346,85"/>
-<area shape="rect" id="Node000002" href="$classassets_1_1DataValue.html#aef04f1d1fcc3421312e1db35d5709e95" title=" " alt="" coords="5,5,152,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,47,152,43,152,38,187,46"/>
-<area shape="rect" id="Node000003" href="$classassets_1_1DataValue.html#aef64f52c449241c0e5bf9e51fe2981e1" title=" " alt="" coords="5,75,152,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,79,152,87,151,81,187,78"/>
+<area shape="rect" id="Node000001" title="Converts an object to a TOML table, asserts on non&#45;objects." alt="" coords="231,105,377,150"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1DataValue.html#aef04f1d1fcc3421312e1db35d5709e95" title="Appends this value to a TOML array, with the same rules as the table overload." alt="" coords="21,5,167,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,98,182,65,156,53,156,48,184,60,253,97"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1DataValue.html#aef64f52c449241c0e5bf9e51fe2981e1" title="Writes this value into tbl under key; nulls are skipped, UIDs become strings and vectors become array..." alt="" coords="21,75,167,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,116,168,110,167,105,218,114"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1ActionAsset.html#a227d3d2604e8d493bea0e6e859ade439" title="Returns the whole file, binds and modifiers included." alt="" coords="10,143,178,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="212,141,179,148,178,143,218,139"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputSettings.html#aab84aaf32b9f12202b18ae463e224c1b" title="Returns the whole file." alt="" coords="5,195,183,223"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="246,156,184,185,147,197,146,192,182,180,240,157"/>
 </map>

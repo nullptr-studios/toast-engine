@@ -1,0 +1,6 @@
+<map id="toast_settings_reset" name="toast_settings_reset">
+<area shape="rect" id="Node000001" title="Clears the authored value so the setting falls back to the layer below (or its default)." alt="" coords="5,29,159,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="43,29,37,20,42,11,57,5,82,3,108,5,124,14,119,14,107,10,82,8,59,10,46,15,42,20,48,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="207,29,408,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,41,194,43,189,43,159,46"/>
+</map>

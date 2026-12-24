@@ -1,0 +1,24 @@
+<map id="toast::lua::_detail::structField" name="toast::lua::_detail::structField">
+<area shape="rect" id="Node000001" title="Builds the StructField for one member; used by generated registerStruct() calls." alt="" coords="5,225,140,270"/>
+<area shape="poly" id="edge14_Node000001_Node000001" title=" " alt="" coords="34,225,33,215,39,206,53,201,73,199,94,201,108,209,103,211,92,206,72,204,54,206,43,211,38,217,39,225"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="188,187,358,215"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,230,198,217,194,221,141,234"/>
+<area shape="rect" id="Node000187" href="$structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="202,255,344,299"/>
+<area shape="poly" id="edge8_Node000001_Node000187" title=" " alt="" coords="140,255,189,263,184,266,141,260"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a586161388ea5fb2210dfd9791de85f93" title="Reads a table into a registered struct; missing keys keep the object&#39;s current values." alt="" coords="406,29,540,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="286,185,337,138,404,84,414,81,410,84,408,88,340,142,290,189"/>
+<area shape="rect" id="Node000185" href="$namespacetoast_1_1lua_1_1__detail.html#a4c668942c41ed1f7eb3497f685fe5dc7" title="The object inside a pushObject() userdata." alt="" coords="406,123,540,167"/>
+<area shape="poly" id="edge4_Node000002_Node000185" title=" " alt="" coords="324,184,393,167,389,169,326,189"/>
+<area shape="rect" id="Node000186" href="$namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" title="Identity key for a C++ type (its typeid name)." alt="" coords="406,216,540,261"/>
+<area shape="poly" id="edge6_Node000002_Node000186" title=" " alt="" coords="350,213,394,222,388,224,351,218"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="435,28,433,19,440,10,453,5,473,3,495,5,509,13,504,14,493,10,473,8,455,10,443,15,439,21,440,30"/>
+<area shape="poly" id="edge5_Node000185_Node000185" title=" " alt="" coords="435,121,433,113,440,104,453,98,473,96,495,98,509,107,504,107,493,104,473,101,455,103,443,108,439,114,440,123"/>
+<area shape="poly" id="edge7_Node000186_Node000186" title=" " alt="" coords="435,214,433,206,440,197,453,191,473,189,495,192,509,200,504,200,493,197,473,195,455,197,443,201,439,207,440,217"/>
+<area shape="poly" id="edge13_Node000187_Node000186" title=" " alt="" coords="343,261,393,253,388,255,345,266"/>
+<area shape="rect" id="Node000188" href="$namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one)." alt="" coords="406,309,540,354"/>
+<area shape="poly" id="edge9_Node000187_Node000188" title=" " alt="" coords="344,294,393,309,388,310,344,299"/>
+<area shape="rect" id="Node000189" href="$namespacetoast_1_1lua_1_1__detail.html#a6df2555196cf6f42a61fcd978b922f43" title="Pushes a registered struct as a table." alt="" coords="406,403,540,447"/>
+<area shape="poly" id="edge11_Node000187_Node000189" title=" " alt="" coords="306,297,432,393,427,394,304,302"/>
+<area shape="poly" id="edge10_Node000188_Node000188" title=" " alt="" coords="435,307,433,299,440,290,453,285,473,283,495,285,509,294,504,294,493,290,473,288,455,290,443,295,439,301,439,310"/>
+<area shape="poly" id="edge12_Node000189_Node000189" title=" " alt="" coords="435,401,433,393,440,384,453,378,473,376,495,378,509,387,504,387,493,384,473,381,455,383,443,388,439,394,439,404"/>
+</map>

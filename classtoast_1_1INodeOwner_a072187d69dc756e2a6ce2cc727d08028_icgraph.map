@@ -1,0 +1,17 @@
+<map id="toast::INodeOwner::owningPrefabUid" name="toast::INodeOwner::owningPrefabUid">
+<area shape="rect" id="Node000001" title="Returns the prefab this owner is editing, so a workspace can&#39;t instance a prefab into itself." alt="" coords="800,108,951,152"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a822e1c4eaebe8bd8f270066b2f05fae0" title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent." alt="" coords="602,108,752,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="782,130,753,132,752,127,788,130"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a7351a8ad0e60cfe34d6f2be7cb8294e4" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="319,5,554,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="632,98,595,76,553,54,504,36,503,31,555,49,598,71,637,99"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,56,271,84"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="588,103,554,98,408,80,271,73,270,68,408,75,554,93,593,103"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="348,108,524,152"/>
+<area shape="poly" id="edge5_Node000002_Node000014" title=" " alt="" coords="584,130,525,132,525,127,589,129"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="352,177,520,222"/>
+<area shape="poly" id="edge6_Node000002_Node000016" title=" " alt="" coords="590,155,517,179,516,174,585,156"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="343,246,530,291"/>
+<area shape="poly" id="edge8_Node000002_Node000021" title=" " alt="" coords="647,162,605,202,555,236,529,248,527,243,553,232,602,198,642,164"/>
+<area shape="poly" id="edge3_Node000003_Node000005" title=" " alt="" coords="334,38,225,58,223,53,338,35"/>
+<area shape="poly" id="edge7_Node000016_Node000005" title=" " alt="" coords="335,172,318,167,230,125,163,87,163,82,233,121,320,162,340,172"/>
+</map>

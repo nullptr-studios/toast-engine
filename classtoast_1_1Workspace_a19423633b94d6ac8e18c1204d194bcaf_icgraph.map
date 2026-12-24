@@ -1,5 +1,26 @@
 <map id="toast::Workspace::findFrom" name="toast::Workspace::findFrom">
-<area shape="rect" id="Node000001" title="Name lookup over origin&#39;s subtree." alt="" coords="257,14,455,42"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a6f6a5037a28d6a4d55fff3504e15095b" title=" " alt="" coords="5,5,209,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,28,209,30,209,25,244,27"/>
+<area shape="rect" id="Node000001" title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery())." alt="" coords="579,232,777,260"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,103,531,130"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="648,221,596,182,564,161,530,144,499,134,499,128,532,139,566,157,599,178,653,222"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1WorkspaceAccess.html#a30b392d95de4b55561176739ad3d55ee" title="Finds a node of this workspace by UID." alt="" coords="309,154,488,199"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="602,228,488,201,488,196,607,227"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a01b01f4297c098498eaa88825ff3ea62" title="Finds an instance of a prefab, by instance UID first and then by source prefab." alt="" coords="295,293,502,338"/>
+<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="607,263,492,295,491,290,602,265"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="305,224,492,268"/>
+<area shape="poly" id="edge10_Node000001_Node000015" title=" " alt="" coords="560,246,493,248,492,243,566,245"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#ac882610c342f97b463ff6ef562500335" title="Looks up a node&#39;s render id." alt="" coords="312,361,485,389"/>
+<area shape="poly" id="edge12_Node000001_Node000016" title=" " alt="" coords="653,269,599,314,566,335,532,352,486,367,485,362,530,347,564,330,596,310,648,271"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="348,98,217,48,176,36,174,31,219,43,353,95"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,225,218,253"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="273,139,267,144,252,157,243,172,235,187,219,203,195,217,170,227,167,223,193,212,216,198,231,184,239,169,248,154,264,140,277,135"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="289,101,204,88,203,83,294,98"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="248,121,219,123,217,118,252,119"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="303,135,266,144,179,163,176,158,265,139,308,133"/>
+<area shape="rect" id="Node000013" href="$classeditor_1_1EditorExtension.html#a4950f4d844566280abdac2769cf5eb6b" title="Tells the renderer what to draw this frame." alt="" coords="27,293,196,338"/>
+<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="276,316,197,318,197,313,281,314"/>
+<area shape="poly" id="edge11_Node000015_Node000007" title=" " alt="" coords="287,244,219,244,218,239,292,242"/>
 </map>

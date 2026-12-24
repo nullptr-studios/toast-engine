@@ -1,0 +1,23 @@
+<map id="assets::DataValue::makeObject" name="assets::DataValue::makeObject">
+<area shape="rect" id="Node000001" title="Returns an empty object value." alt="" coords="814,99,960,144"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html#a80e798d2ad80119a5cbf718321b998e4" title="Builds the root object from TOML." alt="" coords="205,58,377,86"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="852,87,813,56,790,41,765,30,706,15,644,9,583,9,522,15,413,36,332,60,331,55,412,31,522,10,582,4,645,4,707,10,767,25,792,37,816,52,857,88"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1DataValue.html#a9489e3f5f350bfbca218adffcb0301c1" title="Converts JSON back to a value." alt="" coords="619,64,766,109"/>
+<area shape="poly" id="edge5_Node000001_Node000009" title=" " alt="" coords="795,105,766,102,766,97,801,105"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1DataValue.html#a32b046ee5e9b0f8e2392574c198dc963" title="Converts a TOML table to an object, shaped by fields." alt="" coords="619,134,766,178"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="801,137,766,145,765,140,795,137"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1DataValue.html#ae0f64d1cb0037bdeb6c73ba43b674f75" title="Converts one TOML node, coerced to field&#39;s type when there is one." alt="" coords="425,134,571,178"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="847,152,808,177,766,193,714,201,661,200,610,192,566,181,566,176,611,187,662,194,714,196,765,188,806,172,842,153"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Data.html#a8654ad7768dbc31de907cc8d729b74e0" title="Keeps every key in table (except schema) and only applies the schema&#39;s min/max clamps." alt="" coords="10,6,152,34"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,55,140,37,140,32,219,52"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Data.html#a97f92f962baa880e1b9a6c2c1723bdaa" title="Builds the root from table, shaped by schema if it has a value." alt="" coords="10,58,152,86"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="186,73,153,74,151,69,191,71"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Data.html#afdb3bd5e70372e700fa9774bb258bf6d" title="Rebuilds the root from new TOML, keeping the same schema, then calls onReloaded()." alt="" coords="5,110,157,138"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="215,92,141,112,139,107,219,89"/>
+<area shape="poly" id="edge6_Node000009_Node000009" title=" " alt="" coords="722,48,712,45,692,43,675,45,664,49,659,55,660,65,655,62,654,54,660,45,673,40,693,38,713,40,727,49"/>
+<area shape="poly" id="edge8_Node000010_Node000002" title=" " alt="" coords="627,126,618,124,595,110,571,100,522,88,471,81,378,74,377,69,472,76,523,83,572,95,597,105,621,119,632,127"/>
+<area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="601,165,571,167,571,162,606,165"/>
+<area shape="poly" id="edge10_Node000011_Node000002" title=" " alt="" coords="424,127,327,89,328,84,430,127"/>
+<area shape="poly" id="edge11_Node000011_Node000010" title=" " alt="" coords="586,144,621,147,616,147,587,150"/>
+<area shape="poly" id="edge12_Node000011_Node000011" title=" " alt="" coords="528,118,517,114,498,112,480,114,469,119,465,125,465,135,461,131,459,123,466,115,479,109,498,107,519,109,533,118"/>
+</map>

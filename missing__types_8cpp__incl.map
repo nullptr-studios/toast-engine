@@ -1,0 +1,15 @@
+<map id="engine/src/toast/world/missing_types.cpp" name="engine/src/toast/world/missing_types.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="141,5,306,50"/>
+<area shape="rect" id="Node000002" href="$missing__types_8hpp.html" title="Counts node types that prefabs asked for but no loaded module provides." alt="" coords="88,98,232,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,49,181,87,178,83,205,52"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/mutex.html" title=" " alt="" coords="256,98,320,126"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="241,48,271,86,265,85,240,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/map.html" title=" " alt="" coords="5,174,56,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="138,129,68,168,65,164,136,124"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="80,174,138,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="153,125,129,163,125,159,148,128"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="162,174,259,201"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="170,124,195,161,190,160,168,129"/>
+<area shape="rect" id="Node000006" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="283,174,405,201"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="193,124,300,167,294,168,192,129"/>
+</map>

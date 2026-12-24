@@ -1,0 +1,13 @@
+<map id="scripting::_detail::leadingAnnotations" name="scripting::_detail::leadingAnnotations">
+<area shape="rect" id="Node000001" title="Collects the &#45;&#45;&#45;@ lines directly above a declaration." alt="" coords="477,76,632,121"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="590,61,578,57,555,55,534,57,521,61,515,67,516,77,512,74,510,66,518,57,533,51,555,49,579,52,595,61"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a88561fe8d4a31b2905943aba903a1eb4" title="Applies @name, @readonly, @hidden, @unit, @range and @enum to a var; bad ones warn and are skipped." alt="" coords="243,29,417,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="460,79,417,72,417,67,465,79"/>
+<area shape="rect" id="Node000009" href="$namespacescripting_1_1__detail.html#a7985073966e16a583492d6e590591e4f" title="Fills parameter_types from &#45;&#45;&#45;@param name type (or &#45;&#45;&#45;@type) lines above the function; others stay &quot;a..." alt="" coords="231,123,429,167"/>
+<area shape="poly" id="edge4_Node000001_Node000009" title=" " alt="" coords="465,117,430,127,429,122,459,118"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="365,14,353,10,330,8,309,10,296,15,291,21,292,30,287,28,286,19,293,10,308,5,330,3,354,5,370,14"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="5,76,183,121"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="225,73,184,83,182,78,230,71"/>
+<area shape="poly" id="edge6_Node000009_Node000003" title=" " alt="" coords="213,123,183,119,183,113,218,122"/>
+<area shape="poly" id="edge5_Node000009_Node000009" title=" " alt="" coords="365,107,353,104,330,101,309,103,296,108,291,114,292,124,287,121,286,113,293,104,308,98,330,96,354,99,370,108"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="toast::Node3D::applyWorldPose" name="toast::Node3D::applyWorldPose">
+<area shape="rect" id="Node000001" title="Sets the world position and rotation directly, the fast path for physics write&#45;back." alt="" coords="5,64,232,92"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#ae3768f92df364e834c6ca9a8e0c8aab5" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="545,5,779,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,61,279,50,408,39,532,33,527,34,408,44,280,56,203,66"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#aad1cba24836e1465fdab22b27e71bf27" title="Returns the parent and makes this node tick after it." alt="" coords="315,120,462,148"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,90,306,116,301,118,189,95"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="280,64,497,92"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="231,76,267,78,262,79,233,81"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="827,44,966,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="780,40,815,47,809,47,780,46"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="462,121,814,70,809,72,463,126"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="595,124,729,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="462,133,582,137,577,137,462,138"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#aacdb77b9edd3de819c61c2502c088ff3" title="Records that to must tick after from." alt="" coords="586,176,738,221"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="451,146,573,177,568,177,451,151"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="466,61,532,51,527,53,468,66"/>
+</map>

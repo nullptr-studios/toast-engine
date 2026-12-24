@@ -1,0 +1,30 @@
+<map id="assets::AssetManager::applyPendingReloads" name="assets::AssetManager::applyPendingReloads">
+<area shape="rect" id="Node000001" title="Reloads everything in the pending set, then sends the matching events." alt="" coords="5,230,175,275"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a991890cd450725d5426da953133cca5c" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="224,106,388,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,228,221,172,252,157,248,160,224,176,130,232"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1AssetManager.html#a352f8eab5e30bac2eab41b1e73516353" title="Returns the virtual path of uid." alt="" coords="456,161,620,206"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="174,237,441,196,439,201,176,242"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1AssetManager.html#a6ed5a36465e5266bee9aa3c19a7e34d3" title="Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures." alt="" coords="456,230,620,275"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="175,250,441,250,438,255,175,255"/>
+<area shape="rect" id="Node000012" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="258,323,355,350"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="150,273,256,315,252,318,150,278"/>
+<area shape="rect" id="Node000016" href="$classassets_1_1Script.html#acff75c2ef104a0ca63acb2173ce1ea4d" title="Replaces the source, used by hot reload." alt="" coords="223,375,390,402"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="113,273,163,317,224,360,239,369,234,369,221,364,159,321,113,278"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="476,5,599,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="336,104,382,73,437,43,463,36,459,38,439,48,385,77,339,108"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="456,57,619,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="388,106,466,88,462,91,390,111"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="388,145,443,159,438,161,389,151"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="470,109,606,137"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="388,124,456,124,451,126,390,129"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="336,149,384,183,439,215,453,224,448,224,437,220,381,187,336,154"/>
+<area shape="poly" id="edge15_Node000012_Node000012" title=" " alt="" coords="269,322,263,314,268,304,283,298,306,296,332,299,347,307,342,307,330,304,306,301,284,303,272,308,268,313,274,323"/>
+<area shape="rect" id="Node000013" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="452,323,623,350"/>
+<area shape="poly" id="edge10_Node000012_Node000013" title=" " alt="" coords="355,334,439,336,434,337,356,339"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="488,375,587,402"/>
+<area shape="poly" id="edge12_Node000012_Node000014" title=" " alt="" coords="356,345,476,374,470,375,355,350"/>
+<area shape="rect" id="Node000015" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="438,451,637,478"/>
+<area shape="poly" id="edge13_Node000012_Node000015" title=" " alt="" coords="356,345,391,361,407,374,417,386,426,399,440,412,491,444,485,443,436,416,422,402,412,389,403,377,389,365,355,350"/>
+<area shape="poly" id="edge11_Node000013_Node000013" title=" " alt="" coords="498,321,492,314,497,304,512,298,538,296,565,299,581,307,576,307,563,304,538,301,514,303,500,308,497,313,503,323"/>
+<area shape="poly" id="edge14_Node000015_Node000015" title=" " alt="" coords="498,449,492,442,497,432,512,426,538,424,565,427,581,436,576,435,563,432,538,429,514,431,500,436,497,441,503,451"/>
+</map>

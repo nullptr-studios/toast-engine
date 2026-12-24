@@ -1,0 +1,39 @@
+<map id="toast::UID::UID" name="toast::UID::UID">
+<area shape="rect" id="Node000001" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="880,254,999,282"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a7351a8ad0e60cfe34d6f2be7cb8294e4" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="597,74,832,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="923,239,887,180,861,149,831,122,797,105,797,99,834,117,865,145,891,177,928,240"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,274,271,302"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="918,241,882,201,858,181,831,166,784,152,723,143,652,138,577,137,430,146,368,155,320,166,269,188,222,218,183,249,156,275,151,272,180,245,219,214,266,184,318,161,367,150,430,141,577,132,652,133,723,138,785,147,833,161,861,177,886,197,923,241"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1World.html#afe7f623eabe3518054ab164a5acf38d8" title="Finds a node by a /&#45;separated path of instance&#45;root UIDs, as produced by uidPath()." alt="" coords="632,175,797,203"/>
+<area shape="poly" id="edge5_Node000001_Node000013" title=" " alt="" coords="897,246,831,218,791,206,790,201,833,213,903,246"/>
+<area shape="rect" id="Node000014" href="$structtoast_1_1UID.html#adada3b160d2806edac823ece69251fa5" title="Generates a new id." alt="" coords="650,227,780,255"/>
+<area shape="poly" id="edge6_Node000001_Node000014" title=" " alt="" coords="862,259,781,251,780,246,867,258"/>
+<area shape="rect" id="Node000018" href="$structtoast_1_1UID.html#a7cd514aa5d5ef8b6baad313e61ad8534" title="Orders by raw value." alt="" coords="624,279,806,307"/>
+<area shape="poly" id="edge11_Node000001_Node000018" title=" " alt="" coords="862,277,807,285,806,280,867,275"/>
+<area shape="rect" id="Node000019" href="$structtoast_1_1UID.html#a2a611a9384bc9dcb6cafccb336ae477f" title="Compares raw values." alt="" coords="629,331,800,359"/>
+<area shape="poly" id="edge12_Node000001_Node000019" title=" " alt="" coords="901,288,833,321,791,333,789,328,831,316,897,290"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Workspace.html#af9336f5add53d3a42e135802ddde5660" title="Records every prefab instance that depends on a prefab about to be reloaded." alt="" coords="619,383,810,427"/>
+<area shape="poly" id="edge13_Node000001_Node000020" title=" " alt="" coords="920,292,882,335,834,373,809,385,807,380,831,368,879,331,916,295"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="630,465,799,510"/>
+<area shape="poly" id="edge15_Node000001_Node000022" title=" " alt="" coords="929,294,894,368,867,407,834,442,792,467,790,462,831,438,863,404,889,366,925,298"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceAccess.html#aca6eda7d4a817556a6f588206f8d1ce1" title="Deep&#45;copies a node with fresh UIDs and a unique name." alt="" coords="345,5,523,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="629,71,524,49,523,44,634,69"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="579,78,519,81,452,87,384,100,320,122,291,137,264,156,215,199,177,242,151,275,147,272,173,239,211,195,261,152,288,133,318,117,383,95,451,82,518,75,584,76"/>
+<area shape="rect" id="Node000015" href="$owners_8cpp.html#a4985d59a1f65f1e7d757276e75417cd2" title="Hands an owner to the engine, which ticks it from the next frame on." alt="" coords="363,175,504,203"/>
+<area shape="poly" id="edge7_Node000014_Node000015" title=" " alt="" coords="632,227,505,205,504,199,637,225"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="366,227,502,255"/>
+<area shape="poly" id="edge8_Node000014_Node000016" title=" " alt="" coords="632,242,503,244,501,238,637,240"/>
+<area shape="rect" id="Node000017" href="$toast-input_2src_2input_2ffi_8cpp.html#a6bfdd1fdf3e64e364627601cb9baf6cf" title="Plays an effect that isn&#39;t saved yet, for the Haptics Editor&#39;s test button." alt="" coords="364,303,504,331"/>
+<area shape="poly" id="edge9_Node000014_Node000017" title=" " alt="" coords="632,259,598,270,481,305,479,300,596,265,637,257"/>
+<area shape="poly" id="edge10_Node000017_Node000017" title=" " alt="" coords="481,289,466,284,434,282,404,284,388,289,384,294,391,303,386,303,379,294,385,284,403,279,434,277,467,279,486,288"/>
+<area shape="rect" id="Node000021" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="349,355,518,399"/>
+<area shape="poly" id="edge14_Node000020_Node000021" title=" " alt="" coords="601,395,519,388,519,383,606,393"/>
+<area shape="poly" id="edge16_Node000022_Node000004" title=" " alt="" coords="613,472,436,441,318,414,268,389,221,358,155,304,155,299,224,354,270,384,320,409,437,436,618,470"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#a4f886721377dca3327628f7e178192b1" title="Saves a subtree as a prefab file and replaces it with an instance of that file." alt="" coords="319,474,549,502"/>
+<area shape="poly" id="edge17_Node000022_Node000023" title=" " alt="" coords="612,488,550,490,549,485,617,487"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1INodeOwner.html#aa216847d20eeb462e8da4f3ea53dee0f" title="Implements Node::spawn(std::string_view) by resolving the URI first." alt="" coords="350,525,518,570"/>
+<area shape="poly" id="edge19_Node000022_Node000025" title=" " alt="" coords="618,508,519,532,518,527,613,509"/>
+<area shape="rect" id="Node000026" href="$classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" title="Implements Node::search()." alt="" coords="359,595,509,639"/>
+<area shape="poly" id="edge20_Node000022_Node000026" title=" " alt="" coords="669,518,613,554,550,585,510,600,509,594,548,580,610,549,664,519"/>
+<area shape="poly" id="edge18_Node000023_Node000004" title=" " alt="" coords="344,469,317,458,263,420,214,377,150,304,151,299,218,373,266,416,320,453,349,468"/>
+</map>

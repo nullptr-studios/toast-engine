@@ -1,0 +1,15 @@
+<map id="engine/src/toast/uri_handler.hpp" name="engine/src/toast/uri_handler.hpp">
+<area shape="rect" id="Node000001" title="scheme://path URIs that map to folders on disk, such as project:// and core://" alt="" coords="550,5,696,50"/>
+<area shape="rect" id="Node000002" href="$asset__manager_8cpp.html" title=" " alt="" coords="5,98,177,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="532,42,374,69,189,101,177,103,176,98,188,95,373,64,537,41"/>
+<area shape="rect" id="Node000003" href="$engine_8cpp.html" title=" " alt="" coords="200,106,400,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="537,53,348,109,347,103,532,54"/>
+<area shape="rect" id="Node000004" href="$extension__manager_8cpp.html" title="Folder layout under the cache, per extension id:" alt="" coords="424,98,624,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="591,60,549,100,547,95,586,62"/>
+<area shape="rect" id="Node000005" href="$uri__handler_8cpp.html" title=" " alt="" coords="648,98,795,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="659,58,701,98,696,97,657,63"/>
+<area shape="rect" id="Node000006" href="$world_8cpp.html" title=" " alt="" coords="819,98,984,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="704,53,838,98,832,97,704,58"/>
+<area shape="rect" id="Node000007" href="$token_8cpp.html" title=" " alt="" coords="1009,98,1189,143"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="712,42,997,95,1011,101,1006,100,996,101,711,48"/>
+</map>

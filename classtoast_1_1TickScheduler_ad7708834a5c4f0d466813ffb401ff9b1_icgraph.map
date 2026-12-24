@@ -1,0 +1,15 @@
+<map id="toast::TickScheduler::runWave" name="toast::TickScheduler::runWave">
+<area shape="rect" id="Node000001" title="Runs one wave through runJobs() and waits for it." alt="" coords="416,125,569,170"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="215,125,368,170"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="398,148,369,150,368,145,403,147"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1PlayWorkspace.html#a6f46e51fb184f3c20b2f1018ce8b1aff" title="Runs late_fixed_tick then late_tick when started, active and not paused." alt="" coords="5,5,167,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,117,165,65,144,53,143,48,168,60,251,115"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#a28ac128b05b7833367779a41cb29dda3" title="Runs late_fixed_tick, then late_tick; called once per frame, after all fixed steps &#160;&lt;span class=&quot;toas..." alt="" coords="6,74,166,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="198,122,136,105,136,99,202,120"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1TickScheduler.html#adaf22a434c8928bfb329eecdcb4d3ab4" title="Runs one fixed step&#39;s fixed_tick phase." alt="" coords="9,125,163,170"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="197,149,164,150,162,145,202,147"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="5,195,167,239"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="207,177,156,196,153,192,211,174"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="20,263,152,291"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="260,180,218,220,168,254,143,265,141,260,165,249,215,216,255,182"/>
+</map>

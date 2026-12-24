@@ -1,0 +1,5 @@
+<map id="audio::AudioSystem::keepOnListener" name="audio::AudioSystem::keepOnListener">
+<area shape="rect" id="Node000001" title="Moves a 3D instance to the first listener, so it&#39;s heard at full volume." alt="" coords="5,5,157,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#ab89f68c5c23a5d7807fbf5990c0fdfee" title="Returns the stored listener positions." alt="" coords="205,5,356,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,25,192,27,187,28,157,30"/>
+</map>

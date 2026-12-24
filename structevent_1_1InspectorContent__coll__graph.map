@@ -1,10 +1,26 @@
 <map id="event::InspectorContent" name="event::InspectorContent">
-<area shape="rect" id="Node000001" title=" " alt="" coords="39,260,216,288"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,250,211"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,224,130,261,125,259,126,228"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="42,5,202,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="125,47,130,183,124,182,121,50"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="144,82,285,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="150,40,201,81,196,83,150,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="195,120,141,184,137,181,191,123"/>
+<area shape="rect" id="Node000001" title="Engine to app: every reflected field of the focused node, for the Inspector." alt="" coords="972,181,1150,209"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="597,48,841,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="856,72,904,84,949,101,980,118,1007,139,1049,181,1044,180,1004,143,977,123,947,106,903,89,856,77"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,13,363,12,468,16,573,26,669,47,664,48,573,31,468,22,363,17,181,18"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="229,44,370,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,34,231,44,226,46,181,39"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,76,115,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="129,94,229,106,342,107,455,99,558,87,646,75,641,77,559,92,456,105,342,112,228,111,131,100"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,82,204,72,230,69,226,72,205,77,132,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="385,56,599,59,594,62,386,61"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="676,125,762,153"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="778,142,949,166,1007,181,1002,181,948,171,778,147"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="230,169,368,214"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="383,178,678,143,673,146,384,183"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="694,179,744,206"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="759,190,975,194,969,195,760,195"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="645,231,793,293"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="808,247,948,222,1006,210,1011,209,949,227,809,252"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="235,280,364,308"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="379,285,647,267,642,268,379,290"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="650,317,788,362"/>
+<area shape="poly" id="edge13_Node000011_Node000010" title=" " alt="" coords="369,309,394,314,530,328,653,338,647,338,530,334,394,319,369,314"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="803,318,874,296,947,267,999,237,1039,210,1044,208,1002,241,950,272,876,302,804,323"/>
 </map>

@@ -1,0 +1,26 @@
+<map id="scripting::_detail::anyReturnToLuaRef" name="scripting::_detail::anyReturnToLuaRef">
+<area shape="rect" id="Node000001" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="5,162,161,206"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="44,161,43,152,49,143,63,137,83,135,105,138,119,145,114,147,103,143,83,140,64,142,53,147,48,153,49,161"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="616,101,724,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,160,151,121,207,83,261,56,305,39,350,28,410,18,491,4,526,5,569,18,595,31,617,49,653,89,648,88,614,53,592,36,567,23,525,10,491,9,410,23,352,33,306,44,263,61,210,88,154,125,110,163"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#ab8fead7e88a9777da0b586407c8fc873" title="Converts a std::vector of a known element type to a Lua array table." alt="" coords="209,162,362,206"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="160,182,196,183,191,185,162,187"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="410,32,568,77"/>
+<area shape="poly" id="edge11_Node000001_Node000004" title=" " alt="" coords="126,159,208,123,303,93,397,72,393,75,305,99,210,128,129,164"/>
+<area shape="rect" id="Node000015" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="411,246,567,290"/>
+<area shape="poly" id="edge12_Node000001_Node000015" title=" " alt="" coords="161,204,209,216,398,253,393,256,208,221,161,209"/>
+<area shape="rect" id="Node000027" href="$namespacescripting_1_1bindings.html#a7403925240a840eb092df65dce798b91" title="Pushes a std::any using whichever registered converter matches its runtime type." alt="" coords="215,319,356,364"/>
+<area shape="poly" id="edge13_Node000001_Node000027" title=" " alt="" coords="114,205,245,308,241,310,112,209"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="341,159,409,138,509,122,603,116,598,118,510,127,411,143,343,164"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="246,160,245,152,252,143,265,137,285,135,307,138,321,146,316,147,305,143,285,140,267,142,255,147,250,153,251,162"/>
+<area shape="poly" id="edge6_Node000003_Node000004" title=" " alt="" coords="315,159,409,94,431,83,427,86,411,98,318,163"/>
+<area shape="poly" id="edge7_Node000003_Node000015" title=" " alt="" coords="342,204,422,239,416,240,341,210"/>
+<area shape="rect" id="Node000026" href="$namespacescripting_1_1__detail.html#a376fe252ecee6e3e15256d56fc68b283" title="Pushes std::vector&lt;T&gt; from an any as a 1&#45;based Lua table." alt="" coords="424,176,554,221"/>
+<area shape="poly" id="edge8_Node000003_Node000026" title=" " alt="" coords="362,187,412,192,407,194,363,192"/>
+<area shape="poly" id="edge9_Node000026_Node000002" title=" " alt="" coords="538,173,622,137,627,135,540,178"/>
+<area shape="poly" id="edge10_Node000026_Node000026" title=" " alt="" coords="454,175,453,166,459,158,471,152,489,150,509,152,522,161,516,161,507,157,489,155,473,157,462,162,458,168,459,177"/>
+<area shape="poly" id="edge14_Node000027_Node000027" title=" " alt="" coords="247,317,245,309,252,300,265,294,285,292,307,295,321,304,316,303,305,300,285,298,267,300,255,304,250,310,251,320"/>
+<area shape="rect" id="Node000028" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="422,339,556,384"/>
+<area shape="poly" id="edge15_Node000027_Node000028" title=" " alt="" coords="356,346,409,353,404,353,356,351"/>
+<area shape="poly" id="edge16_Node000028_Node000028" title=" " alt="" coords="455,337,453,329,459,320,471,315,489,312,509,315,522,324,516,323,507,320,489,318,473,320,462,324,458,330,459,340"/>
+</map>

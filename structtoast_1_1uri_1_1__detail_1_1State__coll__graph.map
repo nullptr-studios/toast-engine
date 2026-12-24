@@ -1,0 +1,14 @@
+<map id="toast::uri::_detail::State" name="toast::uri::_detail::State">
+<area shape="rect" id="Node000001" title="All URI state." alt="" coords="664,102,795,147"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="363,5,505,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,33,581,49,641,70,697,102,692,102,639,75,579,54,520,38"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="344,58,524,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="539,99,666,116,661,117,539,104"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,119,139,146"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="141,112,162,109,255,97,346,92,341,94,256,102,163,114,144,117"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="349,143,518,205"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="106,152,134,167,163,178,210,187,258,190,351,187,346,188,258,195,209,192,162,183,132,172,106,158"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="534,157,640,140,661,139,666,138,640,145,535,163"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="409,229,458,257"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="473,234,551,217,596,203,639,186,672,167,700,148,705,146,675,171,641,191,598,208,553,222,474,240"/>
+</map>

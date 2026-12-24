@@ -1,0 +1,8 @@
+<map id="toast::gizmo_layout::accumulateAngle" name="toast::gizmo_layout::accumulateAngle">
+<area shape="rect" id="Node000001" title="Adds one frame of a rotate drag to the angle swept so far, unwrapping across +&#45;180 degrees." alt="" coords="589,29,739,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="701,14,689,10,664,8,642,10,628,15,623,21,624,30,619,27,618,19,625,10,641,5,664,3,690,5,707,15"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="313,29,541,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="571,52,541,54,541,49,576,52"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="5,38,265,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="294,52,265,54,265,49,299,52"/>
+</map>

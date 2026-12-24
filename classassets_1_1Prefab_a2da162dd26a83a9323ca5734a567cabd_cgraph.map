@@ -1,0 +1,14 @@
+<map id="assets::Prefab::parseField" name="assets::Prefab::parseField">
+<area shape="rect" id="Node000001" title="Parses name @type = value, logs and returns nullopt on malformed lines." alt="" coords="5,56,194,84"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#ae57a2f4bc288e402552b5281ab8ae97f" title="Maps a type name like array_vec3 to a FieldType." alt="" coords="484,5,672,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,54,241,49,471,27,467,30,242,54,195,59"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="721,81,872,109"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="194,70,673,86,708,90,703,90,673,91,194,75"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#affde914f8b63d5d35c312b05d937e6d4" title="Forwards to valueFromString()." alt="" coords="242,107,435,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,82,257,102,252,104,168,87"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="623,31,674,49,744,76,739,76,672,54,622,36"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="435,113,708,100,703,101,435,118"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Prefab.html#a243f0ea64beaa61ec58d2f142fb95698" title="Parses the text after = &#160;into a value, the inverse of stringifyValue()." alt="" coords="483,158,673,203"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="397,132,474,154,469,154,396,138"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="637,155,742,116,747,115,638,160"/>
+</map>

@@ -1,10 +1,15 @@
 <map id="event::DebugOverlayCapture" name="event::DebugOverlayCapture">
-<area shape="rect" id="Node000001" title="ImGui io.WantCaptureMouse and io.WantCaptureKeyboard, sent from the render thread when either changes..." alt="" coords="6,277,216,305"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,217,228"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,241,113,278,109,275,109,245"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="26,5,185,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="108,47,113,183,108,182,105,50"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="127,82,268,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="133,40,184,81,179,83,133,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="180,120,131,184,127,181,176,124"/>
+<area shape="rect" id="Node000001" title="Sent by the debug overlay to say it&#39;s consuming mouse or keyboard input, so the game can ignore it." alt="" coords="83,347,294,374"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,217,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,263,183,346,178,346,130,267"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="42,5,201,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="111,45,95,106,93,133,96,160,106,206,101,206,90,160,88,133,90,106,109,50"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="104,106,246,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="136,44,171,105,165,106,135,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="255,5,314,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="297,45,308,78,315,114,312,151,307,168,297,185,269,197,218,210,216,205,267,192,293,181,302,166,307,150,309,114,303,79,295,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="257,45,192,107,188,104,261,41"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="125,145,115,159,108,182,109,207,104,206,103,182,111,156,128,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="241,215,290,243"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="253,255,198,348,194,344,248,257"/>
 </map>

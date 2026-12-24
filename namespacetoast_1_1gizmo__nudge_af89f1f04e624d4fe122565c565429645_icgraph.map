@@ -1,0 +1,9 @@
+<map id="toast::gizmo_nudge::planeAxes" name="toast::gizmo_nudge::planeAxes">
+<area shape="rect" id="Node000001" title="Returns the two axes a plane square spans, in the order Left / Right and Up / Down use them." alt="" coords="474,29,623,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="579,13,568,10,549,8,530,10,519,15,515,21,515,30,511,27,509,19,516,10,529,5,549,3,570,5,584,14"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo__nudge.html#a4c8ab7cf436e4a5775c89826a6b08aa6" title="Returns the world&#45;space offset a move nudge makes." alt="" coords="277,29,426,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="456,52,426,54,426,49,461,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="381,13,371,10,351,8,333,10,322,15,317,21,318,30,314,27,312,19,319,10,332,5,351,3,372,5,387,14"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" title="Steps the selection by one snap step along the last handle grabbed." alt="" coords="5,38,229,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="258,52,229,54,229,49,264,52"/>
+</map>

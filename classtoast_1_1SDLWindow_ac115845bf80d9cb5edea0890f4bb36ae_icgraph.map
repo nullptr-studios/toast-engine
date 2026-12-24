@@ -1,0 +1,7 @@
+<map id="toast::SDLWindow::queryDisplayHdr" name="toast::SDLWindow::queryDisplayHdr">
+<area shape="rect" id="Node000001" title="Reads the HDR state of window." alt="" coords="267,32,521,60"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html#aa864b4acb060c1e7cb1805511e548f0e" title="Returns the display&#39;s HDR state, changes also arrive as event::WindowHdr." alt="" coords="17,5,207,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,33,207,31,207,25,254,32"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1SDLWindow.html#ad2b28a842a8d0ed67c4debb5e3c9ed1d" title="Drains the SDL event queue and sends engine events, see the class docs." alt="" coords="5,57,219,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,59,220,64,219,59,254,58"/>
+</map>

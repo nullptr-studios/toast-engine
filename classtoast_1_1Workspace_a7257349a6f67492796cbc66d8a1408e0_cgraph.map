@@ -1,0 +1,11 @@
+<map id="toast::Workspace::hoveringTool" name="toast::Workspace::hoveringTool">
+<area shape="rect" id="Node000001" title="Returns the first extension tool that wants mouse moves." alt="" coords="5,36,230,64"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a1cee0f1b2a6da3cc157afb8e2b57d980" title="Returns the extension&#45;facing view of this workspace, created on first use." alt="" coords="278,5,463,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,34,265,32,260,33,231,39"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1WorkspaceHost.html#a1c499f85e2a65277c086c1919eb5d976" title="Returns the host installed by the editor extension." alt="" coords="286,57,454,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="230,60,273,67,268,68,230,66"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="527,5,663,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,17,514,19,509,19,464,22"/>
+<area shape="rect" id="Node000005" href="$classeditor_1_1WorkspaceHost.html#a88f069bb348f185d8cbf8e4b098463b6" title="Creates the host with a fresh instance() id (steady clock ticks XOR the object&#39;s address)." alt="" coords="511,57,679,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="455,77,498,79,493,79,455,82"/>
+</map>

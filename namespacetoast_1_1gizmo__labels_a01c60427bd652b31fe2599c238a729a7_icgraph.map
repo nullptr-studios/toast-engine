@@ -1,0 +1,17 @@
+<map id="toast::gizmo_labels::roundTo" name="toast::gizmo_labels::roundTo">
+<area shape="rect" id="Node000001" title="Rounds to a number of decimals, half away from zero, without a negative zero." alt="" coords="481,123,629,167"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="585,107,575,104,555,101,537,103,526,108,521,114,522,124,518,121,516,113,523,104,536,98,555,96,576,98,590,107"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo__labels.html#a05b15a5976be88de24308fb369f966c1" title="Formats a rotation." alt="" coords="285,29,433,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,116,432,89,408,77,409,72,434,84,496,115"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1gizmo__labels.html#a6d6ffc1543b5222e69590665df84f504" title="Formats a scale factor as the change it makes." alt="" coords="285,123,433,167"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="463,145,434,148,433,142,468,145"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1gizmo__labels.html#ac7fde7f7b47ef599976dbe452c0137c3" title="Formats a move distance." alt="" coords="285,216,433,261"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="496,174,409,218,407,213,490,175"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="389,14,378,10,359,8,341,10,330,15,325,21,326,30,321,28,320,19,326,10,339,5,359,3,380,5,394,13"/>
+<area shape="rect" id="Node000003" href="$gizmo__draw_8cpp.html#a1c5899f7285a26f0c105a232da23989b" title="Appends what a transform drag shows besides its handle." alt="" coords="5,131,237,159"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="284,82,160,133,158,128,288,78"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="267,146,238,148,237,142,272,144"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="389,107,378,104,359,101,341,103,330,108,325,114,326,123,321,121,320,113,326,104,339,98,359,96,380,98,394,107"/>
+<area shape="poly" id="edge9_Node000005_Node000003" title=" " alt="" coords="284,211,158,162,159,157,288,209"/>
+<area shape="poly" id="edge10_Node000005_Node000005" title=" " alt="" coords="389,200,378,197,359,195,341,197,330,201,325,207,326,217,321,214,320,206,326,197,339,191,359,189,380,192,394,201"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="pack::decompress" name="pack::decompress">
+<area shape="rect" id="Node000001" title="Decompresses one LZ4 block." alt="" coords="5,29,145,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="46,29,42,20,45,11,57,5,75,3,95,5,107,14,101,14,93,10,75,8,58,10,49,15,47,20,51,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="193,29,286,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="145,41,180,43,175,43,145,46"/>
+</map>

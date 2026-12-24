@@ -1,0 +1,7 @@
+<map id="event::_detail::eventInfo" name="event::_detail::eventInfo">
+<area shape="rect" id="Node000001" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="5,29,186,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="57,29,51,20,56,11,71,5,96,3,122,5,137,14,132,14,120,10,95,8,72,10,60,15,57,20,62,29"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#ab81cb43c1d97a4243ae75b01ba501be9" title="The process&#45;wide registry, never destroyed." alt="" coords="234,29,402,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="186,41,221,43,215,43,186,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="280,28,274,20,278,11,293,5,318,3,344,5,360,14,354,14,343,10,318,8,295,10,282,15,279,20,284,30"/>
+</map>

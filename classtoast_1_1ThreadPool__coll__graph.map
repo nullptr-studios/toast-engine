@@ -1,0 +1,6 @@
+<map id="toast::ThreadPool" name="toast::ThreadPool">
+<area shape="rect" id="Node000001" title="A fixed set of worker threads that run jobs pushed from anywhere." alt="" coords="5,106,141,134"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="157,111,167,120,159,128,141,132,141,126,157,124,162,120,155,116"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="16,5,130,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="75,47,76,106,70,105,71,50"/>
+</map>

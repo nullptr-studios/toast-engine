@@ -1,0 +1,9 @@
+<map id="toast::Node3D::lookAt" name="toast::Node3D::lookAt">
+<area shape="rect" id="Node000001" title="Rotates the node so its forward (+Y) axis points at target." alt="" coords="5,57,170,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#a4adfecbb6f02cfd6f54b443e60c73f15" title="Returns the node&#39;s forward axis (+Y) in world space, as of the last sync." alt="" coords="218,5,390,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,54,231,36,226,39,149,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="233,57,374,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,220,70,215,72,171,74"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node3D.html#aa6e39d1cfe260780ec8ae491b53d4b43" title="Returns the node&#39;s up axis (+Z) in world space, as of the last sync." alt="" coords="235,109,373,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,83,231,104,226,106,148,88"/>
+</map>

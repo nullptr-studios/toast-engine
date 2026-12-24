@@ -1,0 +1,9 @@
+<map id="engine/src/toast/settings/console/relative.hpp" name="engine/src/toast/settings/console/relative.hpp">
+<area shape="rect" id="Node000001" title="Relative values in the console: ~ for &quot;what it is now&quot;, ~+1, ~*2, !~." alt="" coords="225,5,407,50"/>
+<area shape="rect" id="Node000002" href="$model_8cpp.html" title=" " alt="" coords="5,98,187,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,56,150,100,148,95,247,57"/>
+<area shape="rect" id="Node000003" href="$node__command_8cpp.html" title=" " alt="" coords="211,98,421,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="318,64,318,99,314,96,314,68"/>
+<area shape="rect" id="Node000004" href="$relative_8cpp.html" title=" " alt="" coords="445,98,627,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="383,54,486,97,481,98,382,59"/>
+</map>

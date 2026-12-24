@@ -1,0 +1,6 @@
+<map id="toast_settings_get_bool" name="toast_settings_get_bool">
+<area shape="rect" id="Node000001" title="Reads a boolean setting." alt="" coords="5,29,182,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="62,28,57,20,61,11,74,5,94,3,115,5,128,14,122,14,113,10,93,8,75,10,65,15,63,20,67,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="230,29,316,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,41,216,43,211,43,182,46"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="Dummy game" name="Dummy game">
+<area shape="rect" id="Node000001" title="A tiny extension used to test the engine and the SDK layout." alt="" coords="108,5,222,33"/>
+<area shape="rect" id="Node000002" href="$group__api__tools.html" title="Build&#45;time and debugging tools that ship with the engine." alt="" coords="5,5,60,33"/>
+</map>

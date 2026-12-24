@@ -1,0 +1,6 @@
+<map id="pack::readHeader" name="pack::readHeader">
+<area shape="rect" id="Node000001" title="Reads and validates the header at the stream&#39;s current position." alt="" coords="5,29,142,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="45,29,40,20,44,11,55,5,74,3,93,5,105,14,99,14,91,10,73,8,57,10,48,15,46,20,50,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="190,29,283,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,41,177,43,171,43,142,46"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="audio::AudioVolume::trackTarget" name="audio::AudioVolume::trackTarget">
+<area shape="rect" id="Node000001" title="Records a target, and reports it if it just entered." alt="" coords="5,57,157,102"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="212,5,354,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,54,221,37,217,39,158,59"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioVolume.html#a85896700b900f81b5b407f86d8169ac0" title="Called when a listener enters, blend zone included." alt="" coords="205,57,361,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,77,192,78,187,80,158,82"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a44a0915d7ee137736f0cc5db015cb6c1" title="Returns which world tree the node is in." alt="" coords="214,149,352,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="137,100,236,142,231,144,136,105"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="248,148,242,140,247,131,261,125,283,123,307,125,321,134,316,134,305,130,283,128,262,130,251,135,248,140,253,150"/>
+</map>

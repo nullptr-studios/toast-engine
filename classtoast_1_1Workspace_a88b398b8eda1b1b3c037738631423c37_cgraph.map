@@ -1,0 +1,20 @@
+<map id="toast::Workspace::gizmoScale" name="toast::Workspace::gizmoScale">
+<area shape="rect" id="Node000001" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="5,100,222,128"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="338,17,427,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,97,269,55,325,43,320,45,270,60,152,102"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a131ba9dc990a34c8600636f8a4c73506" title="Returns where the gizmo sits." alt="" coords="272,69,492,97"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,99,259,97,254,98,223,104"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="283,121,482,166"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="222,123,270,130,265,131,223,128"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#a494f5affeb72e1dd235fce5b3ce5a0ef" title="Asks the renderer&#39;s viewport for its size." alt="" coords="270,189,495,217"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="145,125,203,151,270,175,298,185,292,185,269,180,201,155,145,131"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1gizmo.html#ad13e38b05bf135cd39d60157bf68b0e6" title="Finds the handles for node." alt="" coords="544,29,759,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="480,66,542,59,537,60,481,71"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="543,81,760,109"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="493,85,530,89,525,90,493,91"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="606,28,599,20,604,11,622,5,652,3,683,5,702,14,696,14,682,10,652,8,623,10,608,15,604,20,611,30"/>
+<area shape="rect" id="Node000009" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="579,168,724,196"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="482,155,566,169,561,169,482,160"/>
+<area shape="poly" id="edge8_Node000009_Node000009" title=" " alt="" coords="606,166,599,159,604,149,622,143,652,141,683,144,702,153,696,152,682,149,652,147,623,149,608,154,604,159,611,168"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="495,192,561,189,567,189,496,197"/>
+</map>

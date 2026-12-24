@@ -1,0 +1,6 @@
+<map id="scripting::_detail::pushColorTable" name="scripting::_detail::pushColorTable">
+<area shape="rect" id="Node000001" title="Pushes a std::vector&lt;VecT&gt; color field as a table of color3/color4." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="37,28,37,19,42,10,53,5,70,3,88,5,100,13,95,14,86,10,70,8,55,10,46,14,42,21,43,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="183,38,290,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,49,170,51,164,52,135,54"/>
+</map>

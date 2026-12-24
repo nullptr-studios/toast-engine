@@ -1,0 +1,22 @@
+<map id="scripting::NodeProxy::exists" name="scripting::NodeProxy::exists">
+<area shape="rect" id="Node000001" title="node:exists()" alt="" coords="498,192,654,237"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a19e4d32ceb0b2f321b0492e379d5f193" title="Var kind of a single (non&#45;table) value." alt="" coords="293,29,422,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="546,179,503,134,449,89,422,74,422,69,451,84,507,130,551,180"/>
+<area shape="rect" id="Node000009" href="$namespacescripting_1_1__detail.html#a413447fc69a6f200b90758b89911185e" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="293,123,422,167"/>
+<area shape="poly" id="edge4_Node000001_Node000009" title=" " alt="" coords="486,187,422,168,422,163,492,186"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="286,192,428,237"/>
+<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="480,215,430,217,429,212,485,214"/>
+<area shape="rect" id="Node000143" href="$namespacescripting_1_1__detail.html#a61e3ff876becbc8d0f0cfdc4777883f6" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="279,285,436,330"/>
+<area shape="poly" id="edge9_Node000001_Node000143" title=" " alt="" coords="511,242,413,287,411,282,506,244"/>
+<area shape="rect" id="Node000158" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="265,379,450,423"/>
+<area shape="poly" id="edge11_Node000001_Node000158" title=" " alt="" coords="548,247,504,297,452,344,400,380,398,376,448,340,500,293,543,250"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="391,15,380,10,357,8,337,10,324,15,319,21,321,29,315,28,314,19,321,10,336,5,357,3,381,5,397,14"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="22,29,200,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="275,53,201,54,199,49,279,50"/>
+<area shape="poly" id="edge5_Node000009_Node000009" title=" " alt="" coords="391,108,380,104,357,101,337,103,324,108,319,114,321,123,315,121,314,113,321,104,336,98,357,96,381,99,397,107"/>
+<area shape="rect" id="Node000010" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="5,123,217,167"/>
+<area shape="poly" id="edge6_Node000009_Node000010" title=" " alt="" coords="275,146,218,148,216,142,280,144"/>
+<area shape="poly" id="edge7_Node000010_Node000010" title=" " alt="" coords="150,109,136,104,111,101,88,103,74,108,68,114,69,122,64,122,63,113,71,104,87,98,111,96,138,99,155,106"/>
+<area shape="poly" id="edge10_Node000143_Node000143" title=" " alt="" coords="391,270,380,266,357,264,337,266,324,271,319,277,320,286,316,284,314,275,321,266,336,261,357,259,381,261,397,270"/>
+<area shape="poly" id="edge12_Node000158_Node000158" title=" " alt="" coords="391,363,380,360,357,357,337,359,324,364,319,370,320,380,316,377,314,369,321,360,336,354,357,352,381,355,397,364"/>
+</map>

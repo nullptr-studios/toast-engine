@@ -1,0 +1,24 @@
+<map id="toast::lua::Namespace::sub" name="toast::lua::Namespace::sub">
+<area shape="rect" id="Node000001" title="Creates (or reuses) a nested table." alt="" coords="5,120,204,148"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd" title=" " alt="" coords="252,36,419,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,118,253,84,249,88,151,122"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="268,159,402,203"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="176,146,255,163,251,166,176,151"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Namespace.html#aea1b828d90587fcceb00bbf5c5c7e6a9" title=" " alt="" coords="467,5,634,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="419,44,454,41,449,43,420,49"/>
+<area shape="poly" id="edge13_Node000004_Node000004" title=" " alt="" coords="294,157,293,149,300,140,314,134,335,132,359,135,374,143,369,144,357,140,335,137,315,139,303,144,298,150,299,159"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua_1_1__detail.html#a610d602194e3d2468d1b77ec2afe7727" title="Sets one entry in one interpreter." alt="" coords="484,99,618,143"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="402,160,471,143,466,145,404,165"/>
+<area shape="rect" id="Node000010" href="$namespacetoast_1_1lua_1_1__detail.html#a6c44b9d029428a697df192696a6cd6f1" title="Runs fn on every interpreter this thread can lock right now." alt="" coords="682,172,830,217"/>
+<area shape="poly" id="edge6_Node000004_Node000010" title=" " alt="" coords="403,180,669,190,664,193,403,186"/>
+<area shape="rect" id="Node000187" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="484,243,618,287"/>
+<area shape="poly" id="edge8_Node000004_Node000187" title=" " alt="" coords="395,201,480,236,475,237,394,207"/>
+<area shape="rect" id="Node000023" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="689,277,823,322"/>
+<area shape="poly" id="edge14_Node000004_Node000023" title=" " alt="" coords="354,201,401,253,433,278,468,297,519,311,573,317,625,317,671,315,676,315,625,322,573,322,518,317,466,302,430,283,398,257,352,206"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="511,97,510,89,517,80,530,74,551,72,573,74,587,83,582,83,571,80,551,77,532,79,520,84,515,90,516,99"/>
+<area shape="poly" id="edge7_Node000010_Node000010" title=" " alt="" coords="717,170,715,162,722,153,736,147,756,145,778,148,793,157,787,156,776,153,756,151,737,153,725,157,720,163,721,173"/>
+<area shape="poly" id="edge9_Node000187_Node000010" title=" " alt="" coords="617,239,672,223,677,222,618,245"/>
+<area shape="poly" id="edge10_Node000187_Node000187" title=" " alt="" coords="512,241,510,233,517,224,530,218,551,216,573,218,587,227,582,227,571,224,551,221,532,223,520,228,515,234,516,244"/>
+<area shape="poly" id="edge11_Node000187_Node000023" title=" " alt="" coords="619,274,676,286,671,286,618,279"/>
+<area shape="poly" id="edge12_Node000023_Node000023" title=" " alt="" coords="717,275,715,267,722,258,736,253,756,251,778,253,793,262,787,261,776,258,756,256,737,258,725,263,720,269,721,278"/>
+</map>

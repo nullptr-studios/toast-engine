@@ -1,0 +1,34 @@
+<map id="scripting::ScriptRuntime" name="scripting::ScriptRuntime">
+<area shape="rect" id="Node000001" title="All scripts attached to one node, sharing one interpreter, owned by Node." alt="" coords="1132,295,1310,322"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="703,30,950,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="965,41,1003,45,1041,53,1077,66,1110,85,1136,108,1157,134,1190,194,1210,251,1220,296,1215,293,1205,253,1185,196,1153,137,1132,111,1107,90,1075,71,1039,59,1003,51,966,47"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="307,39,435,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="450,50,705,51,700,54,451,55"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="783,99,870,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="886,110,1010,117,1069,126,1110,140,1131,156,1151,175,1182,218,1204,261,1217,296,1213,293,1199,263,1177,221,1147,178,1128,160,1107,144,1068,131,1010,122,886,116"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="776,155,878,182"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="893,163,942,164,998,170,1055,181,1109,201,1142,221,1171,246,1212,295,1207,294,1167,250,1139,225,1107,206,1053,186,997,175,942,169,894,168"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="802,211,851,238"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="866,223,977,231,1043,241,1109,255,1155,272,1197,294,1191,294,1153,277,1108,261,1042,246,976,236,867,228"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="780,263,873,290"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="889,279,1134,301,1129,302,889,284"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Box.html" title=" " alt="" coords="755,314,898,359"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="913,339,1007,339,1108,332,1172,322,1167,324,1109,338,1008,344,914,344"/>
+<area shape="rect" id="Node000009" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="5,300,192,328"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="206,300,215,299,285,292,343,285,454,286,679,306,757,320,752,321,679,311,454,292,344,290,285,297,216,305,209,305"/>
+<area shape="rect" id="Node000060" href="$classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone." alt="" coords="308,331,434,358"/>
+<area shape="poly" id="edge10_Node000060_Node000009" title=" " alt="" coords="207,324,310,336,305,339,208,329"/>
+<area shape="poly" id="edge9_Node000008_Node000060" title=" " alt="" coords="449,341,757,337,752,339,449,346"/>
+<area shape="rect" id="Node000061" title=" " alt="" coords="732,384,921,428"/>
+<area shape="poly" id="edge11_Node000001_Node000061" title=" " alt="" coords="936,400,1021,390,1107,370,1158,347,1198,324,1203,322,1161,351,1109,375,1022,396,937,406"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="293,392,449,420"/>
+<area shape="poly" id="edge12_Node000061_Node000016" title=" " alt="" coords="464,403,734,405,729,407,465,409"/>
+<area shape="rect" id="Node000062" title=" " alt="" coords="764,452,890,480"/>
+<area shape="poly" id="edge13_Node000001_Node000062" title=" " alt="" coords="905,467,953,465,1005,459,1057,447,1107,427,1141,404,1170,375,1209,324,1214,321,1174,378,1144,408,1110,432,1059,452,1006,465,953,471,906,473"/>
+<area shape="rect" id="Node000063" title=" " alt="" coords="776,504,878,532"/>
+<area shape="poly" id="edge14_Node000001_Node000063" title=" " alt="" coords="893,526,943,530,999,528,1055,517,1082,507,1107,494,1130,477,1149,455,1181,407,1202,359,1214,325,1218,321,1207,361,1186,409,1154,459,1133,481,1110,499,1084,512,1057,522,1000,533,943,535,893,532"/>
+<area shape="rect" id="Node000064" title=" " alt="" coords="756,560,897,588"/>
+<area shape="poly" id="edge15_Node000001_Node000064" title=" " alt="" coords="903,588,953,593,1006,592,1059,582,1084,573,1107,559,1135,535,1158,505,1177,471,1191,436,1209,370,1217,325,1220,321,1214,371,1196,438,1181,474,1163,508,1139,538,1110,564,1086,577,1060,587,1006,598,952,599,903,594"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="305,560,437,588"/>
+<area shape="poly" id="edge16_Node000064_Node000011" title=" " alt="" coords="452,571,758,574,753,574,453,577"/>
+</map>

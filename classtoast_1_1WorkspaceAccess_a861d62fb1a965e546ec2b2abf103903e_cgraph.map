@@ -1,0 +1,17 @@
+<map id="toast::WorkspaceAccess::retypeNode" name="toast::WorkspaceAccess::retypeNode">
+<area shape="rect" id="Node000001" title="Replaces a node with one of another type in the same place." alt="" coords="5,132,184,176"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#aa072f61e2d63f28581f50ed97cdf26bf" title="Replaces a node with one of another type, keeping UID, name, children and, optionally,..." alt="" coords="232,140,449,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,151,218,153,214,155,185,156"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="542,5,667,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="356,138,415,91,454,66,496,43,530,33,525,36,498,48,457,70,418,96,359,142"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="497,57,712,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="377,137,496,95,529,88,524,90,498,100,379,142"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="540,109,669,137"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="449,139,527,132,522,133,450,144"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="530,161,680,206"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="449,163,517,173,512,174,450,169"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1INodeOwner.html#a1832650eb165dcb42f1c94df72fd4f1f" title="Frees control blocks whose node is gone and that no Box references." alt="" coords="530,230,680,275"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="375,166,498,215,519,225,514,225,496,220,374,171"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1INodeOwner.html#a31dec7a07937b3e8e4c21b208d1df7a4" title="Marks a control block dead after its node was deleted, the block is freed later by reapTombstones()." alt="" coords="530,300,680,344"/>
+<area shape="poly" id="edge7_Node000002_Node000012" title=" " alt="" coords="355,165,414,223,455,256,498,285,518,297,513,296,496,289,451,260,411,227,354,171"/>
+</map>

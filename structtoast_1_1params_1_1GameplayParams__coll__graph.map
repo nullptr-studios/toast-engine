@@ -1,12 +1,14 @@
 <map id="toast::params::GameplayParams" name="toast::params::GameplayParams">
-<area shape="rect" id="Node000001" title=" " alt="" coords="85,340,319,368"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="27,200,185,245"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,255,195,339,189,340,129,259"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title=" " alt="" coords="5,5,196,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,47,108,200,103,200,100,51"/>
-<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="121,82,280,127"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="172,141,126,201,121,198,175,137"/>
-<area shape="rect" id="Node000005" href="$structtoast_1_1params_1_1AssetRef.html" title=" " alt="" coords="209,208,386,236"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="282,248,213,341,210,337,277,249"/>
+<area shape="rect" id="Node000001" title="What the game starts with, stored in config://gameplay.toml." alt="" coords="143,340,378,368"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="87,200,245,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,255,254,339,248,340,189,260"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="5,5,196,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="100,46,104,86,112,126,130,165,152,199,147,200,126,168,107,128,99,87,99,51"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Group.html" title="Base for a struct of settings, the name is the file name and the first part of each param path." alt="" coords="121,82,280,127"/>
+<area shape="poly" id="edge4_Node000013_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
+<area shape="poly" id="edge3_Node000002_Node000013" title=" " alt="" coords="191,140,175,201,170,198,188,144"/>
+<area shape="rect" id="Node000014" href="$structtoast_1_1params_1_1AssetRef.html" title="Reference to an asset by URI, as a param value." alt="" coords="269,208,446,236"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="342,248,272,341,269,337,337,249"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="315,91,401,118"/>
+<area shape="poly" id="edge6_Node000014_Node000015" title=" " alt="" coords="359,132,360,209,355,207,356,136"/>
 </map>

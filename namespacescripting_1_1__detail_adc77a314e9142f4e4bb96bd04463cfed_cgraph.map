@@ -1,0 +1,13 @@
+<map id="scripting::_detail::pushEventPrimitive" name="scripting::_detail::pushEventPrimitive">
+<area shape="rect" id="Node000001" title="Pushes a Node, or nil for a dead box." alt="" coords="5,99,162,143"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="210,5,366,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,96,209,60,224,55,219,58,211,65,134,101"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a9a3b5bc2568d091ede5e72fc06fc10c4" title="Pushes a boolean." alt="" coords="210,99,366,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="162,118,197,120,192,122,163,124"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#a290dbc8b389e0fd456821194b4392576" title="Pushes a copy of value as LuaBridge userdata, or nil if the push fails." alt="" coords="223,192,352,237"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="135,141,226,184,221,186,134,146"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="414,14,601,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="366,25,401,27,396,28,367,30"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="249,97,247,89,254,80,268,74,288,72,310,74,324,83,319,83,308,80,288,77,269,79,257,84,252,90,254,99"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="249,190,247,182,254,173,268,167,288,165,310,168,324,177,319,176,308,173,288,171,269,173,257,177,252,183,253,193"/>
+</map>

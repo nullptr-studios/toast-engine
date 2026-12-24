@@ -1,0 +1,10 @@
+<map id="input::_detail::loadCurve" name="input::_detail::loadCurve">
+<area shape="rect" id="Node000001" title="Reads a curve table inside the effect." alt="" coords="470,32,650,60"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="598,16,586,13,560,11,536,13,523,17,520,23,526,33,521,30,515,23,520,13,535,7,560,5,587,8,603,17"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Haptic.html#a0da0006c4a32031b5e8aca605ead98cd" title="Copies the keys into the members, logging what&#39;s wrong with a curve." alt="" coords="243,32,422,60"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="452,46,422,48,422,43,457,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Haptic.html#a93ba8cb0c0850610f73208da22b95a0e" title="Reads an effect from a parsed file." alt="" coords="23,5,177,33"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="224,34,178,31,178,25,230,33"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Haptic.html#a558469e08988a4bed07d7577dbf79f11" title="Reads the fields again after the file changed." alt="" coords="5,57,195,85"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="225,58,196,63,195,58,230,57"/>
+</map>

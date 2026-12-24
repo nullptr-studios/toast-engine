@@ -1,0 +1,13 @@
+<map id="audio::MusicPlayer::setParameter" name="audio::MusicPlayer::setParameter">
+<area shape="rect" id="Node000001" title="Sets a parameter of playing tracks, logs a warning when a track doesn&#39;t have it." alt="" coords="5,88,150,132"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/bit_cast.html#" title=" " alt="" coords="238,5,338,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,85,153,63,197,42,225,34,221,37,199,47,156,67,117,89"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="212,57,364,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,97,199,91,195,94,151,102"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="198,125,378,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,117,185,124,180,125,151,123"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="217,177,358,205"/>
+<area shape="poly" id="edge5_Node000001_Node000011" title=" " alt="" coords="125,130,199,162,222,172,217,172,197,167,124,135"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="426,117,577,162"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="378,137,413,139,408,139,378,142"/>
+</map>

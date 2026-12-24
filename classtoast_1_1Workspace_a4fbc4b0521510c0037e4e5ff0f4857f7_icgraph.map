@@ -1,0 +1,29 @@
+<map id="toast::Workspace::destroyOwnedTree" name="toast::Workspace::destroyOwnedTree">
+<area shape="rect" id="Node000001" title="Runs disable/end/destroy on a subtree and frees it, doesn&#39;t unlink it from its parent." alt="" coords="857,134,1048,179"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#aef89f5a6d65b75b782cb3f84ab818be2" title="Runs disable/end/destroy on a subtree and frees it." alt="" coords="605,24,783,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="891,127,808,90,762,71,762,66,810,85,897,127"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,83,531,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="839,136,809,134,666,118,532,107,531,102,666,113,810,129,845,136"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="606,200,782,244"/>
+<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="849,183,783,202,782,197,844,184"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#a4f886721377dca3327628f7e178192b1" title="Saves a subtree as a prefab file and replaces it with an instance of that file." alt="" coords="579,143,809,170"/>
+<area shape="poly" id="edge10_Node000001_Node000014" title=" " alt="" coords="839,157,810,159,810,154,844,156"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="305,273,492,318"/>
+<area shape="poly" id="edge13_Node000001_Node000016" title=" " alt="" coords="918,188,869,228,840,245,810,259,729,282,644,296,563,302,493,302,493,297,563,296,644,290,727,277,808,254,838,241,866,224,913,190"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="248,84,219,83,217,78,253,82"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,235,218,262"/>
+<area shape="poly" id="edge4_Node000003_Node000008" title=" " alt="" coords="270,119,267,124,251,142,243,161,236,181,220,202,191,222,160,237,158,232,188,218,216,199,231,179,238,159,246,139,264,120,275,116"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="248,111,219,116,217,111,252,109"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge6_Node000003_Node000010" title=" " alt="" coords="286,116,267,124,243,137,219,151,181,163,179,158,217,146,240,133,265,119,290,113"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge7_Node000003_Node000011" title=" " alt="" coords="330,79,217,48,171,36,170,31,218,43,335,77"/>
+<area shape="rect" id="Node000013" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="314,204,483,248"/>
+<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="588,224,484,227,483,222,593,223"/>
+<area shape="poly" id="edge11_Node000014_Node000003" title=" " alt="" coords="609,139,530,124,476,114,476,108,532,119,615,139"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1WorkspaceAccess.html#a520f46da77962ea5eb42e7c53df3e052" title="Saves a subtree as a prefab file and replaces it with an instance of it." alt="" coords="309,134,488,179"/>
+<area shape="poly" id="edge12_Node000014_Node000015" title=" " alt="" coords="561,157,488,159,488,154,566,156"/>
+<area shape="poly" id="edge14_Node000016_Node000008" title=" " alt="" coords="287,278,201,266,201,260,292,277"/>
+</map>

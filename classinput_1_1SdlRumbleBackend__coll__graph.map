@@ -1,0 +1,19 @@
+<map id="input::SdlRumbleBackend" name="input::SdlRumbleBackend">
+<area shape="rect" id="Node000001" title="The controller haptic backend: the two motors of an SDL gamepad." alt="" coords="707,143,894,170"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1IHapticBackend.html" title="Hardware that can rumble." alt="" coords="392,117,555,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="570,136,709,149,704,150,570,141"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1GamepadProvider.html" title="The controller device: whichever pad has been connected the longest, through SDL." alt="" coords="384,169,563,197"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="578,181,683,175,731,170,726,172,683,180,579,186"/>
+<area shape="rect" id="Node000004" href="$structinput_1_1IDeviceProvider.html" title="A source of input with its own keycode prefix, implement it to support new hardware." alt="" coords="15,5,181,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="195,5,239,7,283,14,325,29,361,53,372,66,376,79,375,105,374,131,377,143,386,155,402,169,397,169,382,158,373,145,369,131,370,105,371,80,367,68,358,57,322,33,281,19,238,12,197,10"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="29,57,167,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="182,79,272,94,318,108,361,128,374,141,385,154,411,169,406,169,382,159,370,145,358,132,316,113,270,99,183,84"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="17,126,179,171"/>
+<area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="195,155,385,173,381,177,195,160"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,196,191,240"/>
+<area shape="poly" id="edge6_Node000003_Node000009" title=" " alt="" coords="206,212,359,200,399,197,394,198,360,205,207,217"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="73,264,123,292"/>
+<area shape="poly" id="edge7_Node000003_Node000010" title=" " alt="" coords="138,275,240,267,300,257,359,242,409,220,449,199,454,196,411,224,361,247,301,262,241,272,140,280"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="73,340,123,368"/>
+<area shape="poly" id="edge8_Node000003_Node000011" title=" " alt="" coords="138,355,185,357,242,355,302,344,358,322,395,294,425,259,448,224,463,199,468,196,453,227,429,262,399,298,361,326,304,349,243,360,185,363,138,361"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="toast::_detail::LayerEntry" name="toast::_detail::LayerEntry">
+<area shape="rect" id="Node000001" title="One slot on the layer stack." alt="" coords="101,224,285,251"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,106,192,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,161,185,223,180,224,134,166"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="91,46,106,105,101,105,89,51"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="228,114,350,142"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="270,153,206,225,203,221,265,154"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="251,5,353,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="300,47,293,115,288,113,297,51"/>
+</map>

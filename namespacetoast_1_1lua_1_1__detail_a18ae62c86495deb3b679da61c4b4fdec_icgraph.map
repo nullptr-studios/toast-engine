@@ -1,0 +1,8 @@
+<map id="toast::lua::_detail::pushAsset" name="toast::lua::_detail::pushAsset">
+<area shape="rect" id="Node000001" title="Pushes an Asset, or nil for UID 0." alt="" coords="209,32,343,76"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="305,16,295,12,276,10,258,12,247,17,243,23,243,32,239,30,237,21,244,13,257,7,276,5,296,7,310,16"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="22,5,144,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,40,144,33,144,27,196,38"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert_3_01assets_1_1Handle_3_01T_01_4_01_4.html#af0da58fa8d53d120743efaac557f535f" title=" " alt="" coords="5,58,161,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="191,69,162,77,161,72,196,68"/>
+</map>

@@ -1,0 +1,22 @@
+<map id="input::parseKeycode" name="input::parseKeycode">
+<area shape="rect" id="Node000001" title="Resolves a keycode name like controller/left_stick." alt="" coords="5,104,159,132"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="45,105,39,96,44,86,58,80,82,78,107,80,122,88,117,90,106,85,82,83,60,85,48,90,45,95,50,103"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#a2522242c4b133ee2fd476781b6ba74d8" title="Returns the registry in use." alt="" coords="216,5,377,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,102,229,54,226,59,118,106"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1DeviceRegistry.html#a09bead07cf8d7e979eef7e8b63ed5852" title="Finds a device." alt="" coords="436,99,597,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,112,207,110,386,110,423,114,418,115,386,116,207,116,160,117"/>
+<area shape="rect" id="Node000006" href="$namespaceinput_1_1__detail.html#a0aa1bf05098eb0616ca7cf38fbf465f3" title="Puts a keycode name in the form the tables use." alt="" coords="207,218,386,246"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="111,130,257,208,252,212,109,135"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1DeviceRegistry.html#a89e328aac4ac7d314abbb54302ee8cc3" title="Resolves a name within a device." alt="" coords="216,125,377,170"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="159,126,203,134,198,136,160,131"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1DeviceRegistry.html#a07afb18246f7b17a8385c7e90a7bc0f9" title="Makes an empty registry and the current one." alt="" coords="436,5,597,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,25,423,27,418,29,378,30"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="647,107,789,135"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="597,118,635,121,629,121,598,124"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="259,216,254,209,258,199,273,193,296,191,322,194,337,203,331,202,320,199,296,196,274,198,262,203,259,209,264,218"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/find.html#" title=" " alt="" coords="472,191,561,219"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="386,218,459,212,454,213,387,223"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/transform.html#" title=" " alt="" coords="434,243,599,271"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="386,239,421,246,416,246,386,245"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="377,135,423,132,418,133,378,140"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="input::Haptic::readFields" name="input::Haptic::readFields">
+<area shape="rect" id="Node000001" title="Copies the keys into the members, logging what&#39;s wrong with a curve." alt="" coords="5,108,185,136"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="278,5,368,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,105,169,75,232,43,266,33,261,36,234,48,171,79,120,110"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1__detail.html#ab90569429a7bd8e3d7b30b85d8db1f40" title="Reads a curve table inside the effect." alt="" coords="233,81,413,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,109,220,106,215,109,186,114"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="284,133,362,161"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="185,129,270,140,266,142,186,135"/>
+<area shape="rect" id="Node000007" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="241,209,405,237"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="129,134,278,201,274,204,127,139"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="286,80,281,72,285,63,300,57,323,55,348,57,363,66,357,66,346,62,323,60,301,62,289,67,286,72,291,81"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Curve.html#ab2cf9d79b06afef9d532490f7e253773" title="Loads a curve from a parsed .tcurve." alt="" coords="461,81,607,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="413,93,448,95,443,96,414,98"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="286,208,281,200,285,191,300,185,323,183,348,185,363,194,357,194,346,190,323,188,301,190,289,195,286,200,291,210"/>
+<area shape="rect" id="Node000008" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="485,209,583,237"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="405,221,472,223,467,223,405,226"/>
+<area shape="poly" id="edge9_Node000008_Node000008" title=" " alt="" coords="498,208,492,200,497,191,511,185,534,183,559,185,574,194,569,194,558,190,534,188,512,190,500,195,497,200,503,210"/>
+</map>

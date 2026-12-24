@@ -1,5 +1,11 @@
 <map id="scripting::ScriptBinding" name="scripting::ScriptBinding">
-<area shape="rect" id="Node000001" title="Shared between a ScriptInstance and the closures installed in its self table; the closures never see ..." alt="" coords="5,106,177,134"/>
-<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html" title=" " alt="" coords="13,5,169,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,94,106,88,105,89,50"/>
+<area shape="rect" id="Node000001" title="Links a script&#39;s self table to its node, shared by the table&#39;s metamethods." alt="" coords="86,224,257,251"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html" title="What Lua holds for a node that isn&#39;t the script&#39;s own self: self:find(&quot;Door&quot;), self:parent()." alt="" coords="5,123,162,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,160,162,222,157,224,104,165"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Box.html" title=" " alt="" coords="12,5,155,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,63,86,123,81,122,82,68"/>
+<area shape="rect" id="Node000060" title=" " alt="" coords="186,123,338,151"/>
+<area shape="poly" id="edge3_Node000001_Node000060" title=" " alt="" coords="243,161,185,225,182,221,238,163"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="196,14,328,42"/>
+<area shape="poly" id="edge4_Node000060_Node000006" title=" " alt="" coords="264,55,265,123,260,121,261,59"/>
 </map>

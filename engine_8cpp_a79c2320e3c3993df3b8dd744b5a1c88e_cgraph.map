@@ -1,0 +1,8 @@
+<map id="toast_set_network" name="toast_set_network">
+<area shape="rect" id="Node000001" title="Allows (1) or forbids (0) network access while resolving extensions, call before toast_init()." alt="" coords="5,29,147,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="43,29,38,20,43,11,55,5,76,3,98,5,111,14,106,14,97,10,76,8,57,10,46,15,44,20,49,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="195,29,330,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,41,182,43,176,43,147,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="378,29,536,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="330,41,365,43,360,43,330,46"/>
+</map>

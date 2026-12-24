@@ -1,0 +1,6 @@
+<map id="event::_detail::makeProtoEntry" name="event::_detail::makeProtoEntry">
+<area shape="rect" id="Node000001" title="Builds the ProtoEntry for one exposed event." alt="" coords="255,29,443,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="387,14,374,10,349,8,326,10,312,15,306,21,307,30,303,27,301,19,309,10,325,5,349,3,375,5,392,14"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1__detail_1_1ProtoAutoRegister.html#a21e3e65d1483b0857c0b2b183f3c1f0a" title="Registers T under its message name, owned by the module that is loading." alt="" coords="5,29,207,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="236,52,207,54,207,49,242,51"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="audio::MusicPlayer::stop" name="audio::MusicPlayer::stop">
+<area shape="rect" id="Node000001" title="Stops every track." alt="" coords="5,36,150,81"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1MusicPlayer.html#a88d27b1c613dc4c4a5e7de01c2739b25" title="Unhooks a track&#39;s callbacks and stops it." alt="" coords="198,36,342,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,56,185,58,180,59,150,61"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="404,5,556,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="342,45,392,40,387,41,343,50"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="390,74,570,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="343,66,377,73,372,73,343,71"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="input::SmoothModifier::SmoothModifier" name="input::SmoothModifier::SmoothModifier">
+<area shape="rect" id="Node000001" title="Reads x and y (true each, as booleans) and speed (10.0)." alt="" coords="5,21,171,66"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="219,29,383,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,41,206,43,201,43,171,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="270,28,265,20,269,11,281,5,301,3,322,5,335,14,330,14,321,10,301,8,282,10,272,15,270,20,274,30"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="431,29,529,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="383,41,418,43,413,43,383,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="449,28,444,20,448,11,460,5,480,3,502,5,514,15,509,14,500,10,480,8,462,10,452,15,449,20,454,30"/>
+</map>

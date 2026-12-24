@@ -1,0 +1,9 @@
+<map id="toast::ProjectSettings::get" name="toast::ProjectSettings::get">
+<area shape="rect" id="Node000001" title="Returns the project the engine has open." alt="" coords="5,38,195,66"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="61,37,56,29,61,19,76,13,100,11,126,14,142,22,137,23,125,19,100,16,77,18,64,23,61,29,67,37"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ProjectSettings.html#a5bc722800aee15a4d4f7a50db39ae541" title="Reads file; an empty path gives the defaults, &quot;Toast Engine&quot; v0.1.0." alt="" coords="243,29,403,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="195,49,230,51,225,52,195,54"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ProjectSettings.html#a02bfdd9f2ad3fd216f5ed340b7b13dd1" title="Returns the project file path." alt="" coords="451,29,611,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="403,49,438,52,433,52,403,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="492,27,490,19,497,10,511,5,531,3,554,5,569,15,564,14,552,10,531,8,512,10,500,15,495,21,496,30"/>
+</map>

@@ -1,0 +1,20 @@
+<map id="toast::Node::addScript" name="toast::Node::addScript">
+<area shape="rect" id="Node000001" title="Appends one script and rebuilds the runtime." alt="" coords="5,218,171,246"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#ab509899d9380cb3a7548737407658edc" title="Throws away the script runtime and builds a new one from m_scripts." alt="" coords="219,218,395,246"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,229,206,230,201,233,172,234"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a4808a2de43f42a53b25bfd031285622e" title="Invalidates cached tick plans (toast::lua::invalidatePlacement() calls this)." alt="" coords="454,5,661,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,216,332,184,360,142,397,98,441,60,454,56,449,59,445,64,401,102,365,145,336,187,318,219"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/exchange.html#" title=" " alt="" coords="502,74,614,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="318,215,368,164,403,135,442,111,489,96,484,99,444,115,406,139,372,168,322,219"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="486,149,629,194"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="367,215,474,191,469,193,368,220"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="472,218,643,246"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="395,229,459,231,454,232,396,234"/>
+<area shape="rect" id="Node000112" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="490,270,626,298"/>
+<area shape="poly" id="edge7_Node000002_Node000112" title=" " alt="" coords="377,243,476,266,471,267,377,249"/>
+<area shape="rect" id="Node000190" href="$classtoast_1_1Node.html#a04e96b6dfe562c1a432322121410255a" title="Called before the script runtime is torn down for a rebuild; drop anything that points into the old s..." alt="" coords="443,322,672,350"/>
+<area shape="poly" id="edge8_Node000002_Node000190" title=" " alt="" coords="329,243,381,275,444,307,469,317,464,317,442,311,378,280,328,249"/>
+<area shape="rect" id="Node000191" href="$classscripting_1_1ScriptRuntime.html#a24a2e427ccab3a90b5066f1fdd854973" title="Destroys a runtime, or parks it if it&#39;s still executing (a script that reloads its own node)." alt="" coords="469,373,646,418"/>
+<area shape="poly" id="edge9_Node000002_Node000191" title=" " alt="" coords="320,243,371,300,406,331,444,359,457,368,452,367,442,363,402,336,367,303,318,248"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="510,148,509,139,517,130,533,125,558,123,585,125,602,134,597,134,583,130,558,128,534,130,520,135,514,141,515,150"/>
+</map>

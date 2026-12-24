@@ -1,0 +1,10 @@
+<map id="logging::_detail::resolveFrame" name="logging::_detail::resolveFrame">
+<area shape="rect" id="Node000001" title="Resolves one address with cpptrace." alt="" coords="508,29,685,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="634,14,621,10,597,8,574,10,560,15,555,21,556,30,552,27,550,19,558,10,573,5,597,3,623,5,639,15"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#ac3ab52f4b9c2d571eccd1e943aea8a46" title="Formats one address as the best line we can get." alt="" coords="256,38,460,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="489,52,460,54,460,49,495,52"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="397,22,385,19,358,16,333,18,319,23,316,29,322,38,317,36,310,29,316,19,332,13,358,11,386,14,403,23"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#a50bb4ad0b8e0adc8476a0240ebd10ec2" title="resolveLine() with a cache in front" alt="" coords="5,38,208,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="238,52,208,54,208,49,243,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="148,23,135,19,106,16,80,18,66,23,62,29,69,37,63,37,57,29,62,19,79,13,107,11,136,14,153,22"/>
+</map>

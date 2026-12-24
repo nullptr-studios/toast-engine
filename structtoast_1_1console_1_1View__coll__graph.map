@@ -1,5 +1,27 @@
 <map id="toast::console::View" name="toast::console::View">
-<area shape="rect" id="Node000001" title=" " alt="" coords="27,106,179,134"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1console_1_1Completion.html" title=" " alt="" coords="5,5,201,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,47,106,106,100,105,101,50"/>
+<area shape="rect" id="Node000001" title="A copy of everything a renderer needs to draw the console for one frame." alt="" coords="1076,280,1228,308"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="807,12,857,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="871,21,913,22,961,28,1009,42,1053,68,1078,91,1098,119,1126,179,1143,237,1151,281,1146,278,1138,238,1122,181,1093,122,1073,95,1050,72,1007,47,960,33,913,27,873,26"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="389,111,475,138"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="490,109,525,104,618,97,711,104,811,118,889,133,963,157,1053,202,1080,220,1104,240,1141,280,1136,279,1100,244,1076,224,1050,207,961,162,887,138,810,123,710,110,618,103,525,110,492,114"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1console_1_1Completion.html" title="Suggestions for the word under the cursor." alt="" coords="734,185,930,213"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="490,130,711,167,778,184,773,185,710,172,491,135"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,102,144,147"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="159,122,390,122,387,126,160,127"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="388,285,476,313"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="491,296,1076,292,1074,297,491,301"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="491,292,594,279,653,267,709,251,733,238,793,214,798,212,735,243,711,255,654,272,595,284,492,297"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="897,215,1105,279,1099,279,896,221"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="363,178,501,223"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="516,197,736,198,731,200,517,203"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="10,353,139,381"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="110,343,166,311,274,261,374,222,370,225,277,266,169,316,114,347"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="534,345,701,389"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="154,364,534,364,533,370,154,370"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="525,460,710,488"/>
+<area shape="poly" id="edge14_Node000011_Node000008" title=" " alt="" coords="130,384,168,395,358,434,527,462,522,463,357,439,167,400,130,389"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="717,363,820,357,929,345,1022,327,1100,309,1105,308,1023,332,930,351,820,363,717,368"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="799,415,865,442"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="880,432,919,434,963,432,1008,424,1050,408,1081,386,1107,359,1141,309,1146,307,1111,362,1085,390,1053,413,1009,429,963,437,919,439,880,437"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="698,488,778,498,871,498,919,492,965,480,1010,463,1050,438,1083,407,1109,370,1142,310,1147,307,1114,373,1087,410,1053,442,1012,468,967,485,920,497,871,503,778,503,697,493"/>
 </map>

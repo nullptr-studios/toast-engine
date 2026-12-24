@@ -1,10 +1,19 @@
 <map id="event::HierarchyNodesEnabled" name="event::HierarchyNodesEnabled">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,277,228,305"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,228,228"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,241,119,278,114,275,115,245"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="32,5,191,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="114,47,119,183,113,182,110,50"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="132,82,274,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="139,40,190,81,185,83,139,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="185,120,136,184,132,181,181,124"/>
+<area shape="rect" id="Node000001" title="Engine to app: enabled flags that changed since last frame, so the Hierarchy can gray rows without a ..." alt="" coords="1041,165,1264,193"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="642,53,864,98"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="857,99,1099,165,1094,165,856,105"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,10,272,7,382,8,501,14,619,29,697,52,692,53,617,34,500,19,382,13,272,13,181,15"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="229,44,370,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,34,231,44,226,46,181,39"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,76,115,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="130,94,229,106,338,108,449,105,644,89,639,91,449,110,338,114,228,111,130,100"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,82,204,72,231,70,226,72,205,77,131,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="385,58,644,70,639,72,386,64"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="660,148,846,210"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="861,177,1043,179,1038,179,861,182"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="235,175,364,202"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="379,186,618,184,663,185,657,185,618,189,379,192"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="716,235,790,262"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="806,239,1017,207,1089,194,1095,193,1018,212,806,245"/>
 </map>

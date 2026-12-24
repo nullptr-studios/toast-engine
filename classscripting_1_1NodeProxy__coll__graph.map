@@ -1,0 +1,10 @@
+<map id="scripting::NodeProxy" name="scripting::NodeProxy">
+<area shape="rect" id="Node000001" title="What Lua holds for a node that isn&#39;t the script&#39;s own self: self:find(&quot;Door&quot;), self:parent()." alt="" coords="20,324,177,352"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html" title=" " alt="" coords="27,207,170,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,265,101,325,96,323,96,268"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="5,5,192,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,45,92,106,93,160,98,206,93,206,88,160,87,106,94,51"/>
+<area shape="rect" id="Node000058" href="$classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone." alt="" coords="154,106,280,134"/>
+<area shape="poly" id="edge4_Node000058_Node000003" title=" " alt="" coords="125,40,204,104,199,106,125,45"/>
+<area shape="poly" id="edge3_Node000002_Node000058" title=" " alt="" coords="190,146,124,208,121,204,193,142"/>
+</map>

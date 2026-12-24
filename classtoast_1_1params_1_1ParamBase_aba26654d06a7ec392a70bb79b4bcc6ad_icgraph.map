@@ -1,0 +1,32 @@
+<map id="toast::params::ParamBase::value" name="toast::params::ParamBase::value">
+<area shape="rect" id="Node000001" title="Reads the field and converts it to a Value." alt="" coords="726,285,919,330"/>
+<area shape="poly" id="edge18_Node000001_Node000001" title=" " alt="" coords="860,270,847,266,822,264,800,266,786,271,780,277,782,286,777,283,775,275,783,266,799,261,823,259,848,261,866,270"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1ParamBase.html#a0808f0a509a9e52cee494ef3dca8fcd3" title="Checks whether a value has the right type and shape and is finite." alt="" coords="246,141,438,186"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="784,275,736,239,707,222,677,207,617,189,555,176,439,166,438,160,556,171,619,183,679,203,710,217,739,235,789,275"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1params_1_1ParamBase.html#a90fd56d9f827075f3e5ca95c70af4efc" title="Sets or clears one layer&#39;s value and resolves which value is in effect." alt="" coords="5,201,198,246"/>
+<area shape="poly" id="edge17_Node000001_Node000008" title=" " alt="" coords="760,278,721,264,678,252,549,231,419,221,298,218,199,220,197,215,298,213,419,215,550,225,679,246,723,259,766,278"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1params_1_1ParamBase.html#a98fd8010a35120505b9ebde43ab51b2b" title="Clamps a value, writes it into the field and runs the callbacks if it changed." alt="" coords="486,285,678,330"/>
+<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="708,308,679,310,679,305,713,307"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1params_1_1ParamBase.html#a9f09a881be351ec544e18ad9d9b2cc50" title="Runs every onChangeValue() callback with the current value, does nothing if there are none." alt="" coords="486,355,678,399"/>
+<area shape="poly" id="edge13_Node000001_Node000017" title=" " alt="" coords="731,334,663,357,662,351,726,335"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1params_1_1ParamBase.html#a595e76ae43487994d6ac48a4e9fcd01b" title="Queues a new value for one layer; it lands at the start of the next frame." alt="" coords="486,424,678,469"/>
+<area shape="poly" id="edge15_Node000001_Node000019" title=" " alt="" coords="785,339,736,379,680,414,654,426,653,421,677,409,733,374,780,341"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="380,127,367,122,342,120,319,122,305,127,300,133,301,141,296,140,295,131,302,122,318,117,342,115,368,117,385,126"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#a159b04fc659fe318fec45c6189041d7b" title="Runs one console line." alt="" coords="21,5,182,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="298,132,251,98,196,65,173,53,171,48,199,60,254,94,304,131"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="264,192,199,211,197,206,269,189"/>
+<area shape="rect" id="Node000011" href="$params__ffi_8cpp.html#a9badd67015f025c7fa79f096c75e19f0" title="Parses text and writes it to the setting, works for every type, vectors included." alt="" coords="15,98,188,126"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="228,141,170,129,168,124,233,138"/>
+<area shape="rect" id="Node000014" href="$params__ffi_8cpp.html#a7f02f69fe6df33a5da9fb0d8cb91923e" title="Shared body of the typed setters: check, queue for the authoring layer, wait." alt="" coords="48,150,155,178"/>
+<area shape="poly" id="edge8_Node000002_Node000014" title=" " alt="" coords="228,165,156,166,154,161,232,162"/>
+<area shape="poly" id="edge5_Node000008_Node000002" title=" " alt="" coords="175,194,247,177,243,181,178,199"/>
+<area shape="poly" id="edge7_Node000011_Node000011" title=" " alt="" coords="141,84,128,79,101,76,76,78,63,83,59,89,65,97,60,98,54,89,59,79,75,73,102,71,130,74,146,81"/>
+<area shape="poly" id="edge10_Node000015_Node000015" title=" " alt="" coords="620,270,607,266,582,264,560,266,546,271,540,277,541,286,537,283,535,275,543,266,559,261,582,259,608,261,625,270"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1params_1_1ParamBase.html#a341266ce6b181fe851092065101effcf" title="Applies the highest acceptable layer value, or the default, skips Layer::project for Kind::user param..." alt="" coords="246,273,438,318"/>
+<area shape="poly" id="edge11_Node000015_Node000016" title=" " alt="" coords="468,303,439,303,438,298,473,302"/>
+<area shape="poly" id="edge12_Node000016_Node000008" title=" " alt="" coords="248,269,179,249,178,244,253,267"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1params_1_1Param.html#a48eed573b96e267f7bbc6db25d9da7a3" title="Clamps a value, writes it into the field and runs the callbacks if it changed." alt="" coords="262,355,422,399"/>
+<area shape="poly" id="edge14_Node000017_Node000018" title=" " alt="" coords="468,377,423,380,422,374,473,377"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1params_1_1Param.html#ab3021f958818329f0cd01fa218b0dc88" title="Typed ParamBase::request(): queues value for Layer::runtime." alt="" coords="262,424,422,469"/>
+<area shape="poly" id="edge16_Node000019_Node000020" title=" " alt="" coords="468,446,423,449,422,444,473,446"/>
+</map>

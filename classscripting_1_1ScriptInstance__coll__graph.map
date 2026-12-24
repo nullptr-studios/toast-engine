@@ -1,0 +1,42 @@
+<map id="scripting::ScriptInstance" name="scripting::ScriptInstance">
+<area shape="rect" id="Node000001" title="One script attached to one node: its self table, schema, signals and tick mask." alt="" coords="783,334,960,361"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="459,26,552,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="567,28,614,27,664,31,715,44,739,55,761,69,791,98,815,133,834,170,848,209,865,281,872,334,867,332,860,282,843,211,829,173,810,136,787,102,757,73,736,60,713,49,663,36,614,32,569,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="462,79,550,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="564,93,675,104,726,115,760,129,786,151,807,178,840,236,860,292,870,334,865,332,855,293,835,238,803,181,782,155,758,134,724,120,675,110,566,98"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="411,130,600,175"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="615,157,690,174,726,187,760,205,797,235,827,270,866,334,861,333,823,273,793,238,758,210,724,192,688,179,616,163"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="8,168,164,196"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="179,173,412,157,409,161,181,178"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="411,200,600,244"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="160,197,191,202,305,213,413,219,409,222,305,218,190,207,163,202"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="615,232,688,247,760,270,814,300,856,333,851,333,811,304,758,275,687,252,616,237"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="409,269,603,314"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="618,299,759,318,818,333,813,333,759,323,619,304"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="8,248,164,276"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="179,266,410,283,407,287,180,271"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="481,338,530,365"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="546,348,785,347,780,349,547,354"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="463,390,549,417"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="564,399,656,392,758,378,832,361,827,363,760,383,657,397,565,404"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="17,300,155,344"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="170,331,274,347,385,369,465,390,459,392,384,374,273,353,171,336"/>
+<area shape="rect" id="Node000012" href="$structscripting_1_1ScriptSchema.html" title="Everything one script instance exposes." alt="" coords="419,446,593,473"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="608,455,683,445,758,425,786,411,813,393,853,363,858,360,816,398,789,415,760,430,684,451,609,460"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="5,369,167,414"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="182,398,281,411,385,427,454,444,449,446,384,433,280,416,183,404"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="5,438,167,483"/>
+<area shape="poly" id="edge14_Node000012_Node000015" title=" " alt="" coords="182,458,420,458,417,462,183,463"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="5,508,167,552"/>
+<area shape="poly" id="edge15_Node000012_Node000016" title=" " alt="" coords="181,518,280,506,384,488,458,473,453,475,385,494,281,511,183,523"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="423,498,588,560"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="603,526,682,513,721,501,758,483,793,455,823,421,861,363,866,360,827,424,797,459,760,488,723,506,683,518,604,531"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="10,577,162,622"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="177,594,277,587,384,569,429,559,424,561,385,575,278,592,178,600"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="429,584,582,628"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="597,604,638,599,680,590,720,576,757,554,781,533,801,508,833,453,853,400,865,364,869,360,859,402,838,456,806,512,785,537,761,559,723,581,681,595,639,605,598,609"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="32,664,140,692"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="156,674,264,666,384,647,439,629,444,628,385,652,264,671,156,679"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="443,652,569,680"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="584,673,628,673,673,667,718,654,757,632,788,602,812,567,830,528,844,488,861,414,868,364,871,360,866,415,850,490,835,530,816,569,792,605,761,636,720,659,674,672,628,678,584,678"/>
+</map>

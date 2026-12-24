@@ -1,0 +1,5 @@
+<map id="toast::Node::childrenOfType" name="toast::Node::childrenOfType">
+<area shape="rect" id="Node000001" title="Returns the direct children that are, or derive from, a reflected type." alt="" coords="5,5,207,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a006e7b2bb1f1513845392d80cceb5d3e" title="Returns the node&#39;s role in its tree." alt="" coords="255,5,388,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,17,242,19,237,19,207,22"/>
+</map>

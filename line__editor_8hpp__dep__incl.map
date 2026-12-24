@@ -1,7 +1,17 @@
-<map id="engine/src/toast/console/line_editor.hpp" name="engine/src/toast/console/line_editor.hpp">
-<area shape="rect" id="Node000001" title="The text of the console&#39;s one line and the." alt="" coords="5,5,185,50"/>
-<area shape="rect" id="Node000002" href="$console_8hpp.html" title="The F12 console." alt="" coords="5,98,185,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,63,98,98,92,97,94,68"/>
-<area shape="rect" id="Node000003" href="$layout_8hpp.html" title="Where everything the console shows goes." alt="" coords="5,191,185,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,156,98,191,92,190,93,160"/>
+<map id="engine/src/toast/settings/console/line_editor.hpp" name="engine/src/toast/settings/console/line_editor.hpp">
+<area shape="rect" id="Node000001" title="The console&#39;s single&#45;line UTF&#45;8 text buffer with a cursor." alt="" coords="538,5,719,50"/>
+<area shape="rect" id="Node000002" href="$engine_2src_2toast_2settings_2console_2console_8hpp.html" title="The in&#45;game developer console: F12 opens a command line for params and nodes." alt="" coords="435,98,616,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="595,59,551,100,549,95,590,61"/>
+<area shape="rect" id="Node000009" href="$line__editor_8cpp.html" title=" " alt="" coords="640,98,822,143"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="665,58,709,98,704,97,663,63"/>
+<area shape="rect" id="Node000003" href="$engine_8cpp.html" title=" " alt="" coords="5,199,206,227"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="420,147,167,201,166,196,419,142"/>
+<area shape="rect" id="Node000004" href="$console_8cpp.html" title=" " alt="" coords="230,191,411,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="465,149,370,193,368,188,460,150"/>
+<area shape="rect" id="Node000005" href="$layout_8hpp.html" title="Where each part of the console goes on screen, independent of how it&#39;s drawn." alt="" coords="435,191,616,235"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="527,156,528,192,523,189,524,160"/>
+<area shape="rect" id="Node000007" href="$sdl__window_8cpp.html" title=" " alt="" coords="640,191,819,235"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="589,147,683,190,678,190,588,152"/>
+<area shape="rect" id="Node000008" href="$play__workspace_8cpp.html" title=" " alt="" coords="843,199,1061,227"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="632,141,893,198,888,199,631,147"/>
 </map>

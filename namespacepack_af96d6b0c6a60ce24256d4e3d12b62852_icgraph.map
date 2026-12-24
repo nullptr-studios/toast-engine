@@ -1,0 +1,6 @@
+<map id="pack::collectFiles" name="pack::collectFiles">
+<area shape="rect" id="Node000001" title="Lists every regular file under a folder, recursively." alt="" coords="148,29,281,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="240,14,232,10,214,8,198,10,189,15,187,20,191,30,186,28,181,20,185,11,196,5,214,3,234,5,245,14"/>
+<area shape="rect" id="Node000002" href="$packer_8cpp.html#a3ea30632066f1fae03d3af4bb438c457" title="Packs the folder named on the command line." alt="" coords="5,29,100,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="130,43,100,46,100,41,135,43"/>
+</map>

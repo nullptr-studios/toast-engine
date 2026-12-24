@@ -1,0 +1,39 @@
+<map id="toast&#45;input/src/input/haptics.hpp" name="toast&#45;input/src/input/haptics.hpp">
+<area shape="rect" id="Node000001" title="Haptics: playing effects, and the modes and backends an extension can add." alt="" coords="593,5,746,50"/>
+<area shape="rect" id="Node000002" href="$builtin__devices_8hpp.html" title="The devices the extension comes with: keyboard, mouse and gamepads." alt="" coords="417,98,570,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="616,56,536,100,534,95,611,59"/>
+<area shape="rect" id="Node000006" href="$input__api_8cpp.html" title=" " alt="" coords="5,283,158,328"/>
+<area shape="poly" id="edge13_Node000001_Node000006" title=" " alt="" coords="575,40,438,61,278,92,203,112,137,135,86,162,67,177,53,192,46,214,48,238,57,261,69,283,63,283,52,263,43,239,40,213,49,189,63,173,83,158,135,130,201,107,277,86,437,55,580,37"/>
+<area shape="rect" id="Node000009" href="$toast-input_2src_2input_2ffi_8cpp.html" title=" " alt="" coords="593,191,746,235"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="671,64,672,192,667,189,668,67"/>
+<area shape="rect" id="Node000010" href="$haptics__system_8hpp.html" title="Mixes the playing effects and sends them to the devices, behind the functions in haptics...." alt="" coords="62,191,218,235"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="576,50,494,74,406,101,286,147,186,192,184,188,284,143,405,95,493,68,581,48"/>
+<area shape="rect" id="Node000011" href="$input__events_8hpp.html" title="Events the input extension sends, and the ones it listens to." alt="" coords="732,98,884,143"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="716,56,778,98,773,97,715,61"/>
+<area shape="rect" id="Node000012" href="$toast-input_2src_2input_2lua__bindings_8cpp.html" title=" " alt="" coords="1055,191,1207,235"/>
+<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="761,51,897,96,1004,143,1094,190,1088,190,1002,148,895,100,760,56"/>
+<area shape="rect" id="Node000014" href="$player__controller_8cpp.html" title=" " alt="" coords="1231,191,1436,235"/>
+<area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="761,46,965,95,1130,143,1271,190,1266,190,1128,149,963,101,761,51"/>
+<area shape="rect" id="Node000003" href="$builtin__devices_8cpp.html" title=" " alt="" coords="417,191,570,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="495,156,496,192,491,189,492,160"/>
+<area shape="rect" id="Node000004" href="$input__system_8hpp.html" title="Polls the devices and evaluates the actions, behind the functions in input.hpp." alt="" coords="241,191,394,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="440,149,360,193,358,188,435,151"/>
+<area shape="rect" id="Node000005" href="$haptics__system_8cpp.html" title=" " alt="" coords="363,283,517,328"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="359,242,414,283,408,283,358,247"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="250,241,139,285,137,280,244,242"/>
+<area shape="rect" id="Node000007" href="$input__extension_8cpp.html" title=" " alt="" coords="182,283,338,328"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="298,247,275,285,272,281,294,250"/>
+<area shape="rect" id="Node000008" href="$input__system_8cpp.html" title=" " alt="" coords="649,283,802,328"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="410,233,652,288,647,289,409,239"/>
+<area shape="poly" id="edge10_Node000010_Node000005" title=" " alt="" coords="227,238,371,282,366,284,226,243"/>
+<area shape="poly" id="edge11_Node000010_Node000006" title=" " alt="" coords="120,247,97,285,93,281,116,250"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="182,242,234,283,229,283,180,247"/>
+<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="721,147,570,193,568,188,716,148"/>
+<area shape="poly" id="edge17_Node000011_Node000005" title=" " alt="" coords="803,156,788,200,775,220,759,237,717,258,655,275,518,298,518,293,654,270,715,253,756,233,771,217,783,198,799,160"/>
+<area shape="poly" id="edge18_Node000011_Node000008" title=" " alt="" coords="815,156,815,197,804,236,785,264,760,285,758,281,781,260,799,234,809,196,811,160"/>
+<area shape="poly" id="edge16_Node000011_Node000009" title=" " alt="" coords="765,150,704,193,701,188,760,152"/>
+<area shape="poly" id="edge19_Node000011_Node000012" title=" " alt="" coords="899,144,1057,190,1052,190,899,150"/>
+<area shape="rect" id="Node000013" href="$icontroller_8cpp.html" title=" " alt="" coords="871,191,1031,235"/>
+<area shape="poly" id="edge20_Node000011_Node000013" title=" " alt="" coords="856,149,920,191,914,190,854,154"/>
+<area shape="poly" id="edge21_Node000011_Node000014" title=" " alt="" coords="900,134,1219,188,1234,193,1228,193,1218,193,900,139"/>
+</map>

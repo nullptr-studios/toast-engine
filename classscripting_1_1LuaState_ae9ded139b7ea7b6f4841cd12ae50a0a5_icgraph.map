@@ -1,0 +1,32 @@
+<map id="scripting::LuaState::ownedByCurrentThread" name="scripting::LuaState::ownedByCurrentThread">
+<area shape="rect" id="Node000001" title=" " alt="" coords="448,608,630,653"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a27985e66ea59ee5b0587da81ddbb8363" title="Locks an interpreter, waiting only when that can&#39;t deadlock." alt="" coords="238,331,380,375"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="507,597,327,378,330,373,512,595"/>
+<area shape="rect" id="Node000023" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="219,608,398,653"/>
+<area shape="poly" id="edge12_Node000001_Node000023" title=" " alt="" coords="430,631,399,633,399,628,435,630"/>
+<area shape="rect" id="Node000180" href="$classscripting_1_1LuaState.html#ad9003583bc66f2e4d060d535a3746ba4" title=" " alt="" coords="218,677,400,722"/>
+<area shape="poly" id="edge16_Node000001_Node000180" title=" " alt="" coords="451,657,386,679,385,674,446,658"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#aeb01d798273672d0ad55346e4b9160f0" title="Picks an interpreter for a new script runtime." alt="" coords="16,5,159,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,315,280,261,254,194,217,125,194,93,168,64,155,53,153,48,171,60,198,90,221,122,259,192,285,259,302,316"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a99abd7f567832bb69c4d28739758b61a" title="Runs two full GC cycles on every interpreter this thread can lock (two so finalizers&#39; garbage goes to..." alt="" coords="16,99,159,143"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="288,317,240,238,207,196,168,158,153,147,151,141,171,154,211,192,244,235,293,317"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a1455b0c92a2e8516e632c8373aa6cafb" title="Runs queued destroyers until none are left (a destroyer may queue more)." alt="" coords="16,168,159,213"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="275,319,227,273,168,227,150,216,148,211,171,223,231,269,280,318"/>
+<area shape="rect" id="Node000018" href="$classscripting_1_1LuaState.html#a1b20973bc0f8f4f552d7f66dcd156b2a" title=" " alt="" coords="16,237,159,282"/>
+<area shape="poly" id="edge6_Node000002_Node000018" title=" " alt="" coords="238,326,143,285,142,280,242,323"/>
+<area shape="rect" id="Node000019" href="$classscripting_1_1LuaState.html#a807b197acc8a7fe9cd79f5fcc20b57f7" title="Rebuilds Events, the node/asset type markers and Schemas everywhere, after extensions load or unload." alt="" coords="9,331,166,375"/>
+<area shape="poly" id="edge7_Node000002_Node000019" title=" " alt="" coords="220,355,168,355,165,351,224,351"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#ac76b46bd2452e86884ca708cb6d961f1" title="Runs cleanup that has to touch an interpreter (unref, destroy tables) without blocking." alt="" coords="16,400,159,445"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="221,382,161,402,158,398,225,378"/>
+<area shape="rect" id="Node000020" href="$classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,..." alt="" coords="16,469,159,514"/>
+<area shape="poly" id="edge10_Node000002_Node000020" title=" " alt="" coords="268,387,225,424,171,459,149,471,145,467,168,455,222,419,272,383"/>
+<area shape="rect" id="Node000022" href="$classscripting_1_1LuaState.html#a2d25ff233ef480994b93f7d9872d9476" title="Undoes one assign()." alt="" coords="16,539,159,583"/>
+<area shape="poly" id="edge11_Node000002_Node000022" title=" " alt="" coords="288,387,240,459,208,496,171,528,153,540,149,536,168,524,204,492,236,456,285,391"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="122,85,110,80,87,77,67,79,54,84,49,90,50,98,45,98,44,89,51,80,66,74,88,72,112,75,127,82"/>
+<area shape="poly" id="edge8_Node000019_Node000019" title=" " alt="" coords="122,317,110,312,87,309,67,311,54,316,49,322,50,330,45,330,44,321,51,312,66,306,88,304,112,307,127,314"/>
+<area shape="rect" id="Node000024" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="5,608,170,653"/>
+<area shape="poly" id="edge13_Node000023_Node000024" title=" " alt="" coords="201,631,171,633,170,628,206,629"/>
+<area shape="rect" id="Node000164" href="$namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="23,701,152,746"/>
+<area shape="poly" id="edge14_Node000023_Node000164" title=" " alt="" coords="236,658,219,667,139,703,136,698,217,663,231,660"/>
+<area shape="poly" id="edge15_Node000164_Node000164" title=" " alt="" coords="122,686,110,682,87,680,67,682,54,687,49,693,50,701,45,700,44,691,51,682,66,677,88,675,112,677,127,686"/>
+</map>

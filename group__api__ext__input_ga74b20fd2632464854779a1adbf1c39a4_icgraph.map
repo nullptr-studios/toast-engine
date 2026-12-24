@@ -1,0 +1,6 @@
+<map id="input::bindLua" name="input::bindLua">
+<area shape="rect" id="Node000001" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="213,29,326,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="299,14,290,10,269,8,250,10,240,15,237,20,242,30,237,28,232,20,236,11,249,5,269,3,291,5,304,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="194,43,165,46,165,41,199,43"/>
+</map>

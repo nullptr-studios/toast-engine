@@ -1,0 +1,19 @@
+<map id="input::MouseProvider::poll" name="input::MouseProvider::poll">
+<area shape="rect" id="Node000001" title="Reads the hardware, once a frame before the actions." alt="" coords="5,105,165,150"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFrame.html#ab67adb2098a42c13d46b488cd0c2f6fa" title="Says the player is using this device, which makes it the last input device." alt="" coords="226,5,370,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,103,212,60,228,55,223,58,214,65,129,107"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputFrame.html#a549cb54614861e7d14491576a2f90979" title="Writes one number, for axis1d and scroll codes." alt="" coords="213,143,384,171"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,136,200,142,194,144,165,141"/>
+<area shape="rect" id="Node000042" href="$classinput_1_1InputFrame.html#a9b33c6043c4af0918dbc4f3c66ed8236" title="Writes a vector, for axis2d and cursor codes." alt="" coords="226,195,370,239"/>
+<area shape="poly" id="edge6_Node000001_Node000042" title=" " alt="" coords="139,148,214,180,229,188,224,188,212,185,138,153"/>
+<area shape="rect" id="Node000043" href="$classinput_1_1InputFrame.html#a551f20cb85a18fb4ace0cc8036978bb3" title="Writes a button." alt="" coords="226,75,370,119"/>
+<area shape="poly" id="edge9_Node000001_Node000043" title=" " alt="" coords="164,114,213,108,208,111,166,119"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputFrame.html#af0e493b0c91fbf46b41714596b5e50df" title="Writes a sample, replacing one already there." alt="" coords="432,127,596,155"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="384,148,419,148,413,149,385,153"/>
+<area shape="rect" id="Node000005" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="465,203,563,231"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="351,169,453,199,447,199,350,174"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="477,202,471,194,476,185,491,179,514,177,540,179,555,188,550,187,538,184,514,182,492,184,479,189,476,194,482,204"/>
+<area shape="poly" id="edge7_Node000042_Node000004" title=" " alt="" coords="359,192,431,165,452,161,457,159,433,170,360,197"/>
+<area shape="poly" id="edge8_Node000042_Node000005" title=" " alt="" coords="371,214,452,217,446,217,371,220"/>
+<area shape="poly" id="edge10_Node000043_Node000004" title=" " alt="" coords="371,109,431,123,425,124,371,114"/>
+</map>

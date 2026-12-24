@@ -1,0 +1,17 @@
+<map id="toast::extensions::readRequirements" name="toast::extensions::readRequirements">
+<area shape="rect" id="Node000001" title="Reads the project file&#39;s dependencies, plus the implicit lib/ game extension." alt="" coords="500,103,641,147"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="605,87,593,84,571,81,550,83,538,88,533,94,534,104,529,101,528,93,535,84,549,78,571,76,594,79,610,88"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6f8bbb6464e7ac1f50cd865cd4066199" title="Adds a git url to the project file, then resolves, builds and activates." alt="" coords="18,29,193,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="536,91,499,60,476,45,451,34,385,19,317,16,252,21,194,31,192,26,251,16,317,11,386,14,453,29,478,41,502,56,542,92"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa57c3d573c30d12e2e6ee01c0a871637" title="Predicts which extensions the next startup will build, without cloning, building or loading." alt="" coords="264,68,442,113"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="482,112,443,107,443,102,487,111"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a0fd51f2c62ec48ae784db3a90875900f" title="Removes a dependency from the project file and unloads it and its dependents." alt="" coords="5,168,206,213"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="531,156,494,180,453,197,390,209,325,214,263,213,206,208,206,203,263,208,325,208,389,204,451,192,491,176,526,157"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1extensions_1_1ExtensionManager.html#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe..." alt="" coords="254,137,452,182"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="487,138,453,146,452,141,482,139"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="145,15,131,10,105,8,82,10,68,15,62,21,64,29,58,29,57,19,65,10,81,5,106,3,132,5,150,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="387,53,375,49,353,47,333,49,320,53,315,59,316,69,311,66,310,58,317,49,331,43,353,41,377,44,392,53"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="144,153,131,149,105,147,82,149,68,153,62,159,64,168,58,167,57,158,65,149,81,143,106,141,132,144,150,153"/>
+<area shape="poly" id="edge9_Node000005_Node000002" title=" " alt="" coords="266,131,253,127,149,77,150,72,255,123,272,131"/>
+<area shape="poly" id="edge10_Node000005_Node000004" title=" " alt="" coords="235,174,207,181,206,175,241,173"/>
+</map>

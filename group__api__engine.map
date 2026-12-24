@@ -1,0 +1,21 @@
+<map id="Engine" name="Engine">
+<area shape="rect" id="Node000011" href="$group__api__assets.html" title="Asset types, schemas, data values, binary IO, prefabs and script assets." alt="" coords="186,5,250,33"/>
+<area shape="rect" id="Node000015" href="$group__api__console.html" title="The in&#45;game developer console: model, layout, line editor and commands." alt="" coords="181,57,254,85"/>
+<area shape="rect" id="Node000002" href="$group__api__core.html" title="Application lifecycle, run modes, the module registry and the engine loop." alt="" coords="165,109,271,137"/>
+<area shape="rect" id="Node000017" href="$group__api__debugdraw.html" title="Immediate&#45;mode debug shapes, gizmos and node handles." alt="" coords="119,161,317,189"/>
+<area shape="rect" id="Node000005" href="$group__api__diagnostics.html" title="Log macros, asserts, crash backtraces, Tracy zones and profiler phases." alt="" coords="141,213,295,258"/>
+<area shape="rect" id="Node000001" title="The engine runtime: everything in toast_engine, what extensions link against." alt="" coords="5,464,71,492"/>
+<area shape="rect" id="Node000009" href="$group__api__events.html" title="Typed events, listeners, thread listeners, deferred calls and protobuf events." alt="" coords="185,281,250,309"/>
+<area shape="rect" id="Node000018" href="$group__api__extensions.html" title="Loading, ordering and talking to engine extensions." alt="" coords="172,333,264,361"/>
+<area shape="rect" id="Node000019" href="$group__api__ffi.html" title="The plain C surface the editor and other non&#45;C++ hosts call into." alt="" coords="190,385,246,413"/>
+<area shape="rect" id="Node000012" href="$group__api__reflection.html" title="Runtime type information produced by the reflection generator." alt="" coords="175,437,261,465"/>
+<area shape="rect" id="Node000013" href="$group__api__scripting.html" title="The Lua runtime, script dispatch, script variables and the value codec." alt="" coords="166,489,270,517"/>
+<area shape="rect" id="Node000003" href="$group__api__services.html" title="The process&#45;wide registry where extensions publish and find each other&#39;s interfaces." alt="" coords="180,541,256,569"/>
+<area shape="rect" id="Node000014" href="$group__api__settings.html" title="Parameters, settings documents, the registry, project files and baking." alt="" coords="139,593,297,621"/>
+<area shape="rect" id="Node000010" href="$group__api__signals.html" title="Per&#45;node signals and the bindings that connect them in the editor and in Lua." alt="" coords="184,645,252,673"/>
+<area shape="rect" id="Node000008" href="$group__api__ticking.html" title="How nodes get ticked each frame, in parallel, without stepping on each other." alt="" coords="138,697,298,742"/>
+<area shape="rect" id="Node000004" href="$group__api__time.html" title="Frame time, the fixed&#45;step accumulator, the thread pool, lock profiling." alt="" coords="144,765,292,793"/>
+<area shape="rect" id="Node000006" href="$group__api__util.html" title="Integer aliases, hashing, unique ids, URI handling." alt="" coords="162,817,274,845"/>
+<area shape="rect" id="Node000016" href="$group__api__window.html" title="The OS window, its events and the native handles a renderer needs." alt="" coords="181,869,254,897"/>
+<area shape="rect" id="Node000007" href="$group__api__world.html" title="Nodes, the node tree, owners, boxes, volumes and picking." alt="" coords="153,921,282,949"/>
+</map>

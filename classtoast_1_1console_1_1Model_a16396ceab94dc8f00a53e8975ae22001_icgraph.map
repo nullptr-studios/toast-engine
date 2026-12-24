@@ -1,0 +1,5 @@
+<map id="toast::console::Model::setAssetCheck" name="toast::console::Model::setAssetCheck">
+<area shape="rect" id="Node000001" title="Sets the check set runs on asset values." alt="" coords="226,5,386,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#aad9c6e5adbe83fc76555c2f97d929d5e" title="Forwards to Model::setAssetCheck()." alt="" coords="5,5,178,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,28,178,30,178,25,212,27"/>
+</map>

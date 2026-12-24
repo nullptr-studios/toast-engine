@@ -1,0 +1,15 @@
+<map id="assets::Prefab::Prefab" name="assets::Prefab::Prefab">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,87,169,114"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a54f959eb9a48c453f92a10a81467bff3" title="Parses the text format." alt="" coords="217,87,380,114"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,98,204,100,199,101,170,103"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/getline.html#" title=" " alt="" coords="476,5,571,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,84,427,49,467,38,462,39,429,54,337,89"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Prefab.html#a2da162dd26a83a9323ca5734a567cabd" title="Parses name @type = value, logs and returns nullopt on malformed lines." alt="" coords="667,87,856,114"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="380,94,428,93,619,93,655,96,649,96,619,98,428,98,381,99"/>
+<area shape="rect" id="Node000012" href="$classassets_1_1Prefab.html#a589ed16491a9b2c043aedc32947ffa03" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="428,108,619,152"/>
+<area shape="poly" id="edge4_Node000002_Node000012" title=" " alt="" coords="380,108,415,115,410,116,380,114"/>
+<area shape="rect" id="Node000021" href="$classassets_1_1Prefab.html#aab7fa101057401aa5be08b427c90792b" title="Checks the structure: unique m_uids and exactly one parentless chunk, at index 0." alt="" coords="436,200,611,228"/>
+<area shape="poly" id="edge6_Node000002_Node000021" title=" " alt="" coords="329,112,483,192,478,193,327,117"/>
+<area shape="poly" id="edge5_Node000012_Node000004" title=" " alt="" coords="620,115,654,114,649,114,620,121"/>
+<area shape="poly" id="edge7_Node000021_Node000021" title=" " alt="" coords="485,198,479,191,484,181,499,175,524,173,550,176,566,185,561,184,549,181,524,179,500,181,487,185,484,191,490,201"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::TickScheduler::tickItem" name="toast::TickScheduler::tickItem">
+<area shape="rect" id="Node000001" title="Runs one stage on one schedule item: a node, or each node of a cluster in order." alt="" coords="5,5,159,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="207,14,293,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,25,194,27,188,28,159,30"/>
+</map>

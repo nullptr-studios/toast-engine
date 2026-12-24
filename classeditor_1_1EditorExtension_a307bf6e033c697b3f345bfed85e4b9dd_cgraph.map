@@ -1,0 +1,22 @@
+<map id="editor::EditorExtension::destroyWorkspace" name="editor::EditorExtension::destroyWorkspace">
+<area shape="rect" id="Node000001" title="Closes a workspace: removes the owner (which destroys it) and clears the active handle if it was acti..." alt="" coords="5,141,175,186"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1__detail_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at." alt="" coords="223,5,413,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,139,162,100,221,60,236,55,231,58,224,65,165,104,118,143"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="256,74,380,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,138,222,112,251,105,246,108,224,117,150,143"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="269,150,366,178"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="175,161,256,162,251,165,176,166"/>
+<area shape="rect" id="Node000008" href="$classeditor_1_1__detail_1_1Workspace.html#acdccb6aa34a88d336a1375b370a351e9" title="Changes the active workspace, the extension calls this on SetActiveWorkspace." alt="" coords="223,201,413,246"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="175,183,218,196,213,197,175,189"/>
+<area shape="rect" id="Node000009" href="$structeditor_1_1__detail_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="230,270,406,298"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="117,184,166,221,224,256,239,264,234,264,221,261,163,225,116,189"/>
+<area shape="poly" id="edge9_Node000004_Node000004" title=" " alt="" coords="279,149,272,141,278,131,293,125,318,123,345,126,361,134,355,135,343,131,318,128,294,130,281,135,278,141,284,150"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="476,98,646,126"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="366,151,480,129,475,130,367,156"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="511,150,610,178"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="366,161,498,163,493,164,367,166"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="461,226,660,254"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="367,173,414,186,509,220,504,220,412,192,367,179"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="519,97,513,89,518,79,534,73,561,71,589,74,606,83,601,82,588,79,561,76,535,78,521,83,518,89,524,98"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="519,224,513,217,518,207,534,201,561,199,589,202,606,211,601,210,588,207,561,204,535,206,521,211,518,217,524,226"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::AssetArrayFieldAccess::set" name="toast::AssetArrayFieldAccess::set">
+<area shape="rect" id="Node000001" title="Loads every UID and replaces the whole vector, missing assets become empty handles that keep their UI..." alt="" coords="5,5,243,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="291,5,398,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,17,278,19,272,19,243,22"/>
+</map>

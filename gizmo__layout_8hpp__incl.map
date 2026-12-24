@@ -1,9 +1,11 @@
-<map id="engine/src/toast/world/gizmo_layout.hpp" name="engine/src/toast/world/gizmo_layout.hpp">
-<area shape="rect" id="Node000001" title="Geometry + hit&#45;test constants shared between DebugPass (renders the gizmos) and Workspace (hit&#45;tests/..." alt="" coords="63,5,229,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,71,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,50,69,90,66,86,115,51"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="94,98,198,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,48,148,84,144,81,144,52"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="222,98,281,126"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="175,48,225,88,220,88,173,53"/>
+<map id="src/editor/gizmo_layout.hpp" name="src/editor/gizmo_layout.hpp">
+<area shape="rect" id="Node000001" title="Gizmo tool and handle ids plus the shared geometry the gizmo is drawn and picked with." alt="" coords="77,5,279,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cmath.html" title=" " alt="" coords="5,81,68,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,36,76,76,74,71,151,31"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="92,81,157,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="171,32,145,70,141,66,166,35"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="181,81,284,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,31,216,69,211,68,186,36"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/utility.html" title=" " alt="" coords="308,81,368,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="207,31,298,74,293,75,206,36"/>
 </map>

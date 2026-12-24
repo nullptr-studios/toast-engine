@@ -1,0 +1,63 @@
+<map id="toast::World::loadNode" name="toast::World::loadNode">
+<area shape="rect" id="Node000001" title="Loads a prefab as a new tree, asynchronously." alt="" coords="5,477,175,505"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/async.html#" title=" " alt="" coords="256,341,343,369"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,476,153,429,186,403,221,380,243,371,239,375,224,384,189,407,156,433,107,478"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#ab602137a774b807a69ceb6b81aec3d73" title="Returns the 11&#45;character text form." alt="" coords="242,393,357,421"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="119,475,222,430,240,425,237,429,224,435,123,479"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="224,469,374,514"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="173,489,211,489,206,493,176,493"/>
+<area shape="rect" id="Node000217" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="233,1027,366,1054"/>
+<area shape="poly" id="edge22_Node000001_Node000217" title=" " alt="" coords="93,503,110,605,137,759,155,839,176,912,199,973,225,1014,227,1017,222,1017,221,1017,194,975,171,914,150,840,131,760,104,606,93,508"/>
+<area shape="rect" id="Node000218" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="223,958,376,1003"/>
+<area shape="poly" id="edge23_Node000001_Node000218" title=" " alt="" coords="99,503,285,943,280,945,95,507"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1UID.html#a5dd96cc51e6875d57d6b72cb2caf4018" title="Encodes a raw value as 11 base64url characters." alt="" coords="441,5,586,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="355,393,374,379,389,357,399,336,407,295,404,253,396,212,388,170,385,128,395,86,406,64,422,43,430,38,427,43,426,46,410,67,400,88,391,129,393,170,401,211,410,253,413,295,404,338,394,360,378,382,359,397"/>
+<area shape="poly" id="edge16_Node000005_Node000005" title=" " alt="" coords="259,468,258,459,265,450,279,444,299,442,322,445,337,453,332,455,321,450,299,447,280,449,268,454,263,460,264,469"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#ac514e7fc96f8d4fc165c160dd85e46e2" title="Applies a chunk&#39;s name and field values to a node." alt="" coords="438,538,589,583"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="370,512,430,532,425,534,371,517"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1INodeOwner.html#a8a4edb09afe203f9de55a6e70a95efc0" title="Applies an instance&#39;s overrides to nodes inside the nested prefab." alt="" coords="430,608,597,652"/>
+<area shape="poly" id="edge6_Node000005_Node000010" title=" " alt="" coords="323,511,369,552,425,593,436,600,431,601,423,597,366,557,323,517"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1INodeOwner.html#a00a3d01ac6f3617d210919bd78ef9b20" title="Allocates the plain (non&#45;instance) nodes of a prefab on the thread pool and builds their scripts." alt="" coords="438,57,589,102"/>
+<area shape="poly" id="edge7_Node000005_Node000011" title=" " alt="" coords="339,467,358,450,374,431,392,388,399,348,398,310,392,274,388,237,388,199,398,160,422,119,434,109,431,113,426,122,403,162,394,200,393,237,398,273,403,310,404,349,398,390,378,434,362,454,343,470"/>
+<area shape="rect" id="Node000197" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="671,88,821,132"/>
+<area shape="poly" id="edge19_Node000005_Node000197" title=" " alt="" coords="339,467,358,450,374,431,390,394,395,359,393,325,389,292,385,260,386,227,397,195,422,163,438,151,461,141,520,127,588,117,658,112,653,115,589,122,521,132,463,147,441,156,426,166,402,197,392,228,390,259,394,291,399,324,400,359,395,395,378,434,362,454,343,470"/>
+<area shape="rect" id="Node000199" href="$classtoast_1_1INodeOwner.html#afd1d8e899216b726418fd44cc525d5b5" title="Links deserialized nodes into a tree and resolves everything that refers to other nodes." alt="" coords="438,677,589,722"/>
+<area shape="poly" id="edge9_Node000005_Node000199" title=" " alt="" coords="312,511,357,586,388,627,426,662,432,668,427,669,422,667,384,630,352,589,311,517"/>
+<area shape="rect" id="Node000143" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="683,745,809,773"/>
+<area shape="poly" id="edge13_Node000005_Node000143" title=" " alt="" coords="305,511,319,561,341,622,357,653,376,683,399,710,426,732,453,747,483,759,547,772,610,774,670,772,665,774,610,780,546,777,482,764,451,752,422,736,395,713,372,686,352,656,336,624,314,563,304,517"/>
+<area shape="rect" id="Node000213" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/equal.html#" title=" " alt="" coords="445,176,582,204"/>
+<area shape="poly" id="edge11_Node000005_Node000213" title=" " alt="" coords="338,467,358,450,374,431,388,401,394,374,392,320,391,295,393,268,403,242,422,215,433,207,430,212,426,218,407,244,398,270,396,295,397,320,399,374,393,403,378,434,362,454,342,470"/>
+<area shape="rect" id="Node000211" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="446,228,581,256"/>
+<area shape="poly" id="edge12_Node000005_Node000211" title=" " alt="" coords="337,467,357,450,374,431,386,408,391,387,393,346,397,306,406,286,422,265,434,258,431,262,426,269,410,289,402,308,398,347,397,388,391,410,378,434,361,454,341,470"/>
+<area shape="rect" id="Node000214" href="$classassets_1_1AssetManager.html#a352f8eab5e30bac2eab41b1e73516353" title="Returns the virtual path of uid." alt="" coords="432,280,596,324"/>
+<area shape="poly" id="edge14_Node000005_Node000214" title=" " alt="" coords="334,467,374,431,389,405,396,382,404,359,422,335,429,331,426,335,426,338,408,361,401,384,394,408,378,434,339,470"/>
+<area shape="rect" id="Node000051" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="439,349,588,394"/>
+<area shape="poly" id="edge15_Node000005_Node000051" title=" " alt="" coords="327,467,371,435,423,404,437,398,433,402,425,408,374,439,331,470"/>
+<area shape="rect" id="Node000118" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="446,417,582,445"/>
+<area shape="poly" id="edge17_Node000005_Node000118" title=" " alt="" coords="373,468,449,448,445,452,376,472"/>
+<area shape="rect" id="Node000215" href="$classscripting_1_1LuaState.html#ac1ae104f5ce89ac2b851875f873aae30" title=" " alt="" coords="442,469,585,514"/>
+<area shape="poly" id="edge18_Node000005_Node000215" title=" " alt="" coords="373,489,429,490,425,493,376,494"/>
+<area shape="rect" id="Node000216" href="$classtoast_1_1ThreadPool.html#aae3141110c30bd3f89e280ad238346f2" title="Returns true when called from one of the pool&#39;s workers." alt="" coords="442,848,585,892"/>
+<area shape="poly" id="edge20_Node000005_Node000216" title=" " alt="" coords="303,511,315,574,336,657,352,702,372,746,396,789,426,827,438,838,432,839,422,830,392,792,367,749,347,704,331,659,310,575,303,517"/>
+<area shape="rect" id="Node000144" href="$classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" title=" " alt="" coords="675,942,817,987"/>
+<area shape="poly" id="edge21_Node000005_Node000144" title=" " alt="" coords="304,511,317,568,338,640,354,679,373,716,397,751,426,781,448,797,469,806,510,812,554,815,578,821,605,833,637,854,668,879,719,931,713,930,665,883,634,859,602,838,577,826,553,820,510,817,467,811,445,802,422,785,393,754,369,719,349,681,333,642,312,569,303,517"/>
+<area shape="poly" id="edge8_Node000011_Node000197" title=" " alt="" coords="588,87,658,97,653,99,590,91"/>
+<area shape="poly" id="edge10_Node000199_Node000143" title=" " alt="" coords="589,716,677,740,672,742,589,721"/>
+<area shape="poly" id="edge32_Node000218_Node000143" title=" " alt="" coords="375,961,513,929,602,902,640,876,674,844,724,787,729,784,678,848,643,880,604,907,514,934,377,966"/>
+<area shape="poly" id="edge33_Node000218_Node000216" title=" " alt="" coords="338,955,423,909,450,898,446,901,425,914,341,960"/>
+<area shape="poly" id="edge34_Node000218_Node000144" title=" " alt="" coords="376,975,661,966,657,969,377,980"/>
+<area shape="rect" id="Node000219" href="$classscripting_1_1ScriptDispatch.html#ac9d818c9acc76d9a0a9b047873f18b20" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="424,1069,603,1114"/>
+<area shape="poly" id="edge24_Node000218_Node000219" title=" " alt="" coords="354,1001,377,1013,425,1048,448,1062,443,1062,423,1052,375,1017,354,1006"/>
+<area shape="rect" id="Node000023" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="675,1036,817,1080"/>
+<area shape="poly" id="edge31_Node000218_Node000023" title=" " alt="" coords="377,991,662,1042,657,1044,376,996"/>
+<area shape="rect" id="Node000220" href="$namespacescripting.html#abe6a80b36873b6e5457a828c803c94aa" title="Returns the process&#45;wide scripting settings." alt="" coords="651,1128,841,1156"/>
+<area shape="poly" id="edge35_Node000218_Node000220" title=" " alt="" coords="362,1001,378,1013,389,1028,396,1044,400,1073,406,1100,413,1112,426,1124,453,1140,484,1151,548,1163,612,1163,667,1159,673,1159,612,1168,548,1168,482,1156,451,1144,422,1128,409,1116,401,1102,395,1074,391,1045,385,1031,374,1017,361,1006"/>
+<area shape="rect" id="Node000221" href="$classtoast_1_1ThreadPool.html#ae516937b2d95ad5ce9713f62b1b0c2cd" title="Returns the number of workers." alt="" coords="674,1180,818,1224"/>
+<area shape="poly" id="edge36_Node000218_Node000221" title=" " alt="" coords="363,1001,378,1013,392,1035,398,1056,399,1097,402,1136,410,1153,426,1170,451,1188,479,1201,540,1216,601,1219,656,1218,661,1218,601,1225,539,1221,477,1206,449,1192,422,1175,405,1156,397,1137,394,1097,393,1057,387,1037,374,1017,362,1006"/>
+<area shape="poly" id="edge27_Node000219_Node000144" title=" " alt="" coords="543,1066,592,1031,650,997,661,994,666,992,653,1002,595,1036,546,1071"/>
+<area shape="poly" id="edge25_Node000219_Node000023" title=" " alt="" coords="603,1076,662,1070,657,1071,604,1081"/>
+<area shape="poly" id="edge28_Node000219_Node000220" title=" " alt="" coords="604,1108,667,1124,662,1124,604,1113"/>
+<area shape="poly" id="edge30_Node000219_Node000221" title=" " alt="" coords="553,1111,653,1165,668,1174,662,1173,650,1170,552,1117"/>
+<area shape="poly" id="edge26_Node000023_Node000023" title=" " alt="" coords="702,1034,700,1025,708,1016,723,1011,746,1009,771,1011,788,1020,782,1020,770,1017,746,1014,724,1016,711,1021,705,1027,706,1036"/>
+<area shape="poly" id="edge29_Node000220_Node000220" title=" " alt="" coords="706,1126,700,1119,705,1109,721,1103,746,1101,773,1104,790,1113,784,1112,772,1109,746,1107,722,1109,708,1113,705,1119,711,1128"/>
+</map>

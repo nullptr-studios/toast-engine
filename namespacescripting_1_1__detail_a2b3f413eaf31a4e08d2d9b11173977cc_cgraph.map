@@ -1,0 +1,36 @@
+<map id="scripting::_detail::readEventIndex" name="scripting::_detail::readEventIndex">
+<area shape="rect" id="Node000001" title="Reads the value at a stack slot into any supported event field type." alt="" coords="5,345,137,390"/>
+<area shape="poly" id="edge18_Node000001_Node000001" title=" " alt="" coords="32,345,31,335,37,326,51,321,71,319,93,321,107,329,102,331,91,326,71,324,52,326,41,331,36,337,37,345"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a0700e2e08a5d76fafae34d57e177bb41" title=" " alt="" coords="201,63,346,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,344,86,298,107,237,138,174,159,144,183,118,190,114,187,119,187,122,163,148,143,177,112,239,91,299,79,345"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="188,131,358,159"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="76,344,90,306,112,258,143,210,183,168,191,165,188,169,186,172,147,213,117,261,95,308,82,346"/>
+<area shape="rect" id="Node000046" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="199,183,348,227"/>
+<area shape="poly" id="edge10_Node000001_Node000046" title=" " alt="" coords="85,344,126,291,153,263,183,238,193,233,190,237,186,242,156,266,130,294,90,346"/>
+<area shape="rect" id="Node000048" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="199,252,348,297"/>
+<area shape="poly" id="edge11_Node000001_Node000048" title=" " alt="" coords="112,343,184,307,200,301,196,305,186,311,115,347"/>
+<area shape="rect" id="Node000188" href="$namespacescripting_1_1__detail.html#af360e2dd347e69c96801448a8a41045e" title="Pops one value." alt="" coords="209,345,338,390"/>
+<area shape="poly" id="edge12_Node000001_Node000188" title=" " alt="" coords="136,365,195,366,191,369,138,370"/>
+<area shape="rect" id="Node000189" href="$namespacescripting_1_1__detail.html#a11f824b1f5076ef436ff4dad1a515e0e" title="Pushes table[i] (raw)." alt="" coords="198,439,349,483"/>
+<area shape="poly" id="edge14_Node000001_Node000189" title=" " alt="" coords="121,388,212,430,207,433,122,393"/>
+<area shape="rect" id="Node000190" href="$namespacescripting_1_1__detail.html#a9cc6be7d552db98b693876dde88fd0b3" title="Reads an Asset (or nil for none) and checks it against the field&#39;s handle type." alt="" coords="203,532,344,577"/>
+<area shape="poly" id="edge16_Node000001_Node000190" title=" " alt="" coords="89,388,133,439,186,494,224,523,218,524,183,498,129,443,90,393"/>
+<area shape="rect" id="Node000191" href="$namespacescripting_1_1__detail.html#a1a5529f7620d671ba73ba81fed9c85fe" title="Reads a boolean (no truthiness)." alt="" coords="196,625,350,670"/>
+<area shape="poly" id="edge19_Node000001_Node000191" title=" " alt="" coords="80,388,119,482,149,536,187,587,219,616,214,617,183,591,145,539,115,484,79,393"/>
+<area shape="rect" id="Node000050" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="185,694,362,722"/>
+<area shape="poly" id="edge21_Node000001_Node000050" title=" " alt="" coords="74,388,83,448,101,527,115,568,134,609,157,647,187,680,190,686,185,684,183,684,153,650,129,612,110,570,96,528,78,449,73,393"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="234,62,233,53,240,44,253,38,273,36,295,38,309,46,304,48,293,44,273,41,255,43,243,48,238,54,240,62"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#a586161388ea5fb2210dfd9791de85f93" title="Reads a table into a registered struct; missing keys keep the object&#39;s current values." alt="" coords="410,29,544,74"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="333,128,361,117,385,102,409,84,419,80,416,84,411,89,388,106,363,122,336,133"/>
+<area shape="rect" id="Node000186" href="$namespacetoast_1_1lua_1_1__detail.html#a4c668942c41ed1f7eb3497f685fe5dc7" title="The object inside a pushObject() userdata." alt="" coords="410,123,544,167"/>
+<area shape="poly" id="edge6_Node000003_Node000186" title=" " alt="" coords="358,143,397,144,392,146,360,147"/>
+<area shape="rect" id="Node000187" href="$namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" title="Identity key for a C++ type (its typeid name)." alt="" coords="410,216,544,261"/>
+<area shape="poly" id="edge8_Node000003_Node000187" title=" " alt="" coords="331,157,363,168,433,207,428,208,361,173,333,162"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="438,28,437,19,443,10,457,5,477,3,499,5,513,13,508,14,497,10,477,8,458,10,447,15,442,21,443,29"/>
+<area shape="poly" id="edge7_Node000186_Node000186" title=" " alt="" coords="438,121,437,113,443,104,457,98,477,96,499,98,514,106,508,108,497,104,477,101,458,103,447,108,442,114,443,123"/>
+<area shape="poly" id="edge9_Node000187_Node000187" title=" " alt="" coords="438,215,437,206,443,197,457,191,477,189,499,192,514,200,508,201,497,197,477,195,458,197,447,201,442,207,443,216"/>
+<area shape="poly" id="edge13_Node000188_Node000188" title=" " alt="" coords="234,344,233,335,240,326,253,321,273,319,295,321,309,329,304,330,293,326,273,324,255,326,243,331,238,337,240,345"/>
+<area shape="poly" id="edge15_Node000189_Node000189" title=" " alt="" coords="234,437,233,429,240,420,253,414,273,412,295,414,309,423,304,424,293,420,273,417,255,419,243,424,238,430,240,439"/>
+<area shape="poly" id="edge17_Node000190_Node000190" title=" " alt="" coords="234,531,233,522,240,513,253,507,273,505,295,508,309,516,304,517,293,513,273,511,255,513,243,517,238,523,239,532"/>
+<area shape="poly" id="edge20_Node000191_Node000191" title=" " alt="" coords="235,624,233,615,240,606,253,601,273,599,295,601,309,610,304,610,293,606,273,604,255,606,243,611,238,617,239,626"/>
+</map>

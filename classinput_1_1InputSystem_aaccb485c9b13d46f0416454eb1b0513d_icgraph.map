@@ -1,0 +1,9 @@
+<map id="input::InputSystem::reloadActions" name="input::InputSystem::reloadActions">
+<area shape="rect" id="Node000001" title="Builds an action from every .taction in the asset database." alt="" coords="419,40,563,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="227,5,371,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="401,47,371,43,371,38,407,47"/>
+<area shape="rect" id="Node000042" href="$classinput_1_1InputSystem.html#a60bd2892302aeb12100e10e39610463e" title="Reads the devices and evaluates the actions, once a frame &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main ..." alt="" coords="227,75,371,119"/>
+<area shape="poly" id="edge3_Node000001_Node000042" title=" " alt="" coords="407,78,371,87,371,81,401,78"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="5,14,179,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="208,28,180,30,179,25,213,27"/>
+</map>

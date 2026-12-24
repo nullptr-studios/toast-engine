@@ -1,0 +1,9 @@
+<map id="editor::WorkspaceHost::install" name="editor::WorkspaceHost::install">
+<area shape="rect" id="Node000001" title="Sets what current() returns." alt="" coords="223,75,391,119"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a5efc1dcc5b108f9c837f95744ee4767f" title="Final teardown: forgets the workspaces (the engine removes the owners) and frees the host; the contex..." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,70,162,53,162,48,223,69"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="5,75,175,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,98,176,100,175,94,209,96"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1EditorExtension.html#af72fa512f4b340886c951fa581588700" title="Clears the viewport and withdraws the host so extensions drop their registrations; the context is unu..." alt="" coords="5,144,175,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="223,124,163,146,162,141,218,125"/>
+</map>

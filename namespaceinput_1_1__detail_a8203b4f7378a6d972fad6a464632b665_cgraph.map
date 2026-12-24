@@ -1,0 +1,15 @@
+<map id="input::_detail::toInt" name="input::_detail::toInt">
+<area shape="rect" id="Node000001" title="Parses a whole number." alt="" coords="5,44,150,72"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="46,44,41,35,45,26,57,19,78,17,99,20,112,28,107,29,97,25,77,23,59,25,49,29,46,35,51,43"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/from_chars.html#" title=" " alt="" coords="198,5,320,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,41,185,34,180,37,146,46"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="210,81,308,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="148,70,197,81,192,83,148,75"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="227,80,222,72,226,63,239,57,259,55,280,57,293,66,288,66,279,62,259,60,240,62,230,67,228,72,232,82"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="368,43,547,70"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="308,83,371,73,365,74,309,88"/>
+<area shape="rect" id="Node000039" href="$namespaceinput_1_1__detail.html#ab1a7fb1dd1fed3bf0d4b49730222d4a6" title="Reads an action as one number." alt="" coords="375,119,540,146"/>
+<area shape="poly" id="edge7_Node000003_Node000039" title=" " alt="" coords="309,102,368,115,363,115,308,107"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="423,41,418,34,422,24,436,18,458,16,481,19,495,28,490,27,480,24,458,21,437,23,426,28,423,33,428,43"/>
+<area shape="poly" id="edge8_Node000039_Node000039" title=" " alt="" coords="423,117,418,110,422,100,436,94,458,92,481,95,495,104,490,103,480,100,458,97,437,99,426,104,423,109,428,119"/>
+</map>

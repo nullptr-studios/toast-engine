@@ -1,0 +1,24 @@
+<map id="input::HapticsSystem::HapticsSystem" name="input::HapticsSystem::HapticsSystem">
+<area shape="rect" id="Node000001" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="5,367,166,411"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="228,203,388,247"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,364,263,254,265,259,119,368"/>
+<area shape="rect" id="Node000046" href="$classinput_1_1HapticsSystem.html#a2d6b3b4711891cd3938cbba6baf5fd9b" title="Sets the game&#39;s multiplier." alt="" coords="228,367,388,411"/>
+<area shape="poly" id="edge8_Node000001_Node000046" title=" " alt="" coords="166,386,215,388,210,390,167,392"/>
+<area shape="rect" id="Node000036" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="214,435,402,463"/>
+<area shape="poly" id="edge11_Node000001_Node000036" title=" " alt="" coords="167,408,214,421,242,431,237,431,213,426,166,413"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#ade7d617d31b61621438500be12334493" title="Finds a mode." alt="" coords="450,5,610,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,200,373,133,409,94,448,60,458,56,454,60,452,64,412,98,377,136,326,204"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="456,75,605,119"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="339,200,389,165,449,129,462,125,457,128,451,134,392,170,342,204"/>
+<area shape="rect" id="Node000006" href="$structinput_1_1IHapticMode.html#ac7f3dc00647403ef1627e10a9cc1aae2" title="An effect starts, does nothing by default." alt="" coords="458,168,602,213"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="388,210,445,203,440,205,389,215"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1HapticsSystem.html#ac45a56eb0b4274bd4f6ca525e4d5ebbd" title="Describes an effect to its mode." alt="" coords="450,237,610,282"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="388,235,437,244,432,245,389,240"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1HapticsSystem.html#a855a43d1ae494d247d90fb2a9774446d" title="Turns a request for a device into a real one." alt="" coords="450,307,610,351"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="355,245,451,292,465,300,459,300,449,297,354,251"/>
+<area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="488,166,486,158,494,149,508,143,530,141,554,144,570,153,565,153,553,149,530,147,509,149,497,153,491,159,493,169"/>
+<area shape="rect" id="Node000047" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="491,375,569,403"/>
+<area shape="poly" id="edge9_Node000046_Node000047" title=" " alt="" coords="388,386,478,389,473,389,389,392"/>
+<area shape="rect" id="Node000048" href="$classinput_1_1HapticsSystem.html#a7530dcff667dc337fcf0bd09fc7f3b14" title="Returns the game&#39;s multiplier." alt="" coords="450,427,610,471"/>
+<area shape="poly" id="edge10_Node000046_Node000048" title=" " alt="" coords="389,408,438,423,432,423,388,413"/>
+</map>

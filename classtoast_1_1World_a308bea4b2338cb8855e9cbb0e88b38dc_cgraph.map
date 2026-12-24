@@ -1,0 +1,5 @@
+<map id="toast::World::registerDependency" name="toast::World::registerDependency">
+<area shape="rect" id="Node000001" title="Adds a scheduling edge, takes effect at the next graph recompute." alt="" coords="5,14,244,42"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#a3c6d0b89861cc7175da03b5f0845b968" title="Adds an edge so to ticks after from, duplicates and self&#45;edges are ignored." alt="" coords="292,5,452,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,25,279,28,274,28,244,30"/>
+</map>

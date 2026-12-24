@@ -1,0 +1,29 @@
+<map id="editor::EditorExtension::syncViewport" name="editor::EditorExtension::syncViewport">
+<area shape="rect" id="Node000001" title="Tells the renderer what to draw this frame." alt="" coords="5,225,175,270"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1__detail_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at." alt="" coords="231,5,422,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,224,118,188,145,144,179,99,221,60,231,56,227,60,224,64,183,103,149,147,122,190,104,226"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Box.html#acb675c7c0b112795258439d8ede4caa9" title="Downcasts to a derived node type, checking the real type first." alt="" coords="271,74,382,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="105,223,153,166,185,136,221,111,258,97,254,101,224,115,188,140,156,170,109,226"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1EditorExtension.html#a9874aab8499287a57753478b748617a0" title="Looks up an open workspace by handle." alt="" coords="242,125,411,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="132,223,222,180,241,174,237,177,224,185,135,227"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#a01b01f4297c098498eaa88825ff3ea62" title="Finds an instance of a prefab, by instance UID first and then by source prefab." alt="" coords="223,195,430,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="174,234,210,231,205,234,176,239"/>
+<area shape="rect" id="Node000010" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="504,300,650,328"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="175,257,491,300,488,305,175,262"/>
+<area shape="rect" id="Node000011" href="$node_8hpp.html#a762f455ff9d0f194c202c5a00bc9f616" title="Casts a node to a reflected type, checking with the type&#39;s NodeInfo instead of RTTI." alt="" coords="278,338,374,366"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="143,268,281,330,277,333,142,273"/>
+<area shape="rect" id="Node000012" href="$classeditor_1_1EditorExtension.html#a7c1de392cfdfccb4fbe535d1f0283404" title="Sends the renderer&#39;s debug view names as ViewportDebugViews, empty with no viewport." alt="" coords="242,389,411,434"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="109,268,159,322,190,350,224,375,235,382,229,382,221,379,187,354,155,325,108,273"/>
+<area shape="rect" id="Node000017" href="$structeditor_1_1__detail_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="239,458,414,486"/>
+<area shape="poly" id="edge15_Node000001_Node000017" title=" " alt="" coords="100,267,119,308,145,355,180,404,224,444,232,451,227,450,221,448,176,407,141,358,114,310,99,273"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="510,162,644,190"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="430,197,497,188,492,190,431,202"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery())." alt="" coords="478,214,676,242"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="430,219,465,222,460,224,431,224"/>
+<area shape="poly" id="edge8_Node000010_Node000010" title=" " alt="" coords="534,299,528,292,533,282,550,276,577,274,607,276,624,285,619,285,605,282,577,279,551,281,536,286,533,291,539,301"/>
+<area shape="poly" id="edge10_Node000011_Node000011" title=" " alt="" coords="286,337,279,329,285,319,301,313,326,311,354,314,371,322,365,323,353,319,326,316,302,318,288,323,285,329,291,338"/>
+<area shape="poly" id="edge12_Node000012_Node000010" title=" " alt="" coords="397,386,429,375,528,336,533,334,431,379,399,391"/>
+<area shape="rect" id="Node000013" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="528,398,626,426"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="411,409,516,411,510,412,411,414"/>
+<area shape="poly" id="edge14_Node000013_Node000013" title=" " alt="" coords="534,396,528,389,533,379,550,373,577,371,607,374,624,383,619,382,605,379,577,376,551,378,536,383,533,389,539,398"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="steam::lobby::chat" name="steam::lobby::chat">
+<area shape="rect" id="Node000001" title="Sends a chat message, the sender gets it too as SteamLobbyChat." alt="" coords="5,29,147,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="41,29,36,20,41,11,54,5,76,3,99,5,114,14,108,14,98,10,76,8,55,10,44,15,42,20,47,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="195,29,354,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="147,41,182,43,176,43,147,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="240,28,235,20,239,11,252,5,274,3,298,5,312,14,307,14,296,10,274,8,254,10,243,15,240,20,245,30"/>
+</map>

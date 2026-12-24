@@ -1,0 +1,33 @@
+<map id="scripting::_detail::selfMethodDispatch" name="scripting::_detail::selfMethodDispatch">
+<area shape="rect" id="Node000001" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="5,240,165,285"/>
+<area shape="poly" id="edge19_Node000001_Node000001" title=" " alt="" coords="40,240,39,230,47,221,62,215,85,213,110,216,127,224,122,226,109,221,85,219,63,221,50,225,44,231,46,239"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#ac668d41d32f89de80ba79dce4ee90481" title=" " alt="" coords="254,112,383,157"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,237,264,162,261,167,129,241"/>
+<area shape="rect" id="Node000004" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="213,287,424,331"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="164,276,200,284,195,286,166,281"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="274,111,272,102,280,93,295,87,318,85,344,88,360,96,355,98,342,93,318,91,297,93,283,97,278,103,279,112"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a63789cbf02ba831f6e44791f4ec63cc8" title=" " alt="" coords="505,29,634,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,111,492,76,488,79,384,116"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="526,28,524,19,532,10,547,5,570,3,595,5,611,14,606,15,593,10,570,8,548,10,535,15,529,21,531,30"/>
+<area shape="poly" id="edge16_Node000004_Node000004" title=" " alt="" coords="274,285,272,277,280,268,295,262,318,260,344,263,360,271,355,272,342,268,318,265,297,267,283,272,278,278,279,287"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="492,123,647,167"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="340,284,396,231,432,203,471,177,484,173,480,176,473,182,435,207,400,235,343,288"/>
+<area shape="rect" id="Node000033" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="506,191,634,219"/>
+<area shape="poly" id="edge8_Node000004_Node000033" title=" " alt="" coords="358,284,411,256,471,229,497,223,492,225,473,234,413,261,361,288"/>
+<area shape="rect" id="Node000035" href="$classtoast_1_1Node.html#acb8f86f0c18d3e148e39d24c5c577b24" title="Returns true when the node and every ancestor are enabled." alt="" coords="492,243,648,271"/>
+<area shape="poly" id="edge9_Node000004_Node000035" title=" " alt="" coords="423,285,486,274,482,276,425,290"/>
+<area shape="rect" id="Node000036" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="505,295,634,323"/>
+<area shape="poly" id="edge10_Node000004_Node000036" title=" " alt="" coords="424,306,492,308,487,310,425,312"/>
+<area shape="rect" id="Node000037" href="$namespacescripting_1_1__detail.html#a413447fc69a6f200b90758b89911185e" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="505,371,634,415"/>
+<area shape="poly" id="edge11_Node000004_Node000037" title=" " alt="" coords="388,329,493,366,488,367,388,335"/>
+<area shape="rect" id="Node000094" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="715,410,885,438"/>
+<area shape="poly" id="edge18_Node000004_Node000094" title=" " alt="" coords="340,329,397,381,433,406,473,425,533,440,596,445,657,443,715,440,710,441,657,449,596,450,533,445,471,430,430,411,393,386,339,334"/>
+<area shape="rect" id="Node000185" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="532,490,607,518"/>
+<area shape="poly" id="edge15_Node000004_Node000185" title=" " alt="" coords="336,329,393,399,431,437,473,469,520,492,515,492,471,474,427,441,389,402,334,334"/>
+<area shape="rect" id="Node000109" href="$classtoast_1_1Node.html#afbe29fa80d57b5c7c6a4bfa6c75fc6d0" title="Returns the runtime that holds this node&#39;s Lua script instances." alt="" coords="472,542,667,570"/>
+<area shape="poly" id="edge17_Node000004_Node000109" title=" " alt="" coords="330,329,352,373,382,426,423,481,447,505,474,527,484,535,479,534,470,531,444,509,419,484,378,429,347,376,328,334"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="526,121,524,113,532,104,547,98,570,96,595,99,611,107,606,108,593,104,570,101,548,103,535,108,529,114,531,123"/>
+<area shape="poly" id="edge12_Node000037_Node000037" title=" " alt="" coords="526,369,524,361,532,352,547,346,570,344,595,347,611,356,606,355,593,352,570,349,548,351,535,356,529,362,531,371"/>
+<area shape="poly" id="edge13_Node000037_Node000094" title=" " alt="" coords="634,399,702,410,697,411,635,404"/>
+<area shape="poly" id="edge14_Node000094_Node000094" title=" " alt="" coords="760,408,754,401,759,391,775,385,800,383,827,386,843,395,838,394,826,391,800,388,776,390,763,395,760,401,765,410"/>
+</map>

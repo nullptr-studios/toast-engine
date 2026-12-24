@@ -1,0 +1,8 @@
+<map id="input::removeDevice" name="input::removeDevice">
+<area shape="rect" id="Node000001" title="Removes a device and destroys it." alt="" coords="5,29,163,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="48,29,42,20,47,11,61,5,84,3,108,5,123,14,118,14,107,10,84,8,63,10,51,15,48,20,53,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#a42e1152a75bd629c62f57a04707c0e8d" title="Destroys a device." alt="" coords="211,21,372,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,41,198,43,193,43,163,46"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="420,29,561,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="373,41,407,43,402,43,373,46"/>
+</map>

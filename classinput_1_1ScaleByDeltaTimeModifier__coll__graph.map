@@ -1,5 +1,7 @@
 <map id="input::ScaleByDeltaTimeModifier" name="input::ScaleByDeltaTimeModifier">
-<area shape="rect" id="Node000001" title="Multiplies each axis by the frame delta time." alt="" coords="5,81,241,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1IModifier.html" title="Polymorphic base for all modifiers." alt="" coords="63,5,183,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,47,125,82,121,79,121,51"/>
+<area shape="rect" id="Node000001" title="scale_by_deltatime: multiplies by Time::delta(), to turn a speed into a step" alt="" coords="5,128,241,156"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1IModifier.html" title="Something that changes a value after the triggers, listed as modifier in an action asset." alt="" coords="10,5,129,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,45,120,127,115,128,80,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="153,5,202,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,46,131,129,127,126,163,48"/>
 </map>

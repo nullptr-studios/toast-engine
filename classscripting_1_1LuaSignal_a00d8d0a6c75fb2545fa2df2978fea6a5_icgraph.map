@@ -1,0 +1,7 @@
+<map id="scripting::LuaSignal::connections" name="scripting::LuaSignal::connections">
+<area shape="rect" id="Node000001" title=" " alt="" coords="398,5,546,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaSignal.html#a15968a6f958ce2d159ea62c5f53df38d" title="Removes one connection." alt="" coords="202,5,350,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="380,28,351,30,350,25,385,28"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaSignal.html#ae0632b58df920cab5e1e0b9505447c14" title="Removes a connection to the owner node." alt="" coords="5,5,154,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="184,28,154,30,154,25,189,27"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="toast_extensions_add_host" name="toast_extensions_add_host">
+<area shape="rect" id="Node000001" title="Adds a folder of extensions that load without being listed in the project." alt="" coords="5,48,204,76"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="67,48,61,39,66,29,81,23,105,21,130,24,145,32,140,33,129,29,104,27,82,29,69,33,66,39,72,47"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions.html#aa23a6b25e0149777b29130434291fd98" title="Adds a folder to hostFolders() unless it&#39;s already there, call before the manager resolves." alt="" coords="252,40,393,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,59,239,61,233,62,204,64"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="286,38,285,29,291,21,304,15,322,13,343,15,356,24,351,24,341,20,322,18,305,20,294,25,290,31,291,40"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="449,5,574,33"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="393,43,431,37,436,36,394,49"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1extensions.html#af8c1fcf02a7383f6fc8f20fe6d4421e8" title=" " alt="" coords="441,81,582,126"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="393,75,429,85,423,84,393,80"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="476,79,474,71,480,62,493,56,512,54,532,57,546,66,540,65,530,62,512,59,494,61,483,66,479,72,480,82"/>
+</map>

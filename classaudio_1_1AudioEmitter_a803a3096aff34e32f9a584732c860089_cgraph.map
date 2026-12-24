@@ -1,0 +1,5 @@
+<map id="audio::AudioEmitter::event" name="audio::AudioEmitter::event">
+<area shape="rect" id="Node000001" title="Changes the event, and leaves the old one playing if it was." alt="" coords="5,5,156,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="204,14,328,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,25,191,27,185,28,156,30"/>
+</map>

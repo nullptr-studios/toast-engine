@@ -1,0 +1,8 @@
+<map id="toast_extensions_json" name="toast_extensions_json">
+<area shape="rect" id="Node000001" title="Lists every known extension as a JSON array." alt="" coords="5,29,172,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="54,29,49,20,53,11,67,5,89,3,112,5,126,14,121,14,111,10,88,8,68,10,57,15,54,20,59,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="220,29,355,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,41,207,43,201,43,172,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="403,29,561,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="355,41,390,43,385,43,355,46"/>
+</map>

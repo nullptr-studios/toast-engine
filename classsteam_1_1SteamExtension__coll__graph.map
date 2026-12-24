@@ -1,0 +1,11 @@
+<map id="steam::SteamExtension" name="steam::SteamExtension">
+<area shape="rect" id="Node000001" title=" " alt="" coords="155,224,331,251"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Extension.html" title="Base class of the one object every extension library exports." alt="" coords="5,114,132,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,148,224,222,219,224,102,153"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="156,106,330,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="245,164,245,225,241,222,241,168"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="165,5,321,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="245,47,246,106,241,104,242,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="354,114,404,142"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="367,154,351,180,330,202,309,215,287,226,285,221,307,211,327,198,347,177,363,157"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="engine/src/toast/engine.hpp" name="engine/src/toast/engine.hpp">
+<area shape="rect" id="Node000001" title="Toast Engine." alt="" coords="111,5,312,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/filesystem.html" title=" " alt="" coords="5,81,95,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,36,94,77,91,72,184,31"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="118,81,195,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,32,177,70,174,67,200,35"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="219,81,316,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="222,31,251,69,246,69,221,36"/>
+<area shape="rect" id="Node000005" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="340,81,462,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="245,31,356,74,350,76,245,36"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="319,157,389,184"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="395,108,372,146,369,142,390,111"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="413,157,479,184"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="410,107,432,144,427,142,407,112"/>
+</map>

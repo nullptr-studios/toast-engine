@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structevent_1_1ProtoTraits_3_01WindowKey_01_4.html" title=" " alt="" coords="5,5,141,50"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,122,33"/>
+<area shape="rect" id="Node000001" href="$structtoast_1_1VectorStreamBuf.html" title="Read&#45;only streambuf over a byte vector, so bytes can be parsed as a text prefab." alt="" coords="170,5,342,33"/>
+<area shape="poly" id="edge363_Node000000_Node000001" title=" " alt="" coords="137,17,172,19,167,19,137,22"/>
 </map>

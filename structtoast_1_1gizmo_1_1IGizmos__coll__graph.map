@@ -1,0 +1,7 @@
+<map id="toast::gizmo::IGizmos" name="toast::gizmo::IGizmos">
+<area shape="rect" id="Node000001" title="The gizmo service a viewport implements &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main thread only&lt;/span&gt;..." alt="" coords="6,200,170,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,99,150,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,141,91,200,85,199,86,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,63,91,99,85,98,87,68"/>
+</map>

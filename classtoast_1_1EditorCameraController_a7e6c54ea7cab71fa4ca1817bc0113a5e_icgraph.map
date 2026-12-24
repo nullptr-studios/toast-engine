@@ -1,0 +1,18 @@
+<map id="toast::EditorCameraController::speed" name="toast::EditorCameraController::speed">
+<area shape="rect" id="Node000001" title="Returns the movement speed." alt="" coords="795,82,1011,127"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#a6ba3fd842d5144cef22f35179a827811" title="Applies the camera settings from the viewport toolbar (SetEditorCameraSettings)." alt="" coords="532,22,747,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="785,78,741,70,741,65,790,78"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1EditorCameraController.html#afc6efb2f4e085cdec3eacc135a8145e8" title="Applies held movement keys and writes the result into the camera." alt="" coords="532,117,747,162"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="777,121,748,128,747,122,782,120"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="219,5,484,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="514,34,485,33,484,28,519,33"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a73c6361bd37178c8a8f84caa7cdc441d" title="Starts this workspace&#39;s editor camera where another&#39;s is." alt="" coords="260,57,443,102"/>
+<area shape="poly" id="edge4_Node000012_Node000006" title=" " alt="" coords="514,114,443,101,443,96,519,113"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1FlyCamera.html#a96f3292bf6ee8cf7767f09a0dcdc9ab7" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="266,125,437,153"/>
+<area shape="poly" id="edge5_Node000012_Node000013" title=" " alt="" coords="514,140,438,142,437,137,519,139"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1FlyCamera.html#a995bc6dc74f2fd6540b5d41c6394f179" title="Starts or stops with the setting, then moves and pushes the camera." alt="" coords="5,151,171,178"/>
+<area shape="poly" id="edge7_Node000012_Node000014" title=" " alt="" coords="514,161,484,167,317,173,171,171,171,166,317,168,484,162,519,161"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="269,227,434,254"/>
+<area shape="poly" id="edge8_Node000012_Node000015" title=" " alt="" coords="582,168,485,211,423,229,422,223,483,206,577,169"/>
+<area shape="poly" id="edge6_Node000013_Node000014" title=" " alt="" coords="247,150,172,159,171,154,252,148"/>
+</map>

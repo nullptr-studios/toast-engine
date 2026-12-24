@@ -1,0 +1,9 @@
+<map id="input::InputSystem::mouseDelta" name="input::InputSystem::mouseDelta">
+<area shape="rect" id="Node000001" title="Returns how far the mouse moved in the last frame." alt="" coords="5,36,150,81"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1MouseProvider.html#ac21f716127ed34550d4e30898fa6d9ec" title="Returns how far the mouse moved between the last two polls." alt="" coords="198,5,357,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,45,185,42,179,43,150,50"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga6c729ba158ed04605de29c2656656a32" title="Returns the value of a 2D action." alt="" coords="405,44,498,72"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="150,58,198,60,357,60,392,61,387,61,357,65,198,65,150,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,39,393,48,387,47,357,44"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="421,43,416,36,420,26,432,20,452,18,472,20,485,30,480,29,471,25,452,23,434,25,424,30,422,35,426,45"/>
+</map>

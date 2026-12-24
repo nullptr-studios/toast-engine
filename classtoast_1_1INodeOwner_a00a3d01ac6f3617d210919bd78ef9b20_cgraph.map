@@ -1,0 +1,18 @@
+<map id="toast::INodeOwner::buildLeaves" name="toast::INodeOwner::buildLeaves">
+<area shape="rect" id="Node000001" title="Allocates the plain (non&#45;instance) nodes of a prefab on the thread pool and builds their scripts." alt="" coords="5,104,156,149"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="205,27,376,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,101,242,59,238,63,139,106"/>
+<area shape="rect" id="Node000187" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="215,104,366,149"/>
+<area shape="poly" id="edge3_Node000001_Node000187" title=" " alt="" coords="156,124,202,125,197,127,157,129"/>
+<area shape="rect" id="Node000188" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="204,172,377,200"/>
+<area shape="poly" id="edge8_Node000001_Node000188" title=" " alt="" coords="156,145,227,167,222,168,156,150"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="429,5,571,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,33,416,32,411,34,377,38"/>
+<area shape="rect" id="Node000063" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="436,74,564,102"/>
+<area shape="poly" id="edge4_Node000187_Node000063" title=" " alt="" coords="365,110,423,102,418,103,366,115"/>
+<area shape="rect" id="Node000064" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="623,99,762,127"/>
+<area shape="poly" id="edge6_Node000187_Node000064" title=" " alt="" coords="366,121,610,115,605,117,366,127"/>
+<area shape="rect" id="Node000152" href="$classtoast_1_1NodeRegistry.html#aadae75ae8709fbd9daddf1c2f38453db" title="Looks a type up by name, following aliases." alt="" coords="425,176,575,221"/>
+<area shape="poly" id="edge7_Node000187_Node000152" title=" " alt="" coords="358,147,421,170,416,170,357,152"/>
+<area shape="poly" id="edge5_Node000063_Node000064" title=" " alt="" coords="565,93,611,102,605,102,565,99"/>
+</map>

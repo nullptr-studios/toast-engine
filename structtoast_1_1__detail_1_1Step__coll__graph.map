@@ -1,0 +1,17 @@
+<map id="toast::_detail::Step" name="toast::_detail::Step">
+<area shape="rect" id="Node000001" title="One registered unload step." alt="" coords="171,241,314,268"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,132,118,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,167,164,214,212,240,207,240,161,219,99,172"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,131,72,131,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="142,132,236,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="204,171,239,240,233,240,201,175"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="260,123,406,168"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="308,179,255,242,252,238,303,181"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="270,14,372,42"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="322,55,325,99,330,124,325,122,320,99,319,59"/>
+<area shape="rect" id="Node000007" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="452,132,574,159"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="475,166,358,219,288,243,287,238,356,214,470,167"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="474,14,576,42"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="524,55,517,132,512,129,520,59"/>
+</map>

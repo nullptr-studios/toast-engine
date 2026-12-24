@@ -1,0 +1,19 @@
+<map id="toast::lua::Namespace::path" name="toast::lua::Namespace::path">
+<area shape="rect" id="Node000001" title=" " alt="" coords="683,153,851,198"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd" title=" " alt="" coords="468,153,635,198"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="665,176,636,178,636,173,670,175"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Namespace.html#a9112914da0ff871bb270c2a4b85a821a" title="Exposes an enum as a table of named integers, path.name.key." alt="" coords="5,106,173,151"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="528,139,509,112,484,82,454,54,419,32,366,13,322,8,276,16,222,32,189,47,160,66,113,107,109,104,157,62,187,42,220,27,275,10,321,3,367,8,421,28,457,49,488,78,513,109,533,140"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1lua_1_1Namespace.html#a9c0665b1b0881dafb612790402d09e3b" title="Binds a C++ callable as path.name(...)." alt="" coords="237,42,404,87"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="500,145,419,102,392,90,392,85,421,97,505,144"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua.html#a80dc8b6e6f3992dacdb70a4fca912c68" title=" " alt="" coords="251,135,390,162"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="450,164,391,159,390,154,455,163"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1lua_1_1Namespace.html#a87a5a13e1468d437b7c58b28c67a44e3" title="Binds a function that reads its own arguments from the stack, for variadic or overloaded APIs." alt="" coords="221,187,420,214"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="450,187,421,192,420,187,455,185"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1lua_1_1Namespace.html#a40d27c47b58375b0ae808a91fe5c2c88" title="Creates (or reuses) a nested table." alt="" coords="221,239,420,266"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="484,203,421,228,380,241,378,236,419,223,479,204"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1lua_1_1Namespace.html#aaf965017fde07b7ef45a241af40ec72d" title="Sets path.name to a constant, converted with Convert." alt="" coords="237,290,404,335"/>
+<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="518,207,473,246,421,280,396,292,395,287,419,276,470,242,513,209"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="358,120,346,116,320,113,296,115,283,120,280,126,286,135,280,134,274,126,279,116,295,110,320,108,347,111,364,119"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="235,234,219,228,160,192,115,154,115,149,164,187,222,224,241,233"/>
+</map>

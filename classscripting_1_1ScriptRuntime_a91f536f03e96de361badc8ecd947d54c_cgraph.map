@@ -1,0 +1,7 @@
+<map id="scripting::ScriptRuntime::disconnectLuaSignal" name="scripting::ScriptRuntime::disconnectLuaSignal">
+<area shape="rect" id="Node000001" title="Removes an editor connection." alt="" coords="5,5,183,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="231,5,387,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,25,217,27,212,28,183,30"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="435,14,622,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="387,25,422,28,417,28,387,30"/>
+</map>

@@ -1,3 +1,17 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structassets_1_1InputLayout_1_1Entry.html" title="One action reference inside a layout." alt="" coords="5,5,154,50"/>
+<area shape="rect" id="Node000000" href="$classassets_1_1HandleBase.html" title="Untyped, reference&#45;counting pointer to a loaded asset, plus its UID and virtual path." alt="" coords="5,222,155,250"/>
+<area shape="rect" id="Node000001" href="$classassets_1_1Handle.html" title=" " alt="" coords="203,5,377,50"/>
+<area shape="poly" id="edge21_Node000000_Node000001" title=" " alt="" coords="92,206,134,134,165,95,201,60,223,49,219,53,204,64,169,99,139,137,97,209"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Handle.html" title=" " alt="" coords="206,75,374,119"/>
+<area shape="poly" id="edge22_Node000000_Node000002" title=" " alt="" coords="103,209,147,169,201,129,227,118,223,122,204,134,150,173,107,213"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Handle.html" title=" " alt="" coords="206,144,374,189"/>
+<area shape="poly" id="edge23_Node000000_Node000003" title=" " alt="" coords="137,214,222,187,218,191,140,219"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Handle.html" title=" " alt="" coords="207,213,372,258"/>
+<area shape="poly" id="edge24_Node000000_Node000004" title=" " alt="" coords="169,233,209,234,204,237,171,238"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Handle.html" title=" " alt="" coords="207,283,372,327"/>
+<area shape="poly" id="edge25_Node000000_Node000005" title=" " alt="" coords="138,252,222,281,218,283,139,257"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Handle.html" title=" " alt="" coords="203,352,377,397"/>
+<area shape="poly" id="edge26_Node000000_Node000006" title=" " alt="" coords="106,258,150,298,204,337,228,351,222,352,201,342,147,302,105,263"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Handle.html" title="Typed handle to an asset of class T." alt="" coords="212,420,368,448"/>
+<area shape="poly" id="edge27_Node000000_Node000007" title=" " alt="" coords="94,261,113,296,137,335,168,374,204,407,225,420,220,420,201,411,164,377,133,338,108,298,93,266"/>
 </map>

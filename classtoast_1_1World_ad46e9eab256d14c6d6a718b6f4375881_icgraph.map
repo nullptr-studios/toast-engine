@@ -1,0 +1,5 @@
+<map id="toast::World::drainLoadQueue" name="toast::World::drainLoadQueue">
+<area shape="rect" id="Node000001" title="Moves finished async loads into the cache, and makes the first one the root if there&#39;s none." alt="" coords="185,5,398,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="5,5,137,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,19,137,22,137,17,172,19"/>
+</map>

@@ -1,0 +1,21 @@
+<map id="scripting::_detail::tracebackHandler" name="scripting::_detail::tracebackHandler">
+<area shape="rect" id="Node000001" title="Message handler for pcallTraceback(): turns the error into &quot;message + stack traceback&quot;." alt="" coords="460,213,604,258"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="565,198,554,194,532,192,513,194,501,199,496,205,497,214,492,212,490,203,497,194,511,189,532,187,555,189,570,198"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="231,222,412,250"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="442,236,413,238,412,233,447,235"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="356,207,345,203,321,200,299,202,287,207,285,213,290,222,285,221,279,213,284,203,298,197,321,195,346,198,361,206"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a738f9128ed84a7c283633b05de05e105" title="Calls self:&lt;fn_name&gt;() if the table has that function (raw lookup, no metatable)." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,208,254,138,220,99,181,64,164,53,163,48,184,60,224,95,258,135,307,208"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptInstance.html#ae96d13ed9ada4699bf69deaf4e30594f" title="Calls self:&lt;name&gt;(event) for a listener:subscribe by method name." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="290,212,241,174,181,134,160,122,158,117,184,129,245,170,295,211"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptInstance.html#a4ceb52ee91e90d6c9e913fd0d77b1aa0" title="Calls self:&lt;name&gt;(...) converting each std::any with anyValueToLuaRef()." alt="" coords="5,144,183,189"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="257,218,170,192,169,187,261,216"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1ScriptInstance.html#a2b592654aa52c3e3e1337ca44ad2353a" title="Calls self:&lt;name&gt;(...) with arguments copied from a stack slot range of the same interpreter." alt="" coords="5,213,183,258"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="213,237,184,238,182,233,218,234"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="12,283,176,327"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="257,256,171,284,169,280,261,253"/>
+<area shape="rect" id="Node000164" href="$classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,..." alt="" coords="23,352,165,397"/>
+<area shape="poly" id="edge8_Node000002_Node000164" title=" " alt="" coords="295,258,245,302,184,342,160,354,157,349,181,337,241,298,291,261"/>
+<area shape="rect" id="Node000114" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,421,183,466"/>
+<area shape="poly" id="edge9_Node000002_Node000114" title=" " alt="" coords="307,262,258,337,224,376,184,411,165,423,162,418,181,407,220,372,254,333,302,265"/>
+</map>

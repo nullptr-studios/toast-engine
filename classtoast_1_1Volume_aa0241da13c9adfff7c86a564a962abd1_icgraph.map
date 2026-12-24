@@ -1,0 +1,8 @@
+<map id="toast::Volume::blendDistance" name="toast::Volume::blendDistance">
+<area shape="rect" id="Node000001" title="Returns the fade distance outside the box, in meters." alt="" coords="566,5,778,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#a8d8c96f573821593933f7cbcbad31176" title="Clears what evaluateTarget() accumulated, before a new evaluation round." alt="" coords="277,5,518,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="548,19,519,22,519,17,553,19"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html#a42bc75e0355f4ebcad846572fca2dd3b" title="Runs one evaluation round for a set of targets." alt="" coords="5,5,229,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="258,28,229,31,229,25,264,28"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="244,8,279,10,274,10,244,13"/>
+</map>

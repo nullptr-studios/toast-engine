@@ -1,0 +1,14 @@
+<map id="steam::_detail::Net::onFailed" name="steam::_detail::Net::onFailed">
+<area shape="rect" id="Node000001" title="A connection failed." alt="" coords="5,73,151,118"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="199,81,296,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,93,186,94,181,96,152,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="217,80,213,72,217,63,228,57,247,55,268,57,280,66,274,66,266,62,247,60,230,62,221,67,218,72,223,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="358,29,529,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,80,376,61,371,62,297,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="394,81,493,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="296,93,381,95,376,96,297,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="344,157,543,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="286,107,394,151,389,152,285,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="409,28,404,20,409,11,422,5,444,3,467,5,481,14,476,14,465,10,444,8,423,10,412,15,410,20,415,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="410,156,404,148,409,139,422,133,444,131,467,133,481,142,476,142,465,138,444,136,423,138,412,143,410,148,414,158"/>
+</map>

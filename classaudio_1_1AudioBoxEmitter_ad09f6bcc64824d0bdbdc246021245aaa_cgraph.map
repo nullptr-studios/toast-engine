@@ -1,0 +1,15 @@
+<map id="audio::AudioBoxEmitter::emitterPosition" name="audio::AudioBoxEmitter::emitterPosition">
+<area shape="rect" id="Node000001" title="Returns the closest point of the box." alt="" coords="5,54,181,99"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#ad21b7f07416975ec8b680c77607cb251" title="Returns the world matrix as of the last sync." alt="" coords="229,36,474,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,65,216,63,211,65,182,70"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="275,88,428,116"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,82,261,92,257,94,182,88"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="529,5,665,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="428,87,473,73,497,59,521,43,535,40,540,38,523,48,500,63,475,78,429,92"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="526,57,668,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="428,90,514,81,508,82,429,95"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#a3a4daa20a490917a424910e3b9d1b297" title="Returns whether node listeners under this owner should receive events." alt="" coords="522,109,672,154"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="428,108,509,120,504,121,428,114"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="535,177,659,205"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="390,114,523,163,542,172,536,172,521,168,389,119"/>
+</map>

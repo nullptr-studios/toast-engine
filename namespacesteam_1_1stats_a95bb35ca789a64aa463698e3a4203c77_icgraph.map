@@ -1,0 +1,7 @@
+<map id="steam::stats::resetAll" name="steam::stats::resetAll">
+<area shape="rect" id="Node000001" title="Sets every stat of the user back to its default, for testing." alt="" coords="196,29,356,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="308,14,298,10,276,8,255,10,244,15,241,20,246,30,241,28,236,20,240,11,254,5,276,3,299,5,314,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a344bd27c0ed0c0a5b9d3356c478d19fe" title="Resets the stats and locks the achievements of the signed&#45;in user." alt="" coords="5,29,148,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="177,43,148,46,148,41,183,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="109,14,99,10,76,8,56,10,45,15,42,20,47,29,42,29,36,20,41,11,55,5,77,3,100,5,114,14"/>
+</map>

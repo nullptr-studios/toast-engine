@@ -1,0 +1,16 @@
+<map id="scripting::_detail::readEventPrimitive" name="scripting::_detail::readEventPrimitive">
+<area shape="rect" id="Node000001" title="Reads a node from a Node userdata, a script self table, or nil (no node)." alt="" coords="5,71,160,115"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#ad16c6748a7988545ba49c3db828524b7" title="The node behind a script&#39;s self table." alt="" coords="208,36,399,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,76,216,67,211,69,161,81"/>
+<area shape="rect" id="Node000187" href="$namespacescripting_1_1__detail.html#a1a5529f7620d671ba73ba81fed9c85fe" title="Reads a boolean (no truthiness)." alt="" coords="226,112,380,157"/>
+<area shape="poly" id="edge8_Node000001_Node000187" title=" " alt="" coords="160,105,214,117,208,118,160,110"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="265,35,259,28,264,18,279,12,303,10,329,12,345,21,340,21,328,17,303,15,280,17,268,22,265,27,270,37"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#ac668d41d32f89de80ba79dce4ee90481" title=" " alt="" coords="651,29,781,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="399,36,447,32,525,28,604,32,638,38,633,38,603,37,525,34,447,37,400,41"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#a61e3ff876becbc8d0f0cfdc4777883f6" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="447,71,603,115"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="379,62,434,75,429,75,379,67"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="680,27,678,19,684,10,697,5,716,3,736,5,750,14,745,13,735,10,716,8,698,10,688,15,683,21,684,30"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="603,73,634,69,639,68,604,79"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="489,69,487,61,493,52,506,46,525,44,546,46,559,55,554,55,544,52,525,49,508,51,497,56,492,62,493,72"/>
+<area shape="poly" id="edge9_Node000187_Node000187" title=" " alt="" coords="261,110,260,102,267,93,282,87,303,85,327,88,343,97,338,97,326,93,303,91,283,93,270,97,265,103,266,113"/>
+</map>

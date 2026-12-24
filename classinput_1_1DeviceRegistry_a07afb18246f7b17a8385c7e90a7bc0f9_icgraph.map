@@ -1,0 +1,12 @@
+<map id="input::DeviceRegistry::DeviceRegistry" name="input::DeviceRegistry::DeviceRegistry">
+<area shape="rect" id="Node000001" title="Makes an empty registry and the current one." alt="" coords="442,89,603,134"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#a2522242c4b133ee2fd476781b6ba74d8" title="Returns the registry in use." alt="" coords="233,89,394,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="424,112,395,114,394,109,429,111"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="15,5,175,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,84,155,53,155,48,242,82"/>
+<area shape="rect" id="Node000004" href="$group__api__ext__input.html#ga870b9fdc7134848d5aad7fbf1623a6c6" title="Resolves a keycode name like controller/left_stick." alt="" coords="18,98,172,126"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="215,112,173,114,172,109,220,111"/>
+<area shape="rect" id="Node000083" href="$classinput_1_1GamepadProvider.html#aee29468232a9c1b57259aa9661b59aef" title="Updates SDL, opens and closes pads, and sends GamepadChanged." alt="" coords="5,149,185,194"/>
+<area shape="poly" id="edge5_Node000002_Node000083" title=" " alt="" coords="220,137,180,151,178,146,215,139"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="131,83,119,79,95,76,72,78,60,83,57,89,62,97,57,98,51,89,56,79,71,73,95,71,121,74,136,82"/>
+</map>

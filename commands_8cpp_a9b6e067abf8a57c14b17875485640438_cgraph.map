@@ -1,0 +1,10 @@
+<map id="toast::console::addCommand" name="toast::console::addCommand">
+<area shape="rect" id="Node000001" title="Adds a console command, owned by the module that calls it." alt="" coords="5,65,217,93"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="296,5,422,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,62,286,36,282,39,172,67"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/lower_bound.html#" title=" " alt="" coords="290,57,428,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,77,277,78,272,80,217,82"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="265,149,453,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="155,91,303,142,299,145,154,96"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="316,148,310,140,315,131,332,125,359,123,388,125,405,134,400,134,387,130,359,128,333,130,319,135,315,140,321,150"/>
+</map>

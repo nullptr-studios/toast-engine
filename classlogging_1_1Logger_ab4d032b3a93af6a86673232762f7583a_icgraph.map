@@ -1,0 +1,12 @@
+<map id="logging::Logger::collectQueue" name="logging::Logger::collectQueue">
+<area shape="rect" id="Node000001" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="498,49,670,94"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#a60105c9e5ad8ded03eebfe53c0c0dac1" title="The drain job: sends batches until the queue is empty, then releases the slot." alt="" coords="273,29,436,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="480,59,436,56,436,50,485,59"/>
+<area shape="rect" id="Node000028" href="$classlogging_1_1Logger.html#a3bc0ffdd161317cea498758c73a1d114" title="Sends batches until target records are out or deadline passes, caller holds send_mutex." alt="" coords="259,83,450,110"/>
+<area shape="poly" id="edge4_Node000001_Node000028" title=" " alt="" coords="485,82,451,89,450,83,480,83"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="392,14,380,10,354,8,330,10,317,15,314,20,320,30,315,28,309,20,314,11,329,5,354,3,381,5,397,14"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#a4da4896a73d23199cce57e9da13de9b5" title="Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected." alt="" coords="5,18,211,63"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="255,43,211,44,211,39,260,42"/>
+<area shape="rect" id="Node000029" href="$classlogging_1_1Logger.html#a0db6943ec22cebfe51c9283d6508a07a" title="Claims the drain slot, flushes synchronously, sends the goodbye frame and closes the socket." alt="" coords="29,87,187,114"/>
+<area shape="poly" id="edge5_Node000028_Node000029" title=" " alt="" coords="240,98,187,102,187,97,246,98"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="Signals" name="Signals">
+<area shape="rect" id="Node000002" href="$group__api__engine.html" title="The engine runtime: everything in toast_engine, what extensions link against." alt="" coords="5,5,71,33"/>
+<area shape="rect" id="Node000001" title="Per&#45;node signals and the bindings that connect them in the editor and in Lua." alt="" coords="119,5,187,33"/>
+</map>

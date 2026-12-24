@@ -1,0 +1,10 @@
+<map id="discord::DiscordInvite" name="discord::DiscordInvite">
+<area shape="rect" id="Node000001" title="Somebody invited the player, or asked to join their party." alt="" coords="34,260,196,288"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,225,211"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,224,117,261,113,259,113,228"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="30,5,189,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,47,117,183,112,182,108,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="131,82,272,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="138,40,188,81,183,83,137,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="182,120,129,184,125,181,178,123"/>
+</map>

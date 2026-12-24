@@ -1,0 +1,5 @@
+<map id="audio::_detail::musicPlayerCallback" name="audio::_detail::musicPlayerCallback">
+<area shape="rect" id="Node000001" title="Queues beats, markers and the end of a track, runs on FMOD&#39;s thread." alt="" coords="5,5,203,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1MusicPlayer.html#a11811ac082c3f26e6168d2a9c472a090" title="Stores a callback for the next tick()." alt="" coords="251,5,395,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,25,238,27,233,28,203,30"/>
+</map>

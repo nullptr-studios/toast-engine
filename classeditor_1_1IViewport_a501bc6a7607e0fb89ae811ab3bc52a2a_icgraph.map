@@ -1,0 +1,4 @@
+<map id="editor::IViewport::setGameView" name="editor::IViewport::setGameView">
+<area shape="rect" id="Node000001" title="Switches between the editor view and the game&#39;s own view." alt="" coords="5,29,143,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="94,14,87,10,74,8,62,10,54,14,51,20,52,29,47,28,46,19,50,11,60,5,74,3,89,5,99,14"/>
+</map>

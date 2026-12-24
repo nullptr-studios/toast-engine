@@ -1,0 +1,8 @@
+<map id="assets::Prefab::flattenedRootFields" name="assets::Prefab::flattenedRootFields">
+<area shape="rect" id="Node000001" title="Returns the root chunk of source with every field inherited along its m_source_prefab chain." alt="" coords="475,21,654,66"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#acb9cdfc2e6effa702d5339da335d066f" title="Appends the chunk for node and, unless it&#39;s a reference, recurses into its children." alt="" coords="217,29,427,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="457,43,427,46,427,41,462,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="361,14,348,10,322,8,297,10,284,15,281,20,286,30,282,28,275,20,280,11,296,5,322,3,349,5,366,14"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a3de64fe76f794078d83b87c3de91467f" title="Snapshots a live node tree." alt="" coords="5,29,169,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,43,169,46,169,41,204,43"/>
+</map>

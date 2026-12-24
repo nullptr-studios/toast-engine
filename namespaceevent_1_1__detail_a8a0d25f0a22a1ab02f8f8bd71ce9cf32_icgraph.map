@@ -1,0 +1,10 @@
+<map id="event::_detail::unsubscribe" name="event::_detail::unsubscribe">
+<area shape="rect" id="Node000001" title="Removes one callback and frees it, or queues the free if a dispatch is running." alt="" coords="243,74,439,102"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="381,58,368,55,341,52,316,54,302,59,298,65,305,74,299,73,293,65,298,55,315,49,341,47,369,50,386,59"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1ThreadListener.html#a60ef45a23838efd7e9948911b7b0ef82" title="Removes every callback and receiver and drops the queue, the enabled state is kept." alt="" coords="18,5,182,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,71,182,51,182,45,270,69"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1Listener.html#a06d7eb3e07164a7184cdc5f3f6313168" title="Unsubscribes everything, safe from inside one of its own callbacks." alt="" coords="5,74,195,102"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="225,88,196,90,195,85,230,87"/>
+<area shape="rect" id="Node000004" href="$classevent_1_1ThreadListener.html#a604787334787c78b5c257fb206096362" title="Removes the receivers and drops anything still queued." alt="" coords="18,125,182,170"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="270,105,183,130,182,125,265,106"/>
+</map>

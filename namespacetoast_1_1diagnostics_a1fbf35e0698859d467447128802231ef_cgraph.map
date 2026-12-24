@@ -1,0 +1,15 @@
+<map id="toast::diagnostics::formatBacktrace" name="toast::diagnostics::formatBacktrace">
+<area shape="rect" id="Node000001" title="Turns a backtrace into text." alt="" coords="5,105,144,150"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="34,104,33,95,40,86,54,80,75,78,97,81,112,89,107,90,96,86,74,83,55,85,43,90,38,96,39,104"/>
+<area shape="rect" id="Node000002" href="$namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9" title="Symbolizes trace into at most 16 lines, skipping leading logger frames." alt="" coords="192,113,378,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,125,179,126,174,128,144,130"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="248,112,243,104,247,95,262,89,285,87,310,89,325,98,319,98,308,94,285,92,263,94,251,99,248,104,253,114"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#a50bb4ad0b8e0adc8476a0240ebd10ec2" title="resolveLine() with a cache in front" alt="" coords="426,29,628,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,110,425,66,451,61,446,62,427,71,318,115"/>
+<area shape="rect" id="Node000010" href="$namespacelogging_1_1__detail.html#a0b912d3076511e1aa5dd7a9c401c8505" title="Returns true for frames inside the logging machinery itself." alt="" coords="435,105,619,150"/>
+<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="378,125,422,127,417,127,379,130"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="490,173,564,201"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="344,139,478,174,472,175,343,144"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="486,28,479,20,484,11,501,5,527,3,556,5,572,14,567,14,554,10,527,8,502,10,488,15,484,20,491,30"/>
+<area shape="poly" id="edge6_Node000010_Node000010" title=" " alt="" coords="481,103,480,95,487,86,503,80,527,78,553,81,571,90,565,89,552,86,527,83,504,85,490,90,485,96,486,106"/>
+</map>

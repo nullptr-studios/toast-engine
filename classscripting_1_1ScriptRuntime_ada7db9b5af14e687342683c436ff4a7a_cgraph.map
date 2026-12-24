@@ -1,0 +1,30 @@
+<map id="scripting::ScriptRuntime::setVar" name="scripting::ScriptRuntime::setVar">
+<area shape="rect" id="Node000001" title="Sets a top&#45;level var on the first script that has it, or queues the write." alt="" coords="5,168,183,213"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a9694b2a7f4c4478e746a69732db7306e" title="Queues work on ScriptDispatch for this runtime&#39;s interpreter." alt="" coords="231,65,408,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,165,256,115,253,119,146,170"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptRuntime.html#afbdab921916ec6d89430c9a02eb64f51" title="Picks an interpreter and loads every script on it, in order." alt="" coords="468,125,646,170"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="182,176,230,170,455,152,451,156,231,176,184,181"/>
+<area shape="rect" id="Node000191" href="$namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="255,209,384,254"/>
+<area shape="poly" id="edge6_Node000001_Node000191" title=" " alt="" coords="182,204,242,216,237,218,183,209"/>
+<area shape="rect" id="Node000192" href="$namespacescripting_1_1__detail.html#a53001fda5479ce3f1423418095cc9223" title="Logs once per caller/target pair (at most 32 pairs) that a call was queued, suggesting interactsWith(..." alt="" coords="254,355,384,399"/>
+<area shape="poly" id="edge10_Node000001_Node000192" title=" " alt="" coords="124,211,282,344,277,346,122,216"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptDispatch.html#ac9694c99f5b01a2c896ffd938ae4d2cc" title="Queues work that has to run while holding interpreter vm_index." alt="" coords="468,5,647,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="407,63,455,53,450,55,410,68"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="508,74,607,102"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="408,85,494,87,489,89,409,90"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="408,107,456,121,451,122,409,113"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="706,164,878,192"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="646,157,693,165,688,166,647,162"/>
+<area shape="poly" id="edge7_Node000191_Node000007" title=" " alt="" coords="384,222,693,188,689,191,385,227"/>
+<area shape="poly" id="edge8_Node000191_Node000191" title=" " alt="" coords="276,208,275,199,282,190,297,185,319,183,344,185,360,194,355,195,342,190,319,188,298,190,285,195,280,201,281,210"/>
+<area shape="rect" id="Node000134" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="468,245,647,290"/>
+<area shape="poly" id="edge9_Node000191_Node000134" title=" " alt="" coords="384,239,455,251,449,252,385,244"/>
+<area shape="poly" id="edge14_Node000192_Node000192" title=" " alt="" coords="276,353,275,345,282,336,297,330,319,328,344,331,360,339,355,339,342,336,319,333,298,335,285,340,280,346,281,355"/>
+<area shape="rect" id="Node000041" href="$namespacescripting.html#adb308a932ff4c0741501a97ae9abf603" title="Returns the node whose script is running on this thread, or an empty box when no script is." alt="" coords="456,338,658,366"/>
+<area shape="poly" id="edge11_Node000192_Node000041" title=" " alt="" coords="384,367,443,364,438,365,385,373"/>
+<area shape="rect" id="Node000193" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="490,390,624,418"/>
+<area shape="poly" id="edge13_Node000192_Node000193" title=" " alt="" coords="385,382,477,394,472,395,385,387"/>
+<area shape="rect" id="Node000194" href="$classtoast_1_1Box.html#a3487793d8c563021195d00ae1a13a1f1" title="Returns the runtime id, the control block address." alt="" coords="501,442,613,470"/>
+<area shape="poly" id="edge15_Node000192_Node000194" title=" " alt="" coords="377,397,457,426,489,438,483,438,455,432,376,402"/>
+<area shape="poly" id="edge12_Node000041_Node000041" title=" " alt="" coords="517,336,511,329,516,319,532,313,557,311,585,314,601,323,596,322,583,319,557,316,533,318,519,323,516,329,522,338"/>
+</map>

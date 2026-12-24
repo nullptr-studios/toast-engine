@@ -1,7 +1,22 @@
 <map id="engine/src/toast/world/world_events.hpp" name="engine/src/toast/world/world_events.hpp">
-<area shape="rect" id="Node000001" title="Events that allow client code to interact with the World class." alt="" coords="9,5,174,50"/>
-<area shape="rect" id="Node000002" href="$world_8hpp_source.html" title=" " alt="" coords="9,98,174,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,63,94,98,89,97,91,68"/>
-<area shape="rect" id="Node000003" href="$world__test__access_8hpp_source.html" title=" " alt="" coords="5,191,178,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,156,94,191,89,190,90,160"/>
+<area shape="rect" id="Node000001" title="Events sent or received by the World (load, root swap, cache, destroy, attach)." alt="" coords="315,5,480,50"/>
+<area shape="rect" id="Node000002" href="$node__owner_8cpp.html" title=" " alt="" coords="75,98,240,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="323,57,216,100,214,95,328,54"/>
+<area shape="rect" id="Node000003" href="$world_8cpp.html" title=" " alt="" coords="5,191,171,235"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="356,58,304,100,280,123,253,145,204,172,154,193,152,188,201,167,251,140,276,119,301,96,351,61"/>
+<area shape="rect" id="Node000004" href="$world_8hpp.html" title="World, the runtime node owner: scene root, global trees, cache, async loading and the tick schedule." alt="" coords="315,98,480,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="399,63,400,99,395,96,396,68"/>
+<area shape="rect" id="Node000009" href="$editor__extension_8cpp.html" title="The editor library is loaded by the engine like any other extension (TOAST_EXTENSION at the bottom of..." alt="" coords="504,106,726,134"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="463,54,586,106,581,106,463,59"/>
+<area shape="rect" id="Node000010" href="$play__workspace_8cpp.html" title=" " alt="" coords="750,106,968,134"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="496,45,794,105,789,107,495,51"/>
+<area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="311,147,163,193,161,188,306,148"/>
+<area shape="rect" id="Node000005" href="$engine_8cpp.html" title=" " alt="" coords="194,199,395,227"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="364,152,311,201,308,196,359,154"/>
+<area shape="rect" id="Node000006" href="$node_8cpp.html" title=" " alt="" coords="419,191,584,235"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="434,150,479,191,474,190,432,155"/>
+<area shape="rect" id="Node000007" href="$node__3d_8cpp.html" title=" " alt="" coords="608,191,773,235"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="482,145,623,190,618,190,482,150"/>
+<area shape="rect" id="Node000008" href="$steam__extension_8cpp.html" title=" " alt="" coords="798,191,1007,235"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="495,141,642,165,786,188,800,193,795,193,785,193,641,171,495,146"/>
 </map>

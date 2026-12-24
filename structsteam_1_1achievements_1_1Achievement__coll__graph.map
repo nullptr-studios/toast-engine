@@ -1,0 +1,11 @@
+<map id="steam::achievements::Achievement" name="steam::achievements::Achievement">
+<area shape="rect" id="Node000001" title="One achievement and its state." alt="" coords="104,245,266,289"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,99,118,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,140,84,181,91,201,102,219,130,244,125,244,98,222,86,203,79,183,74,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,99,72,98,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="160,99,210,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="187,141,188,245,183,243,183,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="235,99,330,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="282,141,274,182,255,222,229,246,227,242,251,219,269,181,278,145"/>
+</map>

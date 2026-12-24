@@ -1,7 +1,13 @@
 <map id="engine/src/toast/uid.hpp" name="engine/src/toast/uid.hpp">
-<area shape="rect" id="Node000001" title="Unique identifier for everything that exists in our engine." alt="" coords="9,5,187,33"/>
+<area shape="rect" id="Node000001" title="64&#45;bit unique ids for nodes and assets, written as 11&#45;character base64url text" alt="" coords="71,5,248,33"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,81,71,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,32,60,71,56,67,85,35"/>
-<area shape="rect" id="Node000003" href="$export_8hpp.html" title=" " alt="" coords="95,81,224,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,31,142,69,136,69,108,36"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,36,74,75,71,71,139,31"/>
+<area shape="rect" id="Node000003" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="95,81,224,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,31,162,66,157,64,158,36"/>
+<area shape="rect" id="Node000004" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="248,81,370,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,31,271,73,266,75,186,36"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="227,157,297,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="303,108,280,146,277,142,298,111"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="321,157,387,184"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="318,107,340,144,335,142,315,112"/>
 </map>

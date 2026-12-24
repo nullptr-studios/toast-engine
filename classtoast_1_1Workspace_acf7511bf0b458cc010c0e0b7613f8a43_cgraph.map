@@ -1,0 +1,39 @@
+<map id="toast::Workspace::gizmoNudge" name="toast::Workspace::gizmoNudge">
+<area shape="rect" id="Node000001" title="Steps the selection by one snap step along the last handle grabbed." alt="" coords="5,296,229,324"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a6d5eecea29855ad645ce014169ad6407" title="Runs an edit on the focused node, then repeats what it did on the rest of the selection." alt="" coords="295,5,513,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,295,139,249,171,186,216,118,244,87,275,60,285,56,281,60,278,64,248,91,220,121,176,188,144,252,126,297"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#acff3beeda69279d46cca7b4d2d203adc" title="Returns whether the active tool takes arrow&#45;key nudges." alt="" coords="279,74,528,102"/>
+<area shape="poly" id="edge3_Node000001_Node000006" title=" " alt="" coords="123,295,144,258,177,208,221,156,247,132,275,112,290,106,287,110,278,117,251,136,225,159,181,211,148,260,128,297"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#ad742cb5e02090e3bb61caff6f84a7bcc" title="Returns the gizmo&#39;s axes as a rotation." alt="" coords="277,126,531,154"/>
+<area shape="poly" id="edge4_Node000001_Node000007" title=" " alt="" coords="127,295,186,231,228,194,275,164,295,157,291,161,278,169,231,199,189,235,132,298"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a746dd0543e2502d48ec32e1f0873830a" title="Returns the handle the app knows this workspace by." alt="" coords="311,178,496,206"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="136,294,197,255,276,216,304,208,300,212,278,221,200,260,140,298"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a182ea711f9ed7f461af3c2dd896c7b69" title="Returns whether this is a play&#45;in&#45;editor workspace." alt="" coords="304,254,504,282"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="213,294,293,283,289,286,216,298"/>
+<area shape="rect" id="Node000010" href="$namespacetoast_1_1gizmo__nudge.html#a146263b31e6a913681492097396cf1ad" title="Returns the angle a rotate nudge turns by." alt="" coords="329,329,478,374"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="217,322,316,337,311,340,219,327"/>
+<area shape="rect" id="Node000011" href="$namespacetoast_1_1gizmo__nudge.html#a3b4e834d4a6082356a7a7db4ca84f779" title="Returns the factor a scale nudge multiplies by." alt="" coords="329,423,478,467"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="148,322,278,384,342,415,337,417,276,389,148,327"/>
+<area shape="rect" id="Node000013" href="$namespacetoast_1_1gizmo__nudge.html#a06ba4ac7d3b4593d7c9bd3e3e9d70124" title="Returns the step one key press takes." alt="" coords="329,516,478,561"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="129,322,189,395,231,438,278,477,330,509,325,510,275,482,228,442,185,398,129,327"/>
+<area shape="rect" id="Node000014" href="$namespacetoast_1_1gizmo__nudge.html#a4c8ab7cf436e4a5775c89826a6b08aa6" title="Returns the world&#45;space offset a move nudge makes." alt="" coords="329,609,478,654"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="123,322,145,369,177,435,222,507,249,541,278,571,324,602,318,602,275,575,245,544,217,510,172,438,140,372,123,327"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="305,683,503,727"/>
+<area shape="poly" id="edge20_Node000001_Node000016" title=" " alt="" coords="121,322,135,386,163,478,183,528,209,578,241,624,278,664,294,678,289,677,275,668,236,627,204,580,178,530,158,480,130,388,120,327"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="579,70,796,98"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="513,47,601,65,597,67,514,52"/>
+<area shape="poly" id="edge5_Node000007_Node000003" title=" " alt="" coords="477,123,601,99,597,103,479,128"/>
+<area shape="poly" id="edge8_Node000009_Node000009" title=" " alt="" coords="355,253,348,245,354,235,373,229,404,227,438,230,457,238,452,240,436,235,404,232,374,234,357,239,353,245,361,253"/>
+<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="350,328,349,319,358,310,376,305,404,303,434,305,454,313,449,315,433,310,404,308,377,310,360,315,354,321,355,329"/>
+<area shape="poly" id="edge13_Node000011_Node000011" title=" " alt="" coords="350,421,349,412,358,403,376,398,404,396,434,398,454,407,449,408,433,404,404,401,377,403,360,408,354,414,355,423"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="648,431,727,459"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="479,442,635,444,630,446,480,448"/>
+<area shape="poly" id="edge15_Node000013_Node000013" title=" " alt="" coords="350,514,349,506,358,497,376,491,404,489,434,492,454,500,449,501,433,497,404,495,377,497,360,501,354,507,355,516"/>
+<area shape="poly" id="edge19_Node000014_Node000014" title=" " alt="" coords="350,607,349,599,358,590,376,585,404,583,434,585,454,594,448,594,433,590,404,588,377,590,360,595,354,601,355,610"/>
+<area shape="rect" id="Node000015" href="$namespacetoast_1_1gizmo__nudge.html#af89f1f04e624d4fe122565c565429645" title="Returns the two axes a plane square spans, in the order Left / Right and Up / Down use them." alt="" coords="613,605,762,650"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="479,628,600,629,595,629,479,633"/>
+<area shape="poly" id="edge18_Node000015_Node000015" title=" " alt="" coords="634,603,632,595,642,586,660,581,688,579,718,581,738,590,732,590,717,586,688,584,661,586,644,591,637,597,639,606"/>
+<area shape="rect" id="Node000017" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="615,698,760,726"/>
+<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="504,705,602,710,597,710,504,710"/>
+<area shape="poly" id="edge22_Node000017_Node000017" title=" " alt="" coords="639,696,632,689,638,679,657,673,688,671,721,674,741,683,736,683,720,679,688,676,658,678,641,683,637,689,644,698"/>
+</map>

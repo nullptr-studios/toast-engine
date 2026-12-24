@@ -1,0 +1,16 @@
+<map id="discord::Settings" name="discord::Settings">
+<area shape="rect" id="Node000001" title=" " alt="" coords="276,362,405,390"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html" title=" " alt="" coords="121,200,280,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,254,331,361,326,362,229,259"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html" title="A named set of params, saved as one file: config://&lt;name&gt;.toml and &lt;saved&gt;/config/&lt;name&gt;...." alt="" coords="5,5,196,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="98,46,102,86,112,126,124,147,140,166,174,199,168,200,136,170,120,150,107,128,97,87,98,51"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Group.html" title="Base for a struct of settings, the name is the file name and the first part of each param path." alt="" coords="121,82,280,127"/>
+<area shape="poly" id="edge4_Node000013_Node000003" title=" " alt="" coords="128,41,177,81,172,83,128,46"/>
+<area shape="poly" id="edge3_Node000002_Node000013" title=" " alt="" coords="202,141,203,200,198,199,199,145"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="316,208,402,236"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="349,249,344,269,340,320,341,363,337,360,335,320,339,268,345,253"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="303,82,442,127"/>
+<area shape="poly" id="edge6_Node000014_Node000015" title=" " alt="" coords="370,141,363,209,358,207,367,145"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="445,208,494,236"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="472,250,465,297,456,320,442,340,426,354,406,364,404,359,423,350,439,337,451,317,460,295,468,254"/>
+</map>

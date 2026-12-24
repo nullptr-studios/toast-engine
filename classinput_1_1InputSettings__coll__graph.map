@@ -1,0 +1,17 @@
+<map id="input::InputSettings" name="input::InputSettings">
+<area shape="rect" id="Node000001" title="A table of input tuning values for your own code to read." alt="" coords="536,136,685,164"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html" title="A TOML asset whose keys and types come from a Schema." alt="" coords="385,136,487,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="502,147,539,149,534,150,503,152"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Asset.html" title="Base class of everything AssetManager loads." alt="" coords="58,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,20,270,35,317,50,362,70,382,84,400,101,428,136,422,135,397,105,379,88,359,75,315,55,269,41,182,26"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1ISaveable.html" title="An asset that can be written back to its file, AssetManager::save() requires it." alt="" coords="44,57,179,85"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="194,70,276,79,320,88,362,101,393,116,420,136,414,135,390,120,360,106,318,93,276,85,195,75"/>
+<area shape="rect" id="Node000007" href="$structassets_1_1Data_1_1KeepAllKeysTag.html" title="Tag type for the keep&#45;all&#45;keys constructor." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="233,131,387,144,382,147,234,136"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1DataValue.html" title="One node of a Data tree: a scalar, a vector, an array or an object." alt="" coords="42,163,181,190"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="196,179,276,179,360,171,399,164,394,165,361,176,276,184,197,184"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1Handle.html" title=" " alt="" coords="24,214,199,259"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="214,237,287,230,324,222,360,210,394,188,420,165,425,163,398,192,362,215,326,227,288,235,215,243"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="87,283,136,310"/>
+<area shape="poly" id="edge7_Node000002_Node000021" title=" " alt="" coords="152,299,197,302,251,300,307,289,334,279,359,266,385,243,405,215,428,166,432,162,409,218,389,247,362,270,336,284,309,294,252,305,197,307,151,305"/>
+</map>

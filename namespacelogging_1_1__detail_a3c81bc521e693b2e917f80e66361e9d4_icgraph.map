@@ -1,0 +1,6 @@
+<map id="logging::_detail::queryDebugger" name="logging::_detail::queryDebugger">
+<area shape="rect" id="Node000001" title="Asks the OS whether a debugger is attached right now." alt="" coords="244,29,473,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="401,14,387,10,358,8,331,10,316,15,313,20,319,30,314,28,307,20,313,11,330,5,358,3,388,5,406,14"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#a4d8433cddff659dd3913baa6def290bd" title="Returns whether a debugger is attached, cached for 250 ms." alt="" coords="5,21,196,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,43,196,46,196,41,231,43"/>
+</map>

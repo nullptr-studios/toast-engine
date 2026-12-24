@@ -1,0 +1,8 @@
+<map id="pack::readTable" name="pack::readTable">
+<area shape="rect" id="Node000001" title="Reads the file table at the stream&#39;s current position." alt="" coords="274,32,397,60"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="371,16,360,13,335,11,312,13,300,17,297,23,302,32,297,31,291,23,296,13,311,7,335,5,361,8,377,17"/>
+<area shape="rect" id="Node000002" href="$classpack_1_1PackReader.html#ab6072468c46047579faf55a0054910f1" title="Opens a pack and reads its table." alt="" coords="5,5,226,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,37,226,35,226,30,261,36"/>
+<area shape="rect" id="Node000003" href="$pack__viewer_8cpp.html#a3ea30632066f1fae03d3af4bb438c457" title="Validates the pack and prints the header, the tree and the totals." alt="" coords="68,57,163,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="256,55,164,68,163,63,261,54"/>
+</map>

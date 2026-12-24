@@ -1,0 +1,12 @@
+<map id="toast::console::_detail::Found" name="toast::console::_detail::Found">
+<area shape="rect" id="Node000001" title="The result of resolving a node path." alt="" coords="86,324,250,369"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html" title=" " alt="" coords="27,207,170,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,263,158,324,152,324,118,267"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="5,5,192,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="95,45,92,106,93,160,98,206,93,206,88,160,87,106,94,51"/>
+<area shape="rect" id="Node000058" href="$classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone." alt="" coords="154,106,280,134"/>
+<area shape="poly" id="edge4_Node000058_Node000003" title=" " alt="" coords="125,40,204,104,199,106,125,45"/>
+<area shape="poly" id="edge3_Node000002_Node000058" title=" " alt="" coords="190,146,125,208,121,204,193,142"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="194,215,280,243"/>
+<area shape="poly" id="edge5_Node000001_Node000020" title=" " alt="" coords="224,255,183,326,179,322,219,257"/>
+</map>

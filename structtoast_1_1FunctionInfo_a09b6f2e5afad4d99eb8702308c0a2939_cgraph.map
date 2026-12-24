@@ -1,0 +1,5 @@
+<map id="toast::FunctionInfo::call" name="toast::FunctionInfo::call">
+<area shape="rect" id="Node000001" title="Calls the method on obj with statically typed arguments." alt="" coords="5,5,148,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="196,14,295,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,25,182,27,177,28,148,30"/>
+</map>

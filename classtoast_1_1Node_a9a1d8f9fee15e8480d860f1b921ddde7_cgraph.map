@@ -1,0 +1,7 @@
+<map id="toast::Node::addDependsOn" name="toast::Node::addDependsOn">
+<area shape="rect" id="Node000001" title="Makes this node tick after other in every phase." alt="" coords="5,36,209,64"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="264,5,402,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,33,251,30,246,31,209,39"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#aacdb77b9edd3de819c61c2502c088ff3" title="Records that to must tick after from." alt="" coords="257,57,409,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,60,244,67,239,67,209,66"/>
+</map>

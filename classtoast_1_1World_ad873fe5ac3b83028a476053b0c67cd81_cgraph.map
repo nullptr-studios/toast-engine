@@ -1,0 +1,17 @@
+<map id="toast::World::drainSpawnQueue" name="toast::World::drainSpawnQueue">
+<area shape="rect" id="Node000001" title="Attaches finished async spawns to their parents, dropping those whose parent died meanwhile." alt="" coords="5,117,189,162"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a1c6123c31cd2f4e80eae20a40b54f604" title="Finds a node by UID, depth&#45;first, not entering nested prefab instances below scope." alt="" coords="250,5,415,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,114,174,77,235,42,253,37,249,40,238,47,177,82,127,118"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a8d483a87c9bf701ec803ac0bb792b300" title="Gives a node a new random UID." alt="" coords="257,57,408,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,114,244,101,239,103,188,119"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#a55cf590ebd6e6fa2b4fab65a8b3ef6db" title="Reparents a node under a node of the scene." alt="" coords="237,125,428,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,137,224,138,219,140,190,142"/>
+<area shape="rect" id="Node000026" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="266,177,399,205"/>
+<area shape="poly" id="edge6_Node000001_Node000026" title=" " alt="" coords="189,157,254,173,249,174,189,162"/>
+<area shape="rect" id="Node000027" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/swap.html#" title=" " alt="" coords="291,229,374,257"/>
+<area shape="poly" id="edge7_Node000001_Node000027" title=" " alt="" coords="134,159,183,187,238,214,278,230,273,230,236,219,180,192,133,165"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="476,82,721,127"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="428,124,463,122,458,123,429,129"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1INodeOwner.html#a5b624ea80edd329eb719362dfd973121" title="Points every Node3D affected by a reparent at its new transform parent." alt="" coords="508,152,689,196"/>
+<area shape="poly" id="edge5_Node000004_Node000022" title=" " alt="" coords="428,149,496,160,491,160,429,154"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="scripting::anyValueToLuaRef" name="scripting::anyValueToLuaRef">
+<area shape="rect" id="Node000001" title="Converts a C++ value in a std::any to Lua." alt="" coords="456,83,660,111"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="598,68,585,64,558,62,533,64,519,69,516,74,522,84,517,82,511,74,516,65,532,59,558,57,586,59,603,68"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a4ceb52ee91e90d6c9e913fd0d77b1aa0" title="Calls self:&lt;name&gt;(...) converting each std::any with anyValueToLuaRef()." alt="" coords="231,5,408,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="491,79,399,53,399,48,496,78"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptInstance.html#a3d51f657ad4769692ffcbcb1dd41a159" title="Overwrites a top&#45;level key, only if it already exists in the table." alt="" coords="231,75,408,119"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="438,97,409,100,408,94,443,97"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptInstance.html#ac648794a9e391f04fef47d3ca33342ed" title="Overwrites the existing value at a group/sub/name path." alt="" coords="231,144,408,189"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="496,115,399,146,398,141,491,116"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a82d2cd379d50d6f37ff7c585dfbbab96" title="Not copyable." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="228,56,170,76,168,72,232,54"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="213,98,184,100,183,94,218,96"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="227,139,169,123,169,117,233,138"/>
+</map>

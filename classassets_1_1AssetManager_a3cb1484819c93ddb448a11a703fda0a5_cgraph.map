@@ -1,0 +1,6 @@
+<map id="assets::AssetManager::projectRoot" name="assets::AssetManager::projectRoot">
+<area shape="rect" id="Node000001" title="Returns the folder behind project://." alt="" coords="5,21,170,66"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#a02272cd8dde6cb6c9b7d02e57436d2db" title="Returns a folder scheme&#39;s root." alt="" coords="218,29,331,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,41,205,43,200,43,170,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="242,28,237,20,241,11,254,5,274,3,297,5,310,14,305,14,295,10,274,8,255,10,245,15,242,20,247,30"/>
+</map>

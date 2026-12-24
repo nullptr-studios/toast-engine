@@ -1,0 +1,34 @@
+<map id="engine/src/toast/events/thread_listener.cpp" name="engine/src/toast/events/thread_listener.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="486,5,660,50"/>
+<area shape="rect" id="Node000002" href="$thread__listener_8hpp.html" title="event::ThreadListener, for receiving events on a thread of your own" alt="" coords="371,98,517,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="541,49,479,92,476,87,536,52"/>
+<area shape="rect" id="Node000027" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/ranges.html" title=" " alt="" coords="540,98,606,126"/>
+<area shape="poly" id="edge17_Node000001_Node000027" title=" " alt="" coords="575,48,575,84,571,81,572,53"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="630,98,748,126"/>
+<area shape="poly" id="edge18_Node000001_Node000022" title=" " alt="" coords="604,48,661,89,655,88,603,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/atomic.html" title=" " alt="" coords="5,266,72,294"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,117,289,124,200,135,122,152,92,163,71,176,58,192,49,211,41,251,36,250,44,210,53,189,67,172,89,158,120,147,199,130,288,119,373,115"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="401,182,487,210"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="446,124,446,168,442,165,442,128"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/map.html" title=" " alt="" coords="511,182,561,210"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="459,124,513,172,508,172,458,129"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="586,182,662,210"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="473,124,584,175,578,175,472,129"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/mutex.html" title=" " alt="" coords="686,182,749,210"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="508,124,589,144,675,171,682,176,676,175,674,176,587,149,507,129"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="112,266,170,294"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="368,116,291,122,205,132,130,150,103,161,85,175,79,184,77,194,83,215,97,235,116,256,110,256,93,239,78,217,72,194,74,183,80,172,100,157,129,144,204,127,290,117,373,114"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="202,266,299,294"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="429,125,368,176,276,258,274,253,365,172,424,127"/>
+<area shape="rect" id="Node000010" href="$listener_8hpp.html" title="event::Listener, the object that owns your event subscriptions" alt="" coords="94,182,276,210"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="400,128,242,180,240,175,405,125"/>
+<area shape="rect" id="Node000018" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="327,266,390,294"/>
+<area shape="poly" id="edge14_Node000002_Node000018" title=" " alt="" coords="431,125,410,149,391,175,375,214,365,253,361,249,370,212,387,172,406,146,427,128"/>
+<area shape="rect" id="Node000025" href="$thread__listener_8inl.html" title="Template bodies for ThreadListener: subscribe, unsubscribe and the per&#45;type receiver." alt="" coords="772,174,921,218"/>
+<area shape="poly" id="edge15_Node000002_Node000025" title=" " alt="" coords="509,124,750,171,759,175,754,175,749,176,509,129"/>
+<area shape="poly" id="edge10_Node000010_Node000003" title=" " alt="" coords="163,213,77,261,74,256,160,208"/>
+<area shape="poly" id="edge11_Node000010_Node000008" title=" " alt="" coords="180,209,157,254,153,251,176,212"/>
+<area shape="poly" id="edge12_Node000010_Node000009" title=" " alt="" coords="197,208,234,255,228,254,194,213"/>
+<area shape="poly" id="edge13_Node000010_Node000018" title=" " alt="" coords="214,208,319,259,314,260,212,213"/>
+<area shape="poly" id="edge16_Node000025_Node000002" title=" " alt="" coords="770,174,532,130,533,124,775,173"/>
+</map>

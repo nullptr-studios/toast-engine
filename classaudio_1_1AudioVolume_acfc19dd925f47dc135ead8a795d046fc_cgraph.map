@@ -1,0 +1,37 @@
+<map id="audio::AudioVolume::lateTick" name="audio::AudioVolume::lateTick">
+<area shape="rect" id="Node000001" title="Lifecycle: evaluates every listener and runs the callbacks." alt="" coords="5,280,157,325"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioVolume.html#a44d91aa21c38f61949b2247a8f03369f" title="Notes whether a target is inside." alt="" coords="206,105,357,150"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,278,243,158,242,163,110,281"/>
+<area shape="rect" id="Node000011" href="$classaudio_1_1AudioVolume.html#ae779b2514b417c442f7e6ab318192349" title="Reports the listeners that were inside and no longer are, after every target was evaluated." alt="" coords="412,195,578,239"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="156,284,398,235,396,239,158,289"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="205,288,358,316"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="156,300,192,301,187,304,158,305"/>
+<area shape="rect" id="Node000018" href="$classaudio_1_1AudioVolume.html#a8ff5aab459dd5cc990eac6e95216ef91" title="Called once a frame, after every listener was evaluated." alt="" coords="206,364,357,409"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="136,323,215,356,210,359,136,328"/>
+<area shape="rect" id="Node000019" href="$classaudio_1_1AudioVolume.html#af4c3ee6c6168d8dd80b9ac7196bd3441" title="Forgets this frame&#39;s targets, before a new round." alt="" coords="206,433,357,478"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="102,323,148,370,206,419,214,426,209,425,203,423,145,374,101,328"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html#adb7087e082ca4e9026911eb4427f5bcd" title="Returns the weight for a target: full inside, linear falloff over the blend distance,..." alt="" coords="406,5,584,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,103,405,60,421,55,417,58,407,65,325,107"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioVolume.html#a6df9f4f8489c93fead59a1891e369485" title="Records a target, and reports it if it just entered." alt="" coords="420,75,571,119"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="356,114,406,109,402,111,358,119"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Volume.html#a8c563aec19bab1cdd03e8bc0abe6300d" title="Returns the weight a target fully inside gets." alt="" coords="414,143,577,171"/>
+<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="356,135,401,143,396,145,358,141"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="637,139,779,167"/>
+<area shape="poly" id="edge4_Node000006_Node000007" title=" " alt="" coords="571,114,641,134,636,135,571,120"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Node.html#a44a0915d7ee137736f0cc5db015cb6c1" title="Returns which world tree the node is in." alt="" coords="639,86,777,114"/>
+<area shape="poly" id="edge5_Node000006_Node000009" title=" " alt="" coords="571,95,626,98,621,99,572,101"/>
+<area shape="poly" id="edge6_Node000009_Node000009" title=" " alt="" coords="671,85,665,77,670,67,685,61,708,59,733,62,748,70,743,71,732,67,708,64,686,66,674,71,671,77,676,86"/>
+<area shape="poly" id="edge9_Node000011_Node000007" title=" " alt="" coords="571,192,647,171,642,173,573,197"/>
+<area shape="poly" id="edge11_Node000011_Node000009" title=" " alt="" coords="563,192,583,180,597,167,606,153,615,140,631,126,642,122,647,119,634,130,619,143,610,156,601,170,586,184,566,196"/>
+<area shape="rect" id="Node000012" href="$classaudio_1_1AudioVolume.html#ada3fa9fb462ff5a9b3490143e2d04ec9" title="Called when a listener leaves, or is destroyed while inside." alt="" coords="632,195,784,239"/>
+<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="578,214,619,216,614,218,579,220"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="427,263,563,291"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="358,291,414,286,409,288,359,296"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="424,315,566,343"/>
+<area shape="poly" id="edge14_Node000013_Node000015" title=" " alt="" coords="358,309,412,318,406,319,359,315"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1INodeOwner.html#a3a4daa20a490917a424910e3b9d1b297" title="Returns whether node listeners under this owner should receive events." alt="" coords="420,367,570,411"/>
+<area shape="poly" id="edge15_Node000013_Node000016" title=" " alt="" coords="330,314,359,325,407,352,422,360,416,360,405,357,357,330,330,319"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Node.html#acb5562b9251f4c6e89e2fd0e70bf2fc6" title="Returns the serialized id of this node." alt="" coords="433,435,557,463"/>
+<area shape="poly" id="edge16_Node000013_Node000017" title=" " alt="" coords="341,314,360,326,378,350,384,375,390,399,408,422,421,433,416,432,404,426,386,401,379,377,373,353,356,330,341,319"/>
+<area shape="poly" id="edge18_Node000018_Node000018" title=" " alt="" coords="243,362,242,354,248,345,261,339,281,337,303,340,317,348,312,348,301,345,281,343,263,345,251,349,247,355,248,365"/>
+</map>

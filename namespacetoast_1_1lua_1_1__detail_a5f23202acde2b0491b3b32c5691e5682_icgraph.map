@@ -1,0 +1,10 @@
+<map id="toast::lua::_detail::pushAssetMethod" name="toast::lua::_detail::pushAssetMethod">
+<area shape="rect" id="Node000001" title="Pushes the extension method key for the asset&#39;s type, if any." alt="" coords="435,29,580,74"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="537,13,527,10,508,8,490,10,479,15,475,21,475,30,471,27,470,19,476,10,489,5,508,3,528,5,542,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1bindings.html#a2f0ed53bd940afd45bd805e2ca29f91f" title="Resolves asset.key to a method registered with toast::lua::assetMethod() for the asset&#39;s type." alt="" coords="247,29,387,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="417,52,387,54,387,49,422,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="346,13,336,10,317,8,299,10,288,15,284,21,285,30,280,27,279,19,285,10,298,5,317,3,337,5,351,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#aae522b48927a300c7789a0be7f8a413f" title="__index fallback for Asset: extension methods first, then data asset fields" alt="" coords="5,38,199,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="228,52,199,54,199,49,234,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="137,23,126,19,102,16,80,18,67,23,64,29,70,38,65,37,59,29,64,19,78,13,102,11,127,14,142,22"/>
+</map>

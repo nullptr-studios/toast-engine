@@ -1,0 +1,18 @@
+<map id="tools/log_server/src/storage.hpp" name="tools/log_server/src/storage.hpp">
+<area shape="rect" id="Node000001" title="In&#45;memory log history, live subscribers and the per&#45;session CSV file." alt="" coords="147,5,295,50"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html" title=" " alt="" coords="5,191,154,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,45,87,66,67,81,51,99,44,121,46,145,55,168,67,190,61,190,50,171,41,146,38,121,47,97,64,77,84,62,134,41"/>
+<area shape="rect" id="Node000003" href="$server_8hpp.html" title="The log server&#39;s network side: the engine listener, the TUI listener and LAN discovery." alt="" coords="61,98,210,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,60,157,100,154,96,188,63"/>
+<area shape="rect" id="Node000005" href="$storage_8cpp.html" title=" " alt="" coords="405,98,554,143"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="297,53,420,97,415,98,297,58"/>
+<area shape="rect" id="Node000006" href="$upload_8hpp.html" title="Uploads finished session logs to the collection service from a detached child process." alt="" coords="233,98,382,143"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="252,58,290,98,284,98,251,64"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="116,154,95,192,91,189,112,157"/>
+<area shape="rect" id="Node000004" href="$server_8cpp.html" title=" " alt="" coords="177,191,326,235"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="176,150,226,190,221,190,174,155"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="242,148,135,193,133,188,236,149"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="288,155,266,193,263,188,284,157"/>
+<area shape="rect" id="Node000007" href="$upload_8cpp.html" title=" " alt="" coords="349,191,498,235"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="348,150,398,191,393,190,346,155"/>
+</map>

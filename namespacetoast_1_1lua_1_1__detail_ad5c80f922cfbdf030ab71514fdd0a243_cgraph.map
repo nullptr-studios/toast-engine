@@ -1,0 +1,26 @@
+<map id="toast::lua::_detail::pushObject" name="toast::lua::_detail::pushObject">
+<area shape="rect" id="Node000001" title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one)." alt="" coords="5,191,140,235"/>
+<area shape="poly" id="edge16_Node000001_Node000001" title=" " alt="" coords="37,190,36,181,42,172,54,166,73,164,92,166,105,174,100,176,91,172,72,169,56,171,45,176,41,182,42,190"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a0d749b0472341b54314c473ee024bd04" title="Creates the class metatable in this interpreter if it isn&#39;t there yet." alt="" coords="188,191,323,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,210,175,212,170,214,141,216"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#a77a481f8d28b6e822ba85dd8f862ebda" title=" " alt="" coords="371,29,506,74"/>
+<area shape="poly" id="edge15_Node000001_Node000003" title=" " alt="" coords="115,188,187,152,366,78,363,82,189,157,118,192"/>
+<area shape="rect" id="Node000006" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="554,263,689,307"/>
+<area shape="poly" id="edge17_Node000001_Node000006" title=" " alt="" coords="106,233,156,266,220,303,294,338,372,364,409,372,439,376,469,373,505,364,549,343,584,318,589,317,551,347,507,369,470,379,439,381,408,378,370,369,292,343,218,308,153,270,105,239"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="220,189,219,181,225,172,237,166,255,164,275,166,288,175,283,175,273,172,255,169,239,171,228,176,224,182,225,191"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="271,188,313,138,369,84,378,81,374,84,373,88,317,141,275,192"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua_1_1__detail.html#a71f0858f7602ae5702da69a68bd11852" title="__gc for objects: destroys the heap object unless its module already unloaded" alt="" coords="372,123,506,167"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="316,188,365,172,360,174,318,193"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1lua_1_1__detail.html#a3d79549a19e8c0cfb6790c01fd92920d" title="__index for objects: method, then property getter, then the class&#39;s index fallback" alt="" coords="372,216,506,261"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="323,220,358,226,353,227,324,225"/>
+<area shape="rect" id="Node000186" href="$namespacetoast_1_1lua_1_1__detail.html#abbdb416b8bca692b918d07b6c52cdda3" title="__newindex for objects: property setter, then the newIndex fallback, else an error" alt="" coords="372,309,506,354"/>
+<area shape="poly" id="edge12_Node000002_Node000186" title=" " alt="" coords="292,233,393,300,387,301,291,238"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="403,28,402,19,408,10,420,5,439,3,458,5,472,13,466,14,457,10,439,8,422,10,412,14,407,21,408,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="403,121,402,113,408,104,420,98,439,96,458,98,472,107,466,107,457,104,439,101,422,103,412,108,407,114,408,123"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="488,165,508,177,552,213,591,252,586,251,549,217,505,182,487,171"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="586,261,585,253,591,244,603,238,622,236,641,238,654,247,649,247,640,244,621,241,605,243,594,248,590,254,591,264"/>
+<area shape="poly" id="edge11_Node000007_Node000006" title=" " alt="" coords="506,253,542,264,537,264,506,258"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="403,214,402,206,408,197,420,191,439,189,458,192,472,200,466,200,457,197,439,195,422,197,412,201,407,207,408,217"/>
+<area shape="poly" id="edge14_Node000186_Node000006" title=" " alt="" coords="506,312,537,306,542,305,507,317"/>
+<area shape="poly" id="edge13_Node000186_Node000186" title=" " alt="" coords="404,307,402,299,408,290,420,285,439,283,458,285,472,294,466,293,457,290,439,288,422,290,412,294,407,301,408,310"/>
+</map>

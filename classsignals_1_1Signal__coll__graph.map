@@ -1,0 +1,9 @@
+<map id="signals::Signal&lt; Args &gt;" name="signals::Signal&lt; Args &gt;">
+<area shape="rect" id="Node000001" title="A list of callbacks owned by one node, called synchronously by fire()." alt="" coords="14,246,189,274"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,137,97,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,177,98,245,93,246,62,181"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,128,333,173"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,184,161,224,126,248,124,243,157,220,196,186"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="149,5,305,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="229,47,230,129,224,127,225,51"/>
+</map>

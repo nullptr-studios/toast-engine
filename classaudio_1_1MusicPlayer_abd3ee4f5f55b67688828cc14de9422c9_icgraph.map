@@ -1,0 +1,9 @@
+<map id="audio::MusicPlayer::startTrack" name="audio::MusicPlayer::startTrack">
+<area shape="rect" id="Node000001" title="Starts a track and hooks its callbacks up." alt="" coords="390,40,534,85"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1MusicPlayer.html#a002d12d6a5bc0b209731e8b278e02312" title="Fades every playing track out while a new one fades in." alt="" coords="198,5,342,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="372,47,342,43,342,38,378,47"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1MusicPlayer.html#aa2102de69a13abeefd1b0b4a34a07539" title="Starts a track on top of the ones already playing." alt="" coords="198,75,342,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="378,78,342,87,342,81,372,78"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1MusicPlayer.html#a9d3fe7d63663133e82b4f9801a3703a9" title="Lifecycle: plays the first track if m_play_on_enable is on, but not in a scene that&#39;s being edited." alt="" coords="5,75,150,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="180,97,150,100,150,94,185,97"/>
+</map>

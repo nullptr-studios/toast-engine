@@ -1,0 +1,14 @@
+<map id="toast::WorkspaceAccess::refreshHierarchy" name="toast::WorkspaceAccess::refreshHierarchy">
+<area shape="rect" id="Node000001" title="Sends the tree to the Hierarchy panel again; call it after you add, remove or rename nodes." alt="" coords="5,73,184,118"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="232,81,329,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,93,219,94,214,96,185,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="248,80,243,72,247,63,260,57,280,55,302,57,316,66,310,66,301,62,280,60,261,62,251,67,248,72,253,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="392,29,562,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="329,80,409,61,404,62,330,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="427,81,526,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="329,93,414,95,409,96,330,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="377,157,576,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="319,107,427,151,422,151,318,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="443,28,437,20,442,11,455,5,477,3,500,5,514,14,509,14,498,10,477,8,456,10,445,15,443,20,448,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="443,156,437,148,442,139,455,133,477,131,500,133,514,143,509,142,498,138,477,136,456,138,445,143,443,148,447,158"/>
+</map>

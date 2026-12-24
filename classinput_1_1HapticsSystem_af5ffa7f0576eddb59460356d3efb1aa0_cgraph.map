@@ -1,0 +1,9 @@
+<map id="input::HapticsSystem::addBuiltinModes" name="input::HapticsSystem::addBuiltinModes">
+<area shape="rect" id="Node000001" title="Adds standard and curve." alt="" coords="5,36,166,81"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a0b342d1d3b8ee1376e31afc0142def96" title="Adds a mode, logging an error if its name is empty or taken." alt="" coords="214,5,374,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,44,201,41,195,42,166,49"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="226,74,362,102"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="166,67,213,76,208,76,166,72"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#ade7d617d31b61621438500be12334493" title="Finds a mode." alt="" coords="422,5,582,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="374,25,409,27,404,28,374,30"/>
+</map>

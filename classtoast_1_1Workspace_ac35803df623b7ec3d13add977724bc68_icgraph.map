@@ -1,0 +1,5 @@
+<map id="toast::Workspace::restoreHistorySnapshot" name="toast::Workspace::restoreHistorySnapshot">
+<area shape="rect" id="Node000001" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="266,5,453,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,14,218,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,28,218,30,218,25,253,28"/>
+</map>

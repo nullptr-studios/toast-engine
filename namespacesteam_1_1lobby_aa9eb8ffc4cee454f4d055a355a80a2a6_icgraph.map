@@ -1,0 +1,6 @@
+<map id="steam::lobby::setMemberData" name="steam::lobby::setMemberData">
+<area shape="rect" id="Node000001" title="Sets data of the user that every member sees." alt="" coords="278,29,496,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="432,14,417,10,387,8,359,10,343,15,339,20,346,30,341,28,334,20,340,11,358,5,387,3,418,5,437,14"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,29,230,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,43,230,46,230,41,264,43"/>
+</map>

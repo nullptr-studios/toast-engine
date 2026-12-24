@@ -1,22 +1,16 @@
-<map id="engine/src/toast/input/parse_util.hpp" name="engine/src/toast/input/parse_util.hpp">
-<area shape="rect" id="Node000001" title="Small helpers shared by the TOML parsing paths of triggers, modifiers and binds." alt="" coords="345,5,507,50"/>
-<area shape="rect" id="Node000002" href="$input_2value_8hpp.html" title="Value type shared by triggers, modifiers and actionsg." alt="" coords="290,98,375,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="404,49,361,90,357,85,399,52"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="388,174,491,201"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="430,48,439,159,434,157,426,52"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="464,98,599,126"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="454,48,505,88,500,88,453,53"/>
-<area shape="rect" id="Node000003" href="$keycodes_8hpp.html" title=" " alt="" coords="88,174,198,201"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="297,128,192,170,190,165,301,125"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="222,174,278,201"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="320,125,277,165,274,161,316,128"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="302,174,364,201"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="334,124,335,159,330,157,331,128"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="352,124,411,165,405,165,351,129"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="5,249,71,277"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="127,201,70,243,67,238,122,202"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="95,249,192,277"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="145,200,146,235,141,232,142,204"/>
-<area shape="rect" id="Node000006" href="$export_8hpp.html" title=" " alt="" coords="215,249,344,277"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="168,199,244,241,239,242,167,204"/>
+<map id="toast&#45;input/src/input/parse_util.hpp" name="toast&#45;input/src/input/parse_util.hpp">
+<area shape="rect" id="Node000001" title="Readers for the TOML values of triggers and modifiers, each with a fallback." alt="" coords="85,5,237,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,174,109,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,53,111,74,90,99,75,129,65,160,61,157,70,127,85,97,107,70,134,49"/>
+<area shape="rect" id="Node000003" href="$toast-input_2src_2input_2value_8hpp.html" title="Values, events and samples that flow from a device to an action." alt="" coords="100,98,222,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,48,164,83,158,81,160,53"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="247,98,382,126"/>
+<area shape="poly" id="edge7_Node000001_Node000012" title=" " alt="" coords="202,48,279,90,274,91,201,53"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="145,126,89,167,86,163,140,127"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/array.html" title=" " alt="" coords="133,174,189,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,124,163,159,159,157,159,128"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cmath.html" title=" " alt="" coords="212,174,275,201"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="177,124,220,163,215,163,175,129"/>
+<area shape="rect" id="Node000006" href="$keycodes_8hpp.html" title="Keycode names like keyboard/space and what they resolve to." alt="" coords="299,174,447,201"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="199,124,323,167,318,169,198,129"/>
 </map>

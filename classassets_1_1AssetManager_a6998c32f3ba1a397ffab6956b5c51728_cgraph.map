@@ -1,0 +1,15 @@
+<map id="assets::AssetManager::load" name="assets::AssetManager::load">
+<area shape="rect" id="Node000001" title="Resolves uri through the manifest and loads it." alt="" coords="5,100,170,145"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#afc51a03457051a48061100ea254bb4aa" title="Returns the cached asset or loads it." alt="" coords="218,65,382,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,106,205,103,200,104,171,112"/>
+<area shape="rect" id="Node000013" href="$classassets_1_1AssetManager.html#a8597a361135d8f4c4d430ed1cc165dd3" title="Maps a virtual path to its UID." alt="" coords="218,135,382,179"/>
+<area shape="poly" id="edge7_Node000001_Node000013" title=" " alt="" coords="170,133,205,141,200,141,170,138"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a991890cd450725d5426da953133cca5c" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="430,5,594,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="380,62,418,54,413,56,382,67"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1AssetManager.html#a6ed5a36465e5266bee9aa3c19a7e34d3" title="Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures." alt="" coords="642,56,807,101"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="382,83,629,80,624,81,383,89"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="855,87,1019,131"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="382,93,505,103,642,110,724,112,807,110,841,112,836,112,807,116,724,117,642,116,505,108,382,98"/>
+<area shape="poly" id="edge3_Node000003_Node000008" title=" " alt="" coords="595,45,630,55,625,55,594,50"/>
+<area shape="poly" id="edge4_Node000008_Node000010" title=" " alt="" coords="807,88,842,95,837,95,807,93"/>
+</map>

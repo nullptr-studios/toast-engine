@@ -1,5 +1,7 @@
 <map id="engine/src/toast/application.hpp" name="engine/src/toast/application.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,235,33"/>
-<area shape="rect" id="Node000002" href="$my__game_8hpp.html" title="This is the entrypoint for your project." alt="" coords="39,81,201,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,47,122,81,118,79,118,51"/>
+<area shape="rect" id="Node000001" title="Application layers: per&#45;frame hooks that live outside the node tree." alt="" coords="124,5,353,33"/>
+<area shape="rect" id="Node000002" href="$application_8cpp.html" title=" " alt="" coords="5,90,234,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,42,140,91,137,87,204,43"/>
+<area shape="rect" id="Node000003" href="$extension_8cpp.html" title=" " alt="" coords="258,81,458,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="271,39,329,80,324,80,269,45"/>
 </map>

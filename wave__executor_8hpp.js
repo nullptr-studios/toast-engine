@@ -1,7 +1,7 @@
 var wave__executor_8hpp =
 [
-    [ "toast::_detail::WaveJob", "structtoast_1_1__detail_1_1WaveJob.html", null ],
-    [ "toast::_detail::ItemRunner", "classtoast_1_1__detail_1_1ItemRunner.html", null ],
-    [ "toast::_detail::ExecuteOptions", "structtoast_1_1__detail_1_1ExecuteOptions.html", null ],
-    [ "toast::_detail::runJobs", "namespacetoast_1_1__detail.html#a1611d2383fe6b4b0f815c29dbe7d4095", null ]
+    [ "toast::_detail::WaveJob", "structtoast_1_1__detail_1_1WaveJob.html", "structtoast_1_1__detail_1_1WaveJob" ],
+    [ "toast::_detail::ItemRunner", "classtoast_1_1__detail_1_1ItemRunner.html", "classtoast_1_1__detail_1_1ItemRunner" ],
+    [ "toast::_detail::ExecuteOptions", "structtoast_1_1__detail_1_1ExecuteOptions.html", "structtoast_1_1__detail_1_1ExecuteOptions" ],
+    [ "toast::_detail::runJobs", "wave__executor_8cpp.html#a59490122e2433902b39d7bf28a2a59de", null ]
 ];

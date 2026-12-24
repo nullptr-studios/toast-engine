@@ -1,0 +1,6 @@
+<map id="input::_detail::axisValue" name="input::_detail::axisValue">
+<area shape="rect" id="Node000001" title="Reads an axis." alt="" coords="233,29,410,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="359,14,347,10,321,8,298,10,285,15,282,20,287,30,282,28,276,20,281,11,297,5,321,3,348,5,364,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="5,21,185,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="214,43,185,46,185,41,220,43"/>
+</map>

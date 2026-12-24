@@ -1,0 +1,5 @@
+<map id="signals::Signal::modify" name="signals::Signal::modify">
+<area shape="rect" id="Node000001" title="Copies the list, applies edit to the copy and publishes it, all under the lock." alt="" coords="5,5,174,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="222,5,358,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,17,209,19,204,19,174,22"/>
+</map>

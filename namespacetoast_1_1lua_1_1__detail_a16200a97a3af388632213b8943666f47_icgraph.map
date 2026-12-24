@@ -1,0 +1,13 @@
+<map id="toast::lua::_detail::hookNodes" name="toast::lua::_detail::hookNodes">
+<area shape="rect" id="Node000001" title="Installs the unload cleanup for node hooks once (priority 21)." alt="" coords="272,97,406,142"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="374,82,362,78,339,75,318,77,305,82,300,88,301,98,296,95,295,87,302,78,317,72,339,70,363,73,379,82"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#a07bb0054c6e61230cc1bd63e950436b3" title="Adds a handler for assignments to node keys that aren&#39;t reflected fields." alt="" coords="5,29,224,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="273,91,223,72,182,60,182,55,225,67,278,90"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua.html#a4ebde3a5f9a2a4a4df1332e2e7de5d89" title="Adds a catch&#45;all for node keys nothing else resolved, every fallback runs in registration order until..." alt="" coords="27,105,202,133"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="254,120,203,122,202,117,259,118"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua.html#a784f37e9f9585123b72d2cad4cefd7bb" title="Adds a computed key to every Node in Lua, node.KEY (and self.KEY in scripts)." alt="" coords="26,181,203,209"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="260,146,159,183,157,178,255,147"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="151,15,139,10,114,8,91,10,78,15,75,20,81,28,76,29,70,20,75,11,90,5,115,3,141,5,157,13"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="151,91,139,86,114,84,91,86,78,91,75,96,81,105,76,105,70,96,75,87,90,81,115,79,141,81,157,89"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="151,166,139,162,114,160,91,162,78,167,75,172,81,181,76,180,70,172,75,163,90,157,115,155,141,157,157,166"/>
+</map>

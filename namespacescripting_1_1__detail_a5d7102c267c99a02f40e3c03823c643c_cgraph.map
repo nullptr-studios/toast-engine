@@ -1,0 +1,9 @@
+<map id="scripting::_detail::readEventPrimitive" name="scripting::_detail::readEventPrimitive">
+<area shape="rect" id="Node000001" title="Reads a vec2 userdata." alt="" coords="5,76,160,121"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a1a5529f7620d671ba73ba81fed9c85fe" title="Reads a boolean (no truthiness)." alt="" coords="208,29,362,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,78,195,72,190,74,161,83"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a0d75b38dc734ba8affaac1fffa9f1d9b" title="Copies a LuaBridge userdata of type T out of a stack slot." alt="" coords="220,123,350,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="160,113,208,126,203,127,160,119"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="246,28,245,19,251,10,265,5,285,3,306,5,321,14,316,14,305,10,285,8,266,10,255,15,250,21,251,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="246,121,245,113,251,104,265,98,285,96,306,98,321,107,316,107,305,104,285,101,266,103,255,108,250,114,251,124"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="curves::Spline::xRange" name="curves::Spline::xRange">
+<area shape="rect" id="Node000001" title="Returns the x of the first and last control points." alt="" coords="202,5,371,33"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Spline.html#a010df978dc469fd0f8f861c2bc126031" title="Returns the height of the curve at x." alt="" coords="5,5,154,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,19,154,22,154,17,189,19"/>
+</map>

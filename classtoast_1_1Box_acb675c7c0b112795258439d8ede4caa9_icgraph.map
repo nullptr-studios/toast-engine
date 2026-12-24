@@ -1,0 +1,11 @@
+<map id="toast::Box::as" name="toast::Box::as">
+<area shape="rect" id="Node000001" title="Downcasts to a derived node type, checking the real type first." alt="" coords="504,48,614,76"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#a2d7716ab7cff9a3c78a236c7d27439f6" title="Finds the nearest Node3D ancestor again and moves the tick dependency to it." alt="" coords="223,5,456,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="486,51,457,49,457,44,491,51"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1EditorExtension.html#a4950f4d844566280abdac2769cf5eb6b" title="Tells the renderer what to draw this frame." alt="" coords="255,75,424,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="491,73,425,86,424,81,486,74"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#a497a95970b5ecf040765b59637507141" title="Finds the transform parent and registers the tick dependency on it; runs before any derived init()." alt="" coords="18,14,162,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,29,163,30,162,25,210,27"/>
+<area shape="rect" id="Node000005" href="$classeditor_1_1EditorExtension.html#ad70ebb448017f672e769b4a1dc0e8568" title="Pushes the active workspace&#39;s state to the viewport, or flies the debug camera when none is open." alt="" coords="5,75,175,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="236,97,175,100,175,94,242,97"/>
+</map>

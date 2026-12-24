@@ -1,0 +1,6 @@
+<map id="assets::registerType" name="assets::registerType">
+<area shape="rect" id="Node000001" title="Adds info to the registry, owned by the module that&#39;s currently running." alt="" coords="5,29,157,57"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="205,29,393,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,41,191,43,186,43,157,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="261,28,255,20,260,11,275,5,299,3,324,5,340,14,335,14,323,10,299,8,276,10,264,15,261,20,266,30"/>
+</map>

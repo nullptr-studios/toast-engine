@@ -1,0 +1,7 @@
+<map id="toast::Volume::calculateWeight" name="toast::Volume::calculateWeight">
+<area shape="rect" id="Node000001" title="Returns the weight for a target: full inside, linear falloff over the blend distance,..." alt="" coords="5,5,184,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#aeb6161043e36405708219088b617ee97" title="Returns the point of the volume nearest to point; point itself when it&#39;s inside." alt="" coords="232,5,430,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,25,219,27,213,28,184,30"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#ad21b7f07416975ec8b680c77607cb251" title="Returns the world matrix as of the last sync." alt="" coords="478,14,723,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="430,25,465,28,460,28,431,30"/>
+</map>

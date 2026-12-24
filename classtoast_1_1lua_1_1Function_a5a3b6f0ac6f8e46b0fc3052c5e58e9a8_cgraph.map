@@ -1,0 +1,27 @@
+<map id="toast::lua::Function::capture" name="toast::lua::Function::capture">
+<area shape="rect" id="Node000001" title="Captures the function at a stack slot." alt="" coords="5,355,151,399"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="39,354,38,345,44,336,58,330,78,328,100,330,114,338,109,340,98,336,78,333,59,335,48,340,43,346,44,354"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaCallback.html#a8049cbbce9b6e6bc18e74f57b7c7fb5f" title="Captures a Lua function value." alt="" coords="199,269,363,314"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,352,214,319,210,322,134,357"/>
+<area shape="rect" id="Node000172" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="428,390,565,418"/>
+<area shape="poly" id="edge15_Node000001_Node000172" title=" " alt="" coords="151,379,414,396,412,401,151,384"/>
+<area shape="rect" id="Node000187" href="$classtoast_1_1lua_1_1Function.html#a2c8dec150c8d6bfc913b29c573d5f544" title="Holds nothing; converts to false." alt="" coords="208,415,354,459"/>
+<area shape="poly" id="edge14_Node000001_Node000187" title=" " alt="" coords="151,396,196,411,191,412,151,401"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#aea288544bf9faab0a9f2cddf5040310c" title="Returns this thread&#39;s full script context." alt="" coords="412,29,581,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="290,268,334,184,368,135,409,91,427,81,423,84,413,95,372,138,339,187,294,271"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="630,145,773,190"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="291,267,309,236,335,198,369,162,410,135,437,125,465,119,523,117,580,124,632,140,626,141,579,130,523,122,466,124,438,130,412,139,372,166,339,201,313,238,295,271"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="411,148,582,176"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="303,267,350,225,410,185,425,181,420,184,412,190,353,230,307,271"/>
+<area shape="rect" id="Node000184" href="$classscripting_1_1LuaState.html#a71a94bdeeb7a7d023348ce7f3e1f5317" title=" " alt="" coords="426,200,568,245"/>
+<area shape="poly" id="edge7_Node000002_Node000184" title=" " alt="" coords="352,266,413,249,408,251,354,271"/>
+<area shape="rect" id="Node000185" href="$classscripting_1_1LuaCallback.html#ac983faf8667508a339cb5ba1b721c8f1" title="Empty callback; operator bool is false and every call returns false/nullopt." alt="" coords="414,269,579,314"/>
+<area shape="poly" id="edge9_Node000002_Node000185" title=" " alt="" coords="363,298,402,300,396,301,364,303"/>
+<area shape="poly" id="edge11_Node000002_Node000172" title=" " alt="" coords="312,312,359,344,412,375,430,384,425,384,410,379,356,349,311,317"/>
+<area shape="rect" id="Node000186" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="428,338,565,366"/>
+<area shape="poly" id="edge12_Node000002_Node000186" title=" " alt="" coords="363,312,432,333,427,333,363,317"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="457,28,456,19,463,10,476,5,497,3,519,5,533,13,528,14,517,10,497,8,478,10,466,15,461,21,462,30"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="662,144,661,135,668,126,681,121,702,119,723,121,738,130,733,130,722,126,701,124,683,126,671,131,666,137,667,146"/>
+<area shape="poly" id="edge8_Node000184_Node000004" title=" " alt="" coords="567,201,618,190,613,192,569,206"/>
+<area shape="poly" id="edge10_Node000185_Node000002" title=" " alt="" coords="411,284,379,285,378,280,417,282"/>
+</map>

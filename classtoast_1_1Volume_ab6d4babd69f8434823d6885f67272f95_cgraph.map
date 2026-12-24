@@ -1,0 +1,12 @@
+<map id="toast::Volume::drawDebug" name="toast::Volume::drawDebug">
+<area shape="rect" id="Node000001" title="Draws the box in debug_color; skipped while hidden or global." alt="" coords="5,81,199,109"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1debug.html#ac2db64c9cfac5fa98ffb84d48675f8b4" title="Draws a transformed unit cube, see IDebugDraw::box()." alt="" coords="302,29,436,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,78,290,58,285,60,178,83"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#ad21b7f07416975ec8b680c77607cb251" title="Returns the world matrix as of the last sync." alt="" coords="247,81,492,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="199,93,234,95,228,96,200,98"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="261,133,478,161"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="177,107,282,129,277,131,177,112"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="324,28,317,20,322,11,340,5,369,3,401,5,419,14,414,14,399,10,369,8,341,10,326,15,322,20,329,29"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node3D.html#ae3768f92df364e834c6ca9a8e0c8aab5" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="540,125,774,170"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="478,145,527,147,522,147,479,150"/>
+</map>

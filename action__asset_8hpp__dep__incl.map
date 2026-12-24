@@ -1,0 +1,19 @@
+<map id="toast&#45;input/src/input/assets/action_asset.hpp" name="toast&#45;input/src/input/assets/action_asset.hpp">
+<area shape="rect" id="Node000001" title="The .taction asset." alt="" coords="312,5,494,50"/>
+<area shape="rect" id="Node000002" href="$action_8hpp.html" title="An action at run time: its binds, its value and its timers." alt="" coords="232,98,384,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="372,59,332,100,329,96,367,62"/>
+<area shape="rect" id="Node000015" href="$action__asset_8cpp.html" title=" " alt="" coords="409,98,589,143"/>
+<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="437,58,479,98,474,98,436,63"/>
+<area shape="rect" id="Node000003" href="$action_8cpp.html" title=" " alt="" coords="5,191,158,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="238,151,137,192,135,188,242,147"/>
+<area shape="rect" id="Node000004" href="$input__events_8hpp.html" title="Events the input extension sends, and the ones it listens to." alt="" coords="232,191,384,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="310,156,311,192,306,189,307,160"/>
+<area shape="rect" id="Node000009" href="$toast-input_2src_2input_2lua__bindings_8cpp.html" title=" " alt="" coords="131,283,283,328"/>
+<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="258,150,238,171,222,192,213,215,208,239,207,284,202,281,203,238,208,213,218,189,234,168,254,153"/>
+<area shape="rect" id="Node000011" href="$player__controller_8cpp.html" title=" " alt="" coords="313,283,517,328"/>
+<area shape="poly" id="edge8_Node000002_Node000011" title=" " alt="" coords="360,149,382,168,398,189,409,213,415,238,418,285,414,282,410,239,404,215,394,192,378,171,359,155"/>
+<area shape="rect" id="Node000012" href="$input__system_8hpp.html" title="Polls the devices and evaluates the actions, behind the functions in input.hpp." alt="" coords="459,191,611,235"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="377,146,483,190,478,191,376,151"/>
+<area shape="poly" id="edge4_Node000004_Node000009" title=" " alt="" coords="275,245,232,285,230,281,271,247"/>
+<area shape="poly" id="edge5_Node000004_Node000011" title=" " alt="" coords="346,243,392,283,387,282,344,248"/>
+</map>

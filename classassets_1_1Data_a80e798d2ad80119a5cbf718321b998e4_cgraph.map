@@ -1,0 +1,18 @@
+<map id="assets::Data::buildRoot" name="assets::Data::buildRoot">
+<area shape="rect" id="Node000001" title="Builds the root object from TOML." alt="" coords="5,148,178,176"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1DataValue.html#a32b046ee5e9b0f8e2392574c198dc963" title="Converts a TOML table to an object, shaped by fields." alt="" coords="233,80,380,125"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,146,220,125,216,129,145,150"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1DataValue.html#ae0f64d1cb0037bdeb6c73ba43b674f75" title="Converts one TOML node, coerced to field&#39;s type when there is one." alt="" coords="435,29,581,74"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="105,146,155,104,188,82,225,65,274,52,324,44,422,43,417,45,325,50,275,57,227,70,191,87,158,108,109,150"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1DataValue.html#a2babb743aa2e68967a387f4de9f791dc" title="Returns an empty object value." alt="" coords="629,89,776,134"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="178,153,614,116,613,122,178,158"/>
+<area shape="rect" id="Node000007" href="$classassets_1_1Data.html#af9b043d044beaf26d773098b3fe9dc57" title="Returns the whole tree, an object value." alt="" coords="238,199,374,227"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="153,174,232,194,227,196,153,179"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Data.html#ab4cd9468832780a3c7dde82f47357eca" title="Returns the schema this asset was loaded with." alt="" coords="226,251,387,279"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="115,174,166,204,227,236,245,246,240,245,225,241,163,209,114,179"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="379,90,437,78,432,80,381,95"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="380,101,616,108,611,111,380,107"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="432,62,381,78,379,73,437,60"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="471,28,469,19,476,10,489,5,508,3,529,5,543,14,538,14,527,10,508,8,490,10,479,15,475,21,476,30"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="582,72,618,85,612,85,582,77"/>
+</map>

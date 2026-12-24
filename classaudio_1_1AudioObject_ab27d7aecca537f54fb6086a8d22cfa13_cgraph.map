@@ -1,0 +1,9 @@
+<map id="audio::AudioObject::name" name="audio::AudioObject::name">
+<area shape="rect" id="Node000001" title="Returns the last part of the path." alt="" coords="5,28,150,72"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioObject.html#a1819c21496a0b05b63a2d25d8c97a1c7" title="Reads one string of the file." alt="" coords="198,28,342,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,47,185,49,180,50,150,52"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1DataValue.html#a531feb7c5e66722239c21e4bfc91e120" title="Returns the stored value as T, asserting on a mismatch." alt="" coords="390,5,551,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="342,36,377,33,372,34,343,41"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1DataValue.html#a1d4c531b95680539b43d68c9545a0693" title="Checks an object for a member." alt="" coords="398,57,544,102"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="342,58,385,66,379,66,342,63"/>
+</map>

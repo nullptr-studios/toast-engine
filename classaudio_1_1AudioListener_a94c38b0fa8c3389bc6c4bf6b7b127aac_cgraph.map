@@ -1,0 +1,9 @@
+<map id="audio::AudioListener::begin" name="audio::AudioListener::begin">
+<area shape="rect" id="Node000001" title="Lifecycle: registers with AudioSystem." alt="" coords="5,36,160,81"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="222,5,374,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,45,209,40,204,41,161,50"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="208,74,388,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,66,195,73,189,74,160,72"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="436,65,587,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="388,85,423,88,418,88,388,90"/>
+</map>

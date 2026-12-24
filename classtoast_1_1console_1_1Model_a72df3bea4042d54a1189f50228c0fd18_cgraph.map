@@ -1,0 +1,15 @@
+<map id="toast::console::Model::hide" name="toast::console::Model::hide">
+<area shape="rect" id="Node000001" title="Runs hide." alt="" coords="5,48,166,92"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="237,5,378,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,49,232,35,227,38,167,54"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="504,61,597,89"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,68,489,72,488,77,166,73"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="214,131,402,158"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="154,90,252,124,247,126,154,95"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="358,128,487,93,492,92,360,133"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="269,129,264,122,268,112,283,106,308,104,334,107,350,116,344,115,333,112,308,109,285,111,272,116,269,121,275,131"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="478,124,623,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="402,139,465,140,459,141,403,145"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="450,176,651,204"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="386,156,460,173,455,173,386,162"/>
+</map>

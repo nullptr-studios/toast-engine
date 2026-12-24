@@ -1,0 +1,8 @@
+<map id="toast::NodeInfo::call" name="toast::NodeInfo::call">
+<area shape="rect" id="Node000001" title="Calls a method the way node hooks are called: every type in the chain, then the node&#39;s Lua scripts." alt="" coords="5,44,158,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="256,5,355,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,42,243,29,238,31,159,47"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1NodeInfo.html#a1ec5c7e9ae8d7268e198d4445b9c7e97" title="Finds a method by name here or in a base." alt="" coords="206,81,405,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,68,206,78,201,78,158,73"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="267,80,261,72,266,63,281,57,305,55,332,57,347,66,342,66,330,62,305,60,282,62,269,67,266,72,272,82"/>
+</map>

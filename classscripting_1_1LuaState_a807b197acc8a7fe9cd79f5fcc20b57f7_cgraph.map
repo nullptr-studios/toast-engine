@@ -1,0 +1,21 @@
+<map id="scripting::LuaState::refreshTypeMarkers" name="scripting::LuaState::refreshTypeMarkers">
+<area shape="rect" id="Node000001" title="Rebuilds Events, the node/asset type markers and Schemas everywhere, after extensions load or unload." alt="" coords="5,179,163,223"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="44,178,43,169,50,160,63,154,84,152,107,155,121,163,116,164,105,160,84,157,65,159,53,164,48,170,49,178"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a27985e66ea59ee5b0587da81ddbb8363" title="Locks an interpreter, waiting only when that can&#39;t deadlock." alt="" coords="220,75,362,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,176,233,125,230,129,132,180"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a59aba25c5c59c6c55ebb43188469d7f6" title="Installs Events, the type markers, Node, Asset and Schemas." alt="" coords="211,179,372,223"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="163,198,198,200,193,202,164,204"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="220,248,362,293"/>
+<area shape="poly" id="edge10_Node000001_Node000012" title=" " alt="" coords="153,221,210,242,205,243,153,227"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a80edf18f5b2009a7096f8a4834d98a38" title="Locks an entry and records ownership on this thread; runs pending destroyers on the outermost lock." alt="" coords="448,5,591,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="362,73,436,52,432,55,364,78"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#ae9ded139b7ea7b6f4841cd12ae50a0a5" title=" " alt="" coords="428,75,611,119"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="362,94,416,96,410,98,364,100"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1NodeRegistry.html#a7f922caf454b3453ed635352ae4ea20c" title="Calls fn for every registered type, sorted by name, runs on a copy, so fn may register types." alt="" coords="444,144,595,189"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="372,186,432,179,427,181,373,191"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1LuaEventRegistry.html#a34b058e1da31d021857ee96de2e4f930" title="Rebuilds the global Events table on one interpreter." alt="" coords="420,213,619,258"/>
+<area shape="poly" id="edge7_Node000007_Node000009" title=" " alt="" coords="372,211,407,218,402,219,372,216"/>
+<area shape="rect" id="Node000011" href="$namespacescripting_1_1__detail.html#a77a06748aff9e226025170311d3018a2" title="Sets a global at a ::&#45;separated path, creating intermediate tables." alt="" coords="455,307,584,351"/>
+<area shape="poly" id="edge8_Node000007_Node000011" title=" " alt="" coords="350,221,373,233,398,250,422,268,468,299,462,298,418,273,395,255,371,238,349,227"/>
+<area shape="poly" id="edge9_Node000011_Node000011" title=" " alt="" coords="476,305,475,297,482,288,497,282,520,280,544,283,561,292,555,291,543,288,520,285,498,287,485,292,480,298,481,308"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="event::_detail::Callback" name="event::_detail::Callback">
+<area shape="rect" id="Node000001" title="One registered callback, with the type erased." alt="" coords="5,106,180,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="17,5,77,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="44,46,47,65,51,81,60,93,73,105,68,106,56,97,46,83,41,66,42,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="106,5,172,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="129,46,101,107,97,104,124,48"/>
+</map>

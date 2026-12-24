@@ -1,0 +1,7 @@
+<map id="toast::console::resolveRelative" name="toast::console::resolveRelative">
+<area shape="rect" id="Node000001" title="Defines resolveRelative() from relative.hpp; Result is the same std::expected spelled shorter." alt="" coords="5,32,228,60"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="292,5,385,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,30,279,26,274,27,228,35"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/error/unexpected.html#" title=" " alt="" coords="276,57,401,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="228,56,263,62,258,62,228,61"/>
+</map>

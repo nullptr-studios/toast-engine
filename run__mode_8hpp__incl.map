@@ -1,0 +1,11 @@
+<map id="engine/src/toast/run_mode.hpp" name="engine/src/toast/run_mode.hpp">
+<area shape="rect" id="Node000001" title="Which host started the engine: the editor, a dev player or a shipped game." alt="" coords="69,5,219,50"/>
+<area shape="rect" id="Node000002" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="5,98,134,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,53,94,88,90,84,126,48"/>
+<area shape="rect" id="Node000003" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="158,98,280,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,48,199,86,194,86,163,53"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="138,174,207,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="213,125,190,163,187,159,208,128"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="232,174,297,201"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="228,124,251,161,246,160,226,129"/>
+</map>

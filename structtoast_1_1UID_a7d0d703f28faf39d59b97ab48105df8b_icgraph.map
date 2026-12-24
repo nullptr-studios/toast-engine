@@ -1,0 +1,16 @@
+<map id="toast::UID::assign" name="toast::UID::assign">
+<area shape="rect" id="Node000001" title="Replaces the value with a decoded one." alt="" coords="564,44,700,72"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Prefab.html#a6927206bb17b3611744b7ca5efb28286" title="Parses a &lt;name&gt; @signal = ... line into its connections, zero targets are dropped with a warning." alt="" coords="319,14,516,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="546,47,517,44,516,39,551,46"/>
+<area shape="rect" id="Node000014" href="$classassets_1_1Prefab.html#a243f0ea64beaa61ec58d2f142fb95698" title="Parses the text after = &#160;into a value, the inverse of stringifyValue()." alt="" coords="322,65,512,110"/>
+<area shape="poly" id="edge3_Node000001_Node000014" title=" " alt="" coords="546,70,513,77,512,72,551,69"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#a589ed16491a9b2c043aedc32947ffa03" title="Parses one chunk: its header, fields, ~lua, ~override, signals and groups." alt="" coords="42,5,234,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,29,235,30,233,25,306,27"/>
+<area shape="poly" id="edge5_Node000014_Node000003" title=" " alt="" coords="304,65,234,51,234,46,309,63"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,74,271,102"/>
+<area shape="poly" id="edge4_Node000014_Node000015" title=" " alt="" coords="304,88,272,90,271,85,309,87"/>
+<area shape="rect" id="Node000024" href="$classassets_1_1Prefab.html#affde914f8b63d5d35c312b05d937e6d4" title="Forwards to valueFromString()." alt="" coords="41,126,235,154"/>
+<area shape="poly" id="edge6_Node000014_Node000024" title=" " alt="" coords="304,109,217,128,216,123,309,107"/>
+<area shape="rect" id="Node000028" href="$classtoast_1_1WorkspaceHistory.html#ab60e247a8e77fd44e03c33985d6fcfec" title="Finishes a pending merge with the user&#39;s conflict picks." alt="" coords="48,177,228,222"/>
+<area shape="poly" id="edge7_Node000014_Node000028" title=" " alt="" coords="368,117,321,145,272,167,229,182,228,177,270,163,319,140,363,119"/>
+</map>

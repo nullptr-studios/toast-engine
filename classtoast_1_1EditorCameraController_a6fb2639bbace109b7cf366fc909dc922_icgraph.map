@@ -1,0 +1,11 @@
+<map id="toast::EditorCameraController::setOrthoHeight" name="toast::EditorCameraController::setOrthoHeight">
+<area shape="rect" id="Node000001" title="Sets the orthographic height, clamped to the allowed range." alt="" coords="582,40,797,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#aa049bddb22830c72bfcadec596068847" title="Sets the lens the camera writes into its view every tick." alt="" coords="319,5,534,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="564,46,534,45,534,39,569,46"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1EditorCameraController.html#a80b0218f35fed9f9072c956b31547969" title="Zooms like a scroll wheel step: moves along the view, or scales the orbit radius in orbit mode." alt="" coords="319,75,534,119"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="569,78,535,85,534,80,564,79"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,14,271,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,28,271,30,271,25,306,27"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="30,75,246,119"/>
+<area shape="poly" id="edge4_Node000012_Node000013" title=" " alt="" coords="300,97,246,100,246,94,306,97"/>
+</map>

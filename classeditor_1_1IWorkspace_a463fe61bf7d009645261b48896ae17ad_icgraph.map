@@ -1,0 +1,7 @@
+<map id="editor::IWorkspace::mouse" name="editor::IWorkspace::mouse">
+<area shape="rect" id="Node000001" title="Returns the last mouse position over the viewport." alt="" coords="196,29,338,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="296,13,286,10,267,8,249,10,238,15,234,21,235,30,230,27,229,19,235,10,248,5,267,3,287,5,301,14"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1IWorkspace.html#a7f6cc4664e0a0706df4a333ee5f357b8" title="Builds a world&#45;space ray through a viewport pixel." alt="" coords="5,29,148,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="177,52,148,54,148,49,183,51"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="105,14,95,10,76,8,59,10,48,15,44,21,45,29,40,28,39,19,45,10,58,5,77,3,97,5,111,13"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="assets::replacePrefab" name="assets::replacePrefab">
+<area shape="rect" id="Node000001" title="Puts prefab into the cache as the loaded copy of uid." alt="" coords="5,44,167,72"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="215,14,408,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,45,201,42,196,44,168,50"/>
+<area shape="rect" id="Node000035" href="$classassets_1_1AssetManager.html#a8764ea4e9d7d1350b24d2301d959aa87" title="Tells you whether get() is safe to call." alt="" coords="229,65,394,110"/>
+<area shape="poly" id="edge3_Node000001_Node000035" title=" " alt="" coords="167,66,216,75,211,75,167,72"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="456,5,620,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="408,25,443,27,438,28,409,30"/>
+</map>

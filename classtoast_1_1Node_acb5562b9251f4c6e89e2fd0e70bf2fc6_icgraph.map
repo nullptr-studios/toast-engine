@@ -1,0 +1,61 @@
+<map id="toast::Node::uid" name="toast::Node::uid">
+<area shape="rect" id="Node000001" title="Returns the serialized id of this node." alt="" coords="751,587,876,614"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aaeadb828aba412e3ff50a487cd039e35" title="Runs the C++ functions for one stage, base type first, and fires the matching signal." alt="" coords="506,29,703,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="807,571,797,463,776,315,762,240,745,171,724,115,701,77,680,60,679,55,705,73,729,113,750,170,767,239,781,314,802,462,812,573"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#acb6427d0ba7ad03f5c6ff47baff650a2" title="Turns the node on or off and tells its children." alt="" coords="28,55,185,82"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="804,570,792,521,771,455,741,384,701,318,646,251,595,205,536,169,457,132,388,108,315,91,246,80,187,74,184,69,247,75,316,86,389,103,459,127,539,164,599,200,650,247,706,315,746,382,776,453,797,519,809,572"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioEmitter.html#a803a3096aff34e32f9a584732c860089" title="Changes the event, and leaves the old one playing if it was." alt="" coords="530,329,680,374"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="802,571,789,531,769,482,740,431,702,388,680,373,680,368,705,384,744,428,773,479,794,529,807,572"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioEmitterBase.html#afb0680491b9673c02af94315997a5425" title="Changes the event, heard from the next play()." alt="" coords="514,398,696,443"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="796,573,758,515,732,484,702,457,684,446,683,441,705,453,736,481,762,512,801,574"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Node.html#a7b7629c4dbf68d245c0513f5a4f44644" title="Finds a node by UID inside this node&#39;s prefab instance." alt="" coords="540,467,669,494"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="787,575,749,542,702,510,670,496,669,491,705,505,753,538,792,576"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="528,519,681,546"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="752,582,650,550,650,544,757,581"/>
+<area shape="rect" id="Node000023" href="$classaudio_1_1AudioEmitterBase.html#a235636c6e255ac828d463cb1e3223ac1" title="Starts the event, stopping the instance this node was already playing." alt="" coords="15,694,198,739"/>
+<area shape="poly" id="edge31_Node000001_Node000023" title=" " alt="" coords="779,622,720,659,642,698,553,734,459,759,402,768,357,770,255,759,178,742,177,737,256,754,357,764,401,762,457,754,551,729,640,693,717,654,775,624"/>
+<area shape="rect" id="Node000025" href="$classinput_1_1PlayerController.html#a73bcc1a447688213c7df2234769151e6" title="Tells whether an event is meant for this controller." alt="" coords="521,608,688,652"/>
+<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="733,612,690,621,688,616,738,610"/>
+<area shape="rect" id="Node000026" href="$classaudio_1_1AudioEmitter.html#a0a13331709d4c8677e01dc0d62176afe" title="Starts the event, or restarts it if it&#39;s already playing." alt="" coords="530,801,680,846"/>
+<area shape="poly" id="edge29_Node000001_Node000026" title=" " alt="" coords="804,627,767,705,739,747,705,784,676,803,674,798,702,780,735,744,763,703,800,631"/>
+<area shape="rect" id="Node000028" href="$classtoast_1_1Node.html#a8ce8c9cb4ecb09ecac5364cddf3af491" title="Rebuilds the script runtime and replays the lifecycle the node had already reached." alt="" coords="510,869,699,897"/>
+<area shape="poly" id="edge32_Node000001_Node000028" title=" " alt="" coords="810,628,801,680,781,742,750,806,730,835,705,860,688,871,686,866,702,856,726,831,746,803,776,740,796,679,807,632"/>
+<area shape="rect" id="Node000029" href="$classtoast_1_1Node.html#a19495f7f11c522905fc0a1b5f853c009" title="Instantiates a prefab as a child of this node, synchronously." alt="" coords="532,921,678,949"/>
+<area shape="poly" id="edge33_Node000001_Node000029" title=" " alt="" coords="812,628,806,689,788,764,774,804,756,843,733,879,705,911,679,927,677,922,702,906,729,876,752,840,769,802,783,763,801,688,809,632"/>
+<area shape="rect" id="Node000030" href="$classtoast_1_1Node.html#a2bfba9d591b13766a18b2a10087887ea" title="Virtual so World can free a derived node through a Node*, runs a frame after destroy()." alt="" coords="530,973,679,1001"/>
+<area shape="poly" id="edge34_Node000001_Node000030" title=" " alt="" coords="814,628,811,697,795,787,781,834,762,881,737,924,705,962,681,978,679,973,702,959,733,921,758,878,776,832,790,786,805,697,811,632"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="639,15,628,10,605,8,583,10,571,15,568,20,574,29,568,29,563,20,568,11,582,5,605,3,629,5,644,13"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#adc2d3fe54c251acad1658f3cadd18683" title="Runs one lifecycle or tick function: the C++ chain, then the scripts." alt="" coords="280,29,434,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="488,45,436,45,433,41,493,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="262,54,187,63,184,58,266,51"/>
+<area shape="rect" id="Node000012" href="$classaudio_1_1AudioBoxEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="19,157,194,202"/>
+<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="512,514,504,508,488,486,477,464,472,442,470,419,474,375,485,332,494,289,497,248,494,229,486,209,474,190,456,172,424,150,388,137,350,131,311,130,233,140,168,158,164,154,232,135,310,124,351,125,390,132,427,146,460,168,478,187,491,207,499,227,502,248,500,290,490,333,480,376,475,420,477,441,482,462,493,483,508,504,517,514"/>
+<area shape="rect" id="Node000013" href="$classaudio_1_1AudioCapsuleEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="5,277,208,322"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="512,513,504,508,485,480,478,451,479,422,483,394,486,366,486,340,477,315,456,292,424,272,388,259,350,253,311,252,234,261,170,278,166,274,233,256,311,246,350,247,389,254,426,267,460,288,482,313,491,339,492,367,488,395,484,423,483,450,490,478,508,504,517,513"/>
+<area shape="rect" id="Node000014" href="$classaudio_1_1AudioSphereEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="9,409,204,454"/>
+<area shape="poly" id="edge14_Node000011_Node000014" title=" " alt="" coords="512,512,504,508,493,496,486,482,481,456,475,432,468,422,457,412,422,395,385,385,346,381,307,382,231,393,168,410,165,406,230,388,306,376,346,376,386,380,424,390,459,408,472,418,480,430,486,455,491,481,497,493,508,504,517,511"/>
+<area shape="rect" id="Node000015" href="$classaudio_1_1AudioBoxEmitter.html#ad09f6bcc64824d0bdbdc246021245aaa" title="Returns the closest point of the box." alt="" coords="269,182,444,227"/>
+<area shape="poly" id="edge16_Node000011_Node000015" title=" " alt="" coords="512,514,504,508,482,475,473,442,473,409,477,377,482,345,483,313,476,281,456,248,437,230,436,225,460,244,481,279,488,313,487,346,483,378,478,410,478,441,487,472,508,504,517,514"/>
+<area shape="rect" id="Node000016" href="$classaudio_1_1AudioCapsuleEmitter.html#afa88ec1b7bc52832ea6ac296f93b9ccd" title="Returns the closest point of the capsule." alt="" coords="256,302,458,347"/>
+<area shape="poly" id="edge18_Node000011_Node000016" title=" " alt="" coords="512,513,504,508,490,490,482,472,478,437,475,402,469,385,456,368,434,350,433,345,460,364,473,382,480,401,484,437,487,471,494,487,508,504,517,512"/>
+<area shape="rect" id="Node000017" href="$classaudio_1_1AudioSphereEmitter.html#a8525d80fffa716bc2a66e378a82ddba5" title="Returns the closest point of the sphere." alt="" coords="259,422,454,467"/>
+<area shape="poly" id="edge20_Node000011_Node000017" title=" " alt="" coords="525,514,505,508,481,495,457,482,430,470,429,465,459,477,483,490,507,503,530,513"/>
+<area shape="rect" id="Node000018" href="$classinput_1_1IController.html#ab2f8e3e0edbb9ec9d44a22040ee6de20" title="Starts listening to LastInputType." alt="" coords="292,492,422,536"/>
+<area shape="poly" id="edge22_Node000011_Node000018" title=" " alt="" coords="510,527,423,521,422,516,515,524"/>
+<area shape="rect" id="Node000019" href="$classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc" title="Applies the defaults and starts listening." alt="" coords="273,700,440,744"/>
+<area shape="poly" id="edge23_Node000011_Node000019" title=" " alt="" coords="557,556,533,575,508,597,493,621,486,643,478,666,460,689,443,701,440,697,456,685,474,664,481,642,488,619,504,593,530,570,562,553"/>
+<area shape="rect" id="Node000020" href="$classaudio_1_1AudioVolume.html#acfc19dd925f47dc135ead8a795d046fc" title="Lifecycle: evaluates every listener and runs the callbacks." alt="" coords="281,561,432,606"/>
+<area shape="poly" id="edge24_Node000011_Node000020" title=" " alt="" coords="517,551,434,570,432,565,521,549"/>
+<area shape="rect" id="Node000021" href="$classaudio_1_1AudioEmitterBase.html#a6cf66accbba96353b08a12ba6076fce5" title="Sends position, velocity and direction to FMOD, using the candidate closest to any listener." alt="" coords="266,630,448,675"/>
+<area shape="poly" id="edge25_Node000011_Node000021" title=" " alt="" coords="567,557,519,589,459,620,431,632,428,627,457,615,516,584,572,554"/>
+<area shape="poly" id="edge11_Node000012_Node000012" title=" " alt="" coords="146,143,132,138,106,135,83,137,68,142,63,148,64,156,59,156,57,147,66,138,82,132,107,130,134,133,151,140"/>
+<area shape="poly" id="edge13_Node000013_Node000013" title=" " alt="" coords="146,263,132,258,106,255,83,257,68,262,63,268,64,276,59,276,57,267,66,258,82,252,107,250,134,253,151,260"/>
+<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="146,395,132,390,106,387,83,389,68,394,63,400,64,408,59,408,57,399,66,390,82,384,107,382,134,385,151,392"/>
+<area shape="poly" id="edge17_Node000015_Node000012" title=" " alt="" coords="252,196,196,190,193,186,256,192"/>
+<area shape="poly" id="edge19_Node000016_Node000013" title=" " alt="" coords="238,314,209,312,207,307,242,311"/>
+<area shape="poly" id="edge21_Node000017_Node000014" title=" " alt="" coords="241,440,206,439,203,434,246,437"/>
+<area shape="poly" id="edge26_Node000021_Node000023" title=" " alt="" coords="250,681,198,696,195,691,254,677"/>
+<area shape="poly" id="edge28_Node000025_Node000019" title=" " alt="" coords="531,660,459,690,427,701,424,697,457,685,535,657"/>
+<area shape="rect" id="Node000027" href="$classaudio_1_1AudioEmitter.html#a8f6a45902aaed75ff2f0381671dc1986" title="Lifecycle: plays if m_play_on_enable is on, but not in a scene that&#39;s being edited." alt="" coords="282,820,432,864"/>
+<area shape="poly" id="edge30_Node000026_Node000027" title=" " alt="" coords="512,831,433,839,432,834,517,829"/>
+</map>

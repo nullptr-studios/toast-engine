@@ -1,0 +1,21 @@
+<map id="input::DeviceRegistry::Entry" name="input::DeviceRegistry::Entry">
+<area shape="rect" id="Node000001" title="A device and its state." alt="" coords="668,131,829,175"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="392,8,558,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="573,55,645,84,684,105,719,130,714,130,681,110,643,89,573,61"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,16,162,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="177,28,393,28,389,32,178,33"/>
+<area shape="rect" id="Node000004" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="414,76,536,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="551,105,670,134,665,135,551,110"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="32,76,135,104"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="150,88,415,88,412,93,151,93"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1InputFrame.html" title="What a device reads in one frame, filled by IDeviceProvider::poll()." alt="" coords="407,227,543,255"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="553,220,643,194,694,177,699,175,645,199,555,225"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="8,224,159,285"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="174,254,368,250,409,249,404,250,368,255,175,259"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="40,155,127,183"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="142,165,668,152,667,158,143,170"/>
+<area shape="poly" id="edge7_Node000006_Node000009" title=" " alt="" coords="141,183,186,194,302,215,409,232,404,234,302,221,185,199,142,188"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="59,340,108,368"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="124,356,234,361,301,359,367,352,423,342,465,330,506,314,557,289,604,262,649,231,719,177,724,175,652,235,607,266,559,294,508,319,467,335,424,347,368,357,301,364,234,366,124,361"/>
+<area shape="poly" id="edge8_Node000006_Node000011" title=" " alt="" coords="124,351,235,340,302,327,367,307,416,281,454,256,459,254,419,286,369,312,303,332,236,345,124,356"/>
+</map>

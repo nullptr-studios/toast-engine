@@ -1,0 +1,4 @@
+<map id="event::_detail::flushDeferred" name="event::_detail::flushDeferred">
+<area shape="rect" id="Node000001" title="Runs every delete that deferDelete() postponed while a dispatch was running." alt="" coords="5,29,212,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="73,28,67,20,72,11,86,5,109,3,133,5,147,14,142,14,131,10,108,8,87,10,75,15,73,20,78,29"/>
+</map>

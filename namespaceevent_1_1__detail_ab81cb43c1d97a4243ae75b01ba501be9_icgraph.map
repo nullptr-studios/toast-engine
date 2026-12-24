@@ -1,0 +1,12 @@
+<map id="event::_detail::registry" name="event::_detail::registry">
+<area shape="rect" id="Node000001" title="The process&#45;wide registry, never destroyed." alt="" coords="446,56,614,84"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="567,40,555,37,530,35,507,37,494,41,491,47,497,57,492,54,486,47,491,37,506,31,530,29,556,32,572,41"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a1f76784899b13861827601d355b2c0e8" title="Returns the subscriber list for a type name, creating it on first use." alt="" coords="218,56,398,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="428,70,399,72,398,67,433,70"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="344,40,332,37,308,35,285,37,272,41,269,47,275,56,270,55,264,47,269,37,284,31,308,29,334,32,349,41"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#a4c2e45f96c601c8b028c48cd1c0180cc" title="Tells you whether anything is subscribed to T right now." alt="" coords="5,29,170,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="200,57,170,56,170,50,205,57"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="19,81,156,109"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="200,82,157,90,156,85,205,82"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="124,15,112,10,87,8,65,10,52,15,49,20,55,28,49,29,44,20,48,11,63,5,88,3,113,5,129,13"/>
+</map>

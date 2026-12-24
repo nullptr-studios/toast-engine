@@ -1,0 +1,19 @@
+<map id="toast::WorkspaceHistory::Transaction" name="toast::WorkspaceHistory::Transaction">
+<area shape="rect" id="Node000001" title="The open step." alt="" coords="741,158,921,203"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="432,75,506,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="521,90,614,102,718,126,790,158,785,158,716,131,613,108,521,96"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1WorkspaceHistory_1_1Context.html" title="Label of a step, shown in the History panel." alt="" coords="379,126,559,171"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="575,155,744,172,738,173,575,161"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="17,24,150,52"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="164,28,211,29,261,35,311,48,356,71,366,81,370,92,373,102,381,112,398,126,393,126,377,116,368,105,365,93,361,84,353,75,309,53,260,40,211,34,166,33"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="40,80,127,108"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="142,96,242,105,355,121,381,127,376,128,354,126,241,111,143,101"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="40,203,127,231"/>
+<area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="142,230,190,239,245,243,301,237,328,230,353,218,361,211,365,202,369,192,377,181,394,173,399,171,380,185,373,194,370,204,366,214,356,223,330,235,302,242,245,248,190,244,142,236"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="385,196,553,240"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="568,211,717,198,738,197,743,197,717,203,568,216"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="5,259,162,287"/>
+<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="177,284,264,285,310,280,354,269,365,261,377,250,400,242,405,240,380,255,369,265,356,273,311,285,265,290,177,289"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="444,264,494,292"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="509,274,605,264,661,254,716,239,757,222,793,204,798,203,760,226,718,244,662,259,605,269,509,279"/>
+</map>

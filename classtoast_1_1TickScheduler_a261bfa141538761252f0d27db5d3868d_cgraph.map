@@ -1,0 +1,9 @@
+<map id="toast::TickScheduler::graphviz" name="toast::TickScheduler::graphviz">
+<area shape="rect" id="Node000001" title="Returns the schedule as a Graphviz dot graph, one cluster per phase and wave." alt="" coords="5,49,159,94"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Box.html#a3487793d8c563021195d00ae1a13a1f1" title="Returns the runtime id, the control block address." alt="" coords="207,5,319,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,47,200,37,195,39,160,52"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/basic_string/to_string.html#" title=" " alt="" coords="210,57,316,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,69,196,70,191,72,159,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/visit.html#" title=" " alt="" coords="224,109,302,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="159,91,212,108,207,108,159,96"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="audio::AudioEmitterBase::pause" name="audio::AudioEmitterBase::pause">
+<area shape="rect" id="Node000001" title="Pauses or resumes the event." alt="" coords="5,65,188,110"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="250,5,402,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,62,237,50,233,52,185,67"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#a9be6ba0969c61ae1bc925cc9ddfa5986" title="Calls every live connection, in connection order, on this thread." alt="" coords="254,74,398,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,85,240,87,235,88,188,90"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="236,130,416,158"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="188,107,254,125,249,126,188,113"/>
+<area shape="rect" id="Node000004" href="$classsignals_1_1Signal.html#a3ccf6cc4430b05cd56946923c4488f56" title="Copies the list, applies edit to the copy and publishes it, all under the lock." alt="" coords="471,22,639,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="390,71,479,53,473,54,391,76"/>
+<area shape="rect" id="Node000006" href="$classsignals_1_1Signal.html#abb0981e0c2b78d826338141836a42499" title=" " alt="" coords="464,74,646,102"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="398,85,451,87,446,88,398,90"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="480,125,631,170"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="416,143,467,146,461,146,416,148"/>
+</map>

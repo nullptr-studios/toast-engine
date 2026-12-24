@@ -1,0 +1,6 @@
+<map id="toast::Volume::evaluateTargets" name="toast::Volume::evaluateTargets">
+<area shape="rect" id="Node000001" title="Runs one evaluation round for a set of targets." alt="" coords="295,5,518,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#a8d8c96f573821593933f7cbcbad31176" title="Clears what evaluateTarget() accumulated, before a new evaluation round." alt="" coords="5,5,247,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="276,28,247,31,247,25,281,28"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="262,8,297,10,291,10,262,13"/>
+</map>

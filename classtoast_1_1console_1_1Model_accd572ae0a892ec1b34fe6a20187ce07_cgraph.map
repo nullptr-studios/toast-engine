@@ -1,0 +1,12 @@
+<map id="toast::console::Model::setNodeRoot" name="toast::console::Model::setNodeRoot">
+<area shape="rect" id="Node000001" title="Sets how node paths find the world root, and drops pins of node variables, which named the old tree." alt="" coords="5,49,166,94"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="214,57,402,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,69,201,71,195,72,167,74"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="269,56,264,48,268,39,283,33,308,31,334,33,350,42,344,42,333,38,308,36,285,38,272,43,269,48,275,58"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="478,5,623,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,54,470,36,465,37,377,59"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="504,57,597,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="402,69,491,71,486,71,403,74"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="450,109,651,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="376,83,470,105,465,106,376,88"/>
+</map>

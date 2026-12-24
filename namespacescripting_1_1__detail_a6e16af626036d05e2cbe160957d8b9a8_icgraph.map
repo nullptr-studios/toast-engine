@@ -1,0 +1,10 @@
+<map id="scripting::_detail::readEventValue" name="scripting::_detail::readEventValue">
+<area shape="rect" id="Node000001" title="Reads one named field of the payload table." alt="" coords="426,29,557,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="519,13,509,10,492,8,475,10,465,14,461,21,462,30,457,27,456,19,462,10,474,5,492,3,511,5,524,14"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a227a9b75c4b2fadeb17dfa19d8164266" title="Reads every field from a payload table and sends the event, the body of event.send." alt="" coords="249,29,378,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="408,52,378,54,378,49,413,52"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="340,13,331,10,313,8,297,10,287,14,283,21,283,30,279,27,278,19,283,10,296,5,313,3,333,5,346,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="5,38,201,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="231,52,201,54,201,49,236,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="137,23,126,19,103,16,81,18,69,23,66,29,72,38,66,37,61,29,66,19,80,13,103,11,128,14,143,22"/>
+</map>

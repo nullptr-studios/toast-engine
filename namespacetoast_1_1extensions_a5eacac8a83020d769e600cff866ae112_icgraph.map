@@ -1,0 +1,12 @@
+<map id="toast::extensions::linkedLibraries" name="toast::extensions::linkedLibraries">
+<area shape="rect" id="Node000001" title="Lists the DLLs a library imports, by reading its PE import table." alt="" coords="606,76,747,121"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="718,61,703,57,677,55,652,57,637,61,631,67,632,77,628,74,626,66,634,57,651,51,677,49,705,52,723,61"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ae974eff044269cef086e7dfd6743e139" title="Finds an inactive dependency that the entry&#39;s library actually imports." alt="" coords="276,76,558,121"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="587,99,559,101,558,96,593,98"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a6cc98f784bc24adbf8dae285d9393465" title="Loads and initializes every inactive, enabled extension, in order, then sends ExtensionsChanged." alt="" coords="6,29,227,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="258,74,228,71,227,66,263,74"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1extensions_1_1ExtensionManager.html#a8b41352795ada1198b2dffee57be0157" title="Switches an extension on or off, reloading it and its dependents." alt="" coords="5,123,228,167"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="258,123,229,130,228,125,263,122"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="164,15,148,10,116,8,88,10,70,15,63,21,65,29,60,29,58,19,68,10,87,5,117,3,149,5,169,13"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="164,108,148,104,116,101,88,103,70,108,63,114,65,123,60,121,58,112,68,103,87,98,117,96,149,98,170,107"/>
+</map>

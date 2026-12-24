@@ -1,0 +1,5 @@
+<map id="input::IHapticMode::update" name="input::IHapticMode::update">
+<area shape="rect" id="Node000001" title="Gives the motor levels of an effect for this frame." alt="" coords="214,5,358,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a1a94640ebcc10e63c933d6b1e232d9a9" title="Advances and mixes the effects, once a frame." alt="" coords="5,5,166,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,28,166,30,166,25,201,27"/>
+</map>

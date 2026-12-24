@@ -1,0 +1,37 @@
+<map id="Time::delta" name="Time::delta">
+<area shape="rect" id="Node000001" title="Returns the simulation delta of the current frame." alt="" coords="519,391,614,419"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ScaleByDeltaTimeModifier.html#a1addee43bd36c165a5213d6e0c316b46" title="Changes the value in place." alt="" coords="236,5,471,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="564,374,561,311,548,228,536,184,520,140,498,100,469,64,457,53,456,48,473,60,502,97,525,138,542,182,554,227,566,311,569,376"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1SmoothModifier.html#abafb6240a222fa026dd5181f7fec1d04" title="Changes the value in place." alt="" coords="271,75,436,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="561,375,554,324,539,259,512,191,493,161,469,134,453,122,437,113,436,108,456,117,473,130,497,158,517,189,544,257,560,323,566,377"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioListener.html#aad285a9f2879e28f9367941d337e6468" title="Lifecycle: sends the placement to FMOD." alt="" coords="276,144,430,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="557,375,547,337,529,290,504,243,469,203,451,190,431,181,430,176,453,186,473,199,508,240,534,288,552,336,562,377"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AmbienceVolume.html#a327a0fc33c964827c378ff88a9260e30" title="Counts down and plays the next event." alt="" coords="264,213,443,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="550,377,518,324,496,296,469,273,444,258,443,253,473,268,500,293,523,321,555,377"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1SnapshotVolume.html#a6ff51ce47d0c608c278bd529b4774987" title="Moves the intensity towards the weight, and starts or stops the snapshot." alt="" coords="266,283,440,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="534,382,504,362,470,342,441,330,440,325,472,337,507,357,539,381"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="282,352,424,397"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="501,397,426,387,424,382,506,395"/>
+<area shape="rect" id="Node000164" href="$classTime.html#ae80d057d373079193514f1a86641ab19" title="Sets the clamp on one frame&#39;s delta, bound to the time.max_delta setting." alt="" coords="281,420,426,448"/>
+<area shape="poly" id="edge8_Node000001_Node000164" title=" " alt="" coords="501,415,428,427,426,422,506,412"/>
+<area shape="rect" id="Node000165" href="$classaudio_1_1MusicPlayer.html#aa665a49fb26060b4ad94eb79d65c1808" title="Lifecycle: sends the queued events, advances the fades and drops finished tracks." alt="" coords="281,472,426,517"/>
+<area shape="poly" id="edge10_Node000001_Node000165" title=" " alt="" coords="529,429,472,462,427,478,424,474,470,457,533,426"/>
+<area shape="rect" id="Node000166" href="$classinput_1_1InputExtension.html#adf16d4beb0a037099f344a0fd206998a" title="Called every frame after all node ticks, before the layer stack ticks." alt="" coords="274,541,433,586"/>
+<area shape="poly" id="edge11_Node000001_Node000166" title=" " alt="" coords="553,431,521,484,498,509,472,531,435,550,432,545,470,527,495,505,517,480,549,434"/>
+<area shape="rect" id="Node000061" href="$classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame." alt="" coords="284,610,422,638"/>
+<area shape="poly" id="edge12_Node000001_Node000061" title=" " alt="" coords="561,432,551,473,534,518,508,563,473,600,449,614,424,622,422,617,447,609,469,596,504,560,529,516,546,471,558,436"/>
+<area shape="rect" id="Node000167" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="The editor tick: previews, camera, tools, transforms, ruler and Inspector." alt="" coords="271,662,436,690"/>
+<area shape="poly" id="edge13_Node000001_Node000167" title=" " alt="" coords="564,432,558,482,541,541,514,600,495,627,473,651,456,662,437,670,436,665,453,658,469,647,491,624,510,598,536,539,552,481,561,437"/>
+<area shape="rect" id="Node000168" href="$classaudio_1_1AudioEmitterBase.html#a6cf66accbba96353b08a12ba6076fce5" title="Sends position, velocity and direction to FMOD, using the candidate closest to any listener." alt="" coords="262,717,444,762"/>
+<area shape="poly" id="edge15_Node000001_Node000168" title=" " alt="" coords="566,432,561,490,547,562,535,600,519,637,498,672,473,703,446,722,444,717,469,699,494,669,514,635,530,598,542,561,556,490,563,436"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="25,352,168,397"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="264,376,169,377,167,372,268,373"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="29,420,164,448"/>
+<area shape="poly" id="edge9_Node000164_Node000010" title=" " alt="" coords="263,436,166,437,164,432,267,433"/>
+<area shape="rect" id="Node000053" href="$classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active." alt="" coords="16,648,177,693"/>
+<area shape="poly" id="edge14_Node000167_Node000053" title=" " alt="" coords="253,675,178,675,177,669,257,672"/>
+<area shape="rect" id="Node000169" href="$classaudio_1_1AudioEmitterBase.html#aaaaecea7eb7f12364a531246a8e63dd2" title="Lifecycle: moves the playing instance after everything else moved." alt="" coords="5,717,188,762"/>
+<area shape="poly" id="edge16_Node000168_Node000169" title=" " alt="" coords="244,740,189,742,188,737,249,739"/>
+<area shape="rect" id="Node000170" href="$classaudio_1_1AudioEmitterBase.html#a235636c6e255ac828d463cb1e3223ac1" title="Starts the event, stopping the instance this node was already playing." alt="" coords="5,787,188,831"/>
+<area shape="poly" id="edge17_Node000168_Node000170" title=" " alt="" coords="255,766,183,789,181,783,250,767"/>
+</map>

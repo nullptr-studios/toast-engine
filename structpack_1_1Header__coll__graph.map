@@ -1,0 +1,7 @@
+<map id="pack::Header" name="pack::Header">
+<area shape="rect" id="Node000001" title="The two variable fields of the 20&#45;byte pack header." alt="" coords="66,106,173,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,45,85,81,106,105,101,106,81,83,64,50"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,234,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,46,156,84,135,108,132,103,152,80,170,49"/>
+</map>

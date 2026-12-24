@@ -1,5 +1,27 @@
 var classassets_1_1HandleBase =
 [
+    [ "HandleBase", "classassets_1_1HandleBase.html#a70398d8650e64f467051f018ab544fec", null ],
     [ "HandleBase", "classassets_1_1HandleBase.html#a15f39c16ee10b338f9b7671d80b5cdcb", null ],
-    [ "onChangeCallback", "classassets_1_1HandleBase.html#a0b98c112b08598835ffcc3c66e9a0aa2", null ]
+    [ "~HandleBase", "classassets_1_1HandleBase.html#a94e3a0359683b0bc610c34be0b3f77d0", null ],
+    [ "HandleBase", "classassets_1_1HandleBase.html#a35c8d091f033a409cef74564d556a863", null ],
+    [ "HandleBase", "classassets_1_1HandleBase.html#ae7281adbff41e7a6bed3937cebf550ca", null ],
+    [ "operator=", "classassets_1_1HandleBase.html#a411110c04df0be059834a08e5a39141e", null ],
+    [ "operator=", "classassets_1_1HandleBase.html#a3b8a7ed6dd086bb61aa049b0be67cbde", null ],
+    [ "onChangeCallback", "classassets_1_1HandleBase.html#a0b98c112b08598835ffcc3c66e9a0aa2", null ],
+    [ "hasValue", "classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526", null ],
+    [ "uid", "classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f", null ],
+    [ "path", "classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e", null ],
+    [ "get", "classassets_1_1HandleBase.html#a44fce60ee05aeea6d6ce3160b362b04f", null ],
+    [ "get", "classassets_1_1HandleBase.html#a329bc590c6ba11e4bc7de2e80b730b9b", null ],
+    [ "operator->", "classassets_1_1HandleBase.html#a08a9c48e491515f0f93fd352c75ae926", null ],
+    [ "operator->", "classassets_1_1HandleBase.html#a82f67ce973d1abec90b0e977ec4f6389", null ],
+    [ "operator==", "classassets_1_1HandleBase.html#a7d37d8adaed5c726dcaa3ac2cff8283a", null ],
+    [ "operator<", "classassets_1_1HandleBase.html#a5f69d7e7d2368f3fe9b466e1058b30b3", null ],
+    [ "dispatchOnChange", "classassets_1_1HandleBase.html#a3fb641d558f69b75a7d892d8c6bd1165", null ],
+    [ "m_asset", "classassets_1_1HandleBase.html#a96c8d0279d2831bab1018f660cb9bafa", null ],
+    [ "m_uid", "classassets_1_1HandleBase.html#ac1a391fb64d4d48308b71fc8ae246522", null ],
+    [ "m_uri", "classassets_1_1HandleBase.html#a700ae1e1b259ef4f7802c76ba9e8868a", null ],
+    [ "m_callbacks", "classassets_1_1HandleBase.html#a848ca99c38676bbdde421fd1f1922f67", null ],
+    [ "m_pending", "classassets_1_1HandleBase.html#ad932f682e57159e043196674135ad73f", null ],
+    [ "m_pending_lock", "classassets_1_1HandleBase.html#a69144fadf4a4c30fe9b9942487a89575", null ]
 ];

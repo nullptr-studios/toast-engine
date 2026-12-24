@@ -1,11 +1,23 @@
 <map id="engine/src/toast/uri_handler.hpp" name="engine/src/toast/uri_handler.hpp">
-<area shape="rect" id="Node000001" title="Handles URI parsing and path resolution for asset, artwork, and node protocols." alt="" coords="101,5,247,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,71,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,51,74,92,71,87,135,50"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="94,98,152,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,49,141,86,138,83,158,52"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="176,98,273,126"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,48,211,85,206,84,186,53"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="296,98,356,126"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="215,48,291,90,286,91,214,53"/>
+<area shape="rect" id="Node000001" title="scheme://path URIs that map to folders on disk, such as project:// and core://" alt="" coords="334,5,480,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/filesystem.html" title=" " alt="" coords="5,98,95,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="333,48,111,99,109,94,334,43"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="119,98,205,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="340,52,216,95,214,90,345,49"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="229,98,303,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="372,50,303,92,300,88,367,52"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="328,98,386,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="396,49,375,87,371,83,392,52"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="410,98,506,126"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="422,48,444,85,439,84,420,53"/>
+<area shape="rect" id="Node000007" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="530,98,658,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="457,48,553,91,548,92,456,53"/>
+<area shape="rect" id="Node000008" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="682,98,804,126"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="481,44,677,93,672,94,481,50"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="828,98,890,126"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="481,36,631,59,815,97,810,98,630,64,481,41"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="662,174,731,201"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="737,125,714,163,712,158,733,128"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="756,174,821,201"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="753,124,775,161,770,159,750,129"/>
 </map>

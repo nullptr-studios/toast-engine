@@ -1,0 +1,13 @@
+<map id="toast::gizmo::rotate" name="toast::gizmo::rotate">
+<area shape="rect" id="Node000001" title="Shows a rotate gizmo." alt="" coords="5,68,155,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="42,68,37,59,41,49,56,43,80,41,106,44,121,52,116,53,104,49,80,47,57,49,45,53,42,59,48,67"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo.html#a58aa3c31df15ab36113642cac9f183fa" title="Shows a custom gizmo, see IGizmos::custom()." alt="" coords="218,29,376,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,66,205,59,200,61,156,71"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1gizmo.html#ab500069e2c053dfdd85413d131f3f41b" title="Builds the standard rotate gizmo: one ring per axis (handles 0&#45;2)." alt="" coords="203,105,392,133"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="155,92,201,102,195,102,155,97"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="260,28,254,20,259,11,274,5,297,3,323,5,338,14,333,14,321,10,297,8,275,10,263,15,260,20,265,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="440,29,585,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="376,41,427,43,422,44,377,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="475,28,470,20,474,11,489,5,513,3,538,5,553,14,548,14,537,10,513,8,490,10,478,15,475,20,480,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="260,104,254,96,259,87,274,81,297,79,323,81,338,90,333,90,321,86,297,84,275,86,263,91,260,96,265,106"/>
+</map>

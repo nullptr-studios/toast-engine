@@ -1,0 +1,54 @@
+<map id="scripting::nodeProxyNewindex" name="scripting::nodeProxyNewindex">
+<area shape="rect" id="Node000001" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="5,427,225,454"/>
+<area shape="poly" id="edge26_Node000001_Node000001" title=" " alt="" coords="70,427,63,418,69,408,87,402,115,400,145,402,163,410,159,413,144,408,115,405,88,407,73,412,69,417,76,425"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="312,17,440,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,426,133,367,163,280,208,183,237,135,271,92,297,69,329,50,326,55,300,73,275,96,242,138,213,185,168,282,138,369,122,427"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1AssetProxy.html#ab6fdeaaece5e33098204a5b0b2a1ec9f" title="Checks the asset against a reflected field type like assets::Handle&lt;Texture&gt;." alt="" coords="297,106,455,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="118,425,135,375,165,304,210,228,239,192,271,161,284,154,281,158,274,165,243,196,215,231,170,307,140,377,123,427"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1FieldInfo.html#a9457965795b0edf5077cd8bf0bfab51b" title="Whether the field has a named attribute." alt="" coords="273,175,479,202"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="119,425,139,383,171,326,215,265,242,237,271,213,284,207,280,211,274,217,245,241,219,268,175,329,143,386,124,427"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="311,227,440,254"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="122,425,145,391,178,348,221,302,271,264,298,253,295,257,274,268,225,306,182,351,149,394,127,427"/>
+<area shape="rect" id="Node000011" href="$namespacescripting_1_1__detail.html#af40ec2f480ef2f37bf98b3b72dde16d5" title="toast::Box&lt;toast::Light&gt; to Light" alt="" coords="311,302,440,347"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="139,424,199,391,272,357,299,348,295,351,274,362,202,396,143,428"/>
+<area shape="rect" id="Node000012" href="$structtoast_1_1FieldInfo.html#add709b4ac6d3ec2545091d4012768319" title="Whether the field is a single Box&lt;T&gt; reference to another node." alt="" coords="290,372,462,416"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="195,424,276,410,273,414,198,428"/>
+<area shape="rect" id="Node000013" href="$namespacescripting_1_1__detail.html#ae921c82a914eecb0b91db775e7b455d5" title="Finds a reflected field by name, also trying m_ + key so scripts can write self.speed for m_speed." alt="" coords="311,465,440,510"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="195,452,298,471,294,474,197,457"/>
+<area shape="rect" id="Node000014" href="$namespacescripting_1_1__detail.html#a2d50071a606920e11cb59953e7c4ec0a" title="Reflection entry for a type name, trying it as written and then with toast:: in front." alt="" coords="310,558,442,603"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="143,452,321,549,317,552,143,458"/>
+<area shape="rect" id="Node000016" href="$namespacescripting_1_1__detail.html#ab9d7219f72f45fcec696794899865f18" title="Converts a Lua table to the std::vector an array field expects, raising on a bad element." alt="" coords="311,652,440,696"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="126,452,187,526,228,571,274,613,317,643,312,644,271,617,225,575,183,529,126,457"/>
+<area shape="rect" id="Node000017" href="$namespacescripting_1_1bindings.html#a687916233d2c586fe8408c6a23ec03ec" title="Offers node.key = value to every toast::lua::nodeAssignFallback() in registration order." alt="" coords="306,745,446,790"/>
+<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="121,452,143,500,175,566,219,639,246,675,274,707,313,737,307,737,271,710,242,678,215,642,170,569,138,502,121,457"/>
+<area shape="rect" id="Node000020" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="291,837,460,865"/>
+<area shape="poly" id="edge27_Node000001_Node000020" title=" " alt="" coords="119,452,135,516,163,607,184,658,209,708,239,757,275,800,294,816,317,831,312,831,291,820,271,804,235,760,204,711,179,660,158,609,130,517,119,458"/>
+<area shape="rect" id="Node000048" href="$classscripting_1_1AssetProxy.html#a7d14b60f8ad35f26b6bdd4550052a753" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="283,889,468,917"/>
+<area shape="poly" id="edge31_Node000001_Node000048" title=" " alt="" coords="117,452,127,529,135,583,149,642,169,705,195,767,230,825,275,875,281,882,275,880,271,878,226,828,191,769,164,707,144,644,130,584,121,530,117,457"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="563,5,701,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="439,26,550,22,545,25,442,31"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#aec4c0e42f9eabee0db4a22a975953ac5" title="Asset type name a field like std::vector&lt;assets::Handle&lt;ns::MeshData&gt;&gt; expects." alt="" coords="562,81,702,126"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="454,118,549,110,545,113,457,123"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="586,149,679,177"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="454,137,572,154,568,156,456,142"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="583,80,582,71,590,62,607,56,632,54,660,57,678,65,673,66,659,62,632,59,608,61,593,66,587,72,589,81"/>
+<area shape="rect" id="Node000009" href="$structtoast_1_1FieldInfo.html#aca420f1cdacb8f0868684d1306582e4f" title="Returns the attributes as an object, accepting both {...} and [{...}]." alt="" coords="527,201,737,229"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="479,197,514,201,509,204,481,202"/>
+<area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="327,301,326,292,334,283,351,277,376,276,403,278,421,286,416,288,402,283,376,281,352,283,337,288,331,294,332,302"/>
+<area shape="poly" id="edge14_Node000013_Node000013" title=" " alt="" coords="327,464,326,455,334,446,351,440,376,438,403,441,421,449,416,450,402,446,376,443,352,445,337,450,331,456,332,465"/>
+<area shape="poly" id="edge16_Node000014_Node000014" title=" " alt="" coords="327,557,326,548,334,539,351,533,376,532,403,534,421,542,416,544,402,539,376,537,352,539,337,544,331,550,332,558"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1NodeRegistry.html#aadae75ae8709fbd9daddf1c2f38453db" title="Looks a type up by name, following aliases." alt="" coords="557,558,707,603"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="441,578,544,579,539,582,442,583"/>
+<area shape="poly" id="edge19_Node000016_Node000016" title=" " alt="" coords="327,650,326,641,334,632,351,627,376,625,403,627,422,636,416,637,402,633,376,630,352,632,337,637,331,643,332,652"/>
+<area shape="poly" id="edge21_Node000017_Node000017" title=" " alt="" coords="327,743,326,735,334,726,351,720,376,718,403,721,422,730,416,730,402,726,376,723,352,725,337,730,331,736,332,745"/>
+<area shape="rect" id="Node000018" href="$namespacetoast_1_1lua_1_1__detail.html#a1d584d9c2151443b938c1af3f5e93501" title=" " alt="" coords="565,652,699,696"/>
+<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="433,742,526,706,553,699,548,701,528,711,435,747"/>
+<area shape="rect" id="Node000019" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="565,745,699,790"/>
+<area shape="poly" id="edge24_Node000017_Node000019" title=" " alt="" coords="446,765,552,767,547,768,447,770"/>
+<area shape="poly" id="edge23_Node000018_Node000018" title=" " alt="" coords="584,650,582,641,590,632,607,627,632,625,660,627,678,636,673,636,659,633,632,630,608,632,593,637,587,643,588,652"/>
+<area shape="poly" id="edge25_Node000019_Node000019" title=" " alt="" coords="584,743,582,735,590,726,607,720,632,718,660,721,678,730,673,730,659,726,632,723,608,725,593,730,587,736,588,746"/>
+<area shape="poly" id="edge30_Node000020_Node000020" title=" " alt="" coords="332,836,325,828,331,819,348,813,376,811,406,813,424,822,418,822,405,818,376,816,349,818,334,823,330,828,337,838"/>
+<area shape="rect" id="Node000021" href="$namespacescripting.html#ad16c6748a7988545ba49c3db828524b7" title="The node behind a script&#39;s self table." alt="" coords="536,837,728,865"/>
+<area shape="poly" id="edge28_Node000020_Node000021" title=" " alt="" coords="461,849,524,851,518,851,461,854"/>
+<area shape="poly" id="edge29_Node000021_Node000021" title=" " alt="" coords="588,836,581,828,587,819,604,813,632,811,662,813,680,822,675,822,661,818,632,816,605,818,590,823,587,828,593,838"/>
+</map>

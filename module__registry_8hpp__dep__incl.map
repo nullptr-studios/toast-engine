@@ -1,0 +1,37 @@
+<map id="engine/src/toast/module_registry.hpp" name="engine/src/toast/module_registry.hpp">
+<area shape="rect" id="Node000001" title="Engine&#45;internal side of the module system: allocating ids and running unload steps." alt="" coords="1696,5,1874,50"/>
+<area shape="rect" id="Node000002" href="$application_8cpp.html" title=" " alt="" coords="5,106,234,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1677,30,1427,36,1071,46,662,66,452,82,246,101,190,108,189,103,246,95,452,76,662,61,1071,41,1426,30,1683,29"/>
+<area shape="rect" id="Node000003" href="$asset__manager_8cpp.html" title=" " alt="" coords="258,98,429,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1677,29,1456,34,1148,44,797,65,618,80,443,101,430,103,429,97,442,95,617,75,797,59,1148,38,1455,29,1683,29"/>
+<area shape="rect" id="Node000004" href="$asset__registry_8cpp.html" title=" " alt="" coords="454,98,625,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1677,30,1485,37,1226,48,933,68,637,101,626,102,625,97,636,95,932,63,1225,43,1485,32,1682,30"/>
+<area shape="rect" id="Node000005" href="$draw_8cpp.html" title=" " alt="" coords="650,98,819,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1678,32,1517,41,1305,53,1068,72,831,101,820,102,819,97,830,95,1068,67,1304,48,1517,35,1683,32"/>
+<area shape="rect" id="Node000006" href="$node__handles_8cpp.html" title=" " alt="" coords="843,98,1012,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1683,34,1385,59,1205,77,1025,101,1013,103,1012,97,1024,95,1204,72,1385,53,1678,35"/>
+<area shape="rect" id="Node000007" href="$engine_8cpp.html" title=" " alt="" coords="1037,106,1237,134"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1683,40,1481,68,1249,101,1203,109,1203,103,1248,95,1480,62,1678,41"/>
+<area shape="rect" id="Node000008" href="$proto__event_8cpp.html" title="Listeners created through the C API are plain event::Listener objects kept in a map by handle,..." alt="" coords="1261,98,1434,143"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1683,50,1447,101,1435,103,1434,98,1446,95,1678,50"/>
+<area shape="rect" id="Node000009" href="$extension__manager_8cpp.html" title="Folder layout under the cache, per extension id:" alt="" coords="1458,98,1658,143"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1719,56,1613,100,1612,95,1714,57"/>
+<area shape="rect" id="Node000010" href="$module_8cpp.html" title=" " alt="" coords="1682,106,1888,134"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1787,64,1787,108,1783,104,1783,68"/>
+<area shape="rect" id="Node000011" href="$reflect__node_8cpp.html" title=" " alt="" coords="1912,98,2082,143"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1850,54,1949,98,1943,97,1849,59"/>
+<area shape="rect" id="Node000012" href="$lua_8cpp.html" title=" " alt="" coords="2106,98,2291,143"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1890,49,2108,99,2102,99,1889,54"/>
+<area shape="rect" id="Node000013" href="$lua__event_8cpp.html" title=" " alt="" coords="2315,98,2500,143"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1890,38,2083,62,2304,95,2317,100,2312,100,2303,101,2082,68,1889,44"/>
+<area shape="rect" id="Node000014" href="$services_8cpp.html" title=" " alt="" coords="2524,106,2734,134"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1889,33,2171,57,2342,74,2513,95,2565,106,2559,106,2512,101,2342,80,2171,62,1889,39"/>
+<area shape="rect" id="Node000015" href="$commands_8cpp.html" title=" " alt="" coords="2758,98,2940,143"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1889,29,2268,49,2507,68,2747,95,2760,100,2755,100,2746,101,2506,73,2267,54,1889,35"/>
+<area shape="rect" id="Node000016" href="$uri__handler_8cpp.html" title=" " alt="" coords="2964,98,3110,143"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1889,26,2087,29,2352,39,2651,60,2803,76,2952,95,2966,100,2961,100,2951,101,2802,81,2650,65,2351,44,2087,34,1889,31"/>
+<area shape="rect" id="Node000017" href="$owners_8cpp.html" title=" " alt="" coords="3134,98,3300,143"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1890,26,2114,28,2420,37,2769,58,2948,75,3123,95,3137,100,3131,100,3122,101,2947,80,2769,64,2420,43,2113,33,1890,31"/>
+<area shape="rect" id="Node000018" href="$picking_8cpp.html" title=" " alt="" coords="3324,98,3489,143"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="1889,29,2609,51,3015,71,3184,82,3312,95,3326,100,3321,100,3311,101,3183,88,3015,76,2609,56,1889,34"/>
+</map>

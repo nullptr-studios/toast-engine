@@ -1,12 +1,27 @@
 <map id="event::AddSignalConnection" name="event::AddSignalConnection">
-<area shape="rect" id="Node000001" title=" " alt="" coords="191,306,395,334"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,183,277,211"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,218,279,305,274,306,168,223"/>
-<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title=" " alt="" coords="56,5,215,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="138,47,143,183,138,182,135,51"/>
-<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for all events. Derive your event type as struct Derived : Event&lt;Derived&gt;." alt="" coords="157,82,298,110"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="163,40,214,81,209,83,163,46"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="208,120,155,184,151,181,204,124"/>
-<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html" title=" " alt="" coords="300,183,387,211"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="335,224,301,307,297,304,330,226"/>
+<area shape="rect" id="Node000001" title="Editor to engine: connect a signal to a function, as an editor connection." alt="" coords="1023,237,1228,265"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="600,57,871,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="887,74,946,88,1001,110,1040,139,1074,173,1119,238,1113,236,1070,177,1037,143,998,115,944,93,887,80"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,12,364,11,471,16,576,27,637,39,693,56,688,57,635,44,576,32,470,22,364,16,181,17"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="229,44,370,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,34,230,44,226,46,181,39"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,76,115,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="129,94,229,106,340,108,451,103,644,84,639,87,451,108,340,113,228,111,131,99"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,82,204,72,230,69,226,72,205,77,132,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="385,58,602,66,597,68,386,63"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="692,157,779,185"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="794,163,892,162,946,167,1000,178,1031,189,1060,204,1108,237,1103,236,1058,209,1029,194,999,183,946,172,891,167,795,168"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="248,168,350,196"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="365,178,694,170,690,174,366,183"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="692,237,779,265"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="794,249,1025,251,1020,251,795,254"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="230,229,368,274"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="384,249,694,250,690,253,384,254"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="711,293,760,321"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="776,302,877,294,999,279,1069,266,1074,265,1000,284,878,300,776,308"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="660,345,811,390"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="826,359,911,346,998,323,1057,294,1103,266,1108,265,1060,299,1000,328,912,352,827,364"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="235,353,364,381"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="379,365,662,367,657,367,379,370"/>
 </map>

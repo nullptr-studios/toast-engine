@@ -1,0 +1,13 @@
+<map id="toast::Volume::updateInspectorMessages" name="toast::Volume::updateInspectorMessages">
+<area shape="rect" id="Node000001" title="Flags a negative blend distance (id 13) and zero scale on a non&#45;global volume (id 14)." alt="" coords="5,96,230,141"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a3f5418e3ee4c9ab0524ce7b707952c64" title="Shows a message in the inspector, replacing any message with the same id." alt="" coords="292,5,480,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,93,277,60,302,54,297,56,279,65,184,98"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/isfinite.html#" title=" " alt="" coords="340,74,433,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,103,326,94,321,96,231,108"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#afe05752a3572bacbdf0284462d3c2373" title="Removes a message added with addInspectorMessage(), matched by id." alt="" coords="279,125,494,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="230,128,266,134,261,135,230,133"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="278,194,495,222"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="170,139,279,180,305,190,300,190,277,185,170,144"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Node3D.html#ae3768f92df364e834c6ca9a8e0c8aab5" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="543,185,777,230"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="496,205,530,208,525,208,496,210"/>
+</map>

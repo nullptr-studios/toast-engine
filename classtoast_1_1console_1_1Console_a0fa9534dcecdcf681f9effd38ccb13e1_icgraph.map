@@ -1,0 +1,7 @@
+<map id="toast::console::Console::moveSelection" name="toast::console::Console::moveSelection">
+<area shape="rect" id="Node000001" title="Moves the highlighted entry, wrapping around." alt="" coords="446,5,618,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#ac575722d38a535e18790e9a82233386e" title="Handles a key while open, caller holds the lock." alt="" coords="226,5,398,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="428,28,398,30,398,25,433,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#a173961bacf10a68338d3c746bf1b29e1" title="Handles a key event." alt="" coords="5,5,178,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="207,28,178,30,178,25,213,27"/>
+</map>

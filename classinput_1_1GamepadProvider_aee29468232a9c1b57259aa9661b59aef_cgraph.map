@@ -1,0 +1,25 @@
+<map id="input::GamepadProvider::refresh" name="input::GamepadProvider::refresh">
+<area shape="rect" id="Node000001" title="Updates SDL, opens and closes pads, and sends GamepadChanged." alt="" coords="5,117,185,162"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#a2522242c4b133ee2fd476781b6ba74d8" title="Returns the registry in use." alt="" coords="252,5,414,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,115,178,87,232,60,249,54,245,58,234,65,181,92,134,119"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1DeviceRegistry.html#a2550e62aacd4ef480c96772d90d8ccf0" title="Asks the filters about a pad." alt="" coords="252,75,414,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,121,239,113,235,116,186,126"/>
+<area shape="rect" id="Node000006" href="$namespaceinput_1_1__detail.html#a89c6d77feb1c590480971daeffd988ca" title="Collects what filters and GamepadChanged need." alt="" coords="233,167,433,195"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="185,153,237,163,232,165,186,158"/>
+<area shape="rect" id="Node000007" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="284,243,382,271"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="143,160,291,234,287,237,142,165"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1DeviceRegistry.html#a07afb18246f7b17a8385c7e90a7bc0f9" title="Makes an empty registry and the current one." alt="" coords="500,5,661,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="413,25,487,27,482,29,415,30"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="508,83,653,111"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="414,94,495,96,490,98,415,100"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="292,166,286,158,291,149,307,143,333,141,361,143,377,152,372,152,359,148,333,146,308,148,294,153,291,158,297,167"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="292,242,286,234,291,225,307,219,333,217,361,219,377,228,372,228,359,224,333,222,308,224,294,229,291,234,297,243"/>
+<area shape="rect" id="Node000008" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="496,191,666,219"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="381,244,499,222,494,223,383,249"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="531,243,630,271"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="382,254,518,257,512,257,382,260"/>
+<area shape="rect" id="Node000010" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="481,319,680,347"/>
+<area shape="poly" id="edge11_Node000007_Node000010" title=" " alt="" coords="381,269,521,314,516,314,380,274"/>
+<area shape="poly" id="edge9_Node000008_Node000008" title=" " alt="" coords="538,190,532,182,537,173,554,167,581,165,610,167,627,176,622,176,608,172,581,170,555,172,540,177,537,182,543,191"/>
+<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="538,318,532,310,537,301,554,295,581,293,610,295,627,304,622,303,608,300,581,298,555,300,540,305,537,310,543,320"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="toast::ProjectSettings::find" name="toast::ProjectSettings::find">
+<area shape="rect" id="Node000001" title="Finds the project file in a folder." alt="" coords="254,57,414,102"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="370,42,357,38,334,35,313,37,299,42,294,48,295,58,290,55,289,47,296,38,311,32,334,30,359,33,375,42"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="38,5,173,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="236,54,205,47,164,36,164,31,206,42,241,53"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a172f7a2ac76708196ccfcc4de99d6e60" title="Re&#45;reads the project file and re&#45;registers its asset databases." alt="" coords="5,57,206,102"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="236,80,206,82,205,77,241,78"/>
+<area shape="rect" id="Node000004" href="$engine_8cpp.html#ad8cfe78018764d2741e15c7ebc2d1cf8" title="Lists the extensions a project would build, without an engine running." alt="" coords="22,149,189,177"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="260,107,147,151,145,146,254,107"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="143,134,131,130,105,128,82,130,69,135,65,140,71,149,66,148,60,140,65,131,81,125,106,123,132,125,148,134"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="toast::console::LineEditor::set" name="toast::console::LineEditor::set">
+<area shape="rect" id="Node000001" title="Replaces the whole line and puts the cursor at the end." alt="" coords="666,83,880,111"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Console.html#a5c53864144b725ad2935b1f3e6c4f179" title="Puts a completion entry into the line, adding a space after variables and functions." alt="" coords="446,11,618,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="701,79,618,59,619,53,706,79"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="226,75,398,119"/>
+<area shape="poly" id="edge4_Node000001_Node000007" title=" " alt="" coords="648,98,399,100,398,94,653,96"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1console_1_1Console.html#a4f8c614bf59803382699d5fe0a1a432b" title="Steps through history, saving the unfinished line on the way in." alt="" coords="446,135,618,179"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="703,115,619,138,618,133,697,115"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Console.html#a5fc8f4607dbfc96b0784e12833f45637" title="Accepts or cycles completions (Tab), caller holds the lock." alt="" coords="226,5,398,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="428,31,399,32,398,27,433,30"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1Console.html#ac575722d38a535e18790e9a82233386e" title="Handles a key while open, caller holds the lock." alt="" coords="5,75,178,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="222,56,166,76,164,72,227,54"/>
+<area shape="poly" id="edge5_Node000007_Node000004" title=" " alt="" coords="207,98,178,100,178,94,213,96"/>
+<area shape="poly" id="edge7_Node000008_Node000004" title=" " alt="" coords="428,153,331,148,225,134,172,123,172,117,226,129,331,143,433,153"/>
+</map>

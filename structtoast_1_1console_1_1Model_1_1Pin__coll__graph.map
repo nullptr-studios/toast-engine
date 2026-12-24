@@ -1,0 +1,9 @@
+<map id="toast::console::Model::Pin" name="toast::console::Model::Pin">
+<area shape="rect" id="Node000001" title="Something show keeps on screen." alt="" coords="27,200,215,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,99,118,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,139,98,175,113,200,108,199,93,177,80,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,99,72,98,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="142,99,191,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,140,129,201,125,198,152,142"/>
+</map>

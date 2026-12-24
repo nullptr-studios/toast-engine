@@ -1,0 +1,14 @@
+<map id="assets::Schema::Schema" name="assets::Schema::Schema">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,52,189,80"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Schema.html#a5e60bec2380e656feccd3f5b7a331428" title="Returns the top&#45;level fields in JSON object order (nlohmann sorts keys, so alphabetical)." alt="" coords="544,11,711,39"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,49,178,30,236,14,313,5,390,3,532,12,526,13,390,8,313,10,237,19,179,35,130,54"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Schema.html#abd6aab28074d021ed33da72c381465a9" title="Parses every object&#45;valued member of a properties object into out." alt="" coords="257,104,462,132"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="171,78,274,100,269,102,171,83"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1Schema.html#a285d9d5b09b80201f83376f9fb7b7117" title="Copies definition fields into object fields that name a struct_type, recursively." alt="" coords="237,52,483,80"/>
+<area shape="poly" id="edge5_Node000001_Node000009" title=" " alt="" coords="189,63,223,65,218,67,190,69"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1Schema.html#a19ca66170c37e7a27de5925d361d02b8" title="Turns one JSON property into a SchemaField." alt="" coords="531,96,724,140"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="463,124,518,127,513,127,463,130"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="528,109,478,112,478,106,533,109"/>
+<area shape="poly" id="edge6_Node000009_Node000002" title=" " alt="" coords="453,49,532,39,527,40,454,54"/>
+<area shape="poly" id="edge7_Node000009_Node000009" title=" " alt="" coords="315,51,308,43,314,34,331,28,360,26,391,28,409,37,403,37,389,33,360,31,332,33,317,38,313,43,320,52"/>
+</map>

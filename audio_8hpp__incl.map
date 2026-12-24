@@ -1,0 +1,18 @@
+<map id="toast&#45;fmod/src/audio/audio.hpp" name="toast&#45;fmod/src/audio/audio.hpp">
+<area shape="rect" id="Node000001" title="The C++ API for playing sounds, what other extensions and games call." alt="" coords="61,5,217,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="5,98,102,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,53,80,88,76,85,118,48"/>
+<area shape="rect" id="Node000003" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="71,174,193,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,48,136,159,131,157,136,52"/>
+<area shape="rect" id="Node000006" href="$uid_8hpp.html" title="64&#45;bit unique ids for nodes and assets, written as 11&#45;character base64url text" alt="" coords="190,98,296,126"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="166,48,217,88,212,89,166,53"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="52,249,122,277"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="126,200,105,238,101,234,122,203"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="146,249,212,277"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="142,200,165,237,160,236,139,204"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="221,128,166,167,163,163,225,125"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="217,174,282,201"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="245,124,249,159,244,157,243,128"/>
+<area shape="rect" id="Node000008" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="307,174,435,201"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="266,124,338,165,333,166,265,129"/>
+</map>

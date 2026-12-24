@@ -1,0 +1,12 @@
+<map id="logging::Logger::writeFrame" name="logging::Logger::writeFrame">
+<area shape="rect" id="Node000001" title="Writes one length&#45;prefixed frame, caller holds send_mutex." alt="" coords="498,57,701,85"/>
+<area shape="rect" id="Node000002" href="$classlogging_1_1Logger.html#a60105c9e5ad8ded03eebfe53c0c0dac1" title="The drain job: sends batches until the queue is empty, then releases the slot." alt="" coords="273,29,436,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="480,58,436,55,436,50,485,58"/>
+<area shape="rect" id="Node000028" href="$classlogging_1_1Logger.html#a3bc0ffdd161317cea498758c73a1d114" title="Sends batches until target records are out or deadline passes, caller holds send_mutex." alt="" coords="259,83,450,110"/>
+<area shape="poly" id="edge4_Node000001_Node000028" title=" " alt="" coords="485,83,451,89,450,84,480,83"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="395,14,382,10,354,8,329,10,315,15,311,20,317,30,312,28,306,20,311,11,328,5,354,3,383,5,400,14"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#a4da4896a73d23199cce57e9da13de9b5" title="Connects to the server: up to 10 attempts, 1 s apart, with a 1 s send timeout once connected." alt="" coords="5,18,211,63"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="255,43,211,44,211,39,260,42"/>
+<area shape="rect" id="Node000029" href="$classlogging_1_1Logger.html#a0db6943ec22cebfe51c9283d6508a07a" title="Claims the drain slot, flushes synchronously, sends the goodbye frame and closes the socket." alt="" coords="29,87,187,114"/>
+<area shape="poly" id="edge5_Node000028_Node000029" title=" " alt="" coords="240,98,187,102,187,97,246,98"/>
+</map>

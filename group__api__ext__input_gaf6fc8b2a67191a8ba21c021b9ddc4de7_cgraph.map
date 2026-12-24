@@ -1,0 +1,8 @@
+<map id="input::setDeviceEnabled" name="input::setDeviceEnabled">
+<area shape="rect" id="Node000001" title="Turns a device off or on again." alt="" coords="5,29,185,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="57,29,51,20,56,11,71,5,95,3,121,5,136,14,131,14,119,10,95,8,72,10,60,15,57,20,62,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1DeviceRegistry.html#a09bead07cf8d7e979eef7e8b63ed5852" title="Finds a device." alt="" coords="233,21,394,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,41,220,43,214,43,185,46"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="442,29,583,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,41,429,43,424,43,395,46"/>
+</map>

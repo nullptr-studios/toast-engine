@@ -1,0 +1,12 @@
+<map id="toast::EditorCameraController::configure" name="toast::EditorCameraController::configure">
+<area shape="rect" id="Node000001" title="Applies the camera settings from the viewport toolbar (SetEditorCameraSettings)." alt="" coords="5,65,221,110"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#ad6afc360a1a6d2619b7455e1c4faffa1" title="Returns the mode." alt="" coords="532,5,747,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,62,268,50,396,36,519,31,514,32,396,42,269,56,206,67"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#a3b9ad7bcc1cc22c189f9d66e01d2b90f" title="Changes mode, carrying the view across so the camera doesn&#39;t jump." alt="" coords="269,65,484,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,85,256,87,251,88,222,90"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1EditorCameraController.html#a7e6c54ea7cab71fa4ca1817bc0113a5e" title="Returns the movement speed." alt="" coords="269,135,484,179"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="201,108,277,130,271,131,201,113"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="477,62,527,53,521,55,478,67"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1EditorCameraController.html#a0e99754312a1e47c363cd59d6c388e74" title="Recomputes orbit radius, yaw and elevation from the current position." alt="" coords="532,75,747,119"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="484,89,519,92,514,93,485,94"/>
+</map>

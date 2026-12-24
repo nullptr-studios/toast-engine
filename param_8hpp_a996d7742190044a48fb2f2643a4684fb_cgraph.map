@@ -1,0 +1,13 @@
+<map id="toast::params::detail::parseValue" name="toast::params::detail::parseValue">
+<area shape="rect" id="Node000001" title="fromValue() that saturates integers to the field&#39;s range instead of failing" alt="" coords="5,101,162,146"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="257,5,346,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,98,158,70,209,43,244,32,240,35,211,48,161,75,118,102"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/for_each.html#" title=" " alt="" coords="223,57,380,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,102,228,88,223,91,163,107"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="258,109,344,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,121,245,122,240,124,162,126"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/max.html#" title=" " alt="" coords="210,161,393,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="162,139,228,156,223,158,162,144"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/min.html#" title=" " alt="" coords="212,213,391,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="117,143,161,172,211,198,231,208,226,208,209,203,158,176,116,149"/>
+</map>

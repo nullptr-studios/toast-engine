@@ -1,0 +1,10 @@
+<map id="toast::Workspace::gizmoUpdateDragPrimary" name="toast::Workspace::gizmoUpdateDragPrimary">
+<area shape="rect" id="Node000001" title="Applies the drag to the focused node only." alt="" coords="876,5,1105,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="569,14,828,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="858,28,829,30,829,25,863,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,14,271,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="551,23,521,25,319,25,271,26,271,21,319,20,521,20,556,23"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a3480ab4a3174c234b61556eb0914f669" title="Tracks Shift and Ctrl, and re&#45;applies a drag when either changes." alt="" coords="319,35,521,79"/>
+<area shape="poly" id="edge3_Node000002_Node000012" title=" " alt="" coords="556,43,522,49,521,44,551,43"/>
+<area shape="poly" id="edge4_Node000012_Node000003" title=" " alt="" coords="301,45,271,44,271,39,306,45"/>
+</map>

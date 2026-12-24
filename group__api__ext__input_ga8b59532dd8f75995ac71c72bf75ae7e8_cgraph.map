@@ -1,0 +1,7 @@
+<map id="input::trackpad::shutdown" name="input::trackpad::shutdown">
+<area shape="rect" id="Node000001" title="Destroys every tracker, before the library unloads." alt="" coords="5,29,196,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="61,29,55,20,60,11,75,5,101,3,128,5,144,14,138,14,126,10,100,8,76,10,63,15,60,20,66,29"/>
+<area shape="rect" id="Node000002" href="$trackpad_8cpp.html#a97873fd671133745d4fc5eb59187b2ab" title="Stops tracking and unhooks the window after its last tracker, from any thread." alt="" coords="244,29,418,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="196,41,231,43,225,43,196,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="291,28,285,20,290,11,306,5,331,3,358,5,374,14,369,14,357,10,331,8,307,10,294,15,290,20,296,30"/>
+</map>

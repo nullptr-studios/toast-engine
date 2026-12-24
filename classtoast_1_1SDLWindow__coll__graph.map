@@ -1,7 +1,9 @@
 <map id="toast::SDLWindow" name="toast::SDLWindow">
-<area shape="rect" id="Node000001" title=" " alt="" coords="90,106,228,134"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1IBaseWindow.html" title=" " alt="" coords="5,5,156,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,43,151,105,146,106,99,48"/>
-<area shape="rect" id="Node000003" href="$classevent_1_1Listener.html" title="manages the lifetime, subscription, and unsubscription of callbacks" alt="" coords="180,5,298,33"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,44,172,107,168,103,217,46"/>
+<area shape="rect" id="Node000001" title="The player&#39;s window, made by Engine::createWindow() (toast_create_window)." alt="" coords="127,207,266,234"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1IBaseWindow.html" title="A window the engine can poll &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main thread only&lt;/span&gt;." alt="" coords="5,106,156,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,141,183,205,178,207,106,146"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="29,5,132,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="82,46,83,106,78,105,79,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="179,106,294,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="228,147,204,208,200,204,223,149"/>
 </map>

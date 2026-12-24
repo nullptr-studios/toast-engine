@@ -1,0 +1,20 @@
+<map id="input::MouseProvider::MouseProvider" name="input::MouseProvider::MouseProvider">
+<area shape="rect" id="Node000001" title="Lists the keycodes and starts listening." alt="" coords="5,162,165,207"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="221,132,409,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,169,216,162,211,164,166,174"/>
+<area shape="rect" id="Node000011" href="$namespaceinput_1_1__detail.html#a2656e8c89eb11a75a0db56b8ad885959" title="Converts SDL&#39;s modifier bits to ours." alt="" coords="213,208,417,236"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="165,195,213,204,208,205,165,200"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="465,29,643,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="340,129,396,99,464,67,488,61,483,63,466,72,398,104,342,134"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="504,81,604,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="383,129,492,108,486,110,384,134"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="691,184,828,212"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="409,147,522,154,644,169,692,180,686,180,643,174,521,160,409,152"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="508,183,600,210"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="384,158,496,183,490,184,383,163"/>
+<area shape="rect" id="Node000010" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="468,235,641,262"/>
+<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="390,158,418,170,434,183,443,195,452,208,466,220,480,229,475,228,464,224,448,211,439,199,430,186,416,175,389,163"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="519,28,513,20,518,11,532,5,554,3,578,5,593,14,588,14,577,10,554,8,533,10,521,15,518,20,524,30"/>
+<area shape="poly" id="edge8_Node000010_Node000005" title=" " alt="" coords="613,231,683,216,688,216,613,237"/>
+<area shape="poly" id="edge10_Node000011_Node000011" title=" " alt="" coords="275,207,269,199,274,189,290,183,315,181,342,184,358,193,353,192,340,189,315,187,291,189,278,193,274,199,280,208"/>
+</map>

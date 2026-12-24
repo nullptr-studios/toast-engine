@@ -1,0 +1,17 @@
+<map id="steam::SteamAchievementStored" name="steam::SteamAchievementStored">
+<area shape="rect" id="Node000001" title="Steam saved an achievement." alt="" coords="122,341,362,369"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="24,224,271,268"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,278,234,341,228,341,176,283"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="71,50,62,81,53,121,53,162,59,181,68,198,96,222,91,224,64,201,54,183,48,163,48,120,57,80,73,44"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="68,114,209,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="98,44,134,113,129,114,98,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="231,5,291,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="275,44,291,79,301,120,301,162,296,183,286,201,273,215,258,226,255,221,270,211,281,198,291,181,296,162,295,121,286,81,274,49"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="233,46,155,116,152,112,236,41"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="95,153,87,163,78,176,74,187,78,198,87,211,101,223,96,224,84,215,73,201,69,187,73,173,83,160,98,149"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="331,232,418,260"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="349,269,260,343,257,338,344,271"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="342,106,481,151"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="402,164,381,233,376,230,398,168"/>
+</map>

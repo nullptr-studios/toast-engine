@@ -1,0 +1,9 @@
+<map id="toast::console::Result" name="toast::console::Result">
+<area shape="rect" id="Node000001" title="The outcome of a command, shown in the console log." alt="" coords="5,200,167,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="35,99,84,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,140,85,199,80,199,65,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="108,99,194,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="137,139,97,201,93,198,132,140"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="82,5,220,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="153,63,154,100,149,98,150,68"/>
+</map>

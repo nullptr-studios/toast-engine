@@ -1,0 +1,11 @@
+<map id="scripting::LuaState::retire" name="scripting::LuaState::retire">
+<area shape="rect" id="Node000001" title="Runs cleanup that has to touch an interpreter (unref, destroy tables) without blocking." alt="" coords="5,87,148,131"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a80edf18f5b2009a7096f8a4834d98a38" title="Locks an entry and records ownership on this thread; runs pending destroyers on the outermost lock." alt="" coords="196,56,338,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,95,183,92,178,93,149,100"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a27985e66ea59ee5b0587da81ddbb8363" title="Locks an interpreter, waiting only when that can&#39;t deadlock." alt="" coords="576,65,719,110"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="148,109,196,110,338,110,558,97,563,96,338,116,196,116,148,114"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a1455b0c92a2e8516e632c8373aa6cafb" title="Runs queued destroyers until none are left (a destroyer may queue more)." alt="" coords="386,5,528,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,57,368,51,374,50,339,62"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="529,48,564,61,559,61,529,53"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="573,86,354,83,354,78,578,85"/>
+</map>

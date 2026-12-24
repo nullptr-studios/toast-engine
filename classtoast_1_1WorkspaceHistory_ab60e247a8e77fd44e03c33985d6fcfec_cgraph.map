@@ -1,0 +1,26 @@
+<map id="toast::WorkspaceHistory::resolve" name="toast::WorkspaceHistory::resolve">
+<area shape="rect" id="Node000001" title="Finishes a pending merge with the user&#39;s conflict picks." alt="" coords="5,100,186,144"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="266,5,392,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,97,178,69,233,42,254,36,249,40,235,47,180,73,133,101"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceHistory.html#a918515cfd118f1d942054fecc8f7300d" title="Compares two snapshots by their binary form." alt="" coords="239,57,419,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,103,225,97,221,100,187,108"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="280,149,378,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,135,267,151,263,153,186,140"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1Prefab.html#a243f0ea64beaa61ec58d2f142fb95698" title="Parses the text after = &#160;into a value, the inverse of stringifyValue()." alt="" coords="234,222,424,267"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="140,142,274,213,269,216,139,147"/>
+<area shape="poly" id="edge9_Node000004_Node000004" title=" " alt="" coords="289,148,282,140,288,131,303,125,329,123,356,125,373,134,367,134,355,130,329,128,304,130,291,135,288,140,294,149"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="486,36,657,64"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="360,146,422,112,446,92,471,74,491,68,486,70,473,79,449,96,426,116,362,151"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="522,88,621,116"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="377,149,509,117,505,119,378,154"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="472,164,671,192"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="377,163,459,170,453,172,378,169"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="530,35,524,27,529,17,545,11,572,9,600,12,617,21,612,21,599,17,572,15,546,17,532,21,529,27,535,36"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="530,163,524,155,529,145,545,139,572,137,600,140,617,149,612,149,599,145,572,143,546,145,532,149,529,155,535,164"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="518,216,625,244"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="424,236,505,233,500,234,425,241"/>
+<area shape="rect" id="Node000010" href="$structtoast_1_1UID.html#a7d0d703f28faf39d59b97ab48105df8b" title="Replaces the value with a decoded one." alt="" coords="504,268,640,296"/>
+<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="424,256,491,269,486,269,424,262"/>
+<area shape="rect" id="Node000012" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="496,320,647,348"/>
+<area shape="poly" id="edge13_Node000008_Node000012" title=" " alt="" coords="377,265,473,305,500,316,494,315,471,310,376,270"/>
+</map>

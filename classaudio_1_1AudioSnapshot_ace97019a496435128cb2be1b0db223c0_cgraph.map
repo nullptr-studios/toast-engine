@@ -1,0 +1,11 @@
+<map id="audio::AudioSnapshot::setEnabled" name="audio::AudioSnapshot::setEnabled">
+<area shape="rect" id="Node000001" title="Starts or stops the snapshot." alt="" coords="5,41,168,86"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="216,16,396,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,49,203,46,198,47,169,54"/>
+<area shape="rect" id="Node000009" href="$classaudio_1_1AudioObject.html#a595957777308b073b049e317c10f6dc3" title="Returns the id FMOD finds the object by, which survives a rename in FMOD Studio." alt="" coords="234,71,378,115"/>
+<area shape="poly" id="edge3_Node000001_Node000009" title=" " alt="" coords="168,72,221,81,216,82,168,77"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="444,5,595,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="396,27,431,28,426,29,396,32"/>
+<area shape="rect" id="Node000010" href="$classaudio_1_1AudioObject.html#a1819c21496a0b05b63a2d25d8c97a1c7" title="Reads one string of the file." alt="" coords="448,75,592,119"/>
+<area shape="poly" id="edge4_Node000009_Node000010" title=" " alt="" coords="379,92,434,95,429,95,379,97"/>
+</map>

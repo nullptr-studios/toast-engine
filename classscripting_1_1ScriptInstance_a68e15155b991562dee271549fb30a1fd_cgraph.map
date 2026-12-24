@@ -1,0 +1,64 @@
+<map id="scripting::ScriptInstance::ScriptInstance" name="scripting::ScriptInstance::ScriptInstance">
+<area shape="rect" id="Node000001" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,900,183,945"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="233,393,410,438"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,899,301,451,306,454,108,901"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="514,648,608,676"/>
+<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="107,898,156,833,190,797,229,765,297,728,369,700,439,681,502,670,497,673,440,686,371,705,299,733,232,770,194,801,160,836,112,901"/>
+<area shape="rect" id="Node000204" href="$classassets_1_1Handle.html#a665d032c8bfc123000da80e346bf6fc6" title="Returns the asset as T, undefined if empty." alt="" coords="248,848,394,876"/>
+<area shape="poly" id="edge21_Node000001_Node000204" title=" " alt="" coords="180,897,254,879,250,882,182,902"/>
+<area shape="rect" id="Node000045" href="$classassets_1_1HandleBase.html#abd51fd2138158a53c8ec642590611526" title="Tells you whether the handle points at a loaded asset." alt="" coords="247,900,396,945"/>
+<area shape="poly" id="edge22_Node000001_Node000045" title=" " alt="" coords="182,920,233,921,229,924,184,925"/>
+<area shape="rect" id="Node000205" href="$classscripting_1_1ScriptInstance.html#af765d4cd1d80fbe7e4c47a99ae99bbde" title="Sets __index/__newindex on self so missing keys fall through to the node." alt="" coords="233,969,410,1014"/>
+<area shape="poly" id="edge23_Node000001_Node000205" title=" " alt="" coords="169,943,233,963,229,965,170,948"/>
+<area shape="rect" id="Node000116" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="253,1038,390,1066"/>
+<area shape="poly" id="edge30_Node000001_Node000116" title=" " alt="" coords="119,942,170,984,232,1024,246,1032,241,1032,229,1029,167,988,119,948"/>
+<area shape="rect" id="Node000047" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="247,1089,396,1134"/>
+<area shape="poly" id="edge31_Node000001_Node000047" title=" " alt="" coords="110,942,161,1008,194,1043,232,1075,241,1082,235,1082,229,1079,191,1047,157,1011,109,947"/>
+<area shape="rect" id="Node000141" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="231,1182,412,1210"/>
+<area shape="poly" id="edge32_Node000001_Node000141" title=" " alt="" coords="105,943,125,985,153,1038,189,1094,232,1144,273,1174,268,1174,229,1148,185,1097,148,1041,121,988,104,948"/>
+<area shape="rect" id="Node000210" href="$classscripting_1_1ScriptInstance.html#a3f635871e26f6d1bb6ccdda65a1847b0" title="Sets m_tick_mask from the lifecycle function names present at load." alt="" coords="233,780,410,825"/>
+<area shape="poly" id="edge34_Node000001_Node000210" title=" " alt="" coords="126,898,174,866,229,835,244,830,241,833,232,839,177,871,130,901"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a88561fe8d4a31b2905943aba903a1eb4" title="Applies @name, @readonly, @hidden, @unit, @range and @enum to a var; bad ones warn and are skipped." alt="" coords="474,393,648,438"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,413,461,414,456,417,412,418"/>
+<area shape="rect" id="Node000011" href="$namespacescripting_1_1__detail.html#a7985073966e16a583492d6e590591e4f" title="Fills parameter_types from &#45;&#45;&#45;@param name type (or &#45;&#45;&#45;@type) lines above the function; others stay &quot;a..." alt="" coords="462,487,660,531"/>
+<area shape="poly" id="edge4_Node000002_Node000011" title=" " alt="" coords="380,436,490,479,485,482,381,441"/>
+<area shape="rect" id="Node000014" href="$namespacescripting_1_1__detail.html#a19e4d32ceb0b2f321b0492e379d5f193" title="Var kind of a single (non&#45;table) value." alt="" coords="496,580,626,625"/>
+<area shape="poly" id="edge6_Node000002_Node000014" title=" " alt="" coords="344,436,397,487,462,542,506,571,501,573,458,546,393,491,344,441"/>
+<area shape="rect" id="Node000018" href="$namespacescripting_1_1__detail.html#ab8456b45c619f0a9335ca24f167beb03" title="Finds where key = ... is first written in the source, at or after from." alt="" coords="710,60,840,105"/>
+<area shape="poly" id="edge8_Node000002_Node000018" title=" " alt="" coords="324,392,337,338,362,268,380,231,402,195,428,163,459,135,500,116,560,102,697,86,693,90,561,108,502,121,461,139,432,166,406,199,385,234,367,270,342,340,329,394"/>
+<area shape="poly" id="edge10_Node000002_Node000019" title=" " alt="" coords="330,436,350,480,377,534,414,589,437,613,462,635,480,645,502,654,497,656,478,650,458,639,433,617,410,592,372,537,345,482,330,441"/>
+<area shape="rect" id="Node000020" href="$namespacescripting_1_1__detail.html#aa10d887fead6cd265fed71cd56a3d86c" title=" " alt="" coords="494,173,628,218"/>
+<area shape="poly" id="edge11_Node000002_Node000020" title=" " alt="" coords="331,392,351,356,379,312,416,267,458,228,482,216,478,220,462,232,419,271,384,315,356,359,336,394"/>
+<area shape="rect" id="Node000021" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="460,266,662,294"/>
+<area shape="poly" id="edge13_Node000002_Node000021" title=" " alt="" coords="343,391,393,347,425,324,459,304,478,297,475,301,461,309,428,328,397,351,347,395"/>
+<area shape="rect" id="Node000109" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="522,318,600,346"/>
+<area shape="poly" id="edge15_Node000002_Node000109" title=" " alt="" coords="369,391,459,354,509,342,505,345,461,360,373,395"/>
+<area shape="rect" id="Node000201" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="472,700,650,745"/>
+<area shape="poly" id="edge16_Node000002_Node000201" title=" " alt="" coords="328,436,345,489,371,555,410,625,434,657,462,686,467,691,462,692,458,690,430,661,405,628,367,558,340,490,328,441"/>
+<area shape="rect" id="Node000202" href="$namespacescripting_1_1__detail.html#acaf2f863040411b18ab9bc98d826cad7" title="Sorts schema entries into source order (Lua table iteration order is random)." alt="" coords="488,29,634,74"/>
+<area shape="poly" id="edge17_Node000002_Node000202" title=" " alt="" coords="324,392,336,333,361,253,379,210,401,167,427,127,458,91,476,79,473,83,462,95,431,130,405,170,384,212,366,255,342,335,329,394"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="520,392,519,383,526,374,540,369,561,367,584,369,600,377,594,379,583,374,561,372,541,374,529,379,524,385,525,393"/>
+<area shape="poly" id="edge5_Node000011_Node000011" title=" " alt="" coords="520,486,519,477,526,468,540,462,561,460,584,463,600,471,594,472,583,468,561,465,541,467,529,472,524,478,525,487"/>
+<area shape="poly" id="edge7_Node000014_Node000014" title=" " alt="" coords="520,579,519,570,526,561,540,555,561,553,584,556,600,564,594,565,583,561,561,559,541,561,529,565,524,571,525,580"/>
+<area shape="poly" id="edge9_Node000018_Node000018" title=" " alt="" coords="734,59,733,50,740,41,754,35,775,33,798,36,813,44,808,46,797,41,775,39,755,41,743,45,738,51,739,60"/>
+<area shape="poly" id="edge12_Node000020_Node000020" title=" " alt="" coords="520,172,519,163,526,154,540,149,561,147,584,149,600,157,595,159,583,154,561,152,541,154,529,159,524,165,525,173"/>
+<area shape="poly" id="edge14_Node000021_Node000021" title=" " alt="" coords="524,265,518,257,523,247,538,241,561,239,586,242,601,250,596,251,585,247,561,244,539,246,527,251,524,257,529,265"/>
+<area shape="poly" id="edge18_Node000202_Node000018" title=" " alt="" coords="633,60,697,70,693,72,636,65"/>
+<area shape="poly" id="edge19_Node000202_Node000202" title=" " alt="" coords="520,28,519,19,526,10,540,5,561,3,584,5,600,13,595,15,583,10,561,8,541,10,529,15,524,21,525,29"/>
+<area shape="rect" id="Node000206" href="$namespacescripting_1_1__detail.html#a106c7d4861cfe617527709435ebcfea5" title="Pushes a userdata holding a shared_ptr copy of the binding; __gc releases it." alt="" coords="496,956,626,1001"/>
+<area shape="poly" id="edge24_Node000205_Node000206" title=" " alt="" coords="410,984,483,982,478,984,411,989"/>
+<area shape="rect" id="Node000027" href="$namespacescripting_1_1__detail.html#a61e3ff876becbc8d0f0cfdc4777883f6" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="483,1049,639,1094"/>
+<area shape="poly" id="edge26_Node000205_Node000027" title=" " alt="" coords="391,1012,480,1043,475,1044,391,1017"/>
+<area shape="rect" id="Node000208" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="468,1143,654,1187"/>
+<area shape="poly" id="edge28_Node000205_Node000208" title=" " alt="" coords="395,1012,414,1024,431,1045,439,1064,447,1084,462,1104,500,1135,495,1134,458,1108,442,1087,434,1066,426,1047,410,1028,395,1017"/>
+<area shape="poly" id="edge25_Node000206_Node000206" title=" " alt="" coords="520,954,519,946,526,937,540,931,561,929,584,932,600,941,594,941,583,937,561,935,541,937,529,941,524,947,525,957"/>
+<area shape="poly" id="edge27_Node000027_Node000027" title=" " alt="" coords="520,1047,519,1039,526,1030,540,1025,561,1023,584,1025,600,1034,594,1034,583,1030,561,1028,541,1030,529,1035,524,1041,525,1050"/>
+<area shape="poly" id="edge29_Node000208_Node000208" title=" " alt="" coords="521,1141,519,1133,526,1124,540,1118,561,1116,584,1119,600,1128,594,1127,583,1124,561,1121,541,1123,529,1128,524,1134,525,1144"/>
+<area shape="poly" id="edge33_Node000141_Node000141" title=" " alt="" coords="282,1180,276,1173,281,1163,296,1157,321,1155,348,1158,364,1167,359,1166,347,1163,321,1160,298,1162,285,1167,281,1173,287,1182"/>
+<area shape="poly" id="edge36_Node000210_Node000201" title=" " alt="" coords="389,777,480,749,475,752,392,782"/>
+<area shape="rect" id="Node000211" href="$classscripting_1_1ScriptInstance.html#ac9fe8609020cd7e58f4a857b2dd1459e" title="Lock&#45;free check against the functions seen at load time (functions added later aren&#39;t known)." alt="" coords="472,863,650,907"/>
+<area shape="poly" id="edge35_Node000210_Node000211" title=" " alt="" coords="388,823,461,848,482,857,477,858,459,853,389,828"/>
+<area shape="rect" id="Node000212" href="$namespacescripting_1_1__detail.html#aeaf30b259bd97f6345497b32e4661362" title="Lua function name for a lifecycle phase." alt="" coords="489,793,633,838"/>
+<area shape="poly" id="edge37_Node000210_Node000212" title=" " alt="" coords="410,805,476,810,471,812,411,810"/>
+<area shape="poly" id="edge38_Node000212_Node000212" title=" " alt="" coords="520,792,519,783,526,774,540,769,561,767,584,769,600,778,594,778,583,774,561,772,541,774,529,779,524,785,525,794"/>
+</map>

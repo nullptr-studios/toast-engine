@@ -1,0 +1,9 @@
+<map id="toast::console::_detail::part" name="toast::console::_detail::part">
+<area shape="rect" id="Node000001" title="Resolves one numeric token against one current component." alt="" coords="5,49,170,94"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="234,5,327,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,46,221,35,216,37,171,51"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/trunc.html#" title=" " alt="" coords="239,57,322,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,226,70,221,72,170,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/error/unexpected.html#" title=" " alt="" coords="218,109,343,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="170,91,214,104,209,105,170,96"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::Box::Box" name="toast::Box::Box">
+<area shape="rect" id="Node000001" title="Makes an empty Box." alt="" coords="226,100,346,127"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1FieldAccess_3_01Class_00_01Box_3_01T_01_4_00_01Tag_01_4.html#a39619cad00b6c38177d219455eb28f83" title="Reads the reference as a Box&lt;Node&gt;." alt="" coords="5,5,178,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,94,171,70,171,65,237,93"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1__detail_1_1Box.html#a16e6688e92c9324e262084a6f228d94d" title=" " alt="" coords="20,91,163,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,114,164,116,163,111,213,113"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1__detail_1_1Box.html#a7e98263cecdb958f81ee78c161696fb2" title=" " alt="" coords="8,160,175,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="234,132,157,162,155,157,228,134"/>
+</map>

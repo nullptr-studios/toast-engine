@@ -1,0 +1,5 @@
+<map id="curves::Curve::create" name="curves::Curve::create">
+<area shape="rect" id="Node000001" title="Returns the contents of a new .tcurve, a straight line from 0 to 1." alt="" coords="221,5,380,33"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#aa9e44fe7dcbd1de51b8ee0d16e30cda4" title="Frees the channels." alt="" coords="5,5,173,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,19,173,22,173,17,207,19"/>
+</map>

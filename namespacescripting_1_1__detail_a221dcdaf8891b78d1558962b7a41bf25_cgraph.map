@@ -1,0 +1,10 @@
+<map id="scripting::_detail::lockForCall" name="scripting::_detail::lockForCall">
+<area shape="rect" id="Node000001" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="5,36,135,81"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="31,35,30,26,36,17,50,11,70,9,92,12,106,20,101,21,90,17,70,15,51,17,40,21,35,27,36,36"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="187,14,358,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,46,174,42,169,44,136,51"/>
+<area shape="rect" id="Node000131" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="183,65,362,110"/>
+<area shape="poly" id="edge4_Node000001_Node000131" title=" " alt="" coords="135,65,170,72,165,73,135,70"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="410,5,552,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,25,397,27,392,28,358,30"/>
+</map>

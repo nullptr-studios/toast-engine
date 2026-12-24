@@ -1,0 +1,15 @@
+<map id="toast&#45;input/src/input/assets/input_settings.cpp" name="toast&#45;input/src/input/assets/input_settings.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="58,5,248,50"/>
+<area shape="rect" id="Node000002" href="$input__settings_8hpp.html" title="The .tinput asset." alt="" coords="82,98,224,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,48,155,83,150,82,152,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="5,266,82,294"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,129,50,147,34,159,20,175,14,193,15,213,29,252,24,253,9,214,9,193,16,172,30,155,47,142,89,124"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="131,266,228,294"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="161,123,174,147,183,173,188,214,186,252,181,249,182,214,178,174,169,149,160,129"/>
+<area shape="rect" id="Node000005" href="$asset__type_8hpp.html" title="The asset type registry: how a module tells the engine it can load a new kind of file." alt="" coords="30,174,169,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="146,124,124,162,120,159,143,128"/>
+<area shape="rect" id="Node000024" href="$data_8hpp.html" title="Data: a TOML file shaped by a JSON schema, and the base class for schema&#45;driven asset types." alt="" coords="244,182,406,210"/>
+<area shape="poly" id="edge7_Node000002_Node000024" title=" " alt="" coords="181,124,286,174,281,176,180,129"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="87,217,63,255,59,252,83,220"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="122,216,159,255,153,255,120,221"/>
+</map>

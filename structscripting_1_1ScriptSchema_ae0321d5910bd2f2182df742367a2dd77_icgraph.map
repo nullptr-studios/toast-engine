@@ -1,0 +1,17 @@
+<map id="scripting::ScriptSchema::forEach" name="scripting::ScriptSchema::forEach">
+<area shape="rect" id="Node000001" title="Calls fn for every var: top&#45;level fields, then each group&#39;s fields and subgroups." alt="" coords="577,123,751,167"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1ScriptSchema.html#aeca93039ba52b4e7526b2468367a8252" title="Finds a var by its slash path, e.g." alt="" coords="337,63,511,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="559,120,511,109,512,104,564,119"/>
+<area shape="rect" id="Node000032" href="$classtoast_1_1Node.html#a8ce8c9cb4ecb09ecac5364cddf3af491" title="Rebuilds the script runtime and replays the lifecycle the node had already reached." alt="" coords="43,130,233,158"/>
+<area shape="poly" id="edge5_Node000001_Node000032" title=" " alt="" coords="561,147,233,147,233,141,562,142"/>
+<area shape="rect" id="Node000033" href="$classassets_1_1Prefab.html#acb9cdfc2e6effa702d5339da335d066f" title="Appends the chunk for node and, unless it&#39;s a reference, recurses into its children." alt="" coords="319,206,529,234"/>
+<area shape="poly" id="edge6_Node000001_Node000033" title=" " alt="" coords="578,172,472,208,471,203,573,173"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#ab48b767867c37bcf7293f545dd3ec58a" title="Writes the prefab&#39;s overrides of exported script variables." alt="" coords="63,5,213,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="319,66,214,45,214,40,323,63"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,74,271,102"/>
+<area shape="poly" id="edge3_Node000002_Node000008" title=" " alt="" coords="318,87,272,89,271,84,323,85"/>
+<area shape="poly" id="edge4_Node000002_Node000032" title=" " alt="" coords="319,107,210,132,208,127,324,105"/>
+<area shape="poly" id="edge8_Node000033_Node000033" title=" " alt="" coords="463,190,451,187,424,184,399,186,385,191,381,197,388,206,383,204,376,197,381,187,398,181,424,179,452,182,469,191"/>
+<area shape="rect" id="Node000034" href="$classassets_1_1Prefab.html#a3de64fe76f794078d83b87c3de91467f" title="Snapshots a live node tree." alt="" coords="56,206,220,234"/>
+<area shape="poly" id="edge7_Node000033_Node000034" title=" " alt="" coords="300,220,220,222,220,217,306,220"/>
+</map>

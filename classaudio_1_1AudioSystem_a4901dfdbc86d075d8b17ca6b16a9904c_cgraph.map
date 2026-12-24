@@ -1,0 +1,7 @@
+<map id="audio::AudioSystem::loadBank" name="audio::AudioSystem::loadBank">
+<area shape="rect" id="Node000001" title="Loads a bank from memory." alt="" coords="5,36,157,81"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#ac21055b61ce4b8a6851ad55cad4111ed" title="Loads a bank from memory, logs an error when FMOD refuses it." alt="" coords="205,5,356,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,44,192,41,187,42,158,49"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="241,74,320,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,67,229,79,223,80,157,72"/>
+</map>

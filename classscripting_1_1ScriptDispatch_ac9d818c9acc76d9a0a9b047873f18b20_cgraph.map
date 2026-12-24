@@ -1,0 +1,19 @@
+<map id="scripting::ScriptDispatch::deliver" name="scripting::ScriptDispatch::deliver">
+<area shape="rect" id="Node000001" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="5,192,185,237"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="256,29,398,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,190,164,137,196,109,231,84,244,79,240,83,234,89,199,113,167,141,117,193"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="242,98,413,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="129,189,177,161,232,135,252,129,247,132,234,139,180,166,133,193"/>
+<area shape="rect" id="Node000134" href="$classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" title=" " alt="" coords="256,149,398,194"/>
+<area shape="poly" id="edge5_Node000001_Node000134" title=" " alt="" coords="184,195,243,186,238,189,186,200"/>
+<area shape="rect" id="Node000187" href="$namespacescripting.html#abe6a80b36873b6e5457a828c803c94aa" title="Returns the process&#45;wide scripting settings." alt="" coords="233,242,422,270"/>
+<area shape="poly" id="edge6_Node000001_Node000187" title=" " alt="" coords="185,228,233,238,228,239,186,233"/>
+<area shape="rect" id="Node000188" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="241,294,414,322"/>
+<area shape="poly" id="edge8_Node000001_Node000188" title=" " alt="" coords="139,235,234,279,257,288,252,289,232,283,138,240"/>
+<area shape="rect" id="Node000189" href="$classtoast_1_1ThreadPool.html#ae516937b2d95ad5ce9713f62b1b0c2cd" title="Returns the number of workers." alt="" coords="256,345,399,390"/>
+<area shape="poly" id="edge9_Node000001_Node000189" title=" " alt="" coords="118,235,169,283,234,331,245,339,240,338,231,335,166,287,117,240"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="286,28,285,19,292,10,306,5,327,3,351,5,366,14,361,15,349,10,327,8,307,10,295,15,290,21,291,29"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="470,89,612,134"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="413,109,457,111,452,113,414,114"/>
+<area shape="poly" id="edge7_Node000187_Node000187" title=" " alt="" coords="290,241,285,233,289,223,304,217,327,215,353,218,368,226,362,227,351,223,327,220,305,222,293,227,290,233,295,242"/>
+</map>

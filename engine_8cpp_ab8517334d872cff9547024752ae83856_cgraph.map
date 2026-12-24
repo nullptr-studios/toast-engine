@@ -1,0 +1,8 @@
+<map id="toast_extensions_recompile" name="toast_extensions_recompile">
+<area shape="rect" id="Node000001" title="Rebuilds and hot&#45;reloads extensions and everything that depends on them." alt="" coords="5,29,210,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="70,28,64,20,69,11,84,5,108,3,133,5,148,14,143,14,132,10,107,8,85,10,72,15,69,20,75,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="258,29,393,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,41,245,43,239,43,210,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="441,29,599,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="393,41,428,43,423,43,393,46"/>
+</map>

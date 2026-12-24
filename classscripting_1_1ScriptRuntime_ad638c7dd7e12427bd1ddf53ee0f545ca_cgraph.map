@@ -1,0 +1,18 @@
+<map id="scripting::ScriptRuntime::call" name="scripting::ScriptRuntime::call">
+<area shape="rect" id="Node000001" title="Runs one lifecycle phase on every script that defines it, in attach order." alt="" coords="5,156,183,201"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a9694b2a7f4c4478e746a69732db7306e" title="Queues work on ScriptDispatch for this runtime&#39;s interpreter." alt="" coords="231,67,408,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,153,249,116,245,119,153,158"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptRuntime.html#afbdab921916ec6d89430c9a02eb64f51" title="Picks an interpreter and loads every script on it, in order." alt="" coords="457,125,634,170"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="183,170,442,152,440,157,183,175"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="683,164,855,192"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="183,178,390,180,635,180,670,181,665,182,635,185,390,186,184,183"/>
+<area shape="rect" id="Node000191" href="$namespacescripting_1_1__detail.html#aeaf30b259bd97f6345497b32e4661362" title="Lua function name for a lifecycle phase." alt="" coords="247,269,392,314"/>
+<area shape="poly" id="edge7_Node000001_Node000191" title=" " alt="" coords="141,199,262,261,257,263,140,204"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptDispatch.html#ac9694c99f5b01a2c896ffd938ae4d2cc" title="Queues work that has to run while holding interpreter vm_index." alt="" coords="456,5,635,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,64,449,54,444,56,405,69"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="496,74,595,102"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="408,86,483,87,478,89,409,91"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="408,109,445,121,440,121,408,115"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="635,157,671,164,665,165,635,163"/>
+<area shape="poly" id="edge8_Node000191_Node000191" title=" " alt="" coords="277,267,275,259,282,250,297,245,319,243,344,245,360,254,355,254,342,250,319,248,298,250,285,255,280,261,281,270"/>
+</map>

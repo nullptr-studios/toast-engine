@@ -1,0 +1,13 @@
+<map id="curves::Curve::~Curve" name="curves::Curve::~Curve">
+<area shape="rect" id="Node000001" title="Frees the channels." alt="" coords="5,57,173,85"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#a790c4d011bf890b0b1a2df5e1da86a81" title="Returns the contents of a new .tcurve, a straight line from 0 to 1." alt="" coords="221,5,380,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,54,229,36,224,39,149,59"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Curve.html#ab2cf9d79b06afef9d532490f7e253773" title="Loads a curve from a parsed .tcurve." alt="" coords="227,57,374,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,69,214,71,209,72,173,74"/>
+<area shape="rect" id="Node000005" href="$classcurves_1_1Curve.html#a5ad8a58d57a62ec50079383bc09aa94b" title="Replaces the contents after the file changed on disk, so handles stay valid." alt="" coords="221,109,380,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="149,83,229,104,224,106,148,88"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="437,57,573,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="374,69,424,71,419,71,374,74"/>
+<area shape="rect" id="Node000006" href="$classcurves_1_1Curve.html#a32874130524f4ca847e688d5ebf785fd" title="Parses a file and replaces everything with it, the throwing half of reload()." alt="" coords="428,109,582,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="380,121,415,123,410,123,380,126"/>
+</map>

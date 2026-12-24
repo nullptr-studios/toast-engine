@@ -1,0 +1,6 @@
+<map id="toast::debug::addDrawer" name="toast::debug::addDrawer">
+<area shape="rect" id="Node000001" title="Registers drawer to run for node whenever debug drawers run, replaces an earlier one for the same nod..." alt="" coords="194,29,375,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="318,14,308,10,284,8,263,10,251,15,248,20,253,30,248,28,243,20,247,11,261,5,284,3,309,5,324,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#add0ccf96dc8ae66953ecd9cf4f9051fb" title="Lifecycle: registers the debug drawer." alt="" coords="5,29,146,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="175,43,146,46,146,41,181,43"/>
+</map>

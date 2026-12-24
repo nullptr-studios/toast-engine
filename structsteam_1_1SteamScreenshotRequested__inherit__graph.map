@@ -1,0 +1,10 @@
+<map id="steam::SteamScreenshotRequested" name="steam::SteamScreenshotRequested">
+<area shape="rect" id="Node000001" title="The user pressed the screenshot key while screenshots::hook() is on." alt="" coords="5,277,259,305"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="16,183,248,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,241,134,278,130,275,130,245"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="47,5,206,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="129,46,134,183,129,182,126,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="148,82,289,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="155,40,205,81,200,83,154,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="201,120,152,184,148,181,197,124"/>
+</map>

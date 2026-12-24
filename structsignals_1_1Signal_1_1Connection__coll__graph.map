@@ -1,0 +1,30 @@
+<map id="signals::Signal&lt; Args &gt;::Connection" name="signals::Signal&lt; Args &gt;::Connection">
+<area shape="rect" id="Node000001" title="One connection, with enough metadata for the editor and for saving." alt="" coords="960,178,1120,223"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="694,17,780,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="795,29,866,40,903,51,938,68,968,92,994,121,1030,179,1025,177,990,124,965,96,935,72,901,56,865,45,796,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="311,16,413,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="428,28,695,30,691,33,429,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="694,75,780,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="795,91,865,102,937,125,980,149,1016,178,1011,178,977,153,935,130,863,107,795,96"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="293,68,431,112"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="446,87,695,87,691,90,447,92"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="668,131,806,158"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="821,152,937,171,963,179,957,179,936,177,821,158"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="712,183,761,210"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="776,195,836,196,963,200,957,201,836,202,777,200"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="661,234,812,279"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="827,245,936,228,964,224,969,223,937,234,828,251"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="298,233,426,261"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="441,247,663,254,658,256,442,252"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Box.html" title=" " alt="" coords="665,304,808,348"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="823,310,880,296,935,275,978,250,1012,224,1017,222,981,254,937,280,881,301,824,316"/>
+<area shape="rect" id="Node000011" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="5,327,192,354"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="207,327,216,326,463,320,667,324,662,325,463,325,216,331,208,332"/>
+<area shape="rect" id="Node000060" href="$classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone." alt="" coords="299,357,424,385"/>
+<area shape="poly" id="edge12_Node000060_Node000011" title=" " alt="" coords="207,351,301,363,296,365,207,356"/>
+<area shape="poly" id="edge11_Node000010_Node000060" title=" " alt="" coords="440,368,534,363,637,351,662,348,667,347,637,356,535,368,441,373"/>
+<area shape="rect" id="Node000061" title=" " alt="" coords="664,382,809,427"/>
+<area shape="poly" id="edge13_Node000001_Node000061" title=" " alt="" coords="824,386,881,366,935,337,964,310,990,279,1025,225,1030,222,994,282,968,314,938,341,883,371,825,391"/>
+<area shape="rect" id="Node000062" title=" " alt="" coords="311,409,413,437"/>
+<area shape="poly" id="edge14_Node000061_Node000062" title=" " alt="" coords="428,420,637,412,661,413,666,413,637,418,429,425"/>
+</map>

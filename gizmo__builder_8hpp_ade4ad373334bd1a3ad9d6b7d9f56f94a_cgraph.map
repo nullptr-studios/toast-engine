@@ -1,0 +1,12 @@
+<map id="toast::buildGizmoDrawList" name="toast::buildGizmoDrawList">
+<area shape="rect" id="Node000001" title="Appends the gizmo and size dots described by state to out." alt="" coords="5,131,199,159"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo__layout.html#a67a9a2515d53577158a96ddf0d7e6b66" title="Returns how visible an axis is, fading it out as it turns to point at the camera." alt="" coords="247,29,397,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,128,255,78,252,83,138,133"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1gizmo__layout.html#a0e372a42726e6834f450c24985adc90f" title="Tells size handles from transform handles." alt="" coords="247,123,397,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="199,142,233,144,228,146,200,148"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1gizmo__layout.html#afc25deba08cd04f4a149eb7bc39d36f9" title="Returns how visible a plane square is, fading it out as it turns edge&#45;on to the camera." alt="" coords="247,216,397,261"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="137,157,256,208,251,211,136,162"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="280,28,278,19,286,10,300,5,322,3,346,5,361,14,356,14,344,10,322,8,301,10,289,15,284,21,285,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="280,121,278,113,286,104,300,98,322,96,346,99,361,107,356,108,344,104,322,101,301,103,289,108,284,114,285,123"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="280,214,278,206,286,197,300,191,322,189,346,192,361,201,356,201,344,197,322,195,301,197,289,201,284,207,285,217"/>
+</map>

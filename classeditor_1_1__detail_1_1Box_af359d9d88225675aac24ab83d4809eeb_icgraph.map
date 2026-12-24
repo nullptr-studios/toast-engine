@@ -1,0 +1,73 @@
+<map id="editor::_detail::Box::exists" name="editor::_detail::Box::exists">
+<area shape="rect" id="Node000001" title="Returns true while the Box points at a live node." alt="" coords="661,792,806,837"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#aea63a8fedbf11dc0739b20bda9d55136" title="node:addDependsOn(other): this node ticks after other, rarely what a script wants; prefer interactsWi..." alt="" coords="443,163,599,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="727,776,715,652,692,487,677,403,658,327,636,264,611,221,600,210,599,205,615,218,641,262,663,326,682,402,698,486,720,652,732,777"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1SignalProxy.html#a0e5c44658d038f182e3c6802e1aa0cfb" title="Removes every connection made by source." alt="" coords="440,232,602,277"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="725,776,711,668,686,525,671,454,653,388,633,335,611,297,592,280,591,274,615,294,638,332,658,387,676,452,691,524,716,667,730,778"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1Vec3FieldProxy.html#af256bca97d2235469819886c3c7f30f2" title="Stores value locally and sets the node field." alt="" coords="429,421,613,466"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="709,779,534,469,537,464,714,778"/>
+<area shape="rect" id="Node000165" href="$classscripting_1_1Vec3FieldProxy.html#aa04d03d0986b9cc525d4d182b12fb264" title=" " alt="" coords="429,352,613,397"/>
+<area shape="poly" id="edge10_Node000001_Node000165" title=" " alt="" coords="729,776,723,701,706,604,691,552,670,501,644,453,611,411,600,400,599,395,615,407,649,451,675,499,696,550,711,602,728,701,734,778"/>
+<area shape="rect" id="Node000169" href="$classinput_1_1PlayerController.html#acb2058e6e314bcac1ad55e39ec411341" title="Calls the parent&#39;s function for an event, logging a warning if it can&#39;t." alt="" coords="438,1011,605,1055"/>
+<area shape="poly" id="edge20_Node000001_Node000169" title=" " alt="" coords="719,849,679,926,650,966,615,1000,597,1013,594,1008,612,996,646,962,675,924,715,853"/>
+<area shape="rect" id="Node000171" href="$classscripting_1_1NodeProxy.html#ae8348f57125dbf86959ec7b7ce430243" title="node:exists()" alt="" coords="443,701,599,746"/>
+<area shape="poly" id="edge22_Node000001_Node000171" title=" " alt="" coords="663,786,576,749,575,744,668,785"/>
+<area shape="rect" id="Node000173" href="$classscripting_1_1NodeProxy.html#a65a5ec83ca7740e4a19e4973990f05af" title="node:interactsWith(other): tells the scheduler both run on one job, so calls between them never queue" alt="" coords="443,1080,599,1125"/>
+<area shape="poly" id="edge32_Node000001_Node000173" title=" " alt="" coords="726,850,713,901,690,959,658,1018,638,1045,615,1070,598,1082,596,1077,612,1066,634,1042,654,1015,685,957,708,899,722,854"/>
+<area shape="rect" id="Node000174" href="$classaudio_1_1AudioListener.html#aad285a9f2879e28f9367941d337e6468" title="Lifecycle: sends the placement to FMOD." alt="" coords="444,1149,598,1194"/>
+<area shape="poly" id="edge33_Node000001_Node000174" title=" " alt="" coords="730,850,721,914,700,990,685,1030,666,1069,643,1106,615,1139,600,1151,597,1146,611,1135,639,1103,661,1067,680,1028,695,989,715,913,727,854"/>
+<area shape="rect" id="Node000175" href="$classscripting_1_1NodeProxy.html#af074f3738a7bf762f7342e98c442bdde" title="node:name()" alt="" coords="210,5,366,50"/>
+<area shape="poly" id="edge34_Node000001_Node000175" title=" " alt="" coords="725,776,710,675,686,544,671,480,653,421,633,374,611,342,590,325,567,317,544,316,521,317,497,319,473,317,450,309,427,291,407,262,398,233,398,205,401,177,404,149,404,121,397,93,379,64,368,52,366,47,383,61,402,90,409,120,410,149,406,177,403,205,404,233,412,260,431,287,452,304,475,312,497,314,521,312,544,311,568,312,592,320,615,338,638,371,658,419,676,478,691,543,716,674,730,777"/>
+<area shape="rect" id="Node000176" href="$classscripting_1_1NodeProxy.html#abb909718518f33ae3d8f14fc37410f82" title="node:playMode()" alt="" coords="210,915,366,959"/>
+<area shape="poly" id="edge36_Node000001_Node000176" title=" " alt="" coords="644,791,594,785,538,783,482,791,455,799,430,811,419,820,412,829,405,850,399,874,383,898,356,916,353,912,379,894,394,872,400,849,408,827,415,816,428,807,453,794,481,785,538,778,595,779,649,789"/>
+<area shape="rect" id="Node000049" href="$classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" title="listener:subscribe(Events.X, &quot;method&quot; | fn)" alt="" coords="434,821,608,866"/>
+<area shape="poly" id="edge38_Node000001_Node000049" title=" " alt="" coords="644,827,610,834,608,829,649,825"/>
+<area shape="rect" id="Node000177" href="$classscripting_1_1NodeProxy.html#a4be0c662c1dd6fdcea9302782fdf9b81" title="node:uid()" alt="" coords="430,890,613,918"/>
+<area shape="poly" id="edge40_Node000001_Node000177" title=" " alt="" coords="679,846,614,881,583,892,581,887,612,876,684,843"/>
+<area shape="rect" id="Node000178" href="$classscripting_1_1ListenerProxy.html#a6288db5e4efdcf8918b369f822837f2c" title="listener:unsubscribe(Events.X): drops every subscription of this script to that event" alt="" coords="434,941,608,986"/>
+<area shape="poly" id="edge42_Node000001_Node000178" title=" " alt="" coords="706,847,665,892,615,931,593,943,590,938,612,927,661,888,701,850"/>
+<area shape="rect" id="Node000179" href="$classscripting_1_1ListenerProxy.html#ad2cd1f0de5831a0cab80a8cc9f71fec6" title="listener:unsubscribe(Events.X, &quot;method&quot;): drops only the subscriptions calling that method" alt="" coords="434,1219,608,1263"/>
+<area shape="poly" id="edge44_Node000001_Node000179" title=" " alt="" coords="733,850,727,926,709,1021,694,1071,674,1120,648,1167,615,1208,600,1220,598,1216,611,1204,643,1164,669,1118,689,1069,704,1019,722,926,730,855"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1Vec3FieldProxy.html#a10b862780d70cb7aa7d5fafba2166a6f" title="Writes x back to the node field." alt="" coords="196,283,380,327"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="432,414,427,411,411,393,403,375,395,358,379,342,363,331,362,325,383,338,399,356,407,373,415,390,431,407,437,412"/>
+<area shape="rect" id="Node000163" href="$classscripting_1_1Vec3FieldProxy.html#a17d3e58dea2862e122a3d34f5e1cffb2" title="Writes y back to the node field." alt="" coords="196,352,380,397"/>
+<area shape="poly" id="edge6_Node000004_Node000163" title=" " alt="" coords="427,418,367,400,365,395,432,415"/>
+<area shape="rect" id="Node000164" href="$classscripting_1_1Vec3FieldProxy.html#af3a0b7f35a8e1502036d52a7c30e42a2" title="Writes z back to the node field." alt="" coords="196,421,380,466"/>
+<area shape="poly" id="edge8_Node000004_Node000164" title=" " alt="" coords="411,445,382,446,380,441,416,442"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,387,148,431"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="207,336,197,342,115,388,111,384,194,337,210,332"/>
+<area shape="poly" id="edge7_Node000163_Node000006" title=" " alt="" coords="179,394,150,399,146,395,183,390"/>
+<area shape="poly" id="edge9_Node000164_Node000006" title=" " alt="" coords="179,428,149,423,146,418,183,425"/>
+<area shape="poly" id="edge17_Node000165_Node000005" title=" " alt="" coords="427,348,367,330,365,326,432,346"/>
+<area shape="poly" id="edge18_Node000165_Node000163" title=" " alt="" coords="411,376,383,377,380,372,416,373"/>
+<area shape="poly" id="edge19_Node000165_Node000164" title=" " alt="" coords="428,403,368,423,364,419,431,400"/>
+<area shape="rect" id="Node000166" href="$classscripting_1_1Vec3FieldProxy.html#a85aa5506d4cf44bda84b6a35109d99f1" title=" " alt="" coords="196,75,380,119"/>
+<area shape="poly" id="edge11_Node000165_Node000166" title=" " alt="" coords="436,343,427,335,410,308,403,282,403,232,405,207,403,183,396,158,379,133,368,123,367,117,383,130,401,156,409,182,410,207,409,232,408,281,415,306,431,331,441,342"/>
+<area shape="rect" id="Node000167" href="$classscripting_1_1Vec3FieldProxy.html#a98a8f1d745545f345fd9d96418209736" title=" " alt="" coords="196,144,380,189"/>
+<area shape="poly" id="edge13_Node000165_Node000167" title=" " alt="" coords="437,344,427,335,414,317,407,300,403,267,398,235,392,219,379,203,367,192,365,187,383,199,396,216,404,233,408,266,412,299,419,315,431,331,443,342"/>
+<area shape="rect" id="Node000168" href="$classscripting_1_1Vec3FieldProxy.html#a96e8d3ee375debf5656c72a51b464d49" title=" " alt="" coords="196,213,380,258"/>
+<area shape="poly" id="edge15_Node000165_Node000168" title=" " alt="" coords="442,345,427,335,412,319,403,303,394,288,379,272,362,261,361,256,383,268,399,284,408,300,416,315,431,331,448,343"/>
+<area shape="poly" id="edge12_Node000166_Node000006" title=" " alt="" coords="198,131,198,134,171,163,149,196,116,268,95,335,84,387,79,386,90,334,111,266,145,194,167,160,194,130,200,126"/>
+<area shape="poly" id="edge14_Node000167_Node000006" title=" " alt="" coords="199,200,197,203,157,247,125,298,102,348,87,387,82,386,97,346,121,296,153,244,194,199,202,195"/>
+<area shape="poly" id="edge16_Node000168_Node000006" title=" " alt="" coords="201,268,197,272,165,300,136,331,94,387,89,385,132,327,161,296,194,268,204,263"/>
+<area shape="rect" id="Node000170" href="$classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc" title="Applies the defaults and starts listening." alt="" coords="205,1136,372,1181"/>
+<area shape="poly" id="edge21_Node000169_Node000170" title=" " alt="" coords="439,1062,431,1070,416,1082,407,1094,397,1106,383,1119,350,1138,348,1133,379,1115,394,1102,403,1090,412,1078,427,1066,434,1064"/>
+<area shape="poly" id="edge27_Node000171_Node000006" title=" " alt="" coords="455,756,431,778,417,798,410,818,401,837,382,854,332,878,286,888,264,887,241,881,218,870,194,854,169,823,147,776,129,718,113,654,90,526,80,435,80,429,95,525,118,653,134,717,152,775,174,820,197,850,221,865,243,876,264,882,286,883,330,873,380,849,397,834,405,816,412,795,427,774,459,752"/>
+<area shape="rect" id="Node000172" href="$namespacescripting_1_1__detail.html#a19e4d32ceb0b2f321b0492e379d5f193" title="Var kind of a single (non&#45;table) value." alt="" coords="224,608,353,653"/>
+<area shape="poly" id="edge23_Node000171_Node000172" title=" " alt="" coords="451,696,380,667,352,656,350,651,382,663,456,694"/>
+<area shape="rect" id="Node000106" href="$namespacescripting_1_1__detail.html#a413447fc69a6f200b90758b89911185e" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="224,701,353,746"/>
+<area shape="poly" id="edge25_Node000171_Node000106" title=" " alt="" coords="425,725,354,726,352,721,430,722"/>
+<area shape="rect" id="Node000112" href="$namespacescripting_1_1__detail.html#a61e3ff876becbc8d0f0cfdc4777883f6" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="210,795,366,839"/>
+<area shape="poly" id="edge28_Node000171_Node000112" title=" " alt="" coords="448,754,348,796,345,792,452,750"/>
+<area shape="rect" id="Node000133" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="196,515,381,559"/>
+<area shape="poly" id="edge30_Node000171_Node000133" title=" " alt="" coords="493,689,445,631,414,601,380,574,361,562,359,557,382,569,417,597,449,628,498,689"/>
+<area shape="poly" id="edge24_Node000172_Node000172" title=" " alt="" coords="321,594,310,589,288,587,269,589,257,593,252,599,253,608,248,607,246,598,253,589,267,583,288,581,311,584,326,592"/>
+<area shape="poly" id="edge26_Node000106_Node000106" title=" " alt="" coords="321,687,310,682,288,680,269,682,257,687,252,693,253,701,248,700,246,691,253,682,267,677,288,675,311,677,326,685"/>
+<area shape="poly" id="edge29_Node000112_Node000112" title=" " alt="" coords="321,780,310,776,288,773,269,775,257,780,252,786,253,795,248,794,246,785,253,776,267,770,288,768,311,771,326,779"/>
+<area shape="poly" id="edge31_Node000133_Node000133" title=" " alt="" coords="321,500,310,496,288,493,269,495,257,500,252,506,253,514,248,514,246,505,253,496,267,490,288,488,311,491,326,498"/>
+<area shape="poly" id="edge35_Node000175_Node000006" title=" " alt="" coords="197,62,198,64,167,102,142,145,122,191,107,238,89,324,82,386,76,386,84,323,102,236,117,189,137,143,162,99,194,61,200,57"/>
+<area shape="poly" id="edge37_Node000176_Node000006" title=" " alt="" coords="203,906,194,897,171,859,151,805,117,669,92,531,81,435,81,429,97,530,122,668,156,804,176,857,198,894,208,905"/>
+<area shape="poly" id="edge39_Node000049_Node000006" title=" " alt="" coords="431,876,431,880,421,892,415,904,409,928,403,952,395,964,382,974,332,1000,309,1007,286,1010,263,1008,241,1002,218,991,194,974,178,957,164,934,139,872,120,796,104,712,85,547,79,434,79,429,90,547,110,711,125,795,144,871,169,931,182,954,197,970,220,986,243,997,264,1003,286,1005,308,1002,330,995,380,969,391,960,398,950,404,927,410,902,416,889,427,876,435,873"/>
+<area shape="poly" id="edge41_Node000177_Node000006" title=" " alt="" coords="432,927,431,931,415,951,409,974,402,996,394,1006,382,1015,332,1040,286,1051,263,1050,240,1043,218,1032,194,1015,177,997,162,972,136,905,116,823,101,732,83,555,78,434,79,429,88,554,107,731,122,822,142,903,167,969,181,993,197,1011,220,1027,242,1038,264,1044,285,1045,330,1035,380,1011,390,1002,397,993,404,972,410,949,427,927,437,924"/>
+<area shape="poly" id="edge43_Node000178_Node000006" title=" " alt="" coords="439,992,431,1000,417,1014,408,1029,399,1043,382,1055,330,1077,284,1088,262,1088,240,1083,217,1072,194,1055,176,1035,160,1008,134,937,113,849,99,751,81,562,78,434,78,429,87,561,104,751,119,848,139,935,165,1006,180,1032,197,1051,220,1067,242,1078,263,1082,284,1083,328,1072,380,1051,395,1040,404,1026,412,1011,427,996,434,995"/>
+</map>

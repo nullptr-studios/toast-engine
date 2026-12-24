@@ -1,0 +1,5 @@
+<map id="input::MouseProvider::delta" name="input::MouseProvider::delta">
+<area shape="rect" id="Node000001" title="Returns how far the mouse moved between the last two polls." alt="" coords="198,5,357,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#abf56e1a01b15764477bd9f953d2a155b" title="Returns how far the mouse moved in the last frame." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,28,150,30,150,25,185,27"/>
+</map>

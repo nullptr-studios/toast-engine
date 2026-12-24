@@ -1,0 +1,17 @@
+<map id="engine/src/toast/module.hpp" name="engine/src/toast/module.hpp">
+<area shape="rect" id="Node000001" title="Module ids: how the engine knows which extension registered what." alt="" coords="164,5,370,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/compare.html" title=" " alt="" coords="5,81,84,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,36,100,78,97,73,228,31"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="108,81,194,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,32,186,75,183,70,244,35"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="219,81,315,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="269,31,270,67,265,64,266,36"/>
+<area shape="rect" id="Node000005" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="339,81,467,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="292,31,368,73,363,74,291,36"/>
+<area shape="rect" id="Node000006" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="491,81,614,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="318,31,489,76,484,78,318,36"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="471,157,540,184"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="546,108,524,146,521,141,542,111"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="565,157,630,184"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="562,107,584,144,579,142,559,112"/>
+</map>

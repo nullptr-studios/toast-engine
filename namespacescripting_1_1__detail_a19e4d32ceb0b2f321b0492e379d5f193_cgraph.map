@@ -1,0 +1,10 @@
+<map id="scripting::_detail::classifyLeaf" name="scripting::_detail::classifyLeaf">
+<area shape="rect" id="Node000001" title="Var kind of a single (non&#45;table) value." alt="" coords="5,29,135,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="30,29,29,19,36,10,50,5,70,3,92,5,107,13,102,14,91,10,70,8,51,10,39,15,34,21,36,29"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="183,7,370,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,39,170,36,165,38,136,45"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#ae8348f57125dbf86959ec7b7ce430243" title="node:exists()" alt="" coords="198,59,354,103"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="135,58,186,67,180,68,135,64"/>
+<area shape="rect" id="Node000004" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="418,59,562,103"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="355,78,405,81,399,81,355,84"/>
+</map>

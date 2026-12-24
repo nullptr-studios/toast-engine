@@ -1,7 +1,0 @@
-<map id="engine/src/toast/renderer/lighting/shadow_slots.hpp" name="engine/src/toast/renderer/lighting/shadow_slots.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,200,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="28,98,94,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,49,77,85,72,82,89,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="118,98,170,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="115,48,133,84,128,84,112,53"/>
-</map>

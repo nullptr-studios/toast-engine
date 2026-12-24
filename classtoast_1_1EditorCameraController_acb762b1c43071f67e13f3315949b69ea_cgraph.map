@@ -1,0 +1,9 @@
+<map id="toast::EditorCameraController::applyPan" name="toast::EditorCameraController::applyPan">
+<area shape="rect" id="Node000001" title="Slides the camera on its view plane; in orbit mode it orbits instead." alt="" coords="5,40,221,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#ab7a9f7d678bcfc6ec1a4322649902813" title="Turns the camera, or orbits it in orbit mode." alt="" coords="269,5,484,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,46,256,43,251,44,222,51"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1EditorCameraController.html#a6f2e1ba9df80afe4b0b5c323964591cc" title="Builds the rotation from yaw and pitch (or elevation in orbit mode)." alt="" coords="269,75,484,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="221,74,256,81,251,81,221,79"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="532,14,621,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="484,25,519,27,514,28,485,30"/>
+</map>

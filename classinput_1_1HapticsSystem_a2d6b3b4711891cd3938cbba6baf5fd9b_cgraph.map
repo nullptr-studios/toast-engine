@@ -1,0 +1,7 @@
+<map id="input::HapticsSystem::setMultiplier" name="input::HapticsSystem::setMultiplier">
+<area shape="rect" id="Node000001" title="Sets the game&#39;s multiplier." alt="" coords="5,28,166,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="255,5,333,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,35,242,26,237,28,166,41"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a7530dcff667dc337fcf0bd09fc7f3b14" title="Returns the game&#39;s multiplier." alt="" coords="214,57,374,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,58,201,65,195,66,166,64"/>
+</map>

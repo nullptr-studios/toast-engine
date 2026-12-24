@@ -1,0 +1,5 @@
+<map id="toast::FlyCamera::start" name="toast::FlyCamera::start">
+<area shape="rect" id="Node000001" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="219,5,390,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1FlyCamera.html#a995bc6dc74f2fd6540b5d41c6394f179" title="Starts or stops with the setting, then moves and pushes the camera." alt="" coords="5,5,171,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,19,171,22,171,17,206,19"/>
+</map>

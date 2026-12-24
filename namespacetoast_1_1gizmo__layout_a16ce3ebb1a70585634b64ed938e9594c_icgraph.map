@@ -1,0 +1,21 @@
+<map id="toast::gizmo_layout::ringBasis" name="toast::gizmo_layout::ringBasis">
+<area shape="rect" id="Node000001" title="Returns two unit vectors that span the plane a rotate ring lies in." alt="" coords="905,128,1056,172"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="1018,112,1005,109,980,106,958,108,944,113,939,119,940,128,935,125,934,117,941,108,957,103,981,101,1006,103,1023,113"/>
+<area shape="rect" id="Node000002" href="$gizmo__draw_8cpp.html#a4616d80e3b304f12911f9f6d3918df80" title="Appends a solid cone arrowhead, tip at tip, closed at its base." alt="" coords="636,5,847,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="946,116,906,81,856,48,826,36,826,31,859,43,909,77,951,117"/>
+<area shape="rect" id="Node000003" href="$gizmo__draw_8cpp.html#a1c5899f7285a26f0c105a232da23989b" title="Appends what a transform drag shows besides its handle." alt="" coords="626,57,857,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="914,121,856,100,814,88,814,83,858,95,919,121"/>
+<area shape="rect" id="Node000004" href="$gizmo__draw_8cpp.html#a9411d83ead0cc396567a817dd94dba75" title="Appends a rotate ring, its half away from the camera darkened by k_ring_back_darken." alt="" coords="636,109,847,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="887,140,847,138,847,132,893,140"/>
+<area shape="rect" id="Node000005" href="$gizmo__draw_8cpp.html#abc9a3ccb49f4150f374949734a5e89ba" title="Appends a translucent wedge over the angle a rotate drag swept, as a triangle fan from the center." alt="" coords="650,161,833,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="887,160,834,168,833,163,892,159"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="324,215,573,242"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="923,178,858,203,785,217,711,226,574,233,573,228,711,221,785,212,857,198,918,179"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="628,264,856,308"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="946,182,905,217,859,247,818,265,816,260,856,242,902,212,941,184"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,243,271,270"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="306,242,271,247,271,242,311,241"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" title="Applies the drag to the focused node, then the same delta to the rest of the selection." alt="" coords="319,268,578,296"/>
+<area shape="poly" id="edge8_Node000016_Node000017" title=" " alt="" coords="609,284,579,286,578,281,615,284"/>
+<area shape="poly" id="edge9_Node000017_Node000007" title=" " alt="" coords="301,270,271,270,271,265,306,270"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="input::setHapticsMultiplier" name="input::setHapticsMultiplier">
+<area shape="rect" id="Node000001" title="Scales every effect, on top of the player&#39;s strength setting." alt="" coords="5,29,199,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="63,29,57,20,62,11,77,5,102,3,128,5,144,14,139,14,127,10,102,8,79,10,66,15,63,20,68,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="247,21,407,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,41,233,43,228,43,199,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="455,21,615,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="407,41,442,43,437,43,407,46"/>
+</map>

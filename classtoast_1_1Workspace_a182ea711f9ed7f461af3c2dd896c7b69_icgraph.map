@@ -1,6 +1,23 @@
 <map id="toast::Workspace::isPlaying" name="toast::Workspace::isPlaying">
-<area shape="rect" id="Node000001" title="True for PlayWorkspace, gates gizmo interaction off so it can never run against a live game." alt="" coords="204,29,404,57"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="340,14,329,10,304,8,281,10,268,15,265,20,270,30,265,28,259,20,264,11,279,5,304,3,330,5,346,14"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a64b6034e9beabc313d99ca24a26e8cd4" title="True for a Workspace open for editing: lifecycle callbacks still run there, but the game is not runni..." alt="" coords="5,21,156,66"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,43,156,46,156,41,191,43"/>
+<area shape="rect" id="Node000001" title="Returns whether this is a play&#45;in&#45;editor workspace." alt="" coords="854,161,1055,189"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="998,146,984,142,954,140,927,142,912,147,908,152,915,162,910,160,903,152,909,143,926,137,955,135,985,137,1003,146"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,109,531,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="906,155,859,139,806,126,736,117,665,113,532,115,531,109,665,108,737,112,807,121,861,134,911,155"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" title="Steps the selection by one snap step along the last handle grabbed." alt="" coords="581,135,804,162"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="836,163,805,163,805,157,841,163"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a9f9c9a18b38dd19a6f06aad9e68a97fb" title="Returns the mouse state for extension gizmos (toast::gizmo)." alt="" coords="579,187,806,214"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="841,186,807,192,806,187,836,187"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a9e6d97dc2c753abeaa1e0a5fd275837f" title="Tells nodes they&#39;re being edited, not played." alt="" coords="594,239,791,266"/>
+<area shape="poly" id="edge10_Node000001_Node000013" title=" " alt="" coords="903,194,807,228,760,241,759,235,806,223,898,195"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,103,289,76,217,48,177,36,176,31,219,43,291,71,357,102"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge3_Node000002_Node000007" title=" " alt="" coords="300,107,192,88,192,83,305,105"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="248,124,219,126,217,121,253,122"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="300,142,193,163,191,158,305,139"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,213,218,241"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="356,143,291,175,219,203,177,215,176,210,217,198,289,170,351,145"/>
+<area shape="poly" id="edge8_Node000011_Node000002" title=" " alt="" coords="563,138,531,137,531,132,568,137"/>
 </map>

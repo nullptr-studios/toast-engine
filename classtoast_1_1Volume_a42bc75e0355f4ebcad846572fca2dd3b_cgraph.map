@@ -1,0 +1,24 @@
+<map id="toast::Volume::evaluateTargets" name="toast::Volume::evaluateTargets">
+<area shape="rect" id="Node000001" title="Runs one evaluation round for a set of targets." alt="" coords="5,150,229,178"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#adb7087e082ca4e9026911eb4427f5bcd" title="Returns the weight for a target: full inside, linear falloff over the blend distance,..." alt="" coords="308,5,486,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,147,196,105,275,60,296,54,291,57,278,65,199,109,139,151"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Volume.html#ae1097757622bb50f3235a6369712345a" title="Adds this volume&#39;s contribution for a target to its accumulators." alt="" coords="289,74,506,102"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="169,147,276,117,329,105,325,107,277,122,171,152"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1Volume.html#a8c563aec19bab1cdd03e8bc0abe6300d" title="Returns the weight a target fully inside gets." alt="" coords="590,123,754,151"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="228,156,576,139,574,144,229,161"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="335,175,460,203"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="229,171,322,181,317,183,230,176"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Volume.html#a8d8c96f573821593933f7cbcbad31176" title="Clears what evaluateTarget() accumulated, before a new evaluation round." alt="" coords="277,227,518,255"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="138,175,193,198,266,222,261,223,192,203,138,181"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html#aeb6161043e36405708219088b617ee97" title="Returns the point of the volume nearest to point; point itself when it&#39;s inside." alt="" coords="573,5,771,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="486,25,560,27,555,28,488,30"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="478,99,579,119,574,120,479,105"/>
+<area shape="poly" id="edge8_Node000008_Node000001" title=" " alt="" coords="367,227,276,205,208,185,208,180,277,200,372,226"/>
+<area shape="poly" id="edge11_Node000008_Node000006" title=" " alt="" coords="489,224,517,212,531,200,540,188,549,174,565,161,577,158,582,156,567,166,553,178,544,191,535,204,519,217,491,229"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Volume.html#aa0241da13c9adfff7c86a564a962abd1" title="Returns the fade distance outside the box, in meters." alt="" coords="566,175,778,203"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="474,224,577,207,583,206,475,229"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Volume.html#a67f15cd66ef218e19d4d896cd050f267" title="Returns whether the volume applies everywhere, ignoring its bounds." alt="" coords="586,227,758,255"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="518,238,573,241,567,241,519,244"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Volume.html#ac47f20672bf1cd4d51148e51ad56bab8" title="Returns the blending priority; higher wins over lower." alt="" coords="589,279,755,307"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="475,253,583,276,577,276,474,258"/>
+</map>

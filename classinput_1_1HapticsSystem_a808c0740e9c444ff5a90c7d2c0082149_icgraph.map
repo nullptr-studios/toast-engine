@@ -1,0 +1,32 @@
+<map id="input::HapticsSystem::HapticsSystem" name="input::HapticsSystem::HapticsSystem">
+<area shape="rect" id="Node000001" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="678,298,839,343"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="470,298,630,343"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="661,321,631,323,630,318,666,320"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#gaa58a414e921b4f8bf557e6259961b94c" title="Lists the backends, controller first." alt="" coords="235,29,400,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="538,282,523,235,499,178,465,120,444,94,420,72,400,59,399,54,424,68,448,91,470,117,504,175,528,233,543,284"/>
+<area shape="rect" id="Node000006" href="$group__api__ext__input.html#ga750824e9afeb79dfcdeac0523ce34686" title="Lists the modes, standard and curve first." alt="" coords="245,105,390,133"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="529,284,511,252,487,215,456,179,421,148,391,133,390,128,423,144,460,175,491,212,516,249,535,285"/>
+<area shape="rect" id="Node000007" href="$namespaceinput_1_1__detail.html#a3904c725a05ae5e9cb75b54e581ff6c8" title="Returns the haptics system for a call that needs it, logging an error if it isn&#39;t running." alt="" coords="237,181,398,209"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="510,289,469,259,421,230,378,212,377,207,423,225,472,254,515,288"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,198,165,243"/>
+<area shape="poly" id="edge11_Node000002_Node000005" title=" " alt="" coords="481,293,421,274,286,246,166,230,164,225,287,241,423,269,487,291"/>
+<area shape="rect" id="Node000013" href="$group__api__ext__input.html#ga9c8cd691c767f3b1757348b649aaa2ce" title="Returns what setHapticsMultiplier() was last given." alt="" coords="232,307,403,334"/>
+<area shape="poly" id="edge9_Node000002_Node000013" title=" " alt="" coords="452,321,404,323,403,318,457,320"/>
+<area shape="rect" id="Node000014" href="$group__api__ext__input.html#ga479e512715663ab4d3e9559d5c069a8b" title="Stops what&#39;s playing on a backend and destroys it." alt="" coords="213,383,422,410"/>
+<area shape="poly" id="edge12_Node000002_Node000014" title=" " alt="" coords="463,349,363,385,361,380,468,347"/>
+<area shape="rect" id="Node000015" href="$group__api__ext__input.html#ga6bf629c1c8a4d2cd19e6d0d7363d67a6" title="Stops a mode&#39;s effects and destroys it." alt="" coords="222,459,412,486"/>
+<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="515,352,472,390,423,424,354,460,351,456,421,420,469,386,510,354"/>
+<area shape="rect" id="Node000016" href="$group__api__ext__input.html#gac2538a5a4000ac5addb9d8af4cbc1324" title="Scales every effect, on top of the player&#39;s strength setting." alt="" coords="221,535,414,562"/>
+<area shape="poly" id="edge16_Node000002_Node000016" title=" " alt="" coords="532,355,488,428,458,466,424,500,393,521,360,537,358,532,390,516,420,496,454,462,484,425,528,358"/>
+<area shape="rect" id="Node000017" href="$group__api__ext__input.html#ga8fb25ec6bd55bbc50bbbfc84b8d0f982" title="Stops effects before they end." alt="" coords="248,611,387,638"/>
+<area shape="poly" id="edge18_Node000002_Node000017" title=" " alt="" coords="540,356,525,407,500,464,467,523,424,576,395,597,364,613,363,607,393,593,420,572,462,520,495,462,520,405,537,360"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="356,15,343,10,317,8,293,10,280,15,276,20,283,29,277,29,271,20,276,11,292,5,317,3,345,5,361,13"/>
+<area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="356,91,343,86,317,84,293,86,280,91,276,96,283,105,277,105,271,96,276,87,292,81,317,79,345,81,361,89"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="356,167,343,162,317,160,293,162,280,167,276,172,283,181,277,181,271,172,276,163,292,157,317,155,345,157,361,165"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="219,207,167,214,164,210,223,204"/>
+<area shape="poly" id="edge10_Node000013_Node000013" title=" " alt="" coords="356,292,343,288,317,285,293,287,280,292,276,297,283,306,277,306,271,298,276,288,292,282,317,280,345,283,361,291"/>
+<area shape="poly" id="edge13_Node000014_Node000014" title=" " alt="" coords="356,368,343,364,317,361,293,363,280,368,276,373,283,382,277,382,271,374,276,364,292,358,317,356,345,359,361,367"/>
+<area shape="poly" id="edge15_Node000015_Node000015" title=" " alt="" coords="356,444,343,440,317,437,293,439,280,444,276,449,283,459,277,458,271,450,276,440,292,434,317,432,345,435,361,443"/>
+<area shape="poly" id="edge17_Node000016_Node000016" title=" " alt="" coords="356,519,343,516,317,513,293,515,280,520,276,525,282,535,277,533,271,526,276,516,292,510,317,508,345,511,361,519"/>
+<area shape="poly" id="edge19_Node000017_Node000017" title=" " alt="" coords="356,595,343,592,317,589,293,591,280,596,276,601,282,611,277,609,271,602,276,592,292,586,317,584,345,587,361,596"/>
+</map>

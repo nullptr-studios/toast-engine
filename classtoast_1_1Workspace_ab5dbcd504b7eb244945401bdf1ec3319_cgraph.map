@@ -1,0 +1,9 @@
+<map id="toast::Workspace::pickSceneHit" name="toast::Workspace::pickSceneHit">
+<area shape="rect" id="Node000001" title="Casts the mouse ray into the scene with toast::picking." alt="" coords="5,44,232,72"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#abd714c25470ba4826abdbfd959b7693e" title="Builds a world ray through a viewport pixel." alt="" coords="280,44,490,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,56,267,58,262,59,232,61"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac6c7c273f27ca4f8e4f0e50c849babd1" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="552,5,750,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="490,44,533,41,539,41,491,49"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Workspace.html#a494f5affeb72e1dd235fce5b3ce5a0ef" title="Asks the renderer&#39;s viewport for its size." alt="" coords="538,74,763,102"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="491,67,525,74,520,73,490,73"/>
+</map>

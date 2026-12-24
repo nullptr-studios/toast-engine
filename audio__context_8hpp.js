@@ -1,4 +1,4 @@
 var audio__context_8hpp =
 [
-    [ "toast::AudioContext", "classtoast_1_1AudioContext.html", null ]
+    [ "audio::AudioContext", "classaudio_1_1AudioContext.html", "classaudio_1_1AudioContext" ]
 ];

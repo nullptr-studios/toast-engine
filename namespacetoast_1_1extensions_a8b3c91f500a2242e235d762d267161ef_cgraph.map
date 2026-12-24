@@ -1,0 +1,9 @@
+<map id="toast::extensions::manifestFromTable" name="toast::extensions::manifestFromTable">
+<area shape="rect" id="Node000001" title="Builds an ExtensionManifest from a parsed TOML table and validates it." alt="" coords="5,40,152,84"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="41,39,40,29,47,21,59,15,79,13,99,15,113,23,108,25,98,20,78,18,61,20,50,25,45,31,47,39"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="226,5,315,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,43,213,31,208,34,153,48"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions.html#a526e56e8d3c8a498adb58f6def5f6c22" title="Parses one dependencies string." alt="" coords="200,81,341,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="152,75,187,84,182,85,152,80"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="234,79,232,71,238,62,251,56,270,54,291,57,305,65,299,65,289,62,270,59,253,61,242,66,237,72,238,82"/>
+</map>

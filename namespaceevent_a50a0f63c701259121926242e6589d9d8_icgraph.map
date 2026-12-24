@@ -1,0 +1,6 @@
+<map id="event::toProtoSource" name="event::toProtoSource">
+<area shape="rect" id="Node000001" title="Maps a connection source to the proto enum, the numeric values line up, so it&#39;s a cast." alt="" coords="234,29,391,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="348,14,336,10,312,8,290,10,277,15,274,20,280,30,275,28,269,20,274,11,289,5,312,3,338,5,353,14"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1ProtoTraits_3_01SignalState_01_4.html#a76a54106a4262072d9f903a76afd9488" title=" " alt="" coords="5,21,186,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,43,186,46,186,41,221,43"/>
+</map>

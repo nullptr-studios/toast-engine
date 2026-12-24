@@ -1,0 +1,15 @@
+<map id="toast::FieldInfo" name="toast::FieldInfo">
+<area shape="rect" id="Node000001" title="A reflected field ([[Reflect]] on a member), with a type&#45;erased getter and setter." alt="" coords="268,222,386,250"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,99,150,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,137,135,169,171,196,219,216,270,229,264,229,217,221,168,201,132,172,105,142"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,63,91,99,85,98,87,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="175,99,257,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="220,140,228,170,243,197,259,210,279,222,274,221,256,214,239,200,223,172,217,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="302,99,351,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="329,141,329,223,324,220,325,144"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="403,99,453,127"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="426,140,417,172,401,200,385,214,366,224,365,219,382,210,397,197,413,170,422,144"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="482,99,555,127"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="517,140,508,173,489,200,465,216,439,227,387,237,386,232,438,222,463,211,485,196,503,171,513,144"/>
+</map>

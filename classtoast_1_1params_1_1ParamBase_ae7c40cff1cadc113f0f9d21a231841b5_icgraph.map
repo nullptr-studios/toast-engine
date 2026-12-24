@@ -1,0 +1,7 @@
+<map id="toast::params::ParamBase::assetType" name="toast::params::ParamBase::assetType">
+<area shape="rect" id="Node000001" title="Returns the asset type an AssetRef param points at." alt="" coords="218,40,410,85"/>
+<area shape="rect" id="Node000002" href="$model_8cpp.html#ac5788eb2006ce950f9f2e72abb2bf2a5" title="Completes the arguments of set." alt="" coords="5,5,170,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,46,170,43,170,38,205,45"/>
+<area shape="rect" id="Node000003" href="$params__ffi_8cpp.html#a3e380cee3816d0ec1cd55ddccbd9b15d" title="Returns the asset type an asset&#45;reference setting takes, declared in toast/ffi/settings...." alt="" coords="17,75,158,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,80,159,89,158,84,205,79"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="scripting::nodeProxyNewindex" name="scripting::nodeProxyNewindex">
+<area shape="rect" id="Node000001" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="464,60,683,88"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="615,45,602,42,574,39,547,41,533,46,529,51,536,61,531,59,524,52,530,42,546,36,574,34,603,36,620,45"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="252,5,394,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="478,57,395,44,395,38,483,57"/>
+<area shape="rect" id="Node000157" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="231,99,416,143"/>
+<area shape="poly" id="edge4_Node000001_Node000157" title=" " alt="" coords="483,91,417,106,416,101,478,92"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="23,5,165,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="234,29,166,30,165,25,239,26"/>
+<area shape="poly" id="edge6_Node000157_Node000157" title=" " alt="" coords="359,83,347,80,323,77,302,79,289,84,283,90,284,100,280,97,278,89,286,80,301,74,323,72,348,75,364,84"/>
+<area shape="rect" id="Node000109" href="$classscripting_1_1ScriptInstance.html#af765d4cd1d80fbe7e4c47a99ae99bbde" title="Sets __index/__newindex on self so missing keys fall through to the node." alt="" coords="5,99,183,143"/>
+<area shape="poly" id="edge5_Node000157_Node000109" title=" " alt="" coords="213,121,183,124,183,118,218,121"/>
+</map>

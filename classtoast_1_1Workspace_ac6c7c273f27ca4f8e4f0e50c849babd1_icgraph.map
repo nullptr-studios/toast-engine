@@ -1,0 +1,33 @@
+<map id="toast::Workspace::viewportCamera" name="toast::Workspace::viewportCamera">
+<area shape="rect" id="Node000001" title="Asks the renderer&#39;s viewport which camera it drew with." alt="" coords="892,150,1091,195"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" title="Starts a drag: records start state, opens a history step and picks the constraint." alt="" coords="595,57,844,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="932,143,843,106,786,88,786,83,845,101,937,143"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" title="Steps the selection by one snap step along the last handle grabbed." alt="" coords="608,5,831,33"/>
+<area shape="poly" id="edge3_Node000001_Node000012" title=" " alt="" coords="958,138,908,92,877,68,843,48,813,36,813,31,846,43,880,64,911,88,963,139"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a42b614920223d7c960be50cb12c2c91e" title="Computes the gizmo state for drawing." alt="" coords="319,177,546,222"/>
+<area shape="poly" id="edge5_Node000001_Node000013" title=" " alt="" coords="874,195,845,200,689,208,548,207,547,201,689,202,844,195,880,194"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#a88b398b8eda1b1b3c037738631423c37" title="Returns the size of one gizmo unit in meters, so the gizmo keeps its on&#45;screen size." alt="" coords="612,159,828,186"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="874,173,829,175,828,170,879,172"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#a8aaaa3ee531275f43733ca7904a3b2fa" title="Applies the drag to the focused node only." alt="" coords="319,246,547,291"/>
+<area shape="poly" id="edge12_Node000001_Node000017" title=" " alt="" coords="893,200,845,214,690,240,548,259,547,254,689,235,844,209,898,199"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag." alt="" coords="319,108,547,152"/>
+<area shape="poly" id="edge13_Node000001_Node000020" title=" " alt="" coords="874,152,844,150,689,138,548,133,547,128,690,133,845,145,880,151"/>
+<area shape="rect" id="Node000021" href="$classtoast_1_1Workspace.html#abd714c25470ba4826abdbfd959b7693e" title="Builds a world ray through a viewport pixel." alt="" coords="614,353,825,381"/>
+<area shape="poly" id="edge14_Node000001_Node000021" title=" " alt="" coords="956,204,904,250,846,295,748,355,746,350,843,290,901,246,951,207"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,56,271,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="577,73,272,73,270,68,581,69"/>
+<area shape="poly" id="edge4_Node000012_Node000003" title=" " alt="" coords="591,30,319,54,272,58,270,53,318,49,595,27"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1Workspace.html#ae91de8b7ec06e7305e33b761e852bae6" title="Fills a draw list with this frame&#39;s gizmo and size dots." alt="" coords="30,185,246,213"/>
+<area shape="poly" id="edge6_Node000013_Node000014" title=" " alt="" coords="301,200,247,202,245,197,306,198"/>
+<area shape="poly" id="edge8_Node000016_Node000013" title=" " alt="" coords="594,185,548,191,546,186,599,183"/>
+<area shape="poly" id="edge9_Node000016_Node000017" title=" " alt="" coords="663,193,548,236,511,248,509,243,546,231,668,191"/>
+<area shape="poly" id="edge10_Node000016_Node000020" title=" " alt="" coords="605,156,548,149,547,144,610,155"/>
+<area shape="poly" id="edge11_Node000020_Node000003" title=" " alt="" coords="303,105,210,87,209,82,307,102"/>
+<area shape="rect" id="Node000022" href="$classtoast_1_1WorkspaceAccess.html#a4379e20382bcdeda6e3a00d69d1b8d6a" title="Builds a world&#45;space ray through a viewport pixel." alt="" coords="344,316,522,360"/>
+<area shape="poly" id="edge15_Node000021_Node000022" title=" " alt="" coords="596,355,523,350,522,344,602,355"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1Workspace.html#ab5dbcd504b7eb244945401bdf1ec3319" title="Casts the mouse ray into the scene with toast::picking." alt="" coords="320,435,546,462"/>
+<area shape="poly" id="edge16_Node000021_Node000023" title=" " alt="" coords="656,385,548,419,486,437,485,431,546,414,651,386"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1Workspace.html#aa02c33f1ff71e2705407007535cd5a01" title="Returns the snapped point under the mouse for the ruler." alt="" coords="36,409,240,437"/>
+<area shape="poly" id="edge18_Node000021_Node000025" title=" " alt="" coords="599,381,241,416,240,411,599,376"/>
+<area shape="poly" id="edge17_Node000023_Node000025" title=" " alt="" coords="302,438,241,435,241,429,307,437"/>
+</map>

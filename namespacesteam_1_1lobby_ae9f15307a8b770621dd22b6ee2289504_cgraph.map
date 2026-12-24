@@ -1,0 +1,7 @@
+<map id="steam::lobby::data" name="steam::lobby::data">
+<area shape="rect" id="Node000001" title="Reads lobby data." alt="" coords="5,29,148,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="42,29,37,20,41,11,55,5,77,3,100,5,114,14,109,14,99,10,76,8,56,10,45,15,42,20,47,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="196,29,355,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,41,183,43,177,43,148,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="241,28,235,20,240,11,253,5,275,3,299,5,313,14,308,14,297,10,275,8,255,10,244,15,241,20,246,30"/>
+</map>

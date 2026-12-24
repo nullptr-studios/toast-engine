@@ -1,0 +1,7 @@
+<map id="toast::extensions::addHostFolder" name="toast::extensions::addHostFolder">
+<area shape="rect" id="Node000001" title="Adds a folder to hostFolders() unless it&#39;s already there, call before the manager resolves." alt="" coords="252,29,393,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="356,14,345,10,322,8,302,10,290,15,284,21,285,30,281,27,279,19,286,10,301,5,322,3,346,5,362,14"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html#ae1c0a6269060a972dad425f9f86f6903" title="Adds a folder of extensions that load without being listed in the project." alt="" coords="5,38,204,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="233,52,204,54,204,49,239,51"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="140,23,129,19,104,16,82,18,69,23,66,29,72,38,67,37,61,29,66,19,81,13,105,11,130,14,145,22"/>
+</map>

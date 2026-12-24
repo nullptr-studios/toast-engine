@@ -1,0 +1,8 @@
+<map id="curves::Curve::serialize" name="curves::Curve::serialize">
+<area shape="rect" id="Node000001" title="Writes the curve as TOML, the same format load() reads." alt="" coords="5,56,179,84"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#a33d8a7f4bcab5e54de99f678de483793" title="Returns how many channels there are, as a dimension." alt="" coords="227,29,413,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,57,214,55,209,56,180,62"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="273,81,366,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="179,77,260,88,255,89,179,82"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="281,28,274,20,280,11,295,5,320,3,347,5,363,14,357,14,345,10,320,8,296,10,283,15,280,20,286,30"/>
+</map>

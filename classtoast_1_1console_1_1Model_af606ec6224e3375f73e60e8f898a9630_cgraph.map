@@ -1,0 +1,19 @@
+<map id="toast::console::Model::completeHide" name="toast::console::Model::completeHide">
+<area shape="rect" id="Node000001" title="Completes the argument of hide from the current pins." alt="" coords="5,78,166,123"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="249,5,338,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,75,244,37,240,41,146,80"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#ac724e89c2bcb92a55d212b8773bf871d" title="Reads a pin&#39;s current label and value." alt="" coords="214,108,374,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,109,201,116,195,117,166,114"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1console_1_1Model.html#a24455a21f284dd583cc9220e3d2a0c5a" title="Runs show." alt="" coords="422,61,610,89"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="165,93,407,79,405,84,166,98"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="257,176,331,204"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="128,121,215,162,245,175,239,175,213,167,127,126"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="712,139,806,166"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="375,137,422,142,570,148,699,153,694,153,570,154,422,147,375,143"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="658,75,860,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="374,120,645,98,640,100,374,125"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="374,108,445,93,439,94,375,113"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="562,87,701,133,696,134,562,92"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="611,78,645,82,640,82,611,83"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="478,60,472,52,477,43,492,37,516,35,542,37,558,46,553,46,541,42,516,40,493,42,480,47,477,52,483,62"/>
+</map>

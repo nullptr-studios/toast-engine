@@ -1,0 +1,7 @@
+<map id="event::_detail::Deferred" name="event::_detail::Deferred">
+<area shape="rect" id="Node000001" title="A delete postponed by deferDelete()." alt="" coords="5,106,181,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="19,5,79,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,45,90,105,84,106,59,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="104,5,170,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,46,101,107,97,104,123,48"/>
+</map>

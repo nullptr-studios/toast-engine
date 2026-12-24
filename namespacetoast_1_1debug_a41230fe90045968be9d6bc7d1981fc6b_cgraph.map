@@ -1,0 +1,7 @@
+<map id="toast::debug::addDrawer" name="toast::debug::addDrawer">
+<area shape="rect" id="Node000001" title="Registers drawer to run for node whenever debug drawers run, replaces an earlier one for the same nod..." alt="" coords="5,29,187,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="56,29,50,20,55,11,71,5,96,3,123,5,140,14,134,14,122,10,96,8,72,10,58,15,55,20,61,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="235,29,423,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="187,41,222,43,216,43,187,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="289,28,283,20,288,11,303,5,329,3,356,5,372,14,367,14,355,10,329,8,305,10,291,15,288,20,294,30"/>
+</map>

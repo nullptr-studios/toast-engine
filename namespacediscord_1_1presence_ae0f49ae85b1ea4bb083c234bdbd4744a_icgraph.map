@@ -1,0 +1,7 @@
+<map id="discord::presence::clear" name="discord::presence::clear">
+<area shape="rect" id="Node000001" title="Removes it &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;safe&lt;/span&gt;." alt="" coords="228,29,371,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="331,14,320,10,299,8,280,10,268,15,263,21,264,30,260,27,258,19,265,10,279,5,299,3,322,5,337,14"/>
+<area shape="rect" id="Node000002" href="$toast-discord_2src_2discord_2ffi_8cpp.html#a91336036af0359f50725af4b1f5d28f9" title="Shows a presence, to see how it looks before writing code." alt="" coords="5,38,180,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="209,52,180,54,180,49,215,51"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="126,23,115,19,92,16,71,18,59,23,56,29,62,37,57,37,51,29,56,19,70,13,93,11,117,14,132,22"/>
+</map>

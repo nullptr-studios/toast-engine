@@ -1,0 +1,13 @@
+<map id="toast::process::Options" name="toast::process::Options">
+<area shape="rect" id="Node000001" title="How to start the child." alt="" coords="649,65,819,93"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="367,5,521,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="537,29,626,46,689,65,684,65,624,51,537,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="342,57,546,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="561,77,651,79,646,79,562,82"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,63,134,90"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="149,74,343,76,340,81,150,80"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="357,129,530,174"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="545,126,624,107,681,94,686,93,626,112,546,131"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="18,141,121,169"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="136,152,357,149,356,155,136,157"/>
+</map>

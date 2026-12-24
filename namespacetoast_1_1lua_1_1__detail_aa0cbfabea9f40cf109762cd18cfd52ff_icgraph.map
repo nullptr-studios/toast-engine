@@ -1,0 +1,8 @@
+<map id="toast::lua::_detail::pushQuat" name="toast::lua::_detail::pushQuat">
+<area shape="rect" id="Node000001" title="Pushes a quat." alt="" coords="206,29,340,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="302,14,292,10,273,8,255,10,244,15,240,21,241,30,236,27,235,19,241,10,254,5,273,3,293,5,307,14"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#abb84f1ff255268854c56441b835aca21" title="Deduces Field&lt;S, M&gt; from Field{&quot;name&quot;, &amp;S::member}." alt="" coords="21,7,142,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,39,143,33,143,28,193,38"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert_3_01glm_1_1quat_01_4.html#a44e3c7e58caaf479b341a7f0641855a0" title=" " alt="" coords="5,59,158,103"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,65,159,72,158,67,193,64"/>
+</map>

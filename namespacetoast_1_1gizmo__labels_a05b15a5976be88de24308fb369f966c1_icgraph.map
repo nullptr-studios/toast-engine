@@ -1,0 +1,6 @@
+<map id="toast::gizmo_labels::rotate" name="toast::gizmo_labels::rotate">
+<area shape="rect" id="Node000001" title="Formats a rotation." alt="" coords="285,29,433,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="396,14,383,10,359,8,337,10,323,15,317,21,318,30,314,27,312,19,320,10,335,5,359,3,385,5,401,14"/>
+<area shape="rect" id="Node000002" href="$gizmo__draw_8cpp.html#a1c5899f7285a26f0c105a232da23989b" title="Appends what a transform drag shows besides its handle." alt="" coords="5,38,237,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,52,237,54,237,49,272,52"/>
+</map>

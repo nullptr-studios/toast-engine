@@ -1,0 +1,5 @@
+<map id="audio::AmbienceVolume::scheduleNextSpawn" name="audio::AmbienceVolume::scheduleNextSpawn">
+<area shape="rect" id="Node000001" title="Picks the wait until the next event." alt="" coords="233,5,412,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AmbienceVolume.html#a327a0fc33c964827c378ff88a9260e30" title="Counts down and plays the next event." alt="" coords="5,5,185,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,28,185,30,185,25,220,27"/>
+</map>

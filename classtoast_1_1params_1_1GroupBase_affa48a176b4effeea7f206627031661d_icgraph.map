@@ -1,0 +1,14 @@
+<map id="toast::params::GroupBase::GroupBase" name="toast::params::GroupBase::GroupBase">
+<area shape="rect" id="Node000001" title="Not copyable; params point back into it." alt="" coords="244,144,434,189"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="376,129,363,125,339,123,317,125,303,129,297,135,298,144,294,142,292,134,300,125,315,119,339,117,365,120,382,129"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Group.html#af317fb06ceeeafe66ffb225aa34e3cdd" title="Registers the group under Name." alt="" coords="21,5,180,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="297,134,250,100,194,65,171,53,170,48,197,60,253,95,302,134"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1GroupBase.html#ae5a8c525576bc93a74e091b75103345e" title="Not movable either." alt="" coords="5,75,196,119"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="243,140,180,123,180,117,247,138"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1GroupBase.html#aeaab621719fb681f980b6d956f39f665" title="Registers the group in the directory and the fresh list." alt="" coords="5,144,196,189"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="226,167,197,169,195,164,230,165"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1params_1_1GroupBase.html#a2350e1fe692461280840505a5185046b" title="Not copy&#45;assignable." alt="" coords="5,213,196,258"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="243,195,181,215,179,210,247,192"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1params_1_1GroupBase.html#ad523db654d7fc85d5c878a60a40155a2" title="Not move&#45;assignable." alt="" coords="5,283,196,327"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="302,198,253,238,197,273,171,285,169,280,194,268,250,233,297,200"/>
+</map>

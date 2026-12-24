@@ -1,0 +1,15 @@
+<map id="discord::invites::accept" name="discord::invites::accept">
+<area shape="rect" id="Node000001" title="Accepts an invite, DiscordJoin follows, or approves a request to join." alt="" coords="5,81,177,109"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="59,81,54,72,58,63,71,57,91,55,113,57,126,65,120,67,111,62,91,60,72,62,62,67,60,72,64,81"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="225,81,322,109"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="176,93,211,94,206,96,177,98"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="241,80,237,72,241,63,253,57,273,55,295,57,308,66,303,66,293,62,273,60,255,62,244,67,242,72,247,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="384,29,555,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="322,80,402,61,397,62,323,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="420,81,519,109"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="322,93,407,95,402,96,323,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="370,157,569,185"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="312,107,420,151,415,151,311,112"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="435,28,430,20,435,11,448,5,470,3,493,5,507,14,502,14,491,10,470,8,449,10,438,15,436,20,441,30"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="436,156,430,148,435,139,448,133,470,131,493,133,507,142,502,142,491,138,470,136,449,138,438,143,436,148,440,158"/>
+</map>

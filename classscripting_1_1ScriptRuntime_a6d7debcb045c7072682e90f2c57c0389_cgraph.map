@@ -1,0 +1,23 @@
+<map id="scripting::ScriptRuntime::callWithLuaStack" name="scripting::ScriptRuntime::callWithLuaStack">
+<area shape="rect" id="Node000001" title="Calls a script function with arguments taken from another Lua stack." alt="" coords="5,260,183,305"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#ae32366e45abd75badff314bcbe51e955" title="Calls a script function on every script with converted arguments, or queues it." alt="" coords="243,116,420,161"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,257,280,167,280,172,134,262"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="932,146,1103,174"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="183,282,400,278,529,270,658,254,741,238,823,218,958,180,963,178,825,223,742,243,659,260,530,275,400,284,183,287"/>
+<area shape="rect" id="Node000143" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="231,343,433,371"/>
+<area shape="poly" id="edge12_Node000001_Node000143" title=" " alt="" coords="168,303,273,337,268,339,167,308"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a9694b2a7f4c4478e746a69732db7306e" title="Queues work on ScriptDispatch for this runtime&#39;s interpreter." alt="" coords="481,5,658,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="381,113,508,56,504,58,383,118"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1ScriptRuntime.html#afbdab921916ec6d89430c9a02eb64f51" title="Picks an interpreter and loads every script on it, in order." alt="" coords="706,44,884,89"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="420,122,693,81,689,84,422,127"/>
+<area shape="rect" id="Node000192" href="$namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="730,137,860,182"/>
+<area shape="poly" id="edge5_Node000002_Node000192" title=" " alt="" coords="421,140,717,155,712,157,421,145"/>
+<area shape="rect" id="Node000193" href="$namespacescripting_1_1__detail.html#a53001fda5479ce3f1423418095cc9223" title="Logs once per caller/target pair (at most 32 pairs) that a call was queued, suggesting interactsWith(..." alt="" coords="504,200,635,245"/>
+<area shape="poly" id="edge8_Node000002_Node000193" title=" " alt="" coords="398,159,492,194,487,195,397,164"/>
+<area shape="poly" id="edge3_Node000003_Node000007" title=" " alt="" coords="658,40,694,48,688,49,659,45"/>
+<area shape="poly" id="edge4_Node000007_Node000008" title=" " alt="" coords="855,87,885,99,974,139,968,139,883,103,855,92"/>
+<area shape="poly" id="edge6_Node000192_Node000008" title=" " alt="" coords="860,157,919,159,913,160,860,162"/>
+<area shape="poly" id="edge7_Node000192_Node000192" title=" " alt="" coords="753,135,751,127,758,118,773,113,795,111,819,113,835,122,830,122,818,118,795,116,774,118,761,123,756,129,757,138"/>
+<area shape="poly" id="edge9_Node000193_Node000193" title=" " alt="" coords="527,198,525,190,533,181,547,175,570,173,594,176,610,185,605,185,593,181,570,179,549,181,536,185,530,191,531,201"/>
+<area shape="poly" id="edge13_Node000143_Node000143" title=" " alt="" coords="291,342,285,334,290,325,306,319,332,317,360,319,376,328,371,328,358,324,332,322,307,324,293,329,290,334,296,344"/>
+</map>

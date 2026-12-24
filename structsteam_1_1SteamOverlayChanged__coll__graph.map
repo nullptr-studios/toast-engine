@@ -1,0 +1,15 @@
+<map id="steam::SteamOverlayChanged" name="steam::SteamOverlayChanged">
+<area shape="rect" id="Node000001" title="The overlay opened or closed, the moment to pause a single player game." alt="" coords="78,324,298,352"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,207,217,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,262,182,324,176,324,134,266"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="42,5,201,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="111,45,95,106,93,133,96,160,106,206,101,206,90,160,88,133,90,106,109,50"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="104,106,246,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="136,44,171,105,165,106,135,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="257,5,317,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="300,45,312,77,319,113,318,151,312,168,302,185,272,198,218,211,216,206,271,193,299,181,307,166,312,150,314,114,307,78,299,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="259,45,192,107,188,103,263,41"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="125,145,115,159,108,182,109,207,104,206,103,182,110,156,128,140"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="241,215,290,243"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="250,255,200,326,196,322,245,256"/>
+</map>

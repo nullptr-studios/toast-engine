@@ -1,0 +1,7 @@
+<map id="assets::listByType" name="assets::listByType">
+<area shape="rect" id="Node000001" title="Returns every UID in the manifest whose type is type." alt="" coords="5,14,144,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="192,14,385,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,25,179,27,173,28,144,30"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="433,5,597,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="385,25,420,28,415,28,385,30"/>
+</map>

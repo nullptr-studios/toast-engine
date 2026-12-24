@@ -1,0 +1,8 @@
+<map id="toast_extensions_update" name="toast_extensions_update">
+<area shape="rect" id="Node000001" title="Moves one extension to its newest commit or tag and rebuilds it." alt="" coords="5,29,190,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="61,28,56,20,61,11,75,5,98,3,122,5,137,14,131,14,121,10,97,8,76,10,64,15,61,20,67,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="238,29,373,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,41,225,43,219,43,190,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="421,29,579,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="373,41,408,43,403,43,373,46"/>
+</map>

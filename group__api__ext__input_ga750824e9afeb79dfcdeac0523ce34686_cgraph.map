@@ -1,0 +1,8 @@
+<map id="input::hapticModes" name="input::hapticModes">
+<area shape="rect" id="Node000001" title="Lists the modes, standard and curve first." alt="" coords="5,29,151,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="43,29,38,20,42,11,56,5,78,3,102,5,116,14,111,14,100,10,78,8,57,10,46,15,43,20,48,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1HapticsSystem.html#a515b031d252de911e4fb34944765237c" title="Returns the system in use." alt="" coords="199,21,359,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,41,186,43,180,43,151,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="407,21,567,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="359,41,394,43,389,43,359,46"/>
+</map>

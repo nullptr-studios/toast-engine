@@ -1,0 +1,8 @@
+<map id="input::lastDeviceName" name="input::lastDeviceName">
+<area shape="rect" id="Node000001" title="Returns a more specific name for the last device." alt="" coords="5,29,176,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="52,29,47,20,52,11,66,5,91,3,116,5,132,14,127,14,115,10,90,8,68,10,55,15,52,20,58,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="224,29,397,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,41,211,43,205,43,176,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="445,21,589,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="398,41,432,43,427,43,398,46"/>
+</map>

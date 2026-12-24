@@ -1,0 +1,9 @@
+<map id="toast::extensions::addHostFolder" name="toast::extensions::addHostFolder">
+<area shape="rect" id="Node000001" title="Adds a folder to hostFolders() unless it&#39;s already there, call before the manager resolves." alt="" coords="5,40,147,84"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="39,39,38,29,44,21,57,15,76,13,96,15,110,23,105,25,95,20,76,18,59,20,48,25,43,31,45,39"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="203,5,328,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="146,43,190,36,185,38,148,48"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions.html#af8c1fcf02a7383f6fc8f20fe6d4421e8" title=" " alt="" coords="195,81,336,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="147,75,182,84,177,85,147,80"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="229,79,228,71,234,62,247,56,265,54,286,57,299,65,294,65,284,62,265,59,248,61,237,66,233,72,234,82"/>
+</map>

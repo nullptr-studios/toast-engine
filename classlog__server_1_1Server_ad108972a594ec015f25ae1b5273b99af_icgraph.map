@@ -1,0 +1,5 @@
+<map id="log_server::Server::flushTuiSessions" name="log_server::Server::flushTuiSessions">
+<area shape="rect" id="Node000001" title="Waits until every viewer&#39;s queue is empty, or 500 ms, whichever comes first." alt="" coords="200,5,339,50"/>
+<area shape="rect" id="Node000002" href="$classlog__server_1_1Server.html#a3e6a705be2f932ea1e7690d6301b4c91" title="Accepts engine connections one at a time and records each as a session." alt="" coords="5,5,152,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,28,152,30,152,25,186,27"/>
+</map>

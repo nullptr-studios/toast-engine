@@ -1,0 +1,9 @@
+<map id="toast::console::_detail::closeMatches" name="toast::console::_detail::closeMatches">
+<area shape="rect" id="Node000001" title="Finds up to three param paths close to a mistyped one, for &quot;did you mean&quot;." alt="" coords="5,49,170,94"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="218,5,419,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,50,241,36,236,38,171,55"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="279,57,358,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,266,70,261,72,170,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/sort.html#" title=" " alt="" coords="255,109,382,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="170,87,243,105,238,106,170,92"/>
+</map>

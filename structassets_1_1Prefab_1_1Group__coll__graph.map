@@ -1,0 +1,14 @@
+<map id="assets::Prefab::Group" name="assets::Prefab::Group">
+<area shape="rect" id="Node000001" title="A .Group block of a chunk, matching a reflection group." alt="" coords="669,74,829,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="425,14,512,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="527,34,646,57,701,73,696,73,644,62,527,40"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,25,426,25,424,30,160,30"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="395,65,542,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="557,85,671,87,666,88,557,90"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="10,110,139,138"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="154,114,395,92,394,97,154,119"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="391,135,546,179"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="135,139,168,146,284,156,393,160,388,160,284,161,167,151,135,145"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="561,135,644,115,699,103,704,102,646,121,562,141"/>
+</map>

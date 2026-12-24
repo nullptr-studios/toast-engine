@@ -1,0 +1,7 @@
+<map id="toast::gizmo_nudge::translation" name="toast::gizmo_nudge::translation">
+<area shape="rect" id="Node000001" title="Returns the world&#45;space offset a move nudge makes." alt="" coords="5,29,155,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="42,28,41,19,47,10,60,5,80,3,101,5,115,13,110,14,100,10,80,8,62,10,51,15,46,21,47,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1gizmo__nudge.html#af89f1f04e624d4fe122565c565429645" title="Returns the two axes a plane square spans, in the order Left / Right and Up / Down use them." alt="" coords="203,29,352,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,49,190,51,185,52,155,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="240,27,238,19,245,10,258,5,277,3,298,5,313,14,307,13,297,10,277,8,259,10,248,15,243,21,244,30"/>
+</map>

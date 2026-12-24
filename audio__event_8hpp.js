@@ -1,4 +1,4 @@
 var audio__event_8hpp =
 [
-    [ "assets::AudioEvent", "classassets_1_1AudioEvent.html", null ]
+    [ "audio::AudioEvent", "classaudio_1_1AudioEvent.html", "classaudio_1_1AudioEvent" ]
 ];

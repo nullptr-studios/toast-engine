@@ -1,0 +1,31 @@
+<map id="assets::HandleBase::path" name="assets::HandleBase::path">
+<area shape="rect" id="Node000001" title="Returns the virtual path the handle was created with." alt="" coords="699,232,849,276"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#acecbe8833a3838a8a3fe77aa661b2d1d" title="Instantiates a prefab as the world root and runs init and begin." alt="" coords="456,46,651,91"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="749,218,708,161,680,131,650,105,631,94,631,89,653,101,684,127,712,158,755,219"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSystem.html#a3c319c90d80712c1b54d3fc75e55e4bf" title="Finds and loads the strings bank and then the master bank." alt="" coords="478,116,629,160"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="728,222,692,199,650,175,625,163,625,158,653,170,695,194,734,222"/>
+<area shape="rect" id="Node000081" href="$classscripting_1_1AssetProxy.html#ae9e8a29cceca6f6658c8879a632cc6ac" title="asset:path() in Lua" alt="" coords="474,185,633,230"/>
+<area shape="poly" id="edge7_Node000001_Node000081" title=" " alt="" coords="682,235,634,227,633,221,687,235"/>
+<area shape="rect" id="Node000189" href="$namespacescripting_1_1__detail.html#a2b3f413eaf31a4e08d2d9b11173977cc" title="Reads the value at a stack slot into any supported event field type." alt="" coords="488,278,619,323"/>
+<area shape="poly" id="edge11_Node000001_Node000189" title=" " alt="" coords="682,273,620,289,619,284,687,272"/>
+<area shape="rect" id="Node000222" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="465,348,642,392"/>
+<area shape="poly" id="edge13_Node000001_Node000222" title=" " alt="" coords="734,284,695,313,653,338,626,350,624,344,650,333,692,309,729,286"/>
+<area shape="rect" id="Node000248" href="$classscripting_1_1AssetProxy.html#a5311ea65883e6accc9c5f589f3131b53" title=" " alt="" coords="474,417,633,462"/>
+<area shape="poly" id="edge14_Node000001_Node000248" title=" " alt="" coords="754,288,712,350,684,380,653,407,632,419,630,414,650,402,680,376,708,346,750,291"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="196,5,408,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,47,377,36,376,31,443,45"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="196,57,408,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="438,71,409,73,408,68,443,69"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="226,113,378,158"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="460,138,379,139,377,133,465,136"/>
+<area shape="rect" id="Node000080" href="$classaudio_1_1AudioSystem.html#afedfa9f65b20a84f80593ede2e063c23" title="Updates FMOD once a frame." alt="" coords="226,182,378,227"/>
+<area shape="poly" id="edge6_Node000005_Node000080" title=" " alt="" coords="460,163,379,187,377,182,465,161"/>
+<area shape="rect" id="Node000082" href="$classscripting_1_1AssetProxy.html#aac3e0a53befd3949dff9393a533d377e" title="No asset; hasValue() is false and uid() is 0." alt="" coords="223,322,381,367"/>
+<area shape="poly" id="edge8_Node000081_Node000082" title=" " alt="" coords="467,235,458,244,443,256,434,267,410,292,356,324,353,319,406,288,430,263,439,252,454,240,462,238"/>
+<area shape="rect" id="Node000091" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,322,148,367"/>
+<area shape="poly" id="edge10_Node000081_Node000091" title=" " alt="" coords="459,236,196,312,149,326,147,321,195,307,460,231"/>
+<area shape="poly" id="edge9_Node000082_Node000091" title=" " alt="" coords="205,346,149,347,148,342,210,343"/>
+<area shape="poly" id="edge12_Node000189_Node000189" title=" " alt="" coords="588,263,576,259,554,257,533,259,520,263,515,269,516,279,512,276,510,268,517,259,532,254,554,252,578,254,593,263"/>
+<area shape="poly" id="edge15_Node000248_Node000082" title=" " alt="" coords="471,411,455,407,360,370,361,365,457,402,477,411"/>
+<area shape="poly" id="edge16_Node000248_Node000091" title=" " alt="" coords="456,427,333,409,195,382,148,369,148,364,196,377,334,404,462,426"/>
+</map>

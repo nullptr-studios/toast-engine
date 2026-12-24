@@ -1,0 +1,7 @@
+<map id="editor::GizmoTriangle" name="editor::GizmoTriangle">
+<area shape="rect" id="Node000001" title="A filled world&#45;space triangle, flat shaded with its normal." alt="" coords="5,173,166,201"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="17,5,69,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="38,46,37,97,39,123,47,148,55,160,67,172,62,173,51,164,42,150,34,124,31,97,36,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="102,5,154,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="125,47,101,150,93,174,89,171,96,148,120,49"/>
+</map>

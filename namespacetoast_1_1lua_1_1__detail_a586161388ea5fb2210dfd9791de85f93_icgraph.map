@@ -1,0 +1,22 @@
+<map id="toast::lua::_detail::readStruct" name="toast::lua::_detail::readStruct">
+<area shape="rect" id="Node000001" title="Reads a table into a registered struct; missing keys keep the object&#39;s current values." alt="" coords="413,215,547,259"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="511,199,500,196,480,193,462,195,450,200,446,206,447,215,442,213,440,205,447,196,460,190,480,188,502,190,516,199"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1lua_1_1Convert.html#ab63d52fb65052fdb5586fcf0528ae3a5" title="Reads a struct table, or copies a registered class object." alt="" coords="195,223,365,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="395,238,366,240,365,234,400,236"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1lua_1_1Convert_3_01T_01_4.html#ae726a7629e7da54a6a8dbd7909ddadcb" title=" " alt="" coords="5,5,147,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="261,210,214,140,182,100,145,64,131,53,129,48,148,60,186,96,218,136,266,209"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a413447fc69a6f200b90758b89911185e" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="11,99,141,143"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="241,216,145,158,125,146,124,141,148,153,246,213"/>
+<area shape="rect" id="Node000087" href="$classtoast_1_1lua_1_1Class.html#a74c47ccd961922fb1d5b2f620c6bf36f" title="Adds a readable and writable field, obj.name." alt="" coords="9,168,143,213"/>
+<area shape="poly" id="edge5_Node000002_Node000087" title=" " alt="" coords="200,221,144,208,143,203,204,218"/>
+<area shape="rect" id="Node000155" href="$namespacescripting_1_1__detail.html#a2b3f413eaf31a4e08d2d9b11173977cc" title="Reads the value at a stack slot into any supported event field type." alt="" coords="10,261,142,306"/>
+<area shape="poly" id="edge6_Node000002_Node000155" title=" " alt="" coords="200,257,144,271,141,266,204,253"/>
+<area shape="rect" id="Node000094" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="9,355,143,399"/>
+<area shape="poly" id="edge8_Node000002_Node000094" title=" " alt="" coords="245,263,112,356,109,352,246,257"/>
+<area shape="rect" id="Node000101" href="$namespacetoast_1_1lua_1_1__detail.html#accd9c4931c7aab2f45cc44ece911d647" title="Builds the StructField for one member; used by generated registerStruct() calls." alt="" coords="9,448,143,493"/>
+<area shape="poly" id="edge10_Node000002_Node000101" title=" " alt="" coords="263,262,214,335,149,414,109,450,106,445,145,410,210,331,259,266"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="107,84,96,80,76,77,57,79,45,84,41,90,42,98,37,98,36,89,42,80,56,74,76,72,98,74,112,82"/>
+<area shape="poly" id="edge7_Node000155_Node000155" title=" " alt="" coords="107,247,96,242,76,240,57,242,45,247,41,253,42,261,37,261,36,251,42,242,56,237,76,235,98,237,112,245"/>
+<area shape="poly" id="edge9_Node000094_Node000094" title=" " alt="" coords="107,340,96,336,76,333,57,335,45,340,41,346,42,354,37,354,36,345,42,336,56,330,76,328,98,330,112,338"/>
+<area shape="poly" id="edge11_Node000101_Node000101" title=" " alt="" coords="107,433,96,429,76,427,57,429,45,433,41,439,42,448,37,447,36,438,42,429,56,423,76,421,98,424,112,432"/>
+</map>

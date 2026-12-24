@@ -1,0 +1,10 @@
+<map id="toast::console::Console::view" name="toast::console::Console::view">
+<area shape="rect" id="Node000001" title="Takes a snapshot to draw." alt="" coords="5,75,178,119"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="48,74,47,65,54,56,69,50,92,48,116,51,132,59,127,60,115,56,91,53,70,55,57,60,52,66,53,74"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1LineEditor.html#a785ef92d2e20402d1e3f2ae633dbd8de" title="Returns the cursor." alt="" coords="226,5,411,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,72,230,54,226,57,168,77"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="246,75,391,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,94,233,96,227,98,179,100"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1console_1_1LineEditor.html#a7ec76012a7f3ca3629ad6873ebacccc4" title="Returns the line." alt="" coords="226,144,411,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="167,117,231,138,226,139,167,123"/>
+</map>

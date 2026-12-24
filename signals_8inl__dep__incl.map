@@ -1,0 +1,17 @@
+<map id="engine/src/toast/events/signals.inl" name="engine/src/toast/events/signals.inl">
+<area shape="rect" id="Node000001" title="Template bodies for signals::Signal." alt="" coords="101,5,275,50"/>
+<area shape="rect" id="Node000002" href="$signals_8hpp.html" title="signals::Signal, the per&#45;node synchronous callback list" alt="" coords="185,98,359,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,59,247,97,242,98,210,64"/>
+<area shape="rect" id="Node000021" href="$node_8hpp.html" title="The base class of everything that lives in a world." alt="" coords="5,191,171,235"/>
+<area shape="poly" id="edge9_Node000001_Node000021" title=" " alt="" coords="164,61,127,130,96,192,91,189,122,128,161,65"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="248,87,215,53,216,48,253,86"/>
+<area shape="rect" id="Node000003" href="$lua__signal_8hpp.html" title="Signals declared by scripts with Signal.create(...)." alt="" coords="195,191,381,235"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="280,156,287,191,282,190,277,160"/>
+<area shape="poly" id="edge4_Node000002_Node000021" title=" " alt="" coords="213,152,133,193,130,188,216,148"/>
+<area shape="rect" id="Node000077" href="$music__player_8hpp.html" title="MusicPlayer, a list of tracks with fades and crossfades." alt="" coords="162,283,344,328"/>
+<area shape="poly" id="edge8_Node000002_Node000077" title=" " alt="" coords="350,147,376,166,396,189,404,213,396,237,369,265,335,285,333,280,365,261,391,234,398,213,391,192,373,170,350,153"/>
+<area shape="rect" id="Node000030" href="$volume_8hpp.html" title="Volume, the abstract base for box&#45;shaped regions that blend settings (post&#45;processing,..." alt="" coords="456,191,621,235"/>
+<area shape="poly" id="edge7_Node000002_Node000030" title=" " alt="" coords="350,145,477,190,472,191,350,151"/>
+<area shape="poly" id="edge5_Node000021_Node000001" title=" " alt="" coords="111,176,149,111,181,53,184,48,154,113,116,179"/>
+<area shape="poly" id="edge6_Node000021_Node000077" title=" " alt="" coords="142,241,217,282,212,284,140,246"/>
+</map>

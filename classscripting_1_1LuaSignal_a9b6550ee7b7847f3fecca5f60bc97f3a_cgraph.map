@@ -1,0 +1,9 @@
+<map id="scripting::LuaSignal::connectSelf" name="scripting::LuaSignal::connectSelf">
+<area shape="rect" id="Node000001" title="Connects to a function on the owner node itself (self.sig:connect(self, &quot;fn&quot;))." alt="" coords="5,40,154,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaSignal.html#a1856d202530b98d6f20e28c2d7c8349c" title="Connects the signal to a function on a node." alt="" coords="206,5,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,47,193,42,188,44,155,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#aa942530afabe74eb2903e7e2ca631b3a" title="Empty proxy; exists() is false." alt="" coords="202,75,358,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,72,189,80,183,81,154,78"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="406,83,593,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="358,94,393,97,388,97,358,100"/>
+</map>

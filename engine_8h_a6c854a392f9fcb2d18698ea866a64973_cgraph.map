@@ -1,0 +1,8 @@
+<map id="toast_tick" name="toast_tick">
+<area shape="rect" id="Node000001" title="Runs one frame, always from the same thread, see toast::Engine::tick() for the order." alt="" coords="5,29,91,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="20,29,16,20,19,11,30,5,48,3,67,5,79,14,73,14,65,10,48,8,32,10,23,14,21,20,25,28"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="139,29,274,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,41,126,43,121,44,91,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="322,29,480,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,41,309,43,304,43,274,46"/>
+</map>

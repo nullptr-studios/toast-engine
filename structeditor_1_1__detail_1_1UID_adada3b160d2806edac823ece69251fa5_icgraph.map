@@ -1,0 +1,9 @@
+<map id="editor::_detail::UID::make" name="editor::_detail::UID::make">
+<area shape="rect" id="Node000001" title="Generates a new id." alt="" coords="233,60,376,104"/>
+<area shape="rect" id="Node000002" href="$editor__extension_8cpp.html#a44c009021076e9508a6448113cb94f4d" title="Opens a new, unsaved scene whose root is a node of type." alt="" coords="5,29,185,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,66,174,60,174,55,220,65"/>
+<area shape="rect" id="Node000003" href="$editor__extension_8cpp.html#a48f9540957ba867a2cde5194bfdc3f9d" title="Starts play&#45;in&#45;editor: clones a workspace into a new PlayWorkspace with a fresh handle." alt="" coords="12,105,178,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="220,97,177,107,176,102,215,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="129,15,118,10,95,8,73,10,61,15,58,20,64,29,59,29,53,20,58,11,72,5,95,3,120,5,134,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="129,90,118,86,95,84,73,86,61,91,58,96,64,105,59,105,53,96,58,87,72,81,95,79,120,81,135,90"/>
+</map>

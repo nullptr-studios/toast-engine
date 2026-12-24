@@ -1,0 +1,19 @@
+<map id="input::Axis1DTrigger::Axis1DTrigger" name="input::Axis1DTrigger::Axis1DTrigger">
+<area shape="rect" id="Node000001" title="Reads threshold ([0.2, 1.0]), normalize, axis (0), send_start and send_release (false)." alt="" coords="5,60,158,104"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1__detail.html#a3992655ab289049b9dbd247cda53bd90" title="Reads a number, whole or not." alt="" coords="206,29,370,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,65,198,59,193,62,159,70"/>
+<area shape="rect" id="Node000040" href="$group__api__ext__input.html#ga6c729ba158ed04605de29c2656656a32" title="Returns the value of a 2D action." alt="" coords="241,105,334,133"/>
+<area shape="poly" id="edge7_Node000001_Node000040" title=" " alt="" coords="158,93,228,107,223,109,158,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="252,28,247,20,251,11,265,5,288,3,312,5,327,14,321,14,311,10,288,8,266,10,255,15,252,20,257,29"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="449,29,547,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="370,41,436,43,431,44,371,46"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="462,28,456,20,461,11,475,5,498,3,523,5,538,14,533,14,522,10,498,8,476,10,464,15,461,20,467,30"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="626,55,806,82"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="548,46,613,56,608,56,548,52"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="678,53,673,46,677,36,692,30,716,28,742,31,757,40,752,39,740,36,716,33,693,35,681,40,678,45,683,55"/>
+<area shape="poly" id="edge8_Node000040_Node000004" title=" " alt="" coords="335,111,614,80,609,82,335,116"/>
+<area shape="poly" id="edge9_Node000040_Node000040" title=" " alt="" coords="252,104,247,96,251,87,265,81,288,79,312,81,327,90,321,90,311,86,288,84,266,86,255,91,252,96,257,106"/>
+<area shape="rect" id="Node000041" href="$namespaceinput_1_1__detail.html#ae781b9b1dfcf254cd1d5dd929fe447cd" title="Reads a 2D action." alt="" coords="418,155,578,182"/>
+<area shape="poly" id="edge10_Node000040_Node000041" title=" " alt="" coords="335,127,424,150,419,151,334,133"/>
+<area shape="poly" id="edge11_Node000041_Node000041" title=" " alt="" coords="462,153,456,146,461,136,475,130,498,128,523,131,538,140,533,139,522,136,498,133,476,135,464,140,461,145,467,155"/>
+</map>

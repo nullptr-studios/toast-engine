@@ -1,0 +1,14 @@
+<map id="scripting::_detail::askedBy" name="scripting::_detail::askedBy">
+<area shape="rect" id="Node000001" title="Suffix for &quot;busy&quot; warnings naming the calling script node." alt="" coords="456,75,585,119"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="551,59,541,56,521,53,502,55,491,60,486,66,487,76,482,73,481,65,487,56,501,50,521,48,542,50,557,59"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a2432b12ed7d0969c21cc7ede835aa61a" title=" " alt="" coords="231,5,408,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="438,70,386,53,387,48,444,70"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptRuntime.html#afee07c9c3710d3e3f10a56348deab676" title="Reads a var of one script by path; locks." alt="" coords="231,75,408,119"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="438,97,409,100,408,94,443,97"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1ScriptRuntime.html#a59d87391898f3dac45bbe86455a085e5" title="Writes a var of one script by path; locks." alt="" coords="231,144,408,189"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="444,124,387,146,386,141,439,125"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a167c2cd32b4cc951e5caf171cb3f5394" title="Not copyable." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="213,29,184,30,182,25,218,27"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#ab48b767867c37bcf7293f545dd3ec58a" title="Writes the prefab&#39;s overrides of exported script variables." alt="" coords="19,144,169,189"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="213,167,170,169,169,164,218,166"/>
+</map>

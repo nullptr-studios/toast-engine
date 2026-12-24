@@ -1,0 +1,11 @@
+<map id="toast::params::_detail::parseDouble" name="toast::params::_detail::parseDouble">
+<area shape="rect" id="Node000001" title="Parses a whole token as a finite double, nan and inf are refused." alt="" coords="5,76,169,120"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="233,5,326,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,72,231,38,227,41,145,77"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/from_chars.html#" title=" " alt="" coords="218,57,340,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,84,206,81,201,83,170,89"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/isfinite.html#" title=" " alt="" coords="233,109,326,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="169,106,220,114,215,116,169,111"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/error/unexpected.html#" title=" " alt="" coords="217,161,342,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="145,118,231,154,226,156,144,123"/>
+</map>

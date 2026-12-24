@@ -1,0 +1,8 @@
+<map id="assets::Schema::toastTypeOf" name="assets::Schema::toastTypeOf">
+<area shape="rect" id="Node000001" title="Maps an x&#45;toast&#45;type name to a DataType, unknown names map to object_t." alt="" coords="500,14,709,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Schema.html#a19ca66170c37e7a27de5925d361d02b8" title="Turns one JSON property into a SchemaField." alt="" coords="259,5,452,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="482,28,453,30,453,25,487,28"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Schema.html#abd6aab28074d021ed33da72c381465a9" title="Parses every object&#45;valued member of a properties object into out." alt="" coords="5,14,211,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,37,211,39,211,34,245,37"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="226,16,261,19,255,19,226,21"/>
+</map>

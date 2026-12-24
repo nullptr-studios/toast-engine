@@ -1,0 +1,13 @@
+<map id="engine/src/toast/events/event_params.cpp" name="engine/src/toast/events/event_params.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="84,5,258,50"/>
+<area shape="rect" id="Node000002" href="$event__params_8hpp.html" title="Settings for event dispatch: the slow&#45;event warning and per&#45;event logging." alt="" coords="100,98,242,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,48,173,83,168,82,170,53"/>
+<area shape="rect" id="Node000003" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="5,249,134,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="128,128,98,147,83,160,72,175,64,204,65,234,60,233,59,203,67,172,79,156,95,143,132,124"/>
+<area shape="rect" id="Node000004" href="$group_8hpp.html" title="The structs you declare params in, one TOML file each, plus Sub for nested prefixes." alt="" coords="81,174,260,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="172,124,173,159,168,157,169,129"/>
+<area shape="rect" id="Node000020" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="210,249,332,277"/>
+<area shape="poly" id="edge6_Node000002_Node000020" title=" " alt="" coords="212,124,247,143,262,156,275,172,283,203,280,236,276,232,278,204,270,175,258,160,244,147,212,129"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="155,201,101,242,98,238,150,203"/>
+<area shape="poly" id="edge5_Node000004_Node000020" title=" " alt="" coords="190,199,244,240,238,240,188,204"/>
+</map>

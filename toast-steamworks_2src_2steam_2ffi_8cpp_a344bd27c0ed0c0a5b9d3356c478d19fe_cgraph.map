@@ -1,0 +1,10 @@
+<map id="toast_steam_reset" name="toast_steam_reset">
+<area shape="rect" id="Node000001" title="Resets the stats and locks the achievements of the signed&#45;in user." alt="" coords="5,29,148,57"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="42,29,36,20,41,11,55,5,77,3,100,5,114,14,109,14,99,10,76,8,56,10,45,15,42,20,47,29"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1stats.html#a95bb35ca789a64aa463698e3a4203c77" title="Sets every stat of the user back to its default, for testing." alt="" coords="196,29,356,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,41,183,43,177,43,148,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="241,28,236,20,240,11,254,5,276,3,299,5,314,14,308,14,298,10,276,8,255,10,244,15,241,20,246,30"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1stats.html#aed2cab9ba59eb7b8b8c2da00f42bd1ea" title="Sends changed stats to Steam now." alt="" coords="404,29,547,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="356,41,391,43,386,43,356,46"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="441,28,436,20,440,11,454,5,476,3,499,5,513,14,508,14,498,10,476,8,455,10,444,15,441,20,446,30"/>
+</map>

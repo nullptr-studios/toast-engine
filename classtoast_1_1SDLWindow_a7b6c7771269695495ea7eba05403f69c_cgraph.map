@@ -1,0 +1,16 @@
+<map id="toast::SDLWindow::SDLWindow" name="toast::SDLWindow::SDLWindow">
+<area shape="rect" id="Node000001" title="Starts SDL video and creates the window, asserts on failure." alt="" coords="5,44,227,72"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1SDLWindow.html#a3cbc1a946a0fafae295366deb3a0b21f" title="Turns relative mouse mode on or off, keeping the reported cursor position continuous." alt="" coords="275,5,529,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,41,282,35,277,37,224,46"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="353,81,450,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,70,341,86,336,88,227,75"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="355,80,348,72,354,63,372,57,402,55,434,57,453,66,448,66,433,62,402,60,373,62,357,67,353,72,360,81"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="592,29,762,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="450,83,587,60,582,61,451,89"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="627,81,726,109"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="450,93,614,95,609,96,451,98"/>
+<area shape="rect" id="Node000006" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="577,157,776,185"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="451,106,612,153,607,153,450,111"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="630,28,623,20,629,11,647,5,677,3,709,5,728,14,722,14,708,10,677,8,648,10,632,15,628,20,635,30"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="630,156,623,148,629,139,647,133,677,131,709,133,728,142,722,142,708,138,677,136,648,138,632,143,628,148,635,158"/>
+</map>

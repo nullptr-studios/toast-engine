@@ -1,0 +1,5 @@
+<map id="input::Action::updateTiming" name="input::Action::updateTiming">
+<area shape="rect" id="Node000001" title="Moves the timers forward and remembers this frame&#39;s state." alt="" coords="222,5,423,33"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Action.html#a27efea1b461c69209e3a37915b77ffd3" title="Reads every bind and works out this frame&#39;s value and events." alt="" coords="5,5,174,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,19,174,22,174,17,209,19"/>
+</map>

@@ -1,0 +1,24 @@
+<map id="steam::net::close" name="steam::net::close">
+<area shape="rect" id="Node000001" title="Closes the connection to a peer." alt="" coords="736,116,870,143"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="836,100,825,97,803,94,782,96,771,101,768,106,773,116,768,114,763,107,767,97,781,91,803,89,827,91,841,101"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,48,230,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="773,104,735,77,687,52,628,32,577,18,531,11,487,8,395,14,278,28,222,37,170,49,168,45,221,32,277,23,394,9,487,3,531,5,578,13,630,26,689,47,737,73,778,105"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1lobby.html#a353362e93ef36750721869db5c87c675" title="Leaves the lobby and closes the connections to its members &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thre..." alt="" coords="527,85,676,113"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="718,117,677,113,677,107,724,117"/>
+<area shape="rect" id="Node000007" href="$structsteam_1_1__detail_1_1Lobby.html#ad24af1dadda1ca09d6d195fd0ae18558" title="Somebody entered or left." alt="" coords="521,136,682,181"/>
+<area shape="poly" id="edge13_Node000001_Node000007" title=" " alt="" coords="724,141,683,150,682,144,718,142"/>
+<area shape="rect" id="Node000008" href="$toast-steamworks_2src_2steam_2sdk_2internal_8hpp.html#a5b85924c3648b41567a2e19c78ad05d5" title="Closes every connection and drops the callbacks." alt="" coords="515,205,688,233"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="770,151,689,196,659,207,658,202,687,191,765,152"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="555,78,513,64,466,52,403,44,338,42,219,50,218,44,338,37,403,39,468,47,515,59,560,78"/>
+<area shape="poly" id="edge11_Node000003_Node000003" title=" " alt="" coords="634,69,624,66,602,64,581,66,569,70,567,76,572,85,567,83,561,76,566,66,580,60,602,58,625,61,640,70"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1lobby.html#a54be5a7905c3c092c9450019a995b5e0" title="Creates a lobby and enters it, SteamLobbyJoined follows." alt="" coords="295,85,450,113"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="509,99,450,101,450,96,514,98"/>
+<area shape="rect" id="Node000005" href="$namespacesteam_1_1lobby.html#a5546da4c9756cc46ee45c367f2757725" title="Enters a lobby, leaving the current one, SteamLobbyJoined follows." alt="" coords="304,161,441,189"/>
+<area shape="poly" id="edge8_Node000003_Node000005" title=" " alt="" coords="538,117,516,127,413,163,411,158,514,122,533,118"/>
+<area shape="rect" id="Node000006" href="$toast-steamworks_2src_2steam_2sdk_2internal_8hpp.html#a380f599856722772c03b7e123adab694" title="Leaves the lobby and drops the callbacks." alt="" coords="278,213,467,241"/>
+<area shape="poly" id="edge12_Node000003_Node000006" title=" " alt="" coords="523,119,517,126,501,144,494,163,486,183,469,202,446,215,444,210,465,198,481,180,489,161,496,141,513,122,518,121"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="277,86,217,79,216,73,282,84"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="410,70,398,66,372,64,348,66,335,70,332,76,338,85,333,84,327,76,332,66,347,60,372,58,399,61,415,70"/>
+<area shape="poly" id="edge9_Node000005_Node000002" title=" " alt="" coords="324,156,150,78,151,73,328,153"/>
+<area shape="poly" id="edge10_Node000005_Node000005" title=" " alt="" coords="410,145,398,142,372,140,348,142,335,146,332,152,338,161,333,160,327,152,332,142,347,136,372,134,399,137,415,146"/>
+</map>

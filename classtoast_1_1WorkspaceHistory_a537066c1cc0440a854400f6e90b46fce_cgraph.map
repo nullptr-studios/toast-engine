@@ -1,0 +1,22 @@
+<map id="toast::WorkspaceHistory::prepareMerge" name="toast::WorkspaceHistory::prepareMerge">
+<area shape="rect" id="Node000001" title="Starts a three&#45;way merge for cherry&#45;pick or merge." alt="" coords="5,142,186,187"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceHistory.html#a24490bdf15eda77eb0f34b95c7a762a5" title="Diffs the three snapshots node by node and collects conflicts." alt="" coords="234,142,414,187"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,162,221,163,216,166,187,167"/>
+<area shape="rect" id="Node000004" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="690,181,788,209"/>
+<area shape="poly" id="edge12_Node000001_Node000004" title=" " alt="" coords="132,185,193,221,273,263,366,303,463,333,514,345,555,353,595,351,641,333,671,311,695,282,713,251,726,225,730,222,717,253,699,285,674,314,644,337,596,356,555,358,513,350,461,338,364,308,271,268,190,225,132,190"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="484,5,620,33"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="163,139,461,42,487,37,482,39,463,47,165,144"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1WorkspaceHistory.html#a9c8c31b79fbede2190d1de901c5112ba" title="Restores a snapshot for undo, redo or checkout, and answers with WorkspaceHistorySnapshotApplied." alt="" coords="462,57,642,102"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="385,139,479,106,474,109,387,144"/>
+<area shape="poly" id="edge9_Node000002_Node000004" title=" " alt="" coords="414,155,524,152,584,155,643,162,690,176,685,176,642,167,583,160,524,158,415,160"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="343,140,393,91,426,65,461,42,475,38,471,40,463,47,429,69,397,95,347,144"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="484,176,620,204"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="414,172,471,180,466,181,415,177"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1WorkspaceHistory.html#ab60e247a8e77fd44e03c33985d6fcfec" title="Finishes a pending merge with the user&#39;s conflict picks." alt="" coords="462,228,642,272"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="386,185,479,221,473,222,385,190"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/sort.html#" title=" " alt="" coords="489,296,615,324"/>
+<area shape="poly" id="edge10_Node000002_Node000019" title=" " alt="" coords="346,185,397,234,429,260,463,282,477,291,472,290,461,287,426,264,393,238,344,190"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="608,100,644,118,713,171,707,171,641,123,608,105"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="706,180,701,172,705,163,718,157,739,155,761,157,775,166,769,166,760,162,739,160,720,162,709,167,707,172,711,182"/>
+<area shape="poly" id="edge8_Node000011_Node000004" title=" " alt="" coords="630,224,673,214,678,213,631,230"/>
+</map>

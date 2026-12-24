@@ -1,0 +1,10 @@
+<map id="toast::INodeOwner::updateTransforms" name="toast::INodeOwner::updateTransforms">
+<area shape="rect" id="Node000001" title="Recomputes the world transform of every Node3D under root, parents first." alt="" coords="5,48,156,92"/>
+<area shape="rect" id="Node000002" href="$node_8hpp.html#a762f455ff9d0f194c202c5a00bc9f616" title="Casts a node to a reflected type, checking with the type&#39;s NodeInfo instead of RTTI." alt="" coords="264,29,360,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,59,251,49,246,51,157,64"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="204,81,421,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="156,75,191,81,186,82,156,81"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="272,28,266,20,271,11,287,5,312,3,340,5,356,14,350,14,338,10,312,8,288,10,275,15,272,20,278,30"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node3D.html#ae3768f92df364e834c6ca9a8e0c8aab5" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="469,73,703,118"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="422,93,456,95,451,95,422,98"/>
+</map>

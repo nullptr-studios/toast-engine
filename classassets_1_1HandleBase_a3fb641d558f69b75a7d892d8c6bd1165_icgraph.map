@@ -1,0 +1,11 @@
+<map id="assets::HandleBase::dispatchOnChange" name="assets::HandleBase::dispatchOnChange">
+<area shape="rect" id="Node000001" title="Moves the pending callbacks into the active list, then runs every active one." alt="" coords="203,109,354,154"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a35c8d091f033a409cef74564d556a863" title="Copies other and adds a reference, runs this handle&#39;s change callbacks, which are not copied." alt="" coords="5,5,155,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,102,153,65,131,53,130,48,156,60,228,100"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html#ae7281adbff41e7a6bed3937cebf550ca" title="Steals other&#39;s reference, runs this handle&#39;s change callbacks." alt="" coords="5,75,155,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,117,156,113,154,107,190,115"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1HandleBase.html#a411110c04df0be059834a08e5a39141e" title="Releases the current asset, takes other&#39;s and runs the change callbacks." alt="" coords="5,144,155,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="185,149,156,156,154,151,190,146"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1HandleBase.html#a3b8a7ed6dd086bb61aa049b0be67cbde" title="Releases the current asset and steals other&#39;s, runs the change callbacks." alt="" coords="5,213,155,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="228,161,156,203,132,215,130,210,153,199,223,163"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="toast::services::withdraw" name="toast::services::withdraw">
+<area shape="rect" id="Node000001" title="Clears the I slot, but only if it still holds impl." alt="" coords="223,48,407,76"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="352,33,340,29,315,27,291,29,279,34,275,39,281,49,276,47,270,40,275,30,290,24,315,22,341,24,357,33"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1EditorExtension.html#a5efc1dcc5b108f9c837f95744ee4767f" title="Final teardown: forgets the workspaces (the engine removes the owners) and frees the host; the contex..." alt="" coords="5,5,175,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,46,175,43,175,38,210,45"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1EditorExtension.html#af72fa512f4b340886c951fa581588700" title="Clears the viewport and withdraws the host so extensions drop their registrations; the context is unu..." alt="" coords="5,75,175,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,79,176,87,175,81,210,78"/>
+</map>

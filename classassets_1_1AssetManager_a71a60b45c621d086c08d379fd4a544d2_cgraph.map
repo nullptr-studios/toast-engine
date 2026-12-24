@@ -1,0 +1,7 @@
+<map id="assets::AssetManager::evictTypes" name="assets::AssetManager::evictTypes">
+<area shape="rect" id="Node000001" title="Drops every cached and retired asset of the given types, referenced or not." alt="" coords="5,28,170,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="237,5,362,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,35,224,30,219,31,170,41"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a352f8eab5e30bac2eab41b1e73516353" title="Returns the virtual path of uid." alt="" coords="218,57,382,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,59,205,65,200,66,170,64"/>
+</map>

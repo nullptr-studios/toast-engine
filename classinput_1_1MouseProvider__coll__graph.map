@@ -1,0 +1,27 @@
+<map id="input::MouseProvider" name="input::MouseProvider">
+<area shape="rect" id="Node000001" title="The mouse device, fed by the engine&#39;s window events." alt="" coords="750,212,909,239"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1IDeviceProvider.html" title="A source of input with its own keycode prefix, implement it to support new hardware." alt="" coords="372,8,537,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="551,4,595,3,641,7,686,18,727,38,750,56,769,77,799,126,818,174,828,212,823,210,813,176,794,129,765,80,746,60,725,42,684,23,640,13,595,8,553,9"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1Listener.html" title="Owns a set of event subscriptions and removes them all when destroyed." alt="" coords="395,60,514,87"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="528,66,576,67,627,73,678,85,727,104,760,128,787,157,823,212,818,211,783,160,756,132,725,109,677,90,626,78,575,72,530,71"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="39,60,153,87"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="168,71,396,72,393,75,170,76"/>
+<area shape="rect" id="Node000005" href="$structinput_1_1SharedInput.html" title="State the keyboard and the mouse share." alt="" coords="384,116,524,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="540,132,631,144,727,167,772,187,810,211,805,211,769,192,725,172,630,149,541,137"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="47,116,145,143"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="160,127,386,127,382,131,162,132"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="385,167,524,212"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="538,194,726,212,752,217,747,218,726,217,539,200"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="32,176,160,203"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="175,187,387,188,383,191,176,192"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="383,242,526,286"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="540,272,631,274,679,272,725,265,765,253,804,239,799,241,767,258,727,270,679,277,631,280,541,277"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="5,250,187,278"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="202,262,385,262,381,266,203,267"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="428,396,480,423"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="495,416,546,423,605,425,667,418,697,408,725,395,745,379,764,360,792,317,811,273,823,242,827,238,816,275,797,319,768,364,749,383,727,399,699,413,668,423,605,431,545,429,496,421"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="430,541,479,569"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="494,564,545,574,606,579,637,577,668,572,698,561,724,546,758,513,783,473,801,430,814,384,825,299,827,242,831,238,831,299,819,385,806,431,788,476,762,516,728,550,700,566,670,577,638,583,606,585,544,580,494,569"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="429,620,480,647"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="495,644,546,657,607,664,638,663,669,658,698,648,724,632,746,604,766,560,782,504,796,442,815,322,825,242,829,238,820,323,801,443,787,505,771,561,751,607,728,636,700,653,670,663,639,668,607,669,545,662,494,650"/>
+</map>

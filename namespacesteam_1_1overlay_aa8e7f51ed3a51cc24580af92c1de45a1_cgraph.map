@@ -1,0 +1,10 @@
+<map id="steam::overlay::openInvite" name="steam::overlay::openInvite">
+<area shape="rect" id="Node000001" title="Opens the invite dialog for the current lobby." alt="" coords="5,68,201,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="61,68,55,59,60,49,76,43,103,41,132,44,149,52,143,53,130,49,103,47,77,49,63,53,60,59,66,67"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="268,29,427,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,65,255,57,250,59,195,70"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1overlay.html#a3d820e4680cfac7278467021007cfedb" title=" " alt="" coords="249,105,446,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="198,94,240,102,234,103,198,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="305,28,299,20,304,11,321,5,347,3,376,5,393,14,388,14,375,10,347,8,322,10,308,15,304,20,311,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="305,104,299,96,304,87,321,81,347,79,376,81,393,90,388,90,375,86,347,84,322,86,308,91,304,96,310,106"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="scripting::LuaState::collectGarbage" name="scripting::LuaState::collectGarbage">
+<area shape="rect" id="Node000001" title="Runs two full GC cycles on every interpreter this thread can lock (two so finalizers&#39; garbage goes to..." alt="" coords="5,75,148,119"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="40,74,39,65,45,56,58,50,77,48,97,50,111,58,105,60,95,56,76,53,59,55,48,60,44,66,45,74"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a27985e66ea59ee5b0587da81ddbb8363" title="Locks an interpreter, waiting only when that can&#39;t deadlock." alt="" coords="196,40,338,85"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="148,81,183,77,178,79,149,87"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="196,109,338,154"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="148,107,183,116,178,116,148,113"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a80edf18f5b2009a7096f8a4834d98a38" title="Locks an entry and records ownership on this thread; runs pending destroyers on the outermost lock." alt="" coords="406,5,548,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="338,48,393,41,388,43,339,53"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#ae9ded139b7ea7b6f4841cd12ae50a0a5" title=" " alt="" coords="386,75,568,119"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="338,71,373,79,368,80,338,77"/>
+</map>

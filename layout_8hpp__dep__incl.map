@@ -1,0 +1,5 @@
+<map id="engine/src/toast/settings/console/layout.hpp" name="engine/src/toast/settings/console/layout.hpp">
+<area shape="rect" id="Node000001" title="Where each part of the console goes on screen, independent of how it&#39;s drawn." alt="" coords="5,5,187,50"/>
+<area shape="rect" id="Node000002" href="$layout_8cpp.html" title=" " alt="" coords="5,98,187,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,64,99,99,93,97,94,68"/>
+</map>

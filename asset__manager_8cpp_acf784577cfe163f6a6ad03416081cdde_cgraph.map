@@ -1,0 +1,5 @@
+<map id="assets::isReady" name="assets::isReady">
+<area shape="rect" id="Node000001" title="Tells you whether the AssetManager exists, i.e." alt="" coords="5,14,129,42"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8764ea4e9d7d1350b24d2301d959aa87" title="Tells you whether get() is safe to call." alt="" coords="177,5,341,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,25,163,27,158,28,129,30"/>
+</map>

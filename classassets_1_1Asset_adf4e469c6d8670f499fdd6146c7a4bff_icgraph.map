@@ -1,0 +1,11 @@
+<map id="assets::Asset::addRef" name="assets::Asset::addRef">
+<area shape="rect" id="Node000001" title="Bumps the reference count, only handles call it." alt="" coords="203,118,364,146"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a70398d8650e64f467051f018ab544fec" title="Wraps asset without a UID or path." alt="" coords="5,5,155,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,111,153,65,131,53,130,48,156,60,246,109"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1HandleBase.html#a15f39c16ee10b338f9b7671d80b5cdcb" title="Wraps asset and records where it came from." alt="" coords="5,75,155,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,116,156,112,155,107,190,114"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1HandleBase.html#a35c8d091f033a409cef74564d556a863" title="Copies other and adds a reference, runs this handle&#39;s change callbacks, which are not copied." alt="" coords="5,144,155,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="185,149,156,156,154,151,190,147"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Asset.html#a86a5fe29c642374c0834156d62bc54b7" title="Returns the type id, which must match AssetTypeInfo::type for your class." alt="" coords="8,212,152,240"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="248,153,156,203,128,214,126,209,154,199,243,154"/>
+</map>

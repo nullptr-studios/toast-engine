@@ -1,0 +1,15 @@
+<map id="assets::Schema::parseOneField" name="assets::Schema::parseOneField">
+<area shape="rect" id="Node000001" title="Turns one JSON property into a SchemaField." alt="" coords="5,78,199,123"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Schema.html#a7a9f8f1a5cf1d17dbbc14e10c0be7c05" title="Converts a JSON default to a DataValue of type t, falling back to zero values." alt="" coords="247,35,462,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,78,271,65,267,67,200,83"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1Schema.html#abd6aab28074d021ed33da72c381465a9" title="Parses every object&#45;valued member of a properties object into out." alt="" coords="252,87,457,114"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="199,107,239,109,234,110,199,112"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Schema.html#a60597835bff51ac578f77e0554e28a5d" title="Maps an x&#45;toast&#45;type name to a DataType, unknown names map to object_t." alt="" coords="250,139,459,166"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="199,118,272,135,266,135,199,123"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="314,34,307,26,312,16,328,10,354,8,382,11,399,19,393,19,381,16,354,13,330,15,316,20,313,25,319,35"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="510,5,673,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,33,497,31,492,32,463,38"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1DataValue.html#a91c6d7f4e7e67eba176c352ea15cb574" title="Returns an empty array value." alt="" coords="518,57,665,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="462,60,506,68,501,68,462,65"/>
+<area shape="poly" id="edge6_Node000005_Node000001" title=" " alt="" coords="249,92,214,94,214,89,254,91"/>
+</map>

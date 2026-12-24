@@ -1,0 +1,5 @@
+<map id="scripting::ScriptDepthGuard" name="scripting::ScriptDepthGuard">
+<area shape="rect" id="Node000001" title="Counts nested script calls on this thread and refuses one past scripting.calls.max_depth (48)." alt="" coords="5,106,206,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="81,5,130,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,108,106,103,105,103,50"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="steam::_detail::disconnect" name="steam::_detail::disconnect">
+<area shape="rect" id="Node000001" title="Stores the stats, leaves the lobby and disconnects &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main thread ..." alt="" coords="5,81,198,109"/>
+<area shape="rect" id="Node000002" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="246,81,343,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,93,232,94,227,96,198,98"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="261,80,256,72,260,63,273,57,294,55,317,57,331,66,326,66,316,62,294,60,274,62,264,67,261,72,266,82"/>
+<area shape="rect" id="Node000003" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="406,29,576,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="343,80,423,61,418,62,344,85"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="441,81,540,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="343,93,428,95,423,96,344,98"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="391,157,590,185"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="333,107,441,151,436,151,332,112"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="457,28,451,20,456,11,469,5,491,3,514,5,528,14,523,14,512,10,491,8,470,10,459,15,457,20,462,30"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="457,156,451,148,456,139,469,133,491,131,514,133,528,143,523,142,512,138,491,136,470,138,459,143,457,148,461,158"/>
+</map>

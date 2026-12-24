@@ -1,0 +1,27 @@
+<map id="scripting::_detail::proxyMethodDispatch" name="scripting::_detail::proxyMethodDispatch">
+<area shape="rect" id="Node000001" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="5,236,178,281"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="46,235,44,226,52,217,68,211,92,209,117,212,134,220,129,222,116,217,91,215,69,217,55,221,50,227,51,235"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="226,236,437,281"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,256,212,257,208,260,179,261"/>
+<area shape="poly" id="edge12_Node000002_Node000002" title=" " alt="" coords="286,235,284,226,292,217,308,211,331,209,357,212,374,220,369,221,356,217,331,215,309,217,295,221,289,227,291,236"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a9d73981aafbdea2c90933df7faee47ff" title="Converts a reflected method&#39;s return value to Lua." alt="" coords="505,29,660,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="345,234,400,161,439,120,483,84,495,80,490,83,487,89,443,124,404,165,349,237"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="518,98,647,126"/>
+<area shape="poly" id="edge4_Node000002_Node000031" title=" " alt="" coords="354,233,410,184,446,158,484,136,506,129,502,131,486,141,449,163,413,189,357,238"/>
+<area shape="rect" id="Node000033" href="$classtoast_1_1Node.html#acb8f86f0c18d3e148e39d24c5c577b24" title="Returns true when the node and every ancestor are enabled." alt="" coords="504,150,661,178"/>
+<area shape="poly" id="edge5_Node000002_Node000033" title=" " alt="" coords="378,233,484,188,512,181,507,183,486,193,380,238"/>
+<area shape="rect" id="Node000034" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="518,202,647,230"/>
+<area shape="poly" id="edge6_Node000002_Node000034" title=" " alt="" coords="437,238,505,228,500,230,438,243"/>
+<area shape="rect" id="Node000035" href="$namespacescripting_1_1__detail.html#a413447fc69a6f200b90758b89911185e" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="518,277,647,322"/>
+<area shape="poly" id="edge7_Node000002_Node000035" title=" " alt="" coords="437,273,505,286,500,287,438,278"/>
+<area shape="rect" id="Node000092" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="728,316,898,344"/>
+<area shape="poly" id="edge14_Node000002_Node000092" title=" " alt="" coords="367,278,422,308,486,332,543,341,603,345,716,343,710,344,603,351,543,347,484,337,420,313,366,284"/>
+<area shape="rect" id="Node000185" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/min.html#" title=" " alt="" coords="546,396,620,424"/>
+<area shape="poly" id="edge11_Node000002_Node000185" title=" " alt="" coords="357,279,414,327,449,353,486,376,533,397,528,397,484,381,446,358,411,332,355,284"/>
+<area shape="rect" id="Node000108" href="$classtoast_1_1Node.html#afbe29fa80d57b5c7c6a4bfa6c75fc6d0" title="Returns the runtime that holds this node&#39;s Lua script instances." alt="" coords="485,448,680,476"/>
+<area shape="poly" id="edge13_Node000002_Node000108" title=" " alt="" coords="347,279,371,314,402,356,441,398,486,433,499,443,494,441,484,438,438,402,398,359,366,317,345,284"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="539,28,537,19,545,10,560,5,583,3,608,5,624,14,619,14,606,10,583,8,561,10,548,15,542,21,544,30"/>
+<area shape="poly" id="edge8_Node000035_Node000035" title=" " alt="" coords="539,275,537,267,545,258,560,253,583,251,608,253,624,262,619,262,606,258,583,256,561,258,548,263,542,269,544,278"/>
+<area shape="poly" id="edge9_Node000035_Node000092" title=" " alt="" coords="647,306,715,317,710,317,647,311"/>
+<area shape="poly" id="edge10_Node000092_Node000092" title=" " alt="" coords="773,315,767,308,772,298,788,292,813,290,840,292,856,301,851,301,839,298,813,295,789,297,776,302,773,307,778,317"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="editor::WorkspaceHost::install" name="editor::WorkspaceHost::install">
+<area shape="rect" id="Node000001" title="Sets what current() returns." alt="" coords="5,40,174,85"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1WorkspaceHost.html#a88f069bb348f185d8cbf8e4b098463b6" title="Creates the host with a fresh instance() id (steady clock ticks XOR the object&#39;s address)." alt="" coords="222,40,390,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,60,209,62,204,63,174,65"/>
+<area shape="rect" id="Node000003" href="$classeditor_1_1WorkspaceHost.html#a951a329873e70ade9c1cdb5b53ed6d22" title="Looks up an open workspace by handle." alt="" coords="438,5,606,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="390,46,425,43,420,44,391,51"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="450,75,595,119"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="391,73,437,83,431,83,390,78"/>
+</map>

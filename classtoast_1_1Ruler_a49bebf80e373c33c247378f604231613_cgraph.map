@@ -1,0 +1,5 @@
+<map id="toast::Ruler::removeLast" name="toast::Ruler::removeLast">
+<area shape="rect" id="Node000001" title="Drops the start point if there is one, otherwise the newest segment, bound to Backspace and Delete." alt="" coords="5,5,187,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Ruler.html#aeffe36c71c19bc57898fdcb1c0caf9f5" title="Drops the start point and the preview and keeps finished segments, bound to Escape." alt="" coords="235,5,433,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,17,222,19,216,19,187,22"/>
+</map>

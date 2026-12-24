@@ -1,0 +1,7 @@
+<map id="toast::Box::Box" name="toast::Box::Box">
+<area shape="rect" id="Node000001" title="Makes a Box from a node reference, same rules as the pointer overload." alt="" coords="5,14,126,42"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="174,14,389,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,25,161,27,155,28,126,30"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1ControlBox.html#ae5c89cfc65bf858f8067263761b19900" title="Binds a new block to a freshly allocated node and points the node&#39;s own Box at it." alt="" coords="437,5,623,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="389,25,424,28,419,28,390,30"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="toast::FieldAccess::set" name="toast::FieldAccess::set">
+<area shape="rect" id="Node000001" title="Assigns the field from value." alt="" coords="257,5,423,33"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1EnumFieldAccess.html#ae76e827351469a34aa3aa46c7fca6fd0" title="Writes the enum from any built&#45;in integer type, other types are ignored." alt="" coords="5,5,209,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,19,209,22,209,17,244,19"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="scripting::LuaEventField&lt; Owner, Get, Set &gt;" name="scripting::LuaEventField&lt; Owner, Get, Set &gt;">
+<area shape="rect" id="Node000001" title="One field of an event as seen from Lua: name, C++ type spelling and accessors." alt="" coords="108,222,284,267"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,99,150,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,138,148,197,172,222,167,222,144,200,102,142"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,63,91,99,85,98,87,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="174,99,218,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="198,141,198,223,194,221,194,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="243,99,285,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="257,140,233,200,216,224,213,220,228,197,253,143"/>
+</map>

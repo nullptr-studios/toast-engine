@@ -1,0 +1,5 @@
+<map id="curves::Curve::reload" name="curves::Curve::reload">
+<area shape="rect" id="Node000001" title="Replaces the contents after the file changed on disk, so handles stay valid." alt="" coords="5,5,165,33"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#a32874130524f4ca847e688d5ebf785fd" title="Parses a file and replaces everything with it, the throwing half of reload()." alt="" coords="213,5,367,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,17,200,19,195,19,165,22"/>
+</map>

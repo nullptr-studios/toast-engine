@@ -1,0 +1,11 @@
+<map id="toast::_detail::Inside" name="toast::_detail::Inside">
+<area shape="rect" id="Node000001" title="RAII counter for Run::inside, so runJobs() can&#39;t return while a helper still touches jobs or run_item..." alt="" coords="186,291,339,318"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1Run.html" title="Shared state of one runJobs() call, held by shared_ptr because queued helpers may start after the cal..." alt="" coords="193,190,332,218"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="264,232,265,291,260,289,261,235"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,59,151,111,208,164,242,189,237,190,204,168,147,115,102,65"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="167,14,358,42"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="264,56,265,191,260,189,261,59"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="381,14,522,42"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="439,53,400,112,375,142,345,168,303,192,300,187,342,164,371,138,396,108,435,57"/>
+</map>

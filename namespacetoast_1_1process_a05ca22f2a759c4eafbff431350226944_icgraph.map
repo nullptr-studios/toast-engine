@@ -1,0 +1,15 @@
+<map id="toast::process::which" name="toast::process::which">
+<area shape="rect" id="Node000001" title="Finds program in PATH." alt="" coords="412,122,570,150"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="523,106,513,103,491,100,471,102,460,107,457,113,462,122,457,120,451,113,456,103,469,97,491,95,515,98,529,107"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1process.html#aa6c7f52a05923800e2703727afe7ca3a" title="Runs program and waits for it." alt="" coords="223,122,364,150"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,136,364,138,364,133,399,135"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="325,106,315,103,293,100,273,102,262,107,259,113,264,122,259,121,254,113,258,103,272,97,293,95,317,98,331,107"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1extensions.html#a8f123f5d723c2f019147a79888350b7b" title="Runs xmake f, xmake build and xmake install in the extension folder." alt="" coords="19,29,161,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,116,174,89,147,77,146,72,176,84,246,114"/>
+<area shape="rect" id="Node000012" href="$namespacetoast_1_1process.html#a6f642e13043903633087d8ceb65e28f8" title="Runs program and returns its output." alt="" coords="5,122,175,150"/>
+<area shape="poly" id="edge4_Node000002_Node000012" title=" " alt="" coords="204,136,175,138,175,133,210,135"/>
+<area shape="rect" id="Node000022" href="$sources_8cpp.html#a70b9f292a0dbbb4d8ee1c8c095e8aff4" title="Runs git with args in repo, logging its output at trace level." alt="" coords="19,173,161,218"/>
+<area shape="poly" id="edge6_Node000002_Node000022" title=" " alt="" coords="232,154,162,177,160,172,227,155"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="121,15,110,10,90,8,71,10,60,15,55,21,56,29,51,29,50,19,56,10,70,5,90,3,112,5,126,13"/>
+<area shape="poly" id="edge5_Node000012_Node000012" title=" " alt="" coords="123,107,113,103,90,100,69,102,57,107,55,113,60,121,55,122,49,113,54,103,68,97,90,95,114,98,128,106"/>
+</map>

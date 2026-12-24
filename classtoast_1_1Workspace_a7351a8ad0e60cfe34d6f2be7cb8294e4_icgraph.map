@@ -1,0 +1,17 @@
+<map id="toast::Workspace::duplicateNode" name="toast::Workspace::duplicateNode">
+<area shape="rect" id="Node000001" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="579,80,814,108"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1WorkspaceAccess.html#aca6eda7d4a817556a6f588206f8d1ce1" title="Deep&#45;copies a node with fresh UIDs and a unique name." alt="" coords="309,41,488,86"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="561,81,488,75,488,70,566,80"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="266,109,531,137"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="561,107,532,113,531,107,566,106"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Workspace.html#ad87f633bb92169c991d17c94acca0d81" title="Creates a new, unsaved scene with a single root of the given type." alt="" coords="5,5,218,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="273,103,264,100,248,87,239,74,231,60,216,48,191,36,191,31,219,44,235,57,244,71,252,84,267,96,279,103"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Workspace.html#a613448d3f961c94158b831a0fb5cec5d" title="Rebuilds a workspace from a snapshot after a hot reload of the editor." alt="" coords="5,57,218,85"/>
+<area shape="poly" id="edge4_Node000003_Node000008" title=" " alt="" coords="300,107,192,88,192,83,305,105"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Workspace.html#a575710657af5e029e04be5affb1e06bd" title="Creates a workspace with no root yet." alt="" coords="5,109,218,137"/>
+<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="248,124,219,126,218,121,253,122"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1Workspace.html#a1a98997469f53cfc60df37bf5e43bce1" title="Opens a scene or prefab asset; the workspace handle is the asset&#39;s UID." alt="" coords="5,161,218,189"/>
+<area shape="poly" id="edge6_Node000003_Node000010" title=" " alt="" coords="300,142,193,163,191,158,305,139"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Workspace.html#aee0cb0b76f3c488f5fdf9d674b8673d3" title="Opens a workspace from a text .tnode file other than the asset itself, e.g." alt="" coords="5,213,218,241"/>
+<area shape="poly" id="edge7_Node000003_Node000011" title=" " alt="" coords="356,143,291,175,219,203,177,215,176,210,217,198,289,170,351,145"/>
+</map>

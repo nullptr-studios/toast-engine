@@ -1,0 +1,15 @@
+<map id="input::ActionAsset::ActionAsset" name="input::ActionAsset::ActionAsset">
+<area shape="rect" id="Node000001" title="Reads an action from a parsed file." alt="" coords="5,149,145,194"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1Data.html#a97f92f962baa880e1b9a6c2c1723bdaa" title="Builds the root from table, shaped by schema if it has a value." alt="" coords="193,81,334,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,146,215,114,211,117,133,151"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1Data.html#ab4cd9468832780a3c7dde82f47357eca" title="Returns the schema this asset was loaded with." alt="" coords="602,56,764,84"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="145,175,229,179,332,178,444,167,500,157,553,143,606,120,650,94,654,92,609,124,555,148,501,162,445,172,333,183,229,184,145,180"/>
+<area shape="rect" id="Node000012" href="$classinput_1_1ActionAsset.html#a426f790e3a013403643d81a8844ad9cc" title="Copies the keys into the members." alt="" coords="194,209,333,254"/>
+<area shape="poly" id="edge6_Node000001_Node000012" title=" " alt="" coords="145,191,181,204,176,205,145,196"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Data.html#a80e798d2ad80119a5cbf718321b998e4" title="Builds the root object from TOML." alt="" coords="382,5,554,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,78,417,38,412,40,304,83"/>
+<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="334,88,589,74,585,77,335,94"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1Schema.html#a5e60bec2380e656feccd3f5b7a331428" title="Returns the top&#45;level fields in JSON object order (nlohmann sorts keys, so alphabetical)." alt="" coords="385,107,551,134"/>
+<area shape="poly" id="edge4_Node000002_Node000011" title=" " alt="" coords="334,101,372,108,367,109,335,107"/>
+<area shape="poly" id="edge3_Node000003_Node000010" title=" " alt="" coords="530,31,609,52,604,52,530,36"/>
+</map>

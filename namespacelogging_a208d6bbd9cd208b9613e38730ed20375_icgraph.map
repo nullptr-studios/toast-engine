@@ -1,0 +1,27 @@
+<map id="logging::invalidateBacktraceCache" name="logging::invalidateBacktraceCache">
+<area shape="rect" id="Node000001" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="663,197,871,242"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="803,182,790,178,767,176,746,178,733,183,727,189,728,198,724,195,722,187,729,178,745,173,767,171,792,173,808,182"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1extensions_1_1Library.html#ad932a97768dd53d2a2cefd5067a09699" title="Copies a library and its neighbors into shadow and loads the copy." alt="" coords="468,104,609,149"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="694,191,595,152,596,147,699,191"/>
+<area shape="rect" id="Node000015" href="$logger_8cpp.html#a13a3418fed2f5700d10dabf88c6114ab" title="Forgets cached backtrace symbols." alt="" coords="462,197,615,242"/>
+<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="645,220,616,222,615,217,650,219"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="468,267,609,311"/>
+<area shape="poly" id="edge11_Node000001_Node000016" title=" " alt="" coords="679,246,611,270,609,265,674,248"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab1d7dfeb206291118109194c894022e4" title="Loads an entry&#39;s library, checks its ABI, registers its types, mounts its assets and calls init()." alt="" coords="203,29,406,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="450,99,413,89,378,77,377,72,415,84,456,98"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1extensions_1_1Library.html#a50f8dc74dcca8f6f49d63dbe8ed1cb17" title="An empty handle." alt="" coords="234,123,375,167"/>
+<area shape="poly" id="edge5_Node000002_Node000012" title=" " alt="" coords="450,143,376,150,375,145,455,141"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="340,15,328,10,304,8,283,10,270,15,264,21,266,29,261,28,259,19,267,10,282,5,304,3,329,5,345,14"/>
+<area shape="poly" id="edge7_Node000012_Node000002" title=" " alt="" coords="390,127,470,123,465,125,391,132"/>
+<area shape="poly" id="edge6_Node000012_Node000012" title=" " alt="" coords="340,108,328,104,304,101,283,103,270,108,264,114,266,123,261,121,259,113,267,104,282,98,304,96,329,99,345,107"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1extensions_1_1Library.html#a6619a0122d12f930ef7d9d0b1db002a9" title="Unloads this library, then takes over other&#39;s handle." alt="" coords="5,153,147,198"/>
+<area shape="poly" id="edge8_Node000012_Node000014" title=" " alt="" coords="216,158,148,169,146,164,220,155"/>
+<area shape="poly" id="edge10_Node000015_Node000015" title=" " alt="" coords="574,182,562,178,539,176,517,178,504,183,499,189,500,198,495,195,494,187,501,178,516,173,539,171,563,173,580,182"/>
+<area shape="poly" id="edge14_Node000016_Node000012" title=" " alt="" coords="464,257,460,256,444,238,436,221,428,205,412,188,375,167,376,162,416,184,432,202,441,219,449,235,464,252,469,258"/>
+<area shape="poly" id="edge15_Node000016_Node000014" title=" " alt="" coords="471,259,461,257,437,244,413,233,344,214,272,200,147,183,147,178,273,195,345,209,415,228,440,239,463,252,476,260"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="195,267,414,311"/>
+<area shape="poly" id="edge12_Node000016_Node000017" title=" " alt="" coords="450,289,415,292,414,286,455,289"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1extensions_1_1Library.html#a854d94c9dbd9211e086b06739c3ac764" title="Calls unload()." alt="" coords="234,336,375,381"/>
+<area shape="poly" id="edge16_Node000016_Node000020" title=" " alt="" coords="456,314,376,340,375,335,450,315"/>
+<area shape="poly" id="edge13_Node000017_Node000017" title=" " alt="" coords="340,251,328,248,304,245,283,247,270,252,264,258,266,267,261,265,259,257,267,248,282,242,304,240,329,243,345,251"/>
+</map>

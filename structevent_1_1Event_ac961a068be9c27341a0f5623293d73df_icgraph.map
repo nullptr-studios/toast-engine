@@ -1,0 +1,39 @@
+<map id="event::Event::subscribe" name="event::Event::subscribe">
+<area shape="rect" id="Node000001" title="Adds a callback for T at a priority." alt="" coords="555,434,728,462"/>
+<area shape="rect" id="Node000002" href="$classevent_1_1ThreadListener.html#abdaf6bbe2f4f23ac9dc17abfa27da11b" title="Registers the hidden receiver for TEvent if it isn&#39;t there yet." alt="" coords="331,200,494,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="613,423,437,248,437,242,618,422"/>
+<area shape="rect" id="Node000005" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="319,463,507,491"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="537,462,508,467,506,463,542,459"/>
+<area shape="rect" id="Node000003" href="$classevent_1_1ThreadListener.html#a0f615bfeb8b655d5a6a9c8e7773a433c" title="Subscribes to TEvent with a label; the callback runs in this object&#39;s pollEvents()." alt="" coords="56,5,220,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="387,187,338,125,306,92,269,65,245,52,221,43,219,39,247,48,272,60,309,88,342,121,392,186"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="56,75,220,119"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="397,449,316,258,305,220,300,189,291,162,269,134,246,118,222,108,219,103,248,114,272,130,296,159,306,188,311,219,321,256,402,448"/>
+<area shape="rect" id="Node000034" href="$classtoast_1_1console_1_1Console.html#a25d4ec738e9c4ece714ea8f441b91713" title="Subscribes to WindowKey and WindowChar at priority 127, so the console sees input before anything els..." alt="" coords="52,144,224,189"/>
+<area shape="poly" id="edge5_Node000005_Node000034" title=" " alt="" coords="398,449,339,315,303,246,285,220,269,203,248,190,226,180,223,175,250,185,272,199,289,217,307,244,344,312,403,448"/>
+<area shape="rect" id="Node000035" href="$classtoast_1_1EditorCameraController.html#a3de45673bd3931d7f8ad993fc955cf66" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="30,213,246,258"/>
+<area shape="poly" id="edge6_Node000005_Node000035" title=" " alt="" coords="398,449,379,410,351,362,314,313,269,272,247,259,245,254,272,268,318,310,355,359,383,407,403,449"/>
+<area shape="rect" id="Node000038" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,282,271,310"/>
+<area shape="poly" id="edge7_Node000005_Node000038" title=" " alt="" coords="392,451,343,387,309,353,269,325,244,313,242,308,272,320,312,349,347,383,398,450"/>
+<area shape="rect" id="Node000046" href="$classtoast_1_1FlyCamera.html#a19aaad429f1374b92e8b16c99cbbad67" title="Subscribes to window input, does nothing until the setting is on." alt="" coords="32,334,244,362"/>
+<area shape="poly" id="edge8_Node000005_Node000046" title=" " alt="" coords="383,453,333,413,302,393,270,375,240,365,238,360,272,371,305,388,337,409,389,452"/>
+<area shape="rect" id="Node000047" href="$classinput_1_1HapticsSystem.html#a808c0740e9c444ff5a90c7d2c0082149" title="Makes it the current one and starts listening, with no modes or backends yet." alt="" coords="58,385,218,430"/>
+<area shape="poly" id="edge9_Node000005_Node000047" title=" " alt="" coords="338,460,219,430,218,425,343,457"/>
+<area shape="rect" id="Node000064" href="$classeditor_1_1EditorExtension.html#a823d36a4f2a88816d44ef82cc76459d7" title="Creates and provides the workspace host and subscribes to the app&#45;wide events." alt="" coords="53,455,223,499"/>
+<area shape="poly" id="edge10_Node000005_Node000064" title=" " alt="" coords="301,479,224,479,222,475,305,475"/>
+<area shape="rect" id="Node000065" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="66,524,210,569"/>
+<area shape="poly" id="edge11_Node000005_Node000065" title=" " alt="" coords="339,497,212,530,209,526,342,493"/>
+<area shape="rect" id="Node000124" href="$classinput_1_1KeyboardProvider.html#a83f4463c161aa82f4becff64bfeffe9e" title="Lists the keycodes and starts listening." alt="" coords="49,593,227,638"/>
+<area shape="poly" id="edge12_Node000005_Node000124" title=" " alt="" coords="383,503,336,544,272,583,229,600,226,595,269,579,333,540,387,499"/>
+<area shape="rect" id="Node000125" href="$namespaceevent_1_1__detail.html#a94355e0d70122e6504ce08389d681784" title="Builds the ProtoEntry for one exposed event." alt="" coords="44,687,232,731"/>
+<area shape="poly" id="edge13_Node000005_Node000125" title=" " alt="" coords="397,502,347,577,312,617,272,652,241,673,208,688,205,684,238,668,269,648,308,613,343,574,394,506"/>
+<area shape="rect" id="Node000127" href="$classinput_1_1MouseProvider.html#a8e3e5f3b81c23dbd9b70d5424213d2a9" title="Lists the keycodes and starts listening." alt="" coords="58,756,218,801"/>
+<area shape="poly" id="edge15_Node000005_Node000127" title=" " alt="" coords="406,503,391,558,364,623,325,689,301,719,272,746,247,761,220,771,217,766,245,756,269,742,297,716,321,686,359,620,386,556,403,508"/>
+<area shape="rect" id="Node000041" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="57,825,219,870"/>
+<area shape="poly" id="edge16_Node000005_Node000041" title=" " alt="" coords="409,504,398,571,374,654,356,698,333,741,306,780,272,815,248,831,220,841,218,837,245,826,269,811,302,777,329,738,351,696,369,652,393,569,407,509"/>
+<area shape="rect" id="Node000128" href="$namespacescripting.html#a705d9fe8f9b6ac3f16a71b983a83414a" title="Makes an event type visible to Lua as Events.NAME." alt="" coords="40,918,236,946"/>
+<area shape="poly" id="edge17_Node000005_Node000128" title=" " alt="" coords="411,504,403,581,380,682,362,736,339,789,309,839,273,884,244,905,212,920,210,915,242,901,269,880,305,836,334,787,357,734,375,680,398,580,408,509"/>
+<area shape="rect" id="Node000130" href="$classevent_1_1Listener.html#ab1b8e77bd91ca564d388ee5f6a14c0dd" title="Subscribes to TEvent without a label (it&#39;s stored as &quot;unnamed&quot;)." alt="" coords="44,970,232,998"/>
+<area shape="poly" id="edge19_Node000005_Node000130" title=" " alt="" coords="414,504,412,595,406,654,395,718,377,783,352,848,317,907,272,959,254,972,233,980,232,975,252,967,269,955,313,904,347,845,372,782,390,717,401,653,407,595,411,509"/>
+<area shape="poly" id="edge14_Node000125_Node000125" title=" " alt="" coords="181,672,166,668,138,665,112,667,96,672,90,678,91,686,86,686,84,676,93,667,111,662,138,660,167,662,186,670"/>
+<area shape="poly" id="edge18_Node000128_Node000128" title=" " alt="" coords="184,903,169,899,138,896,109,898,93,903,89,909,96,917,91,917,84,909,90,899,108,893,138,891,170,894,189,902"/>
+</map>

@@ -1,0 +1,20 @@
+<map id="engine/src/toast/scripting/lua_signal.cpp" name="engine/src/toast/scripting/lua_signal.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="86,5,271,50"/>
+<area shape="rect" id="Node000002" href="$lua__signal_8hpp.html" title="Signals declared by scripts with Signal.create(...)." alt="" coords="120,98,236,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,48,181,83,176,82,177,53"/>
+<area shape="rect" id="Node000003" href="$signals_8hpp.html" title="signals::Signal, the per&#45;node synchronous callback list" alt="" coords="88,182,268,210"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,124,181,168,176,166,177,129"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="5,266,82,294"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="130,128,96,147,79,160,64,175,55,193,49,213,45,251,39,250,43,211,50,191,60,172,75,156,93,143,134,124"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="149,266,207,294"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="135,128,104,147,89,160,78,175,71,196,78,217,89,232,103,244,137,265,132,265,100,249,85,235,73,220,65,196,73,172,86,156,101,143,139,124"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="336,266,399,294"/>
+<area shape="poly" id="edge11_Node000002_Node000019" title=" " alt="" coords="236,115,297,122,363,133,420,149,442,160,456,172,463,184,465,195,457,220,438,243,414,261,411,256,434,239,452,217,460,195,458,186,452,175,439,164,418,154,362,138,297,127,237,120"/>
+<area shape="rect" id="Node000062" href="$node__proxy_8hpp.html" title="The Lua Node userdata: reflected fields, methods, signals and script functions of any node." alt="" coords="292,174,443,218"/>
+<area shape="poly" id="edge6_Node000002_Node000062" title=" " alt="" coords="209,124,306,166,301,168,208,129"/>
+<area shape="poly" id="edge3_Node000003_Node000007" title=" " alt="" coords="158,212,79,260,77,256,155,209"/>
+<area shape="poly" id="edge4_Node000003_Node000010" title=" " alt="" coords="180,209,181,252,176,250,176,212"/>
+<area shape="poly" id="edge5_Node000003_Node000019" title=" " alt="" coords="209,208,326,259,321,261,208,213"/>
+<area shape="poly" id="edge7_Node000062_Node000010" title=" " alt="" coords="320,218,223,263,221,257,315,219"/>
+<area shape="poly" id="edge8_Node000062_Node000019" title=" " alt="" coords="369,217,370,252,365,249,366,221"/>
+</map>

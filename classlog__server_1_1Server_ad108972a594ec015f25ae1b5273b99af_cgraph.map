@@ -1,0 +1,5 @@
+<map id="log_server::Server::flushTuiSessions" name="log_server::Server::flushTuiSessions">
+<area shape="rect" id="Node000001" title="Waits until every viewer&#39;s queue is empty, or 500 ms, whichever comes first." alt="" coords="5,5,145,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="193,5,338,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,25,180,27,174,28,145,30"/>
+</map>

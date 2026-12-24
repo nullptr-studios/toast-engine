@@ -1,0 +1,10 @@
+<map id="discord::DiscordStatusChanged" name="discord::DiscordStatusChanged">
+<area shape="rect" id="Node000001" title="The connection changed, read status() for where it is now." alt="" coords="5,277,229,305"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="13,183,221,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,241,119,278,115,275,115,245"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="32,5,191,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="114,47,119,183,114,182,111,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="133,82,274,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="139,40,190,81,185,83,139,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="186,120,137,184,133,181,182,124"/>
+</map>

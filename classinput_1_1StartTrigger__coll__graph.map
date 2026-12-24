@@ -1,5 +1,15 @@
 <map id="input::StartTrigger" name="input::StartTrigger">
-<area shape="rect" id="Node000001" title="Fires once when the input goes from off to on." alt="" coords="5,81,143,109"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Polymorphic base for all triggers." alt="" coords="19,5,129,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,47,77,81,71,80,72,51"/>
+<area shape="rect" id="Node000001" title="start: active for the one frame the input gets pressed" alt="" coords="160,251,297,279"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1ITrigger.html" title="Decides when a keycode&#39;s reading counts and what value it gives, listed as trigger in a bind." alt="" coords="5,106,116,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,144,110,185,151,225,194,251,189,251,148,229,106,189,76,149"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="139,106,190,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,146,158,187,160,207,168,226,179,239,195,251,189,250,175,243,163,229,155,209,152,188,156,151"/>
+<area shape="rect" id="Node000004" href="$structinput_1_1Value.html" title="An action&#39;s value, always stored as two floats plus how many of them count." alt="" coords="243,106,342,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="291,147,283,188,267,229,246,253,243,248,262,226,278,186,287,151"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="220,5,272,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="258,45,275,81,288,106,283,105,270,83,256,50"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="296,5,383,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="328,45,301,107,297,104,325,49"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="365,106,414,134"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="390,148,382,190,372,211,358,229,330,248,298,260,297,254,328,244,355,225,368,208,377,189,386,151"/>
 </map>

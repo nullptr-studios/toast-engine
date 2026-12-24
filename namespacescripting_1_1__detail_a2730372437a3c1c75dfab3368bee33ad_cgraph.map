@@ -1,0 +1,9 @@
+<map id="scripting::_detail::nonUidArrayToLuaRef" name="scripting::_detail::nonUidArrayToLuaRef">
+<area shape="rect" id="Node000001" title="Array field to Lua, choosing the element type from the field&#39;s type string (vectors of UIDs are handl..." alt="" coords="5,29,175,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="52,28,51,19,57,10,70,5,90,3,111,5,125,13,120,14,110,10,90,8,72,10,61,15,56,21,57,29"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a376fe252ecee6e3e15256d56fc68b283" title="Pushes std::vector&lt;T&gt; from an any as a 1&#45;based Lua table." alt="" coords="223,29,352,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="175,49,210,51,204,52,175,54"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="255,27,254,19,259,10,271,5,287,3,305,5,318,14,312,13,304,10,287,8,272,10,263,14,259,21,260,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="400,38,507,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="352,49,387,52,382,52,352,54"/>
+</map>

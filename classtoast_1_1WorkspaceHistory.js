@@ -1,5 +1,30 @@
 var classtoast_1_1WorkspaceHistory =
 [
-    [ "Context", "structtoast_1_1WorkspaceHistory_1_1Context.html", null ],
-    [ "PendingMerge", "structtoast_1_1WorkspaceHistory_1_1PendingMerge.html", "structtoast_1_1WorkspaceHistory_1_1PendingMerge" ]
+    [ "Snapshot", "classtoast_1_1WorkspaceHistory.html#a160f823a1f0300828ee5042e97844ed4", null ],
+    [ "Capture", "classtoast_1_1WorkspaceHistory.html#a66566d7cd442b7133582fb619fa3eaaa", null ],
+    [ "Restore", "classtoast_1_1WorkspaceHistory.html#a6d4df35db23e973f453c82de06bdf37e", null ],
+    [ "WorkspaceHistory", "classtoast_1_1WorkspaceHistory.html#a1048dcfa160bba77dd98fae9c27ce0ee", null ],
+    [ "~WorkspaceHistory", "classtoast_1_1WorkspaceHistory.html#a2107602ffd271002d50a2dc3b8ff8d03", null ],
+    [ "available", "classtoast_1_1WorkspaceHistory.html#ae66d586f2e6cec96d4699b96bc50462d", null ],
+    [ "transactionOpen", "classtoast_1_1WorkspaceHistory.html#afb07cefe108efd9fdf5b342097b59b79", null ],
+    [ "restoring", "classtoast_1_1WorkspaceHistory.html#a0ecbcbaa5024f6ced8108fc105ea66b8", null ],
+    [ "begin", "classtoast_1_1WorkspaceHistory.html#a49f2b4ffab99080ffac0472241179d7e", null ],
+    [ "commit", "classtoast_1_1WorkspaceHistory.html#a430c5052601387892ea792848b759fd9", null ],
+    [ "cancel", "classtoast_1_1WorkspaceHistory.html#a5473f7ea4a96ef84f92706f22a067da4", null ],
+    [ "beginAtomic", "classtoast_1_1WorkspaceHistory.html#a3f1fdb0631eeb1b0161153ca16ee9cb5", null ],
+    [ "finishAtomic", "classtoast_1_1WorkspaceHistory.html#ad92fd068f5a46fdcd693691dc113dc2d", null ],
+    [ "apply", "classtoast_1_1WorkspaceHistory.html#a9c8c31b79fbede2190d1de901c5112ba", null ],
+    [ "prepareMerge", "classtoast_1_1WorkspaceHistory.html#a537066c1cc0440a854400f6e90b46fce", null ],
+    [ "resolve", "classtoast_1_1WorkspaceHistory.html#ab60e247a8e77fd44e03c33985d6fcfec", null ],
+    [ "sendInitial", "classtoast_1_1WorkspaceHistory.html#abc2c0c1d9861266da3fa56b80ab75b6f", null ],
+    [ "same", "classtoast_1_1WorkspaceHistory.html#a918515cfd118f1d942054fecc8f7300d", null ],
+    [ "beginMerge", "classtoast_1_1WorkspaceHistory.html#a24490bdf15eda77eb0f34b95c7a762a5", null ],
+    [ "m_handle", "classtoast_1_1WorkspaceHistory.html#a9300d90ebcbcee4d426dd17172e30447", null ],
+    [ "m_capture", "classtoast_1_1WorkspaceHistory.html#ac9f773727fea9996e7eaaadf2e94ddde", null ],
+    [ "m_restore", "classtoast_1_1WorkspaceHistory.html#a1997bf77b69c691f4203bf9bfaa46872", null ],
+    [ "m_available", "classtoast_1_1WorkspaceHistory.html#af3ca20e41a1bd4967487bad417b7f8dc", null ],
+    [ "m_initially_saved", "classtoast_1_1WorkspaceHistory.html#a9ad05e3f8a8002dda07e4a30ca3ad9ff", null ],
+    [ "m_restoring", "classtoast_1_1WorkspaceHistory.html#acc996bd63cede6059a2478f627fb5855", null ],
+    [ "m_transaction", "classtoast_1_1WorkspaceHistory.html#af13ce24b29829962505c2fbcda1fb4f5", null ],
+    [ "m_pending", "classtoast_1_1WorkspaceHistory.html#a025556572ce5d93550ccc3887ee9b37f", null ]
 ];

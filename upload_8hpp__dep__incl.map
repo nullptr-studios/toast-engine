@@ -1,0 +1,9 @@
+<map id="tools/log_server/src/upload.hpp" name="tools/log_server/src/upload.hpp">
+<area shape="rect" id="Node000001" title="Uploads finished session logs to the collection service from a detached child process." alt="" coords="177,5,326,50"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html" title=" " alt="" coords="5,98,154,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,57,122,100,119,95,194,58"/>
+<area shape="rect" id="Node000003" href="$server_8cpp.html" title=" " alt="" coords="177,98,326,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,64,254,99,249,96,250,68"/>
+<area shape="rect" id="Node000004" href="$upload_8cpp.html" title=" " alt="" coords="349,98,498,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="307,55,385,98,380,98,305,60"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="toast::gizmo_drag::PrecisionCursor" name="toast::gizmo_drag::PrecisionCursor">
+<area shape="rect" id="Node000001" title="The cursor a drag follows, slowed down while Shift is held." alt="" coords="125,151,271,195"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,58,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="31,46,40,88,47,108,59,125,89,147,127,162,122,164,87,152,55,129,42,110,34,89,30,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="174,5,223,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,47,201,151,196,149,196,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="278,5,329,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="303,47,296,89,288,109,276,128,248,153,246,148,272,125,283,107,291,87,300,51"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="discord::_detail::guarded" name="discord::_detail::guarded">
+<area shape="rect" id="Node000001" title="Wraps a callback so it takes the lock and does nothing once the client it was made for is gone." alt="" coords="5,5,187,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="235,5,334,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,17,222,19,216,19,187,22"/>
+</map>

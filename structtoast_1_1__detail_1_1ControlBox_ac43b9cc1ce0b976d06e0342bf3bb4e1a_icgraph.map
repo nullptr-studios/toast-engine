@@ -1,5 +1,7 @@
 <map id="toast::_detail::ControlBox::rid" name="toast::_detail::ControlBox::rid">
-<area shape="rect" id="Node000001" title="Stable numeric identity for this ControlBox." alt="" coords="240,14,451,42"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1ControlBox.html#af1339a0eced373135cad92057c834435" title="Total order over ControlBox identity; compares by rid() so boxes sort consistently in maps." alt="" coords="5,5,192,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,28,192,30,192,25,227,27"/>
+<area shape="rect" id="Node000001" title="Returns the block&#39;s address, which is the node&#39;s runtime id." alt="" coords="240,48,451,76"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1__detail_1_1ControlBox.html#af1339a0eced373135cad92057c834435" title="Orders blocks by address." alt="" coords="5,5,192,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,46,192,43,192,38,230,45"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1__detail_1_1ControlBox.html#a811d7a35b218cc7c8f7b21104c6fc9c3" title="Compares blocks by address." alt="" coords="5,75,192,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,79,193,87,192,81,230,78"/>
 </map>

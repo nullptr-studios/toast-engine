@@ -1,0 +1,5 @@
+<map id="input::Haptic::create" name="input::Haptic::create">
+<area shape="rect" id="Node000001" title="Makes the contents of a new file: both motors at half for 200 ms." alt="" coords="219,5,372,33"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Haptic.html#a451da964a657c7184acc808c5de15db4" title="Destroys the curves." alt="" coords="5,5,171,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,19,171,22,171,17,206,19"/>
+</map>

@@ -1,0 +1,22 @@
+<map id="toast::lua::Namespace::addClass" name="toast::lua::Namespace::addClass">
+<area shape="rect" id="Node000001" title="Records a class and installs its metatable." alt="" coords="5,160,173,205"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a6c44b9d029428a697df192696a6cd6f1" title="Runs fn on every interpreter this thread can lock right now." alt="" coords="404,59,551,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,158,160,121,189,104,220,90,262,79,306,73,391,72,386,75,306,79,263,85,222,96,191,109,163,126,116,161"/>
+<area shape="rect" id="Node000014" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="221,129,356,174"/>
+<area shape="poly" id="edge6_Node000001_Node000014" title=" " alt="" coords="172,167,208,163,204,166,174,172"/>
+<area shape="rect" id="Node000017" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="410,164,545,209"/>
+<area shape="poly" id="edge13_Node000001_Node000017" title=" " alt="" coords="172,183,221,184,397,185,393,189,221,189,174,188"/>
+<area shape="rect" id="Node000020" href="$namespacetoast_1_1lua_1_1__detail.html#a0d749b0472341b54314c473ee024bd04" title="Creates the class metatable in this interpreter if it isn&#39;t there yet." alt="" coords="221,273,356,318"/>
+<area shape="poly" id="edge11_Node000001_Node000020" title=" " alt="" coords="131,203,237,264,232,266,129,208"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="441,57,440,49,446,40,459,34,478,32,498,34,512,43,506,43,496,40,478,37,460,39,449,44,445,50,446,59"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="614,29,756,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="551,68,601,63,596,65,552,73"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="599,98,771,126"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="551,89,587,96,581,97,552,95"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="645,28,644,19,651,10,664,5,685,3,708,5,722,14,717,14,706,10,685,8,666,10,654,15,649,21,650,30"/>
+<area shape="poly" id="edge7_Node000014_Node000002" title=" " alt="" coords="349,126,404,108,399,110,351,131"/>
+<area shape="poly" id="edge8_Node000014_Node000014" title=" " alt="" coords="252,128,251,119,257,110,270,105,288,103,309,105,322,113,317,114,307,110,288,108,271,110,260,115,256,121,257,130"/>
+<area shape="poly" id="edge9_Node000014_Node000017" title=" " alt="" coords="356,161,398,171,393,172,356,167"/>
+<area shape="poly" id="edge10_Node000017_Node000017" title=" " alt="" coords="441,162,440,154,446,145,459,139,478,137,498,140,512,149,506,148,496,145,478,143,460,145,449,149,445,155,446,165"/>
+<area shape="poly" id="edge12_Node000020_Node000020" title=" " alt="" coords="252,271,251,263,257,254,270,249,288,247,309,249,322,258,317,257,307,254,288,252,271,254,260,259,256,265,257,274"/>
+</map>

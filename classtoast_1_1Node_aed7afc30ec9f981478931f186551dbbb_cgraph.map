@@ -1,0 +1,9 @@
+<map id="toast::Node::get" name="toast::Node::get">
+<area shape="rect" id="Node000001" title="Reads a reflected field, or a script variable when no field has that name." alt="" coords="5,57,131,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="196,5,303,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,54,186,36,182,39,120,59"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#aa8af6f845b777850d02595d7bab2e605" title="Returns the display name; not unique and not an identifier." alt="" coords="179,57,320,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="131,69,166,70,161,72,132,74"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="180,109,318,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="119,83,187,104,182,105,119,88"/>
+</map>

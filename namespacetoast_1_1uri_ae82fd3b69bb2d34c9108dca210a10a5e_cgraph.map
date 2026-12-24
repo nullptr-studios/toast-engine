@@ -1,0 +1,7 @@
+<map id="toast::uri::resolve" name="toast::uri::resolve">
+<area shape="rect" id="Node000001" title="Turns a URI into a path." alt="" coords="5,29,141,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="42,29,38,20,42,11,54,5,73,3,94,5,106,14,101,14,92,10,73,8,55,10,46,15,43,20,48,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#ad2c1157fbe523e69870af41bdfca5714" title="Splits uri at the first ://." alt="" coords="189,29,304,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="141,41,176,43,170,43,141,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="216,28,211,20,215,11,227,5,246,3,267,5,279,14,274,14,265,10,246,8,229,10,219,15,217,20,221,30"/>
+</map>

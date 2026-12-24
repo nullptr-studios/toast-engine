@@ -1,0 +1,22 @@
+<map id="steam::lobby::owner" name="steam::lobby::owner">
+<area shape="rect" id="Node000001" title=" " alt="" coords="730,48,884,76"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="842,33,831,29,807,27,785,29,773,34,770,39,775,49,770,47,765,39,769,30,784,24,807,22,832,24,847,33"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,36,230,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="727,45,638,30,525,16,402,8,339,9,278,14,220,25,167,38,164,33,218,19,277,9,339,4,402,3,526,10,639,25,732,44"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1lobby.html#ac60be7c3e0546c1e0201ee96055f7ce5" title=" " alt="" coords="507,111,682,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="746,80,645,113,643,108,740,82"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="564,101,517,68,488,53,458,41,387,27,314,25,245,30,186,38,184,33,244,24,314,19,387,22,460,36,491,48,520,64,569,101"/>
+<area shape="poly" id="edge10_Node000003_Node000003" title=" " alt="" coords="629,96,618,92,595,90,573,92,561,96,558,102,563,111,558,110,552,102,557,92,571,87,595,84,620,87,635,96"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1net.html#a78a0b5a9bcd464e938b322c4bb82dc04" title="Sends a message to everybody else in the lobby." alt="" coords="287,74,450,101"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="489,108,451,104,450,98,495,108"/>
+<area shape="rect" id="Node000005" href="$namespacesteam_1_1lobby.html#a353362e93ef36750721869db5c87c675" title="Leaves the lobby and closes the connections to its members &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thre..." alt="" coords="294,150,443,177"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="492,143,444,153,443,148,498,141"/>
+<area shape="rect" id="Node000009" href="$structsteam_1_1__detail_1_1Net.html#ace0e63ff3f7a307d697a661fb8f5f974" title="A peer wants to talk." alt="" coords="296,201,441,246"/>
+<area shape="poly" id="edge11_Node000003_Node000009" title=" " alt="" coords="554,145,460,191,431,203,430,198,458,186,549,147"/>
+<area shape="rect" id="Node000010" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a69eed000dd5610a750ea49ffdd567edb" title=" " alt="" coords="278,270,459,297"/>
+<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="576,150,527,208,495,236,460,261,436,272,434,267,458,256,492,232,523,204,571,153"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="269,74,216,67,215,62,273,72"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="406,59,394,55,368,52,345,54,332,59,329,65,334,74,329,73,323,65,328,55,344,49,368,47,395,50,411,58"/>
+<area shape="poly" id="edge8_Node000005_Node000002" title=" " alt="" coords="320,144,150,67,151,62,324,141"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="405,134,394,131,368,128,345,130,332,135,329,141,334,150,329,149,323,141,328,131,344,125,368,123,395,126,411,134"/>
+</map>

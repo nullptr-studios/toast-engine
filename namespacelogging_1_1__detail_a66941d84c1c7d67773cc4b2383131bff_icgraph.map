@@ -1,0 +1,14 @@
+<map id="logging::_detail::utf8SequenceAt" name="logging::_detail::utf8SequenceAt">
+<area shape="rect" id="Node000001" title="Checks the UTF&#45;8 sequence at the start of text against the strict RFC 3629 table." alt="" coords="481,74,713,102"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="639,58,626,55,597,52,571,54,556,59,552,65,559,74,554,72,547,65,552,55,569,49,597,47,627,50,645,59"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#a75de03d1752bb2b5678fc3563465e569" title="Makes text safe to put in a protobuf string field." alt="" coords="253,65,433,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="463,88,434,90,433,85,468,87"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="380,50,367,46,343,44,321,46,307,51,301,57,302,66,298,64,296,55,304,46,319,41,343,39,369,41,385,50"/>
+<area shape="rect" id="Node000003" href="$classlogging_1_1Logger.html#ab4d032b3a93af6a86673232762f7583a" title="Takes records off the queue, symbolizes them and serializes a batch." alt="" coords="19,5,191,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="235,62,192,52,191,47,240,60"/>
+<area shape="rect" id="Node000033" href="$classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second." alt="" coords="5,74,205,102"/>
+<area shape="poly" id="edge3_Node000002_Node000033" title=" " alt="" coords="235,88,205,90,205,85,240,87"/>
+<area shape="rect" id="Node000035" href="$classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning." alt="" coords="30,150,180,178"/>
+<area shape="poly" id="edge4_Node000002_Node000035" title=" " alt="" coords="259,115,152,152,150,147,254,115"/>
+<area shape="poly" id="edge5_Node000035_Node000035" title=" " alt="" coords="144,135,132,131,105,128,80,130,66,135,63,141,69,150,64,149,58,141,63,131,79,125,105,123,133,126,150,134"/>
+</map>

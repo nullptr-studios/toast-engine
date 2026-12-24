@@ -1,0 +1,9 @@
+<map id="logging::_detail::breakingDisabled" name="logging::_detail::breakingDisabled">
+<area shape="rect" id="Node000001" title="Returns the opt&#45;out." alt="" coords="5,29,192,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="52,28,51,19,59,10,75,5,99,3,125,5,142,14,137,14,124,10,98,8,76,10,62,15,56,21,57,29"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#acde81e86bf931d4733bb30288382f721" title="Reads TOAST_NO_BREAK." alt="" coords="240,38,444,66"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="192,49,227,51,221,52,192,54"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="308,36,302,29,307,19,320,13,342,11,365,14,379,23,374,22,364,19,342,16,321,18,310,23,308,29,312,38"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/getenv.html#" title=" " alt="" coords="492,38,586,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="444,49,479,52,473,52,445,54"/>
+</map>

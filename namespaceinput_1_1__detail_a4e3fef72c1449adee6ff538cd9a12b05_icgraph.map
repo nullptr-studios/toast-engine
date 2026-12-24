@@ -1,0 +1,6 @@
+<map id="input::_detail::toNDC" name="input::_detail::toNDC">
+<area shape="rect" id="Node000001" title="Converts a window position to &#45;1 to 1 across the viewport." alt="" coords="202,29,358,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="312,14,302,10,280,8,259,10,248,15,245,20,250,30,245,28,240,20,244,11,258,5,280,3,304,5,318,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1CursorTrigger.html#a2d2349c9099e0e8faadfa8c1255ec20e" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,21,154,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,43,154,46,154,41,189,43"/>
+</map>

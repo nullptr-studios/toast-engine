@@ -1,0 +1,11 @@
+<map id="signals::invokeBound" name="signals::invokeBound">
+<area shape="rect" id="Node000001" title="Builds the argument list from resolved bindings and calls the target." alt="" coords="5,56,165,84"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="51,56,46,47,51,38,64,31,85,29,108,32,121,40,116,41,106,37,85,35,65,37,54,41,52,47,57,55"/>
+<area shape="rect" id="Node000002" href="$namespacesignals.html#ae662071901b9777e07b0a2e48e67baaf" title="Converts between the arithmetic types with static_cast." alt="" coords="218,29,336,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,56,206,53,201,54,166,61"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#ae3dadca9033e3c323a1d33e8b564ea9d" title="Returns the reflected type of this node." alt="" coords="213,81,342,109"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="165,78,200,84,194,85,165,83"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="248,28,244,20,247,11,259,5,277,3,297,5,309,14,304,14,295,10,277,8,260,10,251,15,249,20,253,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="390,29,497,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="337,41,377,43,372,43,337,46"/>
+</map>

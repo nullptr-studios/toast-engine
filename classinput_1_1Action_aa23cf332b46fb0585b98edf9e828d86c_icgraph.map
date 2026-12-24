@@ -1,0 +1,8 @@
+<map id="input::Action::uid" name="input::Action::uid">
+<area shape="rect" id="Node000001" title="Returns the UID of the .taction it came from." alt="" coords="374,29,505,57"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="213,29,326,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,43,327,46,327,41,361,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="297,14,288,10,269,8,252,10,242,15,240,20,244,30,239,28,235,20,239,11,250,5,269,3,290,5,302,14"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputExtension.html#af551589d6f44507c470887ae5f30c5f4" title="Called once, right after the library loads, register things here." alt="" coords="5,21,165,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="194,43,165,46,165,41,199,43"/>
+</map>

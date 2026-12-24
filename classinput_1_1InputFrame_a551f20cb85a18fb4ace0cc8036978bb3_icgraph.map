@@ -1,0 +1,9 @@
+<map id="input::InputFrame::button" name="input::InputFrame::button">
+<area shape="rect" id="Node000001" title="Writes a button." alt="" coords="233,75,377,119"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1GamepadProvider.html#af9e65e560c3d2b3660796f80f849d4f1" title="Reads the hardware, once a frame before the actions." alt="" coords="5,5,185,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,70,165,53,165,48,223,68"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1KeyboardProvider.html#a4284245746f729420b011a6668616ebf" title="Reads the hardware, once a frame before the actions." alt="" coords="6,75,184,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,98,185,100,184,94,220,96"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1MouseProvider.html#a49602261426754bd6e350b28e66fcd5b" title="Reads the hardware, once a frame before the actions." alt="" coords="15,144,175,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="223,124,166,146,164,141,218,126"/>
+</map>

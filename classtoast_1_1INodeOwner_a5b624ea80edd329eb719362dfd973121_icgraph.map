@@ -1,0 +1,13 @@
+<map id="toast::INodeOwner::refreshTransformParents" name="toast::INodeOwner::refreshTransformParents">
+<area shape="rect" id="Node000001" title="Points every Node3D affected by a reparent at its new transform parent." alt="" coords="499,36,679,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a5920ee27387f87e5ebf6fb274a8408b2" title="Unlinks a node from its parent under the tree write lock, then refreshes its transform parent." alt="" coords="263,5,448,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="481,45,448,42,448,37,486,44"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1World.html#a55cf590ebd6e6fa2b4fab65a8b3ef6db" title="Reparents a node under a node of the scene." alt="" coords="260,74,451,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="481,72,452,78,451,73,486,71"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a1c0ec3d9a77746eab80f1f44d1b5f001" title="cacheNode() implementation" alt="" coords="5,14,212,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,29,213,30,211,25,250,27"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1World.html#ad873fe5ac3b83028a476053b0c67cd81" title="Attaches finished async spawns to their parents, dropping those whose parent died meanwhile." alt="" coords="17,65,200,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="242,88,201,90,200,85,247,87"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1World.html#a2dc00aff3cd712501e57c940a3b4f0fa" title="Becomes the global instance and subscribes to the world events." alt="" coords="36,134,181,162"/>
+<area shape="poly" id="edge5_Node000004_Node000007" title=" " alt="" coords="283,105,169,136,168,131,278,106"/>
+</map>

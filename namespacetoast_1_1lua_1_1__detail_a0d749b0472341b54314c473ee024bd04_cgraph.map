@@ -1,0 +1,27 @@
+<map id="toast::lua::_detail::installMetatable" name="toast::lua::_detail::installMetatable">
+<area shape="rect" id="Node000001" title="Creates the class metatable in this interpreter if it isn&#39;t there yet." alt="" coords="5,169,141,214"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="37,169,36,159,42,150,55,145,73,143,93,145,106,153,101,155,91,150,73,148,56,150,46,154,42,161,43,169"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a77a481f8d28b6e822ba85dd8f862ebda" title=" " alt="" coords="189,29,324,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="94,167,135,126,187,84,196,81,192,84,190,88,139,130,98,171"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#a71f0858f7602ae5702da69a68bd11852" title="__gc for objects: destroys the heap object unless its module already unloaded" alt="" coords="189,123,324,167"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="140,172,176,164,172,168,142,177"/>
+<area shape="rect" id="Node000006" href="$namespacetoast_1_1lua_1_1__detail.html#a3d79549a19e8c0cfb6790c01fd92920d" title="__index for objects: method, then property getter, then the class&#39;s index fallback" alt="" coords="189,216,324,261"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="141,206,176,216,171,218,142,212"/>
+<area shape="rect" id="Node000185" href="$namespacetoast_1_1lua_1_1__detail.html#abbdb416b8bca692b918d07b6c52cdda3" title="__newindex for objects: property setter, then the newIndex fallback, else an error" alt="" coords="189,309,324,354"/>
+<area shape="poly" id="edge14_Node000001_Node000185" title=" " alt="" coords="105,212,216,299,211,301,103,217"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="221,28,220,19,226,10,238,5,256,3,276,5,289,13,284,14,274,10,256,8,240,10,229,14,225,21,226,29"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="392,38,486,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="323,49,380,51,375,53,325,54"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="221,121,220,113,226,104,238,98,256,96,276,98,289,107,284,107,274,104,256,101,240,103,229,108,225,114,226,123"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="372,216,506,261"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="302,165,383,208,377,209,301,170"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="404,214,403,206,409,197,421,191,439,189,459,192,472,201,467,200,457,197,439,195,422,197,412,201,408,207,409,217"/>
+<area shape="poly" id="edge13_Node000006_Node000005" title=" " alt="" coords="323,236,359,238,354,239,324,241"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="221,214,220,206,226,197,238,191,256,189,276,192,289,200,284,200,274,197,256,195,240,197,229,201,225,207,226,217"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1lua_1_1__detail.html#adae839d1ecf2b03d71603586512ef8ca" title="Pushes a closure of thunk() over the record." alt="" coords="372,309,506,354"/>
+<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="302,259,383,302,377,302,301,264"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="404,307,403,299,409,290,421,285,439,283,459,285,472,294,467,293,457,290,439,288,422,290,412,294,408,301,408,310"/>
+<area shape="poly" id="edge17_Node000185_Node000005" title=" " alt="" coords="301,306,377,269,383,268,303,311"/>
+<area shape="poly" id="edge16_Node000185_Node000007" title=" " alt="" coords="324,329,359,332,354,332,324,334"/>
+<area shape="poly" id="edge15_Node000185_Node000185" title=" " alt="" coords="221,307,220,299,226,290,238,285,256,283,276,285,289,294,284,293,274,290,256,288,240,290,229,294,225,301,226,310"/>
+</map>

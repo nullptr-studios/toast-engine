@@ -1,0 +1,4 @@
+<map id="toast_steam_set_stat" name="toast_steam_set_stat">
+<area shape="rect" id="Node000001" title="Changes a stat, stored within a minute because dragging a value calls this many times." alt="" coords="5,29,167,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="112,14,104,10,86,8,70,10,61,15,58,20,63,29,57,28,53,20,57,11,68,5,86,3,105,5,117,14"/>
+</map>

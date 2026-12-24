@@ -1,0 +1,51 @@
+<map id="toast_settings_set_int" name="toast_settings_set_int">
+<area shape="rect" id="Node000001" title="Writes an integer setting to the authoring layer and waits briefly for it to apply,..." alt="" coords="5,593,170,621"/>
+<area shape="rect" id="Node000002" href="$settings_8h.html#a1a0e47dedfce5da88825f7264f9419aa" title="Writes an integer setting, also works on float settings." alt="" coords="218,593,382,621"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,605,204,605,200,609,171,609"/>
+<area shape="poly" id="edge28_Node000002_Node000002" title=" " alt="" coords="263,593,257,584,262,575,277,569,300,567,325,569,340,577,335,579,323,574,300,572,278,574,266,579,263,584,268,593"/>
+<area shape="rect" id="Node000003" href="$params__ffi_8cpp.html#a8ffd8ae4c20540c85b762fce06a7071a" title="Returns the folder of the layer that edits currently go to." alt="" coords="436,29,632,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,592,312,490,338,332,355,249,376,173,400,111,414,86,428,68,435,64,432,69,432,72,418,89,405,113,381,175,361,250,343,333,318,490,305,594"/>
+<area shape="rect" id="Node000005" href="$params__ffi_8cpp.html#a9d6b672f7a1055d2d1d3fa031bbf05e4" title="Bakes the project&#39;s config files into a packed game&#39;s staging folder." alt="" coords="458,105,610,133"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="301,592,315,502,342,366,360,296,381,231,403,178,428,143,446,132,443,136,432,146,408,181,386,233,365,297,348,367,320,503,306,593"/>
+<area shape="rect" id="Node000006" href="$params__ffi_8cpp.html#a001d2e653cd1f6b5c6d8cb97dced801e" title="Returns a setting&#39;s default value as text." alt="" coords="464,181,605,226"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="299,592,306,529,325,433,341,381,363,329,392,279,428,236,451,221,448,225,432,240,396,282,368,331,346,383,330,435,311,529,304,593"/>
+<area shape="rect" id="Node000007" href="$params__ffi_8cpp.html#a6ec5390c8a9a32afb50330f7e5fb9134" title="Returns a setting&#39;s current value as text, in the same format the config files use." alt="" coords="447,273,621,301"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="300,592,310,540,332,464,349,423,370,382,397,344,428,312,438,307,435,311,432,316,401,348,375,385,354,425,337,466,316,541,306,594"/>
+<area shape="rect" id="Node000010" href="$params__ffi_8cpp.html#a6d356b4f8ac3f279da81591ed296df51" title="Returns whether any group has unsaved changes." alt="" coords="450,349,618,377"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="303,592,317,551,343,496,379,438,402,411,428,388,440,382,437,386,432,392,406,415,384,441,347,499,322,553,308,594"/>
+<area shape="rect" id="Node000011" href="$params__ffi_8cpp.html#a1703e362a51ae0b714611b61e901563f" title="Returns whether a setting differs from its default." alt="" coords="430,425,638,453"/>
+<area shape="poly" id="edge12_Node000002_Node000011" title=" " alt="" coords="308,591,354,529,388,493,429,462,441,458,438,461,431,467,392,497,358,532,312,594"/>
+<area shape="rect" id="Node000013" href="$params__ffi_8cpp.html#adce2e5e783ab042d1c631cda7a271eac" title="Returns why the last toast_settings_set_text() on this thread failed." alt="" coords="462,501,606,546"/>
+<area shape="poly" id="edge14_Node000002_Node000013" title=" " alt="" coords="336,591,429,555,451,549,447,553,431,560,339,595"/>
+<area shape="rect" id="Node000014" href="$params__ffi_8cpp.html#a006d2f928d75f865ff061b6179df5d3f" title="Clears the authored value so the setting falls back to the layer below (or its default)." alt="" coords="458,593,611,621"/>
+<area shape="poly" id="edge16_Node000002_Node000014" title=" " alt="" coords="381,605,444,606,440,609,383,610"/>
+<area shape="rect" id="Node000015" href="$params__ffi_8cpp.html#af8ef0170405fd6e4305cb9e98db4684b" title="Clears every authored value, each in its own layer." alt="" coords="446,669,622,697"/>
+<area shape="poly" id="edge18_Node000002_Node000015" title=" " alt="" coords="345,619,477,663,472,665,346,624"/>
+<area shape="rect" id="Node000016" href="$params__ffi_8cpp.html#a1daa9a1c7a8edbf6a5229a2d7e52ba47" title="Throws away unsaved changes by reloading every layer from disk, waits up to 2 s." alt="" coords="451,745,617,773"/>
+<area shape="poly" id="edge20_Node000002_Node000016" title=" " alt="" coords="317,619,368,660,431,706,488,738,483,739,429,711,364,665,317,624"/>
+<area shape="rect" id="Node000017" href="$params__ffi_8cpp.html#a0360bdb211563baad1c7ab5eaa4f88f4" title="Writes every dirty group to disk, waits up to 2 s." alt="" coords="458,821,610,849"/>
+<area shape="poly" id="edge22_Node000002_Node000017" title=" " alt="" coords="309,619,356,695,391,741,432,782,455,799,482,814,476,815,452,803,428,787,387,745,351,698,308,624"/>
+<area shape="rect" id="Node000018" href="$params__ffi_8cpp.html#a156391027db031aae9fd269871f1d3db" title="Writes one group to disk, waits up to 2 s." alt="" coords="458,897,610,942"/>
+<area shape="poly" id="edge24_Node000002_Node000018" title=" " alt="" coords="306,619,322,665,348,727,384,796,407,829,432,859,469,889,464,889,428,862,402,832,380,799,343,730,317,667,305,624"/>
+<area shape="rect" id="Node000019" href="$params__ffi_8cpp.html#ad89d9447dff4b050120876e9726261dc" title="Writes a float setting." alt="" coords="464,990,604,1035"/>
+<area shape="poly" id="edge26_Node000002_Node000019" title=" " alt="" coords="304,619,316,679,338,766,354,814,375,863,401,910,432,952,467,982,461,982,428,956,397,913,371,865,350,816,333,768,310,681,302,624"/>
+<area shape="rect" id="Node000020" href="$params__ffi_8cpp.html#a83ee34931eeda809c1b14b5bac5a4101" title="Writes a string, enum or asset setting, or one physics layer element (see toast_settings_get_string()..." alt="" coords="464,1084,604,1128"/>
+<area shape="poly" id="edge29_Node000002_Node000020" title=" " alt="" coords="302,619,310,693,328,804,345,866,367,930,396,990,432,1045,465,1076,459,1075,428,1049,391,993,362,932,339,868,323,805,305,694,301,624"/>
+<area shape="rect" id="Node000021" href="$params__ffi_8cpp.html#a9badd67015f025c7fa79f096c75e19f0" title="Parses text and writes it to the setting, works for every type, vectors included." alt="" coords="448,1176,621,1204"/>
+<area shape="poly" id="edge31_Node000002_Node000021" title=" " alt="" coords="304,619,320,722,347,877,365,958,385,1034,408,1096,432,1139,449,1155,470,1170,465,1169,446,1159,428,1142,403,1098,380,1035,360,960,342,878,315,723,302,624"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="494,29,488,20,493,11,509,5,534,3,562,5,578,13,573,15,560,10,534,8,510,10,496,15,493,20,499,28"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="494,105,488,96,493,87,509,81,534,79,562,81,578,89,573,91,560,86,534,84,510,86,496,91,493,96,499,105"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="489,180,488,171,496,162,511,156,534,154,560,157,576,165,571,167,558,162,534,159,512,161,499,166,493,172,495,181"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="494,273,488,264,493,255,509,249,534,247,562,249,578,257,573,259,560,254,534,252,510,254,496,259,493,264,499,273"/>
+<area shape="poly" id="edge11_Node000010_Node000010" title=" " alt="" coords="494,349,488,340,493,331,509,325,534,323,562,325,578,333,573,335,560,330,534,328,510,330,496,335,493,340,499,349"/>
+<area shape="poly" id="edge13_Node000011_Node000011" title=" " alt="" coords="494,425,488,416,493,407,509,401,534,399,562,401,578,409,573,411,560,406,534,404,510,406,496,411,493,416,499,425"/>
+<area shape="poly" id="edge15_Node000013_Node000013" title=" " alt="" coords="489,500,488,491,496,482,511,476,534,474,560,477,576,485,571,486,558,482,534,479,512,481,499,486,493,492,495,501"/>
+<area shape="poly" id="edge17_Node000014_Node000014" title=" " alt="" coords="494,593,488,584,493,575,509,569,534,567,562,569,578,577,573,579,560,574,534,572,510,574,496,579,493,584,499,593"/>
+<area shape="poly" id="edge19_Node000015_Node000015" title=" " alt="" coords="494,669,488,660,493,651,509,645,534,643,562,645,578,653,573,655,560,650,534,648,510,650,496,655,493,660,499,669"/>
+<area shape="poly" id="edge21_Node000016_Node000016" title=" " alt="" coords="494,745,488,736,493,727,509,721,534,719,562,721,578,730,573,730,560,726,534,724,510,726,496,731,493,736,499,745"/>
+<area shape="poly" id="edge23_Node000017_Node000017" title=" " alt="" coords="494,820,488,812,493,803,509,797,534,795,562,797,578,806,573,806,560,802,534,800,510,802,496,807,493,812,499,821"/>
+<area shape="poly" id="edge25_Node000018_Node000018" title=" " alt="" coords="490,895,488,887,496,878,511,872,534,870,560,873,576,881,571,882,558,878,534,875,512,877,499,882,493,888,494,897"/>
+<area shape="poly" id="edge27_Node000019_Node000019" title=" " alt="" coords="490,988,488,980,496,971,511,965,534,964,560,966,576,975,571,975,558,971,534,969,512,971,499,975,493,982,494,991"/>
+<area shape="poly" id="edge30_Node000020_Node000020" title=" " alt="" coords="490,1082,488,1073,496,1064,511,1059,534,1057,560,1059,576,1069,571,1068,558,1065,534,1062,512,1064,499,1069,493,1075,494,1084"/>
+<area shape="poly" id="edge32_Node000021_Node000021" title=" " alt="" coords="494,1174,488,1167,493,1157,509,1151,534,1149,562,1152,578,1161,573,1160,560,1157,534,1155,510,1157,496,1161,493,1167,499,1177"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="toast::INodeOwner::findPath" name="toast::INodeOwner::findPath">
+<area shape="rect" id="Node000001" title="Resolves a name path the way Node::find() does." alt="" coords="565,153,715,198"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery())." alt="" coords="319,135,517,162"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="547,165,518,163,517,158,552,164"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1World.html#a243ab144906965d823884dfb4467eca3" title="Implements Node::find(std::string_view), see there for the query syntax." alt="" coords="336,187,500,214"/>
+<area shape="poly" id="edge7_Node000001_Node000018" title=" " alt="" coords="547,186,501,194,500,188,552,185"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,5,271,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="387,124,336,85,303,64,270,47,239,36,238,31,272,42,306,60,339,80,393,124"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1WorkspaceAccess.html#a30b392d95de4b55561176739ad3d55ee" title="Finds a node of this workspace by UID." alt="" coords="49,57,227,102"/>
+<area shape="poly" id="edge3_Node000002_Node000012" title=" " alt="" coords="342,131,228,104,228,99,346,129"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Workspace.html#a01b01f4297c098498eaa88825ff3ea62" title="Finds an instance of a prefab, by instance UID first and then by source prefab." alt="" coords="34,126,242,171"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="300,149,243,151,242,146,305,148"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="44,196,232,240"/>
+<area shape="poly" id="edge5_Node000002_Node000016" title=" " alt="" coords="341,168,232,197,230,192,346,166"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1Workspace.html#ac882610c342f97b463ff6ef562500335" title="Looks up a node&#39;s render id." alt="" coords="51,264,225,292"/>
+<area shape="poly" id="edge6_Node000002_Node000017" title=" " alt="" coords="330,168,320,177,304,196,298,215,290,236,272,255,250,267,226,274,224,269,248,262,269,250,285,233,292,213,300,193,317,173,325,171"/>
+</map>

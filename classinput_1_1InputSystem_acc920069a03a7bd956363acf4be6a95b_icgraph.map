@@ -1,0 +1,6 @@
+<map id="input::InputSystem::gamepads" name="input::InputSystem::gamepads">
+<area shape="rect" id="Node000001" title="Returns the built&#45;in gamepad device, for its rumble backend." alt="" coords="201,29,345,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="302,13,292,10,273,8,255,10,244,15,239,21,240,30,236,27,234,19,241,10,254,5,273,3,294,5,308,14"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#a919f3b4bf79afc0dfc6d64cb3a9d542d" title="Adds the keyboard, the mouse and the gamepads." alt="" coords="5,29,153,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,52,153,54,153,49,188,51"/>
+</map>

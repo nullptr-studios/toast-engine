@@ -1,0 +1,29 @@
+<map id="toast::extensions::ExtensionManager::fetch" name="toast::extensions::ExtensionManager::fetch">
+<area shape="rect" id="Node000001" title="Clones a url into a staging folder, reads its manifest and moves it to extensions/&lt;id&gt;/src." alt="" coords="5,224,189,269"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions_1_1git.html#ad98cbb39e6f789c753e67aec26f32f10" title="git clone &#45;&#45;quiet url folder, creating the parent folder" alt="" coords="265,29,406,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,222,162,158,197,123,235,91,257,79,254,83,238,95,200,127,166,162,116,225"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/create_directory.html#" title=" " alt="" coords="483,60,649,105"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="118,222,169,176,201,153,236,135,293,114,354,99,469,84,465,87,355,104,295,119,238,139,204,158,172,180,122,225"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="289,148,382,176"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="146,221,236,185,276,175,272,178,238,190,149,226"/>
+<area shape="rect" id="Node000005" href="$namespacetoast_1_1extensions.html#af620465e1203135175b6abbd0fbdd1ef" title="Reduces a git url to a comparable key." alt="" coords="265,224,406,269"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="188,244,252,245,247,248,190,249"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1extensions.html#a04a6218349c13352517beba8a2d0f178" title="Finds and parses the manifest of a folder, logging what&#39;s wrong if it can&#39;t." alt="" coords="265,317,406,362"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="156,267,265,310,260,312,156,272"/>
+<area shape="rect" id="Node000012" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/remove.html#" title=" " alt="" coords="237,386,435,414"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="117,266,169,320,202,348,238,372,250,380,245,380,235,377,199,353,165,324,116,272"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/rename.html#" title=" " alt="" coords="248,438,424,466"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="110,266,131,302,160,344,196,387,238,423,250,432,245,431,235,427,192,391,155,347,127,305,109,271"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="292,28,290,19,298,10,313,5,336,3,361,5,377,13,372,15,359,10,336,8,314,10,301,15,296,21,297,29"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="406,58,470,68,465,70,407,64"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="292,223,290,214,298,205,313,199,336,197,361,200,377,208,372,209,359,205,336,203,314,205,301,209,296,215,297,224"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/transform.html#" title=" " alt="" coords="484,232,649,260"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="406,244,471,246,466,247,407,249"/>
+<area shape="poly" id="edge14_Node000007_Node000007" title=" " alt="" coords="292,316,290,307,298,298,313,293,336,291,361,293,377,302,372,302,359,298,336,296,314,298,301,303,296,309,297,318"/>
+<area shape="rect" id="Node000008" href="$namespacetoast_1_1extensions.html#ade630d886eb68851811fadcc0759d3a5" title="Finds the manifest file of a folder." alt="" coords="496,313,637,358"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="406,336,482,337,477,338,407,341"/>
+<area shape="rect" id="Node000009" href="$namespacetoast_1_1extensions.html#a8b3c91f500a2242e235d762d267161ef" title="Builds an ExtensionManifest from a parsed TOML table and validates it." alt="" coords="493,407,639,451"/>
+<area shape="poly" id="edge12_Node000007_Node000009" title=" " alt="" coords="404,360,436,372,502,400,496,400,434,377,403,365"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="522,311,521,303,528,294,544,289,566,287,591,289,608,298,602,298,590,294,566,292,545,294,531,299,526,305,527,314"/>
+<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="523,405,521,397,528,388,544,382,566,380,591,383,607,392,602,391,590,388,566,385,545,387,531,392,526,398,527,408"/>
+</map>

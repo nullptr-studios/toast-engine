@@ -1,0 +1,14 @@
+<map id="toast::ThreadPool::ThreadPool" name="toast::ThreadPool::ThreadPool">
+<area shape="rect" id="Node000001" title="Spawns the workers." alt="" coords="5,65,149,110"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/thread/hardware_concurrency.html#" title=" " alt="" coords="197,5,357,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,64,188,53,184,57,150,69"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="605,130,684,158"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,82,232,82,335,85,447,94,558,110,598,124,593,124,557,116,446,99,335,90,232,87,149,88"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1ThreadPool.html#a04aa3869daad07c6a692fe5ec485d08e" title="A worker&#39;s main loop: wait, take one job, run it, report back." alt="" coords="205,125,348,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,106,193,121,187,122,149,112"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="434,124,528,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="348,142,422,141,417,142,349,147"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1ThreadPool.html#aa703c3742a293a85e30773efe6695e2a" title="Returns whether a low&#45;priority job may start now." alt="" coords="405,176,557,221"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="349,163,392,176,387,176,348,168"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="549,173,588,162,593,161,550,178"/>
+</map>

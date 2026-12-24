@@ -1,7 +1,14 @@
 <map id="engine/src/toast/backtrace.hpp" name="engine/src/toast/backtrace.hpp">
-<area shape="rect" id="Node000001" title="Call stacks attached to log records." alt="" coords="5,5,227,33"/>
-<area shape="rect" id="Node000002" href="$logger_8hpp.html" title="Internal log delivery system." alt="" coords="17,81,215,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,46,119,81,113,80,115,51"/>
-<area shape="rect" id="Node000003" href="$dlss__upscaler_8cpp.html" title=" " alt="" coords="19,157,213,201"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="118,123,118,157,114,155,114,127"/>
+<area shape="rect" id="Node000001" title="The logger&#39;s stack capture and symbolization." alt="" coords="153,5,374,33"/>
+<area shape="rect" id="Node000002" href="$backtrace_8cpp.html" title=" " alt="" coords="5,81,226,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,42,143,83,140,78,226,39"/>
+<area shape="rect" id="Node000003" href="$diagnostics_8cpp.html" title=" " alt="" coords="122,157,352,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="261,47,242,157,237,155,256,49"/>
+<area shape="rect" id="Node000004" href="$logger_8hpp.html" title="The logger behind the log macros." alt="" coords="353,81,550,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="312,36,421,80,416,81,311,42"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="401,114,276,159,275,154,396,114"/>
+<area shape="rect" id="Node000005" href="$engine_8cpp.html" title=" " alt="" coords="377,157,577,184"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="462,121,475,158,470,155,459,126"/>
+<area shape="rect" id="Node000006" href="$logger_8cpp.html" title=" " alt="" coords="601,157,798,184"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="511,111,658,156,652,156,510,116"/>
 </map>

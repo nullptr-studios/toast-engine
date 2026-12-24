@@ -1,0 +1,11 @@
+<map id="toast::params::_detail::PrefixRange" name="toast::params::_detail::PrefixRange">
+<area shape="rect" id="Node000001" title="Address range of a live Sub and the prefix it adds." alt="" coords="67,200,230,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,82,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,136,130,198,125,200,66,141"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="105,99,192,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,141,151,200,146,198,147,145"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="216,99,303,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="238,137,173,201,170,197,233,139"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="190,5,329,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="261,63,262,100,257,98,258,68"/>
+</map>

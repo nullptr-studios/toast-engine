@@ -1,0 +1,5 @@
+<map id="signals::Signal::Signal" name="signals::Signal::Signal">
+<area shape="rect" id="Node000001" title="Same as the copy: shares the list, other keeps it too." alt="" coords="5,5,169,33"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#a9ccc4441192e45ebea3da07374003b54" title="Creates a signal with no connections." alt="" coords="217,5,380,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,17,204,19,198,19,169,22"/>
+</map>

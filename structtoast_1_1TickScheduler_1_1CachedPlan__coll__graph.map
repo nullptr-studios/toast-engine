@@ -1,0 +1,11 @@
+<map id="toast::TickScheduler::CachedPlan" name="toast::TickScheduler::CachedPlan">
+<area shape="rect" id="Node000001" title="A wave plan and what it was computed fo." alt="" coords="156,224,309,268"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,114,132,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,149,204,222,200,225,98,154"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="156,106,309,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="234,165,235,224,230,222,231,168"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="168,5,297,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="234,46,235,106,230,104,231,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="333,114,407,142"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="345,151,259,226,257,221,340,153"/>
+</map>

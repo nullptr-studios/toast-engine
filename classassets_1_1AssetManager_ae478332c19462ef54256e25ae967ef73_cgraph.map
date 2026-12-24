@@ -1,0 +1,11 @@
+<map id="assets::AssetManager::loadBytes" name="assets::AssetManager::loadBytes">
+<area shape="rect" id="Node000001" title="Reads a file by virtual path, logging a warning that it bypassed the asset system." alt="" coords="5,52,170,97"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#aeaf4409049d17e7017afec9f04ec2066" title="Reads a whole file, logs failures." alt="" coords="430,5,594,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,49,217,37,319,27,417,26,412,27,319,32,218,42,164,54"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a6ed5a36465e5266bee9aa3c19a7e34d3" title="Reads a virtual path from its pack mount if the scheme has one, else from disk, logs failures." alt="" coords="218,52,382,97"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,72,205,74,200,75,170,77"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="430,87,594,131"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="161,95,218,106,319,114,417,115,412,115,319,119,217,112,161,100"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="382,54,412,50,417,48,383,59"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="382,85,417,93,412,93,382,90"/>
+</map>

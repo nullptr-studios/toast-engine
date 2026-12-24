@@ -1,0 +1,72 @@
+<map id="steam::lobby::current" name="steam::lobby::current">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1265,420,1424,448"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="1384,405,1371,401,1345,399,1320,401,1306,405,1303,411,1309,420,1304,419,1298,411,1303,401,1319,395,1345,393,1372,396,1389,405"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#afd1343cd4a2dafee0cf817c6044bc676" title="Binds lobbies and networking." alt="" coords="5,444,230,472"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1313,409,1269,377,1216,344,1145,310,1087,288,1028,274,950,260,758,232,679,225,605,224,533,231,457,248,374,276,279,316,231,345,189,381,155,417,132,445,127,442,151,413,185,377,228,341,276,311,372,271,455,243,532,226,605,219,679,220,759,227,951,255,1029,268,1089,283,1147,305,1218,339,1272,373,1318,410"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1lobby.html#a25e62c4952f347196bae06a5d4de54e0" title="Sends a chat message, the sender gets it too as SteamLobbyChat." alt="" coords="777,293,918,321"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1293,414,1216,388,1057,349,919,321,918,316,1058,343,1218,383,1298,414"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1lobby.html#ae9f15307a8b770621dd22b6ee2289504" title="Reads lobby data." alt="" coords="776,369,919,397"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="1247,420,1217,418,1057,402,920,391,919,385,1057,396,1217,412,1252,419"/>
+<area shape="rect" id="Node000005" href="$namespacesteam_1_1lobby.html#a0a307fab9ae6081abcd27579db037b84" title="Invites a friend to the lobby." alt="" coords="297,419,448,446"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="1248,436,448,435,448,430,1251,431"/>
+<area shape="rect" id="Node000006" href="$namespacesteam_1_1lobby.html#a353362e93ef36750721869db5c87c675" title="Leaves the lobby and closes the connections to its members &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thre..." alt="" coords="531,659,680,686"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="1338,461,1323,506,1299,557,1264,606,1243,628,1218,645,1175,663,1116,675,1046,682,969,686,812,686,681,680,681,675,812,680,969,680,1046,677,1116,669,1174,658,1216,641,1239,624,1260,603,1294,554,1318,504,1334,464"/>
+<area shape="rect" id="Node000010" href="$namespacesteam_1_1lobby.html#a8fbc2dd5fec83a96132e76ea99c9dfb2" title="Reads data of a member." alt="" coords="748,495,947,522"/>
+<area shape="poly" id="edge22_Node000001_Node000010" title=" " alt="" coords="1247,449,945,497,944,491,1252,447"/>
+<area shape="rect" id="Node000011" href="$namespacesteam_1_1lobby.html#ac60be7c3e0546c1e0201ee96055f7ce5" title=" " alt="" coords="760,729,935,757"/>
+<area shape="poly" id="edge25_Node000001_Node000011" title=" " alt="" coords="1339,461,1326,512,1303,572,1268,632,1245,660,1219,683,1197,694,1169,704,1096,721,1014,732,936,740,935,735,1013,727,1095,715,1167,699,1195,689,1215,678,1241,656,1263,629,1298,570,1321,510,1336,465"/>
+<area shape="rect" id="Node000014" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a69eed000dd5610a750ea49ffdd567edb" title=" " alt="" coords="515,583,696,610"/>
+<area shape="poly" id="edge50_Node000001_Node000014" title=" " alt="" coords="1332,460,1314,494,1288,528,1256,561,1218,587,1146,614,1070,632,993,640,916,642,843,639,775,632,668,614,667,608,776,627,843,634,916,637,992,635,1069,626,1145,609,1216,582,1253,557,1284,525,1309,491,1328,463"/>
+<area shape="rect" id="Node000015" href="$namespacesteam_1_1overlay.html#aa8e7f51ed3a51cc24580af92c1de45a1" title="Opens the invite dialog for the current lobby." alt="" coords="1010,545,1206,573"/>
+<area shape="poly" id="edge34_Node000001_Node000015" title=" " alt="" coords="1307,454,1218,505,1138,547,1136,542,1216,501,1302,457"/>
+<area shape="rect" id="Node000017" href="$namespacesteam_1_1lobby.html#ad74f9bd23817c78cdd1d13430bcf1f2e" title=" " alt="" coords="1031,773,1184,801"/>
+<area shape="poly" id="edge37_Node000001_Node000017" title=" " alt="" coords="1340,461,1327,519,1303,590,1268,665,1245,701,1219,733,1188,758,1153,775,1152,770,1185,753,1215,729,1241,697,1263,662,1298,588,1322,517,1336,465"/>
+<area shape="rect" id="Node000018" href="$namespacesteam_1_1lobby.html#afaf41f34f2ecb46fe1fdf3400a8142bd" title="Sets data every member sees, only the owner can." alt="" coords="524,49,688,77"/>
+<area shape="poly" id="edge41_Node000001_Node000018" title=" " alt="" coords="1341,403,1335,336,1316,247,1301,201,1279,156,1251,117,1215,84,1182,63,1146,45,1071,22,991,10,911,9,834,15,764,26,654,51,652,46,763,20,834,10,911,4,991,5,1072,16,1148,40,1185,58,1219,80,1255,113,1284,154,1305,199,1322,245,1340,335,1345,406"/>
+<area shape="rect" id="Node000019" href="$namespacesteam_1_1lobby.html#abc42f1f7cac531c11dc324459291cb5f" title="Opens or closes the lobby to new members, only the owner can." alt="" coords="1015,117,1200,145"/>
+<area shape="poly" id="edge44_Node000001_Node000019" title=" " alt="" coords="1336,404,1324,352,1301,286,1265,217,1242,187,1215,160,1197,148,1197,143,1219,156,1246,183,1270,215,1306,284,1329,351,1341,406"/>
+<area shape="rect" id="Node000020" href="$namespacesteam_1_1lobby.html#aa9eb8ffc4cee454f4d055a355a80a2a6" title="Sets data of the user that every member sees." alt="" coords="999,193,1217,221"/>
+<area shape="poly" id="edge47_Node000001_Node000020" title=" " alt="" coords="1330,405,1313,369,1288,325,1255,280,1215,241,1183,224,1183,219,1219,237,1259,276,1293,322,1318,367,1335,407"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="759,302,661,301,539,306,407,322,342,336,279,355,236,374,196,399,137,445,132,442,193,394,233,369,277,350,340,331,406,317,538,301,661,296,764,300"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="887,278,875,274,847,272,822,274,808,279,805,284,811,293,806,292,800,284,805,275,821,269,848,267,876,269,893,278"/>
+<area shape="poly" id="edge7_Node000004_Node000002" title=" " alt="" coords="758,373,661,366,540,361,408,366,342,374,278,386,239,397,202,413,143,445,139,442,200,409,238,392,277,381,342,369,408,361,540,356,662,360,763,371"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="887,354,875,350,847,348,822,350,808,355,805,360,811,369,806,368,800,360,805,351,821,345,848,343,876,345,893,354"/>
+<area shape="poly" id="edge10_Node000005_Node000002" title=" " alt="" coords="280,443,231,449,229,444,284,440"/>
+<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="411,404,398,400,372,397,348,399,335,404,331,409,337,418,332,418,326,410,331,400,347,394,372,392,400,394,416,403"/>
+<area shape="poly" id="edge13_Node000006_Node000002" title=" " alt="" coords="560,652,466,612,413,597,371,589,329,580,277,562,235,541,196,517,138,475,137,470,199,513,238,536,279,557,330,575,372,584,415,592,468,607,566,651"/>
+<area shape="poly" id="edge20_Node000006_Node000006" title=" " alt="" coords="644,643,632,640,606,637,581,639,568,644,565,649,571,659,565,658,559,650,564,640,580,634,606,632,633,634,649,643"/>
+<area shape="rect" id="Node000007" href="$namespacesteam_1_1lobby.html#a54be5a7905c3c092c9450019a995b5e0" title="Creates a lobby and enters it, SteamLobbyJoined follows." alt="" coords="295,645,450,673"/>
+<area shape="poly" id="edge14_Node000006_Node000007" title=" " alt="" coords="513,668,451,666,450,661,518,667"/>
+<area shape="rect" id="Node000008" href="$namespacesteam_1_1lobby.html#a5546da4c9756cc46ee45c367f2757725" title="Enters a lobby, leaving the current one, SteamLobbyJoined follows." alt="" coords="304,721,441,749"/>
+<area shape="poly" id="edge17_Node000006_Node000008" title=" " alt="" coords="534,692,428,723,426,718,539,690"/>
+<area shape="rect" id="Node000009" href="$toast-steamworks_2src_2steam_2sdk_2internal_8hpp.html#a380f599856722772c03b7e123adab694" title="Leaves the lobby and drops the callbacks." alt="" coords="278,520,467,548"/>
+<area shape="poly" id="edge21_Node000006_Node000009" title=" " alt="" coords="557,651,513,624,499,609,489,594,480,581,466,568,431,551,431,546,468,564,484,578,494,591,503,605,517,620,562,651"/>
+<area shape="poly" id="edge15_Node000007_Node000002" title=" " alt="" coords="328,638,276,605,192,534,133,475,132,469,195,530,279,601,334,637"/>
+<area shape="poly" id="edge16_Node000007_Node000007" title=" " alt="" coords="411,630,398,626,372,624,348,626,335,631,331,636,337,645,332,645,326,636,331,627,347,621,372,619,400,621,416,630"/>
+<area shape="poly" id="edge18_Node000008_Node000002" title=" " alt="" coords="320,715,276,687,223,631,179,570,145,514,126,475,126,470,150,511,183,567,227,627,279,682,325,714"/>
+<area shape="poly" id="edge19_Node000008_Node000008" title=" " alt="" coords="411,706,398,702,372,700,348,702,335,707,331,712,337,721,332,720,326,712,331,703,347,697,372,695,400,697,416,706"/>
+<area shape="poly" id="edge23_Node000010_Node000002" title=" " alt="" coords="731,503,230,468,230,463,734,498"/>
+<area shape="poly" id="edge24_Node000010_Node000010" title=" " alt="" coords="887,479,875,476,847,473,822,475,808,480,805,485,811,495,806,494,800,486,805,476,821,470,848,468,876,470,893,479"/>
+<area shape="poly" id="edge26_Node000011_Node000002" title=" " alt="" coords="813,764,712,818,646,844,573,867,497,881,420,884,382,880,345,871,310,858,276,839,231,800,196,752,169,699,148,644,134,591,125,542,119,475,120,470,130,541,139,589,153,643,173,697,200,750,235,796,279,834,312,853,347,866,383,874,420,879,496,876,572,862,644,839,710,813,808,766"/>
+<area shape="poly" id="edge30_Node000011_Node000006" title=" " alt="" coords="780,725,656,690,656,684,785,724"/>
+<area shape="poly" id="edge31_Node000011_Node000011" title=" " alt="" coords="887,714,875,710,847,708,822,710,808,715,805,720,811,730,806,728,800,720,805,711,821,705,848,703,876,705,893,714"/>
+<area shape="rect" id="Node000012" href="$namespacesteam_1_1net.html#a78a0b5a9bcd464e938b322c4bb82dc04" title="Sends a message to everybody else in the lobby." alt="" coords="291,797,454,825"/>
+<area shape="poly" id="edge27_Node000011_Node000012" title=" " alt="" coords="774,762,697,780,570,798,455,808,454,803,569,792,696,775,779,761"/>
+<area shape="rect" id="Node000013" href="$structsteam_1_1__detail_1_1Net.html#ace0e63ff3f7a307d697a661fb8f5f974" title="A peer wants to talk." alt="" coords="533,721,678,765"/>
+<area shape="poly" id="edge32_Node000011_Node000013" title=" " alt="" coords="742,744,679,746,678,741,747,743"/>
+<area shape="poly" id="edge33_Node000011_Node000014" title=" " alt="" coords="819,718,765,672,731,647,695,626,667,614,667,608,698,621,734,643,768,668,824,719"/>
+<area shape="poly" id="edge28_Node000012_Node000002" title=" " alt="" coords="317,790,296,779,276,762,244,726,216,685,170,601,138,525,123,475,123,470,143,523,175,599,220,683,248,722,280,759,299,775,322,790"/>
+<area shape="poly" id="edge29_Node000012_Node000012" title=" " alt="" coords="411,782,398,778,372,776,348,778,335,783,331,788,337,797,332,796,326,788,331,779,347,773,372,771,400,773,416,782"/>
+<area shape="poly" id="edge36_Node000015_Node000015" title=" " alt="" coords="1147,530,1134,526,1108,524,1083,526,1069,531,1066,536,1072,546,1067,544,1061,536,1066,527,1082,521,1108,519,1136,521,1152,530"/>
+<area shape="rect" id="Node000016" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="744,547,951,574"/>
+<area shape="poly" id="edge35_Node000015_Node000016" title=" " alt="" coords="992,560,952,563,951,557,997,559"/>
+<area shape="poly" id="edge38_Node000017_Node000002" title=" " alt="" coords="1070,808,1009,841,927,876,830,912,721,942,606,960,548,964,490,962,434,954,379,940,326,919,276,889,250,868,227,844,189,790,161,729,141,665,128,604,121,549,118,475,119,469,126,549,134,603,146,664,166,727,194,787,231,841,254,864,279,885,328,914,380,935,435,949,491,956,548,958,606,955,720,937,828,907,925,872,1006,836,1065,809"/>
+<area shape="poly" id="edge39_Node000017_Node000011" title=" " alt="" coords="1013,772,934,760,934,755,1018,772"/>
+<area shape="poly" id="edge40_Node000017_Node000017" title=" " alt="" coords="1147,758,1134,754,1108,752,1083,754,1069,759,1066,764,1072,774,1067,772,1061,764,1066,755,1082,749,1108,747,1136,749,1152,758"/>
+<area shape="poly" id="edge42_Node000018_Node000002" title=" " alt="" coords="506,56,452,59,392,67,332,85,305,98,279,115,240,151,208,195,182,242,161,291,135,382,123,444,118,443,130,380,156,289,177,240,203,192,236,148,276,110,302,93,330,80,390,62,451,54,510,53"/>
+<area shape="poly" id="edge43_Node000018_Node000018" title=" " alt="" coords="644,35,632,30,606,28,581,30,568,35,565,40,571,49,565,49,559,40,564,31,580,25,606,23,633,25,649,33"/>
+<area shape="poly" id="edge45_Node000019_Node000002" title=" " alt="" coords="997,125,821,120,609,121,506,127,412,138,335,155,304,166,279,179,244,207,214,241,189,279,168,318,139,392,125,444,119,443,134,390,164,316,185,276,210,237,241,203,276,174,302,161,333,150,412,132,505,121,609,115,821,115,1002,123"/>
+<area shape="poly" id="edge46_Node000019_Node000019" title=" " alt="" coords="1147,102,1134,98,1108,96,1083,98,1069,103,1066,108,1072,117,1067,116,1061,108,1066,99,1082,93,1108,91,1136,93,1152,102"/>
+<area shape="poly" id="edge48_Node000020_Node000002" title=" " alt="" coords="981,195,805,183,600,175,500,177,410,184,334,196,279,216,246,239,217,267,193,299,172,333,142,398,125,445,120,443,137,396,167,331,188,296,213,264,243,235,276,211,333,191,409,178,500,172,600,170,805,178,986,193"/>
+<area shape="poly" id="edge49_Node000020_Node000020" title=" " alt="" coords="1147,178,1134,174,1108,172,1083,174,1069,179,1066,184,1072,193,1067,192,1061,184,1066,175,1082,169,1108,167,1136,169,1152,178"/>
+</map>

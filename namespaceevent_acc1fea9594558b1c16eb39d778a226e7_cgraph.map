@@ -1,0 +1,12 @@
+<map id="event::send" name="event::send">
+<area shape="rect" id="Node000001" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="5,81,103,109"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="20,81,15,72,19,63,32,57,54,55,77,57,91,65,86,67,76,62,54,60,34,62,23,67,20,72,25,80"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="165,29,336,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,80,182,60,179,63,104,85"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="201,81,300,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="103,93,187,93,183,97,104,98"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="151,157,350,185"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="93,107,200,150,196,153,92,112"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="216,28,211,20,215,11,229,5,250,3,274,5,288,14,282,14,272,10,250,8,230,10,219,15,216,20,221,29"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="216,156,211,148,215,139,229,133,250,131,274,133,288,142,282,142,272,138,250,136,230,138,219,143,216,148,221,158"/>
+</map>

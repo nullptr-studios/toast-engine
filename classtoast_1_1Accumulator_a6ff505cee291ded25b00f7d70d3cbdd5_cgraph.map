@@ -1,0 +1,19 @@
+<map id="toast::Accumulator::tick" name="toast::Accumulator::tick">
+<area shape="rect" id="Node000001" title="Adds dt and runs step once per whole fixed step owed." alt="" coords="5,179,150,223"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Accumulator.html#a0e24fc8ff7bfcc92f624b2cae8a5de64" title="Logs dropped time at trace level." alt="" coords="215,5,360,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,177,134,119,163,88,196,60,207,56,203,60,199,64,167,92,138,123,95,180"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Accumulator.html#a9ea698f97c586a462a46d87bb5c23147" title="Returns the length of one fixed step in seconds." alt="" coords="215,75,360,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="113,176,196,129,212,124,208,127,199,134,116,180"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1Accumulator.html#a73c177442a5d4653c7ee88c97a7875b3" title="Returns time.fixed.max_burst." alt="" coords="215,144,360,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,187,202,179,197,182,151,191"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1Accumulator.html#a17fbfc60c569674e58e6c10c58bdead8" title="Returns the most steps one frame may run." alt="" coords="215,213,360,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="150,210,202,220,197,222,151,216"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Accumulator.html#a05df335187a23d3c424eb74afa9f96c7" title="Returns steady&#45;clock time in seconds." alt="" coords="198,282,377,310"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="113,221,154,245,199,268,216,276,211,277,197,273,151,250,112,226"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Accumulator.html#a0f4e9e3dd0595ee003322058dcbe563f" title="Stores result for alpha() and frameSteps()." alt="" coords="215,333,360,378"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="97,221,141,270,169,296,199,319,208,326,203,325,196,323,166,300,138,274,96,226"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="458,222,537,250"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="360,233,445,235,440,236,360,238"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="425,273,570,318"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="377,293,413,295,407,296,378,298"/>
+</map>

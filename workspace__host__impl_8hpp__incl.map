@@ -1,0 +1,31 @@
+<map id="src/editor/workspace_host_impl.hpp" name="src/editor/workspace_host_impl.hpp">
+<area shape="rect" id="Node000001" title="The editor&#39;s own implementation of editor::IWorkspaceHost." alt="" coords="606,5,762,50"/>
+<area shape="rect" id="Node000002" href="$workspace__host_8hpp.html" title="editor::IWorkspaceHost and friends: how an extension reaches into the editor&#39;s open scenes" alt="" coords="376,98,530,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="620,52,505,95,503,90,625,50"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/atomic.html" title=" " alt="" coords="554,98,621,126"/>
+<area shape="poly" id="edge12_Node000001_Node000019" title=" " alt="" coords="661,49,616,90,613,85,656,52"/>
+<area shape="rect" id="Node000028" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="646,98,722,126"/>
+<area shape="poly" id="edge13_Node000001_Node000028" title=" " alt="" coords="685,48,686,84,681,81,682,53"/>
+<area shape="rect" id="Node000029" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/mutex.html" title=" " alt="" coords="745,98,809,126"/>
+<area shape="poly" id="edge14_Node000001_Node000029" title=" " alt="" coords="709,48,753,88,748,87,707,53"/>
+<area shape="rect" id="Node000030" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="832,98,895,126"/>
+<area shape="poly" id="edge15_Node000001_Node000030" title=" " alt="" coords="732,48,824,91,819,91,731,53"/>
+<area shape="rect" id="Node000003" href="$camera__view_8hpp.html" title="The camera the editor works with: a plain view struct plus the matrix and ray helpers." alt="" coords="5,174,141,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="384,129,157,173,155,168,385,124"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="164,174,251,201"/>
+<area shape="poly" id="edge3_Node000002_Node000008" title=" " alt="" coords="407,127,266,172,265,166,412,125"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="274,174,349,201"/>
+<area shape="poly" id="edge4_Node000002_Node000009" title=" " alt="" coords="430,125,351,169,349,164,425,127"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="373,174,432,201"/>
+<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="446,125,422,163,418,159,442,128"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="456,174,552,201"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="463,124,489,161,483,160,461,129"/>
+<area shape="rect" id="Node000012" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="618,249,741,277"/>
+<area shape="poly" id="edge7_Node000002_Node000012" title=" " alt="" coords="480,124,565,171,655,240,650,239,562,176,479,129"/>
+<area shape="rect" id="Node000014" href="$uid_8hpp.html" title="64&#45;bit unique ids for nodes and assets, written as 11&#45;character base64url text" alt="" coords="626,174,733,201"/>
+<area shape="poly" id="edge8_Node000002_Node000014" title=" " alt="" coords="494,124,628,168,622,169,493,129"/>
+<area shape="rect" id="Node000017" href="$box_8hpp.html" title="The handle you use to refer to a node." alt="" coords="756,174,907,201"/>
+<area shape="poly" id="edge10_Node000002_Node000017" title=" " alt="" coords="521,124,751,170,746,171,521,129"/>
+<area shape="poly" id="edge9_Node000014_Node000012" title=" " alt="" coords="682,200,682,235,678,232,678,204"/>
+<area shape="poly" id="edge11_Node000017_Node000012" title=" " alt="" coords="807,201,721,245,719,240,802,202"/>
+</map>

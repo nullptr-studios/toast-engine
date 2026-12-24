@@ -1,0 +1,9 @@
+<map id="steam::net::Message" name="steam::net::Message">
+<area shape="rect" id="Node000001" title="A received message." alt="" coords="19,200,176,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,108,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,140,78,175,91,200,86,199,73,177,62,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,99,218,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,138,129,178,110,201,107,197,125,174,154,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="106,5,244,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="177,63,178,100,173,98,174,68"/>
+</map>

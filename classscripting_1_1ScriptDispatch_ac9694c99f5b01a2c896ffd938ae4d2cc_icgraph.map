@@ -1,0 +1,21 @@
+<map id="scripting::ScriptDispatch::enqueue" name="scripting::ScriptDispatch::enqueue">
+<area shape="rect" id="Node000001" title="Queues work that has to run while holding interpreter vm_index." alt="" coords="456,248,635,293"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a9694b2a7f4c4478e746a69732db7306e" title="Queues work on ScriptDispatch for this runtime&#39;s interpreter." alt="" coords="231,144,408,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="479,242,370,192,370,187,484,241"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="237,317,402,362"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="453,299,396,319,394,314,458,297"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a6e654ef65c2d5cf52e61fcc317a75c75" title="Calls self:&lt;fn_name&gt;() on every script that has it, or queues it." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,134,234,100,181,65,160,53,158,48,184,60,237,95,284,133"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1ScriptRuntime.html#ad638c7dd7e12427bd1ddf53ee0f545ca" title="Runs one lifecycle phase on every script that defines it, in attach order." alt="" coords="5,75,183,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="228,140,170,123,168,117,232,138"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1ScriptRuntime.html#ae32366e45abd75badff314bcbe51e955" title="Calls a script function on every script with converted arguments, or queues it." alt="" coords="5,144,183,189"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="213,168,184,169,182,164,218,165"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1ScriptRuntime.html#ada7db9b5af14e687342683c436ff4a7a" title="Sets a top&#45;level var on the first script that has it, or queues the write." alt="" coords="5,213,183,258"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="228,196,171,215,168,210,232,192"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1LuaCallback.html#a82ce12945d3382b63615de5d45000ae6" title="Calls the function with no arguments, ignoring its result." alt="" coords="12,283,176,327"/>
+<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="220,326,177,320,176,315,225,324"/>
+<area shape="rect" id="Node000157" href="$classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" title="Calls the function and reads a boolean result, never queues." alt="" coords="12,352,176,397"/>
+<area shape="poly" id="edge8_Node000009_Node000157" title=" " alt="" coords="220,356,177,364,176,359,224,354"/>
+<area shape="rect" id="Node000158" href="$classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="11,421,177,466"/>
+<area shape="poly" id="edge9_Node000009_Node000158" title=" " alt="" coords="265,369,184,411,156,423,154,418,182,407,260,370"/>
+</map>

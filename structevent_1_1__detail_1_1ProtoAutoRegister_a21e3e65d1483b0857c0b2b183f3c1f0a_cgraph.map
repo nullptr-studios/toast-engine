@@ -1,0 +1,25 @@
+<map id="event::_detail::ProtoAutoRegister::ProtoAutoRegister" name="event::_detail::ProtoAutoRegister::ProtoAutoRegister">
+<area shape="rect" id="Node000001" title="Registers T under its message name, owned by the module that is loading." alt="" coords="5,178,207,223"/>
+<area shape="rect" id="Node000002" href="$namespaceevent_1_1__detail.html#a94355e0d70122e6504ce08389d681784" title="Builds the ProtoEntry for one exposed event." alt="" coords="255,102,443,147"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,175,263,150,259,154,181,180"/>
+<area shape="rect" id="Node000017" href="$namespaceevent_1_1__detail.html#a3858d1246ae671566a34bec2b598bf79" title="Adds or replaces the entry for a protobuf message name." alt="" coords="265,225,433,270"/>
+<area shape="poly" id="edge7_Node000001_Node000017" title=" " alt="" coords="207,217,252,227,247,229,207,223"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="303,101,301,92,309,83,325,77,349,76,375,78,392,87,387,87,374,83,349,81,326,83,312,88,306,94,308,102"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="547,29,644,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="404,99,490,67,535,57,530,59,492,72,406,104"/>
+<area shape="rect" id="Node000007" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="502,81,690,109"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="443,111,488,107,483,109,444,116"/>
+<area shape="rect" id="Node000015" href="$classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" title="Removes every subscription to TEvent made with this label." alt="" coords="494,133,698,161"/>
+<area shape="poly" id="edge6_Node000002_Node000015" title=" " alt="" coords="443,131,480,136,475,137,444,136"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="553,28,547,20,552,11,569,5,596,3,625,5,642,14,636,14,623,10,596,8,570,10,556,15,552,20,559,29"/>
+<area shape="poly" id="edge12_Node000017_Node000017" title=" " alt="" coords="303,223,301,215,309,206,325,200,349,198,375,201,392,210,387,210,374,206,349,203,326,205,312,210,306,216,308,225"/>
+<area shape="rect" id="Node000018" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="502,209,690,237"/>
+<area shape="poly" id="edge8_Node000017_Node000018" title=" " alt="" coords="433,236,488,233,483,234,434,242"/>
+<area shape="rect" id="Node000019" href="$namespaceevent_1_1__detail.html#af12b9c15a7d2cafbe0e93e882db7fbf6" title="Refreshes s.names from the registry, caller holds s.mutex." alt="" coords="491,285,700,313"/>
+<area shape="poly" id="edge10_Node000017_Node000019" title=" " alt="" coords="434,262,514,281,509,282,433,268"/>
+<area shape="rect" id="Node000020" href="$namespaceevent_1_1__detail.html#a4edf38b6b6786ac6a2ed517116bcd68c" title=" " alt="" coords="520,361,671,389"/>
+<area shape="poly" id="edge13_Node000017_Node000020" title=" " alt="" coords="391,267,492,322,553,355,548,354,490,327,390,273"/>
+<area shape="poly" id="edge9_Node000018_Node000018" title=" " alt="" coords="553,208,547,200,552,191,569,185,596,183,625,185,642,194,636,194,623,190,596,188,570,190,556,195,552,200,558,210"/>
+<area shape="poly" id="edge11_Node000019_Node000019" title=" " alt="" coords="553,284,547,276,552,267,569,261,596,259,625,261,642,270,636,270,623,266,596,264,570,266,556,271,552,276,558,286"/>
+<area shape="poly" id="edge14_Node000020_Node000020" title=" " alt="" coords="553,360,547,352,552,343,569,337,596,335,625,337,642,346,636,346,623,342,596,340,570,342,556,347,552,352,558,362"/>
+</map>

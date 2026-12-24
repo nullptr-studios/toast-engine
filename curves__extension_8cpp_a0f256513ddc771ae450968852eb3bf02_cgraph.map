@@ -1,0 +1,20 @@
+<map id="curves::_detail::evalMethod" name="curves::_detail::evalMethod">
+<area shape="rect" id="Node000001" title="Makes the function behind curve:eval(t) and its typed versions." alt="" coords="5,86,207,114"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#a33d8a7f4bcab5e54de99f678de483793" title="Returns how many channels there are, as a dimension." alt="" coords="467,60,653,87"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,92,453,78,450,82,207,97"/>
+<area shape="rect" id="Node000003" href="$classcurves_1_1Curve.html#a246ee8282cc5e34e7c9e0c1c90e16628" title="Returns the first channel at t." alt="" coords="478,112,642,139"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="207,103,464,118,461,122,207,108"/>
+<area shape="rect" id="Node000006" href="$classcurves_1_1Curve.html#ab56469a51f8ea16e63687815e1e043e7" title="Returns the x and y channels at t." alt="" coords="255,162,419,190"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="151,112,280,156,275,158,150,117"/>
+<area shape="rect" id="Node000007" href="$classcurves_1_1Curve.html#a5a77b423ff0f8fda7ebc3604a7f3b27c" title="Returns the x, y and z channels at t." alt="" coords="255,10,419,38"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="150,83,280,42,276,45,152,88"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="522,58,516,51,521,41,536,35,560,33,586,36,602,45,597,44,585,41,560,38,537,40,524,45,521,51,527,60"/>
+<area shape="rect" id="Node000004" href="$classcurves_1_1Curve.html#a5015dc398fa19b7239da392698829c72" title="Returns one channel at t." alt="" coords="701,112,901,139"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="643,123,689,125,683,126,643,128"/>
+<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="358,159,406,129,466,98,484,93,489,92,468,103,408,134,360,164"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="400,159,479,144,484,143,401,164"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="419,169,530,161,653,148,707,143,712,142,654,154,531,166,420,174"/>
+<area shape="poly" id="edge10_Node000007_Node000002" title=" " alt="" coords="403,36,482,55,477,56,403,41"/>
+<area shape="poly" id="edge11_Node000007_Node000003" title=" " alt="" coords="360,36,409,66,468,96,490,107,484,106,466,101,406,71,359,41"/>
+<area shape="poly" id="edge12_Node000007_Node000004" title=" " alt="" coords="419,9,472,4,532,3,594,8,654,22,690,37,723,57,777,101,772,100,720,61,687,41,653,27,593,14,532,9,472,9,420,14"/>
+</map>

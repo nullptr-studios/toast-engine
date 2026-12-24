@@ -1,0 +1,7 @@
+<map id="toast::Node3D::syncWorldTransform" name="toast::Node3D::syncWorldTransform">
+<area shape="rect" id="Node000001" title="Syncs every transform parent up the chain, then this node, so the world values are current right now." alt="" coords="5,5,195,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="243,14,460,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,25,230,27,224,28,195,30"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node3D.html#ae3768f92df364e834c6ca9a8e0c8aab5" title="Flags every Node3D whose transform parent is this one, looking through plain Nodes in between." alt="" coords="508,5,742,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="461,25,495,28,490,28,461,30"/>
+</map>

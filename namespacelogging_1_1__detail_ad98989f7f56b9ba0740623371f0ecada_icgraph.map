@@ -1,0 +1,10 @@
+<map id="logging::_detail::moduleOf" name="logging::_detail::moduleOf">
+<area shape="rect" id="Node000001" title="Finds the module containing address." alt="" coords="508,29,701,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="645,14,632,10,605,8,579,10,565,15,561,20,567,30,562,28,556,20,561,11,578,5,605,3,634,5,651,14"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#ac3ab52f4b9c2d571eccd1e943aea8a46" title="Formats one address as the best line we can get." alt="" coords="256,29,460,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="490,43,460,46,460,41,495,43"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="399,14,385,10,358,8,332,10,318,15,314,20,321,30,316,28,309,20,314,11,331,5,358,3,387,5,404,14"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#a50bb4ad0b8e0adc8476a0240ebd10ec2" title="resolveLine() with a cache in front" alt="" coords="5,29,208,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="238,43,208,46,208,41,243,43"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="148,14,135,10,106,8,80,10,66,15,62,20,69,29,63,29,57,20,62,11,79,5,107,3,136,5,153,14"/>
+</map>

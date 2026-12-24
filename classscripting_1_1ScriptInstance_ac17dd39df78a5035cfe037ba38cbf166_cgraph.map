@@ -1,0 +1,15 @@
+<map id="scripting::ScriptInstance::getVarByPath" name="scripting::ScriptInstance::getVarByPath">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,89,183,134"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="231,67,433,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,98,218,95,212,97,184,103"/>
+<area shape="rect" id="Node000187" href="$classscripting_1_1ScriptInstance.html#a5a25adbf7f6e6946b330fbfb4a496eac" title="Pushes the value at a / path onto the stack." alt="" coords="243,119,420,163"/>
+<area shape="poly" id="edge8_Node000001_Node000187" title=" " alt="" coords="183,120,230,128,225,128,183,125"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="293,66,286,58,292,49,307,43,332,41,359,43,375,52,369,52,357,48,332,46,308,48,295,53,292,58,298,67"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a363d60b51d83ef14173e4d83089e08a7" title="Reads a Lua array table into a typed std::vector, inferring the element type from element 1." alt="" coords="481,29,638,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="433,65,468,63,463,64,434,71"/>
+<area shape="rect" id="Node000004" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="686,68,856,96"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="433,82,481,84,638,84,673,85,668,86,638,89,481,89,434,88"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="519,27,518,19,525,10,539,5,560,3,583,5,598,14,592,14,581,10,560,8,540,10,528,15,523,21,524,30"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="639,60,673,68,668,68,639,66"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="735,67,729,60,733,50,748,44,771,42,796,44,811,54,806,53,794,49,771,47,749,49,737,54,734,59,739,69"/>
+</map>

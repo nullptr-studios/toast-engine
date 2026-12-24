@@ -1,0 +1,5 @@
+<map id="toast::console::rank" name="toast::console::rank">
+<area shape="rect" id="Node000001" title="Sorts best score first, then alphabetically by label, stable." alt="" coords="5,5,155,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="203,5,376,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,17,190,19,184,19,155,22"/>
+</map>

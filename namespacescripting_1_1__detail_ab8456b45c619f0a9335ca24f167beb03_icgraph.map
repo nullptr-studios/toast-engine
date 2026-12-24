@@ -1,0 +1,12 @@
+<map id="scripting::_detail::declPos" name="scripting::_detail::declPos">
+<area shape="rect" id="Node000001" title="Finds where key = ... is first written in the source, at or after from." alt="" coords="650,29,780,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="743,13,733,10,715,8,698,10,687,15,683,21,684,30,679,27,678,19,684,10,696,5,715,3,735,5,748,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#a56267681ff35b81890101fb83a924fc8" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="231,29,408,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="632,38,602,37,529,34,456,37,409,41,408,36,456,32,529,28,603,32,637,38"/>
+<area shape="rect" id="Node000008" href="$namespacescripting_1_1__detail.html#acaf2f863040411b18ab9bc98d826cad7" title="Sorts schema entries into source order (Lua table iteration order is random)." alt="" coords="456,71,602,115"/>
+<area shape="poly" id="edge4_Node000001_Node000008" title=" " alt="" coords="638,69,603,79,602,74,633,70"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="213,52,184,54,183,49,218,51"/>
+<area shape="poly" id="edge5_Node000008_Node000002" title=" " alt="" coords="438,76,408,72,409,67,443,76"/>
+<area shape="poly" id="edge6_Node000008_Node000008" title=" " alt="" coords="557,55,548,52,529,49,512,51,502,56,497,62,498,72,494,68,492,61,498,52,511,46,529,44,549,46,563,56"/>
+</map>

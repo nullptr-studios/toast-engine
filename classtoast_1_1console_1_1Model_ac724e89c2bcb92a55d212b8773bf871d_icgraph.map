@@ -1,0 +1,13 @@
+<map id="toast::console::Model::describe" name="toast::console::Model::describe">
+<area shape="rect" id="Node000001" title="Reads a pin&#39;s current label and value." alt="" coords="434,40,594,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1console_1_1Model.html#af606ec6224e3375f73e60e8f898a9630" title="Completes the argument of hide from the current pins." alt="" coords="226,5,386,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="416,47,387,44,386,38,421,46"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1console_1_1Model.html#ae55d070c3b408e4c33d307d60f50b14d" title="Formats every pin as label = value." alt="" coords="226,75,386,119"/>
+<area shape="poly" id="edge3_Node000001_Node000013" title=" " alt="" coords="416,79,387,86,386,81,421,78"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1console_1_1Model.html#a5a85ba148d88577b16a23b8ac1831dda" title="Suggests completions for the word under the cursor." alt="" coords="11,5,172,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="207,29,173,30,171,25,212,27"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1console_1_1Console.html#a6f3b8f0721cc34ec88a75b568e9cd465" title="Runs the line, records it in history and the log, and clears it, caller holds the lock." alt="" coords="5,75,178,119"/>
+<area shape="poly" id="edge4_Node000013_Node000010" title=" " alt="" coords="207,98,179,100,178,94,212,96"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1console_1_1Console.html#a217ee41f5ab520cfe59c774cf65a5f4c" title="Re&#45;reads pinned values, at most every 100 ms, the engine calls it every frame &#160;&lt;span class=&quot;toast&#45;bad..." alt="" coords="5,144,178,189"/>
+<area shape="poly" id="edge5_Node000013_Node000014" title=" " alt="" coords="223,124,164,146,162,141,218,125"/>
+</map>

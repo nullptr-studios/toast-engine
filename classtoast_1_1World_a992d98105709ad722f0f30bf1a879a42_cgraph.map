@@ -1,0 +1,26 @@
+<map id="toast::World::~World" name="toast::World::~World">
+<area shape="rect" id="Node000001" title="Waits for running loads, then destroys the root and global trees." alt="" coords="5,318,161,346"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1World.html#a6c6f854368070a39369eaed85d3f1b11" title="Frees every node queued by destroyNode() and scrubs them from the dependency graph,..." alt="" coords="209,212,400,257"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,315,208,271,234,262,230,265,210,275,115,320"/>
+<area shape="rect" id="Node000027" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="233,309,376,354"/>
+<area shape="poly" id="edge9_Node000001_Node000027" title=" " alt="" coords="160,329,220,330,216,333,161,334"/>
+<area shape="rect" id="Node000028" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="219,387,390,415"/>
+<area shape="poly" id="edge11_Node000001_Node000028" title=" " alt="" coords="130,343,245,381,241,384,129,349"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph." alt="" coords="448,5,693,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,210,367,136,403,95,446,60,458,56,454,59,450,65,407,99,371,140,320,213"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="504,74,638,102"/>
+<area shape="poly" id="edge3_Node000002_Node000020" title=" " alt="" coords="324,210,376,160,410,134,447,112,491,98,486,101,449,117,413,138,380,164,328,214"/>
+<area shape="rect" id="Node000021" href="$structtoast_1_1__detail_1_1ControlBox.html#a3552bae4bff57fddb699b72381ac8876" title="Returns the block of a node." alt="" coords="463,126,678,154"/>
+<area shape="poly" id="edge4_Node000002_Node000021" title=" " alt="" coords="344,209,393,185,447,162,474,157,469,159,449,168,395,190,347,214"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1INodeOwner.html#a1832650eb165dcb42f1c94df72fd4f1f" title="Frees control blocks whose node is gone and that no Box references." alt="" coords="496,177,646,222"/>
+<area shape="poly" id="edge5_Node000002_Node000023" title=" " alt="" coords="400,219,482,210,478,212,401,224"/>
+<area shape="rect" id="Node000024" href="$classtoast_1_1INodeOwner.html#a31dec7a07937b3e8e4c21b208d1df7a4" title="Marks a control block dead after its node was deleted, the block is freed later by reapTombstones()." alt="" coords="496,247,646,291"/>
+<area shape="poly" id="edge6_Node000002_Node000024" title=" " alt="" coords="400,244,483,257,477,258,401,249"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="504,315,637,343"/>
+<area shape="poly" id="edge7_Node000002_Node000025" title=" " alt="" coords="366,255,401,271,425,287,449,301,492,316,486,317,447,306,422,291,399,275,366,260"/>
+<area shape="rect" id="Node000026" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/swap.html#" title=" " alt="" coords="529,367,612,395"/>
+<area shape="poly" id="edge8_Node000002_Node000026" title=" " alt="" coords="376,254,402,271,418,293,426,314,433,334,450,352,481,368,517,378,511,378,479,373,446,356,428,336,421,316,414,295,398,275,376,260"/>
+<area shape="poly" id="edge10_Node000027_Node000027" title=" " alt="" coords="262,308,261,299,268,290,283,285,304,283,328,285,344,294,339,294,327,290,304,288,284,290,271,295,266,301,267,310"/>
+<area shape="rect" id="Node000029" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="500,419,642,463"/>
+<area shape="poly" id="edge12_Node000028_Node000029" title=" " alt="" coords="391,411,487,428,482,428,390,417"/>
+</map>

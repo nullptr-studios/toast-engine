@@ -1,0 +1,9 @@
+<map id="audio::isRunning" name="audio::isRunning">
+<area shape="rect" id="Node000001" title="Tells whether FMOD started." alt="" coords="5,44,135,72"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="197,5,348,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,46,184,40,179,42,136,51"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="183,74,363,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,65,170,72,165,73,135,70"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#afe45860d8d9e115f66c9bfafd161840f" title="Starts FMOD and tries to load the master banks." alt="" coords="411,65,562,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="363,85,398,88,393,88,363,90"/>
+</map>

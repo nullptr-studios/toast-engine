@@ -1,0 +1,11 @@
+<map id="editor::GizmoLabel" name="editor::GizmoLabel">
+<area shape="rect" id="Node000001" title="Text pinned to a world point, such as the 1.0 m shown while dragging." alt="" coords="42,200,186,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,58,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="40,140,59,174,89,199,84,200,55,178,38,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="88,99,140,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,141,117,200,112,199,112,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="170,99,256,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="206,140,198,161,185,178,169,191,150,202,148,197,166,187,182,174,193,158,202,143"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="144,5,282,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="214,63,215,100,210,98,211,68"/>
+</map>

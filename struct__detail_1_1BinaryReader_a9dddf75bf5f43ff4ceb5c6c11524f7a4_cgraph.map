@@ -1,0 +1,7 @@
+<map id="_detail::BinaryReader::readString" name="_detail::BinaryReader::readString">
+<area shape="rect" id="Node000001" title="Reads a u32&#45;prefixed string." alt="" coords="5,5,167,50"/>
+<area shape="rect" id="Node000002" href="$struct__detail_1_1BinaryReader.html#a756ff1f5f87b146238e2f71ba53a6daf" title="Reads one value." alt="" coords="215,5,376,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,25,202,27,197,28,167,30"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/byte/memcpy.html#" title=" " alt="" coords="424,14,530,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,25,411,28,406,28,376,30"/>
+</map>

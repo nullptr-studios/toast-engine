@@ -1,0 +1,11 @@
+<map id="toast::extensions::git::_detail::run" name="toast::extensions::git::_detail::run">
+<area shape="rect" id="Node000001" title="Runs git with args in repo, logging its output at trace level." alt="" coords="5,36,147,80"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1process.html#aa6c7f52a05923800e2703727afe7ca3a" title="Runs program and waits for it." alt="" coords="195,44,336,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,55,182,57,177,58,147,60"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="232,43,227,35,231,26,244,19,265,17,288,20,301,29,296,28,286,25,265,23,246,25,235,29,233,35,237,44"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="390,5,536,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="336,41,373,37,378,36,337,47"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1process.html#a05ca22f2a759c4eafbff431350226944" title="Finds program in PATH." alt="" coords="384,81,542,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="337,69,374,78,369,78,336,74"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="429,80,423,72,428,63,441,57,463,55,487,57,501,66,495,66,485,62,463,60,443,62,432,67,429,72,434,82"/>
+</map>

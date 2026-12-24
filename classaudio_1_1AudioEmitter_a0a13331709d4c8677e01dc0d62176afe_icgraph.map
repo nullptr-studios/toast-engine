@@ -1,0 +1,5 @@
+<map id="audio::AudioEmitter::play" name="audio::AudioEmitter::play">
+<area shape="rect" id="Node000001" title="Starts the event, or restarts it if it&#39;s already playing." alt="" coords="204,5,354,50"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitter.html#a8f6a45902aaed75ff2f0381671dc1986" title="Lifecycle: plays if m_play_on_enable is on, but not in a scene that&#39;s being edited." alt="" coords="5,5,156,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,28,156,30,156,25,191,27"/>
+</map>

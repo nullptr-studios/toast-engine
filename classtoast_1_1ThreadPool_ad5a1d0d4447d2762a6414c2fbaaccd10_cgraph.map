@@ -1,0 +1,9 @@
+<map id="toast::ThreadPool::lpPush" name="toast::ThreadPool::lpPush">
+<area shape="rect" id="Node000001" title="Queues job on the low&#45;priority queue and returns its future." alt="" coords="5,36,149,81"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ThreadPool.html#a5420527d175c9056050ab2a6123ab374" title="Puts job on a queue and wakes one worker, or runs it inline with no pool." alt="" coords="197,5,340,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,44,184,41,179,42,150,49"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="219,74,318,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,67,206,77,201,78,149,72"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ThreadPool.html#aaf4d1684eb4829b53265e68db292facd" title="Returns the instance; asserts if there is none." alt="" coords="388,14,552,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="340,25,375,27,370,28,341,30"/>
+</map>

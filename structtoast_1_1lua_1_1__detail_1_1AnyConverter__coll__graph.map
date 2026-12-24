@@ -1,0 +1,7 @@
+<map id="toast::lua::_detail::AnyConverter" name="toast::lua::_detail::AnyConverter">
+<area shape="rect" id="Node000001" title="Pushes and reads a C++ type held in a std::any; how reflected node methods marshal extension types." alt="" coords="5,106,140,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="8,5,57,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="37,46,48,81,60,106,55,106,43,83,36,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="81,5,147,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="106,46,83,107,79,104,101,49"/>
+</map>

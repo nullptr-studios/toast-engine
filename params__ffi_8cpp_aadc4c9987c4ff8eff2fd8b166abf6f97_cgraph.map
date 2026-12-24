@@ -1,0 +1,6 @@
+<map id="toast_settings_get_int" name="toast_settings_get_int">
+<area shape="rect" id="Node000001" title="Reads an integer setting." alt="" coords="5,29,171,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="57,28,53,20,57,11,69,5,88,3,109,5,121,14,116,14,107,10,88,8,70,10,61,15,58,20,63,29"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="219,29,305,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,41,206,43,200,43,171,46"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="engine/src/toast/settings/console/fuzzy.hpp" name="engine/src/toast/settings/console/fuzzy.hpp">
+<area shape="rect" id="Node000001" title="The subsequence matcher behind every console completion." alt="" coords="115,5,296,50"/>
+<area shape="rect" id="Node000002" href="$model_8cpp.html" title=" " alt="" coords="5,98,187,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,59,124,100,121,95,165,61"/>
+<area shape="rect" id="Node000003" href="$node__command_8cpp.html" title=" " alt="" coords="211,98,421,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="244,57,292,98,287,97,242,62"/>
+</map>

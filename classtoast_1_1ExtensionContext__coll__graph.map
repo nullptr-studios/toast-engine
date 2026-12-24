@@ -1,0 +1,22 @@
+<map id="toast::ExtensionContext" name="toast::ExtensionContext">
+<area shape="rect" id="Node000001" title="What the engine hands your Extension in every hook: who you are and where your files are." alt="" coords="691,501,868,529"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1ExtensionManifest.html" title="The parsed .toast manifest of an extension (or of a project, whose lib/ folder is its game extension)..." alt="" coords="374,323,557,350"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,356,756,500,751,501,504,361"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="55,149,141,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="156,158,201,160,251,166,303,179,351,199,388,227,419,261,459,322,454,322,415,264,384,231,348,204,301,184,250,171,201,165,158,163"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="14,201,182,245"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="196,227,274,239,351,261,406,289,449,322,444,322,403,294,349,265,272,244,198,232"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,269,191,297"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="206,289,350,307,411,321,406,323,349,312,207,294"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="55,323,141,350"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="156,334,375,334,372,338,157,339"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="73,401,123,429"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="137,412,235,406,292,399,349,386,397,369,441,350,437,352,399,374,350,392,293,404,235,412,139,417"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="21,479,175,506"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="190,493,691,509,690,515,190,498"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="190,483,269,468,310,455,348,439,380,419,409,394,451,352,455,349,413,398,384,423,351,444,312,460,271,473,191,488"/>
+<area shape="rect" id="Node000012" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="404,563,526,590"/>
+<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="542,572,603,567,666,556,709,543,746,530,751,529,711,548,668,561,604,572,542,577"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="47,563,149,590"/>
+<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="165,574,404,574,404,579,165,579"/>
+</map>

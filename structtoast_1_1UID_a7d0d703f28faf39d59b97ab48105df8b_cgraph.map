@@ -1,0 +1,5 @@
+<map id="toast::UID::assign" name="toast::UID::assign">
+<area shape="rect" id="Node000001" title="Replaces the value with a decoded one." alt="" coords="5,5,142,33"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="190,5,353,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,17,177,19,171,19,142,22"/>
+</map>

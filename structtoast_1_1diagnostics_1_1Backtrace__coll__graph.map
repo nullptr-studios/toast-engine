@@ -1,0 +1,11 @@
+<map id="toast::diagnostics::Backtrace" name="toast::diagnostics::Backtrace">
+<area shape="rect" id="Node000001" title="Up to 20 raw return addresses, innermost first." alt="" coords="125,246,261,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,137,93,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,175,80,199,99,220,137,245,132,246,96,224,76,202,62,181"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="117,128,269,173"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,187,195,247,191,244,191,191"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="132,5,254,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="194,46,196,129,190,127,192,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="294,137,388,164"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="316,173,255,224,223,248,221,243,251,220,311,175"/>
+</map>

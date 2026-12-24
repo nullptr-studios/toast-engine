@@ -1,0 +1,32 @@
+<map id="input::trackpad::_detail::ViewportHandler" name="input::trackpad::_detail::ViewportHandler">
+<area shape="rect" id="Node000001" title="Receives DirectManipulation&#39;s callbacks for a tracker and passes them to its ViewportState." alt="" coords="1159,138,1330,183"/>
+<area shape="rect" id="Node000002" href="$classIDirectManipulationViewportEventHandler.html" title=" " alt="" coords="835,66,1043,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1052,112,1161,140,1155,141,1052,118"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="640,12,811,40"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="806,46,813,52,822,65,825,78,824,103,824,126,828,136,837,146,860,158,892,166,976,174,1070,173,1161,169,1156,170,1070,178,975,179,891,171,858,163,834,150,824,139,819,127,819,102,820,78,817,67,809,55,805,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,36,138,64"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="152,38,162,36,423,25,642,24,637,27,423,30,162,42,155,42"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="358,57,616,101"/>
+<area shape="poly" id="edge15_Node000018_Node000004" title=" " alt="" coords="113,68,162,84,211,91,261,94,359,93,355,96,261,99,210,96,161,89,115,73"/>
+<area shape="rect" id="Node000005" href="$structinput_1_1trackpad_1_1__detail_1_1ViewportState.html" title="A tracker: a fake DirectManipulation viewport and the movement nobody has drained yet." alt="" coords="853,321,1025,365"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="990,310,1203,184,1208,182,992,315"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="381,126,593,171"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="608,145,659,150,711,160,764,175,813,197,850,223,882,256,927,321,922,320,878,260,847,228,810,201,762,180,710,165,658,156,609,150"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="381,195,593,240"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="608,222,709,237,762,249,812,265,865,290,910,321,905,320,862,294,810,269,760,254,708,242,609,227"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="384,265,590,309"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="605,292,706,301,812,314,856,323,850,324,811,319,706,306,606,297"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="450,333,524,361"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="539,344,855,343,850,345,539,349"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="462,385,512,413"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="527,396,654,390,732,384,811,373,862,365,856,367,812,379,733,389,654,396,528,401"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="459,441,514,469"/>
+<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="530,455,587,455,658,451,735,441,810,422,865,395,908,367,913,365,867,400,812,427,736,446,658,456,587,460,530,460"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="441,497,532,525"/>
+<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="548,516,606,520,673,518,744,507,778,497,810,483,847,458,879,426,905,393,923,367,927,364,909,396,883,430,851,462,813,488,780,502,745,512,674,523,606,525,548,522"/>
+<area shape="rect" id="Node000013" href="$classinput_1_1TrackpadGesture.html" title="One gesture, which is either a pan or a pinch." alt="" coords="401,553,572,581"/>
+<area shape="poly" id="edge12_Node000005_Node000013" title=" " alt="" coords="572,581,628,586,690,585,752,574,782,564,810,550,835,532,856,510,891,459,915,407,930,368,934,364,920,409,896,461,860,513,838,536,813,554,784,569,754,579,691,590,628,591,572,586"/>
+<area shape="rect" id="Node000017" href="$structinput_1_1TrackpadDelta.html" title="How much a gesture moved." alt="" coords="409,609,564,637"/>
+<area shape="poly" id="edge13_Node000005_Node000017" title=" " alt="" coords="551,638,611,649,678,653,713,650,747,644,780,634,810,618,840,593,866,562,886,527,902,491,923,420,933,368,937,364,928,421,907,493,891,530,870,565,844,596,813,622,782,639,748,650,713,656,678,658,610,654,551,644"/>
+<area shape="poly" id="edge14_Node000005_Node000018" title=" " alt="" coords="631,80,739,92,783,103,813,118,826,135,830,151,832,169,838,189,881,261,922,321,917,320,876,264,833,191,826,170,825,152,821,137,810,122,781,108,738,97,632,85"/>
+</map>

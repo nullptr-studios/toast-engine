@@ -1,0 +1,8 @@
+<map id="steam::cloud::isEnabled" name="steam::cloud::isEnabled">
+<area shape="rect" id="Node000001" title=" " alt="" coords="260,32,436,60"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="387,16,375,13,348,11,323,13,309,17,306,23,312,32,307,31,300,23,306,13,322,7,348,5,376,8,393,17"/>
+<area shape="rect" id="Node000002" href="$toast-steamworks_2src_2steam_2lua__bindings_8cpp.html#aabb7721baf77f88e612493527c90a3bf" title="Binds presence, cloud, overlay, screenshots and timeline." alt="" coords="5,5,212,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,35,212,33,212,28,246,34"/>
+<area shape="rect" id="Node000003" href="$toast-steamworks_2src_2steam_2ffi_8cpp.html#a69eed000dd5610a750ea49ffdd567edb" title=" " alt="" coords="18,57,199,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="241,57,200,64,199,59,247,57"/>
+</map>

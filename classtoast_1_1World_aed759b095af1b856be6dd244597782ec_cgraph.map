@@ -1,0 +1,7 @@
+<map id="toast::World::registerInteraction" name="toast::World::registerInteraction">
+<area shape="rect" id="Node000001" title="Records a Lua interaction; wave plans pick it up on the next frame." alt="" coords="5,14,233,42"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#ac51a700a6f5a28f42c3643f9f747b9e5" title="Records that two nodes touch each other&#39;s Lua, both ways." alt="" coords="281,5,434,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,25,268,28,262,28,233,30"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a4808a2de43f42a53b25bfd031285622e" title="Invalidates cached tick plans (toast::lua::invalidatePlacement() calls this)." alt="" coords="482,5,689,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="434,25,469,28,464,28,434,30"/>
+</map>

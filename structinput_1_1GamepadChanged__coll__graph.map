@@ -1,0 +1,21 @@
+<map id="input::GamepadChanged" name="input::GamepadChanged">
+<area shape="rect" id="Node000001" title="Sent when a gamepad is connected or disconnected, ignored pads included." alt="" coords="273,347,455,374"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,224,259,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,256,341,345,336,347,170,261"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="59,5,218,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="128,45,112,106,110,139,115,171,129,223,124,223,110,173,105,139,107,106,126,50"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="121,114,263,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="152,44,188,114,183,114,151,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="262,5,322,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="302,45,312,81,317,122,312,164,305,183,294,202,271,216,236,225,234,221,269,211,290,198,300,181,307,162,311,122,307,82,301,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="268,46,206,116,202,112,271,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="153,153,136,176,131,200,132,224,127,222,125,199,132,173,156,149"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="283,224,333,251"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="304,264,304,294,312,321,322,334,337,347,332,346,319,338,307,324,299,295,301,268"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="377,224,463,251"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="415,265,393,324,376,348,373,344,388,321,410,268"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="351,106,489,151"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="422,164,422,225,418,222,418,168"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="488,224,582,251"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="520,263,494,296,462,325,438,338,412,349,411,344,435,334,458,320,490,292,515,265"/>
+</map>

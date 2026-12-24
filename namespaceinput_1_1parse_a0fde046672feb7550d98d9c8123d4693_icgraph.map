@@ -1,0 +1,7 @@
+<map id="input::parse::number" name="input::parse::number">
+<area shape="rect" id="Node000001" title="Reads a number, whole or not." alt="" coords="196,29,352,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="306,14,296,10,274,8,253,10,242,15,240,20,244,30,240,28,234,20,239,11,252,5,274,3,297,5,311,14"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1parse.html#a78b15a0f4b1b7a933d56c14cd7fd0e85" title="Reads a trigger&#39;s value as the action&#39;s type." alt="" coords="5,29,148,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="177,43,148,46,148,41,183,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="109,14,98,10,76,8,56,10,45,15,42,20,47,29,42,29,37,20,41,11,55,5,77,3,100,5,114,14"/>
+</map>

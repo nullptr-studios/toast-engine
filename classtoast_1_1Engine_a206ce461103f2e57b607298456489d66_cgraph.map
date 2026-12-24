@@ -1,0 +1,17 @@
+<map id="toast::Engine::~Engine" name="toast::Engine::~Engine">
+<area shape="rect" id="Node000001" title="Calls shutdown(), then destroys the window, Time, the thread pool and the logger, in that order." alt="" coords="5,167,175,195"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" title="Closes the project, safe to call more than once." alt="" coords="223,167,400,195"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,178,210,180,205,182,176,184"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptDispatch.html#a6b99001e35a02e05d7bd0610d3b460c2" title="Drops every queued job without running it, the engine calls it on shutdown once the node owners are g..." alt="" coords="459,5,638,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="324,165,374,114,409,86,447,60,460,56,456,58,449,65,412,90,378,118,327,169"/>
+<area shape="rect" id="Node000005" href="$namespaceevent_1_1__detail.html#acd4865fed2a37eb4b94ea453d36bf2b6" title="Drains the event queue completely, then flushes deferred deletes." alt="" coords="462,99,635,143"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="368,164,450,146,445,148,370,169"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="448,167,649,195"/>
+<area shape="poly" id="edge5_Node000002_Node000013" title=" " alt="" coords="400,178,435,180,430,182,401,184"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1ProjectSettings.html#a107983692c8e7238358167c4eae3e5f0" title="Sets what get() returns." alt="" coords="468,243,629,287"/>
+<area shape="poly" id="edge6_Node000002_Node000014" title=" " alt="" coords="353,193,472,237,467,238,353,198"/>
+<area shape="rect" id="Node000017" href="$classtoast_1_1ThreadPool.html#a669212d700e0b596c6b23ce2f78dfea5" title="Blocks until the low&#45;priority queue is empty and none of its jobs is running." alt="" coords="476,312,622,357"/>
+<area shape="poly" id="edge8_Node000002_Node000017" title=" " alt="" coords="326,193,378,244,412,272,449,297,464,307,459,306,447,302,409,276,374,248,325,198"/>
+<area shape="poly" id="edge4_Node000005_Node000005" title=" " alt="" coords="504,97,502,89,510,80,525,74,549,72,574,75,591,83,586,84,573,80,549,77,526,79,513,84,507,90,508,99"/>
+<area shape="poly" id="edge7_Node000014_Node000014" title=" " alt="" coords="504,241,502,233,510,224,525,218,549,216,574,219,591,228,586,227,573,224,549,221,526,223,513,228,507,234,508,244"/>
+</map>

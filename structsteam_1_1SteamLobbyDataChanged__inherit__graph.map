@@ -1,0 +1,10 @@
+<map id="steam::SteamLobbyDataChanged" name="steam::SteamLobbyDataChanged">
+<area shape="rect" id="Node000001" title="Data of the lobby or of a member changed." alt="" coords="5,277,245,305"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="25,183,225,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,241,127,278,123,275,123,245"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="40,5,199,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,46,127,183,122,182,119,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="141,82,282,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="148,40,198,81,193,83,147,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="194,120,145,184,141,181,190,124"/>
+</map>

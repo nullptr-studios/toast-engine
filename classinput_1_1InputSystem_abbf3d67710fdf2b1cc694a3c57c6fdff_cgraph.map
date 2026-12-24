@@ -1,0 +1,11 @@
+<map id="input::InputSystem::get" name="input::InputSystem::get">
+<area shape="rect" id="Node000001" title="Returns the system in use." alt="" coords="5,83,179,111"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="227,75,371,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,94,214,96,209,98,180,100"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#aaccb485c9b13d46f0416454eb1b0513d" title="Builds an action from every .taction in the asset database." alt="" coords="441,5,585,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,72,425,56,430,55,371,77"/>
+<area shape="rect" id="Node000025" href="$classinput_1_1InputSystem.html#a9b416c6c701369947b416af6b280513a" title="Sets the area the cursor is normalized to." alt="" coords="441,75,585,119"/>
+<area shape="poly" id="edge3_Node000002_Node000025" title=" " alt="" coords="371,94,428,97,423,97,371,100"/>
+<area shape="rect" id="Node000026" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="419,143,607,171"/>
+<area shape="poly" id="edge4_Node000002_Node000026" title=" " alt="" coords="371,115,420,129,446,139,441,138,418,134,371,121"/>
+</map>

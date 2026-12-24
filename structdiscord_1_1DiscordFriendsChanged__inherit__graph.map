@@ -1,0 +1,10 @@
+<map id="discord::DiscordFriendsChanged" name="discord::DiscordFriendsChanged">
+<area shape="rect" id="Node000001" title="The friends list or a friend&#39;s status changed." alt="" coords="5,277,235,305"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="13,183,227,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,241,122,278,118,275,118,245"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="35,5,194,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,46,122,183,117,182,114,50"/>
+<area shape="rect" id="Node000004" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="136,82,277,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="142,40,193,81,188,83,142,46"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="189,120,140,184,136,181,185,124"/>
+</map>

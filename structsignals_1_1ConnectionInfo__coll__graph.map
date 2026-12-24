@@ -1,5 +1,19 @@
 <map id="signals::ConnectionInfo" name="signals::ConnectionInfo">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,106,179,134"/>
-<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title=" " alt="" coords="49,5,135,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,47,95,106,89,105,90,50"/>
+<area shape="rect" id="Node000001" title="A read&#45;only description of one connection, as Signal::connections() reports it." alt="" coords="240,241,414,268"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="29,132,116,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,166,139,191,181,214,256,240,251,240,179,219,136,196,100,171"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,14,108,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="61,54,73,131,68,131,59,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="148,132,234,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,168,262,215,302,241,297,240,259,219,211,173"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="131,5,270,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="199,64,195,132,190,130,196,68"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="258,132,396,159"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="329,173,329,241,325,239,325,177"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="420,132,469,159"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="428,170,385,219,351,243,349,238,381,215,423,172"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="496,123,647,168"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="553,179,535,202,514,219,465,240,414,251,414,246,464,235,511,214,532,198,548,181"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="507,14,635,42"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="573,55,573,124,569,121,569,59"/>
 </map>

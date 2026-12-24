@@ -1,0 +1,5 @@
+<map id="signals::Signal::connections" name="signals::Signal::connections">
+<area shape="rect" id="Node000001" title=" " alt="" coords="228,5,429,33"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#aa64293913ab744e9c011ebcae5a917d3" title="Type&#45;erased connect&#45;by&#45;name for NodeInfo, used by the editor and Lua." alt="" coords="5,5,180,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,19,180,22,180,17,215,19"/>
+</map>

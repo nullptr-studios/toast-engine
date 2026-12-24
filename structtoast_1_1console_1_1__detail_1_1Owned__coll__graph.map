@@ -1,0 +1,15 @@
+<map id="toast::console::_detail::Owned" name="toast::console::_detail::Owned">
+<area shape="rect" id="Node000001" title="One added command and its owner." alt="" coords="636,173,800,217"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1console_1_1Command.html" title="A console command an extension adds, next to the built&#45;in set, node, show and friends." alt="" coords="328,145,515,173"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="530,170,638,185,633,185,531,175"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="59,28,146,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="160,55,200,66,253,79,305,97,355,120,398,145,393,145,352,124,303,102,252,85,199,71,162,60"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,80,200,142"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="215,125,329,144,325,146,215,131"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="9,166,196,245"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="210,187,329,172,325,174,211,193"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="360,220,482,248"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="497,223,612,209,633,209,638,208,612,215,498,229"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="51,269,154,297"/>
+<area shape="poly" id="edge6_Node000008_Node000009" title=" " alt="" coords="169,270,360,241,361,246,170,276"/>
+</map>

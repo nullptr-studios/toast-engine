@@ -1,0 +1,9 @@
+<map id="toast::lua::Convert&lt; bool &gt;::get" name="toast::lua::Convert&lt; bool &gt;::get">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,147,74"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua_1_1__detail.html#a8c0525ad75d7ee1e52f76ca955cc8fe9" title="Reads a boolean; a number counts as != 0." alt="" coords="195,29,329,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,49,182,51,177,52,147,54"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="227,27,225,19,231,10,244,5,262,3,281,5,295,14,289,13,280,10,262,8,245,10,235,14,231,21,231,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#aead0edce7f15ba16e11f978490b4ff63" title=" " alt="" coords="377,29,511,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="329,49,364,52,359,52,330,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="409,27,408,19,414,10,426,5,444,3,464,5,477,14,472,13,462,10,444,8,427,10,417,14,413,21,414,30"/>
+</map>

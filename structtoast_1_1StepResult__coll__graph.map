@@ -1,0 +1,9 @@
+<map id="toast::StepResult" name="toast::StepResult">
+<area shape="rect" id="Node000001" title="What one Accumulator::tick() call did." alt="" coords="98,128,231,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,43,94,73,118,102,147,128,142,128,114,106,89,77,71,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,197,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,47,167,129,162,127,162,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="221,5,270,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="241,47,232,78,216,106,189,130,186,126,212,103,227,76,238,50"/>
+</map>

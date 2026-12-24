@@ -1,0 +1,5 @@
+<map id="input::SignalList::merge" name="input::SignalList::merge">
+<area shape="rect" id="Node000001" title="Adds every event of another list, duplicates included." alt="" coords="5,5,139,50"/>
+<area shape="rect" id="Node000002" href="$structinput_1_1SignalList.html#a0c2b28941817075fa65a39e290e8b5e8" title="Adds an event, a ninth one is dropped silently." alt="" coords="187,14,350,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,25,173,27,168,28,139,30"/>
+</map>

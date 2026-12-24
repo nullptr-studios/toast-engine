@@ -1,0 +1,7 @@
+<map id="scripting::ScriptRuntime::setVarByPath" name="scripting::ScriptRuntime::setVarByPath">
+<area shape="rect" id="Node000001" title="Writes a var of one script by path; locks." alt="" coords="402,5,579,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#ab48b767867c37bcf7293f545dd3ec58a" title="Writes the prefab&#39;s overrides of exported script variables." alt="" coords="204,5,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="384,28,354,30,354,25,389,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#afd1d8e899216b726418fd44cc525d5b5" title="Links deserialized nodes into a tree and resolves everything that refers to other nodes." alt="" coords="5,5,156,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="186,28,156,30,156,25,191,27"/>
+</map>

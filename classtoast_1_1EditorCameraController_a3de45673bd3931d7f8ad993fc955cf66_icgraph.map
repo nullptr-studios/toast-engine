@@ -1,0 +1,7 @@
+<map id="toast::EditorCameraController::EditorCameraController" name="toast::EditorCameraController::EditorCameraController">
+<area shape="rect" id="Node000001" title="Subscribes to the camera events; starts disabled, at (0, &#45;10, 10) looking along +Y." alt="" coords="500,5,715,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1EditorCameraController.html#a94c848d3c47a4719dafc1a280d39aa9c" title="Copies position, angles, speed and mode from another controller." alt="" coords="237,5,452,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="482,28,452,30,452,25,487,28"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#a73c6361bd37178c8a8f84caa7cdc441d" title="Starts this workspace&#39;s editor camera where another&#39;s is." alt="" coords="5,5,189,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="218,28,189,30,189,25,224,27"/>
+</map>

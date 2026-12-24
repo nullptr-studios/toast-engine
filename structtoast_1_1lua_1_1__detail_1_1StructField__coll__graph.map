@@ -1,0 +1,9 @@
+<map id="toast::lua::_detail::StructField" name="toast::lua::_detail::StructField">
+<area shape="rect" id="Node000001" title="Type&#45;erased accessors for one field of a generated [[ToastStruct]] registration." alt="" coords="81,222,215,267"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,99,150,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,139,141,222,135,222,99,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,63,91,99,85,98,87,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="175,99,241,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="202,140,180,200,165,224,162,220,175,197,198,143"/>
+</map>

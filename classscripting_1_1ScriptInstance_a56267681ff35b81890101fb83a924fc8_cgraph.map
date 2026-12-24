@@ -1,0 +1,68 @@
+<map id="scripting::ScriptInstance::extractSchema" name="scripting::ScriptInstance::extractSchema">
+<area shape="rect" id="Node000001" title="Builds m_schema, m_lua_signals and m_function_names from the table and the source text." alt="" coords="5,696,183,741"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a88561fe8d4a31b2905943aba903a1eb4" title="Applies @name, @readonly, @hidden, @unit, @range and @enum to a var; bad ones warn and are skipped." alt="" coords="245,194,419,238"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,695,113,630,140,538,179,433,228,331,260,286,297,247,294,252,264,289,233,333,184,435,145,540,118,632,103,697"/>
+<area shape="rect" id="Node000010" href="$namespacescripting_1_1__detail.html#a7985073966e16a583492d6e590591e4f" title="Fills parameter_types from &#45;&#45;&#45;@param name type (or &#45;&#45;&#45;@type) lines above the function; others stay &quot;a..." alt="" coords="233,368,431,413"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="103,695,153,599,188,540,229,484,258,450,292,421,289,426,262,454,233,487,193,543,157,602,108,697"/>
+<area shape="rect" id="Node000013" href="$namespacescripting_1_1__detail.html#a19e4d32ceb0b2f321b0492e379d5f193" title="Var kind of a single (non&#45;table) value." alt="" coords="267,522,396,566"/>
+<area shape="poly" id="edge23_Node000001_Node000013" title=" " alt="" coords="111,695,161,640,194,610,229,583,255,570,252,574,232,587,197,614,165,644,116,698"/>
+<area shape="rect" id="Node000017" href="$namespacescripting_1_1__detail.html#ab8456b45c619f0a9335ca24f167beb03" title="Finds where key = ... is first written in the source, at or after from." alt="" coords="510,666,639,710"/>
+<area shape="poly" id="edge27_Node000001_Node000017" title=" " alt="" coords="118,694,167,657,198,640,230,627,286,613,331,610,377,616,434,627,478,639,520,658,515,659,476,644,432,632,376,621,331,616,287,619,231,632,200,644,170,661,122,698"/>
+<area shape="rect" id="Node000018" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="285,734,378,762"/>
+<area shape="poly" id="edge29_Node000001_Node000018" title=" " alt="" coords="182,727,272,739,267,742,184,732"/>
+<area shape="rect" id="Node000019" href="$namespacescripting_1_1__detail.html#aa10d887fead6cd265fed71cd56a3d86c" title=" " alt="" coords="265,810,399,854"/>
+<area shape="poly" id="edge30_Node000001_Node000019" title=" " alt="" coords="143,739,272,801,267,804,143,744"/>
+<area shape="rect" id="Node000020" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="231,902,433,930"/>
+<area shape="poly" id="edge32_Node000001_Node000020" title=" " alt="" coords="112,738,163,800,196,834,232,864,282,895,277,896,229,869,193,838,159,803,111,744"/>
+<area shape="rect" id="Node000108" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="293,954,371,982"/>
+<area shape="poly" id="edge39_Node000001_Node000108" title=" " alt="" coords="103,739,122,783,148,837,185,892,207,917,232,939,254,951,281,962,275,962,252,956,229,943,204,921,181,896,144,840,117,785,102,744"/>
+<area shape="rect" id="Node000200" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="243,1006,420,1050"/>
+<area shape="poly" id="edge40_Node000001_Node000200" title=" " alt="" coords="101,739,117,792,143,859,181,930,205,963,232,991,238,997,232,996,229,995,201,966,176,933,138,861,112,794,100,744"/>
+<area shape="rect" id="Node000201" href="$namespacescripting_1_1__detail.html#acaf2f863040411b18ab9bc98d826cad7" title="Sorts schema entries into source order (Lua table iteration order is random)." alt="" coords="259,666,405,710"/>
+<area shape="poly" id="edge41_Node000001_Node000201" title=" " alt="" coords="182,705,245,698,241,701,185,709"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="286,193,285,183,293,175,308,169,332,167,358,169,374,177,369,179,356,175,332,172,310,174,296,179,290,185,292,193"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#aeebefbae58ccc43366bc672494a27eca" title="Annotation argument with one pair of surrounding quotes removed." alt="" coords="506,71,643,116"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="365,191,419,158,480,126,496,120,492,124,482,130,421,163,369,195"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#add6c1f10fb99f6bdd436d15409a4fdf1" title=" " alt="" coords="736,236,866,281"/>
+<area shape="poly" id="edge14_Node000002_Node000004" title=" " alt="" coords="341,192,361,155,391,109,431,66,454,47,480,32,531,11,576,3,620,10,670,32,695,50,717,72,752,122,777,175,793,222,788,221,772,177,748,125,713,75,691,54,667,37,618,15,576,8,533,16,482,37,457,52,435,70,395,113,366,157,346,194"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="512,233,637,260"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="418,225,499,235,494,238,421,229"/>
+<area shape="rect" id="Node000006" href="$namespacescripting_1_1__detail.html#a081e94c1ac7c103a2236079b757202fb" title="Collects the &#45;&#45;&#45;@ lines directly above a declaration." alt="" coords="497,308,652,353"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="381,236,514,300,509,302,382,241"/>
+<area shape="rect" id="Node000008" href="$namespacescripting_1_1__detail.html#a113f48499823595c4b5e0e668c718693" title="Reads one number from the front of text and advances past it." alt="" coords="510,164,639,209"/>
+<area shape="poly" id="edge11_Node000002_Node000008" title=" " alt="" coords="418,203,497,195,492,198,421,208"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="531,70,530,61,537,52,552,46,575,44,599,47,615,55,610,57,598,52,575,50,554,51,540,56,535,62,537,71"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="643,112,670,126,700,148,728,173,775,224,770,224,725,177,697,152,667,130,644,117"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="758,235,756,226,764,217,779,212,801,210,826,212,842,221,836,222,824,217,801,215,780,217,767,222,762,228,763,236"/>
+<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="646,305,723,282,719,285,649,310"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="531,307,530,298,537,289,552,284,575,282,599,284,615,292,610,294,598,289,575,287,554,289,540,294,535,300,537,308"/>
+<area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="639,204,724,233,719,234,640,210"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="531,163,530,154,537,145,552,140,575,138,599,140,615,148,610,150,598,145,575,143,554,145,540,150,535,156,537,164"/>
+<area shape="poly" id="edge22_Node000010_Node000004" title=" " alt="" coords="430,396,487,396,547,391,609,381,667,363,696,348,723,330,772,290,768,294,726,334,699,353,669,368,610,386,548,396,487,401,433,401"/>
+<area shape="poly" id="edge17_Node000010_Node000005" title=" " alt="" coords="353,366,408,317,443,292,480,270,499,263,495,266,482,274,446,296,411,322,357,370"/>
+<area shape="poly" id="edge21_Node000010_Node000006" title=" " alt="" coords="424,365,484,352,480,355,426,370"/>
+<area shape="poly" id="edge16_Node000010_Node000010" title=" " alt="" coords="286,367,285,358,293,349,308,344,332,342,358,344,374,352,369,354,356,349,332,347,310,349,296,354,290,360,292,368"/>
+<area shape="rect" id="Node000011" href="$namespacescripting_1_1__detail.html#a95d9c68b361e3f7998bc8fc189d54657" title="Finds where a function is declared, so its &#45;&#45;&#45;@param lines can be read." alt="" coords="508,452,642,497"/>
+<area shape="poly" id="edge18_Node000010_Node000011" title=" " alt="" coords="398,411,496,446,491,448,399,416"/>
+<area shape="poly" id="edge20_Node000011_Node000004" title=" " alt="" coords="611,450,667,407,724,348,771,295,775,291,728,352,670,411,614,454"/>
+<area shape="poly" id="edge19_Node000011_Node000011" title=" " alt="" coords="531,451,530,442,537,433,552,428,575,426,599,428,615,437,610,438,598,433,575,431,554,433,540,438,535,444,537,452"/>
+<area shape="poly" id="edge25_Node000013_Node000013" title=" " alt="" coords="286,521,285,511,293,503,308,497,332,495,358,497,374,506,369,507,356,503,332,500,310,502,296,507,290,513,292,521"/>
+<area shape="rect" id="Node000014" href="$classscripting_1_1NodeProxy.html#afbfa767696cda395eaab55bd26b92b64" title=" " alt="" coords="481,590,668,618"/>
+<area shape="poly" id="edge24_Node000013_Node000014" title=" " alt="" coords="396,557,503,585,498,587,397,562"/>
+<area shape="rect" id="Node000015" href="$classscripting_1_1NodeProxy.html#ae8348f57125dbf86959ec7b7ce430243" title="node:exists()" alt="" coords="496,522,653,566"/>
+<area shape="poly" id="edge26_Node000013_Node000015" title=" " alt="" coords="396,541,483,543,478,545,398,546"/>
+<area shape="poly" id="edge28_Node000017_Node000017" title=" " alt="" coords="532,664,530,655,537,647,552,641,575,639,599,641,615,650,610,651,598,647,575,644,554,646,540,651,535,657,536,666"/>
+<area shape="poly" id="edge31_Node000019_Node000019" title=" " alt="" coords="287,808,285,799,293,791,308,785,332,783,358,785,374,794,369,795,356,791,332,788,310,790,296,795,290,801,292,810"/>
+<area shape="poly" id="edge37_Node000020_Node000020" title=" " alt="" coords="291,901,285,893,290,883,306,878,332,875,360,878,376,887,371,887,358,883,332,881,307,883,293,888,290,893,296,902"/>
+<area shape="rect" id="Node000021" href="$namespacescripting_1_1__detail.html#a363d60b51d83ef14173e4d83089e08a7" title="Reads a Lua array table into a typed std::vector, inferring the element type from element 1." alt="" coords="496,936,653,981"/>
+<area shape="poly" id="edge33_Node000020_Node000021" title=" " alt="" coords="414,928,483,942,478,942,414,933"/>
+<area shape="rect" id="Node000022" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="716,902,886,930"/>
+<area shape="poly" id="edge38_Node000020_Node000022" title=" " alt="" coords="433,901,481,897,575,894,668,897,703,902,698,903,668,903,575,899,481,903,434,906"/>
+<area shape="poly" id="edge34_Node000021_Node000021" title=" " alt="" coords="532,934,530,926,537,917,552,912,575,910,599,912,615,921,610,921,598,917,575,915,554,917,540,922,535,928,536,937"/>
+<area shape="poly" id="edge35_Node000021_Node000022" title=" " alt="" coords="653,941,707,934,712,933,654,946"/>
+<area shape="poly" id="edge36_Node000022_Node000022" title=" " alt="" coords="762,901,756,893,761,883,776,878,801,875,828,878,843,887,838,887,826,883,801,881,777,883,764,888,761,893,767,903"/>
+<area shape="poly" id="edge42_Node000201_Node000017" title=" " alt="" coords="404,685,497,687,492,689,406,690"/>
+<area shape="poly" id="edge43_Node000201_Node000201" title=" " alt="" coords="286,664,285,655,293,647,308,641,332,639,358,641,374,650,369,651,356,647,332,644,310,646,296,651,290,657,292,666"/>
+<area shape="rect" id="Node000202" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="488,734,661,762"/>
+<area shape="poly" id="edge44_Node000201_Node000202" title=" " alt="" coords="405,703,503,729,498,731,406,709"/>
+</map>

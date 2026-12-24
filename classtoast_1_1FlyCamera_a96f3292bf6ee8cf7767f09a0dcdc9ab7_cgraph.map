@@ -1,0 +1,33 @@
+<map id="toast::FlyCamera::start" name="toast::FlyCamera::start">
+<area shape="rect" id="Node000001" title="Starts at the renderer&#39;s current camera so turning it on doesn&#39;t jump." alt="" coords="5,152,177,180"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6" title="Returns the current implementation of I, or null if nobody provides it." alt="" coords="260,57,405,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,150,163,121,224,94,247,88,243,91,226,99,166,126,117,153"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1EditorCameraController.html#ac56e4d7f2102bd32cadf4315cec94cea" title="Switches to free mode and puts the camera at a pose (Frame Selected, Align to Camera)." alt="" coords="225,109,440,154"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="176,151,212,147,207,151,179,156"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1EditorCameraController.html#a4843b42c5a2a31e724445b0175ef74e3" title="Turns input on or off, turning it off releases every held key and stops mouse look." alt="" coords="225,178,440,223"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="176,176,212,181,207,184,178,181"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1EditorCameraController.html#afc6efb2f4e085cdec3eacc135a8145e8" title="Applies held movement keys and writes the result into the camera." alt="" coords="225,302,440,347"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="114,178,287,292,282,295,114,183"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="291,57,284,48,290,39,306,33,332,31,361,33,377,41,372,43,359,38,332,36,307,38,293,43,290,48,296,57"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/asin.html#" title=" " alt="" coords="558,5,634,33"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="416,106,439,94,453,82,462,69,471,56,487,44,514,31,545,25,540,27,515,36,489,48,475,60,466,72,457,86,441,99,419,110"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/atan2.html#" title=" " alt="" coords="552,57,639,85"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="432,106,539,83,535,86,434,111"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/clamp.html#" title=" " alt="" coords="551,177,640,205"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="433,151,538,177,533,179,434,157"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1EditorCameraController.html#a2d8b62b5dc0dbc7ff902e3c4e9dc40eb" title="Returns the camera position." alt="" coords="488,109,703,154"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="440,129,475,130,470,132,441,134"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="359,299,415,257,487,215,538,201,534,203,489,220,418,261,362,304"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/cos.html#" title=" " alt="" coords="560,229,631,257"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="393,299,487,267,548,253,543,256,489,272,395,304"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="556,281,635,309"/>
+<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="440,310,544,300,539,302,441,315"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1EditorCameraController.html#a6f2e1ba9df80afe4b0b5c323964591cc" title="Builds the rotation from yaw and pitch (or elevation in orbit mode)." alt="" coords="488,333,703,378"/>
+<area shape="poly" id="edge13_Node000009_Node000012" title=" " alt="" coords="440,334,475,340,470,341,441,340"/>
+<area shape="rect" id="Node000013" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/numeric/math/sin.html#" title=" " alt="" coords="562,401,630,429"/>
+<area shape="poly" id="edge14_Node000009_Node000013" title=" " alt="" coords="382,345,489,387,549,405,544,406,487,392,382,350"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1EditorCameraController.html#a7e6c54ea7cab71fa4ca1817bc0113a5e" title="Returns the movement speed." alt="" coords="488,453,703,498"/>
+<area shape="poly" id="edge15_Node000009_Node000014" title=" " alt="" coords="359,345,417,392,489,438,503,447,498,446,487,443,414,396,358,350"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1EditorCameraController.html#ae3fe4305354f9dc1c6a0e321fe62a75c" title="Copies the lens into a camera view." alt="" coords="488,522,703,567"/>
+<area shape="poly" id="edge16_Node000009_Node000015" title=" " alt="" coords="348,345,372,382,404,425,444,469,490,508,498,515,493,514,486,512,440,473,400,428,367,385,346,350"/>
+</map>

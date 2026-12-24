@@ -1,0 +1,16 @@
+<map id="toast::lua::_detail::callbackOf" name="toast::lua::_detail::callbackOf">
+<area shape="rect" id="Node000001" title=" " alt="" coords="199,169,333,214"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="294,154,284,150,266,148,249,150,238,155,234,161,235,170,230,168,228,159,235,150,247,145,266,143,286,145,300,153"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Function.html#a7ed00ba3d68a7fa4909a37de6338040e" title=" " alt="" coords="5,29,151,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,158,194,124,149,89,132,77,130,72,152,84,197,120,236,158"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Function.html#afb751c61ffc4bbd21f18e80fe53dc9a3" title="Calls with no arguments, ignoring results; may queue." alt="" coords="5,123,151,167"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="181,172,151,166,150,160,186,170"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1lua_1_1Function.html#af3bdb98d2b09f61c4013eefe5e9c27e0" title="Calls and reads a boolean result; never queues." alt="" coords="5,216,151,261"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="181,213,152,223,150,218,186,211"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1lua_1_1Function.html#ab21b9e393a2657920f45e7ea996cf392" title=" " alt="" coords="5,309,151,354"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="225,225,111,311,108,307,220,222"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="107,15,97,10,78,8,61,10,50,15,46,21,47,29,42,29,41,19,47,10,59,5,78,3,98,5,112,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="107,108,97,104,78,101,61,103,50,108,46,114,47,122,42,122,41,113,47,104,59,98,78,96,98,98,112,106"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="107,201,97,197,78,195,61,197,50,201,46,207,47,216,42,215,41,206,47,197,59,191,78,189,98,192,112,200"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="106,294,97,290,78,288,61,290,50,295,46,301,47,309,42,308,41,299,47,290,59,285,78,283,98,285,112,293"/>
+</map>

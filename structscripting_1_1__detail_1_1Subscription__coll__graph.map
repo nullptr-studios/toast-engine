@@ -1,0 +1,29 @@
+<map id="scripting::_detail::Subscription" name="scripting::_detail::Subscription">
+<area shape="rect" id="Node000001" title="One listener:subscribe call from a script." alt="" coords="1174,185,1303,230"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="866,16,1019,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1034,27,1094,37,1124,48,1151,63,1181,90,1204,123,1221,156,1232,186,1228,184,1216,158,1199,125,1177,93,1148,67,1122,53,1093,43,1034,32"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="462,16,594,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="610,28,868,29,863,31,611,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="912,70,973,98"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="988,84,1066,96,1110,108,1151,125,1190,153,1221,185,1216,184,1186,157,1148,130,1108,113,1065,101,988,89"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="647,115,836,159"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="852,138,995,150,1073,160,1150,174,1181,185,1175,185,1149,180,1072,165,994,155,852,143"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="20,155,177,183"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="191,158,215,156,448,144,649,138,644,141,448,149,216,161,193,162"/>
+<area shape="rect" id="Node000063" title=" " alt="" coords="434,176,623,221"/>
+<area shape="poly" id="edge14_Node000063_Node000006" title=" " alt="" coords="149,186,216,203,272,209,328,211,436,208,431,210,328,216,271,214,215,208,150,191"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Box.html" title=" " alt="" coords="871,245,1014,290"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1029,256,1149,235,1173,231,1178,230,1150,241,1030,262"/>
+<area shape="rect" id="Node000008" href="$structtoast_1_1__detail_1_1ControlBox.html" title="Per&#45;node block that every Box points at (16 bytes)." alt="" coords="5,279,192,307"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="206,287,216,286,871,267,870,272,216,292,208,292"/>
+<area shape="rect" id="Node000061" href="$classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone." alt="" coords="466,318,591,346"/>
+<area shape="poly" id="edge9_Node000061_Node000008" title=" " alt="" coords="187,307,216,311,349,323,468,330,463,331,349,328,215,317,187,313"/>
+<area shape="poly" id="edge8_Node000007_Node000061" title=" " alt="" coords="606,333,716,330,777,323,835,311,859,300,884,291,889,290,861,305,837,317,777,329,716,335,606,338"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="899,314,986,342"/>
+<area shape="poly" id="edge10_Node000001_Node000016" title=" " alt="" coords="1001,322,1074,311,1112,300,1148,285,1186,259,1216,232,1221,229,1190,263,1151,290,1114,305,1075,316,1002,327"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="899,411,986,439"/>
+<area shape="poly" id="edge11_Node000001_Node000023" title=" " alt="" coords="1001,427,1037,426,1076,421,1114,410,1148,391,1167,374,1182,355,1207,310,1222,266,1231,232,1235,228,1227,268,1211,313,1187,358,1170,378,1151,396,1116,415,1077,426,1037,432,1001,433"/>
+<area shape="rect" id="Node000062" href="$classscripting_1_1LuaCallback.html" title="Copyable handle to a Lua function plus the interpreter and node it came from." alt="" coords="860,194,1025,222"/>
+<area shape="poly" id="edge12_Node000001_Node000062" title=" " alt="" coords="1040,205,1176,207,1171,208,1040,210"/>
+<area shape="poly" id="edge13_Node000062_Node000063" title=" " alt="" coords="638,198,862,205,857,206,639,203"/>
+</map>

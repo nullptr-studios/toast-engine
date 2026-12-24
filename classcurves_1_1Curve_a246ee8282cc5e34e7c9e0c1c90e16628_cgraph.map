@@ -1,0 +1,7 @@
+<map id="curves::Curve::eval1D" name="curves::Curve::eval1D">
+<area shape="rect" id="Node000001" title="Returns the first channel at t." alt="" coords="5,5,170,33"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Curve.html#a5015dc398fa19b7239da392698829c72" title="Returns one channel at t." alt="" coords="218,5,417,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,17,205,19,199,19,170,22"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="465,5,543,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="417,17,452,19,447,19,417,22"/>
+</map>

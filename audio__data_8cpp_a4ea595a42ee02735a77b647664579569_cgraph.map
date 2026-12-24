@@ -1,0 +1,5 @@
+<map id="audio::_detail::ready" name="audio::_detail::ready">
+<area shape="rect" id="Node000001" title="Tells whether AudioSystem can be called." alt="" coords="5,14,160,42"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="208,5,359,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,25,195,27,189,28,160,30"/>
+</map>

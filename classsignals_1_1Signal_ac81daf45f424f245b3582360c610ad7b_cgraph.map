@@ -1,0 +1,7 @@
+<map id="signals::Signal::Signal" name="signals::Signal::Signal">
+<area shape="rect" id="Node000001" title="Shares other&#39;s current connection list." alt="" coords="5,32,169,60"/>
+<area shape="rect" id="Node000002" href="$classsignals_1_1Signal.html#a9ccc4441192e45ebea3da07374003b54" title="Creates a signal with no connections." alt="" coords="226,5,390,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,33,213,30,208,31,169,39"/>
+<area shape="rect" id="Node000003" href="$classsignals_1_1Signal.html#abb0981e0c2b78d826338141836a42499" title=" " alt="" coords="217,57,399,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,53,204,59,198,59,169,58"/>
+</map>

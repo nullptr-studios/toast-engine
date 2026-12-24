@@ -1,0 +1,7 @@
+<map id="toast::requestQuit" name="toast::requestQuit">
+<area shape="rect" id="Node000001" title="Asks the engine to close at the end of this frame." alt="" coords="5,5,144,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="192,5,327,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,17,178,19,173,19,144,22"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="375,5,533,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="327,17,362,19,357,19,327,22"/>
+</map>

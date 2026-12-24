@@ -1,0 +1,19 @@
+<map id="toast::lua::_detail::pushObject" name="toast::lua::_detail::pushObject">
+<area shape="rect" id="Node000001" title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one)." alt="" coords="399,150,533,195"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="494,135,485,131,466,129,449,131,439,135,434,141,435,151,430,148,429,140,435,131,448,126,466,124,486,126,500,135"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="210,150,351,195"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="381,173,352,175,351,170,386,172"/>
+<area shape="rect" id="Node000003" href="$toast-discord_2src_2discord_2lua__bindings_8cpp.html#a538ae3702730a23d893d118d815b766e" title="Sets one field of the table on top of the stack." alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="252,138,213,91,188,67,160,47,141,36,139,31,163,42,191,63,216,88,258,137"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1lua_1_1Class.html#a74c47ccd961922fb1d5b2f620c6bf36f" title="Adds a readable and writable field, obj.name." alt="" coords="17,57,150,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="218,144,161,116,137,105,136,99,163,111,223,142"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#a82df0e952f8c7c9c95252ad397140e7d" title="Pushes any supported event field value; the mirror of readEventIndex()." alt="" coords="17,150,150,195"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="192,174,152,175,150,170,197,171"/>
+<area shape="rect" id="Node000011" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="16,244,151,288"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="216,204,134,245,131,241,220,200"/>
+<area shape="rect" id="Node000018" href="$namespacetoast_1_1lua_1_1__detail.html#accd9c4931c7aab2f45cc44ece911d647" title="Builds the StructField for one member; used by generated registerStruct() calls." alt="" coords="16,337,151,382"/>
+<area shape="poly" id="edge8_Node000002_Node000018" title=" " alt="" coords="253,205,212,254,163,302,119,339,116,334,160,299,208,251,248,208"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="114,136,103,131,83,129,65,131,54,135,50,141,51,150,45,150,44,140,51,131,64,126,84,124,105,126,119,134"/>
+<area shape="poly" id="edge7_Node000011_Node000011" title=" " alt="" coords="114,229,103,224,83,222,65,224,54,229,50,235,51,243,45,243,44,233,51,225,64,219,84,217,105,219,119,227"/>
+<area shape="poly" id="edge9_Node000018_Node000018" title=" " alt="" coords="113,322,103,318,83,315,65,317,54,322,50,328,51,337,46,336,44,327,51,318,64,312,84,310,105,313,119,321"/>
+</map>

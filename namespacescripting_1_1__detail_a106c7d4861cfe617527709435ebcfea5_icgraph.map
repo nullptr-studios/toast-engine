@@ -1,0 +1,8 @@
+<map id="scripting::_detail::pushBinding" name="scripting::_detail::pushBinding">
+<area shape="rect" id="Node000001" title="Pushes a userdata holding a shared_ptr copy of the binding; __gc releases it." alt="" coords="456,29,585,74"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="551,13,541,10,521,8,502,10,491,15,486,21,487,30,482,27,481,19,487,10,501,5,521,3,542,5,557,14"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#af765d4cd1d80fbe7e4c47a99ae99bbde" title="Sets __index/__newindex on self so missing keys fall through to the node." alt="" coords="231,29,408,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,52,408,54,408,49,443,52"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,29,183,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,52,183,54,183,49,218,51"/>
+</map>

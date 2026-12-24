@@ -1,0 +1,10 @@
+<map id="toast::extensions::git::head" name="toast::extensions::git::head">
+<area shape="rect" id="Node000001" title="Returns the checked&#45;out commit." alt="" coords="5,29,147,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="39,28,38,19,44,10,57,5,76,3,96,5,110,13,105,14,95,10,76,8,59,10,48,15,43,21,45,29"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1extensions_1_1git.html#a68e7990d8d1a6a9cbf6b7cef3274ea4f" title="git rev&#45;parse &#45;&#45;verify of ref^{commit}" alt="" coords="195,29,336,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="147,49,182,51,177,52,147,54"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="229,27,228,19,234,10,247,5,265,3,286,5,299,14,294,13,284,10,265,8,248,10,237,15,233,21,234,30"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1process.html#a6f642e13043903633087d8ceb65e28f8" title="Runs program and returns its output." alt="" coords="384,38,553,66"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="336,49,371,52,366,52,336,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="433,36,428,29,432,19,446,13,469,11,493,14,507,23,502,22,491,19,469,16,448,18,436,23,433,29,438,38"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="toast::Ruler::cancelPending" name="toast::Ruler::cancelPending">
+<area shape="rect" id="Node000001" title="Drops the start point and the preview and keeps finished segments, bound to Escape." alt="" coords="791,81,990,109"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Ruler.html#a3db9d37f3cdb24ce1258e8ad19721daa" title="Drops everything." alt="" coords="584,5,721,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="827,76,698,36,699,31,833,76"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,81,271,109"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="846,115,797,135,744,148,667,158,589,160,512,158,436,152,300,133,197,112,197,107,301,128,437,147,512,153,589,155,667,152,743,143,795,130,841,116"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Workspace.html#a14627bfb3ef15c4ed145361261db5e8d" title="Handles Shift, Escape, Backspace and Delete for the ruler." alt="" coords="319,56,514,84"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="773,89,515,78,515,72,778,89"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1Ruler.html#a49bebf80e373c33c247378f604231613" title="Drops the start point if there is one, otherwise the newest segment, bound to Backspace and Delete." alt="" coords="562,107,743,134"/>
+<area shape="poly" id="edge6_Node000001_Node000013" title=" " alt="" coords="778,107,744,113,743,108,773,108"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="566,21,450,31,319,47,246,64,182,83,180,78,245,59,318,42,450,25,571,20"/>
+<area shape="poly" id="edge3_Node000002_Node000012" title=" " alt="" coords="573,36,485,58,484,53,568,37"/>
+<area shape="poly" id="edge4_Node000012_Node000003" title=" " alt="" coords="300,81,272,86,271,80,306,80"/>
+<area shape="poly" id="edge7_Node000013_Node000003" title=" " alt="" coords="545,117,271,104,271,99,548,113"/>
+<area shape="poly" id="edge8_Node000013_Node000012" title=" " alt="" coords="568,103,484,87,484,82,573,103"/>
+</map>

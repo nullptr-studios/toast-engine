@@ -1,0 +1,10 @@
+<map id="toast::INodeOwner::refreshTransformParents" name="toast::INodeOwner::refreshTransformParents">
+<area shape="rect" id="Node000001" title="Points every Node3D affected by a reparent at its new transform parent." alt="" coords="5,36,186,80"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a2749148cdb0967f3d924dc376e2fc075" title="Returns a Box pointing at this node." alt="" coords="234,5,362,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,38,221,33,216,35,187,43"/>
+<area shape="rect" id="Node000004" href="$node_8hpp.html#a762f455ff9d0f194c202c5a00bc9f616" title="Casts a node to a reflected type, checking with the type&#39;s NodeInfo instead of RTTI." alt="" coords="250,81,346,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,72,237,83,232,84,186,77"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#a53198fb51a4af93b2ef9c5a72c4bb310" title="Builds a detached node with no owner, no UID and no reflection data." alt="" coords="410,5,548,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="362,17,397,19,392,20,363,22"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="266,80,261,72,265,63,278,57,298,55,319,57,332,66,327,66,318,62,298,60,279,62,269,67,267,72,271,82"/>
+</map>

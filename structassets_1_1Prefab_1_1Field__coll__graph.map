@@ -1,0 +1,13 @@
+<map id="assets::Prefab::Field" name="assets::Prefab::Field">
+<area shape="rect" id="Node000001" title="One name @type = value line." alt="" coords="149,200,301,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,99,118,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,136,144,174,192,199,186,200,141,178,97,141"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,99,72,98,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,99,224,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="192,140,205,175,219,200,214,199,200,177,189,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="247,99,296,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="262,140,233,201,230,198,257,142"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="323,99,396,127"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="350,140,338,161,322,178,300,192,277,202,275,197,298,187,318,174,333,158,345,142"/>
+</map>

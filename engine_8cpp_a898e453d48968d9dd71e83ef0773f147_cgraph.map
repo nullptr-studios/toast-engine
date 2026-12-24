@@ -1,0 +1,16 @@
+<map id="toast::window::startupProgress" name="toast::window::startupProgress">
+<area shape="rect" id="Node000001" title="Reports loading progress to the player&#39;s startup splash or overlay." alt="" coords="5,44,227,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="275,5,411,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,41,261,32,257,35,202,46"/>
+<area shape="rect" id="Node000003" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="294,81,392,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,70,282,84,277,86,204,75"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="306,80,300,72,305,63,319,57,343,55,368,57,383,66,378,66,367,62,343,60,320,62,308,67,305,72,311,82"/>
+<area shape="rect" id="Node000004" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="474,29,644,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="391,81,486,60,481,62,393,86"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="509,81,608,109"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="392,93,496,95,491,96,392,98"/>
+<area shape="rect" id="Node000006" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="459,157,658,185"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="385,107,506,152,500,152,384,112"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="521,28,516,20,520,11,535,5,559,3,584,5,599,14,594,14,583,10,559,8,536,10,524,15,521,20,526,30"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="521,156,516,148,520,139,535,133,559,131,584,133,599,142,594,142,583,138,559,136,536,138,524,143,521,148,526,158"/>
+</map>

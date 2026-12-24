@@ -1,0 +1,27 @@
+<map id="toast::lua::Convert::push" name="toast::lua::Convert::push">
+<area shape="rect" id="Node000001" title="Pushes a struct table, or a heap copy as userdata." alt="" coords="606,132,748,176"/>
+<area shape="rect" id="Node000002" href="$toast-discord_2src_2discord_2lua__bindings_8cpp.html#a538ae3702730a23d893d118d815b766e" title="Sets one field of the table on top of the stack." alt="" coords="402,5,558,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="641,120,602,87,557,53,523,36,523,31,560,49,606,83,646,120"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1lua_1_1Class.html#a74c47ccd961922fb1d5b2f620c6bf36f" title="Adds a readable and writable field, obj.name." alt="" coords="5,125,139,170"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="625,124,593,110,558,98,455,77,373,70,291,78,187,98,149,110,114,126,110,122,147,105,186,93,290,72,373,65,456,72,559,93,596,105,631,124"/>
+<area shape="rect" id="Node000004" href="$namespacescripting_1_1__detail.html#a82df0e952f8c7c9c95252ad397140e7d" title="Pushes any supported event field value; the mirror of readEventIndex()." alt="" coords="414,132,547,176"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="588,154,548,156,547,151,594,153"/>
+<area shape="rect" id="Node000010" href="$namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506" title="Declared here, defined below: lets reflected methods take and return T through std::any." alt="" coords="413,225,547,270"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="617,182,530,227,528,222,612,184"/>
+<area shape="rect" id="Node000017" href="$namespacetoast_1_1lua_1_1__detail.html#accd9c4931c7aab2f45cc44ece911d647" title="Builds the StructField for one member; used by generated registerStruct() calls." alt="" coords="413,318,547,363"/>
+<area shape="poly" id="edge14_Node000001_Node000017" title=" " alt="" coords="649,187,608,236,560,284,515,320,513,315,557,280,604,232,645,190"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="510,116,500,112,480,110,462,112,451,117,446,123,447,132,442,130,441,121,447,113,461,107,480,105,501,107,515,116"/>
+<area shape="rect" id="Node000005" href="$namespacescripting_1_1__detail.html#ab7ef96f198aeb1822d1c182446be588d" title="Pushes an event as a table with one key per field, what a Lua subscriber receives." alt="" coords="206,132,335,176"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="396,155,336,156,335,151,401,153"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="301,116,290,112,270,110,252,112,241,117,236,123,237,132,232,130,231,121,237,113,251,107,270,105,292,107,306,115"/>
+<area shape="poly" id="edge11_Node000010_Node000010" title=" " alt="" coords="510,209,500,206,480,203,462,205,451,210,446,216,447,226,442,223,441,215,447,206,461,200,480,198,501,201,515,209"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1lua_1_1Class.html#a47caa599771ca99813876e2c7e31a0d0" title="Registers the class; use Namespace::type()." alt="" coords="204,201,337,246"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="395,238,338,233,337,228,400,237"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1lua_1_1Namespace.html#a9112914da0ff871bb270c2a4b85a821a" title="Exposes an enum as a table of named integers, path.name.key." alt="" coords="187,270,354,315"/>
+<area shape="poly" id="edge10_Node000010_Node000015" title=" " alt="" coords="396,266,355,277,354,272,401,264"/>
+<area shape="rect" id="Node000016" href="$namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f" title="Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it)." alt="" coords="203,364,338,408"/>
+<area shape="poly" id="edge12_Node000010_Node000016" title=" " alt="" coords="412,276,404,284,379,306,356,329,307,365,305,360,352,325,376,302,400,280,407,278"/>
+<area shape="poly" id="edge9_Node000011_Node000003" title=" " alt="" coords="194,196,133,173,132,167,198,194"/>
+<area shape="poly" id="edge13_Node000016_Node000016" title=" " alt="" coords="301,348,290,344,270,342,252,344,241,349,236,355,237,364,232,361,231,353,237,345,251,339,270,337,292,339,306,348"/>
+<area shape="poly" id="edge15_Node000017_Node000017" title=" " alt="" coords="510,302,500,299,480,297,462,299,451,303,446,309,447,319,443,316,441,308,447,299,461,294,480,292,501,294,515,303"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="assets::DataValue::appendTo" name="assets::DataValue::appendTo">
+<area shape="rect" id="Node000001" title="Writes this value into tbl under key; nulls are skipped, UIDs become strings and vectors become array..." alt="" coords="5,5,152,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="394,14,501,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,21,200,20,346,20,381,23,376,24,346,25,200,25,152,27"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1DataValue.html#a165322c2fcf7e91d4764e9333d7aa128" title="Converts an object to a TOML table, asserts on non&#45;objects." alt="" coords="200,35,346,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,36,187,43,182,44,152,41"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="346,42,376,40,381,39,347,47"/>
+</map>

@@ -1,0 +1,23 @@
+<map id="audio::SnapshotVolume" name="audio::SnapshotVolume">
+<area shape="rect" id="Node000001" title="Fades a snapshot in while a listener is inside, for a muffled cave or an underwater mix." alt="" coords="1091,216,1266,244"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioVolume.html" title="A volume that knows which listeners are inside it." alt="" coords="796,216,948,244"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="963,227,1094,229,1088,230,963,232"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Volume.html" title="Abstract base for a region of space that contributes settings to whatever is inside or near it." alt="" coords="389,117,500,145"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="515,122,571,121,634,124,701,133,765,150,793,163,819,180,859,216,854,215,816,184,790,168,763,155,700,138,634,129,571,126,517,128"/>
+<area shape="rect" id="Node000069" title=" " alt="" coords="55,93,105,121"/>
+<area shape="poly" id="edge11_Node000001_Node000069" title=" " alt="" coords="119,97,178,88,242,86,305,88,535,92,636,99,764,117,870,138,974,164,1137,215,1132,215,972,169,869,143,764,122,636,104,535,98,305,94,242,92,179,94,122,101"/>
+<area shape="poly" id="edge3_Node000003_Node000069" title=" " alt="" coords="119,120,179,136,234,141,291,142,391,137,387,140,291,148,234,147,178,141,121,125"/>
+<area shape="rect" id="Node000070" title=" " alt="" coords="333,169,557,213"/>
+<area shape="poly" id="edge4_Node000002_Node000070" title=" " alt="" coords="572,200,798,222,793,224,573,205"/>
+<area shape="rect" id="Node000071" title=" " alt="" coords="329,238,561,283"/>
+<area shape="poly" id="edge5_Node000002_Node000071" title=" " alt="" coords="576,261,669,258,764,251,818,244,813,245,764,256,669,264,577,266"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="401,307,488,334"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="504,321,625,317,695,308,763,291,812,268,850,245,855,243,815,273,765,296,696,313,626,322,504,326"/>
+<area shape="rect" id="Node000072" href="$classassets_1_1Handle.html" title=" " alt="" coords="788,349,956,393"/>
+<area shape="poly" id="edge7_Node000001_Node000072" title=" " alt="" coords="935,339,1144,245,1149,244,937,345"/>
+<area shape="rect" id="Node000027" href="$classassets_1_1HandleBase.html" title="Untyped, reference&#45;counting pointer to a loaded asset, plus its UID and virtual path." alt="" coords="5,373,155,401"/>
+<area shape="poly" id="edge8_Node000072_Node000027" title=" " alt="" coords="170,383,788,370,788,375,171,388"/>
+<area shape="rect" id="Node000033" href="$classassets_1_1Handle.html" title="Typed handle to an asset of class T." alt="" coords="367,408,522,436"/>
+<area shape="poly" id="edge10_Node000033_Node000027" title=" " alt="" coords="170,393,368,412,365,417,170,398"/>
+<area shape="poly" id="edge9_Node000072_Node000033" title=" " alt="" coords="538,426,647,426,706,421,763,412,823,395,828,394,765,417,706,427,647,431,538,431"/>
+</map>

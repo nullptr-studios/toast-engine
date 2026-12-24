@@ -1,0 +1,8 @@
+<map id="console::width" name="console::width">
+<area shape="rect" id="Node000001" title="Width of the terminal window in columns." alt="" coords="339,29,454,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="425,14,416,10,397,8,378,10,369,15,366,20,370,30,366,28,361,20,365,11,377,5,397,3,418,5,430,15"/>
+<area shape="rect" id="Node000002" href="$classconsole_1_1Progress.html#abcbb268beaf72746aa95f4e87a6a1db8" title="Redraws the bar." alt="" coords="148,21,291,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="321,43,291,46,291,41,326,43"/>
+<area shape="rect" id="Node000003" href="$packer_8cpp.html#a3ea30632066f1fae03d3af4bb438c457" title="Packs the folder named on the command line." alt="" coords="5,29,100,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,44,100,46,100,41,135,43"/>
+</map>

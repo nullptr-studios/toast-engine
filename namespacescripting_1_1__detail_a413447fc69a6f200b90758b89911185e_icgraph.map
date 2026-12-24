@@ -1,0 +1,18 @@
+<map id="scripting::_detail::luaArgToAny" name="scripting::_detail::luaArgToAny">
+<area shape="rect" id="Node000001" title="Converts one Lua argument to the std::any a reflected method&#39;s dynamic invoker expects." alt="" coords="485,145,614,190"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="584,130,572,126,550,124,529,126,517,131,512,137,513,146,508,143,507,135,514,126,528,121,550,119,573,121,589,130"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="226,145,437,190"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="467,168,438,170,437,165,472,167"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="365,130,354,126,331,124,311,126,298,131,293,137,295,146,290,144,288,135,295,126,310,121,331,119,355,121,371,130"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#a0dc0573ddb7827b5bb939118a2e4908c" title="node:call(&quot;name&quot;, ...): calls a reflected method or script function by name" alt="" coords="13,5,170,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="286,136,235,101,176,65,154,53,153,48,179,60,238,96,292,135"/>
+<area shape="rect" id="Node000132" href="$namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle." alt="" coords="11,99,172,143"/>
+<area shape="poly" id="edge4_Node000002_Node000132" title=" " alt="" coords="208,145,173,139,171,134,213,143"/>
+<area shape="rect" id="Node000133" href="$namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="5,192,178,237"/>
+<area shape="poly" id="edge7_Node000002_Node000133" title=" " alt="" coords="208,192,179,200,177,195,213,190"/>
+<area shape="rect" id="Node000157" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="12,285,171,330"/>
+<area shape="poly" id="edge9_Node000002_Node000157" title=" " alt="" coords="280,200,133,287,130,283,276,196"/>
+<area shape="poly" id="edge5_Node000132_Node000132" title=" " alt="" coords="129,85,116,80,91,77,69,79,55,84,50,90,51,98,46,98,44,89,52,80,68,74,92,72,117,75,134,82"/>
+<area shape="poly" id="edge8_Node000133_Node000133" title=" " alt="" coords="129,178,116,173,91,171,69,173,55,177,50,183,51,192,46,191,44,182,52,173,68,167,92,165,117,168,134,176"/>
+<area shape="poly" id="edge10_Node000157_Node000157" title=" " alt="" coords="129,270,116,266,91,264,69,266,55,271,50,277,51,285,46,284,44,275,52,266,68,261,92,259,117,261,134,270"/>
+</map>

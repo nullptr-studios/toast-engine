@@ -1,0 +1,6 @@
+<map id="assets::AssetManager::openDatabase" name="assets::AssetManager::openDatabase">
+<area shape="rect" id="Node000001" title="Uses db_file as the manifest and mounts the paks it lists." alt="" coords="256,21,420,66"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html#a072d8db9e5227e745533b9f2831f5005" title="Opens a shipped game&#39;s asset database (game.db) and the paks it lists." alt="" coords="5,29,208,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,43,208,46,208,41,243,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="145,14,132,10,106,8,82,10,69,15,66,20,72,29,67,29,61,20,66,11,81,5,107,3,134,5,150,14"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="scripting::_detail::leadingAnnotations" name="scripting::_detail::leadingAnnotations">
+<area shape="rect" id="Node000001" title="Collects the &#45;&#45;&#45;@ lines directly above a declaration." alt="" coords="5,40,161,84"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="44,39,43,29,50,21,63,15,83,13,104,15,119,23,114,25,103,20,83,18,64,20,53,25,48,31,50,39"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/reverse.html#" title=" " alt="" coords="209,5,359,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="160,43,204,36,199,38,162,48"/>
+<area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#add6c1f10fb99f6bdd436d15409a4fdf1" title=" " alt="" coords="219,81,348,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="161,75,207,87,202,87,161,80"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="246,79,244,71,251,62,264,56,284,54,305,57,320,65,314,65,304,62,284,59,265,61,254,66,249,72,250,82"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="toast::ProjectSettings::file" name="toast::ProjectSettings::file">
+<area shape="rect" id="Node000001" title="Returns the project file path." alt="" coords="451,113,611,158"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="563,98,552,94,531,92,512,94,500,99,495,105,496,114,491,111,490,103,497,94,511,89,531,87,554,89,569,98"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ProjectSettings.html#a5bc722800aee15a4d4f7a50db39ae541" title="Reads file; an empty path gives the defaults, &quot;Toast Engine&quot; v0.1.0." alt="" coords="243,113,403,158"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="433,136,404,138,403,133,438,135"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1ProjectSettings.html#a33c26eb47e8da3b93ba79c645fd7561f" title="Reads name and version from project.toast.bson in a baked configs.pak." alt="" coords="20,29,180,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="247,108,194,89,164,77,163,72,196,84,252,107"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1ProjectSettings.html#aca92ea818060541a231c964820c2ed49" title="Returns the project the engine has open." alt="" coords="5,122,195,150"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="224,136,196,138,195,133,229,135"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1ProjectSettings.html#a107983692c8e7238358167c4eae3e5f0" title="Sets what get() returns." alt="" coords="20,197,180,242"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="250,163,162,199,161,194,245,165"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="135,15,123,10,100,8,79,10,66,15,61,21,63,29,57,29,56,19,63,10,78,5,100,3,124,5,140,13"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="137,107,125,103,100,100,77,102,64,107,61,113,67,121,61,122,56,113,61,103,76,97,100,95,126,98,142,106"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="135,182,123,178,100,176,79,178,66,183,61,189,63,197,57,196,56,187,63,178,78,173,100,171,124,173,140,182"/>
+</map>

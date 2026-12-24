@@ -1,0 +1,14 @@
+<map id="assets::DataValue::fromObject" name="assets::DataValue::fromObject">
+<area shape="rect" id="Node000001" title="Converts a TOML table to an object, shaped by fields." alt="" coords="5,60,152,104"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1DataValue.html#ae0f64d1cb0037bdeb6c73ba43b674f75" title="Converts one TOML node, coerced to field&#39;s type when there is one." alt="" coords="200,60,346,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,88,187,90,182,92,153,93"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1DataValue.html#a2babb743aa2e68967a387f4de9f791dc" title="Returns an empty object value." alt="" coords="402,126,549,171"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="152,102,200,114,297,129,390,142,384,142,296,135,199,119,152,107"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="197,74,168,75,167,70,202,72"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="236,58,234,49,241,41,254,35,273,33,294,35,308,44,302,44,292,40,273,38,255,40,244,45,239,51,240,60"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="394,5,557,33"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="346,57,417,37,412,39,347,62"/>
+<area shape="rect" id="Node000004" href="$classassets_1_1DataValue.html#a91c6d7f4e7e67eba176c352ea15cb574" title="Returns an empty array value." alt="" coords="402,57,549,102"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="346,78,389,80,384,81,347,84"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="343,102,394,121,388,121,343,107"/>
+</map>

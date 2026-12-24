@@ -1,7 +1,36 @@
 <map id="toast::Node::enabled" name="toast::Node::enabled">
-<area shape="rect" id="Node000001" title="Whether this node is currently active." alt="" coords="243,36,399,64"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a8ce8c9cb4ecb09ecac5364cddf3af491" title="Rebuilds the script runtime after a script asset changed (hot reload or attach)." alt="" coords="5,5,195,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,37,195,35,195,30,230,37"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a6f5391e16c2c81dd8706ed39dacc63d3" title="Like activateCamera(), but replaces whatever camera is currently active." alt="" coords="25,57,175,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,63,176,72,175,67,230,62"/>
+<area shape="rect" id="Node000001" title="Returns true when the node and every ancestor are enabled." alt="" coords="747,225,904,253"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aaeadb828aba412e3ff50a487cd039e35" title="Runs the C++ functions for one stage, base type first, and fires the matching signal." alt="" coords="495,29,692,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="809,211,791,180,766,142,735,104,698,72,676,60,675,55,701,68,739,100,770,138,796,177,814,212"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1Node.html#ad868d04a499c53cc76a9ccf3c4ef13f6" title="Fires onEnable down an already&#45;enabled subtree." alt="" coords="5,107,220,134"/>
+<area shape="poly" id="edge18_Node000001_Node000007" title=" " alt="" coords="789,216,748,194,699,174,608,156,481,143,221,127,220,122,481,138,608,151,700,169,750,189,794,217"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Node.html#ac40cfe2a7942860cb60882f18032cfeb" title="Runs the script side of one stage, tick phases are skipped while disabled." alt="" coords="494,81,693,109"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="799,213,755,172,728,149,698,130,658,112,657,107,701,125,731,145,759,168,805,214"/>
+<area shape="rect" id="Node000009" href="$classtoast_1_1Volume.html#add0ccf96dc8ae66953ecd9cf4f9051fb" title="Lifecycle: registers the debug drawer." alt="" coords="524,183,664,210"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="730,223,665,212,664,207,735,222"/>
+<area shape="rect" id="Node000010" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="488,258,699,303"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="730,256,701,264,699,259,735,255"/>
+<area shape="rect" id="Node000167" href="$classaudio_1_1SnapshotVolume.html#a6ff51ce47d0c608c278bd529b4774987" title="Moves the intensity towards the weight, and starts or stops the snapshot." alt="" coords="506,328,681,372"/>
+<area shape="poly" id="edge17_Node000001_Node000167" title=" " alt="" coords="794,261,750,291,700,318,671,330,670,325,698,313,747,287,789,263"/>
+<area shape="rect" id="Node000125" href="$classtoast_1_1Node.html#a8ce8c9cb4ecb09ecac5364cddf3af491" title="Rebuilds the script runtime and replays the lifecycle the node had already reached." alt="" coords="499,396,688,424"/>
+<area shape="poly" id="edge19_Node000001_Node000125" title=" " alt="" coords="811,265,766,328,736,360,701,387,677,398,675,393,698,382,732,356,762,325,806,268"/>
+<area shape="rect" id="Node000168" href="$classtoast_1_1Node.html#a2bfba9d591b13766a18b2a10087887ea" title="Virtual so World can free a derived node through a Node*, runs a frame after destroy()." alt="" coords="519,448,668,476"/>
+<area shape="poly" id="edge20_Node000001_Node000168" title=" " alt="" coords="816,266,800,307,775,353,742,399,701,437,670,453,668,448,698,433,738,395,770,350,795,305,812,269"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="632,14,620,10,594,8,569,10,556,15,553,20,559,29,554,29,548,20,553,11,568,5,594,3,621,5,637,14"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Node.html#adc2d3fe54c251acad1658f3cadd18683" title="Runs one lifecycle or tick function: the C++ chain, then the scripts." alt="" coords="277,81,431,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="509,62,422,83,420,78,514,60"/>
+<area shape="poly" id="edge3_Node000003_Node000007" title=" " alt="" coords="259,106,222,112,219,107,264,103"/>
+<area shape="poly" id="edge6_Node000008_Node000003" title=" " alt="" coords="476,96,432,98,431,93,481,94"/>
+<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="630,243,617,239,594,237,572,239,559,243,553,250,554,259,550,256,548,248,556,239,571,234,594,232,619,234,635,243"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1NodeProxy.html#a0dc0573ddb7827b5bb939118a2e4908c" title="node:call(&quot;name&quot;, ...): calls a reflected method or script function by name" alt="" coords="276,184,432,228"/>
+<area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="503,254,428,231,428,226,508,253"/>
+<area shape="rect" id="Node000141" href="$namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle." alt="" coords="274,277,434,322"/>
+<area shape="poly" id="edge10_Node000010_Node000141" title=" " alt="" coords="470,291,435,296,434,290,475,289"/>
+<area shape="rect" id="Node000142" href="$namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="268,370,440,415"/>
+<area shape="poly" id="edge13_Node000010_Node000142" title=" " alt="" coords="505,308,489,318,437,344,391,372,388,367,434,340,487,313,500,310"/>
+<area shape="rect" id="Node000166" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="274,464,434,508"/>
+<area shape="poly" id="edge15_Node000010_Node000166" title=" " alt="" coords="494,311,490,317,478,330,471,343,465,370,459,398,442,429,422,449,399,465,397,461,418,445,438,426,454,396,459,369,466,341,474,327,486,313,490,313"/>
+<area shape="poly" id="edge11_Node000141_Node000141" title=" " alt="" coords="391,262,378,258,354,255,331,257,317,262,312,268,313,277,308,275,307,267,315,258,330,252,354,250,380,253,397,261"/>
+<area shape="poly" id="edge14_Node000142_Node000142" title=" " alt="" coords="391,355,378,351,354,349,331,351,317,356,312,362,313,371,308,368,307,360,315,351,330,345,354,344,380,346,397,355"/>
+<area shape="poly" id="edge16_Node000166_Node000166" title=" " alt="" coords="391,448,378,445,354,442,331,444,317,449,312,455,313,464,309,461,307,453,315,444,330,439,354,437,380,439,397,449"/>
 </map>

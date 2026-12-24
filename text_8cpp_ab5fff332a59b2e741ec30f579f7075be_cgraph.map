@@ -1,0 +1,5 @@
+<map id="toast::params::toText" name="toast::params::toText">
+<area shape="rect" id="Node000001" title="Formats a Value so fromText() reads it back unchanged." alt="" coords="5,5,165,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/variant/get_if.html#" title=" " alt="" coords="213,5,299,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,17,200,19,194,19,165,22"/>
+</map>

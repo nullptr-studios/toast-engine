@@ -1,5 +1,5 @@
-<map id="engine/src/toast/audio/nodes/audio_context.hpp" name="engine/src/toast/audio/nodes/audio_context.hpp">
-<area shape="rect" id="Node000001" title="Handles loading and unloading of Audio Banks." alt="" coords="5,5,194,50"/>
-<area shape="rect" id="Node000002" href="$nodes_8hpp.html" title="Wrapper file with all node files." alt="" coords="17,98,182,143"/>
+<map id="toast&#45;fmod/src/audio/nodes/audio_context.hpp" name="toast&#45;fmod/src/audio/nodes/audio_context.hpp">
+<area shape="rect" id="Node000001" title="AudioContext, the node that keeps banks loaded." alt="" coords="5,5,194,50"/>
+<area shape="rect" id="Node000002" href="$audio__context_8cpp.html" title=" " alt="" coords="6,98,193,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,64,102,99,97,97,98,68"/>
 </map>

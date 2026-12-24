@@ -1,32 +1,4 @@
 var searchData=
 [
-  ['editor_0',['editor',['../namespaceeditor.html',1,'']]],
-  ['editor_3a_3aassets_1',['Assets',['../namespaceeditor_1_1Assets.html',1,'editor']]],
-  ['editor_3a_3aassets_3a_3aimporters_2',['Importers',['../namespaceeditor_1_1Assets_1_1Importers.html',1,'editor::Assets']]],
-  ['editor_3a_3aassets_3a_3atypes_3',['Types',['../namespaceeditor_1_1Assets_1_1Types.html',1,'editor::Assets']]],
-  ['editor_3a_3acomponents_4',['Components',['../namespaceeditor_1_1Components.html',1,'editor']]],
-  ['editor_3a_3acomponents_3a_3abehaviors_5',['Behaviors',['../namespaceeditor_1_1Components_1_1Behaviors.html',1,'editor::Components']]],
-  ['editor_3a_3acomponents_3a_3aconverters_6',['Converters',['../namespaceeditor_1_1Components_1_1Converters.html',1,'editor::Components']]],
-  ['editor_3a_3acomponents_3a_3acurvecanvas_7',['CurveCanvas',['../namespaceeditor_1_1Components_1_1CurveCanvas.html',1,'editor::Components']]],
-  ['editor_3a_3acomponents_3a_3aelements_8',['Elements',['../namespaceeditor_1_1Components_1_1Elements.html',1,'editor::Components']]],
-  ['editor_3a_3acomponents_3a_3amodals_9',['Modals',['../namespaceeditor_1_1Components_1_1Modals.html',1,'editor::Components']]],
-  ['editor_3a_3aconverters_10',['Converters',['../namespaceeditor_1_1Converters.html',1,'editor']]],
-  ['editor_3a_3adetailtextureeditor_11',['DetailTextureEditor',['../namespaceeditor_1_1DetailTextureEditor.html',1,'editor']]],
-  ['editor_3a_3aeditors_12',['Editors',['../namespaceeditor_1_1Editors.html',1,'editor']]],
-  ['editor_3a_3aengine_13',['Engine',['../namespaceeditor_1_1Engine.html',1,'editor']]],
-  ['editor_3a_3agit_14',['Git',['../namespaceeditor_1_1Git.html',1,'editor']]],
-  ['editor_3a_3ainstall_15',['Install',['../namespaceeditor_1_1Install.html',1,'editor']]],
-  ['editor_3a_3alogger_16',['Logger',['../namespaceeditor_1_1Logger.html',1,'editor']]],
-  ['editor_3a_3aluaeditor_17',['LuaEditor',['../namespaceeditor_1_1LuaEditor.html',1,'editor']]],
-  ['editor_3a_3aluaeditor_3a_3acanvas_18',['Canvas',['../namespaceeditor_1_1LuaEditor_1_1Canvas.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3aluaeditor_3a_3acontrols_19',['Controls',['../namespaceeditor_1_1LuaEditor_1_1Controls.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3aluaeditor_3a_3aediting_20',['Editing',['../namespaceeditor_1_1LuaEditor_1_1Editing.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3aluaeditor_3a_3agraph_21',['Graph',['../namespaceeditor_1_1LuaEditor_1_1Graph.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3aluaeditor_3a_3alayout_22',['Layout',['../namespaceeditor_1_1LuaEditor_1_1Layout.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3aluaeditor_3a_3asyntax_23',['Syntax',['../namespaceeditor_1_1LuaEditor_1_1Syntax.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3aluaeditor_3a_3atypes_24',['Types',['../namespaceeditor_1_1LuaEditor_1_1Types.html',1,'editor::LuaEditor']]],
-  ['editor_3a_3asettings_25',['Settings',['../namespaceeditor_1_1Settings.html',1,'editor']]],
-  ['editor_3a_3astartwindow_26',['StartWindow',['../namespaceeditor_1_1StartWindow.html',1,'editor']]],
-  ['editor_3a_3avoxeleditor_27',['VoxelEditor',['../namespaceeditor_1_1VoxelEditor.html',1,'editor']]],
-  ['editor_3a_3aworkspace_28',['Workspace',['../namespaceeditor_1_1Workspace.html',1,'editor']]]
+  ['assets_3a_3aregistry_0',['registry',['../namespaceassets_1_1registry.html',1,'assets']]]
 ];

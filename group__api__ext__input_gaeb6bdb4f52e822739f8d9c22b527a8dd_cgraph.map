@@ -1,0 +1,8 @@
+<map id="input::reloadActions" name="input::reloadActions">
+<area shape="rect" id="Node000001" title="Builds every action again from its asset." alt="" coords="5,29,157,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="44,29,39,20,44,11,58,5,81,3,106,5,121,14,115,14,104,10,81,8,59,10,47,15,44,20,50,29"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputSystem.html#abbf3d67710fdf2b1cc694a3c57c6fdff" title="Returns the system in use." alt="" coords="205,29,378,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,41,192,43,186,43,157,46"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputSystem.html#a898686b05606a50af4ba569a2d1b2663" title="Makes it the current one and starts listening, with no devices or actions yet." alt="" coords="426,21,570,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="379,41,413,43,408,43,379,46"/>
+</map>

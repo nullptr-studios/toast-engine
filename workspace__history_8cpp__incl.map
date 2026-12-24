@@ -1,0 +1,15 @@
+<map id="src/editor/workspace_history.cpp" name="src/editor/workspace_history.cpp">
+<area shape="rect" id="Node000001" title="Snapshots are editor prefabs: a flat list of BasicNodes, each with its UID in the m_uid field and its..." alt="" coords="288,5,445,50"/>
+<area shape="rect" id="Node000002" href="$workspace__history_8hpp.html" title="The engine half of undo/redo: snapshots, transactions and three&#45;way merges." alt="" coords="210,98,379,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="350,49,318,88,314,84,345,52"/>
+<area shape="rect" id="Node000069" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/sstream.html" title=" " alt="" coords="403,98,477,126"/>
+<area shape="poly" id="edge6_Node000001_Node000069" title=" " alt="" coords="387,48,420,87,415,86,385,53"/>
+<area shape="rect" id="Node000003" href="$workspace__events_8hpp.html" title="The events the editor extension and the C# editor app talk through." alt="" coords="5,174,176,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="261,126,142,171,140,165,255,126"/>
+<area shape="rect" id="Node000018" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="199,174,286,201"/>
+<area shape="poly" id="edge3_Node000002_Node000018" title=" " alt="" coords="288,125,262,163,259,159,283,127"/>
+<area shape="rect" id="Node000041" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/memory.html" title=" " alt="" coords="310,174,386,201"/>
+<area shape="poly" id="edge4_Node000002_Node000041" title=" " alt="" coords="305,124,332,162,327,160,303,129"/>
+<area shape="rect" id="Node000042" href="$prefab_8hpp.html" title="Prefab: the .tnode asset, a node tree flattened to chunks of reflected fields, in text and binary." alt="" coords="410,174,584,201"/>
+<area shape="poly" id="edge5_Node000002_Node000042" title=" " alt="" coords="331,124,449,168,444,168,330,129"/>
+</map>

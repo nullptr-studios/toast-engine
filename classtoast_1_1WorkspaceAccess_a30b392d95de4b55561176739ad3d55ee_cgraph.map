@@ -1,0 +1,9 @@
+<map id="toast::WorkspaceAccess::find" name="toast::WorkspaceAccess::find">
+<area shape="rect" id="Node000001" title="Finds a node of this workspace by UID." alt="" coords="5,40,184,85"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery())." alt="" coords="232,48,430,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,60,219,62,214,63,184,65"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#ab7b00c69bf5605b272ead4e4814b4b80" title="Resolves a name path the way Node::find() does." alt="" coords="478,5,628,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="423,45,465,41,460,42,424,51"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1INodeOwner.html#ac940cecd673b7773893ac15853dd8823" title="Splits a node query into its root keyword and name segments." alt="" coords="478,75,628,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="424,74,465,83,460,83,423,79"/>
+</map>

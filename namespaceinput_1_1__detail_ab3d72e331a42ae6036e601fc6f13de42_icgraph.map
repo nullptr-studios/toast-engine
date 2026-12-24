@@ -1,0 +1,8 @@
+<map id="input::_detail::applyAxisThreshold" name="input::_detail::applyAxisThreshold">
+<area shape="rect" id="Node000001" title="Applies an axis trigger&#39;s [min, max] threshold." alt="" coords="206,40,384,85"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="328,25,317,21,295,19,275,21,263,25,258,31,259,41,254,38,253,30,260,21,274,15,295,13,318,16,333,25"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Axis1DTrigger.html#ae1c978703dade5244e04b85453b4635d" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,5,158,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="188,46,158,43,158,37,193,45"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Axis2DTrigger.html#ac10ca18873524bca7d52a8302a81ac0f" title="Looks at this frame&#39;s reading, once a frame." alt="" coords="5,75,158,119"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="188,80,158,87,157,82,193,79"/>
+</map>

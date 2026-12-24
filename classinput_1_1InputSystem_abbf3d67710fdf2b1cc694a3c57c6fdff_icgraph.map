@@ -1,0 +1,64 @@
+<map id="input::InputSystem::get" name="input::InputSystem::get">
+<area shape="rect" id="Node000001" title="Returns the system in use." alt="" coords="632,320,806,348"/>
+<area shape="rect" id="Node000002" href="$group__api__ext__input.html#gaa7906f992020059de99cc5dd0c1cd85a" title="Returns the gamepad behind controller/ keycodes." alt="" coords="185,219,350,246"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="647,316,584,302,342,250,341,244,585,297,652,315"/>
+<area shape="rect" id="Node000005" href="$namespaceinput_1_1__detail.html#afdf77267a9b536b27cda5d889b00138a" title="Finds an action by name." alt="" coords="405,623,584,650"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="701,359,508,624,504,621,696,361"/>
+<area shape="rect" id="Node000006" href="$namespaceinput_1_1__detail.html#a2ecdd9bf7edbdb63d0c0dd16005715cd" title="Finds an action by asset." alt="" coords="178,824,357,852"/>
+<area shape="poly" id="edge23_Node000001_Node000006" title=" " alt="" coords="714,361,701,423,676,502,639,586,615,627,586,664,556,694,522,722,448,768,376,803,316,826,314,821,374,798,446,764,519,718,552,690,582,660,610,624,634,584,671,500,696,422,711,365"/>
+<area shape="rect" id="Node000053" href="$group__api__ext__input.html#gabc70c6091c0ff0cb9f0954900890ca4c" title="Returns the device the player used last, to pick button prompts." alt="" coords="202,295,333,322"/>
+<area shape="poly" id="edge24_Node000001_Node000053" title=" " alt="" coords="615,325,584,324,334,313,333,308,584,319,620,323"/>
+<area shape="rect" id="Node000054" href="$group__api__ext__input.html#ga381556e931a6818ba79754571aba1f15" title="Returns a more specific name for the last device." alt="" coords="410,357,580,385"/>
+<area shape="poly" id="edge27_Node000001_Node000054" title=" " alt="" coords="615,352,582,359,579,355,619,350"/>
+<area shape="rect" id="Node000055" href="$group__api__ext__input.html#ga4c03e0ec15fc76ee5deea38a43befc33" title="Returns how far the mouse moved in the last frame, scaled by the sensitivity setting." alt="" coords="424,433,565,461"/>
+<area shape="poly" id="edge30_Node000001_Node000055" title=" " alt="" coords="674,357,526,435,523,431,678,353"/>
+<area shape="rect" id="Node000056" href="$group__api__ext__input.html#gaf3509d349403f03a038022de9c6b4fd6" title="Returns where the cursor is." alt="" coords="416,29,574,57"/>
+<area shape="poly" id="edge33_Node000001_Node000056" title=" " alt="" coords="709,305,694,256,669,192,632,127,609,98,583,72,565,60,564,55,586,68,613,94,636,124,674,190,699,254,714,306"/>
+<area shape="rect" id="Node000057" href="$group__api__ext__input.html#gaeb6bdb4f52e822739f8d9c22b527a8dd" title="Builds every action again from its asset." alt="" coords="419,105,570,133"/>
+<area shape="poly" id="edge36_Node000001_Node000057" title=" " alt="" coords="703,305,684,271,657,228,623,185,583,148,562,136,561,131,586,144,627,181,662,225,689,268,708,306"/>
+<area shape="rect" id="Node000058" href="$classinput_1_1HapticsSystem.html#a855a43d1ae494d247d90fb2a9774446d" title="Turns a request for a device into a real one." alt="" coords="414,818,575,863"/>
+<area shape="poly" id="edge39_Node000001_Node000058" title=" " alt="" coords="714,361,699,433,673,528,636,634,613,687,587,738,555,783,521,820,519,815,551,780,582,735,608,685,631,632,668,526,694,431,711,365"/>
+<area shape="rect" id="Node000075" href="$group__api__ext__input.html#ga107d8ebf049baa2535928dba314c557d" title="Says where the game is drawn in the window, for the cursor trigger." alt="" coords="424,181,565,209"/>
+<area shape="poly" id="edge41_Node000001_Node000075" title=" " alt="" coords="690,310,643,270,583,229,545,212,544,207,586,225,646,266,695,309"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="300,204,289,200,267,197,247,199,235,204,233,209,238,218,232,218,227,210,232,200,245,194,267,192,291,195,305,202"/>
+<area shape="rect" id="Node000003" href="$group__api__ext__input.html#ga74b20fd2632464854779a1adbf1c39a4" title="Fills the extension&#39;s Lua table: enums, types and functions." alt="" coords="11,320,124,348"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="193,254,179,262,128,292,88,321,84,318,125,287,176,257,196,250"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="100,306,90,301,67,299,47,301,36,305,33,311,38,319,33,320,27,311,32,301,46,295,68,293,91,296,105,303"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="531,608,520,604,495,601,471,603,458,608,455,613,461,623,456,622,450,614,455,604,470,598,495,596,521,599,537,607"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="455,657,429,679,407,701,391,729,385,755,378,781,359,808,330,826,328,821,355,804,374,779,380,754,386,727,403,698,426,675,451,660"/>
+<area shape="rect" id="Node000007" href="$group__api__ext__input.html#ga91ac89030dcadfba24a2dc4b00ec0a9a" title="Tells whether an action has a value right now." alt="" coords="205,471,330,498"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="469,611,421,562,389,536,356,514,330,502,329,496,358,509,393,532,424,558,475,611"/>
+<area shape="rect" id="Node000008" href="$group__api__ext__input.html#gab112a6b651f4706761f9910e7728668e" title="Tells whether an action has a value right now." alt="" coords="5,533,130,561"/>
+<area shape="poly" id="edge12_Node000005_Node000008" title=" " alt="" coords="387,626,286,611,177,588,105,564,103,559,178,583,287,606,392,623"/>
+<area shape="rect" id="Node000009" href="$group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641" title="Returns an action&#39;s value as one number." alt="" coords="218,547,316,574"/>
+<area shape="poly" id="edge13_Node000005_Node000009" title=" " alt="" coords="434,618,311,578,311,572,439,616"/>
+<area shape="rect" id="Node000044" href="$group__api__ext__input.html#ga7b630072691e3f8ebf9058f888a03fc8" title="Returns an action&#39;s value as one number." alt="" coords="18,617,117,645"/>
+<area shape="poly" id="edge17_Node000005_Node000044" title=" " alt="" coords="388,637,117,634,116,629,390,633"/>
+<area shape="rect" id="Node000045" href="$group__api__ext__input.html#ga6c729ba158ed04605de29c2656656a32" title="Returns the value of a 2D action." alt="" coords="221,723,314,750"/>
+<area shape="poly" id="edge18_Node000005_Node000045" title=" " alt="" coords="445,658,302,724,300,720,449,656"/>
+<area shape="rect" id="Node000052" href="$group__api__ext__input.html#ga7535c5cadb6b46070c3ef88ab223cdf4" title="Returns the value of a 2D action." alt="" coords="21,748,114,776"/>
+<area shape="poly" id="edge22_Node000005_Node000052" title=" " alt="" coords="459,658,407,701,394,718,386,735,376,751,358,764,327,776,295,784,229,790,166,785,115,776,114,771,167,780,229,784,294,779,326,771,356,760,372,747,381,733,389,716,403,697,454,661"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="226,463,176,431,123,388,84,351,83,345,127,384,179,426,231,461"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="300,456,289,452,267,449,247,451,235,456,233,461,238,470,232,470,227,462,232,452,245,446,267,444,291,447,305,455"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="201,505,178,514,113,535,110,531,177,509,205,501"/>
+<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="216,540,176,512,140,470,110,424,75,351,75,346,114,421,144,466,179,508,222,538"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="300,532,289,528,267,525,247,527,235,532,233,537,238,546,232,546,227,538,232,528,245,522,267,520,291,523,305,531"/>
+<area shape="poly" id="edge16_Node000009_Node000044" title=" " alt="" coords="210,582,111,619,108,615,213,578"/>
+<area shape="poly" id="edge19_Node000045_Node000003" title=" " alt="" coords="246,710,175,587,113,450,74,351,74,346,117,448,180,585,251,709"/>
+<area shape="poly" id="edge20_Node000045_Node000045" title=" " alt="" coords="300,708,289,704,267,701,247,703,235,708,233,713,238,722,232,722,227,714,232,704,245,698,267,696,291,699,305,707"/>
+<area shape="poly" id="edge21_Node000045_Node000052" title=" " alt="" coords="203,746,116,758,114,753,207,742"/>
+<area shape="poly" id="edge25_Node000053_Node000003" title=" " alt="" coords="185,321,126,329,123,325,188,317"/>
+<area shape="poly" id="edge26_Node000053_Node000053" title=" " alt="" coords="300,280,289,276,267,273,247,275,235,280,233,285,238,294,232,294,227,286,232,276,245,270,267,268,291,271,305,278"/>
+<area shape="poly" id="edge28_Node000054_Node000003" title=" " alt="" coords="392,364,125,341,124,336,395,360"/>
+<area shape="poly" id="edge29_Node000054_Node000054" title=" " alt="" coords="532,343,520,338,495,336,471,338,458,343,455,348,461,357,456,357,450,348,455,339,470,333,495,331,521,333,537,341"/>
+<area shape="poly" id="edge31_Node000055_Node000003" title=" " alt="" coords="420,431,177,367,120,351,118,346,178,362,424,427"/>
+<area shape="poly" id="edge32_Node000055_Node000055" title=" " alt="" coords="532,419,520,414,495,412,471,414,458,419,455,424,461,433,456,433,450,424,455,415,470,409,495,407,521,409,537,418"/>
+<area shape="poly" id="edge34_Node000056_Node000003" title=" " alt="" coords="398,44,346,50,288,61,231,81,179,112,155,135,134,162,103,222,84,278,74,320,69,319,79,277,98,220,130,159,151,131,176,108,228,77,286,56,345,44,402,40"/>
+<area shape="poly" id="edge35_Node000056_Node000056" title=" " alt="" coords="532,15,520,10,495,8,471,10,458,15,455,20,461,29,456,29,450,20,455,11,470,5,495,3,521,5,537,13"/>
+<area shape="poly" id="edge37_Node000057_Node000003" title=" " alt="" coords="402,109,350,109,291,115,233,128,179,153,157,171,138,191,107,239,87,285,75,320,70,319,82,283,103,236,134,188,153,167,176,149,231,123,290,109,349,104,406,106"/>
+<area shape="poly" id="edge38_Node000057_Node000057" title=" " alt="" coords="532,91,520,86,495,84,471,86,458,91,455,96,461,105,456,105,450,96,455,87,470,81,495,79,521,81,537,89"/>
+<area shape="rect" id="Node000059" href="$classinput_1_1HapticsSystem.html#a3b464ff59189f448f9175f04a9c5c0cb" title="Starts an effect, see input::playHaptic()." alt="" coords="187,876,348,920"/>
+<area shape="poly" id="edge40_Node000058_Node000059" title=" " alt="" coords="402,864,348,880,347,875,397,865"/>
+<area shape="poly" id="edge42_Node000075_Node000003" title=" " alt="" coords="433,178,378,167,312,160,243,165,210,173,179,186,159,198,141,214,111,252,90,290,76,320,71,319,85,288,107,249,137,211,156,194,176,181,209,168,243,159,312,155,379,162,437,175"/>
+<area shape="poly" id="edge43_Node000075_Node000075" title=" " alt="" coords="532,167,520,162,495,160,471,162,458,167,455,172,461,181,456,181,450,172,455,163,470,157,495,155,521,157,537,165"/>
+</map>

@@ -1,0 +1,21 @@
+<map id="toast::Node::scriptRuntime" name="toast::Node::scriptRuntime">
+<area shape="rect" id="Node000001" title="Returns the runtime that holds this node&#39;s Lua script instances." alt="" coords="723,278,919,305"/>
+<area shape="rect" id="Node000002" href="$namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520" title="Runs a method call on a node: built&#45;ins, enabled, call, reflected methods and script functions." alt="" coords="464,192,675,237"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="756,273,644,240,645,235,761,273"/>
+<area shape="rect" id="Node000135" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="5,278,196,305"/>
+<area shape="poly" id="edge12_Node000001_Node000135" title=" " alt="" coords="752,309,650,332,523,350,454,355,383,357,312,354,243,345,183,329,132,309,133,303,185,324,244,340,313,348,383,351,454,350,523,344,649,327,746,310"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="607,177,594,173,570,171,547,173,533,177,528,183,529,193,524,190,523,182,530,173,546,167,570,165,596,168,613,177"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1NodeProxy.html#a0dc0573ddb7827b5bb939118a2e4908c" title="node:call(&quot;name&quot;, ...): calls a reflected method or script function by name" alt="" coords="252,5,408,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="538,180,485,123,451,92,415,65,395,53,395,48,417,60,454,88,488,119,543,180"/>
+<area shape="rect" id="Node000133" href="$namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle." alt="" coords="250,99,410,143"/>
+<area shape="poly" id="edge3_Node000002_Node000133" title=" " alt="" coords="493,186,389,147,390,141,499,185"/>
+<area shape="rect" id="Node000134" href="$namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="244,192,416,237"/>
+<area shape="poly" id="edge6_Node000002_Node000134" title=" " alt="" coords="446,215,417,217,416,212,451,214"/>
+<area shape="rect" id="Node000158" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="250,285,410,330"/>
+<area shape="poly" id="edge10_Node000002_Node000158" title=" " alt="" coords="499,242,390,287,389,282,493,243"/>
+<area shape="poly" id="edge4_Node000133_Node000133" title=" " alt="" coords="366,84,353,80,330,77,308,79,295,84,290,90,291,99,286,97,285,89,292,80,307,74,330,72,355,75,371,83"/>
+<area shape="poly" id="edge9_Node000134_Node000134" title=" " alt="" coords="366,177,353,173,330,171,308,173,295,177,290,183,291,193,286,190,285,182,292,173,307,167,330,165,355,168,371,177"/>
+<area shape="poly" id="edge7_Node000134_Node000135" title=" " alt="" coords="245,244,145,280,143,275,249,241"/>
+<area shape="poly" id="edge8_Node000135_Node000135" title=" " alt="" coords="138,263,126,259,100,256,77,258,63,263,60,269,66,277,61,278,55,269,60,259,75,253,101,251,127,254,143,262"/>
+<area shape="poly" id="edge11_Node000158_Node000158" title=" " alt="" coords="366,270,353,266,330,264,308,266,295,271,290,277,291,286,286,283,285,275,292,266,307,261,330,259,355,261,371,270"/>
+</map>

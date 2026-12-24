@@ -1,0 +1,10 @@
+<map id="scripting::_detail::luaPrint" name="scripting::_detail::luaPrint">
+<area shape="rect" id="Node000001" title="Lua print: joins the arguments with tabs (tostring on each) and logs at info, category &quot;Lua&quot;." alt="" coords="415,36,544,81"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="507,20,498,17,480,15,463,17,452,21,448,27,449,37,444,34,443,26,449,17,461,11,480,9,499,12,513,21"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1LuaState.html#a23ceab4892c9b33aa7aac532e1601261" title="Creates the interpreters; use create()." alt="" coords="225,36,367,81"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="396,59,367,61,367,56,402,58"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a7ebce84756db946afdfe9ee112e6c431" title="Builds the pool and installs the API in every interpreter, the engine calls it once at startup." alt="" coords="20,5,162,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="207,46,163,41,163,36,212,45"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="5,74,177,102"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="207,71,178,78,177,73,212,70"/>
+</map>

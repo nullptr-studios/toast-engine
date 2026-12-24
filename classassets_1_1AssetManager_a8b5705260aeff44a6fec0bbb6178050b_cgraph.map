@@ -1,0 +1,67 @@
+<map id="assets::AssetManager::AssetManager" name="assets::AssetManager::AssetManager">
+<area shape="rect" id="Node000001" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="5,421,170,466"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a5126d9072a6436bafaa12da75a140eb7" title="Frees every cached or retired asset whose reference count is zero &#160;&lt;span class=&quot;toast&#45;badge threadsaf..." alt="" coords="484,181,648,226"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,420,113,385,139,341,174,298,216,263,277,233,343,214,408,203,470,200,465,203,408,209,344,219,279,238,219,267,177,302,144,345,118,387,101,422"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a71a60b45c621d086c08d379fd4a544d2" title="Drops every cached and retired asset of the given types, referenced or not." alt="" coords="236,61,400,106"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="89,420,101,362,123,283,140,240,161,198,186,159,216,123,231,112,228,117,220,127,190,162,165,201,145,243,129,285,106,363,95,421"/>
+<area shape="rect" id="Node000006" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="714,310,877,338"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="92,420,107,376,132,320,168,263,190,237,216,215,249,194,278,181,306,173,334,170,393,169,466,166,523,158,568,149,613,149,638,155,667,167,706,193,739,227,765,263,783,296,778,296,760,266,735,230,703,197,664,171,637,160,612,155,569,154,524,163,466,172,393,174,334,175,307,178,280,186,251,199,219,219,194,241,172,266,137,322,112,377,97,421"/>
+<area shape="rect" id="Node000007" href="$namespacetoast_1_1modules.html#a6ebdb2d547e9354bb4057a92dc26a14e" title="Registers an unload step owned by the engine itself." alt="" coords="224,300,412,328"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="109,419,156,377,185,356,216,337,232,332,229,336,219,342,188,360,159,381,113,422"/>
+<area shape="rect" id="Node000008" href="$classassets_1_1AssetManager.html#af8f8393e5bb3af4eecd8153951ce663d" title="Applies unsaved bytes to a loaded asset through its type&#39;s reload_in_place." alt="" coords="236,352,400,397"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="162,419,229,400,225,404,166,423"/>
+<area shape="rect" id="Node000009" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="236,421,400,466"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="168,450,222,451,218,454,171,455"/>
+<area shape="rect" id="Node000018" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="269,564,366,592"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="127,464,282,555,277,558,128,469"/>
+<area shape="rect" id="Node000022" href="$classassets_1_1Asset.html#af9011181d4db072e6dc065dccc406e9b" title="Stops handle destructors from touching assets, set by ~AssetManager just before it leaks the survivor..." alt="" coords="218,616,418,644"/>
+<area shape="poly" id="edge26_Node000001_Node000022" title=" " alt="" coords="101,464,148,533,181,570,219,601,231,609,226,611,216,606,177,574,144,536,101,469"/>
+<area shape="rect" id="Node000023" href="$classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" title="Subscribes to TEvent with a label you can unsubscribe by later." alt="" coords="224,744,412,772"/>
+<area shape="poly" id="edge27_Node000001_Node000023" title=" " alt="" coords="100,464,151,550,184,603,220,654,256,696,293,734,287,734,252,700,216,657,179,606,146,553,101,469"/>
+<area shape="rect" id="Node000031" href="$classassets_1_1AssetManager.html#a267fe0e35247451a287e7a2313365fc4" title="Returns the manifest type of uid." alt="" coords="236,796,400,841"/>
+<area shape="poly" id="edge35_Node000001_Node000031" title=" " alt="" coords="91,464,103,528,124,613,141,658,162,703,188,745,220,782,225,788,220,788,216,786,183,748,157,705,136,660,119,614,98,529,91,469"/>
+<area shape="rect" id="Node000033" href="$namespaceassets_1_1registry.html#a36708e73d682e6882ee01f6030de90cb" title="Lists the type ids a module registered, AssetManager uses it to evict a module&#39;s assets on unload." alt="" coords="228,888,408,916"/>
+<area shape="poly" id="edge38_Node000001_Node000033" title=" " alt="" coords="90,464,100,538,120,640,136,695,158,751,185,804,220,851,237,867,259,882,253,882,234,871,216,855,181,806,153,753,131,697,115,641,95,539,90,469"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="503,74,628,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="399,83,490,85,486,88,402,87"/>
+<area shape="rect" id="Node000005" href="$classassets_1_1AssetManager.html#a352f8eab5e30bac2eab41b1e73516353" title="Returns the virtual path of uid." alt="" coords="484,5,648,50"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="399,63,470,48,466,51,402,67"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="278,300,272,292,277,282,293,276,318,274,345,276,361,284,356,286,344,282,318,279,294,281,281,286,277,291,283,300"/>
+<area shape="poly" id="edge12_Node000009_Node000001" title=" " alt="" coords="233,437,186,437,183,432,237,433"/>
+<area shape="poly" id="edge13_Node000009_Node000002" title=" " alt="" coords="398,421,416,407,431,386,438,366,439,324,441,281,448,259,464,237,473,232,469,236,468,240,453,261,446,282,445,324,443,367,436,389,420,411,402,425"/>
+<area shape="poly" id="edge15_Node000009_Node000006" title=" " alt="" coords="399,422,665,356,729,341,725,343,666,361,402,427"/>
+<area shape="rect" id="Node000010" href="$classassets_1_1AssetManager.html#a66363782eabb6aef8f4703ad9359ee86" title="Returns the database the manifest reads: db_path, else cache://assets.db in editor mode." alt="" coords="484,421,648,466"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="399,441,470,442,465,445,402,446"/>
+<area shape="rect" id="Node000011" href="$classassets_1_1AssetManager.html#a0c97aae4b2a0b7d48f9d0b3618db2d85" title="Maps a virtual path to a real one through the URI scheme table." alt="" coords="713,452,878,497"/>
+<area shape="poly" id="edge18_Node000009_Node000011" title=" " alt="" coords="400,464,466,476,522,480,565,480,665,476,700,477,695,479,665,481,566,485,522,486,466,481,401,469"/>
+<area shape="rect" id="Node000014" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/exists.html#" title=" " alt="" coords="484,250,648,278"/>
+<area shape="poly" id="edge14_Node000009_Node000014" title=" " alt="" coords="398,420,416,407,428,393,434,378,439,348,444,317,451,302,464,287,472,283,469,287,468,291,455,305,449,319,444,349,439,380,432,395,420,411,402,424"/>
+<area shape="rect" id="Node000015" href="$classassets_1_1AssetManager.html#a256c8bcf1d946785b1691a6ebd8b1fb8" title="Adds every .meta under the extension core mounts to the manifest as core://&lt;mount&gt;/&lt;path&gt;." alt="" coords="484,301,648,346"/>
+<area shape="poly" id="edge16_Node000009_Node000015" title=" " alt="" coords="393,419,417,407,431,396,440,385,464,363,489,351,485,355,468,367,444,389,434,400,419,411,396,423"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="648,452,701,461,695,462,649,457"/>
+<area shape="poly" id="edge17_Node000015_Node000006" title=" " alt="" coords="647,321,701,323,696,325,649,326"/>
+<area shape="poly" id="edge25_Node000018_Node000018" title=" " alt="" coords="278,564,272,556,277,546,293,540,318,538,345,540,361,548,356,550,344,546,318,543,294,545,281,550,277,555,283,564"/>
+<area shape="rect" id="Node000019" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="480,640,651,668"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="367,588,419,602,513,634,508,636,417,608,368,593"/>
+<area shape="rect" id="Node000020" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="516,692,615,720"/>
+<area shape="poly" id="edge22_Node000018_Node000020" title=" " alt="" coords="366,581,394,589,420,603,437,622,444,641,452,660,468,678,504,696,499,697,464,682,447,663,440,643,432,625,416,607,392,594,368,587"/>
+<area shape="rect" id="Node000021" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="466,564,665,592"/>
+<area shape="poly" id="edge23_Node000018_Node000021" title=" " alt="" coords="366,576,452,577,448,580,368,581"/>
+<area shape="poly" id="edge21_Node000019_Node000019" title=" " alt="" coords="526,640,520,632,525,622,541,616,566,614,593,616,609,625,603,625,591,622,566,619,542,621,529,626,525,631,531,640"/>
+<area shape="poly" id="edge24_Node000021_Node000021" title=" " alt="" coords="526,564,520,556,525,546,541,540,566,538,593,540,609,549,603,550,591,546,566,543,542,545,529,550,525,555,531,564"/>
+<area shape="poly" id="edge30_Node000023_Node000020" title=" " alt="" coords="387,741,503,719,498,721,388,746"/>
+<area shape="rect" id="Node000024" href="$classevent_1_1Listener.html#ae6558531e045a77f574b4f7383329277" title="Switches all of this listener&#39;s callbacks on or off without unsubscribing." alt="" coords="476,820,655,848"/>
+<area shape="poly" id="edge28_Node000023_Node000024" title=" " alt="" coords="379,770,419,781,514,814,509,815,417,786,379,775"/>
+<area shape="rect" id="Node000025" href="$structevent_1_1Event.html#a29de24842e62ffa6fed385b5e5bc110f" title="Subscriber list for T, looked up once per module and cached in a function&#45;local static." alt="" coords="727,807,864,835"/>
+<area shape="poly" id="edge31_Node000023_Node000025" title=" " alt="" coords="398,770,420,782,437,801,444,822,451,841,467,857,503,872,540,879,579,881,618,877,691,860,748,842,753,841,692,866,619,882,579,886,540,885,501,877,465,862,446,844,438,824,432,804,416,786,398,775"/>
+<area shape="rect" id="Node000029" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/functional/invoke.html#" title=" " alt="" coords="520,922,612,950"/>
+<area shape="poly" id="edge32_Node000023_Node000029" title=" " alt="" coords="402,770,420,782,433,797,440,812,445,843,449,873,456,887,468,902,485,914,507,926,502,925,483,919,464,906,451,890,444,874,440,844,435,814,429,800,416,786,401,775"/>
+<area shape="rect" id="Node000030" href="$structevent_1_1Event.html#ac961a068be9c27341a0f5623293d73df" title="Adds a callback for T at a priority." alt="" coords="479,744,652,772"/>
+<area shape="poly" id="edge33_Node000023_Node000030" title=" " alt="" coords="412,756,466,758,461,759,413,761"/>
+<area shape="poly" id="edge29_Node000024_Node000024" title=" " alt="" coords="526,819,520,812,525,802,541,796,566,794,593,796,609,805,603,805,591,802,566,799,542,801,529,806,525,811,531,821"/>
+<area shape="poly" id="edge34_Node000030_Node000025" title=" " alt="" coords="621,770,666,782,731,802,726,803,665,788,621,775"/>
+<area shape="rect" id="Node000032" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="469,974,662,1002"/>
+<area shape="poly" id="edge36_Node000031_Node000032" title=" " alt="" coords="401,838,420,851,432,865,439,879,444,907,450,934,456,946,468,959,475,967,470,965,464,963,452,950,445,936,439,908,434,881,427,868,416,855,400,843"/>
+<area shape="poly" id="edge37_Node000032_Node000001" title=" " alt="" coords="466,997,406,999,339,989,273,967,243,951,216,930,191,896,170,848,150,787,133,721,107,586,93,484,94,479,112,585,138,720,155,786,175,846,196,894,220,926,246,946,275,962,340,984,406,993,471,997"/>
+<area shape="poly" id="edge39_Node000033_Node000033" title=" " alt="" coords="278,887,272,880,277,870,293,864,318,862,345,864,361,873,356,873,344,870,318,867,294,869,281,874,277,879,283,889"/>
+</map>

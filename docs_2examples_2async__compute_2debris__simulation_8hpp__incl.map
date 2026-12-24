@@ -1,9 +1,0 @@
-<map id="docs/examples/async_compute/debris_simulation.hpp" name="docs/examples/async_compute/debris_simulation.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="42,5,275,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,109,134"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,49,85,98,81,94,132,51"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="132,106,184,134"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,48,161,92,156,90,157,52"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="209,98,364,143"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,48,246,88,241,89,188,53"/>
-</map>

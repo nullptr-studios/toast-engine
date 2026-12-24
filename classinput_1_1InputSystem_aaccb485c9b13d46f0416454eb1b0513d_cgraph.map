@@ -1,0 +1,26 @@
+<map id="input::InputSystem::reloadActions" name="input::InputSystem::reloadActions">
+<area shape="rect" id="Node000001" title="Builds an action from every .taction in the asset database." alt="" coords="5,230,150,275"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1Action.html#a4f3e83fb89a3f934a58db944d28f8dfd" title="Builds an action from its asset." alt="" coords="198,208,376,236"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,240,184,236,180,239,151,244"/>
+<area shape="rect" id="Node000022" href="$classinput_1_1DeviceRegistry.html#aec9b37ea6fbc470c796d5a634d49de67" title="Returns a number that changes when a device is added or removed." alt="" coords="206,260,368,304"/>
+<area shape="poly" id="edge14_Node000001_Node000022" title=" " alt="" coords="149,260,193,267,188,270,151,265"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="250,207,245,199,250,189,264,183,287,181,312,184,326,192,321,193,310,189,287,187,265,189,253,193,250,199,256,208"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1Action.html#a4b8f5597fc79ad2f130c645c7b8d87f5" title="Makes an empty action, fromAsset() makes the useful ones." alt="" coords="437,5,589,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,206,311,173,340,129,377,83,422,44,436,39,431,42,426,48,381,87,344,132,316,176,297,209"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1Action.html#a7f1cf7cdf883f007ed41ad024bf6ac55" title="Returns the binds, to show them in a controls menu." alt="" coords="440,81,586,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="302,205,353,164,387,140,423,119,442,114,437,116,425,124,390,145,357,168,305,210"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1Bind.html#a935dd38f61ee68e176fe32198dc8d1f2" title="Reads a [[bind]] table." alt="" coords="432,157,594,185"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="351,205,436,188,431,190,353,210"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1IModifier.html#acdbe9742e20f86685a804dda3573a918" title="Makes the modifier a table describes." alt="" coords="650,183,840,210"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="376,214,637,201,632,204,377,220"/>
+<area shape="rect" id="Node000019" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="445,259,581,286"/>
+<area shape="poly" id="edge10_Node000002_Node000019" title=" " alt="" coords="352,234,436,254,431,255,352,239"/>
+<area shape="rect" id="Node000020" href="$classinput_1_1Action.html#a73a1564fa7c1ef8886ac80664ddc3c96" title="Returns the shift, control and alt keys held this frame." alt="" coords="427,311,599,338"/>
+<area shape="poly" id="edge11_Node000002_Node000020" title=" " alt="" coords="353,234,377,245,393,258,402,271,411,284,426,296,438,304,433,304,422,300,407,287,398,274,389,261,375,249,353,239"/>
+<area shape="rect" id="Node000021" href="$namespaceinput_1_1__detail.html#ab53931aeb357c5214a6b2055a28f18db" title="Returns the released value of a type." alt="" coords="424,387,602,414"/>
+<area shape="poly" id="edge12_Node000002_Node000021" title=" " alt="" coords="359,234,378,245,397,271,404,296,410,322,426,348,444,364,465,380,460,379,441,368,422,352,405,324,399,297,392,273,374,249,359,239"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="474,80,468,72,473,63,488,57,513,55,540,57,556,66,550,66,538,62,513,60,490,62,477,67,473,72,479,81"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="474,156,468,148,473,139,488,133,513,131,540,133,556,142,550,142,538,138,513,136,490,138,477,143,473,148,479,157"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="594,177,637,184,632,185,594,183"/>
+<area shape="poly" id="edge13_Node000021_Node000021" title=" " alt="" coords="474,385,468,378,473,368,488,362,513,360,540,363,556,372,550,371,538,368,513,365,490,367,477,372,473,377,479,387"/>
+</map>

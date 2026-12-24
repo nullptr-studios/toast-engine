@@ -1,0 +1,17 @@
+<map id="event::MissingNodeTypes" name="event::MissingNodeTypes">
+<area shape="rect" id="Node000001" title="A loaded tree has nodes whose type no loaded module provides, usually because an extension is off or ..." alt="" coords="155,364,343,391"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="46,238,249,282"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,292,240,363,235,363,175,296"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,46,81,122,87,164,101,204,125,237,120,238,96,206,82,165,76,122,80,51"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="98,106,240,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="106,42,160,105,155,106,106,47"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="235,5,295,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="275,45,285,81,290,123,287,166,281,187,271,207,254,225,233,239,230,235,251,221,267,203,276,185,282,165,285,123,280,82,274,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="240,46,184,107,180,104,243,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="121,145,112,159,106,181,112,204,131,237,126,237,108,206,101,181,108,156,124,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="292,229,451,291"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="332,300,264,365,261,361,327,302"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="328,106,456,134"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="389,147,378,230,374,227,386,151"/>
+</map>

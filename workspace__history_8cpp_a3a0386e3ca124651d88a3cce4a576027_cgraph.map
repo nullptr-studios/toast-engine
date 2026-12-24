@@ -1,0 +1,13 @@
+<map id="toast::_detail::nodeFingerprint" name="toast::_detail::nodeFingerprint">
+<area shape="rect" id="Node000001" title="Builds an order&#45;independent string of a node&#39;s name, type, fields and Lua values." alt="" coords="5,36,222,64"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/sort.html#" title=" " alt="" coords="294,5,420,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,34,280,28,275,30,223,39"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1Prefab.html#aa79fa1e6cdac1b8d43240967d205aed4" title="Formats a field value the way the text format writes it." alt="" coords="270,57,444,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,60,257,66,252,67,222,66"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="514,13,621,41"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="444,55,496,45,501,43,445,60"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="520,65,614,93"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="444,77,508,79,502,79,445,82"/>
+<area shape="rect" id="Node000006" href="$classassets_1_1Prefab.html#a37a048caf23dec029e550fe09a505b58" title="Returns &quot;node&quot;, the type id of .tnode files." alt="" coords="492,117,642,145"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="445,98,496,113,491,113,444,103"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="toast::debug::removeDrawer" name="toast::debug::removeDrawer">
+<area shape="rect" id="Node000001" title="Removes node&#39;s drawer, if any." alt="" coords="222,29,429,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="364,14,352,10,325,8,301,10,287,15,284,20,290,30,285,28,278,20,284,11,300,5,325,3,353,5,369,14"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Volume.html#ab91210dea9b7df3638cc2320b1364c8f" title="Lifecycle: unregisters the debug drawer." alt="" coords="5,29,174,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,43,174,46,174,41,209,43"/>
+</map>

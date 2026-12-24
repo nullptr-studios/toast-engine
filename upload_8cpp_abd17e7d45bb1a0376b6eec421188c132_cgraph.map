@@ -1,0 +1,9 @@
+<map id="log_server::spawnUploader" name="log_server::spawnUploader">
+<area shape="rect" id="Node000001" title="Launches a detached copy of this executable to upload a session." alt="" coords="5,57,204,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/iterator/empty.html#" title=" " alt="" coords="288,5,380,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,54,275,32,271,34,170,59"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/filesystem/exists.html#" title=" " alt="" coords="252,57,416,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,69,239,71,233,72,204,74"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/getenv.html#" title=" " alt="" coords="287,109,381,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="169,83,274,108,269,110,169,88"/>
+</map>

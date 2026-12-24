@@ -1,7 +1,7 @@
-<map id="engine/src/toast/input/trackpad_math.hpp" name="engine/src/toast/input/trackpad_math.hpp">
-<area shape="rect" id="Node000001" title="Trackpad." alt="" coords="5,5,168,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="11,98,74,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,49,59,85,55,82,73,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="98,98,163,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,48,119,84,113,84,97,53"/>
+<map id="toast&#45;input/src/input/trackpad_math.hpp" name="toast&#45;input/src/input/trackpad_math.hpp">
+<area shape="rect" id="Node000001" title="Turns DirectManipulation&#39;s transforms into pan and zoom steps." alt="" coords="5,5,158,50"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cmath.html" title=" " alt="" coords="6,98,69,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,49,54,85,50,82,68,52"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstdint.html" title=" " alt="" coords="93,98,158,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,48,114,84,108,84,92,53"/>
 </map>

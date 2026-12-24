@@ -1,0 +1,5 @@
+<map id="scripting::Vec3FieldProxy::commit" name="scripting::Vec3FieldProxy::commit">
+<area shape="rect" id="Node000001" title="Stores value locally and sets the node field." alt="" coords="5,5,190,50"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="238,5,382,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,25,225,27,220,28,190,30"/>
+</map>

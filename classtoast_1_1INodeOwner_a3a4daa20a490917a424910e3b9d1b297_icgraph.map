@@ -1,5 +1,33 @@
 <map id="toast::INodeOwner::receivesEvents" name="toast::INodeOwner::receivesEvents">
-<area shape="rect" id="Node000001" title=" " alt="" coords="219,5,369,50"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1Workspace.html#a580beb85b06c63ceee52c4df9f101969" title="Editor&#45;only per&#45;frame work: camera preview, animation preview, editorTick lifecycle,..." alt="" coords="5,14,171,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,28,171,30,171,25,205,27"/>
+<area shape="rect" id="Node000001" title="Returns whether node listeners under this owner should receive events." alt="" coords="707,300,858,345"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="506,278,659,306"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="689,309,660,306,659,301,695,308"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1INodeOwner.html#a7a821cf3a79743ca506cbdcadd728af4" title="Re&#45;applies receivesEvents() to every node listener, call it when that answer changes." alt="" coords="508,329,658,374"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="689,336,659,343,658,338,695,335"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioBoxEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="19,29,194,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="574,262,562,214,540,154,525,123,506,95,483,69,457,49,424,33,390,22,354,16,317,14,246,19,184,31,181,27,245,14,317,9,354,11,391,17,426,28,459,44,487,65,510,91,530,120,545,151,567,212,579,264"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioCapsuleEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="5,165,208,210"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="562,264,519,213,490,188,457,169,423,157,387,150,314,147,244,155,184,167,181,162,243,149,314,142,388,145,424,152,459,164,493,184,523,210,567,265"/>
+<area shape="rect" id="Node000005" href="$classaudio_1_1AudioSphereEmitter.html#a128b3102f6310a87cc10d5911fbf82e8" title="updateInspectorMessages() checks the shape there" alt="" coords="9,272,204,317"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="488,288,458,289,256,289,206,291,204,286,256,284,458,284,493,286"/>
+<area shape="rect" id="Node000006" href="$classaudio_1_1AudioBoxEmitter.html#ad09f6bcc64824d0bdbdc246021245aaa" title="Returns the closest point of the box." alt="" coords="269,59,444,103"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="565,264,522,196,492,158,456,124,428,106,427,101,460,120,495,154,526,193,570,264"/>
+<area shape="rect" id="Node000007" href="$classaudio_1_1AudioCapsuleEmitter.html#afa88ec1b7bc52832ea6ac296f93b9ccd" title="Returns the closest point of the capsule." alt="" coords="256,179,458,223"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="529,272,415,227,415,221,534,271"/>
+<area shape="rect" id="Node000008" href="$classaudio_1_1AudioSphereEmitter.html#a8525d80fffa716bc2a66e378a82ddba5" title="Returns the closest point of the sphere." alt="" coords="259,299,454,343"/>
+<area shape="poly" id="edge12_Node000002_Node000008" title=" " alt="" coords="488,305,456,311,454,306,493,303"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1IController.html#ab2f8e3e0edbb9ec9d44a22040ee6de20" title="Starts listening to LastInputType." alt="" coords="292,368,422,413"/>
+<area shape="poly" id="edge14_Node000002_Node000009" title=" " alt="" coords="514,313,507,319,484,338,459,358,424,374,421,369,457,353,480,334,505,315,519,311"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1PlayerController.html#aaaacdbe29162b8dd12a3030f1785d3bc" title="Applies the defaults and starts listening." alt="" coords="273,437,440,482"/>
+<area shape="poly" id="edge15_Node000002_Node000010" title=" " alt="" coords="512,312,508,319,497,332,490,345,485,371,479,399,472,413,460,427,442,440,440,435,456,423,467,410,474,397,479,370,485,343,492,329,504,315,508,315"/>
+<area shape="rect" id="Node000011" href="$classaudio_1_1AudioVolume.html#acfc19dd925f47dc135ead8a795d046fc" title="Lifecycle: evaluates every listener and runs the callbacks." alt="" coords="281,507,432,551"/>
+<area shape="poly" id="edge16_Node000002_Node000011" title=" " alt="" coords="510,313,508,319,493,340,485,362,485,406,484,450,476,473,460,496,434,515,432,510,456,492,471,471,478,449,479,406,480,361,488,338,504,315,506,317"/>
+<area shape="rect" id="Node000012" href="$classaudio_1_1AudioEmitterBase.html#a6cf66accbba96353b08a12ba6076fce5" title="Sends position, velocity and direction to FMOD, using the candidate closest to any listener." alt="" coords="266,576,448,621"/>
+<area shape="poly" id="edge17_Node000002_Node000012" title=" " alt="" coords="510,314,508,319,488,349,480,379,480,410,484,440,489,471,489,502,480,533,460,565,446,578,444,573,456,562,476,531,483,501,483,471,479,441,475,410,475,379,483,347,504,315,505,317"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="146,15,132,10,106,8,83,10,68,15,63,21,64,29,59,29,57,19,66,10,82,5,107,3,134,5,151,13"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="146,151,132,146,106,144,83,146,68,151,63,157,64,165,59,165,57,155,66,146,82,141,107,139,134,141,151,149"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="146,258,132,253,106,251,83,253,68,257,63,263,64,271,59,271,57,262,66,253,82,247,107,245,134,248,151,256"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="252,70,196,64,193,60,256,67"/>
+<area shape="poly" id="edge11_Node000007_Node000004" title=" " alt="" coords="238,196,209,195,207,191,242,193"/>
+<area shape="poly" id="edge13_Node000008_Node000005" title=" " alt="" coords="241,310,206,307,204,302,246,308"/>
 </map>

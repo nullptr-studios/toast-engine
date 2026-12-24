@@ -1,0 +1,28 @@
+<map id="audio::AudioEmitterBase::lateTick" name="audio::AudioEmitterBase::lateTick">
+<area shape="rect" id="Node000001" title="Lifecycle: moves the playing instance after everything else moved." alt="" coords="5,75,188,119"/>
+<area shape="rect" id="Node000002" href="$classaudio_1_1AudioEmitterBase.html#a168f83cf196fbc2f77bd5a1c362348e1" title="Sends the attenuation override to FMOD, if it&#39;s on." alt="" coords="236,75,418,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,95,222,96,218,98,189,99"/>
+<area shape="rect" id="Node000011" href="$classaudio_1_1AudioEmitterBase.html#aa8e130e73cbb7a9dcbd3559bd290e84b" title="Tells whether this node&#39;s event is starting or playing." alt="" coords="236,5,418,50"/>
+<area shape="poly" id="edge4_Node000001_Node000011" title=" " alt="" coords="171,72,238,53,234,57,175,76"/>
+<area shape="rect" id="Node000012" href="$classaudio_1_1AudioEmitterBase.html#a6cf66accbba96353b08a12ba6076fce5" title="Sends position, velocity and direction to FMOD, using the candidate closest to any listener." alt="" coords="236,212,418,257"/>
+<area shape="poly" id="edge7_Node000001_Node000012" title=" " alt="" coords="136,117,277,202,272,205,136,123"/>
+<area shape="rect" id="Node000003" href="$classaudio_1_1AudioSystem.html#a9fed43446f5c56430a02dbea931c1c54" title="Tells whether the system was created, check it before get()." alt="" coords="482,5,633,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,72,469,53,465,56,405,76"/>
+<area shape="rect" id="Node000004" href="$classaudio_1_1AudioSystem.html#aa998b707f279c8710bed72695b2045c2" title="Returns the one instance, asserts that it exists." alt="" coords="468,74,648,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="417,91,454,91,450,93,419,96"/>
+<area shape="poly" id="edge5_Node000011_Node000003" title=" " alt="" coords="417,25,469,27,464,29,419,30"/>
+<area shape="poly" id="edge6_Node000011_Node000004" title=" " alt="" coords="415,48,489,69,484,70,416,53"/>
+<area shape="poly" id="edge12_Node000012_Node000004" title=" " alt="" coords="347,210,397,161,430,135,465,112,482,106,478,109,467,117,433,139,401,165,350,214"/>
+<area shape="rect" id="Node000013" href="$classTime.html#a5d8b05a35a919de63363f69777337cba" title="Returns the simulation delta of the current frame." alt="" coords="510,126,605,154"/>
+<area shape="poly" id="edge8_Node000012_Node000013" title=" " alt="" coords="367,209,413,185,465,163,497,154,492,156,467,167,416,190,370,214"/>
+<area shape="rect" id="Node000014" href="$classaudio_1_1AudioEmitterBase.html#ae0120e248b6b41858eff21a571e8bf55" title="Returns the direction the source faces." alt="" coords="466,177,649,222"/>
+<area shape="poly" id="edge9_Node000012_Node000014" title=" " alt="" coords="418,218,454,215,449,217,419,223"/>
+<area shape="rect" id="Node000016" href="$classaudio_1_1AudioEmitterBase.html#aaa82b9d8613d97dd325aaf3d6347318b" title="Returns where the sound comes from for a listener." alt="" coords="466,247,649,291"/>
+<area shape="poly" id="edge10_Node000012_Node000016" title=" " alt="" coords="418,245,454,253,449,254,419,251"/>
+<area shape="rect" id="Node000017" href="$classaudio_1_1AudioEmitterBase.html#aca7be5c1ff47ca25e6ef668ba9c80b51" title="Returns the source&#39;s up direction." alt="" coords="466,316,649,361"/>
+<area shape="poly" id="edge11_Node000012_Node000017" title=" " alt="" coords="371,255,467,301,483,310,478,310,465,306,371,260"/>
+<area shape="rect" id="Node000019" href="$classtoast_1_1Node.html#aeada3f40f2b00d63c299b1dec9b5e6d5" title="Returns the node&#39;s event listener, creating it on first use." alt="" coords="481,384,634,412"/>
+<area shape="poly" id="edge13_Node000012_Node000019" title=" " alt="" coords="346,255,397,313,430,344,467,371,478,378,473,378,465,375,427,348,393,317,344,260"/>
+<area shape="rect" id="Node000024" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/types/numeric_limits/max.html#" title=" " alt="" coords="466,436,649,464"/>
+<area shape="poly" id="edge14_Node000012_Node000024" title=" " alt="" coords="339,254,360,292,388,337,424,383,468,422,478,430,473,429,464,426,420,386,384,340,355,295,337,259"/>
+</map>

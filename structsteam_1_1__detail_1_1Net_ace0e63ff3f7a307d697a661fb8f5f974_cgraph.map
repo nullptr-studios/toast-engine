@@ -1,0 +1,27 @@
+<map id="steam::_detail::Net::onRequest" name="steam::_detail::Net::onRequest">
+<area shape="rect" id="Node000001" title="A peer wants to talk." alt="" coords="5,97,151,142"/>
+<area shape="rect" id="Node000002" href="$namespacesteam_1_1net.html#a4a49b85ddd7fd7a0eaa8ff3301541303" title="Accepts a peer that isn&#39;t in the lobby, after SteamSessionRequest." alt="" coords="215,29,358,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,94,198,67,223,61,219,64,200,72,133,98"/>
+<area shape="rect" id="Node000003" href="$namespacesteam_1_1lobby.html#ac60be7c3e0546c1e0201ee96055f7ce5" title=" " alt="" coords="199,105,374,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="150,117,185,118,181,121,152,122"/>
+<area shape="rect" id="Node000006" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="238,207,335,234"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="126,140,244,198,240,201,126,145"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="250,29,245,20,249,11,263,5,286,3,311,5,326,13,320,15,309,10,286,8,265,10,253,15,250,20,255,29"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="250,105,245,96,249,87,263,81,286,79,311,81,326,90,320,90,309,86,286,84,265,86,253,91,250,96,255,105"/>
+<area shape="rect" id="Node000004" href="$namespacesteam_1_1lobby.html#a363a3c77c1d412d347beb701ac45eb63" title=" " alt="" coords="669,68,829,96"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="316,103,365,83,421,67,481,60,542,58,656,67,651,69,542,64,482,65,423,72,366,88,318,107"/>
+<area shape="rect" id="Node000005" href="$namespacesteam_1_1lobby.html#ad74f9bd23817c78cdd1d13430bcf1f2e" title=" " alt="" coords="445,105,598,133"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="374,117,432,118,427,120,375,122"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="710,67,704,59,709,49,724,43,749,41,776,44,792,53,786,53,774,49,749,47,725,49,712,53,709,59,715,68"/>
+<area shape="poly" id="edge8_Node000005_Node000004" title=" " alt="" coords="598,104,657,97,652,98,599,109"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="482,104,476,96,481,87,497,81,522,79,548,81,564,90,559,90,547,86,522,84,498,86,485,91,482,96,488,105"/>
+<area shape="poly" id="edge16_Node000006_Node000006" title=" " alt="" coords="250,206,245,198,249,188,263,182,286,180,311,183,326,191,320,191,309,188,286,185,265,187,253,192,250,197,255,207"/>
+<area shape="rect" id="Node000007" href="$namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" title="Allocates room for one event in the current queue buffer and queues it." alt="" coords="436,181,607,209"/>
+<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="335,213,424,205,419,207,336,218"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/forward.html#" title=" " alt="" coords="472,233,571,261"/>
+<area shape="poly" id="edge13_Node000006_Node000008" title=" " alt="" coords="335,223,459,239,454,240,335,229"/>
+<area shape="rect" id="Node000009" href="$namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" title=" " alt="" coords="422,309,621,337"/>
+<area shape="poly" id="edge14_Node000006_Node000009" title=" " alt="" coords="321,232,476,302,471,303,320,238"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="482,180,476,172,481,163,497,157,522,155,548,157,564,166,559,166,547,162,522,160,498,162,485,167,482,172,488,182"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="483,308,476,300,481,291,497,285,522,283,548,285,564,294,559,294,547,290,522,288,498,290,485,295,482,300,487,310"/>
+</map>

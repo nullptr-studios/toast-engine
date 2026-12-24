@@ -1,0 +1,5 @@
+<map id="editor::Ray" name="editor::Ray">
+<area shape="rect" id="Node000001" title="World&#45;space ray, as returned by screenPointToRay() and IWorkspace::mouseRay()." alt="" coords="5,128,98,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="25,5,78,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,48,54,128,49,127,49,50"/>
+</map>

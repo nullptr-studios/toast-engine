@@ -1,0 +1,4 @@
+<map id="toast::extensions::ExtensionManager::afterReload" name="toast::extensions::ExtensionManager::afterReload">
+<area shape="rect" id="Node000001" title="Calls on_after_reload, then Extension::afterReload() on every loaded extension." alt="" coords="5,29,231,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="75,28,74,19,81,10,96,5,118,3,142,5,158,14,153,14,141,10,118,8,97,10,84,15,79,21,80,30"/>
+</map>

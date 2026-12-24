@@ -1,0 +1,10 @@
+<map id="discord::voice::stop" name="discord::voice::stop">
+<area shape="rect" id="Node000001" title="Leaves the call &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main thread only&lt;/span&gt;." alt="" coords="400,29,547,57"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="506,14,496,10,474,8,453,10,442,15,439,20,444,30,439,28,434,20,438,11,452,5,474,3,497,5,511,14"/>
+<area shape="rect" id="Node000002" href="$namespacediscord_1_1lobby.html#ac911fa7d8f8b548a8278fc27b68b5c59" title="Leaves the lobby and its call &#160;&lt;span class=&quot;toast&#45;badge threadsafe&quot;&gt;thread&#45;safe&lt;/span&gt;." alt="" coords="197,29,352,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="382,43,353,46,353,41,387,43"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="306,14,296,10,274,8,254,10,243,15,240,20,245,30,240,28,235,20,239,11,253,5,274,3,298,5,312,14"/>
+<area shape="rect" id="Node000003" href="$namespacediscord_1_1lobby.html#aca5b9eab2975d04f34d7f32a94ea06bf" title="Enters the lobby of a secret, creating it when nobody has, DiscordLobbyJoined follows." alt="" coords="5,29,149,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="178,43,149,46,149,41,184,43"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="109,14,99,10,77,8,57,10,45,15,43,20,48,29,43,29,37,20,42,11,55,5,77,3,100,5,114,14"/>
+</map>

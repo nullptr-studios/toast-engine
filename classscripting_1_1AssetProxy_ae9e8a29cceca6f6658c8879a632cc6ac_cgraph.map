@@ -1,0 +1,5 @@
+<map id="scripting::AssetProxy::path" name="scripting::AssetProxy::path">
+<area shape="rect" id="Node000001" title="asset:path() in Lua" alt="" coords="5,5,164,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="212,5,361,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,25,199,27,194,28,164,30"/>
+</map>

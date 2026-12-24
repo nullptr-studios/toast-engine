@@ -1,0 +1,37 @@
+<map id="assets::AssetManager::AssetManager" name="assets::AssetManager::AssetManager">
+<area shape="rect" id="Node000001" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="514,519,678,563"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="273,428,466,456"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="527,513,403,459,403,454,532,511"/>
+<area shape="rect" id="Node000028" href="$classassets_1_1AssetManager.html#a48777d56402a8a54a22bbf19adb99da7" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="287,519,452,563"/>
+<area shape="poly" id="edge18_Node000001_Node000028" title=" " alt="" coords="496,551,452,552,451,547,502,549"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1extensions_1_1ExtensionManager.html#ab1d7dfeb206291118109194c894022e4" title="Loads an entry&#39;s library, checks its ABI, registers its types, mounts its assets and calls init()." alt="" coords="13,29,217,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="362,413,350,347,325,260,307,213,284,168,256,125,223,88,210,77,208,72,226,84,261,122,289,165,312,211,331,258,355,346,367,414"/>
+<area shape="rect" id="Node000012" href="$node__command_8cpp.html#a66a03961f1f3314ad64ae042d42c5e99" title="Completes an asset URI one level at a time." alt="" coords="10,98,220,126"/>
+<area shape="poly" id="edge4_Node000002_Node000012" title=" " alt="" coords="360,413,346,355,321,280,302,241,280,204,254,169,223,139,208,128,206,123,226,135,258,165,285,201,307,239,326,278,352,354,366,414"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1extensions_1_1ExtensionManager.html#aa2d2a334e5dba8cc681af31f4f9504a0" title="Undoes activate(): unload() if loaded, destroy(), delete the instance, unload the module and free the..." alt="" coords="5,173,225,218"/>
+<area shape="poly" id="edge5_Node000002_Node000013" title=" " alt="" coords="354,414,334,375,306,326,268,275,223,232,206,221,204,216,226,228,272,272,310,323,339,372,359,415"/>
+<area shape="rect" id="Node000016" href="$asset__manager_8cpp.html#a275c79e3eb596dcf1b2e6dabbadd19e6" title="Finds assets by file name, ignoring the folder." alt="" coords="39,242,191,270"/>
+<area shape="poly" id="edge7_Node000002_Node000016" title=" " alt="" coords="349,416,298,350,263,314,223,285,192,270,190,265,226,280,267,310,302,346,354,415"/>
+<area shape="rect" id="Node000017" href="$asset__manager_8cpp.html#ae4ec2dc629d554f52f68e61bf2324413" title="Returns every UID in the manifest whose type is type." alt="" coords="46,294,184,322"/>
+<area shape="poly" id="edge8_Node000002_Node000017" title=" " alt="" coords="340,418,289,377,257,355,224,337,186,323,184,318,226,332,260,351,292,373,345,417"/>
+<area shape="rect" id="Node000018" href="$asset__manager_8cpp.html#a0fd20404003add7788e595ecdbfd332c" title="Loads the asset with uid, or returns the cached one." alt="" coords="65,346,165,374"/>
+<area shape="poly" id="edge9_Node000002_Node000018" title=" " alt="" coords="318,423,224,389,166,373,164,368,225,384,323,421"/>
+<area shape="rect" id="Node000019" href="$data__schema__codegen_8cpp.html#a6767e0c35b9f1671bec06b5f849d7a9a" title="Loads every schema asset in the manifest and names it." alt="" coords="8,398,222,426"/>
+<area shape="poly" id="edge10_Node000002_Node000019" title=" " alt="" coords="255,430,223,427,221,422,259,428"/>
+<area shape="rect" id="Node000020" href="$node__command_8cpp.html#a78bd442d1dd8c536c0fb4a9881e54724" title="Parses one argument for a reflected function parameter." alt="" coords="33,449,197,494"/>
+<area shape="poly" id="edge11_Node000002_Node000020" title=" " alt="" coords="255,457,199,465,196,460,259,454"/>
+<area shape="rect" id="Node000021" href="$asset__manager_8cpp.html#a23f9e232d6837421b497e975d65a9b0b" title="Puts prefab into the cache as the loaded copy of uid." alt="" coords="34,518,196,546"/>
+<area shape="poly" id="edge12_Node000002_Node000021" title=" " alt="" coords="324,465,279,488,226,509,188,520,185,515,224,504,277,483,328,462"/>
+<area shape="rect" id="Node000022" href="$asset__manager_8cpp.html#a7092a94b515dd0729d2eb4f1c69d924e" title="Writes a loaded asset back to its file in editor format." alt="" coords="64,570,166,598"/>
+<area shape="poly" id="edge13_Node000002_Node000022" title=" " alt="" coords="329,466,274,508,252,535,242,547,226,559,197,572,168,580,165,575,195,567,223,555,238,543,248,532,271,504,333,463"/>
+<area shape="rect" id="Node000023" href="$asset__manager_8cpp.html#aedc6a82fe444b592082d1ab830630fd0" title="Writes raw bytes to a virtual path, creating folders as needed." alt="" coords="45,622,185,650"/>
+<area shape="poly" id="edge14_Node000002_Node000023" title=" " alt="" coords="323,466,299,485,275,508,259,535,254,561,246,586,226,611,207,623,186,631,184,626,205,618,223,607,242,584,248,559,254,533,271,505,296,481,327,463"/>
+<area shape="rect" id="Node000024" href="$asset__manager_8cpp.html#a827301b638a5f2e8b3cf43634913ff5c" title="Reads a file by virtual path without logging a miss." alt="" coords="36,674,194,702"/>
+<area shape="poly" id="edge15_Node000002_Node000024" title=" " alt="" coords="321,466,298,485,275,508,263,529,257,548,255,587,251,625,242,644,226,663,195,681,193,677,223,659,238,641,246,623,250,587,252,547,258,526,271,505,294,481,325,462"/>
+<area shape="rect" id="Node000025" href="$classassets_1_1AssetManager.html#a267fe0e35247451a287e7a2313365fc4" title="Returns the manifest type of uid." alt="" coords="33,725,197,770"/>
+<area shape="poly" id="edge16_Node000002_Node000025" title=" " alt="" coords="320,466,297,484,275,508,260,536,254,562,255,613,256,638,254,663,245,689,227,715,199,735,196,730,223,711,241,686,249,662,251,638,250,613,249,561,255,534,270,505,293,480,324,462"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="155,15,141,10,115,8,91,10,76,15,70,21,72,29,67,29,65,19,73,10,90,5,115,3,142,5,160,13"/>
+<area shape="poly" id="edge6_Node000013_Node000013" title=" " alt="" coords="155,159,141,154,115,152,91,154,76,159,70,165,72,173,67,173,65,163,73,154,90,149,115,147,142,149,160,157"/>
+<area shape="poly" id="edge17_Node000025_Node000001" title=" " alt="" coords="205,717,224,711,406,631,548,565,553,563,408,636,226,715,207,723"/>
+<area shape="poly" id="edge19_Node000028_Node000001" title=" " alt="" coords="466,529,516,532,511,533,467,535"/>
+</map>

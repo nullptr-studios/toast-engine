@@ -1,0 +1,11 @@
+<map id="toast::World::lateTick" name="toast::World::lateTick">
+<area shape="rect" id="Node000001" title="Runs late_fixed_tick, then late_tick; called once per frame, after all fixed steps &#160;&lt;span class=&quot;toas..." alt="" coords="5,83,165,111"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="213,75,366,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,94,200,96,195,98,165,100"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptDispatch.html#ac9d818c9acc76d9a0a9b047873f18b20" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="414,5,593,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,72,415,56,420,55,361,77"/>
+<area shape="rect" id="Node000192" href="$classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it." alt="" coords="427,75,580,119"/>
+<area shape="poly" id="edge3_Node000002_Node000192" title=" " alt="" coords="366,94,414,97,409,97,367,100"/>
+<area shape="rect" id="Node000194" href="$classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" title="Runs one wave through runJobs() and waits for it." alt="" coords="427,144,580,189"/>
+<area shape="poly" id="edge4_Node000002_Node000194" title=" " alt="" coords="361,117,421,139,415,139,360,123"/>
+</map>

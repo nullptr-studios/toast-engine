@@ -1,0 +1,13 @@
+<map id="event::ExtensionsChanged" name="event::ExtensionsChanged">
+<area shape="rect" id="Node000001" title="The set of active extensions changed (after activateAll(), a recompile, enable or disable),..." alt="" coords="5,301,200,328"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="8,207,197,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,265,105,301,100,299,101,269"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="34,5,193,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,45,86,106,85,133,87,160,98,206,92,206,82,160,79,133,81,106,100,50"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="96,106,237,134"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="128,44,162,105,157,106,127,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="238,5,298,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="279,46,288,78,292,114,288,151,273,184,261,194,243,202,198,215,196,210,242,197,258,189,268,181,283,150,287,114,283,79,277,51"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="242,46,182,107,178,104,246,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="117,144,107,159,100,182,101,207,95,206,95,182,102,156,120,140"/>
+</map>

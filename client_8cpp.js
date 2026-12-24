@@ -1,0 +1,27 @@
+var client_8cpp =
+[
+    [ "discord::_detail::configure", "client_8cpp.html#aba77395fdab5c513409f2008851ee2ec", null ],
+    [ "discord::_detail::registerLaunch", "client_8cpp.html#aaced450367211249c2afdb18065ea4bf", null ],
+    [ "discord::_detail::setStatus", "client_8cpp.html#aa18051b7a5dfcc42269a1d227f5f0d9b", null ],
+    [ "discord::_detail::connectWith", "client_8cpp.html#a96d309a590b2717289b313a7b20c8444", null ],
+    [ "discord::_detail::refresh", "client_8cpp.html#aef7caedbb0c9a84e542d96eacb45d951", null ],
+    [ "discord::_detail::tick", "client_8cpp.html#a5922d14498d41b82f05c27750c7dacb0", null ],
+    [ "discord::_detail::sdkVersion", "client_8cpp.html#aa22010b807c7fc25e274265cb95a54a8", null ],
+    [ "discord::client", "toast-discord_2src_2discord_2sdk_8hpp.html#a585b8397067b4972c247bce5a0ff94f2", null ],
+    [ "discord::start", "discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2", null ],
+    [ "discord::stop", "discord_8hpp.html#aaec16f47a9a99cf877a137057bd76ed5", null ],
+    [ "discord::status", "discord_8hpp.html#a14dfb817f4cdce1995b5d34a6ea168de", null ],
+    [ "discord::statusText", "discord_8hpp.html#a96906868bcdf3274e513161064dd0963", null ],
+    [ "discord::isOnline", "discord_8hpp.html#aebec7bbbc756748a3da7a11d275b96b1", null ],
+    [ "discord::signIn", "discord_8hpp.html#a58ee2cc68dad104aac7d5454d3a6cd18", null ],
+    [ "discord::signOut", "discord_8hpp.html#a340c12016fadd35e2272090ea45a6ac9", null ],
+    [ "discord::hasSavedToken", "discord_8hpp.html#ac56fb512edddb7a001e05656d6aa0eed", null ],
+    [ "discord::presence::set", "namespacediscord_1_1presence.html#aace9ee9618829e30fd854ff366f7184a", null ],
+    [ "discord::presence::clear", "namespacediscord_1_1presence.html#ae0f49ae85b1ea4bb083c234bdbd4744a", null ],
+    [ "discord::presence::current", "namespacediscord_1_1presence.html#a961491bb6ce5fc59d4fe29495296090c", null ],
+    [ "discord::_detail::received", "client_8cpp.html#adf4990f770dde746cf81a0a6d13dc313", null ],
+    [ "discord::invites::send", "namespacediscord_1_1invites.html#ac54ffd70fe1b1d4aa68dd17e75eaf60a", null ],
+    [ "discord::invites::requestJoin", "namespacediscord_1_1invites.html#a832b19966cb1511129a2b0f1724cc2a8", null ],
+    [ "discord::invites::accept", "namespacediscord_1_1invites.html#a3f0d1fe41e0a536ff74ab8502aeb9df8", null ],
+    [ "discord::invites::pending", "namespacediscord_1_1invites.html#ada275f7b2d6209f3ad4da7856ed763d7", null ]
+];

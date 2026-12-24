@@ -1,0 +1,5 @@
+<map id="toast::GizmoProjection::toPixels" name="toast::GizmoProjection::toPixels">
+<area shape="rect" id="Node000001" title="Projects a world point to viewport pixels." alt="" coords="221,5,390,50"/>
+<area shape="rect" id="Node000002" href="$gizmo__pick_8hpp.html#a50f3b42195fce2d063ef1fd597fc366a" title="Builds the projection data for a gizmo at origin." alt="" coords="5,14,173,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,28,173,30,173,25,208,27"/>
+</map>

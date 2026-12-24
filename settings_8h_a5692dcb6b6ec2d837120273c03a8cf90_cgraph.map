@@ -1,0 +1,10 @@
+<map id="toast_settings_get_text" name="toast_settings_get_text">
+<area shape="rect" id="Node000001" title="Returns a setting&#39;s current value as text, in the same format the config files use." alt="" coords="5,65,180,93"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="52,65,46,56,51,47,67,41,93,39,120,41,137,49,131,51,119,46,92,44,68,46,54,51,51,56,57,64"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="228,5,429,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,62,227,42,258,36,253,38,228,47,150,67"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1params_1_1ParamBase.html#a90ac73a1b53fa4f1cd590c5f0fcc96b4" title="Returns the names of an integer param&#39;s values." alt="" coords="232,57,424,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,77,219,78,214,80,180,82"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1params_1_1ParamBase.html#a871af2b0a4ccc4db7c42e3aff084d0fb" title="Returns the value Typed." alt="" coords="232,126,424,171"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="142,91,238,120,233,122,142,96"/>
+</map>

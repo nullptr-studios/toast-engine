@@ -1,0 +1,47 @@
+<map id="toast::extensions::ExtensionManager::Entry" name="toast::extensions::ExtensionManager::Entry">
+<area shape="rect" id="Node000001" title="Everything the manager knows about one extension, from where it comes from to its live instance." alt="" coords="807,701,991,746"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1ExtensionManifest.html" title="The parsed .toast manifest of an extension (or of a project, whose lib/ folder is its game extension)..." alt="" coords="433,340,616,368"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="588,371,617,385,670,418,709,448,744,483,785,531,818,575,848,622,890,701,885,700,843,625,814,578,781,534,740,487,706,452,667,423,615,390,589,376"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="55,124,141,152"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="125,113,166,86,214,65,268,51,312,46,356,51,409,65,533,107,582,128,625,153,665,183,704,220,743,265,785,320,816,370,840,423,859,478,874,532,892,631,899,702,894,699,887,632,869,534,854,479,835,425,811,372,781,323,739,268,700,224,662,187,622,158,579,133,531,112,408,70,355,56,312,52,269,56,216,70,169,90,130,116"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="125,159,168,192,216,224,268,249,311,263,355,275,410,295,498,338,493,341,408,300,353,280,309,268,266,254,213,229,165,197,127,165"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="14,406,182,451"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="196,433,301,428,355,419,408,403,419,395,431,385,478,366,474,370,434,390,423,399,410,408,357,424,301,433,199,438"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,355,191,382"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="181,346,189,340,197,330,199,318,203,306,213,296,237,285,266,276,337,267,418,268,506,276,592,292,671,313,738,340,764,356,785,372,818,410,844,454,863,500,878,548,895,636,900,702,895,700,889,637,873,549,858,502,839,456,813,413,781,376,761,360,735,345,670,318,591,297,505,281,418,273,337,273,267,282,239,290,216,300,208,309,205,320,201,332,193,344,186,349"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="205,371,305,372,408,368,437,367,432,370,409,374,305,377,208,376"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="55,303,141,330"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="156,319,434,344,430,348,158,324"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="73,515,123,542"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="137,531,409,567,513,579,559,585,617,598,702,626,784,662,858,700,853,701,782,667,700,631,615,603,558,590,513,584,408,573,139,536"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="137,527,206,524,286,519,360,506,388,497,407,486,416,475,420,464,419,439,418,413,422,399,431,385,461,366,458,370,435,389,427,401,423,413,425,439,425,464,421,477,410,490,390,502,361,512,287,524,206,530,140,531"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="21,627,175,654"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="190,639,310,643,458,652,621,667,783,690,822,700,817,701,783,695,620,672,458,657,309,648,192,644"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="189,625,254,613,318,597,373,578,393,567,407,556,420,535,424,515,419,474,413,431,417,408,431,385,459,366,456,370,435,389,422,410,418,431,424,473,430,515,425,537,411,559,396,572,375,583,320,602,255,618,192,630"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1extensions_1_1Library.html" title="An owned handle to a loaded shared library, unloads on destruction." alt="" coords="454,701,595,746"/>
+<area shape="poly" id="edge16_Node000014_Node000011" title=" " alt="" coords="144,658,215,682,322,699,456,715,451,718,321,704,214,687,146,663"/>
+<area shape="rect" id="Node000012" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="463,779,586,806"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="600,781,782,751,818,745,813,747,784,756,601,786"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="47,812,149,840"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="164,818,464,795,461,800,165,823"/>
+<area shape="rect" id="Node000016" href="$structtoast_1_1ExtensionEntry.html" title="What toast_extension_entry() returns: the ABI check and the three functions the engine needs." alt="" coords="444,919,604,946"/>
+<area shape="poly" id="edge18_Node000016_Node000013" title=" " alt="" coords="164,835,409,881,455,898,497,918,492,919,453,903,408,886,165,840"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="610,721,809,722,804,724,611,726"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="68,728,128,756"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="143,741,264,743,408,738,455,734,451,737,409,743,264,748,145,746"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="573,910,671,865,782,806,828,775,868,748,872,745,831,779,784,811,674,870,576,915"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="48,975,148,1002"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="162,984,278,977,408,960,479,946,474,948,409,966,278,982,164,989"/>
+<area shape="rect" id="Node000018" href="$classtoast_1_1Extension.html" title="Base class of the one object every extension library exports." alt="" coords="35,1052,161,1080"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="176,1070,287,1072,348,1069,408,1061,524,1036,570,1022,612,1006,651,985,691,959,781,884,814,849,843,811,884,748,888,744,847,814,818,853,785,888,694,963,654,990,614,1011,572,1027,525,1041,409,1066,349,1074,287,1078,177,1076"/>
+<area shape="poly" id="edge20_Node000016_Node000018" title=" " alt="" coords="176,1060,288,1045,349,1031,408,1011,436,997,464,979,506,948,510,945,467,983,439,1001,410,1016,351,1036,289,1050,178,1065"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="65,919,131,946"/>
+<area shape="poly" id="edge21_Node000016_Node000019" title=" " alt="" coords="146,930,445,930,442,935,147,935"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="441,1137,608,1182"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="623,1171,664,1171,706,1165,746,1152,781,1130,803,1103,822,1060,840,1007,855,948,879,831,893,748,897,744,884,832,860,950,845,1009,827,1062,807,1105,785,1134,748,1157,707,1170,664,1176,623,1176"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="20,1181,176,1209"/>
+<area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="191,1185,441,1164,440,1169,192,1190"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="441,1206,608,1251"/>
+<area shape="poly" id="edge26_Node000022_Node000021" title=" " alt="" coords="171,1210,215,1218,333,1226,444,1230,438,1231,333,1232,214,1223,171,1216"/>
+<area shape="poly" id="edge25_Node000001_Node000022" title=" " alt="" coords="623,1242,664,1242,706,1237,746,1224,781,1202,806,1169,827,1118,845,1054,860,984,882,845,894,748,897,744,887,846,866,985,850,1056,832,1120,810,1172,785,1206,748,1229,707,1242,664,1248,623,1247"/>
+</map>

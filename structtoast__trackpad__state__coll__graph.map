@@ -1,0 +1,7 @@
+<map id="toast_trackpad_state" name="toast_trackpad_state">
+<area shape="rect" id="Node000001" title="What a gesture did since the last drain, laid out for the editor." alt="" coords="5,151,164,178"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="11,5,62,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="39,46,46,86,59,126,75,150,69,151,54,128,41,87,37,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="85,5,180,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="129,47,106,128,94,152,90,149,101,126,124,49"/>
+</map>

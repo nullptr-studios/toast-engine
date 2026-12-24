@@ -1,0 +1,22 @@
+<map id="scripting::LuaState::Entry" name="scripting::LuaState::Entry">
+<area shape="rect" id="Node000001" title="One interpreter and its lock state." alt="" coords="731,176,873,221"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="425,17,518,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="533,24,575,25,620,31,666,43,708,63,738,87,762,117,794,176,789,175,758,120,734,91,706,67,664,48,619,36,574,31,534,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="392,73,550,100"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="566,88,637,99,708,121,748,146,782,176,777,175,745,150,706,126,636,104,566,93"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="369,129,574,156"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="589,151,708,169,733,177,728,177,706,174,589,156"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,157,138,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="153,162,370,147,367,152,154,167"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="376,185,566,212"/>
+<area shape="poly" id="edge10_Node000010_Node000005" title=" " alt="" coords="132,186,162,191,273,200,378,202,373,204,272,205,161,197,134,191"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="452,241,491,268"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="506,250,597,243,706,226,733,222,738,221,708,231,598,248,507,255"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="426,297,517,324"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="532,307,617,299,662,288,706,273,746,248,778,222,782,220,749,252,708,278,664,293,618,304,533,313"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="374,348,569,393"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="584,368,647,357,677,346,706,332,735,307,758,277,790,222,794,219,763,280,739,311,708,336,679,351,648,362,585,374"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="7,357,136,384"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="151,368,373,368,373,373,151,373"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="582,196,733,198,728,199,582,201"/>
+</map>

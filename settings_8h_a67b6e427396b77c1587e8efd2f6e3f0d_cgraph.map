@@ -1,0 +1,6 @@
+<map id="toast_settings_save" name="toast_settings_save">
+<area shape="rect" id="Node000001" title="Writes every dirty group to disk, waits up to 2 s." alt="" coords="5,29,157,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="42,29,36,20,41,11,56,5,81,3,107,5,123,14,118,14,106,10,81,8,58,10,45,15,42,20,48,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="205,29,406,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,41,192,43,187,43,157,46"/>
+</map>

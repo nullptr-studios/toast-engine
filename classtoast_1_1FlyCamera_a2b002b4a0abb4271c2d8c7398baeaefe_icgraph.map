@@ -1,0 +1,7 @@
+<map id="toast::FlyCamera::stop" name="toast::FlyCamera::stop">
+<area shape="rect" id="Node000001" title="Hands the camera back to the game and lets go of WASD, does nothing when it isn&#39;t flying." alt="" coords="219,36,388,64"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1FlyCamera.html#a995bc6dc74f2fd6540b5d41c6394f179" title="Starts or stops with the setting, then moves and pushes the camera." alt="" coords="5,5,171,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,36,171,34,171,28,206,35"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1FlyCamera.html#aa6045b5b11fb8eaad343a22f813cd4ee" title="Clears the camera override if it was flying." alt="" coords="17,57,159,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,64,160,72,159,67,206,63"/>
+</map>

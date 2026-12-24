@@ -1,0 +1,5 @@
+<map id="event::Listener" name="event::Listener">
+<area shape="rect" id="Node000001" title="Owns a set of event subscriptions and removes them all when destroyed." alt="" coords="5,106,124,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="7,5,122,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,47,67,106,62,105,62,50"/>
+</map>

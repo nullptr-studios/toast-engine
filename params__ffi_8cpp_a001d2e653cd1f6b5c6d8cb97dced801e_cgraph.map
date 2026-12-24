@@ -1,0 +1,6 @@
+<map id="toast_settings_get_default_text" name="toast_settings_get_default_text">
+<area shape="rect" id="Node000001" title="Returns a setting&#39;s default value as text." alt="" coords="5,29,147,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="34,28,33,19,40,10,54,5,76,3,100,5,115,14,110,15,98,10,76,8,56,10,43,15,38,21,39,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1params_1_1Registry.html#aa924f8be5e2ee0aa726e3df8832012ee" title="Returns the process&#45;wide registry." alt="" coords="195,38,396,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,49,181,51,176,52,147,54"/>
+</map>

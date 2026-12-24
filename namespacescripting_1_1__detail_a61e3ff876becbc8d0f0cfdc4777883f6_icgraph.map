@@ -1,0 +1,22 @@
+<map id="scripting::_detail::scriptInstanceIndex" name="scripting::_detail::scriptInstanceIndex">
+<area shape="rect" id="Node000001" title="__index of a script&#39;s self: runs only for keys the table itself doesn&#39;t have" alt="" coords="660,93,817,138"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="773,78,761,74,738,72,718,74,705,79,700,85,701,94,696,91,695,83,702,74,717,69,739,67,763,69,778,78"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptInstance.html#af765d4cd1d80fbe7e4c47a99ae99bbde" title="Sets __index/__newindex on self so missing keys fall through to the node." alt="" coords="428,28,605,73"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="643,89,595,76,595,71,648,88"/>
+<area shape="rect" id="Node000008" href="$namespacescripting.html#ad16c6748a7988545ba49c3db828524b7" title="The node behind a script&#39;s self table." alt="" coords="421,143,612,171"/>
+<area shape="poly" id="edge3_Node000001_Node000008" title=" " alt="" coords="643,134,595,145,594,140,648,132"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="196,5,373,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="410,41,374,39,373,34,415,39"/>
+<area shape="poly" id="edge4_Node000008_Node000008" title=" " alt="" coords="553,128,541,124,517,122,494,124,481,129,478,134,483,143,478,142,472,134,477,125,492,119,517,117,543,119,558,128"/>
+<area shape="rect" id="Node000009" href="$namespacescripting_1_1__detail.html#a4112a6030c9008acc2c440fae0e829b1" title="Reads a node from a Node userdata, a script self table, or nil (no node)." alt="" coords="207,75,362,119"/>
+<area shape="poly" id="edge5_Node000008_Node000009" title=" " alt="" coords="443,139,362,120,362,114,448,138"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,219,148,263"/>
+<area shape="poly" id="edge6_Node000008_Node000010" title=" " alt="" coords="403,156,303,165,249,173,196,185,154,201,116,220,113,216,152,196,195,180,248,168,302,160,408,154"/>
+<area shape="rect" id="Node000145" href="$namespacetoast_1_1lua_1_1__detail.html#add777cb38deb2394fc2aa21a20771204" title="Reads a Node or a script self; nil gives an empty box." alt="" coords="217,219,352,263"/>
+<area shape="poly" id="edge7_Node000008_Node000145" title=" " alt="" coords="464,176,349,221,348,216,459,178"/>
+<area shape="rect" id="Node000148" href="$namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" title="Reads a Lua value as a node: a node handle, or a script&#39;s self." alt="" coords="200,311,369,339"/>
+<area shape="poly" id="edge9_Node000008_Node000148" title=" " alt="" coords="492,180,438,229,374,278,315,313,313,308,372,273,435,225,487,182"/>
+<area shape="poly" id="edge8_Node000145_Node000145" title=" " alt="" coords="317,204,305,200,284,197,265,199,253,204,248,210,249,219,245,217,243,209,250,200,264,194,284,192,307,195,322,203"/>
+<area shape="poly" id="edge10_Node000148_Node000010" title=" " alt="" coords="231,306,133,267,134,261,236,304"/>
+<area shape="poly" id="edge11_Node000148_Node000148" title=" " alt="" coords="318,295,307,292,284,290,263,292,251,297,248,302,253,312,248,310,243,302,247,293,262,287,284,285,309,287,324,296"/>
+</map>

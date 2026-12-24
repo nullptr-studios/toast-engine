@@ -1,0 +1,5 @@
+<map id="toast::Node::rootUnlocked" name="toast::Node::rootUnlocked">
+<area shape="rect" id="Node000001" title="root() for callers that already hold the tree lock" alt="" coords="184,5,374,33"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Node.html#a666186f691b352223f039060d7d1d2a9" title="Returns the root of the prefab instance this node belongs to." alt="" coords="5,5,136,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,19,136,22,136,17,171,19"/>
+</map>

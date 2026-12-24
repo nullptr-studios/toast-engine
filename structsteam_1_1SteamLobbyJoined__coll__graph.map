@@ -1,0 +1,21 @@
+<map id="steam::SteamLobbyJoined" name="steam::SteamLobbyJoined">
+<area shape="rect" id="Node000001" title="lobby::create() or lobby::join() finished" alt="" coords="233,364,425,391"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="5,224,205,268"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,274,309,362,304,365,154,279"/>
+<area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="32,5,191,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,50,85,106,83,138,86,169,100,223,94,223,81,170,78,138,80,106,101,45"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="94,114,236,142"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="125,44,161,113,156,114,124,49"/>
+<area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="235,5,295,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="275,45,285,81,289,121,285,163,278,183,267,202,243,217,206,229,204,224,241,212,263,198,273,181,280,162,284,121,280,82,273,50"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="241,47,179,116,175,112,244,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="125,153,108,176,102,199,103,224,98,223,97,199,104,173,128,149"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="228,232,331,260"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="287,273,309,339,322,364,317,362,304,341,284,277"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="355,232,404,260"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="375,273,353,341,339,365,336,361,348,339,370,276"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="428,232,515,260"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="468,273,455,310,432,342,413,356,390,366,389,361,410,351,428,338,450,307,464,276"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="402,106,541,151"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="473,164,474,233,469,230,470,169"/>
+</map>

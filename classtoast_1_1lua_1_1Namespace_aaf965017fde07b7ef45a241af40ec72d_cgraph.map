@@ -1,0 +1,12 @@
+<map id="toast::lua::Namespace::value" name="toast::lua::Namespace::value">
+<area shape="rect" id="Node000001" title="Sets path.name to a constant, converted with Convert." alt="" coords="5,64,173,109"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#ac0ca5391bdc4a4a2f66d654649bd473b" title="Records a value entry." alt="" coords="221,29,388,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,70,208,67,203,68,174,75"/>
+<area shape="rect" id="Node000188" href="$classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd" title=" " alt="" coords="221,99,388,143"/>
+<area shape="poly" id="edge4_Node000001_Node000188" title=" " alt="" coords="173,97,208,105,202,105,173,103"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="452,29,587,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="388,49,440,51,434,52,389,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="479,27,477,19,484,10,498,5,520,3,543,5,558,14,553,14,542,10,520,8,500,10,487,15,482,21,483,30"/>
+<area shape="rect" id="Node000189" href="$classtoast_1_1lua_1_1Namespace.html#aea1b828d90587fcceb00bbf5c5c7e6a9" title=" " alt="" coords="436,99,603,143"/>
+<area shape="poly" id="edge5_Node000188_Node000189" title=" " alt="" coords="388,118,423,121,417,121,389,124"/>
+</map>

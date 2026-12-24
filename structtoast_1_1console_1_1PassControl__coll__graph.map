@@ -1,0 +1,10 @@
+<map id="toast::console::PassControl" name="toast::console::PassControl">
+<area shape="rect" id="Node000001" title="Hooks that let set list and toggle render passes under renderer.pass." alt="" coords="623,91,819,118"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="359,34,547,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="562,78,626,90,621,90,562,83"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,95,108,122"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,95,131,94,359,70,358,75,132,99,124,100"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="366,119,540,181"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="94,127,132,141,192,152,253,157,368,158,362,158,253,162,191,157,131,146,94,132"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="555,130,632,119,638,119,556,135"/>
+</map>

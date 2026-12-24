@@ -1,0 +1,5 @@
+<map id="steam::cloud::Quota" name="steam::cloud::Quota">
+<area shape="rect" id="Node000001" title="Space the user has for this game." alt="" coords="5,128,158,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="30,5,133,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,47,84,128,79,127,79,50"/>
+</map>

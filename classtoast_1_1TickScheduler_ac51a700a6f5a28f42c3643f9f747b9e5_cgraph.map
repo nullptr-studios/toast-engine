@@ -1,0 +1,5 @@
+<map id="toast::TickScheduler::registerInteraction" name="toast::TickScheduler::registerInteraction">
+<area shape="rect" id="Node000001" title="Records that two nodes touch each other&#39;s Lua, both ways." alt="" coords="5,5,159,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptRuntime.html#a4808a2de43f42a53b25bfd031285622e" title="Invalidates cached tick plans (toast::lua::invalidatePlacement() calls this)." alt="" coords="207,5,414,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,25,194,27,188,28,159,30"/>
+</map>

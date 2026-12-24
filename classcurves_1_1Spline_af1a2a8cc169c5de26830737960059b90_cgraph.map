@@ -1,0 +1,5 @@
+<map id="curves::Spline::operator=" name="curves::Spline::operator=">
+<area shape="rect" id="Node000001" title="Replaces this spline with another, which is left without data and not valid()." alt="" coords="5,5,192,33"/>
+<area shape="rect" id="Node000002" href="$classcurves_1_1Spline.html#af54db937af0e53e5381aadd95f0af34c" title="Creates an empty spline, valid() is false and eval() returns 0." alt="" coords="240,5,400,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,17,227,19,222,19,192,22"/>
+</map>

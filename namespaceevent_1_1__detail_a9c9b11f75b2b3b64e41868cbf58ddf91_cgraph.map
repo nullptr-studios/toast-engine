@@ -1,0 +1,4 @@
+<map id="event::_detail::deferDelete" name="event::_detail::deferDelete">
+<area shape="rect" id="Node000001" title="Destroys p now, or after the current dispatch if one is running on any thread." alt="" coords="5,29,201,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="69,28,64,20,68,11,81,5,103,3,126,5,140,14,135,14,125,10,103,8,83,10,72,15,69,20,74,29"/>
+</map>

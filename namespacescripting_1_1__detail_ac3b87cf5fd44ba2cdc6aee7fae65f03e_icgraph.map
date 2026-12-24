@@ -1,0 +1,10 @@
+<map id="scripting::_detail::markQueued" name="scripting::_detail::markQueued">
+<area shape="rect" id="Node000001" title="Counts a job queued for an interpreter." alt="" coords="458,40,587,85"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="554,24,543,21,523,19,504,21,492,25,488,31,488,41,484,38,483,30,489,21,503,15,523,13,544,16,559,25"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1ScriptDispatch.html#ac9694c99f5b01a2c896ffd938ae4d2cc" title="Queues work that has to run while holding interpreter vm_index." alt="" coords="231,40,410,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="440,63,411,65,410,60,445,62"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1ScriptRuntime.html#a9694b2a7f4c4478e746a69732db7306e" title="Queues work on ScriptDispatch for this runtime&#39;s interpreter." alt="" coords="5,5,183,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,47,183,44,183,39,218,46"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="12,75,176,119"/>
+<area shape="poly" id="edge3_Node000002_Node000010" title=" " alt="" coords="213,79,177,87,176,82,218,78"/>
+</map>

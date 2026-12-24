@@ -1,0 +1,8 @@
+<map id="assets::AssetManager::reloadManifest" name="assets::AssetManager::reloadManifest">
+<area shape="rect" id="Node000001" title="Frees unused assets, then rebuilds the manifest from the active database and the core mounts." alt="" coords="459,5,623,50"/>
+<area shape="rect" id="Node000002" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="247,5,411,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="441,37,411,39,411,34,446,37"/>
+<area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="426,16,461,19,456,19,427,21"/>
+<area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a6072d6756083fd20a5ae94f68bc8cfd4" title="Returns the instance, asserts if there isn&#39;t one." alt="" coords="5,14,199,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,28,199,30,199,25,234,27"/>
+</map>
