@@ -415,6 +415,8 @@ struct Session::Impl {
 		if (arguments.value("noDebug", false)) {
 			throw std::runtime_error(k_only_debug);
 		}
+		// a client that says it's debugging needs no other proof, see configurationDone
+		breakpoints_sent = breakpoints_sent || arguments.contains("noDebug");
 		if (!arguments.contains("project") || !arguments["project"].is_string()) {
 			throw std::runtime_error("\"project\" is missing: the folder of the game, or its .toast file");
 		}

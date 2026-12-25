@@ -34,6 +34,7 @@ end
 ---@value toast.namespace string C++ namespace of the generated code, default "toast"
 ---@value toast.register_fn string Name of the generated registration function, default "registerModuleTypes"
 ---@value toast.reflect_input string[] Folders to scan, relative to the xmake.lua; default "src"
+---@value toast.lua_sources boolean Link the Lua stubs to the headers by absolute path. Only for stubs that stay on the machine that built them, default off
 ---@value toast.reflect_root string Include root for the generated #include lines, default "src"
 rule("toast.reflect")
 	on_load(function(target)
@@ -91,6 +92,9 @@ rule("toast.reflect")
 			"--lua-stubs", paths.lua_stubs,
 			"--event-lua-stubs", paths.event_stubs,
 		}
+		if target:values("toast.lua_sources") then
+			table.insert(argv, "--lua-sources")
+		end
 		for _, input in ipairs(table.wrap(target:values("toast.reflect_input") or "src")) do
 			table.insert(argv, "--input")
 			table.insert(argv, path.join(target:scriptdir(), input))

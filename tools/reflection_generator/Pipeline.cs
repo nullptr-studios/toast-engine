@@ -77,11 +77,12 @@ internal sealed class Pipeline(Options options)
 					new CppOutput(templates, options.Output, options.RegisterFn, options.SplitTypeInfo, options.ApiMacro).Write(ordered, events, structs, assets);
 
 					Step("lua stubs");
+					var lua = new LuaOutput(templates, options.LuaSources ? options.IncludeRoot : null);
 					if (options.LuaStubs is { } luaStubs) {
-						WriteOrWarn(luaStubs, LuaOutput.NodeStubs(templates, ordered, structs));
+						WriteOrWarn(luaStubs, lua.NodeStubs(ordered, structs));
 					}
 					if (options.EventLuaStubs is { } eventLuaStubs) {
-						WriteOrWarn(eventLuaStubs, LuaOutput.EventStubs(templates, events));
+						WriteOrWarn(eventLuaStubs, lua.EventStubs(events));
 					}
 				});
 		} finally {

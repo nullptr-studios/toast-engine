@@ -229,6 +229,7 @@ in, all in one place:
 |---|---|---|---|
 | `toast.public_headers` | you set | none | Extra headers to publish (relative to `src/`). Same as `add_toast_public_headers`. |
 | `toast.bin_files` | you set | none | Extra runtime files for `bin/`. Same as `add_toast_bin_files`. |
+| `toast.lua_sources` | set by the rule | `true` | Link the Lua stubs to your headers by absolute path, for Go to Definition. The engine leaves it unset. |
 | `toast.reflect_input` | you set | `src` | Folders the generator scans. |
 | `toast.reflect_root` | you set | `src` | Root of the generated `#include` lines. |
 | `toast.format` | you set | `true` | `false` skips clang-format for this target. |
@@ -390,6 +391,7 @@ reflection_generator
   --api-macro       PHYSICS_API
   --lua-stubs       build/windows/x64/releasedbg/reflect/physics/types.d.lua
   --event-lua-stubs build/windows/x64/releasedbg/reflect/physics/events.d.lua
+  --lua-sources
   --input           C:/dev/mafia-physics/src
 ```
 

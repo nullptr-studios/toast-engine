@@ -151,11 +151,13 @@ internal static class StructParser
 				FieldKinds.Infer(typeName),
 				typeName.Contains("vector<"),
 				fieldAttributes.Without("Reflect"),
-				declaration.Field("default_value")?.Str().Trim()));
+				declaration.Field("default_value")?.Str().Trim()) { Origin = DocReader.Read(declaration, identifier) });
 		}
 
 		_ = includeAll;
-		return new StructType(name, Scope(cls), attributes.Without("ToastStruct"), fields, sourceFile);
+		return new StructType(name, Scope(cls), attributes.Without("ToastStruct"), fields, sourceFile) {
+			Origin = DocReader.Read(cls, cls.Field("name")!),
+		};
 	}
 
 	/**

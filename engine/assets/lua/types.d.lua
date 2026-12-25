@@ -3,39 +3,180 @@
 -- Changes will not persist
 -- ============================================================
 
+---@meta
+
+--- Base class of every object in a world: a named, reflected, scriptable entry in a tree
+---
+--- A node is a heap object owned by an INodeOwner (the World at runtime, a Workspace in the editor). You refer to it
+--- through a `Box<Node>`, a counted handle that stays safe to test after the node is destroyed. Behavior comes from
+--- three places, and they stack: the C++ functions of the node's own type and every reflected base type, then the Lua
+--- scripts attached to it, then whatever its children do.
+---
+--- **Lifecycle**
+---
+--- The engine calls these by name. Declare any of them as a plain member function (they don't need to be `virtual`,
+--- and they can be private); the reflection generator finds them and records them in the type's NodeInfo:
+---
+--- Function          | When it runs                                                    | Thread                |
+--- -------------------|-----------------------------------------------------------------|-----------------------|
+--- `load()`          | After the node is read from a prefab, before the tree is linked | loader thread or pool |
+--- `init()`          | Once the whole prefab tree is built, parents before children    | loader thread         |
+--- `begin()`         | When the tree enters the scene or the global list               | main thread           |
+--- `onEnable()`      | After `begin()`, and every time the node becomes enabled again  | caller of enabled()   |
+--- `earlyTick()`     | Every frame, before transforms are synced                       | wave worker           |
+--- `tick()`          | Every frame                                                     | wave worker           |
+--- `fixedTick()`     | Every fixed step (main thread if `time.fixed.parallel` is off)  | wave worker           |
+--- `lateFixedTick()` | Once per frame after the fixed steps, not once per step         | wave worker           |
+--- `lateTick()`      | Every frame, last                                               | wave worker           |
+--- `onDisable()`     | When the node or an ancestor gets disabled                      | caller of enabled()   |
+--- `end()`           | When the tree leaves the scene (moved to cache or swapped out)  | main thread           |
+--- `destroy()`       | From World::destroyNode(), a frame before the memory is freed   | main thread           |
+---
+--- Every level of the inheritance chain runs its own copy, base first. If `Node3D` and your `Player : Node3D` both
+--- declare `init()`, both run, `Node3D::init()` first. You don't call the base version yourself, and you can't skip it.
+--- Tick-phase functions (`earlyTick` to `lateTick`, plus `editorTick`) only run while enabled() is true; the
+--- lifecycle ones always run.
+---
+--- **Tree and identity**
+---
+--- A node's UID is stable and serialized; it's unique within one prefab, not across the world, so two instances of
+--- the same prefab hold the same child UIDs. Names are for people and for find(); siblings created at runtime get
+--- unique names ("Node", "Node 2", ...), but nothing stops two loaded siblings from sharing one.
+---
+--- **Threads**
+---
+--- Ticks run on the wave executor's worker threads. A node can read and write its own state freely during its tick.
+--- Reading other nodes is only safe if the scheduler knows about it: see addDependsOn() and interactsWith(). Any
+--- function here that walks the tree takes the owner's TreeReadLock, so don't call them while you hold a tree lock.
+---
+--- ```cpp
+--- // spinner.hpp, inside an extension
+--- #include <toast/world/node_3d.hpp>
+---
+--- class [[ToastNode, Icon("Trackball")]] GAME_API Spinner : public toast::Node3D {
+--- public:
+---     [[Reflect, Unit("°/s"), Range(-720, 720)]]
+---     f32 speed = 90.0F;
+---
+---     void tick();    // found by name, no virtual needed
+--- };
+---
+--- // spinner.cpp
+--- #include <toast/time.hpp>
+---
+--- void Spinner::tick() {
+---     const f32 angle = glm::radians(speed * static_cast<f32>(toast::Time::delta()));
+---     rotation = glm::angleAxis(angle, glm::vec3(0.0F, 0.0F, 1.0F)) * rotation;
+--- }
+--- ```
+---
+--- Declared in `toast/world/node.hpp`.
 ---@class Node
+--- Parent link, saved as the parent's UID; prefab loading rebuilds the tree from it
 ---@field parent Node
+--- The prefab this node instances, non-empty only on instance roots
 ---@field source_prefab Prefab
+--- Attached Lua scripts, in run order
 ---@field scripts Script[]
+--- Fires when the node becomes enabled, after the `onEnable()` of every level of its type has run
+---
+--- Carries this node's Box. Listeners run on the thread that changed the flag. Fires once, however deep the
+--- type's inheritance chain is, and before the node's Lua scripts get their `onEnable`.
 ---@field on_enable Signal1<Node>
+--- Fires once when the node becomes disabled, after its `onDisable()` functions
 ---@field on_disable Signal1<Node>
+--- Fires after the node's `begin()` functions, when its tree enters the scene
 ---@field on_begin Signal1<Node>
+--- Fires after the node's `end()` functions, when its tree leaves the scene
 ---@field on_end Signal1<Node>
 
+--- Base class of every object in a world: a named, reflected, scriptable entry in a tree
+---
+--- Declared in `toast/world/node.hpp`.
 ---@type TypeMarker<Node>
 Node = nil
 
+--- A node that exists in the world with a position, rotation and scale
+---
+--- Toast Engine is Z-up and Y-forward: world_up is +Z, world_forward is +Y, world_right is +X.
+---
+--- You can write either the local fields (`position`, `rotation`, `scale`) or the world ones (`world_position`, ...).
+--- Neither applies immediately. syncTransform() compares both against what it saw last time and works out which side
+--- you changed: a local edit recomposes the matrices, a world edit is converted back into local values. The World
+--- syncs every Node3D once per frame, between early_tick and tick, parents first. Between syncs the other side and
+--- the matrices are stale; call syncWorldTransform() if you need fresh values right away.
+---
+--- The transform parent is the nearest Node3D ancestor, skipping plain Nodes in between. It's looked up in `init()`,
+--- which also registers a tick dependency on it, so a Node3D ticks after its transform parent. A chain of N nested
+--- Node3Ds that all tick is therefore N waves deep. If the parent doesn't tick at all, the scheduler drops it and the
+--- ordering with it.
+---
+--- Every Node3D is 1120 bytes (MSVC x64): the 776-byte Node plus six 16-byte-aligned transform values, their six
+--- "previous" copies and two 4x4 matrices.
+---
+--- ```cpp
+--- void Mover::tick() {
+---     position += forward() * speed * static_cast<f32>(Time::delta());   // local space; synced next frame
+--- }
+--- ```
+---
+--- Declared in `toast/world/node_3d.hpp`.
 ---@class Node3D : Node
+--- Position relative to the transform parent, in meters
 ---@field position vec3
+--- Rotation relative to the transform parent
 ---@field rotation quat
+--- Scale relative to the transform parent, values within 0.001 of a whole number are snapped on load
 ---@field scale vec3
+--- World-space position, not saved, writing it moves the node at the next sync
 ---@field world_position vec3
+--- World-space rotation, not saved, writing it rotates the node at the next sync
 ---@field world_rotation quat
+--- World-space scale, decomposed from the world matrix, so it's only exact without skew, not saved
 ---@field world_scale vec3
 
+--- A node that exists in the world with a position, rotation and scale
+---
+--- Declared in `toast/world/node_3d.hpp`.
 ---@type TypeMarker<Node3D>
 Node3D = nil
 
+--- Abstract base for a region of space that contributes settings to whatever is inside or near it
+---
+--- The volume is the unit cube (-0.5 to 0.5 on each axis) transformed by the node's world matrix, so you size it with
+--- `scale`. A target inside gets the full weight; outside, the weight falls off linearly to 0 over
+--- `blend_distance` meters. A global volume ignores position and always applies at its weight.
+---
+--- The engine doesn't drive volumes itself. A system that owns a kind of volume (a post-process stack, an audio mixer)
+--- calls evaluateTargets() on each one with this round's targets, and blends the results by priority. That runs
+--- resetAccumulators() and evaluateTarget() (which subclasses implement) and fires node_entered and node_exited.
+--- Calling the two virtuals directly still works, but then nothing tracks who is inside and the signals stay quiet. The editor
+--- draws the box in debug_color while the volume is enabled.
+---
+--- `Hidden` and `Interface`: it doesn't appear in the editor's add-node menu; only subclasses do.
+---
+--- Declared in `toast/world/volume.hpp`.
 ---@class Volume : Node3D
+--- Color of the debug box
 ---@field debug_color color4
+--- Draw the debug box filled rather than as wireframe edges
 ---@field debug_fill boolean
+--- See isGlobal()
 ---@field is_global boolean
+--- See priority()
 ---@field priority integer
+--- See weight()
 ---@field weight number
+--- See blendDistance()
 ---@field blend_distance number
+--- Fires when a tracked target stops being affected by the volume (see evaluateTargets())
 ---@field node_exited Signal1<Node>
+--- Fires when a tracked target starts being affected by the volume (see evaluateTargets())
 ---@field node_entered Signal1<Node>
 
+--- Abstract base for a region of space that contributes settings to whatever is inside or near it
+---
+--- Declared in `toast/world/volume.hpp`.
 ---@type TypeMarker<Volume>
 Volume = nil
 

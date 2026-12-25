@@ -94,6 +94,25 @@ CHECK(run_in_a_jetbrains_ide_is_refused) {
 	}
 }
 
+CHECK(a_client_that_says_it_debugs_needs_no_breakpoints) {
+	Bench bench;
+	bench.ok(
+	    "initialize",
+	    {
+	      {"clientName", "CLion"}
+	}
+	);
+	bench.ok(
+	    "attach",
+	    {
+	      {"project", bench.project.generic_string()},
+        {"noDebug",                          false}
+	}
+	);
+	bench.ok("configurationDone");
+	check(bench.client.events("terminated").empty(), "it stays");
+}
+
 CHECK(lldb_is_told_to_describe_values) {
 	Bench bench;
 	bench.attach();

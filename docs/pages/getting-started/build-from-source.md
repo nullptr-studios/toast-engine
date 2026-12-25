@@ -73,6 +73,7 @@ engine but not enough for the editor to do everything:
 | `packer`, `unpacker`, `pack_viewer` | no | yes | Asset pak tools. The editor's Build menu refuses to ship a game without `packer` |
 | `player` | no | yes | The C# launcher that runs a game outside the editor |
 | `log_server_checks`, `toast_dap_checks`, `debug_checks`, `backtrace_checks` | no | yes | Self-tests of the log server, the debugger and log backtraces. They go to `tests/` |
+| `reflection_checks` | no | yes | Self-test of the Lua stubs the reflection generator writes. Run it with `xmake test` |
 
 So use `-a` unless you know you only need the DLL.
 

@@ -3,11 +3,12 @@
 -- Changes will not persist
 -- ============================================================
 
+---@meta
+
 {{ for struct in structs ~}}
---- `[[ToastStruct]]`: passed to and from Lua as a plain table with these keys.
----@class {{ struct.name }}
+{{ struct.doc }}---@class {{ struct.name }}
 {{ for field in struct.fields ~}}
----@field {{ field.name }} {{ field.lua_type }}
+{{ field.doc }}---@field {{ field.name }} {{ field.lua_type }}
 {{ end ~}}
 
 {{ end ~}}
@@ -18,18 +19,23 @@
 
 {{ end ~}}
 {{ for node in nodes ~}}
----@class {{ node.name }}{{ node.inheritance }}
+{{ if node.methods.size > 0 ~}}
+do
+{{ end ~}}
+{{ node.doc }}---@class {{ node.name }}{{ node.inheritance }}
 {{ for field in node.fields ~}}
----@field {{ field.name }} {{ field.lua_type }}
+{{ field.doc }}---@field {{ field.name }} {{ field.lua_type }}
 {{ end ~}}
+{{ if node.methods.size > 0 ~}}
+local {{ node.name }} = {}
 {{ for method in node.methods ~}}
----@field {{ method.name }} {{ method.lua_type }}
+
+{{ method.doc }}function {{ node.name }}:{{ method.name }}({{ method.parameters }}) end
 {{ end ~}}
-{{ for signal in node.signals ~}}
----@field {{ signal.name }} {{ signal.lua_type }}
+end
 {{ end ~}}
 
----@type TypeMarker<{{ node.name }}>
+{{ node.marker_doc }}---@type TypeMarker<{{ node.name }}>
 {{ node.marker }} = nil
 
 {{ end ~}}

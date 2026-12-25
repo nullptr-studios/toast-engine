@@ -31,6 +31,9 @@ internal sealed record StructType(
 {
 	// Name the struct is registered under in Lua and in reflect.json.
 	public string QualifiedName => Strings.Qualify(Namespace, Name);
+
+	// Doc comment and position, for the Lua stubs.
+	public Origin Origin { get; init; } = Origin.None;
 }
 
 /**

@@ -172,7 +172,12 @@ builds (Ctrl+F8) can't be debugged.
 
 ### CLion {#start_debugging_clion}
 
-CLion needs a plugin for this. Install **LSP4IJ** from **Settings > Plugins**
+The Toast Engine plugin does everything in this section for you: install it, open
+the `.toast` of your game and start "Toast Engine" with the bug button (@ref
+tools_clion). To do it
+without that plugin, follow the steps below.
+
+CLion needs another plugin for this. Install **LSP4IJ** from **Settings > Plugins**
 and restart.
 
 First tell CLion where `toast-dap` is. Go to **Settings > Build, Execution,

@@ -68,7 +68,7 @@ internal static class EventParser
 				constructorCompatible,
 				Supported: skipReason is null,
 				Sendable: skipReason is null && constructorCompatible && fields.All(f => f.Readable),
-				skipReason));
+				skipReason) { Origin = DocReader.Read(node, node.Field("name")!) });
 		}
 		return events;
 	}
@@ -146,7 +146,7 @@ internal static class EventParser
 			foreach (var identifier in FieldIdentifiers(member)) {
 				var declared = typeName + IndirectionSuffix(identifier, member);
 				var lua = LuaTypes.ForEventField(declared, enumNames);
-				fields.Add(new EventField(identifier.Str(), declared, lua?.Lua, lua?.Readable ?? false));
+				fields.Add(new EventField(identifier.Str(), declared, lua?.Lua, lua?.Readable ?? false) { Origin = DocReader.Read(member, identifier) });
 			}
 		}
 		return fields;

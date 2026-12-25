@@ -70,6 +70,7 @@ rule("toast.extension")
 		target:set("values", "toast.module", m.id)
 		target:set("values", "toast.namespace", m.namespace)
 		target:set("values", "toast.register_fn", "registerModuleTypes")
+		target:set("values", "toast.lua_sources", true)
 		target:add("includedirs", path.join(target:scriptdir(), "src"))
 		-- after_link moves the import library here so targets that add_deps this one link from it
 		target:add("linkdirs", path.join(target:targetdir(), "lib"), { interface = true })
