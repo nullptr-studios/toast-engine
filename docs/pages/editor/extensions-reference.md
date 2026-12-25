@@ -19,7 +19,7 @@ digraph {
     TT [label="ToastTool"]; VT [label="ViewportTool"]; BA [label="BaseAsset"];
     DS [label="IDynamicSchema"]; TI [label="ToolbarItem"]; SP [label="SettingsPanel"];
     AC [label="editor action\nFunc<HierarchyElement, Task>"];
-    OP [label="opener\nAction<ToastAsset>"];
+    OP [label="opener\nAction<ToastAsset>"]; FA [label="Inspector field control"];
   }
   subgraph cluster_cpp { label="C++ (engine tick thread)"; fontname=Helvetica; fontsize=10; style=dashed;
     WH [label="IWorkspaceHost\nservice editor.workspace_host"];
@@ -29,6 +29,7 @@ digraph {
   P -> H [label="Register(host)"];
   H -> TT [label="AddToastTool"]; H -> VT [label="AddTool"]; H -> BA [label="AddAssetType"];
   H -> DS [label="AddDynamicSchema"]; H -> TI [label="AddToolbarItem"]; H -> SP [label="AddSettingsPanel"];
+  H -> FA [label="AddFieldAccessory"];
   H -> AC [label="AddEditorAction"]; H -> OP [label="AddEditorOpener"];
   H -> WH [label="Export<T>() / OnTickThread()\n(through your native module)", style=dashed];
   WH -> W [label="active(), find()"]; WH -> WT [label="registerTool"];
@@ -63,6 +64,9 @@ your extension and is removed for you when it unloads.
 | `AddDynamicSchema(IDynamicSchema schema)` | | A Data Editor form built at runtime |
 | `AddEditorAction(string id, Func<HierarchyElement, Task> action)` | | Handles a node class's action button. Built-in ids win over yours. Awaited, exceptions logged |
 | `AddToolbarItem(string id, Func<Control> create, int order = 0)` | | A control on every scene tab's toolbar. `create` runs once per toolbar. Lower `order` first, ties by id |
+| `AddFieldAccessory(string id, Func<IInspectorField, Control?> create, int order = 0)` | | A small control to the right of Inspector fields and array elements. `create` runs per field and returns `null` for the ones it has nothing for. Lower `order` first, ties by id |
+| `AddFieldLock(Func<IInspectorField, bool> locked)` | | Inspector fields are read-only while `locked` returns true. A locked array can't be resized or reordered; its elements are asked about one by one |
+| `RefreshInspector()` | | Asks every accessory factory and lock again. Any thread |
 | `AddAssetCompatibility(string slotType, string acceptedType)` | | Asset fields of `slotType` also accept `acceptedType`, in drag and drop and the picker |
 | `AddSettingsPanel(string pageKey, Func<Control> create)` | | A panel at the top of a Project Settings page. `create` runs every time the page is shown |
 | `AddBuildStep(string name, Func<GameBuild, Task> run)` | | Runs after the last step of a game build. `GameBuild` has `OutputDir`, `Release` and `Log`. An exception fails the build |
@@ -72,6 +76,24 @@ your extension and is removed for you when it unloads.
 
 \warning Tools, toolbar items and settings panels are announced once, right after `Register` returns. Adding one later
 stores it, but nothing shows until the next load.
+
+## IInspectorField
+
+What `AddFieldAccessory` and `AddFieldLock` get: a field of the inspected node, or one element of an array field. UI
+thread only. It works until the control leaves the Inspector.
+
+| Member | Type | Notes |
+|---|---|---|
+| `NodeUid` | `string` | The inspected node, the primary one when several are selected |
+| `ParameterName` | `string` | Reflected field name, or `<script index>:<path>` for a script variable. An element has its array's |
+| `Label` | `string` | The name in the Inspector |
+| `IsLua` | `bool` | A script variable |
+| `ReadOnly` | `bool` | Declared read-only. Locks don't change it |
+| `Kind` | `WidgetKind` | The widget; the element's own for an element, `Array` for a whole array |
+| `ElementIndex` | `int?` | Place in the array, `null` for a whole field |
+| `Value` | `string` | Engine text, like `1 0.5 0`. Rotations are Euler degrees |
+| `HasAttribute(string name)` | `bool` | Whether the C++ field has a reflection attribute. Always false for script variables |
+| `ValueChanged` | `event Action` | The value changed, from either side. A whole array only raises it when items come or go |
 
 ## ToastTool
 
@@ -268,6 +290,16 @@ the tick thread. @ref editor_extensions_cpp has the walkthrough.
 | `u64 registerPlayHook(PlayHook)` | `std::function<void()>`, once per play-in-editor frame after `earlyTick`, while the session isn't paused |
 | `void unregister(u64 id)` | Removes a ticker or a hook |
 | `void setRulerSnapStep(float step)` | Spacing of the ruler's tick marks (mafia-voxels sets it to its voxel size) |
+
+## C++: ICaptureHooks
+
+In `editor/capture_hooks.hpp`, service name `editor.capture_hooks`. It comes and goes with `IWorkspaceHost`, and is
+`nullptr` in an editor from before it existed, so check it.
+
+| Member | Notes |
+|---|---|
+| `u64 registerCaptureHook(CaptureHook)` | `std::function<void(IWorkspace&, CapturePhase)>`, called with `before` and `after` around everything that reads a scene to keep it: save, autosave, undo steps, Play, copy, duplicate, promote, prefab reload. Pairs never nest for one workspace |
+| `void unregisterCaptureHook(u64 id)` | Removes a hook |
 
 ## C++: IWorkspace
 
