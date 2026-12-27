@@ -5,13 +5,15 @@ using checks::check;
 using namespace toast_dap;
 using nlohmann::json;
 
-namespace {
+namespace _detail {
 
-void same(const std::string& got, const std::string& expected) {
+static void same(const std::string& got, const std::string& expected) {
 	check(got == expected, "got " + got + ", expected " + expected);
 }
 
 }
+
+using namespace _detail;
 
 CHECK(types_are_written_as_in_code) {
 	same(tidyType("glm::vec<3, float, 0>"), "glm::vec3");

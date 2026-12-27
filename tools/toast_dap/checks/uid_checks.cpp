@@ -8,13 +8,13 @@ using scripting::debug::DebugUid;
 using toast_dap::Sources;
 using toast_dap::UidResolver;
 
-namespace {
+namespace _detail {
 
-auto id(const char* text) -> unsigned long long {
+static auto id(const char* text) -> unsigned long long {
 	return UidResolver::parse(text).value();
 }
 
-auto node(const char* uid, const char* prefab, const char* path) -> DebugUid {
+static auto node(const char* uid, const char* prefab, const char* path) -> DebugUid {
 	DebugUid result {};
 	result.uid = id(uid);
 	result.prefab = *prefab != '\0' ? id(prefab) : 0;
@@ -115,7 +115,7 @@ public:
 	}
 };
 
-auto variable(const char* name, const std::string& value, const char* type, int reference = 0) -> json {
+static auto variable(const char* name, const std::string& value, const char* type, int reference = 0) -> json {
 	return {
 	  {              "name",      name},
     {             "value",     value},
@@ -124,7 +124,7 @@ auto variable(const char* name, const std::string& value, const char* type, int 
 	};
 }
 
-auto nativeTree(const char* ball, const char* script) -> std::map<int, json> {
+static auto nativeTree(const char* ball, const char* script) -> std::map<int, json> {
 	const auto number = [](const char* uid) {
 		return json::array({variable("value", std::to_string(id(uid)), "unsigned long long")});
 	};
@@ -146,6 +146,8 @@ auto nativeTree(const char* ball, const char* script) -> std::map<int, json> {
 }
 
 }
+
+using namespace _detail;
 
 CHECK(uid_text_round_trips) {
 	check(UidResolver::format(id("PongPaddle0")) == "PongPaddle0", "text");

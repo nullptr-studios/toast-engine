@@ -32,24 +32,24 @@
 
 namespace scripting::debug {
 
-namespace {
+namespace _detail {
 
-std::mutex g_mutex;
-std::unique_ptr<DebugServer> g_server;
+static std::mutex g_mutex;
+static std::unique_ptr<DebugServer> g_server;
 
 /**
  * @brief Calls something with the server if it runs
  * @param use  What to do
  */
 template<typename F>
-void withServer(F use) {
+static void withServer(F use) {
 	const std::scoped_lock lock(g_mutex);
 	if (g_server) {
 		use(*g_server);
 	}
 }
 
-auto readScript(std::string_view uri) -> std::optional<std::string> {
+static auto readScript(std::string_view uri) -> std::optional<std::string> {
 	if (toast::isPackedGame()) {
 		const auto bytes = assets::tryLoadBytes(uri);
 		return bytes ? std::optional(std::string(bytes->begin(), bytes->end())) : std::nullopt;
@@ -62,11 +62,11 @@ auto readScript(std::string_view uri) -> std::optional<std::string> {
 	return std::string(std::istreambuf_iterator<char>(file), {});
 }
 
-auto nodeAt(lua_State* state) -> std::optional<NodeProxy> {
+static auto nodeAt(lua_State* state) -> std::optional<NodeProxy> {
 	return toNodeProxy(luabridge::LuaRef::fromStack(state, -1));
 }
 
-auto pushClass(lua_State* state) -> bool {
+static auto pushClass(lua_State* state) -> bool {
 	if (lua_type(state, -1) != LUA_TUSERDATA || lua_getmetatable(state, -1) == 0) {
 		return false;
 	}
@@ -78,7 +78,7 @@ auto pushClass(lua_State* state) -> bool {
 	return true;
 }
 
-auto describe(lua_State* state) -> Description {
+static auto describe(lua_State* state) -> Description {
 	if (const auto node = nodeAt(state)) {
 		if (!node->exists()) {
 			return {.type = "Node", .text = "destroyed node"};
@@ -113,7 +113,7 @@ auto describe(lua_State* state) -> Description {
 	return result;
 }
 
-auto signatureOf(const toast::FunctionInfo& method, std::string_view owner) -> std::string {
+static auto signatureOf(const toast::FunctionInfo& method, std::string_view owner) -> std::string {
 	std::string result = "fun(";
 	for (const toast::ParameterInfo& each : method.parameters) {
 		result += std::format("{}{}: {}", result.ends_with('(') ? "" : ", ", each.name, each.type);
@@ -125,7 +125,7 @@ auto signatureOf(const toast::FunctionInfo& method, std::string_view owner) -> s
 	return std::format("{} [{}]", result, owner);
 }
 
-auto membersOf(const toast::NodeInfo* type) -> std::vector<Member> {
+static auto membersOf(const toast::NodeInfo* type) -> std::vector<Member> {
 	std::vector<Member> result;
 	for (const toast::NodeInfo* info = type; info != nullptr; info = info->base_type) {
 		for (const toast::FieldInfo& field : info->all_fields) {
@@ -171,7 +171,7 @@ auto membersOf(const toast::NodeInfo* type) -> std::vector<Member> {
 	return result;
 }
 
-auto members(lua_State* state) -> std::vector<Member> {
+static auto members(lua_State* state) -> std::vector<Member> {
 	if (const auto node = nodeAt(state)) {
 		return node->exists() ? membersOf(node->box()->info()) : std::vector<Member> {};
 	}
@@ -218,7 +218,7 @@ auto members(lua_State* state) -> std::vector<Member> {
 	return fields;
 }
 
-void visitInterpreters(const std::function<void(lua_State*, usize)>& visit) {
+static void visitInterpreters(const std::function<void(lua_State*, usize)>& visit) {
 	if (!LuaState::exists()) {
 		return;
 	}
@@ -230,6 +230,8 @@ void visitInterpreters(const std::function<void(lua_State*, usize)>& visit) {
 }
 
 }
+
+using namespace _detail;
 
 void stopServer() {
 	const std::scoped_lock lock(g_mutex);

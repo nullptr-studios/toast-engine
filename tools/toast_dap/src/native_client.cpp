@@ -16,9 +16,9 @@ namespace toast_dap {
 
 namespace fs = std::filesystem;
 
-namespace {
+namespace _detail {
 
-auto pathFolders() -> std::vector<fs::path> {
+static auto pathFolders() -> std::vector<fs::path> {
 	std::vector<fs::path> folders;
 	const char* text = std::getenv("PATH");
 	std::string rest = text != nullptr ? text : "";
@@ -37,7 +37,7 @@ auto pathFolders() -> std::vector<fs::path> {
 	return folders;
 }
 
-auto usualFolders() -> std::vector<fs::path> {
+static auto usualFolders() -> std::vector<fs::path> {
 #if defined(_WIN32)
 	return {"C:/Program Files/LLVM/bin"};
 #else
@@ -46,6 +46,8 @@ auto usualFolders() -> std::vector<fs::path> {
 }
 
 }
+
+using namespace _detail;
 
 auto findProgram(
     const std::string& name, const std::optional<fs::path>& given, const std::vector<fs::path>& path,

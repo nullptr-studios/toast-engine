@@ -19,7 +19,7 @@ Optional extras, none needed for a first build:
 
 | Tool | For |
 |---|---|
-| Doxygen and Graphviz | Building this site (@ref contributing_docs) |
+| Doxygen and Graphviz | Building this site |
 | LLVM 23 | `clang-format` and `clang-tidy`, which CI runs on pull requests |
 | Tracy profiler 0.15 | Connecting to a running engine to profile it (@ref manual_logging) |
 | VS Code with the "Lua" extension (LuaLS) | Writing scripts with autocomplete. The editor writes a `.luarc.json` for you |

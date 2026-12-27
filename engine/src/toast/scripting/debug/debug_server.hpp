@@ -61,6 +61,7 @@ public:
 	 */
 	static auto start(Host host, std::filesystem::path info_path) -> std::unique_ptr<DebugServer>;
 
+	/// Ends the session, resumes every script and removes the info file
 	~DebugServer();
 	DebugServer(const DebugServer&) = delete;
 	auto operator=(const DebugServer&) -> DebugServer& = delete;
@@ -94,6 +95,7 @@ public:
 
 private:
 	struct Impl;
+	/// @param impl  Server that is already listening, from start()
 	explicit DebugServer(std::unique_ptr<Impl> impl);
 	std::unique_ptr<Impl> m;
 };

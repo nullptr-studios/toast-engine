@@ -30,14 +30,14 @@
 
 namespace scripting::debug {
 
-namespace {
+namespace _detail {
 
 using asio::ip::tcp;
 using nlohmann::json;
 
 constexpr const char* k_error_filter = "lua_error";
 
-auto processId() -> int {
+static auto processId() -> int {
 #if defined(_WIN32)
 	return _getpid();
 #else
@@ -45,7 +45,7 @@ auto processId() -> int {
 #endif
 }
 
-auto makeToken() -> std::string {
+static auto makeToken() -> std::string {
 	std::random_device random;
 	std::string token;
 	for (int i = 0; i < 4; ++i) {
@@ -54,7 +54,7 @@ auto makeToken() -> std::string {
 	return token;
 }
 
-auto sameToken(std::string_view given, std::string_view expected) -> bool {
+static auto sameToken(std::string_view given, std::string_view expected) -> bool {
 	unsigned difference = given.size() == expected.size() ? 0 : 1;
 	for (usize i = 0; i < expected.size(); ++i) {
 		difference |= static_cast<unsigned char>(i < given.size() ? given[i] : '\0') ^ static_cast<unsigned char>(expected[i]);
@@ -62,7 +62,7 @@ auto sameToken(std::string_view given, std::string_view expected) -> bool {
 	return difference == 0;
 }
 
-auto toJson(const Bound& bound) -> json {
+static auto toJson(const Bound& bound) -> json {
 	json result {
 	  {      "id",       bound.id},
     {"verified", bound.verified},
@@ -74,7 +74,7 @@ auto toJson(const Bound& bound) -> json {
 	return result;
 }
 
-auto reasonName(StopReason reason) -> const char* {
+static auto reasonName(StopReason reason) -> const char* {
 	switch (reason) {
 		case StopReason::breakpoint: return "breakpoint";
 		case StopReason::step: return "step";
@@ -85,6 +85,8 @@ auto reasonName(StopReason reason) -> const char* {
 }
 
 }
+
+using namespace _detail;
 
 struct DebugServer::Impl {
 	/// One socket and what's queued for it

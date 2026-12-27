@@ -92,9 +92,9 @@ Work happens on feature branches. Pull requests go from `feature/*` into
 Every pull request runs clang-format and clang-tidy, then builds and tests
 on Windows (MSVC) and Linux (GCC), so run `xmake` and `xmake test` locally first.
 If you touch docs, `xmake docs -P docs/xmake lint <files>` checks them
-against [the style guide](docs/STYLE.md), and
-[Writing these docs](https://docs.nullptr.es/contributing_docs.html) explains
-the rest.
+against [the style guide](docs/STYLE.md).
+CI builds the site with `xmake docs -P docs/xmake --strict build`, where an undocumented
+item in a header is an error.
 
 ## License
 

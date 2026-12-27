@@ -15,15 +15,15 @@
 
 namespace toast_dap {
 
-namespace {
+namespace _detail {
 
-void replaceAll(std::string& text, std::string_view from, std::string_view to) {
+static void replaceAll(std::string& text, std::string_view from, std::string_view to) {
 	for (size_t at = 0; (at = text.find(from, at)) != std::string::npos; at += to.size()) {
 		text.replace(at, from.size(), to);
 	}
 }
 
-void removeWord(std::string& text, std::string_view word) {
+static void removeWord(std::string& text, std::string_view word) {
 	for (size_t at = 0; (at = text.find(word, at)) != std::string::npos;) {
 		if (at == 0 || std::string_view("<(, ").contains(text[at - 1])) {
 			text.erase(at, word.size());
@@ -33,7 +33,7 @@ void removeWord(std::string& text, std::string_view word) {
 	}
 }
 
-void removeArgument(std::string& type, std::string_view prefix) {
+static void removeArgument(std::string& type, std::string_view prefix) {
 	for (size_t at = 0; (at = type.find(prefix, at)) != std::string::npos;) {
 		int depth = 1;
 		size_t end = at + prefix.size();
@@ -50,7 +50,7 @@ void removeArgument(std::string& type, std::string_view prefix) {
 }
 
 template<typename F>
-auto rewrite(const std::string& text, const std::regex& pattern, F write) -> std::string {
+static auto rewrite(const std::string& text, const std::regex& pattern, F write) -> std::string {
 	std::string result;
 	auto rest = text.cbegin();
 	for (std::sregex_iterator match(text.begin(), text.end(), pattern); match != std::sregex_iterator(); ++match) {
@@ -62,7 +62,7 @@ auto rewrite(const std::string& text, const std::regex& pattern, F write) -> std
 	return result;
 }
 
-auto glmPrefix(std::string_view component) -> std::string_view {
+static auto glmPrefix(std::string_view component) -> std::string_view {
 	constexpr std::array k_prefixes {
 	  std::pair<std::string_view, std::string_view> {       "float",  ""},
 	  std::pair<std::string_view, std::string_view> {      "double", "d"},
@@ -74,11 +74,11 @@ auto glmPrefix(std::string_view component) -> std::string_view {
 	return found != k_prefixes.end() ? found->second : "?";
 }
 
-auto isPointer(std::string_view type) -> bool {
+static auto isPointer(std::string_view type) -> bool {
 	return type.ends_with('*') || type.ends_with('&') || type.ends_with("*const") || type.contains("(*");
 }
 
-auto addressAt(std::string_view text, size_t at) -> size_t {
+static auto addressAt(std::string_view text, size_t at) -> size_t {
 	constexpr size_t k_length = 18;
 	const std::string_view found = text.substr(at, k_length);
 	const bool is_address = found.size() == k_length && found.starts_with("0x") && std::ranges::all_of(found.substr(2), [](char c) {
@@ -87,11 +87,11 @@ auto addressAt(std::string_view text, size_t at) -> size_t {
 	return is_address ? k_length : 0;
 }
 
-auto isNull(std::string_view address) -> bool {
+static auto isNull(std::string_view address) -> bool {
 	return address.find_first_not_of("0x") == std::string_view::npos;
 }
 
-auto shortFloats(const std::string& value) -> std::string {
+static auto shortFloats(const std::string& value) -> std::string {
 	static const std::regex number(R"(-?\d+\.\d+(?:[eE][-+]?\d+)?)");
 	return rewrite(value, number, [](const std::smatch& match) {
 		const std::string text = match.str();
@@ -101,7 +101,7 @@ auto shortFloats(const std::string& value) -> std::string {
 	});
 }
 
-auto withoutAddresses(std::string_view value) -> std::string {
+static auto withoutAddresses(std::string_view value) -> std::string {
 	constexpr std::string_view k_at = " @ ";
 	std::string result;
 	bool quoted = false;
@@ -125,6 +125,8 @@ auto withoutAddresses(std::string_view value) -> std::string {
 }
 
 }
+
+using namespace _detail;
 
 auto valueFormats() -> const std::vector<std::string>& {
 	// "?" keeps LLDB from writing them to the console

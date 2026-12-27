@@ -8,7 +8,7 @@ using checks::check;
 using nlohmann::json;
 using scripting::debug::DebugBlock;
 
-namespace {
+namespace _detail {
 
 class StepBench : public Bench {
 public:
@@ -130,6 +130,8 @@ constexpr unsigned k_address = 2;
 constexpr unsigned k_raw = 3;
 
 }
+
+using namespace _detail;
 
 CHECK(step_in_reflected_method_stops_once_in_method) {
 	StepBench bench;

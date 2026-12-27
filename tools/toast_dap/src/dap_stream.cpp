@@ -14,7 +14,7 @@
 
 namespace toast_dap {
 
-namespace {
+namespace _detail {
 
 constexpr std::size_t k_max_body = std::size_t {64} * 1024 * 1024;    ///< Larger bodies mean a corrupt stream
 constexpr std::size_t k_max_header = 4096;                            ///< Same for a header that never ends
@@ -26,7 +26,7 @@ constexpr std::string_view k_length_name = "content-length:";
  * @param header  Everything before the blank line
  * @return The body size
  */
-auto bodyLength(std::string_view header) -> std::size_t {
+static auto bodyLength(std::string_view header) -> std::size_t {
 	while (!header.empty()) {
 		const std::size_t end = header.find("\r\n");
 		const std::string_view line = header.substr(0, end);
@@ -53,6 +53,8 @@ auto bodyLength(std::string_view header) -> std::size_t {
 }
 
 }
+
+using namespace _detail;
 
 void DapDecoder::feed(std::string_view bytes) {
 	m_buffer += bytes;

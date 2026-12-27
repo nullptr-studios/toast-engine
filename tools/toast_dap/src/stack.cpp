@@ -14,13 +14,15 @@ namespace toast_dap {
 
 using nlohmann::json;
 
-namespace {
+namespace _detail {
 
-auto nameOf(const json& frame) -> std::string {
+static auto nameOf(const json& frame) -> std::string {
 	return qualifiedName(frame.value("name", ""));
 }
 
 }
+
+using namespace _detail;
 
 auto qualifiedName(std::string_view name) -> std::string {
 	constexpr std::string_view k_operator = "operator";
@@ -195,7 +197,7 @@ auto readBlock(std::string_view bytes) -> std::unique_ptr<DebugBlock> {
 	return block;
 }
 
-namespace {
+namespace _detail {
 
 constexpr std::string_view k_digits = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 

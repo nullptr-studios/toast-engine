@@ -66,7 +66,11 @@ public:
 		std::map<std::string, std::multimap<int, Active>, std::less<>> sources;    ///< By source, then line
 		std::vector<bool> lines;                                                   ///< Lines any source breaks on, a fast reject
 
-		/// @return true if some source has a breakpoint on @p line
+		/**
+		 * @brief Rejects most lines without looking the source up
+		 * @param line  Line about to run
+		 * @return true if some source has a breakpoint on it
+		 */
 		[[nodiscard]]
 		auto mayHit(int line) const noexcept -> bool {
 			return line >= 0 && static_cast<usize>(line) < lines.size() && lines[static_cast<usize>(line)];
@@ -122,9 +126,30 @@ private:
 		std::string error;                       ///< Why
 	};
 
+	/**
+	 * @brief Compiles a source, or returns it from the cache
+	 * @param source  Chunk name
+	 * @return Its functions, or why it can't be read
+	 */
 	auto script(std::string_view source) -> const Script&;
+
+	/**
+	 * @brief Finds the line a line breakpoint stops on
+	 * @param source  Chunk name
+	 * @param point   Request
+	 * @return Where it ended up
+	 */
 	auto bind(const std::string& source, const Breakpoint& point) -> Bound;
+
+	/**
+	 * @brief Finds the first line of the function a breakpoint names
+	 * @param point   Request
+	 * @param source  Receives the chunk name the request starts with
+	 * @return Where it ended up
+	 */
 	auto bind(const FunctionBreakpoint& point, std::string& source) -> Bound;
+
+	/// Builds a new Snapshot from the requests and hands it to the hooks, keeping hit counts
 	void publish();
 
 	SourceReader m_reader;

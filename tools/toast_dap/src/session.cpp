@@ -32,7 +32,7 @@ namespace toast_dap {
 using nlohmann::json;
 using namespace std::chrono_literals;
 
-namespace {
+namespace _detail {
 
 // DebugBlock::step_request
 constexpr unsigned k_arm = 1;
@@ -42,7 +42,7 @@ constexpr const char* k_lua_errors = "lua_error";
 constexpr const char* k_only_debug = "Start it with Debug, not with Run: toast-dap is only for debugging";
 constexpr const char* k_frozen_lua = "Lua values can't be read while stopped in C++, put a breakpoint in the script to see them";
 
-auto wrap(const char* key, json items) -> json {
+static auto wrap(const char* key, json items) -> json {
 	json result = json::object();
 	result[key] = std::move(items);
 	return result;
@@ -172,6 +172,8 @@ struct BreakpointReply {
 };
 
 }
+
+using namespace _detail;
 
 struct Session::Impl {
 	Impl(Channel& to_client, Channel& to_native, Channel& to_lua, Host callbacks)

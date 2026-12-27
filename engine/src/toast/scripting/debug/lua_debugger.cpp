@@ -38,7 +38,7 @@
 
 namespace scripting::debug {
 
-namespace {
+namespace _detail {
 
 using namespace std::chrono_literals;
 
@@ -83,15 +83,15 @@ private:
 
 /// This thread runs Lua code of ours, a condition or a watch: don't stop in it
 /// Not per interpreter, because that code can call a script in another one
-thread_local bool t_evaluating = false;
+static thread_local bool t_evaluating = false;
 
 /// @return A chunk's name without the marker Lua puts in front
-auto sourceName(const lua_Debug& info) -> std::string_view {
+static auto sourceName(const lua_Debug& info) -> std::string_view {
 	return info.source[0] == '=' || info.source[0] == '@' ? std::string_view(info.source + 1) : std::string_view(info.short_src);
 }
 
 /// @return Index of a local variable, the innermost if several share the name, 0 if there's none
-auto findLocal(const FrameRef& frame, const char* name) -> int {
+static auto findLocal(const FrameRef& frame, const char* name) -> int {
 	int found = 0;
 	for (int n = 1; const char* local = lua_getlocal(frame.state, &frame.info, n); ++n) {
 		lua_pop(frame.state, 1);
@@ -103,7 +103,7 @@ auto findLocal(const FrameRef& frame, const char* name) -> int {
 }
 
 /// Pushes a local on @p to. @return false, pushing nothing, if there's none
-auto pushLocal(lua_State* to, const FrameRef& frame, const char* name) -> bool {
+static auto pushLocal(lua_State* to, const FrameRef& frame, const char* name) -> bool {
 	const int n = findLocal(frame, name);
 	if (n == 0) {
 		return false;
@@ -116,7 +116,7 @@ auto pushLocal(lua_State* to, const FrameRef& frame, const char* name) -> bool {
 }
 
 /// Pushes the function a frame runs on @p to
-void pushFunction(lua_State* to, const FrameRef& frame) {
+static void pushFunction(lua_State* to, const FrameRef& frame) {
 	lua_Debug info = frame.info;
 	lua_getinfo(frame.state, "f", &info);
 	if (frame.state != to) {
@@ -125,7 +125,7 @@ void pushFunction(lua_State* to, const FrameRef& frame) {
 }
 
 /// @return Index of an upvalue of the function at the top of the stack, 0 if there's none
-auto findUpvalue(lua_State* state, const char* name) -> int {
+static auto findUpvalue(lua_State* state, const char* name) -> int {
 	for (int n = 1; const char* upvalue = lua_getupvalue(state, -1, n); ++n) {
 		lua_pop(state, 1);
 		if (std::strcmp(upvalue, name) == 0) {
@@ -136,7 +136,7 @@ auto findUpvalue(lua_State* state, const char* name) -> int {
 }
 
 /// Pushes an upvalue of a frame. @return false, pushing nothing, if there's none
-auto pushUpvalue(lua_State* to, const FrameRef& frame, const char* name) -> bool {
+static auto pushUpvalue(lua_State* to, const FrameRef& frame, const char* name) -> bool {
 	pushFunction(to, frame);
 	const int n = findUpvalue(to, name);
 	if (n != 0) {
@@ -147,7 +147,7 @@ auto pushUpvalue(lua_State* to, const FrameRef& frame, const char* name) -> bool
 }
 
 /// Pops a value into a local or upvalue. @return false if there's no such variable, the value is popped anyway
-auto popInto(lua_State* from, const FrameRef& frame, const char* name) -> bool {
+static auto popInto(lua_State* from, const FrameRef& frame, const char* name) -> bool {
 	if (const int local = findLocal(frame, name); local != 0) {
 		if (frame.state != from) {
 			lua_xmove(from, frame.state, 1);
@@ -168,14 +168,14 @@ auto popInto(lua_State* from, const FrameRef& frame, const char* name) -> bool {
 }
 
 /// Pushes the globals a frame sees
-void pushGlobals(lua_State* to, const FrameRef* frame) {
+static void pushGlobals(lua_State* to, const FrameRef* frame) {
 	if (frame == nullptr || !pushUpvalue(to, *frame, "_ENV")) {
 		lua_pushglobaltable(to);
 	}
 }
 
 /// `__index` of the environment expressions run in. Upvalue 1 is a `const FrameRef*`, null once the evaluation ended
-auto environmentIndex(lua_State* state) -> int {
+static auto environmentIndex(lua_State* state) -> int {
 	const auto* frame = *static_cast<const FrameRef**>(lua_touserdata(state, lua_upvalueindex(1)));
 	if (frame != nullptr && lua_type(state, 2) == LUA_TSTRING) {
 		const char* name = lua_tostring(state, 2);
@@ -190,7 +190,7 @@ auto environmentIndex(lua_State* state) -> int {
 }
 
 /// `__newindex` of the same environment
-auto environmentNewIndex(lua_State* state) -> int {
+static auto environmentNewIndex(lua_State* state) -> int {
 	const auto* frame = *static_cast<const FrameRef**>(lua_touserdata(state, lua_upvalueindex(1)));
 	if (frame != nullptr && lua_type(state, 2) == LUA_TSTRING) {
 		lua_pushvalue(state, 3);
@@ -211,7 +211,7 @@ auto environmentNewIndex(lua_State* state) -> int {
  * @param expression  Lua code
  * @return true with the value pushed, or false with the error message pushed
  */
-auto run(lua_State* state, const FrameRef& frame, std::string_view expression) -> bool {
+static auto run(lua_State* state, const FrameRef& frame, std::string_view expression) -> bool {
 	auto** box = static_cast<const FrameRef**>(lua_newuserdatauv(state, sizeof(const FrameRef*), 0));
 	*box = &frame;
 
@@ -242,7 +242,7 @@ auto run(lua_State* state, const FrameRef& frame, std::string_view expression) -
 }
 
 /// Pops a value and returns its text, calling `__tostring` if it has one
-auto popText(lua_State* state) -> std::string {
+static auto popText(lua_State* state) -> std::string {
 	lua_pushcfunction(state, [](lua_State* l) -> int {
 		luaL_tolstring(l, 1, nullptr);
 		return 1;
@@ -257,7 +257,7 @@ auto popText(lua_State* state) -> std::string {
 }
 
 /// @return `0.2` for the double a C++ float of 0.2 becomes, empty if the number didn't come from a float
-auto shortFloat(lua_Number number) -> std::string {
+static auto shortFloat(lua_Number number) -> std::string {
 	const auto single = static_cast<float>(number);
 	if (!std::isfinite(single) || static_cast<lua_Number>(single) != number) {
 		return {};
@@ -267,7 +267,7 @@ auto shortFloat(lua_Number number) -> std::string {
 }
 
 /// @return Lua source for a string
-auto quoteText(std::string_view text) -> std::string {
+static auto quoteText(std::string_view text) -> std::string {
 	std::string result = "\"";
 	for (const char c : text) {
 		switch (c) {
@@ -283,7 +283,7 @@ auto quoteText(std::string_view text) -> std::string {
 }
 
 /// @return @p text without the address Lua and LuaBridge end it with: `file (00007FF8...)`, `Signal: 0x01f9...`
-auto withoutAddress(std::string text) -> std::string {
+static auto withoutAddress(std::string text) -> std::string {
 	constexpr usize k_shortest = 6;
 	const usize mark = text.find_last_of(":(");
 	if (mark == std::string::npos || mark == 0) {
@@ -307,7 +307,7 @@ auto withoutAddress(std::string text) -> std::string {
 }
 
 /// @return Expression for a field of @p parent, empty if there's none; @p key is from keyName()
-auto fieldPath(const std::string& parent, const std::string& key, bool readable) -> std::string {
+static auto fieldPath(const std::string& parent, const std::string& key, bool readable) -> std::string {
 	constexpr std::array k_reserved {"and",      "break",  "do",   "else", "elseif", "end",  "false", "for",
 	                                 "function", "goto",   "if",   "in",   "local",  "nil",  "not",   "or",
 	                                 "repeat",   "return", "then", "true", "until",  "while"};
@@ -322,7 +322,7 @@ auto fieldPath(const std::string& parent, const std::string& key, bool readable)
 }
 
 /// @return @p expression so that a field can be written after it
-auto wrapped(const std::string& expression) -> std::string {
+static auto wrapped(const std::string& expression) -> std::string {
 	const auto plain = [](char c) {
 		return std::isalnum(static_cast<unsigned char>(c)) != 0 || std::strchr("_.[]\"", c) != nullptr;
 	};
@@ -331,7 +331,7 @@ auto wrapped(const std::string& expression) -> std::string {
 }
 
 /// @return The key name a client sees for the value at @p index, which is left alone
-auto keyName(lua_State* state, int index) -> std::string {
+static auto keyName(lua_State* state, int index) -> std::string {
 	lua_pushvalue(state, index);
 	const bool is_string = lua_type(state, -1) == LUA_TSTRING;
 	std::string text = popText(state);
@@ -345,7 +345,7 @@ auto keyName(lua_State* state, int index) -> std::string {
 }
 
 /// Pushes the key keyName() made @p name from. @return false if it isn't a string or integer key
-auto pushKey(lua_State* state, std::string_view name) -> bool {
+static auto pushKey(lua_State* state, std::string_view name) -> bool {
 	if (!name.starts_with('[')) {
 		lua_pushlstring(state, name.data(), name.size());
 		return true;
@@ -360,7 +360,7 @@ auto pushKey(lua_State* state, std::string_view name) -> bool {
 }
 
 /// Pops an error message into a Variable
-auto popError(lua_State* state) -> Variable {
+static auto popError(lua_State* state) -> Variable {
 	Variable result;
 	result.value = popText(state);
 	result.type = "error";
@@ -368,6 +368,8 @@ auto popError(lua_State* state) -> Variable {
 }
 
 }
+
+using namespace _detail;
 
 /// One attached interpreter
 struct LuaDebugger::Vm {

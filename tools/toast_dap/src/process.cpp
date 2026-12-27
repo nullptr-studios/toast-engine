@@ -28,14 +28,16 @@ extern char** environ;
 
 namespace toast_dap {
 
-namespace {
+namespace _detail {
 
 [[noreturn]]
-void failed(const std::filesystem::path& program) {
+static void failed(const std::filesystem::path& program) {
 	throw std::runtime_error(std::format("Couldn't start {}", toUtf8(program)));
 }
 
 }
+
+using namespace _detail;
 
 #if defined(_WIN32)
 

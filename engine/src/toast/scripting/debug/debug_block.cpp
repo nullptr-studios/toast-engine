@@ -31,7 +31,7 @@ void toast_debug_native_stop() noexcept {
 
 namespace scripting::debug {
 
-namespace {
+namespace _detail {
 
 constexpr u32 k_slots = 64;
 
@@ -49,16 +49,16 @@ struct ThreadCrossings {
 	u32 count = 0;
 };
 
-std::atomic<bool> g_active = false;
-std::array<std::atomic<bool>, k_slots> g_taken {};
-std::array<std::vector<DebugUid>, 2> g_uids;    ///< The published table and the one before
-usize g_current_uids = 0;
-std::mutex g_uids_mutex;                        ///< Guards both; toast-dap reads without it, from a frozen process
+static std::atomic<bool> g_active = false;
+static std::array<std::atomic<bool>, k_slots> g_taken {};
+static std::array<std::vector<DebugUid>, 2> g_uids;    ///< The published table and the one before
+static usize g_current_uids = 0;
+static std::mutex g_uids_mutex;                        ///< Guards both; toast-dap reads without it, from a frozen process
 
-thread_local ThreadCrossings t_crossings;
+static thread_local ThreadCrossings t_crossings;
 
 template<usize N>
-void copyText(char (&to)[N], std::string_view from) {    // NOLINT(modernize-avoid-c-arrays)
+static void copyText(char (&to)[N], std::string_view from) {    // NOLINT(modernize-avoid-c-arrays)
 	usize length = std::min(from.size(), N - 1);
 	// not in the middle of a UTF-8 character
 	while (length < from.size() && length > 0 && (static_cast<unsigned char>(from[length]) & 0xC0) == 0x80) {
@@ -68,7 +68,7 @@ void copyText(char (&to)[N], std::string_view from) {    // NOLINT(modernize-avo
 	to[length] = '\0';
 }
 
-auto takeSlot() -> u32 {
+static auto takeSlot() -> u32 {
 	for (u32 slot = 0; slot < k_slots; ++slot) {
 		bool expected = false;
 		if (!g_taken[slot].load(std::memory_order_relaxed) && g_taken[slot].compare_exchange_strong(expected, true)) {
@@ -78,7 +78,7 @@ auto takeSlot() -> u32 {
 	return k_slots;
 }
 
-void freeSlot(u32 slot) {
+static void freeSlot(u32 slot) {
 	std::atomic_ref(toast_debug_block.crossings[slot].active).store(0, std::memory_order_release);
 	g_taken[slot].store(false, std::memory_order_release);
 }
@@ -87,12 +87,14 @@ constexpr u32 k_request_arm = 1;
 constexpr u32 k_request_forget = 2;
 
 /// @return Request waiting for this thread, 0 if none
-auto pendingRequest() -> u32 {
+static auto pendingRequest() -> u32 {
 	const u32 request = toast_debug_block.step_request;
 	return request != 0 && toast_debug_block.step_thread == LuaDebugger::currentThread() ? request : 0;
 }
 
 }
+
+using namespace _detail;
 
 void setCrossingsActive(bool active) {
 	if (active) {

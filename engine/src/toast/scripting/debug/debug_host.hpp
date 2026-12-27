@@ -12,8 +12,13 @@
 
 namespace scripting::debug {
 
+/// Stops the debug server, does nothing when it isn't running
 void stopServer();
 
+/**
+ * @brief Publishes the live nodes for toast-dap, at most twice a second and only while a debugger is attached
+ * @mainthread
+ */
 void tick();
 
 /**

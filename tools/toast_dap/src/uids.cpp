@@ -16,19 +16,19 @@ namespace toast_dap {
 
 namespace fs = std::filesystem;
 
-namespace {
+namespace _detail {
 
 constexpr std::string_view k_digits = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 constexpr size_t k_length = 11;
 constexpr auto k_rescan = std::chrono::seconds(5);
 
-auto trim(std::string_view text) -> std::string_view {
+static auto trim(std::string_view text) -> std::string_view {
 	const size_t first = text.find_first_not_of(" \t\r");
 	return first == std::string_view::npos ? std::string_view {} : text.substr(first, text.find_last_not_of(" \t\r") - first + 1);
 }
 
 template<typename T>
-auto number(std::string_view text, int base = 10) -> std::optional<std::uint64_t> {
+static auto number(std::string_view text, int base = 10) -> std::optional<std::uint64_t> {
 	T value = 0;
 	const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value, base);
 	return error == std::errc {} && end == text.data() + text.size() ? std::optional(static_cast<std::uint64_t>(value))
@@ -36,6 +36,8 @@ auto number(std::string_view text, int base = 10) -> std::optional<std::uint64_t
 }
 
 }
+
+using namespace _detail;
 
 auto UidResolver::format(std::uint64_t uid) -> std::string {
 	std::string text;
