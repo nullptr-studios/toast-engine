@@ -18,7 +18,7 @@ static_assert(LUA_VERSION_NUM == 504, "DumpReader follows the Lua 5.4 lua_dump l
 
 namespace scripting::debug {
 
-namespace {
+namespace _detail {
 
 class DumpReader {
 public:
@@ -133,7 +133,7 @@ private:
  * @param line  Source line
  * @return The last part of the name, or empty
  */
-auto declaredName(const std::string& line) -> std::string {
+static auto declaredName(const std::string& line) -> std::string {
 	static const std::regex named(R"(function\s+(?:[\w.]*[.:])?(\w+)\s*\()");
 	static const std::regex assigned(R"((\w+)\s*=\s*function\b)");
 	std::smatch match;
@@ -144,6 +144,8 @@ auto declaredName(const std::string& line) -> std::string {
 }
 
 }
+
+using namespace _detail;
 
 auto functionLines(std::string_view source, std::string* error) -> std::vector<FunctionLines> {
 	const std::unique_ptr<lua_State, decltype(&lua_close)> state(luaL_newstate(), &lua_close);

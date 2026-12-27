@@ -48,6 +48,7 @@ struct DebugCrossing {
 /**
  * @brief Hash of a script's text, to tell whether a packaged game runs the same one as the project
  * @param text  The script; line endings don't count
+ * @return 64-bit FNV-1a hash
  */
 constexpr auto textHash(std::string_view text) -> u64 {
 	u64 hash = 14695981039346656037ULL;    // FNV-1a

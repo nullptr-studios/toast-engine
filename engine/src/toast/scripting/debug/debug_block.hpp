@@ -58,6 +58,7 @@ public:
 	 * @param announce  Whether a step into this call should stop here
 	 */
 	CrossingScope(lua_State* state, CrossingKind kind, u64 target, std::string_view name, bool announce = true) noexcept;
+	/// Closes the crossing, unless it only refined an outer one, and does what toast-dap asked for in DebugBlock::step_request
 	~CrossingScope();
 	CrossingScope(const CrossingScope&) = delete;
 	auto operator=(const CrossingScope&) -> CrossingScope& = delete;

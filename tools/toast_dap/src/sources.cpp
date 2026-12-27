@@ -14,9 +14,9 @@ namespace toast_dap {
 
 namespace fs = std::filesystem;
 
-namespace {
+namespace _detail {
 
-auto sameName(const fs::path& a, const fs::path& b) -> bool {
+static auto sameName(const fs::path& a, const fs::path& b) -> bool {
 #if defined(_WIN32)
 	return std::ranges::equal(a.native(), b.native(), [](wchar_t x, wchar_t y) { return std::towlower(x) == std::towlower(y); });
 #else
@@ -24,7 +24,7 @@ auto sameName(const fs::path& a, const fs::path& b) -> bool {
 #endif
 }
 
-auto inside(const fs::path& folder, const fs::path& file) -> std::optional<fs::path> {
+static auto inside(const fs::path& folder, const fs::path& file) -> std::optional<fs::path> {
 	auto rest = file.begin();
 	for (const fs::path& part : folder) {
 		if (part.empty()) {
@@ -42,20 +42,20 @@ auto inside(const fs::path& folder, const fs::path& file) -> std::optional<fs::p
 	return relative.empty() ? std::nullopt : std::optional(relative);
 }
 
-auto normal(const fs::path& path) -> fs::path {
+static auto normal(const fs::path& path) -> fs::path {
 	std::error_code error;
 	const fs::path absolute = fs::absolute(path, error);
 	return (error ? path : absolute).lexically_normal().make_preferred();
 }
 
-auto readKey(const fs::path& file, std::string_view key) -> std::string {
+static auto readKey(const fs::path& file, std::string_view key) -> std::string {
 	std::ifstream stream(file);
 	try {
 		return toml::parse(stream)[key].value_or(std::string {});
 	} catch (const toml::parse_error&) { return {}; }
 }
 
-auto readDatabases(const fs::path& project) -> std::vector<std::string> {
+static auto readDatabases(const fs::path& project) -> std::vector<std::string> {
 	std::vector<std::string> names;
 	std::error_code error;
 	fs::path file = project / "config" / "project.toml";
@@ -79,6 +79,8 @@ auto readDatabases(const fs::path& project) -> std::vector<std::string> {
 }
 
 }
+
+using namespace _detail;
 
 auto toUtf8(const fs::path& path) -> std::string {
 	const std::u8string text = path.generic_u8string();

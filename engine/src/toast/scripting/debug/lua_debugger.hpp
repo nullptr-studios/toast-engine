@@ -116,6 +116,7 @@ public:
 	 * @param reader   Gives script text, to bind breakpoints
 	 */
 	LuaDebugger(OnStop on_stop, SourceReader reader);
+	/// Every interpreter must be detached before
 	~LuaDebugger();
 	LuaDebugger(const LuaDebugger&) = delete;
 	auto operator=(const LuaDebugger&) -> LuaDebugger& = delete;
@@ -133,6 +134,7 @@ public:
 	 */
 	void detach(lua_State* main);
 
+	/// @param on_log  Receives the text of breakpoints that log instead of stopping. Set it before attach()
 	void onLog(OnLog on_log) { m_on_log = std::move(on_log); }
 
 	using Describe = std::function<Description(lua_State*)>;
@@ -172,6 +174,7 @@ public:
 	 */
 	void mute(bool muted) { m_muted = muted; }
 
+	/// Stops the first script that reaches a line, does nothing during a stop
 	void pause();
 
 	/**
@@ -181,13 +184,16 @@ public:
 	 */
 	void resume(u64 thread, Step step);
 
+	/// Ends the current stop and drops steps, a pending pause() and stops that wait to be reported
 	void resumeAll();
 
+	/// @return true from the moment a thread stops until it's resumed
 	[[nodiscard]]
 	auto stopped() const noexcept -> bool {
 		return m_stopped;
 	}
 
+	/// @return OS ids of the parked threads, empty while nothing is stopped
 	auto threads() -> std::vector<u64>;
 
 	/**
@@ -203,12 +209,28 @@ public:
 	 * @{
 	 */
 
-	/// Makes the interpreter stop at its next line. Unlike Step::in it leaves alone what else this line calls
+	/**
+	 * @brief Makes the interpreter stop at its next line
+	 *
+	 * Unlike Step::in it leaves alone what else this line calls.
+	 *
+	 * @param state  State on that interpreter
+	 */
 	static void armStepIn(lua_State* state);
-	/// Forgets the step running on the interpreter
+
+	/**
+	 * @brief Forgets the step running on the interpreter
+	 * @param state  State on that interpreter
+	 */
 	static void cancelStep(lua_State* state);
-	/// @return Number of active calls on a state
+
+	/**
+	 * @brief Counts the active calls on a state
+	 * @param state  Interpreter or coroutine
+	 * @return Number of calls, C functions included
+	 */
 	static auto callDepth(lua_State* state) -> int;
+
 	/// @return The OS id of this thread
 	static auto currentThread() -> u64;
 
@@ -231,15 +253,46 @@ public:
 	 * @{
 	 */
 
-	/// @return Lua frames, innermost first, through coroutines up to their resumers
+	/**
+	 * @brief Lists the Lua frames of a thread
+	 * @param thread  Parked thread
+	 * @return Frames, innermost first, through coroutines up to their resumers
+	 */
 	auto stack(u64 thread) -> std::vector<Frame>;
-	/// @return Groups of a frame: Locals, Upvalues and `self` if there is one
+
+	/**
+	 * @brief Lists the groups of variables of a frame
+	 * @param thread  Parked thread
+	 * @param level   Frame::level
+	 * @return Locals, Upvalues and `self`, the last two only if there are any
+	 */
 	auto scopes(u64 thread, int level) -> std::vector<Variable>;
-	/// @return What a reference contains
+
+	/**
+	 * @brief Lists what a variable or group contains
+	 * @param thread     Parked thread
+	 * @param reference  Variable::reference from this stop
+	 * @return Its fields or variables
+	 */
 	auto expand(u64 thread, int reference) -> std::vector<Variable>;
-	/// @return Value of an expression or statement; errors come back as a Variable of type "error"
+
+	/**
+	 * @brief Runs an expression or statement inside a frame
+	 * @param thread      Parked thread
+	 * @param level       Frame::level
+	 * @param expression  Lua code
+	 * @return Its value; errors come back as a Variable of type "error"
+	 */
 	auto evaluate(u64 thread, int level, std::string_view expression) -> Variable;
-	/// @return The new value of @p name inside @p reference, or an "error"
+
+	/**
+	 * @brief Changes a variable or field
+	 * @param thread      Parked thread
+	 * @param reference   Variable::reference of what contains it
+	 * @param name        Variable::name
+	 * @param expression  Lua code of the new value
+	 * @return The new value, or a Variable of type "error"
+	 */
 	auto assign(u64 thread, int reference, std::string_view name, std::string_view expression) -> Variable;
 	/// @}
 
@@ -247,21 +300,101 @@ private:
 	struct Vm;
 	struct Parked;
 
+	/**
+	 * @brief Names the function of a frame
+	 * @param state  State the frame is in
+	 * @param frame  Frame with its source and line filled in
+	 * @return Declared name, else the one Lua knows, else its line
+	 */
 	auto nameOf(lua_State* state, const lua_Debug& frame) -> std::string;
 
+	/**
+	 * @brief The line hook installed on every armed state
+	 * @param state  State running the line
+	 * @param event  What Lua reports
+	 */
 	static void hook(lua_State* state, lua_Debug* event);
+
+	/**
+	 * @brief Replaces `coroutine.resume`, to know which coroutines are running and hook them
+	 * @param state  Caller, with the arguments of `resume`
+	 * @return Number of results
+	 */
 	static auto resumeCoroutine(lua_State* state) -> int;
+
+	/**
+	 * @brief Replaces `coroutine.wrap`, so wrapped coroutines go through resumeCoroutine() too
+	 * @param state  Caller, with the function to wrap
+	 * @return Number of results
+	 */
 	static auto wrapCoroutine(lua_State* state) -> int;
+
+	/**
+	 * @brief The function wrapCoroutine() returns
+	 * @param state  Caller, with the arguments for the coroutine
+	 * @return Number of results; raises the coroutine's error like the original
+	 */
 	static auto callWrapped(lua_State* state) -> int;
+
+	/**
+	 * @brief Finds the interpreter a state belongs to
+	 * @param state  Any of its states
+	 * @return The interpreter, null if it isn't attached
+	 */
 	static auto vmOf(lua_State* state) -> Vm*;
 
+	/**
+	 * @brief Decides whether a line stops
+	 * @param vm     Interpreter
+	 * @param state  State running the line
+	 * @param line   The line
+	 */
 	void onLine(Vm& vm, lua_State* state, int line);
+
+	/**
+	 * @brief Checks the breakpoints on a line and writes the messages of those that only log
+	 * @param state  State running the line
+	 * @param line   The line
+	 * @return The stop to report, nothing if none hit
+	 */
 	auto breakpointsAt(lua_State* state, int line) -> std::optional<Stop>;
+
+	/**
+	 * @brief Reports a stop and keeps the thread here until it's resumed
+	 * @param vm     Interpreter
+	 * @param state  State that stopped
+	 * @param stop   What to report; its thread and vm are filled in
+	 */
 	void park(Vm& vm, lua_State* state, Stop stop);
+
+	/**
+	 * @brief Keeps the thread here, unreported, while another one is stopped
+	 * @param vm     Interpreter
+	 * @param state  State running a line
+	 */
 	void waitForOthers(Vm& vm, lua_State* state);
+
+	/**
+	 * @brief Answers questions on a parked thread until it's released
+	 * @param parked  This thread
+	 * @param lock    Holds #m_mutex, released while a question runs
+	 */
 	void serve(Parked& parked, std::unique_lock<std::mutex>& lock);
+
+	/// Ends the stop and lets every parked thread go. Needs #m_mutex
 	void release();
+
+	/// Installs or removes the hooks, depending on whether anything could stop. Needs #m_mutex
 	void arm();
+
+	/**
+	 * @brief Runs a question on a parked thread and waits for the answer
+	 * @tparam F       Callable that takes a Parked&
+	 * @param thread    Parked thread
+	 * @param question  What to run there
+	 * @return What @p question returns
+	 * @throws std::runtime_error  The thread isn't parked or doesn't answer in time
+	 */
 	template<typename F>
 	auto ask(u64 thread, F question);
 

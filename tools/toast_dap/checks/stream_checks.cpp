@@ -5,9 +5,9 @@ using checks::check;
 using toast_dap::DapDecoder;
 using toast_dap::encode;
 
-namespace {
+namespace _detail {
 
-auto throwsOn(std::string_view bytes) -> bool {
+static auto throwsOn(std::string_view bytes) -> bool {
 	DapDecoder decoder;
 	decoder.feed(bytes);
 	try {
@@ -17,6 +17,8 @@ auto throwsOn(std::string_view bytes) -> bool {
 }
 
 }
+
+using namespace _detail;
 
 CHECK(split_message) {
 	DapDecoder decoder;

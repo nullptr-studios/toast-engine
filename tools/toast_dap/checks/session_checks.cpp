@@ -6,9 +6,9 @@ using checks::Bench;
 using checks::check;
 using nlohmann::json;
 
-namespace {
+namespace _detail {
 
-auto names(const json& frames) -> std::vector<std::string> {
+static auto names(const json& frames) -> std::vector<std::string> {
 	std::vector<std::string> result;
 	for (const json& each : frames) {
 		result.push_back(each.at("name"));
@@ -17,6 +17,8 @@ auto names(const json& frames) -> std::vector<std::string> {
 }
 
 }
+
+using namespace _detail;
 
 CHECK(attach_joins_both_sides) {
 	Bench bench;

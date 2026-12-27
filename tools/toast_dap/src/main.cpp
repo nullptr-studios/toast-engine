@@ -34,7 +34,7 @@
 #include <unistd.h>
 #endif
 
-namespace {
+namespace _detail {
 
 using namespace toast_dap;
 
@@ -102,7 +102,7 @@ struct Options {
 	std::optional<std::filesystem::path> lldb_dap;
 };
 
-auto parse(int argc, char** argv) -> std::optional<Options> {
+static auto parse(int argc, char** argv) -> std::optional<Options> {
 	Options options;
 	for (int i = 1; i < argc; i += 2) {
 		const std::string_view name = argv[i];
@@ -127,7 +127,7 @@ auto parse(int argc, char** argv) -> std::optional<Options> {
 }
 
 /// The SDK's PDBs are in pdb/, next to this program
-auto symbolFolder() -> std::filesystem::path {
+static auto symbolFolder() -> std::filesystem::path {
 #if defined(_WIN32)
 	std::array<wchar_t, 32768> path {};
 	if (GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size())) == 0) {
@@ -142,7 +142,7 @@ auto symbolFolder() -> std::filesystem::path {
 }
 
 /// Where the player says how to connect to a development package: .NET's LocalApplicationData, plus toast/debug
-auto gamesFolder() -> std::filesystem::path {
+static auto gamesFolder() -> std::filesystem::path {
 #if defined(_WIN32)
 	const wchar_t* data = _wgetenv(L"LOCALAPPDATA");
 	const std::filesystem::path folder = data != nullptr ? data : L"";
@@ -159,7 +159,7 @@ auto gamesFolder() -> std::filesystem::path {
 	return folder.empty() ? folder : folder / "toast" / "debug";
 }
 
-auto run(const Options& options) -> int {
+static auto run(const Options& options) -> int {
 	asio::io_context io;
 	const auto work = asio::make_work_guard(io);
 
@@ -207,6 +207,8 @@ auto run(const Options& options) -> int {
 }
 
 }
+
+using namespace _detail;
 
 auto main(int argc, char** argv) -> int {
 #if !defined(_WIN32)
