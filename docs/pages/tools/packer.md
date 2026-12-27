@@ -16,7 +16,7 @@ built on one static library, `toast_pack`:
 | `unpacker` | `unpacker <pack> [output_dir]` | Extracts a pack back into a folder |
 | `pack_viewer` | `pack_viewer <pack>` | Validates a pack and prints what's in it |
 
-They aren't built by default. `xmake build -a` builds them, or name them:
+`xmake` in the engine repo builds them with everything else, or name one:
 `xmake build packer`. The editor needs `packer` and the player in the SDK to
 build a game. Without them it logs this and stops:
 

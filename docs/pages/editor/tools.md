@@ -147,6 +147,7 @@ flowchart TD
 |---|---|---|
 | Build type | RelWithDebInfo | Release |
 | `.pdb` symbol files | kept | dropped |
+| Debugger (@ref tools_toast_dap_packaged) | can attach | can't |
 | Dev tools (console, debug draw...) | in | out |
 | Tracy profiler | in | out |
 | Use it for | testers, profiling, crash reports with symbols | what you ship |

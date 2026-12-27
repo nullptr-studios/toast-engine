@@ -238,6 +238,11 @@ public:
 	 * @mainthread
 	 */
 	void reloadScriptsUsing(UID script_uid) noexcept;
+	/**
+	 * @brief Lists every live node, for the debugger
+	 * @param add Receives the node's UID, the prefab whose file declares it (0 if none) and its names from the root
+	 */
+	void describeNodes(const std::function<void(UID uid, UID prefab, std::string path)>& add) noexcept;
 	/// Re-resolves every node's NodeInfo after a module reload
 	void refreshNodeInfos() noexcept;
 	/**

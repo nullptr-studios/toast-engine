@@ -120,7 +120,7 @@ jobs:
       - name: Build releasedbg
         run: |
           xmake f -y -m releasedbg ${{ matrix.toolchain }}
-          xmake build -a
+          xmake build
 
       - name: Zip the SDK
         run: xmake lua xmake/scripts/package_sdk.lua ${{ matrix.builddir }} ${{ needs.version.outputs.new_tag }} toast-sdk-${{ needs.version.outputs.new_tag }}-${{ matrix.name }}.zip

@@ -230,7 +230,8 @@ The Lua stubs get a class for it, so the language server knows the keys:
 ```
 
 and anything that takes or returns a `Score` is typed with it, instead of
-`any`.
+`any`. Comments on the struct and its members end up above those lines, see
+[Comments](#tools_reflection_comments).
 
 Keep these to plain values. Only the first declarator is read, so `int a, b;`
 gives you `a` alone, and the `*` of a pointer member is lost from the recorded
@@ -290,6 +291,75 @@ constructor, or one that takes the fields in declaration order. One unsupported
 field makes the whole event unsupported. It stays in `reflect.json` with a
 `skip_reason`, but Lua never sees it. An enum from another header counts as
 unsupported, so declare the enum next to the event if that bites.
+
+@anchor tools_reflection_comments
+## Comments
+
+The Doxygen comments of your node classes, reflected fields, methods, signals,
+structs and events go into the Lua stubs, so a script shows them on hover. From
+the Pong example:
+
+```cpp
+/**
+ * @brief Puts the ball back where it started and sends it off at the next fixed step.
+ *
+ * Safe to call from any node's tick: it only stores the request, and fixedTick()
+ * (main thread, after every tick) acts on it.
+ *
+ * @param direction Negative serves to the left, positive to the right.
+ */
+[[Reflect]]
+void serve(i32 direction);
+```
+
+becomes this in `types.d.lua`:
+
+```lua
+--- Puts the ball back where it started and sends it off at the next fixed step.
+---
+--- Safe to call from any node's tick: it only stores the request, and fixedTick()
+--- (main thread, after every tick) acts on it.
+---@source file:///C:/games/pong/lib/src/pong/ball.hpp:79:6
+---@param direction integer Negative serves to the left, positive to the right.
+function Ball:serve(direction) end
+```
+
+A comment above the declaration counts (`/** */`, `/*! */`, `///`, `//!`), and
+so does a `///<` after it. For the `y` of `f32 x, y;`, write an `@var y` block
+in the same class. Plain `//` comments are never copied.
+
+| In the comment | In the stub |
+|---|---|
+| `@brief`, then the rest | The brief first, the details after a blank line |
+| `@param`, `@return` on a method | The text of its `---@param` and `---@return` |
+| `@param` anywhere else | A list item |
+| `@c x`, `@p x`, `@ref x` | `x` as code; `@ref x "text"` gives the text |
+| `@note`, `@warning`, `@deprecated`, `@throws`... | A paragraph with a bold label |
+| `@code` | A fenced block, C++ unless it says otherwise (`@code{.lua}`) |
+| `@see` | Kept when it's a web address, dropped otherwise |
+| `@ingroup`, `@author`, `@tparam`, `@dot`... | Dropped |
+
+A method is a function in the stub, because LuaLS only shows a description per
+parameter on those. Two C++ names don't work there: a parameter called like a
+Lua keyword gets an underscore (`end_`), and a method called like one
+(`repeat`) stays a `---@field` with a `fun(...)` type.
+
+### Go to Definition
+
+The `---@source` lines send Go to Definition to the header. They only appear
+with `--lua-sources`, which `toast.reflect` passes when `toast.lua_sources` is
+set. `toast.extension` sets it, since an extension or a game is built on the
+machine that uses it.
+
+They hold an absolute `file:///` address with a line and a column. LuaLS also
+takes a relative path, but reads it from the folder the stub is in, and the
+editor copies the stubs to `.toast/lua`. The engine's own stubs are committed
+and ship with the SDK, so they have no `---@source` lines: each class ends with
+`Declared in` and the path to `#include` instead, and Go to Definition stops at
+the stub.
+
+\warning Don't publish the `out/lua` folder of an extension you built. It has
+the paths of your machine in it.
 
 ## What each attribute turns into
 
@@ -567,7 +637,7 @@ reflection_generator --database build/.../reflect/game/reflect.json
     --output build/.../include/generated/game --include-root <extension>/src
     --register-fn registerModuleTypes --module com.me.game --namespace game
     --api-macro GAME_API --lua-stubs .../types.d.lua --event-lua-stubs .../events.d.lua
-    --input <extension>/src
+    --lua-sources --input <extension>/src
 ```
 
 Every flag takes `--flag value` or `--flag=value`.
@@ -584,6 +654,7 @@ Every flag takes `--flag value` or `--flag=value`.
 | `--namespace <name>` | `toast` | Module namespace written to `reflect.json`. |
 | `--lua-stubs <file>` | off | Write node stubs (`types.d.lua`). |
 | `--event-lua-stubs <file>` | off | Write event stubs (`events.d.lua`). |
+| `--lua-sources` | off | Link both stubs to the headers with `---@source` lines. They're absolute paths, so leave it off for stubs that ship. Needs `--include-root`. |
 | `--attribute <name>` | none | Marker attribute added to every node of the module. Repeatable. |
 | `--split-typeinfo` | off | One `.type_info.cpp` per node. Nothing in the build uses it. |
 | `-h`, `--help` | | Print the usage. |
@@ -595,8 +666,8 @@ Every flag takes `--flag value` or `--flag=value`.
 | `<class>.generated.hpp` | One per node, named after the lowercased class name. The `Reflect<T>` specialization: field, signal, method and group tables, tick function flags, factory. |
 | `reflect.generated.cpp` | Explicit `nodeTypeInfo<T>` instantiations, struct field tables, and the registration function. It registers every node with `NodeRegistry`, every supported event with Lua, every struct, and every asset type. |
 | `reflect.json` | The module's type database: `module`, `nodes`, `events`, `structs`, `assets`. The editor reads it, so its keys are a contract. |
-| `types.d.lua` | A LuaLS `---@class` per node, with fields, methods and signals. |
-| `events.d.lua` | A LuaLS class per supported event. |
+| `types.d.lua` | A LuaLS `---@class` per node, with fields, methods, signals and their comments. |
+| `events.d.lua` | A LuaLS class per supported event, with its comments. |
 
 Inspector order is loose fields first, then groups sorted by name, then
 subgroups sorted by name inside each group. Sorting is ordinal, so capitals come
@@ -605,7 +676,9 @@ inside a group.
 
 Every file is written only when its bytes change (UTF-8 without a BOM, LF
 line endings), so a build where you didn't touch a reflected header
-recompiles nothing. On success, the last line in the build log reads
+recompiles nothing. Comments and line numbers only go into the two stubs: moving
+a comment rewrites those, and none of the generated C++ or `reflect.json`. (The
+sources that include the header still recompile, as after any edit.) On success, the last line in the build log reads
 `refgen: generated N type(s) -> '<output>' (fn: registerModuleTypes)`. It's
 only printed when stdout is a terminal.
 
@@ -617,7 +690,9 @@ use snake_case (`node.qualified_name`), and strict mode is on, so a typo in a
 template is an error instead of an empty string. Don't run `dotnet build`
 inside `tools/reflection_generator` itself: the `obj/` and `bin/` folders it
 leaves behind break the xmake build with duplicate assembly attributes. Use
-`xmake build reflection_generator` from the repo root.
+`xmake build reflection_generator` from the repo root. `xmake test
+reflection_checks/default` compares the stubs of a sample header with the ones
+in `tools/reflection_generator/checks/expected`.
 \endhood
 
 ## Errors and warnings

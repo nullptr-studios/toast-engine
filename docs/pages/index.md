@@ -56,7 +56,6 @@ digraph sitemap {
 | @subpage tutorials | Whole games (Coin Rush, Pong, Tetris), then longer build-it-yourself guides in C++: a game project, an engine extension, asset and node types, editor tools, renderers for four graphics APIs, input and physics systems, shipping |
 | @subpage architecture | How the engine and editor work inside: modules and loading, threading, the event bus, the asset pipeline, reflection, the C API, run modes |
 | @subpage api_tools | The build system and its xmake rules, the asset packer, the log server, the reflection generator, and debugging aids |
-| @subpage contributing_docs | How these docs are written and checked, for anyone sending changes |
 
 The API reference (**Classes** and **Files** in the sidebar) is
 generated from the headers. Every page above links into it where it

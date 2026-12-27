@@ -45,192 +45,518 @@ function event.send(descriptor, payload) end
 ---@field contacts ContactPoint[]
 
 ---@class EventsTable
+--- Sent after any other asset type was hot reloaded, or after a live preview from the editor was applied
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@field AssetReloaded EventDescriptor<AssetReloaded>
+--- Sent when hot reload swapped in a new object for an asset, node owners rebind their `Handle` fields to the new one
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@field AssetReplaced EventDescriptor<AssetReplaced>
+--- Reparents a node under a node of the scene, starting it if it came from the cache
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field AttachNode EventDescriptor<AttachNode>
+--- Parks a tree in the cache, running onDisable and end; see toast::World::cacheNode()
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field CacheNode EventDescriptor<CacheNode>
+--- Editor to engine: remove every `editor` connection of one signal
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@field ClearEditorSignalConnections EventDescriptor<ClearEditorSignalConnections>
+--- Send it to free every cached asset nothing holds a handle to, the engine also does this every `assets.unload.interval` seconds
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@field ClearUnusedAssets EventDescriptor<ClearUnusedAssets>
+--- Sent by the debug overlay to say it's consuming mouse or keyboard input, so the game can ignore it
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field DebugOverlayCapture EventDescriptor<DebugOverlayCapture>
+--- Sent by the debug overlay when it wants a free cursor (true) or gives it back (false), overrides WindowMouseLock while owned
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field DebugOverlayCursor EventDescriptor<DebugOverlayCursor>
+--- Destroys a cached tree, see toast::World::destroyNode(), anything not in the cache is refused with a warning
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field DestroyNode EventDescriptor<DestroyNode>
+--- Asks the whole application to quit
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field ExitApplication EventDescriptor<ExitApplication>
+--- Progress of a build, reload, enable or disable
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@field ExtensionReloadProgress EventDescriptor<ExtensionReloadProgress>
+--- A dependency tracking a branch or `latest` has a newer commit than the lock, sent by ExtensionManager::checkUpdates()
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@field ExtensionUpdateAvailable EventDescriptor<ExtensionUpdateAvailable>
+--- The set of active extensions changed (after activateAll(), a recompile, enable or disable), no payload
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@field ExtensionsChanged EventDescriptor<ExtensionsChanged>
+--- Sent when nodes were created or spawned under a live tree, or the root changed, listen to it to refresh tree views
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field HierarchyChanged EventDescriptor<HierarchyChanged>
+--- Loads a prefab asynchronously as a new tree; see toast::World::loadNode()
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field LoadNode EventDescriptor<LoadNode>
+--- Loads a prefab by asset URI; a URI that doesn't resolve logs a warning
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field LoadNodeByURI EventDescriptor<LoadNodeByURI>
+--- Moves a cached tree into the global list and starts it
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field MakeNodeGlobal EventDescriptor<MakeNodeGlobal>
+--- Sent from Engine::tick() after a `.tnode` changed on disk; worlds rebuild the instances of that prefab
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@field PrefabAssetReloaded EventDescriptor<PrefabAssetReloaded>
+--- Sent by the editor while you edit an asset, to show unsaved changes live
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@field PreviewAsset EventDescriptor<PreviewAsset>
+--- Send it to make the AssetManager re-read the asset database, the editor sends it after it rebuilds `assets.db`
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@field ReloadAssetsManifest EventDescriptor<ReloadAssetsManifest>
+--- Editor to engine: remove one `editor` connection
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@field RemoveSignalConnection EventDescriptor<RemoveSignalConnection>
+--- Editor to engine: which functions of the target could this signal connect to?
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@field RequestSignalCallables EventDescriptor<RequestSignalCallables>
+--- Editor to engine: send me SignalState for this node
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@field RequestSignalState EventDescriptor<RequestSignalState>
+--- Sent by the World when the scene root was replaced by another tree
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field SceneChanged EventDescriptor<SceneChanged>
+--- Sent after a Lua script asset was reloaded in place; nodes using it rebuild their script runtimes (editing only)
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@field ScriptAssetReloaded EventDescriptor<ScriptAssetReloaded>
+--- Makes a cached or global tree the scene root; see toast::World::setRoot()
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@field SetWorldRoot EventDescriptor<SetWorldRoot>
+--- Long startup work (opening a project, first builds) for the splash screen or the editor overlay
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@field StartupProgress EventDescriptor<StartupProgress>
+--- One typed character, only while text input is on
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowChar EventDescriptor<WindowChar>
+--- The user clicked a window's close button
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowClose EventDescriptor<WindowClose>
+--- The display scale changed, such as after moving to another monitor, also sent once when the window is made
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowDisplayScale EventDescriptor<WindowDisplayScale>
+--- Files were dragged onto the window
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowDrop EventDescriptor<WindowDrop>
+--- The window gained or lost keyboard focus
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowFocus EventDescriptor<WindowFocus>
+--- The display's HDR state changed, same fields as toast::window::DisplayHdr
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowHdr EventDescriptor<WindowHdr>
+--- A key changed state
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowKey EventDescriptor<WindowKey>
+--- A mouse button changed state
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowMouseButton EventDescriptor<WindowMouseButton>
+--- Sent by the game to lock (hide and confine) or free the mouse, for mouse-look
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowMouseLock EventDescriptor<WindowMouseLock>
+--- The mouse moved, at most one per frame from SDLWindow, while the mouse is locked it's a virtual position that isn't clamped
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowMousePosition EventDescriptor<WindowMousePosition>
+--- The wheel or trackpad scrolled
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowMouseScroll EventDescriptor<WindowMouseScroll>
+--- The drawable size changed
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@field WindowResize EventDescriptor<WindowResize>
 Events = {}
 
+--- Sent after any other asset type was hot reloaded, or after a live preview from the editor was applied
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@class AssetReloaded
+--- The asset that changed
 ---@field uid UID
+--- Its type id
 ---@field type string
+--- True if a new object replaced the old one (Reload::replace); false if it was rewritten in place
 ---@field replaced boolean
 
+--- Sent when hot reload swapped in a new object for an asset, node owners rebind their `Handle` fields to the new one
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@class AssetReplaced
+--- The asset that was replaced
 ---@field uid UID
+--- Its type id
 ---@field type string
 
+--- Reparents a node under a node of the scene, starting it if it came from the cache
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class AttachNode
+--- The node to move
 ---@field node Node
+--- The new parent
 ---@field parent Node
 
+--- Parks a tree in the cache, running onDisable and end; see toast::World::cacheNode()
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class CacheNode
+--- The node to cache
 ---@field node Node
 
+--- Editor to engine: remove every `editor` connection of one signal
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@class ClearEditorSignalConnections
+--- Node that owns the signal
 ---@field source_node UID
+--- Class declaring the signal
 ---@field declaring_type string
+--- Signal name
 ---@field signal string
 
+--- Send it to free every cached asset nothing holds a handle to, the engine also does this every `assets.unload.interval`
+--- seconds
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@class ClearUnusedAssets
 
+--- Sent by the debug overlay to say it's consuming mouse or keyboard input, so the game can ignore it
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class DebugOverlayCapture
+--- Overlay wants the mouse
 ---@field mouse boolean
+--- Overlay wants the keyboard
 ---@field keyboard boolean
 
+--- Sent by the debug overlay when it wants a free cursor (true) or gives it back (false), overrides WindowMouseLock while owned
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class DebugOverlayCursor
+--- True while the overlay needs the cursor
 ---@field owned boolean
 
+--- Destroys a cached tree, see toast::World::destroyNode(), anything not in the cache is refused with a warning
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class DestroyNode
+--- Root of the cached tree
 ---@field node Node
 
+--- Asks the whole application to quit
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class ExitApplication
 
+--- Progress of a build, reload, enable or disable
+---
+--- A run starts with one `queued` event per extension that will build, then
+--- one `queued` with an empty `extension` to mark the end of the list. After
+--- that, events with an empty `extension` describe the whole run and events
+--- with an id describe that extension. A run ends with `done` or `failed`
+--- and an empty `extension`. Each build output line is forwarded as a
+--- `build` message, so there are a lot of these during a build.
+---
+--- The manager calls event::pollEvents() after each one so the editor sees
+--- them while the main thread is busy building.
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@class ExtensionReloadProgress
+--- Manifest id, or empty for the run as a whole
 ---@field extension string
+--- Phase
 ---@field stage integer
+--- Overall progress, 0 to 1
 ---@field fraction number
+--- Human-readable line, often a raw xmake output line
 ---@field message string
 
+--- A dependency tracking a branch or `latest` has a newer commit than the lock, sent by ExtensionManager::checkUpdates()
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@class ExtensionUpdateAvailable
+--- Manifest id
 ---@field id string
+--- Display name
 ---@field name string
+--- Commit checked out now
 ---@field current string
+--- Commit available
 ---@field latest string
+--- Requested version (`latest` or a branch)
 ---@field version string
 
+--- The set of active extensions changed (after activateAll(), a recompile, enable or disable), no payload
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@class ExtensionsChanged
 
+--- Sent when nodes were created or spawned under a live tree, or the root changed, listen to it to refresh tree views
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class HierarchyChanged
 
+--- Loads a prefab asynchronously as a new tree; see toast::World::loadNode()
+---
+--- ```cpp
+--- event::send<event::LoadNode>(level_uid);
+--- ```
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class LoadNode
+--- The prefab asset
 ---@field uid UID
 
+--- Loads a prefab by asset URI; a URI that doesn't resolve logs a warning
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class LoadNodeByURI
+--- Asset URI of the prefab
 ---@field uri string
 
+--- Moves a cached tree into the global list and starts it
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class MakeNodeGlobal
+--- Root of the cached tree
 ---@field node Node
 
+--- Sent from Engine::tick() after a `.tnode` changed on disk; worlds rebuild the instances of that prefab
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@class PrefabAssetReloaded
+--- The prefab that changed
 ---@field uid UID
 
+--- Sent by the editor while you edit an asset, to show unsaved changes live
+---
+--- The AssetManager hands `content` to the type's AssetTypeInfo::reload_in_place without touching the
+--- file, then sends AssetReloaded. Types without an in-place reload ignore it.
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@class PreviewAsset
+--- The asset's UID as its 11-character string
 ---@field uid string
+--- The unsaved file contents
 ---@field content string
 
+--- Send it to make the AssetManager re-read the asset database, the editor sends it after it rebuilds `assets.db`
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@class ReloadAssetsManifest
 
+--- Editor to engine: remove one `editor` connection
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@class RemoveSignalConnection
+--- Node that owns the signal
 ---@field source_node UID
+--- Class declaring the signal
 ---@field declaring_type string
+--- Signal name
 ---@field signal string
+--- Connected node
 ---@field target_node UID
+--- Connected function
 ---@field function string
 
+--- Editor to engine: which functions of the target could this signal connect to?
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@class RequestSignalCallables
+--- Echoed back in SignalCallables so stale answers can be dropped
 ---@field request integer
+--- Node that owns the signal
 ---@field source_node UID
+--- Class declaring the signal
 ---@field declaring_type string
+--- Signal name
 ---@field signal string
+--- Candidate target
 ---@field target_node UID
 
+--- Editor to engine: send me SignalState for this node
+---
+--- Declared in `toast/events/signals_events.hpp`.
 ---@class RequestSignalState
+--- Node selected in the panel
 ---@field node UID
 
+--- Sent by the World when the scene root was replaced by another tree
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class SceneChanged
 
+--- Sent after a Lua script asset was reloaded in place; nodes using it rebuild their script runtimes (editing only)
+---
+--- Declared in `toast/assets/assets.hpp`.
 ---@class ScriptAssetReloaded
+--- The script that changed
 ---@field uid UID
 
+--- Makes a cached or global tree the scene root; see toast::World::setRoot()
+---
+--- Declared in `toast/world/world_events.hpp`.
 ---@class SetWorldRoot
+--- The new root
 ---@field node Node
 
+--- Long startup work (opening a project, first builds) for the splash screen or the editor overlay
+---
+--- Declared in `toast/extensions/extension_events.hpp`.
 ---@class StartupProgress
+--- What's happening
 ---@field title string
+--- Units done
 ---@field finished integer
+--- Units in all, 0 when unknown
 ---@field total integer
+--- What's in progress right now
 ---@field active string[]
+--- The work is over; hide the progress
 ---@field ended boolean
 
+--- One typed character, only while text input is on
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowChar
+--- Unicode code point
 ---@field key integer
 
+--- The user clicked a window's close button
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowClose
+--- SDL Window id
 ---@field window_id integer
 
+--- The display scale changed, such as after moving to another monitor, also sent once when the window is made
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowDisplayScale
+--- New scale, 1.0 at 96 DPI
 ---@field scale number
 
+--- Files were dragged onto the window
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowDrop
 ---@field files string[]
 
+--- The window gained or lost keyboard focus
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowFocus
 ---@field focused boolean
 
+--- The display's HDR state changed, same fields as toast::window::DisplayHdr
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowHdr
+--- HDR on
 ---@field enabled boolean
+--- SDR white level
 ---@field sdr_white number
+--- Headroom over SDR white
 ---@field headroom number
 
+--- A key changed state
+---
+--- F11 and Alt + F4 are reserved by the window and won't arrive to the engine
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowKey
+--- `SDL_Keycode` (layout-dependent)
 ---@field key integer
+--- `SDL_Scancode` (physical position)
 ---@field scancode integer
+--- window_input_released, _pressed or _repeated
 ---@field action integer
+--- `SDL_Keymod` bits
 ---@field mods integer
 
+--- A mouse button changed state
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowMouseButton
+--- SDL button index: 1 left, 2 middle, 3 right
 ---@field button integer
+--- window_input_released or window_input_pressed; buttons never repeat
 ---@field action integer
+--- `SDL_Keymod` bits held when the button changed
 ---@field mods integer
 
+--- Sent by the game to lock (hide and confine) or free the mouse, for mouse-look
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowMouseLock
+--- True to lock the mouse, false to free it
 ---@field locked boolean
 
+--- The mouse moved, at most one per frame from SDLWindow, while the mouse is locked it's a virtual position that isn't clamped
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowMousePosition
+--- X position in pixels from the window's left edge
 ---@field x number
+--- Y position in pixels from the window's top edge, growing downwards
 ---@field y number
 
+--- The wheel or trackpad scrolled
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowMouseScroll
+--- Horizontal scroll amount
 ---@field x number
+--- Vertical scroll amount, positive is away from the user
 ---@field y number
 
+--- The drawable size changed
+---
+--- m_listener.`Subscribe<WindowResize>`([](WindowResize* e)->bool {
+---   glViewport(0, 0, e->width, e->height);
+--- });
+---
+--- Declared in `toast/window/window_events.hpp`.
 ---@class WindowResize
+--- New width in pixels
 ---@field width integer
+--- New height in pixels
 ---@field height integer
 

@@ -17,7 +17,11 @@ namespace ReflectionGenerator.Model;
  * @return An immutable record compared by value
  * @ingroup tool_reflect
  */
-internal sealed record EventField(string Name, string TypeName, string? LuaType, bool Readable);
+internal sealed record EventField(string Name, string TypeName, string? LuaType, bool Readable)
+{
+	// Doc comment and position, for the Lua stubs.
+	public Origin Origin { get; init; } = Origin.None;
+}
 
 /**
  * @brief An event type and the result of the Lua checks on it
@@ -50,4 +54,7 @@ internal sealed record EventType(
 	// Plain comments in record bodies: Doxygen folds doc comments here into the record's docs.
 	// `Namespace::Name`, or just Name at global scope. Events are deduplicated on this.
 	public string QualifiedName => Strings.Qualify(Namespace, Name);
+
+	// Doc comment and position, for the Lua stubs.
+	public Origin Origin { get; init; } = Origin.None;
 }

@@ -68,7 +68,7 @@ digraph start {
 | @subpage start_settings | Engine, project and extension settings, where they're stored, reading them from code | @ref manual_settings |
 | @subpage start_extensions | What an extension is, the `.toast` manifest, load order, services | @ref manual_extensions, @ref manual_services |
 | @subpage start_window_input | The window and its events, reading input, and drawing debug shapes | @ref manual_window, @ref manual_debug_draw, @ref tutorial_input |
-| @subpage start_debugging | The log, the console, script errors, Tracy | @ref manual_logging, @ref manual_console, @ref scripting_debugging |
+| @subpage start_debugging | The log, breakpoints in your code editor, the console, script errors, Tracy | @ref manual_logging, @ref manual_console, @ref scripting_debugging |
 | @subpage start_shipping | Development and release builds, baking, packing, the player | @ref tutorial_shipping, @ref manual_player |
 
 ## Reference while you learn

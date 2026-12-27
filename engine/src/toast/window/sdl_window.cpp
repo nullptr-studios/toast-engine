@@ -5,6 +5,8 @@
 
 #include "sdl_window.hpp"
 
+#include "window_icon.hpp"
+
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_video.h>
 #include <SDL3/SDL_vulkan.h>
@@ -130,6 +132,7 @@ SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, u64 fla
 		TOAST_ERROR("SDLWindow", "SDL_CreateWindow failed: {}", SDL_GetError());
 	}
 	TOAST_ASSERT(m.sdl_window, "Window", "SDL Window couldn't be created: {}", SDL_GetError());
+	setWindowIcon(m.sdl_window.get());
 
 	event::send<event::WindowDisplayScale>(SDL_GetWindowDisplayScale(m.sdl_window.get()));
 }

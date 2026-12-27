@@ -96,6 +96,12 @@ build/
   saveData/           created by the player on the first run
 ```
 
+### Debugging it
+
+A player from a `debug` or `releasedbg` SDK lets a debugger attach while it runs a project folder or a development
+build (F8), for Lua and C++. In a release build it doesn't, see @ref tools_toast_dap_packaged.
+@ref start_debugging_breakpoints shows how to set one up. It costs the game nothing until one attaches.
+
 ## Command line
 
 | Flag | What it does |
@@ -168,7 +174,7 @@ camera.
 
 ## Building the player
 
-The player is an xmake target that isn't built by default:
+`xmake` in the engine repo builds the player with everything else. To build only the player:
 
 ```sh
 xmake build player

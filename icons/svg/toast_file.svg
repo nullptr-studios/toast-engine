@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.25 1.25 61.5 61.5">
+  <clipPath id="page"><path d="M13 2H39L55 18V58a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/></clipPath>
+  <g clip-path="url(#page)">
+    <rect width="64" height="64" fill="#E5532D"/>
+    <g transform="translate(5.12 17) scale(.84)">
+      <path d="M19 8H45A13 13 0 0 1 50 33V90H14V33A13 13 0 0 1 19 8z" fill="#FFF3DC"/>
+      <path d="M20.5 21.5a5.2 5.2 0 1 0 .01 0zM22.3 23.2a1.7 1.7 0 1 0 .01 0zM43.5 21.5a5.2 5.2 0 1 0 .01 0zM45.3 23.2a1.7 1.7 0 1 0 .01 0zM29.5 28.5H34.5a.8 .8 0 0 1 .6 1.3L32.6 32.7a.8 .8 0 0 1-1.2 0L28.9 29.8a.8 .8 0 0 1 .6-1.3z" fill="#E5532D" fill-rule="evenodd"/>
+      <path d="M32 31.8C29.8 37 25.4 37 24.2 33.2M32 31.8C34.2 37 38.6 37 39.8 33.2" fill="none" stroke="#E5532D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <path d="M39 2V18H55z" fill="#FFF9EE"/>
+  <path d="M13 2H39L55 18V58a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="none" stroke="#A93417" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

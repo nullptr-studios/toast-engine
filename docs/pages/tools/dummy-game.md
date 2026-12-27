@@ -1,9 +1,10 @@
 @page tools_dummy_game The dummy game
 
 `tools/dummy_game` is the smallest extension we could write that still touches
-every kind of reflected type once. It's built with the engine, it lands in the
-build folder as `com_toast_dummy.dll`, and it exists so that a fresh engine
-build always comes with one extension that's known to work. When your own extension
+every kind of reflected type once. `xmake build dummy_game` in the engine repo
+builds it into the build folder as `com_toast_dummy.dll`, and so does
+`xmake build -a`. The SDKs we release don't have it. It exists so there's always
+one extension that's known to work. When your own extension
 won't load, try the dummy game against the same SDK. If it loads, the problem is
 in your extension. If it doesn't, it's in the SDK or the engine.
 
@@ -101,7 +102,7 @@ browser's Create menu, and the two Lua functions exist under `dummy`.
 
 When the editor builds a game, it skips anything in the SDK whose name starts
 with `com_toast_dummy`, the same way it skips the packer and the reflection
-generator, so the copy in the SDK never ends up in a shipped game by accident.
+generator, so a copy in your build folder never ends up in a shipped game by accident.
 The same filter runs over extension files, so even a project that depends on
 it ships without it. It's a test extension; don't build a game on it.
 

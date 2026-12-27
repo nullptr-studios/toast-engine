@@ -79,15 +79,8 @@ anything and the log says:
 Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs
 ```
 
-If you build the engine yourself, the default targets don't include them.
-From the engine repository:
-
-```sh
-xmake build packer
-xmake build unpacker
-xmake build pack_viewer
-xmake build player
-```
+If you build the engine yourself, plain `xmake` in the engine repository makes
+both.
 
 The player is a small C# program, so building it needs the .NET SDK; xmake
 runs `dotnet publish` and produces a single self-contained `player.exe`.
@@ -124,7 +117,7 @@ A progress window lists the steps and streams each step's log.
 | Step | What happens | Fails when |
 |---|---|---|
 | **clean the output** | Deletes everything in `<project>/build/` *except* `saveData/`, so your test saves survive rebuilds. | A file is open in another program. |
-| **copy the engine** | Copies every file at the SDK's root into `build/`. Skips `packer`, `unpacker`, `pack_viewer`, `reflection_generator` and the dummy extension, dotfiles such as `.clang-format`, and `.pdb` files in a release build. | |
+| **copy the engine** | Copies every file at the SDK's root, and the symbols in its `pdb/`, into `build/`. Skips `packer`, `unpacker`, `pack_viewer`, `reflection_generator`, `toast-dap` and the dummy extension, dotfiles such as `.clang-format`, and `.pdb` files in a release build. | |
 | **copy the extensions** | Copies the `bin/` folder of every extension that's loaded, enabled and built (except the editor's own) into `build/extensions/`. A `crash_reporter.exe` goes next to the player instead. | Two extensions ship the same file with different contents: `extension <id> ships <file>, which another extension ships with other content`. |
 | **bake configs** | Turns `config/` into its baked form against the project manifest, adds each shipped extension's manifest as `extensions/<id>.toast`, and packs it all into `configs.pak`. | A config file doesn't parse: `could not bake the config files; the log says which one`. |
 | **copy baked lighting and shaders** | Copies `irradiance/`, `probes/` and `shaders/` from the project cache into `build/cache/`. These never go into a pak. | |

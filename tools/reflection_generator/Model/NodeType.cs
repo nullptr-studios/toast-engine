@@ -49,7 +49,11 @@ internal sealed record Field(
 	FieldKind Kind,
 	bool IsArray,
 	AttributeList Attributes,
-	string? Default);
+	string? Default)
+{
+	// Doc comment and position, for the Lua stubs.
+	public Origin Origin { get; init; } = Origin.None;
+}
 
 /**
  * @brief A `[[Reflect]]` member function, callable from Lua and from editor buttons
@@ -66,7 +70,11 @@ internal sealed record Method(
 	string ReturnType,
 	IReadOnlyList<Parameter> Parameters,
 	bool IsConst,
-	AttributeList Attributes);
+	AttributeList Attributes)
+{
+	// Doc comment and position, for the Lua stubs.
+	public Origin Origin { get; init; } = Origin.None;
+}
 
 /**
  * @brief A `Signal<...>` data member, signals are picked up without `[[Reflect]]`
@@ -81,7 +89,11 @@ internal sealed record Signal(
 	string Name,
 	string TypeName,
 	IReadOnlyList<string> Arguments,
-	AttributeList Attributes);
+	AttributeList Attributes)
+{
+	// Doc comment and position, for the Lua stubs.
+	public Origin Origin { get; init; } = Origin.None;
+}
 
 /**
  * @brief Everything the generator knows about one node class
@@ -115,4 +127,7 @@ internal sealed record NodeType(
 
 	// True with the `Interface` attribute: no constructor or destructor is generated, so the editor can't create it.
 	public bool IsInterface => Attributes.Has("Interface");
+
+	// Doc comment and position, for the Lua stubs.
+	public Origin Origin { get; init; } = Origin.None;
 }

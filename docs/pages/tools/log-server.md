@@ -25,8 +25,7 @@ The engine spawns a server even if one is already running. On Windows the new
 one fails to bind and exits, and the engine talks to whichever process owns the port. It
 tries to connect 10 times, one second apart. If that never works, the logger
 gives up for the rest of the run and every record is dropped. So if logs never
-appear anywhere, check that `log_server` is actually in the SDK: a build without
-`xmake build -a` doesn't have it.
+appear anywhere, check that `log_server` is actually in the SDK.
 
 Here's everything that talks to the server, and on which port:
 

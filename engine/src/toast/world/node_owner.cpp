@@ -1099,6 +1099,30 @@ void INodeOwner::rebindAssetHandles(UID asset_uid) noexcept {
 	}
 }
 
+void INodeOwner::describeNodes(const std::function<void(UID uid, UID prefab, std::string path)>& add) noexcept {
+	const TreeReadLock tree(this);
+	std::scoped_lock lock(nodes_mutex);
+	forEachNode([&](const _detail::ControlBox& control) {
+		const Node* node = control.node;
+		if (node == nullptr) {
+			return;
+		}
+		UID prefab = owningPrefabUid();
+		std::string path(node->name());
+		if (!node->m_parent.exists() && node->isInstanceRoot()) {
+			prefab = node->sourcePrefab().uid();
+		}
+		for (const Node* above = node; above->m_parent.exists();) {
+			above = &*above->m_parent;
+			path = std::format("{}/{}", above->name(), path);
+			if (prefab == owningPrefabUid() && above->isInstanceRoot()) {
+				prefab = above->sourcePrefab().uid();
+			}
+		}
+		add(node->uid(), prefab, std::move(path));
+	});
+}
+
 void INodeOwner::refreshNodeInfos() noexcept {
 	std::scoped_lock lock(nodes_mutex);
 	forEachNode([](const _detail::ControlBox& control) {

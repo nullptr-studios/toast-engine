@@ -35,7 +35,7 @@
 ---     add_rules("toast.extension")
 ---     add_files("src/**.cpp")
 rule("toast.extension")
-	add_deps("toast.sdk", "toast.public_headers", "toast.reflect", "toast.extensions", "toast.format")
+	add_deps("toast.sdk", "toast.public_headers", "toast.reflect", "toast.extensions", "toast.format", "toast.symbols")
 
 	on_load(function(target)
 		import("toast.manifest")
@@ -57,6 +57,9 @@ rule("toast.extension")
 		if target:is_plat("windows") then
 			target:add("defines", macro .. "=__declspec(dllexport)", { public = false })
 			target:add("defines", macro .. "=__declspec(dllimport)", { interface = true })
+			-- Only the file name of the .pdb goes in the DLL
+			-- Debuggers then open the one next to the DLL they loaded
+			target:add("shflags", "/PDBALTPATH:%_PDB%", { force = true })
 		else
 			target:add("defines", macro .. "=__attribute__((visibility(\"default\")))", { public = true })
 		end
@@ -67,6 +70,7 @@ rule("toast.extension")
 		target:set("values", "toast.module", m.id)
 		target:set("values", "toast.namespace", m.namespace)
 		target:set("values", "toast.register_fn", "registerModuleTypes")
+		target:set("values", "toast.lua_sources", true)
 		target:add("includedirs", path.join(target:scriptdir(), "src"))
 		-- after_link moves the import library here so targets that add_deps this one link from it
 		target:add("linkdirs", path.join(target:targetdir(), "lib"), { interface = true })

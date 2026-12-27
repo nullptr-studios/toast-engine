@@ -1,3 +1,8 @@
+// ============================================================
+// AUTO-GENERATED FILE - DO NOT MODIFY DIRECTLY
+// Changes will not persist
+// ============================================================
+
 // The Path node from the gizmos manual page (docs/pages/manual/gizmos.md).
 
 #pragma once

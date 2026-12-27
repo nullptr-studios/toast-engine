@@ -79,7 +79,7 @@ internal static class NodeParser
 			ReadMethods(cls),
 			ReadFields(cls),
 			ReadSignals(cls),
-			sourceFile);
+			sourceFile) { Origin = DocReader.Read(cls, cls.Field("name")!) };
 	}
 
 	/**
@@ -149,7 +149,7 @@ internal static class NodeParser
 				FieldKinds.Infer(typeName),
 				typeName.Contains("vector<"),
 				attributes.Without("Reflect"),
-				declaration.Field("default_value")?.Str().Trim()));
+				declaration.Field("default_value")?.Str().Trim()) { Origin = DocReader.Read(declaration, identifier) });
 		}
 		return fields;
 	}
@@ -166,7 +166,9 @@ internal static class NodeParser
 			var typeName = TypeText(declaration);
 			if (!typeName.Contains("Signal<")) continue;
 
-			signals.Add(new Signal(identifier.Str(), typeName, TemplateArgs.Split(typeName), AttributeReader.Read(declaration)));
+			signals.Add(new Signal(identifier.Str(), typeName, TemplateArgs.Split(typeName), AttributeReader.Read(declaration)) {
+				Origin = DocReader.Read(declaration, identifier),
+			});
 		}
 		return signals;
 	}
@@ -227,7 +229,7 @@ internal static class NodeParser
 				ReturnType(declaration, declarator),
 				ParameterReader.Read(declarator),
 				IsConst(declarator),
-				attributes.Without("Reflect")));
+				attributes.Without("Reflect")) { Origin = DocReader.Read(declaration, name) });
 		}
 		return methods;
 	}

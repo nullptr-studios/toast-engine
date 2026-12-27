@@ -17,7 +17,7 @@
 import("core.base.hashset")
 import("utils.archive")
 
-local SKIP_DIRS = hashset.of(".objs", ".deps", "autogen", "gens", "obj", "bin")
+local SKIP_DIRS = hashset.of(".objs", ".deps", "autogen", "gens", "obj", "bin", "tests")
 local SKIP_EXTENSIONS = hashset.of(".ilk", ".obj", ".o", ".d", ".tlog", ".idb")
 local SKIP_PREFIXES = { "compile.", "toast-tests" }
 
