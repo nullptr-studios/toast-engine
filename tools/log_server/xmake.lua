@@ -31,6 +31,8 @@ log_server_target("log_server", "src/main.cpp")
 if is_plat("windows") then
 	target("log_server", function()
 		add_ldflags("/SUBSYSTEM:WINDOWS", "/ENTRY:mainCRTStartup", { force = true })
+		add_files("src/icon.rc")
+		add_includedirs("$(projectdir)/icons/ico")
 	end)
 end
 

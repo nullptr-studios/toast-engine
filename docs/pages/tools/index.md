@@ -55,7 +55,7 @@ digraph {
 | @ref tools_toast_dap | The debugger for C++ and Lua, and how to set your editor up for it | You want a breakpoint |
 | @ref tools_clion | The plugin that debugs, and shows nodes and logs, inside CLion | You write your game in CLion |
 | @ref tools_imhex | ImHex patterns for `.pak`, baked `.tnode`, `.tmesh` and `.tvox` | Looking at a binary file byte by byte |
-| @ref tools_dummy_game | The tiny extension the engine build ships to test itself | Checking whether a problem is in your extension or in the engine |
+| @ref tools_dummy_game | The tiny extension the engine repo has to test itself | Checking whether a problem is in your extension or in the engine |
 | @ref xmake_reference | Every rule, option and helper, generated from the build scripts | Looking up one `set_values` key |
 
 Everything here lives in the engine repo: the programs under `tools/`, the rules

@@ -8,7 +8,6 @@
 target("reflection_generator", function()
 	set_kind("binary")
 	set_group("tools")
-	set_default(false)
 	-- reflection runs the exe in before_build so it must exist by then
 	set_policy("build.fence", true)
 

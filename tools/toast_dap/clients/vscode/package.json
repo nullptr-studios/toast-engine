@@ -4,6 +4,7 @@
   "description": "Debugs Toast Engine games, C++ and Lua in one session, through toast-dap",
   "version": "0.1.0",
   "publisher": "nullptr-studios",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },

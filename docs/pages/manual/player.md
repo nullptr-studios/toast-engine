@@ -174,7 +174,7 @@ camera.
 
 ## Building the player
 
-The player is an xmake target that isn't built by default:
+`xmake` in the engine repo builds the player with everything else. To build only the player:
 
 ```sh
 xmake build player

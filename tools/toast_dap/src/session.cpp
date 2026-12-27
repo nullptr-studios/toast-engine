@@ -612,6 +612,9 @@ struct Session::Impl {
 		}
 		);
 		std::vector<std::string> commands = valueFormats();
+		// LLDB keeps a breakpoint of its own where compilers announce such code, and steps over it all the time
+		// Clearing ours doesn't remove it, and detaching during such a step kills the process
+		commands.emplace_back("?settings set plugin.jit-loader.gdb.enable off");
 		if (!host.symbols.empty()) {
 			commands.push_back("?settings append target.debug-file-search-paths \"" + toUtf8(host.symbols) + "\"");
 		}
@@ -1083,7 +1086,11 @@ struct Session::Impl {
 		const auto pause_thread = std::exchange(pausing, std::nullopt);
 		forgetStop();
 		if (leaving) {
-			detachNative();
+			if (body.value("reason", "") == "step") {
+				finishStep();
+			} else {
+				detachNative();
+			}
 			return;
 		}
 		sendReadyReplies();
@@ -1910,13 +1917,37 @@ struct Session::Impl {
 				end();
 				return;
 			}
-			withThread(0, [this](std::int64_t thread) {
-				native.request(
-				    "pause",
-				    {
-				      {"threadId", thread}
+			pauseNative();
+		});
+	}
+
+	void pauseNative() {
+		withThread(0, [this](std::int64_t thread) {
+			native.request(
+			    "pause",
+			    {
+			      {"threadId", thread}
+			}
+			);
+		});
+	}
+
+	/**
+	 * @brief Goes on after a pause that came while LLDB was stepping a thread, and waits for a better one
+	 *
+	 * Detaching there leaves the trap flag on that thread, which ends the process, and the other threads suspended.
+	 */
+	void finishStep() {
+		clearNative([this] {
+			if (ended || detach_sent) {
+				return;
+			}
+			resumeNative("continue", [](const json&) { });
+			// the pause usually still comes
+			host.later(300ms, [this] {
+				if (!ended && !detach_sent && !native_stopped) {
+					pauseNative();
 				}
-				);
 			});
 		});
 	}

@@ -120,6 +120,13 @@ CHECK(lldb_is_told_to_describe_values) {
 	check(native.at("enableAutoVariableSummaries") == true && !native.at("initCommands").empty(), native.dump());
 }
 
+CHECK(lldb_does_not_follow_jitted_code) {
+	Bench bench;
+	bench.attach();
+	const json commands = bench.native.requests("attach").at(0).at("initCommands");
+	check(std::ranges::find(commands, "?settings set plugin.jit-loader.gdb.enable off") != commands.end(), commands.dump());
+}
+
 CHECK(lldb_is_told_where_the_pdbs_are) {
 	Bench bench;
 	bench.attach();
@@ -1113,6 +1120,37 @@ CHECK(disconnect_while_stopped_in_cpp) {
 	bench.ok("disconnect");
 	check(bench.finished && bench.native.requests("disconnect").size() == 1, "detached");
 	check(bench.lua.requests("disconnect").size() == 1, "scripts are free");
+}
+
+CHECK(disconnect_lets_a_step_of_lldb_finish) {
+	const json step = {
+	  {     "reason",  "step"},
+	  {"description", "trace"},
+	  {   "threadId",       9}
+	};
+	for (const bool pause_is_lost : {false, true}) {
+		Bench bench;
+		bench.attach();
+		const auto pause = bench.native.answers["pause"];
+		bench.native.answers["pause"] = [&](const json&) {
+			bench.native.event("stopped", step);
+			return json::object();
+		};
+		bench.native.answers["continue"] = [&](const json& arguments) {
+			return pause_is_lost ? json::object() : pause(arguments);
+		};
+		bench.native.sent.clear();
+		const int seq = bench.ask("disconnect");
+		if (pause_is_lost) {
+			check(bench.native.requests("disconnect").empty() && !bench.answer(seq), "the thread would die of the step");
+			bench.native.answers["pause"] = pause;
+			std::exchange(bench.timers, {}).back()();
+			bench.pump();
+		}
+		check(bench.native.requests("continue").size() == 1, "the step ends");
+		check(bench.native.requests("pause").size() == (pause_is_lost ? 2 : 1), "paused again if needed");
+		check(bench.native.requests("disconnect").size() == 1 && bench.finished, "detached");
+	}
 }
 
 CHECK(client_that_vanishes_is_a_disconnect) {

@@ -27,6 +27,9 @@ local STANDARD = {
 -- keywords followed by parentheses that don't start a parameter list
 local PAREN_KEYWORDS = { alignas = true, decltype = true, explicit = true, noexcept = true, requires = true, __declspec = true }
 
+-- lines toast.public_headers puts above a header it copies into include/
+local GENERATED_LINES = 5
+
 --- Replaces everything but the line breaks with spaces, so offsets and line numbers stay the same.
 local function blank(s)
 	return (s:gsub("[^\r\n]", " "))
@@ -286,6 +289,11 @@ local function collect(xml, roots)
 					if os.isfile(full) then
 						local text = io.readfile(full, { encoding = "binary" })
 						sources[file] = text:find("[[", 1, true) and scan(text) or false
+						if sources[file] and text:find("^// =+\r?\n// AUTO%-GENERATED") then
+							for _, d in ipairs(sources[file]) do
+								d.banner = GENERATED_LINES
+							end
+						end
 						break
 					end
 				end
@@ -308,7 +316,7 @@ local function collect(xml, roots)
 
 	-- public headers exist twice, in src/ and include/, and doxygen only keeps one of them
 	local function key(file, d)
-		return string.format("%s:%d:%s", path.filename(file), d.first, d.name or "")
+		return string.format("%s:%d:%s", path.filename(file), d.last - (d.banner or 0), d.name or "")
 	end
 	local matched = {}
 	for file, declarations in pairs(sources) do

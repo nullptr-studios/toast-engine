@@ -15,8 +15,8 @@ what the plugin does.
 | [LLVM](https://github.com/llvm/llvm-project/releases) 23 or newer | Only for breakpoints in C++. Lua works without it |
 
 The debugger looks for the SDK in the running editor first and in the
-`TOAST_SDK` environment variable after that. If you want to attach to a game while
-the editor is closed, set `TOAST_SDK` to the folder of your SDK and restart CLion.
+`TOAST_SDK` environment variable after that. The editor sets it to the SDK you pick,
+and CLion follows when you pick another one. You don't have to restart it.
 
 ## 1. Download the zip
 
@@ -29,12 +29,13 @@ and download `toast-clion-<version>.zip` from the newest one. Don't extract it.
 2. Click the gear next to **Marketplace** and **Installed**, and choose
    **Install Plugin from Disk**.
 3. Pick the zip.
-4. The plugin needs two others, SumnekoLua for Lua and XMake for the build
+4. The plugin needs two others, JetBrains' Lua and XMake for the build
    scripts. If you don't have them yet, CLion offers to install them. Accept.
 5. Click **OK** and restart CLion.
 
 If CLion doesn't offer them and says that a plugin is missing instead, search for
-"SumnekoLua" and "XMake" under **Marketplace**, install both and restart.
+"Lua" (the one by JetBrains) and "XMake" under **Marketplace**, install both
+and restart.
 
 ## 3. Open your game
 
@@ -50,9 +51,9 @@ You can do the last step again from the menu of the toast in the toolbar.
 
 ## 4. Check that it works
 
-Open the same project in Toast Editor. The toast at the top of CLion's window
-gets its color within a few seconds, and Play next to it lights up. If it stays
-gray, look at @ref tools_clion_problems.
+Open the same project in Toast Editor. The dot on the toast at the top of CLion's window
+turns green within a few seconds, and Play next to it lights up. If it stays
+red, look at @ref tools_clion_problems.
 
 ## Updating and removing it
 

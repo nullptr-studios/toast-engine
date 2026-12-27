@@ -32,7 +32,7 @@ with the C++ workload; on Linux, gcc or clang. On both,
 git clone https://github.com/nullptr-studios/toast-engine
 cd toast-engine
 xmake f -y -m releasedbg
-xmake build -a
+xmake
 ```
 
 The first build downloads and compiles every dependency, so expect around

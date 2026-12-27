@@ -72,6 +72,9 @@ target("toast-engine", function()
 		add_syslinks("user32", "shell32", "ole32", "dbghelp", "ws2_32")
 	elseif is_plat("linux") then
 		add_syslinks("dl", "pthread")
+		add_rules("utils.bin2c", { extensions = { ".png" }, nozeroend = true })
+		add_files("$(projectdir)/icons/png/player_256.png")
+		add_defines("TOAST_WINDOW_ICON")
 		add_rpathdirs("$ORIGIN")
 		add_shflags("-Wl,-soname,libtoast_engine.so", { force = true })
 	end

@@ -8,7 +8,6 @@
 target("player", function ()
 	set_kind("binary")
 	set_group("tools")
-	set_default(false)
 	add_rules("csharp")
 	set_toolchains("dotnet") -- --toolchain=gcc and the like replace the default ones, and they have no C# compiler
 	add_files("src/*.cs")
@@ -44,5 +43,9 @@ target("player", function ()
 		target:add("csflags", "-t:Publish",
 			"-p:PublishDir=" .. path.absolute(target:targetdir()),
 			"-p:OutDir=" .. loose, { force = true, expand = false })
+		if target:is_plat("windows") then
+			target:add("csflags", "-p:ApplicationIcon=" .. path.join(os.projectdir(), "icons", "ico", "player.ico"),
+				{ force = true, expand = false })
+		end
 	end)
 end)

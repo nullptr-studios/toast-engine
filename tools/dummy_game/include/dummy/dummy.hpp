@@ -1,3 +1,8 @@
+// ============================================================
+// AUTO-GENERATED FILE - DO NOT MODIFY DIRECTLY
+// Changes will not persist
+// ============================================================
+
 /**
  * @file dummy.hpp
  * @author Xein

@@ -27,6 +27,10 @@ toast_dap_target("toast_dap", "src/main.cpp")
 target("toast_dap", function()
 	set_group("tools")
 	set_basename("toast-dap")
+	if is_plat("windows") then
+		add_files("src/icon.rc")
+		add_includedirs("$(projectdir)/icons/ico")
+	end
 end)
 
 toast_dap_target("toast_dap_checks", "checks/*.cpp")

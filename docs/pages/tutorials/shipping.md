@@ -79,15 +79,8 @@ anything and the log says:
 Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs
 ```
 
-If you build the engine yourself, the default targets don't include them.
-From the engine repository:
-
-```sh
-xmake build packer
-xmake build unpacker
-xmake build pack_viewer
-xmake build player
-```
+If you build the engine yourself, plain `xmake` in the engine repository makes
+both.
 
 The player is a small C# program, so building it needs the .NET SDK; xmake
 runs `dotnet publish` and produces a single self-contained `player.exe`.

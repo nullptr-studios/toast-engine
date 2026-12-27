@@ -108,7 +108,7 @@ log will tell you where.
 
 | Message | Fix |
 |---|---|
-| "Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs" | Pick a downloaded SDK, which has both. In a build of your own, `xmake build -a` makes them (@ref start_build) |
+| "Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs" | Pick a downloaded SDK, which has both. In a build of your own, `xmake` makes them (@ref start_build) |
 | "packer exited with code N for ..." | The packer couldn't read a file. The lines above it in the build log say which |
 | "extension ... ships ..., which another extension ships with other content" | Two extensions both put a different file with the same name in their `bin/`. Rename one |
 | "could not bake the config files; the log says which one" | A file in `config/` isn't valid TOML |
