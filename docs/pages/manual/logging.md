@@ -4,7 +4,7 @@
 
 Toast Engine doesn't print logs to a console window. Every log line goes over TCP to a separate program, the log server,
 and the editor's Logs panel reads from there. That sounds like a lot of machinery for `printf`, but it means a
-crash never takes its last lines with it. A game running in its own window logs to the same place as the editor.
+crash never takes its last lines with it. A game you start with F6 logs to the same place as the editor.
 You can filter by sink and severity after the fact. @ref tools_log_server covers the server itself; this page is
 about writing logs and finding out where your frame went.
 

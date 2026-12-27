@@ -89,7 +89,7 @@ internal sealed partial class ToastEngine : IDisposable
 	public void Init() => toast_init();
 	/**
 	 * @brief Opens the game window
-	 * @param title  Window title; empty uses the project name
+	 * @param title  Window title; empty uses the `window.title` setting, or the project name
 	 */
 	public void CreateWindow(string title) => toast_create_window(title);
 	/**
@@ -105,6 +105,11 @@ internal sealed partial class ToastEngine : IDisposable
 	public void StartDebugServer(string infoPath, string project) => toast_debug_start_game(infoPath, project);
 	/// Loads the start scene from the `gameplay.init_scene` setting
 	public void StartGame() => toast_start_game();
+	/**
+	 * @brief Loads a scene other than the project's start scene
+	 * @param scene  UID or URI of the scene
+	 */
+	public void StartScene(string scene) => toast_start_scene(scene);
 	/// Runs one frame, the engine doesn't sleep; pacing is the caller's job
 	public void Tick() => toast_tick();
 	/**
@@ -160,6 +165,7 @@ internal sealed partial class ToastEngine : IDisposable
 	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial int toast_debug_start(string infoPath);
 	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial int toast_debug_start_game(string infoPath, string project);
 	[LibraryImport(Engine)] private static partial void toast_start_game();
+	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial void toast_start_scene(string scene);
 	[LibraryImport(Engine)] private static partial void toast_tick();
 	[LibraryImport(Engine)] private static partial int toast_should_close();
 	[LibraryImport(Engine)] private static partial uint toast_max_tick_rate();

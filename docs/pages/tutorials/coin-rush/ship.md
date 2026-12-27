@@ -26,10 +26,13 @@ Changes", **Save All**). Then a loader lists each step as it runs.
 @image html start_game_ship_loader.svg "The build loader at step 7 of 8. The level, the coin prefab and the rest of assets:// are packed, and the packer reports the file count and compression (1). Now the scenes that ship with the extensions are being baked to binary (2) before they go into core.pak. The bar (3) counts steps"
 
 When it closes, the game is in `coin_rush/build/`. Open that folder and run
-`player.exe`. The window is titled with the project's name, "Coin Rush", and
-the game starts straight into the arena. F11 toggles fullscreen.
+`player.exe`. The game starts straight into the arena. F11 toggles fullscreen.
 
-@image html start_game_ship_running.svg "The shipped build running from build/player.exe, with no editor anywhere: the window takes the project's name (1), and the HUD and rules work the same as in play mode (2)"
+The title bar has the name of the project, its version and the frame rate. The
+last two are for you and not for your players, so go to **Project Settings >
+Game > Window**, change **Title** to `$project` and build again.
+
+@image html start_game_ship_running.svg "The shipped build running from build/player.exe, with no editor anywhere: the window takes its title from the project (1), and the HUD and rules work the same as in play mode (2)"
 
 That folder is the whole game. Copy it to another Windows PC with a Vulkan
 driver and it runs: the player is a self-contained .NET executable, so the

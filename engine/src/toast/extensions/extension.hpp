@@ -277,9 +277,11 @@ public:
 	virtual void afterReload(ExtensionContext& /*ctx*/) { }
 
 	/**
-	 * @brief Called after the engine creates its window (SDL, Vulkan-capable)
+	 * @brief Called after the engine creates its window
 	 *
-	 * The place for a renderer to create its surface. The window stays
+	 * The place for a renderer to create its surface, context or swapchain.
+	 * The window is a Vulkan one unless somebody asked for another kind in
+	 * init(), see `window::requestOpenGL()` and `window::requestPlain()`. It stays
 	 * hidden until every extension has returned from this hook (except on
 	 * Wayland, which can't show a window again), so you can set it up before
 	 * the first frame shows. Call `window::holdReveal()` here to keep it

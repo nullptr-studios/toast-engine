@@ -192,7 +192,7 @@ auto Dx12Renderer::createSwapchain(void* hwnd) -> bool {
 	    m_factory->CreateSwapChainForHwnd(m_queue.Get(), static_cast<HWND>(hwnd), &desc, nullptr, nullptr, &swapchain),
 	    "CreateSwapChainForHwnd"
 	);
-	// SDL already handles Alt+Enter-style fullscreen (F11 here); stop DXGI from doing its own
+	// the engine already has fullscreen on F11, so stop DXGI from doing its own on Alt+Enter
 	m_factory->MakeWindowAssociation(static_cast<HWND>(hwnd), DXGI_MWA_NO_ALT_ENTER);
 	DXR_CHECK(swapchain.As(&m_swapchain), "IDXGISwapChain3");
 

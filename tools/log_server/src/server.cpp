@@ -336,33 +336,41 @@ auto Server::runEngineListener(u16 port, bool infinite) -> asio::awaitable<void>
 	tcp::acceptor listener = listen(context, port);
 	note("Engine Listener running on 0.0.0.0:" + std::to_string(port));
 
-	// a second engine waits in the backlog
 	for (;;) {
 		tcp::socket socket = co_await listener.async_accept(asio::use_awaitable);
-		asio::error_code ignored;
-		const std::string peer_text = endpointText(socket.remote_endpoint(ignored));
-		note("Engine connected: " + peer_text);
+		asio::co_spawn(executor, serveEngine(std::move(socket), infinite), asio::detached);
+	}
+}
 
+auto Server::serveEngine(tcp::socket socket, bool infinite) -> asio::awaitable<void> {
+	asio::error_code ignored;
+	const std::string peer_text = endpointText(socket.remote_endpoint(ignored));
+	note("Engine connected: " + peer_text);
+
+	if (engines++ == 0) {
 		if (auto session = storage.beginSession(); !session) {
 			note("Failed to open session log: " + session.error());
 		}
+	}
 
-		const SessionEnd end = co_await handleEngineConnection(socket, storage);
+	const SessionEnd end = co_await handleEngineConnection(socket, storage);
 
-		// Wrap up: record how it ended, let viewers catch up, then close the
-		// CSV and hand it to a detached uploader before maybe exiting.
-		storage.addLog(buildEndLog(end));
-		co_await flushTuiSessions();
+	// record how it ended and let viewers catch up
+	// it still counts as connected until then, so an engine that arrives in the meantime joins this session
+	storage.addLog(buildEndLog(end));
+	co_await flushTuiSessions();
+	note("Engine disconnected: " + peer_text);
+	if (--engines > 0) {
+		co_return;
+	}
 
-		note("Engine disconnected: " + peer_text);
+	// close the CSV and hand it to a detached uploader before maybe exiting
+	finishAndUpload(storage);
 
-		finishAndUpload(storage);
-
-		if (!infinite) {
-			note("Shutting down server (no --infinite).");
-			closeTuiSessions();
-			std::_Exit(0);
-		}
+	if (!infinite) {
+		note("Shutting down server (no --infinite).");
+		closeTuiSessions();
+		std::_Exit(0);
 	}
 }
 

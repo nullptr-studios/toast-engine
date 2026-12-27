@@ -222,7 +222,7 @@ void Spawner::begin() {
 | `PlayMode` | Owner |
 |---|---|
 | `editor` | An edit workspace |
-| `play` | The World (player, shipped game), or a play workspace started with Play (F5, F6) |
+| `play` | The World (player, shipped game, F6), or a play workspace started with Play (F5) |
 | `simulate` | A play workspace started with Simulate (Shift+F5) |
 
 It comes from the owner (`INodeOwner::playMode()`), is fixed for the owner's life and doesn't change on pause. A

@@ -262,7 +262,7 @@ knowing because it decides what your `init()` can count on:
 2. Editor-only extensions stop here. They get a module id plus a do-nothing `Extension` with their namespace set,
    and only in the editor run mode.
 3. Check the library exists in `bin/`. If not: "<file> was not built, see the log", with the full path in the log.
-4. Allocate a fresh module id and copy the whole `bin/` folder to `extensions/<id>/.loaded/<n>`, then load the copy
+4. Allocate a fresh module id and copy the whole `bin/` folder to `extensions/<id>/.loaded/<pid>-<n>`, then load the copy
    under that module, so static constructors are attributed to the extension.
 5. Look up `toast_extension_entry` and compare the ABI version and tag with the engine's.
 6. Register the reflected node and struct types.
@@ -406,8 +406,9 @@ The install folder is laid out like this:
 | `dependencies.json` | Dependency ids, for the packer |
 | `engine_stamp.txt` | Which engine it was built against; a mismatch forces a full rebuild |
 
-The engine never loads `bin/` directly. It copies the DLL to `extensions/<id>/.loaded/<n>` and loads the copy, so a
-rebuild can overwrite the original while the old one is still running. Everything else the manager keeps sits next
+The engine never loads `bin/` directly. It copies the DLL to `extensions/<id>/.loaded/<pid>-<n>` and loads the copy, so a
+rebuild can overwrite the original while the old one is still running. The process id is in the name because the editor
+and a game started with F6 use the same cache. Copies left by a process that's gone are deleted at the next start. Everything else the manager keeps sits next
 to it in the project cache (`.toast/cache` for a source project): `extensions_lock.json`, `extensions_overrides.json` for
 per-machine local folders, and `extensions_disabled.json`.
 

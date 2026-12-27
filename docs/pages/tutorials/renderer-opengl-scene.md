@@ -2,216 +2,139 @@
 
 @tableofcontents
 
-A renderer has to answer one question every frame: what's in the world, and
-where? This page is about how the tutorial renderers answer it, and about the
-rules that make the answer safe. It applies to every renderer in the series;
-they all share `scene.hpp` and `scene.cpp`.
+In @ref tutorial_renderer_opengl we made two lists, one for cubes and one for
+cameras, and copied them once per frame. This page looks at that code more closely.
+Come here when you want to draw your own node types, or when a node shows up that
+shouldn't be there.
 
-If you haven't, read @ref manual_nodes and @ref manual_ticking first. This
-page assumes you know what an owner and a Box are.
+All the renderer tutorials share this part. `scene.hpp` and `scene.cpp` are nearly
+the same file in each of them.
 
-## Why the renderer keeps its own list
+You should know what an owner and a Box are. If you don't, read @ref manual_nodes first.
 
-The obvious approach is to walk the world: start at the root, visit every
-node, draw the ones that are cubes. An extension can't do that:
+## Keeping a list
 
-- `toast::World` isn't exported to extensions. Its functions live in the engine
-  and aren't marked `TOAST_API`.
-- `INodeOwner::forEachNode` is protected. An owner (the World, an editor
-  workspace) keeps its node set to itself.
-- Walking children from a known node works (`childrenSnapshot()`), but you
-  need a node to start from.
+It would be nice to start at the root of the world and visit every node, but
+extensions can't. `toast::World` isn't available to them, and an owner keeps its set of
+nodes private. You also wouldn't want to: most nodes in a game have nothing to draw, and
+visiting all of them every frame takes time.
 
-And even if it could, walking every node every frame to find the few a
-renderer cares about is wasted work. So the renderer turns it around: it
-defines the node types it knows how to draw, and each of them tells the
-renderer when it enters and leaves a world.
-
-\htmlonly
-<pre class="mermaid">
-flowchart LR
-  subgraph World["Any owner"]
-    C1["Cube"]
-    C2["Cube"]
-    K["Camera"]
-    O["other nodes"]
-  end
-  C1 -->|"init(): track"| L["g_cubes<br/>(Box#lt;Node#gt; list)"]
-  C2 -->|"init(): track"| L
-  K -->|"init(): track"| M["g_cameras"]
-  L -->|"every frame: gatherScene()"| F["SceneFrame<br/>copy: matrices, colors, camera"]
-  M --> F
-  F --> R["draw"]
-</pre>
-\endhtmlonly
-
-mafia-voxels does the same with its mesh, light and camera nodes. A renderer
-that wants to draw node types from other extensions can offer them a
-registration service instead: "call `addMesh(box)` from your `init()`".
-
-## The list
+So the nodes come to us. Each one adds itself to a list in `init()` and leaves in
+`destroy()`:
 
 @snippet renderer_opengl/src/glr/scene.cpp scene_registry
 
-### Which thread runs init and destroy
+mafia-voxels finds its meshes and lights in the same way.
 
-From the node lifecycle table in `toast/world/node.hpp`:
+The mutex is there because of `init()`. When a scene loads in the background, `init()`
+runs on the loader thread, and it could add a cube in the middle of our loop. `destroy()`
+always runs on the main thread.
 
-| Function | When | Thread |
-|----------|------|--------|
-| `init()` | once the whole prefab tree is built, parents first | **loader thread** when a scene loads in the background |
-| `destroy()` | from `World::destroyNode()` | main thread |
-
-Scenes and prefabs can load on a loader thread while the main thread keeps
-drawing frames. So `track()` can run on one thread while `gatherScene()` runs
-on another, and the lists need a mutex. It's held for a few microseconds per
-frame, never across a draw.
+The lists hold a `toast::Box` for each node. Most of the time a node removes itself before
+its memory goes away, but if a whole owner is torn down at once, `destroy()` may never run.
+A Box can tell you that with `exists()`. A pointer can't.
 
 \hood
-Registering in `begin()` and leaving in `end()` would also work. Both run on
-the main thread, so the mutex could go. We use `init()`/`destroy()` so the
-list follows the node's whole lifetime, cached time included, and the state
-check in `drawable()` stays the one place that decides what's on screen.
+We could also register in `begin()` and leave in `end()`. Both run on the main thread, so
+the mutex wouldn't be needed. The downside is that the list would then depend on what state
+a node is in, and we'd rather have that decision in a single place, which is the function
+below.
 \endhood
 
-### Boxes, not pointers
-
-The list holds `toast::Box<toast::Node>`, the engine's weak handle, rather
-than `Cube*`. A node's memory is freed a frame after `destroy()`, and usually
-we've already removed it by then. But there are paths where a node is freed
-without our `destroy()` running on it, such as an owner being torn down
-wholesale. A raw pointer would dangle; a Box reads `exists() == false`, and
-`gatherScene()` drops those entries first thing.
-
-`std::erase(list, node.box())` works because Boxes compare by the node they
-point at.
-
-## Which nodes to draw
-
-Being in the list doesn't mean being visible. `drawable()` decides:
+## Deciding what to draw
 
 @snippet renderer_opengl/src/glr/scene.cpp scene_filter
 
-| Check | Why |
-|-------|-----|
-| `node.owner() == only` | In the editor several workspaces (scenes, prefabs) are open at once, each its own owner. Without this, every open workspace would draw on top of each other. The game passes null: draw every owner. |
-| `state()` is `root` or `global` | `cached` trees are loaded but off stage, `loading` ones are still being built on another thread, `destroy` ones are on their way out. Only the active scene (`root`) and the trees that live beside it (`global`) are on screen. |
-| `enabled()` | Disabled nodes (or nodes under a disabled parent) aren't drawn. |
-| `participatesIn(NodeOwnerParticipation::render)` | Participation is set per owner: an owner can take part in gameplay ticks or input without being drawn, or the other way round. A renderer should respect it. |
+The first check is about the editor. Every scene and prefab you have open there is an owner
+of its own, and they all exist at the same time. Without it, they'd be drawn on top of each
+other. A game passes null and draws them all.
 
-\hood
-`NodeState` has six values: `null` (just allocated), `root`, `cached`,
-`global`, `loading` and `destroy`. Only `root` and `global` tick, and those
-are the two we draw. If your game swaps scenes by moving trees in and out of
-the cache, this filter is what makes the old scene vanish the frame it's
-parked.
-\endhood
+Next is the state. A node can be in memory without being on the screen: a scene that's still
+loading, for example, or one that's cached so you can return to it quickly. The trees you want
+to see are the current scene, `root`, and whatever lives next to it, `global`.
 
-## The gather
+`enabled()` is false when the node or any of its parents is disabled. And `participatesIn()`
+asks the owner if it wants to be drawn at all, since an owner can run game logic with nothing
+to show.
+
+If a cube of yours is missing, put a breakpoint in this function. It's nearly always one of
+these four.
+
+## Copying first, drawing later
 
 @snippet renderer_opengl/src/glr/scene.cpp scene_gather
 
-Everything we need is copied into a `SceneFrame`: one `BoxInstance` (world
-matrix and color) per cube, and the first camera that passes the filter.
-After this function returns the renderer never touches a node again that
-frame. That's the single most useful rule for a renderer: **copy out, then
-draw from the copy.** The world can change, nodes can be destroyed, a loader
-thread can add more, and the draw doesn't care.
+We only hold the mutex while we copy. That takes a few microseconds, so nobody waits for us to finish drawing.
 
-"First camera" means first in the list, which is roughly creation order. A
-real renderer would let the game pick (a `current` flag on the camera, or a
-service the game calls). For a tutorial, one camera per scene is enough.
+The first camera that passes the filter is the one we use. In a game with several cameras
+you'll want a say in that. A `current` field on the camera is enough: set it from a script and
+check it in the second loop.
 
-## Locks: what you need and what you don't
+## Do I need a tree lock?
 
-The engine has a tree lock per owner (`toast::TreeReadLock`) and you'll see it
-in renderer code like mafia-voxels'. Our gather doesn't take it. Here's why
-that's correct, and when you would need it.
+If you've read other renderers, you may have seen `toast::TreeReadLock` and wondered why it isn't
+here.
 
-The tree lock guards the **links** between nodes: parent pointers and child
-lists, which change when nodes are created, destroyed or moved under a new
-parent, possibly on another thread. It does *not* guard a node's fields.
+That lock protects the links between nodes, meaning who is whose parent. We never follow one. We only
+read fields from nodes that are already in our list, and our `tick()` runs after all nodes have
+finished theirs, so nobody is writing to those fields.
 
-Our gather never follows a link. It reads fields (`getWorldTransform()`,
-`color`, `world_position`, `fov`...) of nodes it already holds, so the lock
-wouldn't protect anything it does.
-
-What makes reading those fields safe is *when* we read them. We gather in the
-extension's `tick`, which runs after every owner has finished its tick phases,
-so no worker thread is writing node fields at that moment. A loader thread
-might be building a new tree, but those nodes are in the `loading` state and
-the filter skips them.
-
-If you need to walk the tree (draw a node's children, find the camera under a
-"Player" node), take the lock or use the snapshot:
+You do need it when you go from a node to its children. The easy way is `childrenSnapshot()`, which
+takes the lock for you and returns a copy:
 
 ```cpp
-// copies the child list under the tree read lock; safe to iterate afterwards
 for (const toast::Box<toast::Node>& child : node.childrenSnapshot()) {
     if (child.exists()) {
         // ...
     }
 }
+```
 
-// or hold the lock across a longer walk
-{
-    const toast::TreeReadLock lock(owner);
-    for (const toast::Box<toast::Node>& child : node.children()) {
-        // children() is the live list; only safe while the lock is held
-    }
+For a longer walk, take the lock once and use `children()`:
+
+```cpp
+const toast::TreeReadLock lock(owner);
+for (const toast::Box<toast::Node>& child : node.children()) {
+    // the list can't change until the lock is released
 }
 ```
 
-The editor renderer (@ref tutorial_renderer_editor) does exactly that to skip
-a hidden node's whole subtree.
+@ref tutorial_renderer_editor does the first one to hide a node together with all of its children.
 
-\warning Don't call `Node::parent()` from a renderer to walk upwards. It
-takes the lock, but it also registers a tick dependency (the caller ticks
-after the parent), which is what node code wants and a renderer doesn't.
+\warning Stay away from `Node::parent()` in a renderer. Besides returning the parent, it makes the caller
+tick after it. That's handy inside a node and makes no sense outside one.
 
-## Transform timing {#tutorial_renderer_opengl_scene_timing}
+## When transforms update {#tutorial_renderer_opengl_scene_timing}
 
-`Node3D` keeps two views of its transform: local fields (`position`,
-`rotation`, `scale`) and world fields (`world_position`, ...), plus the
-matrices. Writing either doesn't update the other straight away. The owner
-*syncs* every Node3D once per frame, parents first, **between the nodes'
-`earlyTick` and `tick`**. `getWorldTransform()` returns the matrix as of that
-sync.
+Changing `position` doesn't change the world matrix right away. The engine updates every matrix once
+per frame, parents before children, after the nodes' `earlyTick()` and before their `tick()`.
 
 \htmlonly
 <pre class="mermaid">
 sequenceDiagram
-  participant N as Node code
-  participant S as Transform sync
-  participant R as Renderer tick
-  Note over N,R: frame N
-  N->>N: earlyTick (moves set here...)
-  S->>S: sync: matrices updated
-  N->>N: tick (moves set here...)
-  N->>N: lateTick
-  R->>R: draw with the matrices from this frame's sync
-  Note over N,R: frame N+1
-  S->>S: sync (...tick moves land here)
-  R->>R: draw
+  participant N as Nodes
+  participant T as World matrices
+  participant R as Our renderer
+  N->>N: earlyTick()
+  N->>T: update
+  N->>N: tick(), lateTick()
+  T->>R: tick(): copy and draw
 </pre>
 \endhtmlonly
 
-So a node moved in `earlyTick` is drawn in its new place the same frame, and
-a node moved in `tick` or `lateTick` one frame later. Most of the time that's
-invisible. It shows when something follows something else: a camera that
-copies a player's position in its own `tick` reads the player's world
-position from this frame's sync, and is consistent with what's drawn.
+A node that moves in `earlyTick()` is drawn at its new position in the same frame. If it moves in
+`tick()`, you'll see it one frame later. That's rarely noticeable, except when two things are supposed
+to stay together, such as a camera following a car. If one of them seems to shake, check that both
+move in the same function.
 
-The camera is read differently from cubes: we take `world_position` and
-`world_rotation` (fields) rather than its matrix. Those are also refreshed by
-the sync, but if a script writes `world_position` directly in `tick`, the
-field is fresh while cubes' matrices are a frame old. If that matters, read
-the camera's matrix too and decompose it, or move the camera in `earlyTick`.
+Our camera has a small trap of its own. `gatherScene()` reads its `world_position` directly, not
+its matrix, so a script that writes `world_position` in `tick()` moves the camera a frame
+before it moves any cubes. Move cameras in `earlyTick()` and you won't run into it.
 
-## What a renderer can't see
+## Drawing nodes from other extensions
 
-The tracked list has one real limit: the renderer sees only the types it
-defines. Our renderer draws `glr.Cube` and nothing else, so a mesh node from
-another extension is invisible to it. If you want other extensions' nodes drawn,
-give them a way in: a service with `add(box)`/`remove(box)` they call from
-their own `init()` and `destroy()`, plus whatever data you need to draw them.
+Our renderer only knows about `glr::Cube`. A mesh node from somebody else's extension never joins the
+list, so it isn't drawn.
+
+To let others in, offer a service with something like `addMesh()` and `removeMesh()`, and have their
+nodes call it from `init()` and `destroy()`. @ref tutorial_extension shows how to write a service.

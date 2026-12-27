@@ -60,6 +60,8 @@
 #include <toast/window/startup_splash.hpp>
 #include <toast/window/window.hpp>
 #include <toast/window/window_events.hpp>
+#include <toast/window/window_graphics.hpp>
+#include <toast/window/window_title.hpp>
 #include <toast/world/missing_types.hpp>
 #include <toast/world/owners.hpp>
 #include <toast/world/owners_internal.hpp>
@@ -89,18 +91,19 @@ struct Engine::Impl {
 	std::unique_ptr<scripting::LuaState> lua_state;
 	/// Builds, loads and ticks the project's extensions; made in init(), dropped in shutdown()
 	std::unique_ptr<extensions::ExtensionManager> extensions;
-	std::unique_ptr<IBaseWindow> window;             ///< The SDL window if createWindow() ran
+	std::unique_ptr<IBaseWindow> window;                ///< The SDL window if createWindow() ran
+	std::optional<window::WindowTitle> window_title;    ///< Keeps the title current, set along with window
 
-	Accumulator accumulator;                         ///< Drives the fixed-step loop in tick()
-	UID world_handle;                                ///< Owner handle of the World, chanves after every extension reload
-	event::Listener listener;                        ///< The engine's own subscriptions
-	bool network = true;                             ///< Passed to the extension manager's resolve()
-	bool should_close = false;                       ///< Set by requestClose() and ExitApplication
-	bool initialized = false;                        ///< True between init() and shutdown()
-	f64 unload_timer = 0.0;                          ///< Seconds since the last unused-asset sweep
-	f64 hot_reload_timer = 0.0;                      ///< Seconds since the last modified-asset poll
+	Accumulator accumulator;                            ///< Drives the fixed-step loop in tick()
+	UID world_handle;                                   ///< Owner handle of the World, chanves after every extension reload
+	event::Listener listener;                           ///< The engine's own subscriptions
+	bool network = true;                                ///< Passed to the extension manager's resolve()
+	bool should_close = false;                          ///< Set by requestClose() and ExitApplication
+	bool initialized = false;                           ///< True between init() and shutdown()
+	f64 unload_timer = 0.0;                             ///< Seconds since the last unused-asset sweep
+	f64 hot_reload_timer = 0.0;                         ///< Seconds since the last modified-asset poll
 
-	std::optional<std::vector<u8>> stashed_world;    ///< The current scene saved as .tbnode for extension reloading
+	std::optional<std::vector<u8>> stashed_world;       ///< The current scene saved as .tbnode for extension reloading
 };
 
 namespace _detail {
@@ -288,6 +291,7 @@ void Engine::init() {
 
 		(void)params::projectParams();
 		(void)params::gameplayParams();
+		(void)params::windowParams();
 		(void)assets::assetParams();
 		(void)scripting::scriptingParams();
 		(void)event::eventParams();
@@ -554,6 +558,7 @@ void Engine::tick() {
 
 		if (m->window) {
 			m->window->pollEvents();
+			m->window_title->tick(static_cast<SDL_Window*>(m->window->nativeHandle()));
 		}
 		event::pollEvents();
 		scripting::ScriptDispatch::deliver();
@@ -700,20 +705,32 @@ static std::unique_ptr<toast::StartupSplash> g_splash;    // NOLINT(cppcoreguide
 }
 
 void Engine::createWindow(std::string_view title) {
-	const std::string name = title.empty() ? std::string(m->project ? m->project->name() : "Toast Engine") : std::string(title);
+	const auto& settings = params::windowParams();
+	m->window_title.emplace(m->project ? &*m->project : nullptr, std::string(title));
 	// The window is created hidden so the renderer can build its swapchain in
 	// windowCreated() before the user sees an empty frame
 	// An extension that needs longer (shader compilation, say) calls holdReveal() and later show()
 	// Otherwise we show it as soon as windowCreated() returns
 	// hidden until extensions are ready but wayland cannot show again
-	u64 flags = SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
-	const bool video_ready = SDL_Init(SDL_INIT_VIDEO);
+	const bool video_ready = window::graphics::initVideo();
+	u64 flags = window::graphics::prepareWindow() | SDL_WINDOW_HIGH_PIXEL_DENSITY;
+	if (settings.resizable) {
+		flags |= SDL_WINDOW_RESIZABLE;
+	}
+	if (settings.borderless) {
+		flags |= SDL_WINDOW_BORDERLESS;
+	}
+	if (settings.mode == 1) {
+		flags |= SDL_WINDOW_MAXIMIZED;
+	} else if (settings.mode == 2) {
+		flags |= SDL_WINDOW_FULLSCREEN;
+	}
 	const char* video_driver = video_ready ? SDL_GetCurrentVideoDriver() : nullptr;
 	if (video_driver == nullptr || std::string_view(video_driver) != "wayland") {
 		flags |= SDL_WINDOW_HIDDEN;
 	}
 	g_reveal_held = false;
-	m->window = std::make_unique<SDLWindow>(name.c_str(), 1600, 900, flags);
+	m->window = std::make_unique<SDLWindow>(m->window_title->text().c_str(), settings.width, settings.height, flags);
 	if (m->extensions) {
 		m->extensions->windowCreated();
 	}
@@ -734,6 +751,15 @@ void Engine::startGame() {
 		return;
 	}
 	World::loadNode(std::string_view(scene.uri));
+}
+
+void Engine::startScene(std::string_view scene) {
+	ZoneScoped;
+	if (scene.contains("://")) {
+		World::loadNode(scene);
+	} else {
+		World::loadNode(UID(UID::fromString(scene)));
+	}
 }
 
 }
@@ -830,6 +856,13 @@ void toast_create_window(const char* title) noexcept {
 void toast_start_game(void) noexcept {
 	if (auto* engine = toast::Engine::get()) {
 		engine->startGame();
+	}
+}
+
+void toast_start_scene(const char* scene) noexcept {
+	auto* engine = toast::Engine::get();
+	if (engine != nullptr && scene != nullptr) {
+		engine->startScene(scene);
 	}
 }
 

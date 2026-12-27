@@ -157,8 +157,9 @@ with "it links against X, which is not active". They still appear in the editor'
    do-nothing `toast::Extension`, but no library.
 3. Check the library file exists, or fail with "`<file>` was not built, see the log" (the full path goes to the log).
 4. `modules::allocate()` and `setNamespace()`.
-5. Copy the library to `<cache>/extensions/<id>/.loaded/<n>` and load the copy inside a `ModuleScope`. The copy is what
-   lets xmake overwrite the real DLL while the old one is still running.
+5. Copy the library to `<cache>/extensions/<id>/.loaded/<pid>-<n>` and load the copy inside a `ModuleScope`. The copy is
+   what lets xmake overwrite the real DLL while the old one is still running. The process id keeps the editor and a game
+   started with F6 out of each other's copies.
 6. Look up `toast_extension_entry`. Missing means "the library has no toast_extension_entry (TOAST_EXTENSION
    missing)". A different `extension_abi_version` (currently 3) or `TOAST_ABI_TAG` (compiler plus debug or release)
    means "built for abi ... rebuild it". Returning here unloads the library again.
@@ -183,7 +184,7 @@ sequenceDiagram
   EM->>EM: disabled? in_cycle? editor_only outside the editor?
   EM->>EM: library file exists? else "FILE was not built"
   EM->>M: allocate(), setNamespace(id, ns)
-  EM->>L: load(copy to .loaded/N) inside ModuleScope(id)
+  EM->>L: load(copy to .loaded/PID-N) inside ModuleScope(id)
   L->>X: static constructors (settings groups, TOAST_PROTO_EVENT)
   EM->>X: toast_extension_entry
   alt missing, or abi/tag differ

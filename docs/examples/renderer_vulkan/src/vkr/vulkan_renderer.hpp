@@ -2,7 +2,7 @@
  * @file vulkan_renderer.hpp
  * @brief VulkanRenderer: the same job as the OpenGL Renderer, written against Vulkan.
  *
- * It draws into the engine's own window, which the engine creates for Vulkan:
+ * It draws into the engine's window, which is made for Vulkan by default:
  * toast::window::vulkanInstanceExtensions() says what the instance needs and
  * toast::window::createVulkanSurface() makes the surface. Everything else
  * (device, swapchain, pipeline, memory, synchronization) is ours.
