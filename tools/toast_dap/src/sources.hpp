@@ -24,7 +24,7 @@ auto fromUtf8(std::string_view text) -> std::filesystem::path;
 
 class Sources {
 public:
-	explicit Sources(std::filesystem::path project);
+	explicit Sources(const std::filesystem::path& project);
 
 	/**
 	 * @brief Adds an extension's assets

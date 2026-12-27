@@ -141,6 +141,7 @@ public:
 	}
 
 	/// @throws std::runtime_error for an id of an earlier stop
+	[[nodiscard]]
 	auto find(const json& id) const -> std::pair<Side, std::int64_t> {
 		const auto found = m_all.find(id.get<int>());
 		if (found == m_all.end()) {
@@ -173,13 +174,13 @@ struct BreakpointReply {
 }
 
 struct Session::Impl {
-	Impl(Channel& client_, Channel& native_, Channel& lua_, Host host_)
-	    : client(client_),
-	      native_channel(native_),
-	      lua_channel(lua_),
-	      native(native_),
-	      lua(lua_),
-	      host(std::move(host_)) {
+	Impl(Channel& to_client, Channel& to_native, Channel& to_lua, Host callbacks)
+	    : client(to_client),
+	      native_channel(to_native),
+	      lua_channel(to_lua),
+	      native(to_native),
+	      lua(to_lua),
+	      host(std::move(callbacks)) {
 		client.on_message = [this](const json& message) { onClient(message); };
 		client.on_close = [this] { leave([] { }); };
 		native_channel.on_message = [this](const json& message) {
@@ -693,7 +694,7 @@ struct Session::Impl {
 			const DebugCrossing* call =
 			    block && block->announced < std::size(block->crossings) ? &block->crossings[block->announced] : nullptr;
 			const auto go = [this](const json&) { resumeNative("continue", {}); };
-			if (call == nullptr || call->active == 0 || call->thread != static_cast<unsigned long long>(native_thread)) {
+			if (call == nullptr || call->active == 0 || std::cmp_not_equal(call->thread, native_thread)) {
 				go({});
 				return;
 			}
@@ -1333,7 +1334,7 @@ struct Session::Impl {
 		frame["id"] = frames.add(Side::native, frame.at("id").get<std::int64_t>());
 		frame["name"] = tidyFunction(frame.value("name", ""));
 		const std::string path = frame.value("source", json::object()).value("path", "");
-		if (path.empty() || path.contains("\\VC\\Tools\\MSVC\\") || path.contains("/include/c++/")) {
+		if (path.empty() || path.contains(R"(\VC\Tools\MSVC\)") || path.contains("/include/c++/")) {
 			frame["presentationHint"] = "subtle";    // the system's or the standard library's
 		}
 		return frame;
@@ -1637,7 +1638,7 @@ struct Session::Impl {
 	}
 
 	/// The last touch before a value goes to the client
-	void present(Side side, json& item, const std::string& key) {
+	void present(Side side, json& item, const std::string& key) const {
 		if (side == Side::native) {
 			const std::string type = item.value("type", "");
 			hintKind(item);

@@ -52,7 +52,12 @@ auto UidResolver::parse(std::string_view text) -> std::optional<std::uint64_t> {
 	if (text.size() == k_length) {
 		std::uint64_t uid = 0;
 		for (size_t i = 0; i < k_length; ++i) {
-			const char c = text[i] == '+' ? '-' : text[i] == '/' ? '_' : text[i];
+			char c = text[i];
+			if (c == '+') {
+				c = '-';
+			} else if (c == '/') {
+				c = '_';
+			}
 			const size_t digit = k_digits.find(c);
 			if (digit == std::string_view::npos) {
 				return std::nullopt;

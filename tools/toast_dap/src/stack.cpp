@@ -60,7 +60,11 @@ auto qualifiedName(std::string_view name) -> std::string {
 	if (result.starts_with('`')) {
 		int quotes = 0;
 		for (size_t i = 0; i < result.size(); ++i) {
-			quotes += result[i] == '`' ? 1 : result[i] == '\'' ? -1 : 0;
+			if (result[i] == '`') {
+				++quotes;
+			} else if (result[i] == '\'') {
+				--quotes;
+			}
 			if (quotes == 0) {
 				return qualifiedName(result.substr(1, i - 1)) + std::string(result.substr(i + 1));
 			}

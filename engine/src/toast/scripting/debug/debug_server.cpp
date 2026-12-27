@@ -368,10 +368,14 @@ struct DebugServer::Impl {
 			return json::object();
 		}
 		if (command == "continue" || command == "next" || command == "stepIn" || command == "stepOut") {
-			const Step step = command == "next"      ? Step::over
-			                  : command == "stepIn"  ? Step::in
-			                  : command == "stepOut" ? Step::out
-			                                         : Step::none;
+			Step step = Step::none;
+			if (command == "next") {
+				step = Step::over;
+			} else if (command == "stepIn") {
+				step = Step::in;
+			} else if (command == "stepOut") {
+				step = Step::out;
+			}
 			const u64 id = arguments.value("threadId", stopped_thread);
 			after = [this, id, step] {
 				forgetStop();

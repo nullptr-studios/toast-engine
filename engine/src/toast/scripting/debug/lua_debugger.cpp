@@ -17,6 +17,7 @@
 #include <format>
 #include <future>
 #include <lua.hpp>
+#include <ranges>
 #include <set>
 #include <stdexcept>
 
@@ -381,13 +382,12 @@ struct LuaDebugger::Vm {
 	int step_depth = 0;                    ///< Its depth then
 	bool announce = false;                 ///< The step came from resume(), so it may also go into a C++ call
 
-
 	                                       /// @return States with frames below @p state, innermost first, @p state included
 	auto chain(lua_State* state) const -> std::vector<lua_State*> {
 		std::vector<lua_State*> result {state};
-		for (auto coroutine = running.rbegin(); coroutine != running.rend(); ++coroutine) {
-			if (*coroutine != state) {
-				result.push_back(*coroutine);
+		for (lua_State* coroutine : std::views::reverse(running)) {
+			if (coroutine != state) {
+				result.push_back(coroutine);
 			}
 		}
 		if (main != state) {
@@ -446,7 +446,7 @@ struct LuaDebugger::Parked {
 
 	auto remember(Reference reference) -> int {
 		const int id = vm.owner->m_next_reference++;
-		references.emplace(id, reference);
+		references.emplace(id, std::move(reference));
 		return id;
 	}
 
@@ -499,7 +499,7 @@ struct LuaDebugger::Parked {
 		return result;
 	}
 
-	auto hasMetafield(const char* name) -> bool {
+	auto hasMetafield(const char* name) const -> bool {
 		if (luaL_getmetafield(state, -1, name) == LUA_TNIL) {
 			return false;
 		}
@@ -520,7 +520,11 @@ struct LuaDebugger::Parked {
 		result.kind = type == LUA_TFUNCTION ? "method" : "data";
 		Description known = describe(type);
 		result.uid = known.uid;
-		result.type = !known.type.empty() ? known.type : lua_isinteger(state, -1) != 0 ? "integer" : lua_typename(state, type);
+		if (!known.type.empty()) {
+			result.type = known.type;
+		} else {
+			result.type = lua_isinteger(state, -1) != 0 ? "integer" : lua_typename(state, type);
+		}
 		if (type == LUA_TTABLE || known.has_members || (type == LUA_TUSERDATA && hasMetafield("__pairs"))) {
 			lua_pushvalue(state, -1);
 			result.reference = remember({.registry = luaL_ref(state, LUA_REGISTRYINDEX), .path = wrapped(result.path)});
@@ -556,7 +560,8 @@ struct LuaDebugger::Parked {
 	}
 
 	/// @return Whether the function of @p from has variables of an outer one, besides the globals
-	auto hasUpvalues(const FrameRef& from) -> bool {
+	[[nodiscard]]
+	auto hasUpvalues(const FrameRef& from) const -> bool {
 		pushFunction(state, from);
 		bool found = false;
 		for (int n = 1; const char* name = lua_getupvalue(state, -1, n); ++n) {
@@ -661,6 +666,7 @@ struct LuaDebugger::Parked {
 		std::ranges::sort(items, {}, &std::pair<lua_Integer, Variable>::first);
 		std::ranges::sort(named, {}, [](const Variable& each) { return std::pair(each.type == "function", each.name); });
 		std::vector<Variable> result;
+		result.reserve(items.size() + named.size());
 		for (auto& [index, item] : items) {
 			result.push_back(std::move(item));
 		}
@@ -1087,6 +1093,7 @@ void LuaDebugger::resumeAll() {
 auto LuaDebugger::threads() -> std::vector<u64> {
 	const std::scoped_lock lock(m_mutex);
 	std::vector<u64> result;
+	result.reserve(m_parked.size());
 	for (const auto& [thread, parked] : m_parked) {
 		result.push_back(thread);
 	}
@@ -1228,6 +1235,7 @@ auto LuaDebugger::ask(u64 thread, F question) {
 auto LuaDebugger::stack(u64 thread) -> std::vector<Frame> {
 	return ask(thread, [this](Parked& parked) {
 		std::vector<Frame> result;
+		result.reserve(parked.frames.size());
 		for (const FrameRef& frame : parked.frames) {
 			result.push_back({
 			  .level = static_cast<int>(result.size()),

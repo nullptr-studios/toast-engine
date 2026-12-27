@@ -38,7 +38,11 @@ void removeArgument(std::string& type, std::string_view prefix) {
 		int depth = 1;
 		size_t end = at + prefix.size();
 		while (end < type.size() && depth > 0) {
-			depth += type[end] == '<' ? 1 : type[end] == '>' ? -1 : 0;
+			if (type[end] == '<') {
+				++depth;
+			} else if (type[end] == '>') {
+				--depth;
+			}
 			++end;
 		}
 		type.erase(at, end - at);
@@ -254,7 +258,7 @@ auto isGenerated(std::string_view global) -> bool {
 	  "::is_initialized_as_dll",
 	  "::type_info::"
 	};
-	return (global.starts_with("::") && (global.contains("$initializer$") || global.contains("`"))) ||
+	return (global.starts_with("::") && (global.contains("$initializer$") || global.contains('`'))) ||
 	       std::ranges::any_of(k_prefixes, [&](std::string_view prefix) { return global.starts_with(prefix); });
 }
 

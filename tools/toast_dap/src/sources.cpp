@@ -113,7 +113,7 @@ auto projectFolder(const fs::path& given) -> fs::path {
 	return normal(fs::is_regular_file(given, error) ? given.parent_path() : given);
 }
 
-Sources::Sources(fs::path project) : m_project(normal(project)) {
+Sources::Sources(const fs::path& project) : m_project(normal(project)) {
 	for (const std::string& name : readDatabases(m_project)) {
 		m_roots.emplace_back(name + "://", m_project / fromUtf8(name));
 	}
@@ -176,7 +176,7 @@ auto Sources::fileOf(std::string_view uri) const -> std::optional<fs::path> {
 		if (!uri.starts_with(prefix)) {
 			continue;
 		}
-		const fs::path file = (folder / fromUtf8(uri.substr(prefix.size()))).lexically_normal();
+		fs::path file = (folder / fromUtf8(uri.substr(prefix.size()))).lexically_normal();
 		std::error_code error;
 		if (inside(folder, file) && fs::is_regular_file(file, error)) {
 			return file;

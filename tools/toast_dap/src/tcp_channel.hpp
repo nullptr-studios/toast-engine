@@ -18,6 +18,7 @@
 namespace toast_dap {
 
 class TcpChannel : public Channel {
+public:
 	explicit TcpChannel(asio::io_context& io) : m_io(io) { }
 
 	~TcpChannel() override { close(); }

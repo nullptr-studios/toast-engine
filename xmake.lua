@@ -44,6 +44,7 @@ includes("engine")
 includes("player")
 includes("tools")
 includes("docs/xmake")
+includes("xmake/scripts/tidy.lua")
 
 -- "layout" copies headers, third-party includes, the xmake rules, assets and
 -- protos into the engine's build folder

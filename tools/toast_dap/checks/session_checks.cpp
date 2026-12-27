@@ -1088,6 +1088,7 @@ CHECK(disconnect_detaches_and_does_not_terminate) {
 	}
 	);
 	std::vector<std::string> order;
+	order.reserve(bench.native.sent.size());
 	for (const json& each : bench.native.sent) {
 		order.push_back(each.at("command"));
 	}
@@ -1125,8 +1126,8 @@ CHECK(disconnect_while_stopped_in_cpp) {
 CHECK(disconnect_lets_a_step_of_lldb_finish) {
 	const json step = {
 	  {     "reason",  "step"},
-	  {"description", "trace"},
-	  {   "threadId",       9}
+    {"description", "trace"},
+    {   "threadId",       9}
 	};
 	for (const bool pause_is_lost : {false, true}) {
 		Bench bench;
@@ -1136,9 +1137,7 @@ CHECK(disconnect_lets_a_step_of_lldb_finish) {
 			bench.native.event("stopped", step);
 			return json::object();
 		};
-		bench.native.answers["continue"] = [&](const json& arguments) {
-			return pause_is_lost ? json::object() : pause(arguments);
-		};
+		bench.native.answers["continue"] = [&](const json& arguments) { return pause_is_lost ? json::object() : pause(arguments); };
 		bench.native.sent.clear();
 		const int seq = bench.ask("disconnect");
 		if (pause_is_lost) {

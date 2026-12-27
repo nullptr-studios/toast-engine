@@ -49,7 +49,8 @@ rule("toast.format")
 				return
 			end
 		end
-		local tool = find_tool("clang-format")
+		-- xmake remembers a failed search, so look again in case it was installed since
+		local tool = find_tool("clang-format") or find_tool("clang-format", { force = true })
 		if not tool then
 			wprint("clang-format was not found, the sources are not formatted")
 			return

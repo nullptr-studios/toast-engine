@@ -273,14 +273,14 @@ private:
 	std::atomic<bool> m_break_on_errors = false;
 	std::atomic<bool> m_muted = false;
 	std::atomic<bool> m_stopped = false;
-	std::atomic<bool> m_pause = false;     ///< The next line stops
+	std::atomic<bool> m_pause = false;    ///< The next line stops
 	std::atomic<int> m_next_reference = 1;
 
-	std::mutex m_mutex;                    ///< Guards everything below
+	std::mutex m_mutex;                   ///< Guards everything below
 	std::condition_variable m_changed;
 	std::map<lua_State*, std::unique_ptr<Vm>> m_vms;
-	std::map<u64, Parked*> m_parked;       ///< By thread
-	u64 m_generation = 0;                  ///< Bumped by resumeAll(), so stops waiting to be reported give up
+	std::map<u64, Parked*> m_parked;      ///< By thread
+	u64 m_generation = 0;                 ///< Bumped by resumeAll(), so stops waiting to be reported give up
 };
 
 }

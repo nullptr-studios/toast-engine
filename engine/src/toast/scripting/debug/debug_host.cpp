@@ -203,7 +203,7 @@ auto members(lua_State* state) -> std::vector<Member> {
 	}
 	lua_pop(state, 1);
 
-	constexpr std::string_view k_axes = "xyzw";
+	static constexpr std::string_view k_axes = "xyzw";
 	const auto order = [](const Member& member) {
 		const usize axis = member.name.size() == 1 ? k_axes.find(member.name) : std::string_view::npos;
 		return std::pair(axis, std::string_view(member.name));

@@ -118,8 +118,8 @@ bugprone-virtual-near-miss,
 '
 
 # the precompiled header of the build is not needed (and may not exist for this mode)
-ExtraArgsBefore: ['/Y-', '-Wno-unknown-attributes']
-# any finding fails `xmake check clang.tidy`, which is what ci runs
+ExtraArgsBefore: ['/Y-', '/clang:-std=c++23', '-Wno-unknown-attributes']
+# any finding fails `xmake tidy`, which is what ci runs
 WarningsAsErrors: '*'
 HeaderFilterRegex: '(engine|tools)/.*/(src|include)/.*'
 

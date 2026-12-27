@@ -97,7 +97,7 @@ jobs:
       - name: clang-tidy
         # only our own sources, the generated protobuf and reflection code is not ours to fix
         shell: bash
-        run: xmake check clang.tidy -f 'engine/src/**.cpp;tools/**.cpp'
+        run: xmake tidy
 
   build-test:
     name: ${{ matrix.name }}
