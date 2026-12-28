@@ -255,10 +255,9 @@ function and a traceback, and that one call is skipped:
 | `invalid @range on 'speed'; expected two numbers with min <= max` | A bad annotation, ignored |
 
 `print()` goes to the log at info level, `warn()` at warning level, and
-`toast.info`/`toast.warn` do the same with one string. There's no Lua debugger
-(no breakpoints or stepping), so the log, the inspector's live values and
-`Debug` drawing are the tools; @ref scripting_debugging shows how to get the
-most out of them.
+`toast.info`/`toast.warn` do the same with one string. @ref scripting_debugging
+shows how to get the most out of the log, the inspector's live values and `Debug`
+drawing, and @ref tools_toast_dap how to use breakpoints.
 
 | Symptom | Cause |
 |---|---|

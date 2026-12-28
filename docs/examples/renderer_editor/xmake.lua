@@ -21,12 +21,13 @@ option("editor", { default = true, showmenu = true, description = "Build the edi
 local editor_include = has_config("editor") and toast_editor_include() or nil
 --! [find_editor]
 
-add_requires("libsdl3")
+-- GL/glcorearb.h, and the KHR/khrplatform.h it includes
+add_requires("opengl-headers", "egl-headers")
 
 target("renderer_editor", function()
 	add_rules("toast.extension")
 	add_files("src/**.cpp")
-	add_packages("libsdl3")
+	add_packages("opengl-headers", "egl-headers")
 	if editor_include then
 		-- headers only: IViewport is an interface, so there's no editor library to link
 		add_includedirs(editor_include)

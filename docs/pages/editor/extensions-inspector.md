@@ -6,7 +6,8 @@
 what you're editing and how custom it needs to be. There's no registry where a
 extension swaps the widget of one C++ type in the docked Inspector: the Inspector
 picks widgets from the field's type and its reflection attributes, and that set is
-fixed. What you can do instead covers almost every case, from one attribute to
+fixed. An extension can add a control next to a field, but not replace its widget.
+What you can do instead covers almost every case, from one attribute to
 a whole inspector of your own:
 
 | You want | Use | Code in |
@@ -16,6 +17,7 @@ a whole inspector of your own:
 | a button that runs C++ | [`Button`](#editor_inspector_buttons) on a reflected method | C++ |
 | a button that opens your editor UI | [`Button` + `EditorAction`](#editor_inspector_buttons) + `AddEditorAction` | C++ and C# |
 | an asset field that takes a second asset type | [`AddAssetCompatibility`](#editor_inspector_compat) | C# |
+| a small control next to fields, or fields locked for a while | [`AddFieldAccessory`, `AddFieldLock`](#editor_inspector_accessories) | C# |
 | a data file whose form changes with its values | [a schema](#editor_inspector_schemas), or `AddDynamicSchema` | JSON / C# |
 | a specialized widget in a data file | [`x-toast-widget`](#editor_inspector_schemas) | JSON |
 | a different layout of the Inspector for some node types, in your own tool | [an `InspectorProfile`](#editor_inspector_profile) | C# |
@@ -136,6 +138,14 @@ host.AddAssetCompatibility("voxel_model", "node");
 ```
 
 The C++ side has to cope with getting the other type, of course.
+
+@anchor editor_inspector_accessories
+## A control next to a field
+
+`AddFieldAccessory` adds a small control to the right of any field or array
+element, in the docked Inspector too, and `AddFieldLock` makes fields read-only
+for a while. toast-animative's keyframe buttons are made with them. See
+@ref editor_manual_extensions_tools for an example.
 
 @anchor editor_inspector_schemas
 ## Data files: schemas

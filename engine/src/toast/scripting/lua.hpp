@@ -25,6 +25,7 @@
 #include <string_view>
 #include <toast/assets/assets.hpp>
 #include <toast/export.hpp>
+#include <toast/scripting/debug/debug_block.hpp>
 #include <toast/types.hpp>
 #include <toast/uid.hpp>
 #include <toast/world/box.hpp>
@@ -1237,21 +1238,29 @@ struct Signature<R (C::*)(A...) const noexcept> : Signature<R (*)(A...)> {
  * @param l     Interpreter
  * @param first Slot of the first argument
  * @param fn    The callable
+ * @param target Code address the debugger steps into, 0 to use fn's own
  * @return Number of results pushed (0 or 1)
  */
 template<typename R, typename... A, typename F>
-auto invoke(lua_State* l, i32 first, F& fn, std::tuple<A...>* /*tag*/) -> i32 {
+auto invoke(lua_State* l, i32 first, F& fn, std::tuple<A...>* /*tag*/, u64 target = 0) -> i32 {
 	auto args = [&]<usize... I>(std::index_sequence<I...>) {
 		return std::tuple<Plain<A>...> {
 		  Convert<Plain<A>>::get(l, first + static_cast<i32>(I), std::string("argument ") + std::to_string(I + 1))...
 		};
 	}(std::index_sequence_for<A...> {});
 
+	const auto call = [&]() -> R {
+		using scripting::debug::CrossingKind;
+		const scripting::debug::CrossingScope crossing(
+		    l, CrossingKind::address, target != 0 ? target : scripting::debug::callableAddress(fn), {}
+		);
+		return std::apply(fn, args);
+	};
 	if constexpr (std::is_void_v<R>) {
-		std::apply(fn, args);
+		call();
 		return 0;
 	} else {
-		Convert<Plain<R>>::push(l, std::apply(fn, args));
+		Convert<Plain<R>>::push(l, call());
 		return 1;
 	}
 }
@@ -1301,6 +1310,7 @@ using Native = std::function<i32(lua_State*)>;
 struct Stub {
 	std::vector<std::string> params;    ///< One LuaLS type per parameter
 	std::string result;                 ///< Result type; empty for no result
+	u64 target = 0;                     ///< Code address for the debugger, when invoke() doesn't tell it
 };
 
 /// Pushes and reads a C++ type held in a std::any; how reflected node methods marshal extension types
@@ -1422,7 +1432,16 @@ public:
 	 * @param fn Reads arguments at slots 1..top with Convert or _detail helpers; returns how many results it pushed
 	 * @return `*this`
 	 */
-	auto raw(std::string_view name, std::function<i32(lua_State*)> fn) -> Namespace&;
+	template<typename F>
+	auto raw(std::string_view name, F fn) -> Namespace& {
+		if constexpr (std::is_same_v<F, std::function<i32(lua_State*)>>) {
+			return rawFunction(name, std::move(fn), 0);
+		} else {
+			// taken now, it can't be found again inside the std::function
+			const u64 target = scripting::debug::callableAddress(fn);
+			return rawFunction(name, std::move(fn), target);
+		}
+	}
 
 	/**
 	 * @brief Sets `path.name` to a constant, converted with Convert
@@ -1477,6 +1496,15 @@ private:
 	 * @param stub Types for stubs()
 	 */
 	void addFunction(std::string_view name, _detail::Native fn, _detail::Stub stub);
+
+	/**
+	 * @brief What raw() ends in
+	 * @param name   Function name
+	 * @param fn     Body
+	 * @param target Code address of the callable, 0 if unknown
+	 * @return `*this`
+	 */
+	auto rawFunction(std::string_view name, std::function<i32(lua_State*)> fn, u64 target) -> Namespace&;
 
 	/**
 	 * @brief Records a value entry
@@ -1574,7 +1602,8 @@ public:
 			    [fn](lua_State* l) -> i32 {
 				    T& self = *static_cast<T*>(_detail::toObject(l, 1, _detail::typeKey<T>(), "self"));
 				    auto call = [&](auto&&... args) -> decltype(auto) { return (self.*fn)(std::forward<decltype(args)>(args)...); };
-				    return _detail::invoke<typename Sig::result>(l, 2, call, static_cast<typename Sig::args*>(nullptr));
+				    const u64 target = scripting::debug::callableAddress(fn);
+				    return _detail::invoke<typename Sig::result>(l, 2, call, static_cast<typename Sig::args*>(nullptr), target);
 			    },
 			    {}
 			);

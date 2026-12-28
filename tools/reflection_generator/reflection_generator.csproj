@@ -4,6 +4,7 @@
         <OutputType>Exe</OutputType>
         <TargetFramework>net8.0</TargetFramework>
         <AssemblyName>reflection_generator</AssemblyName>
+        <ApplicationIcon>../../icons/ico/reflection_generator.ico</ApplicationIcon>
         <RootNamespace>ReflectionGenerator</RootNamespace>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>

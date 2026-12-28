@@ -1,0 +1,101 @@
+{
+  "name": "toast-debug",
+  "displayName": "Toast Engine Debug",
+  "description": "Debugs Toast Engine games, C++ and Lua in one session, through toast-dap",
+  "version": "0.1.0",
+  "publisher": "nullptr-studios",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "contributes": {
+    "breakpoints": [
+      {
+        "language": "lua"
+      },
+      {
+        "language": "cpp"
+      },
+      {
+        "language": "c"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "toast",
+        "label": "Toast Engine",
+        "languages": [
+          "lua",
+          "cpp",
+          "c"
+        ],
+        "configurationAttributes": {
+          "attach": {
+            "required": [
+              "project"
+            ],
+            "properties": {
+              "project": {
+                "type": "string",
+                "description": "Folder of the game's .toast file",
+                "default": "${workspaceFolder}"
+              },
+              "stopOnEngineErrors": {
+                "type": "boolean",
+                "description": "Stop where the engine logs an error",
+                "default": false
+              }
+            }
+          },
+          "launch": {
+            "required": [
+              "editor",
+              "project"
+            ],
+            "properties": {
+              "editor": {
+                "type": "string",
+                "description": "Path of the editor's executable"
+              },
+              "project": {
+                "type": "string",
+                "description": "Folder of the game's .toast file",
+                "default": "${workspaceFolder}"
+              },
+              "stopOnEngineErrors": {
+                "type": "boolean",
+                "description": "Stop where the engine logs an error",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "toast",
+            "request": "attach",
+            "name": "Toast: attach",
+            "project": "${workspaceFolder}"
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Toast Engine",
+      "properties": {
+        "toast.sdk": {
+          "type": "string",
+          "default": "",
+          "description": "Engine SDK folder with toast-dap in it. Empty uses TOAST_SDK"
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onDebugResolve:toast"
+  ]
+}

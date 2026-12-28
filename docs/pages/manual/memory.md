@@ -305,7 +305,8 @@ The first error of a session can take noticeably long on Windows, because dbghel
 up by resolving one frame when it starts, but each new module still pays once. After an extension hot reload the
 engine clears the cache and makes dbghelp release every PDB it holds, so the rebuilt PDB can be written. The release
 is a brute-force walk over possible dbghelp session handles; it's ugly, and it's the only way we found to free the
-file.
+file. The next line that needs a module loads its PDB again: from the path in the DLL, or from the DLL's folder or the
+`pdb/` in it.
 
 ## Breaking into the debugger
 

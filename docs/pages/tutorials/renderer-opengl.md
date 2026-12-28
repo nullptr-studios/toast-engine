@@ -2,639 +2,567 @@
 
 @tableofcontents
 
-Toast Engine doesn't come with a renderer. The engine owns the window, the world and
-the frame loop, and drawing is something an extension adds. mafia-voxels is the
-renderer most projects use, but it's a big Vulkan codebase, and reading it is
-a poor way to learn what a renderer extension actually has to do.
+Toast Engine doesn't draw anything on its own. It opens the window, loads your
+scenes and runs the frame loop, and leaves the picture to an extension. In this
+tutorial we'll write one of those extensions: a small OpenGL renderer that draws
+colored cubes through a camera you can place in the editor.
 
-So we'll write the smallest one that's still useful: **Docs OpenGL
-Renderer**, an extension that:
+@image html renderer_gl_result.svg "What we're making. The cubes are nodes in the scene. The grid, the green line (1) and the white box (2) are debug shapes drawn from a script"
 
-- opens a window with an OpenGL 3.3 context,
-- clears it and draws a test triangle,
-- adds two node types, `Camera` and `Cube`, that you place in the editor,
-- draws every enabled `Cube` from the first enabled `Camera`, lit by one fixed light,
-- follows the window when it's resized,
-- provides the engine's debug-draw service, so `toast::debug::line()`, node
-  gizmos and anything else that draws debug shapes shows up,
-- has one setting, `glr.vsync`.
+It's a good first renderer because OpenGL needs little setup, so most of the
+code you'll write is about the engine: how to get a window, when to draw, and how
+to find out what's in the scene. The Vulkan, DirectX 12, software and CUDA
+tutorials that come after this one reuse all of it and only swap the drawing.
 
-The OpenGL parts are short on purpose. Most of this page is about the parts
-every renderer needs no matter which graphics API it uses: where the extension
-hooks into the frame, how it finds out what to draw, and when it's allowed to
-read the world. The four pages after this one (Vulkan, DirectX 12, a software
-rasterizer, CUDA) keep all of that and swap only the drawing code.
+Before you start, you should have:
 
-The finished project is `docs/examples/renderer_opengl/`. You need:
+- written an extension before. @ref tutorial_engine_extension covers the
+  manifest, `init()`, `tick()` and hot reload, and we won't repeat them here.
+- the editor, an SDK and xmake 3 installed (@ref start_install).
+- a graphics card with OpenGL 3.3, which is nearly every one made since 2010.
 
-- An installed SDK with `TOAST_SDK` pointing at it (@ref start_install).
-- xmake 3 and the compiler the SDK was built with.
-- A GPU and driver with OpenGL 3.3, which is anything from the last fifteen years.
-- @ref tutorial_engine_extension done, or the equivalent knowledge: what a
-  manifest is, what `init()` and `tick()` are, how hot reload works. This page
-  doesn't repeat it.
-- Ideally @ref tutorial_node_type too, since we add two node types and only
-  explain the parts that matter to a renderer.
+You don't need to know OpenGL. If you'd like a gentler introduction to it on the
+side, [Learn OpenGL](https://learnopengl.com) is excellent, and we'll point at the
+chapters that match.
 
-@image html renderer_gl_result.svg "The finished renderer in the player. (1) Our own window; the engine window stays hidden. (2) A green debug line. (3) A white debug box. The grid, the line and the box all go through the toast.debug_draw service this renderer provides, drawn by a small script"
+\note The finished extension is in `docs/examples/renderer_opengl/`. If something
+doesn't work, compare your code with it.
 
-## How a renderer fits into the engine
+## Setting up the extension
 
-A renderer extension is an ordinary extension. Nothing in the engine knows it's a
-renderer: there's no "renderer" interface to implement and nothing to
-register as one. What makes it a renderer is what it does in its hooks.
-
-@dot
-digraph renderer_extension {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=10, fillcolor="#2b2b2b", fontcolor="#eeeeee", color="#555555"];
-  edge [fontname=Helvetica, fontsize=9, color="#888888", fontcolor="#aaaaaa"];
-  subgraph cluster_engine {
-    label="engine"; fontname=Helvetica; fontsize=10; fontcolor="#aaaaaa"; color="#444444";
-    loop [label="frame loop\n(Engine::tick)", shape=ellipse, fillcolor="#3a2020"];
-    world [label="World\nowners, nodes,\nworld transforms"];
-    events [label="event bus\nWindowResize, WindowKey..."];
-    services [label="service registry\ntoast.debug_draw"];
-    ewin [label="engine window\n(SDL, Vulkan-only, kept hidden)"];
-  }
-  subgraph cluster_extension {
-    label="Docs OpenGL Renderer"; fontname=Helvetica; fontsize=10; fontcolor="#aaaaaa"; color="#E5322D";
-    ext [label="RendererExtension\ninit / windowCreated /\nearlyTick / tick / destroy", color="#E5322D"];
-    nodes [label="Camera, Cube\n(node types)"];
-    list [label="tracked node list"];
-    win [label="GlWindow\nown SDL window + GL context"];
-    rend [label="Renderer\nshaders, buffers, draws"];
-    dd [label="DebugDraw\n(IDebugDraw)"];
-  }
-  loop -> ext [label="calls hooks"];
-  nodes -> list [label="init/destroy"];
-  world -> nodes [label="owns"];
-  ext -> list [label="gather"];
-  ext -> win [label="pump, present"];
-  win -> events [label="input as\nwindow events"];
-  events -> ext [label="WindowResize"];
-  ext -> rend [label="draw"];
-  dd -> services [label="provided as"];
-  ext -> ewin [label="holdReveal()"];
-}
-@enddot
-
-Read it left to right. The engine's frame loop calls the extension's hooks. In
-those hooks the extension pumps its window, copies what it needs out of the world,
-and draws. Everything it touches in the engine goes through public API: the
-window functions in `toast/window/window.hpp`, the event bus, the service
-registry and the node classes.
-
-The one surprise in that picture is the second window. The engine creates a
-window of its own, and our renderer doesn't draw into it. @ref
-tutorial_renderer_opengl_window explains why in full; the short version is that
-the engine makes its window for Vulkan with its own private copy of SDL, and
-there's no way for an extension to put an OpenGL context on it. So the extension opens
-its own window, keeps the engine's hidden, and forwards input so the rest of
-the engine can't tell the difference. The Vulkan page draws straight into the
-engine's window, because that's what it was made for.
-
-### One frame
-
-Here's where the renderer runs inside one engine frame. The hooks in red are
-ours.
-
-\htmlonly
-<pre class="mermaid">
-sequenceDiagram
-  participant L as Engine loop
-  participant W as Engine window
-  participant B as Event bus
-  participant R as Our extension
-  participant O as Node owners
-  L->>L: Time::tick, settings
-  L->>W: poll (nothing: it's hidden and idle)
-  L->>B: pollEvents() delivers last frame's queue
-  B-->>R: WindowResize (if we sent one last frame)
-  L->>R: earlyTick(): pump our SDL window, send input as window events
-  L->>O: tick owners: node earlyTick, transform sync, node tick
-  L->>O: fixed steps, lateTick
-  L->>R: tick(): runDrawers, gather scene, draw, swap
-  L->>L: layers tick
-</pre>
-\endhtmlonly
-
-Two things fall out of this order.
-
-First, input lags by one frame. We pump our window in `earlyTick`, after the
-engine already delivered this frame's events, so what we send arrives at the
-next `pollEvents()`. At 60 frames a second that's 16 ms. The engine's own
-window does better because it's polled before the bus. If you need that frame
-back, see @ref tutorial_renderer_opengl_window_latency.
-
-Second, we draw in `tick`, after every owner has ticked. The world matrices
-we read there come from this frame's transform sync, which the owner runs
-between its nodes' `earlyTick` and `tick`. Drawing in our `earlyTick`
-instead would show the previous frame's sync. A node that moves in its own
-`tick()` is still drawn where it was at the sync, so its movement shows up one
-frame later; @ref tutorial_renderer_opengl_scene_timing has the details.
-
-## Step 1: the project
-
-The layout:
+Make a folder called `renderer_opengl` with these files in it. Leave the `.cpp`
+and `.hpp` files empty for now; we'll fill them in as we go.
 
 ```
 renderer_opengl/
   renderer_opengl.toast
   xmake.lua
-  .gitignore
-  src/
-    glr/
-      extension.cpp     the extension: hooks, start/stop, one frame
-      window.hpp/.cpp   GlWindow: our SDL window, GL context, input forwarding
-      gl.hpp/.cpp       loading OpenGL functions through SDL
-      renderer.hpp/.cpp Renderer: shaders, buffers, draw calls
-      scene.hpp/.cpp    Camera and Cube nodes, and the list that tracks them
-      debug_draw.hpp/.cpp  DebugDraw: the toast.debug_draw service as lines
-      settings.hpp      the glr.vsync setting
+  src/glr/
+    extension.cpp
+    gl.hpp, gl.cpp
+    renderer.hpp, renderer.cpp
+    scene.hpp, scene.cpp
+    debug_draw.hpp, debug_draw.cpp
+    settings.hpp
 ```
 
-The manifest:
+The manifest looks like any other extension's. The engine has no special
+"renderer" type to declare:
 
 @include renderer_opengl/renderer_opengl.toast
 
-`namespace = "glr"` does two things. It's the prefix of everything the extension
-registers (the setting, for instance, is `glr.vsync`), and it names the
-export macro the
-build generates for us, `GLR_API`, which we'll put on the node classes.
+The namespace is `glr`, short for "GL renderer". It'll show up again in the name
+of our setting (`glr.vsync`) and in `GLR_API`, the export macro the build makes
+for us.
 
-The build script:
+And here's the build script:
 
 @include renderer_opengl/xmake.lua
 
-`includes(path.join(os.getenv("TOAST_SDK"), "xmake"))` pulls in the
-`toast.extension` rule, which does the compiling, linking against the engine,
-reflection and formatting (see @ref tools_xmake).
+The two packages are only headers. They declare OpenGL's types and constants, and
+there's nothing to link against, for a reason we'll get to in a moment.
 
-The only package is `libsdl3`, and it needs a word. The engine uses SDL3
-already, so why bring another copy? Because the engine links SDL *statically*.
-Its SDL lives inside `toast_engine.dll` and none of its functions are
-exported, so an extension can't call the engine's SDL even if it wanted to. We
-need our own to open a window and make a GL context. Two copies of SDL in one
-process work fine as long as they don't fight over the same resources, and
-the one place they do is the Windows window class, which we handle in step 3.
+## Asking for an OpenGL window
 
-## Step 2: getting OpenGL functions
+A window has to be created for the graphics API that will draw into it, and it
+can't be changed afterwards. The engine makes a Vulkan window unless an extension
+asks for something else, so asking is the first thing our renderer does.
 
-OpenGL is unusual among APIs: you can't just link it. On Windows,
-`opengl32.dll` only exports OpenGL 1.1 from 1997. Everything newer (shaders,
-buffers, vertex arrays) lives in the driver and has to be looked up by name
-at runtime, after a context exists. Libraries like glad generate that lookup
-code for you. We don't have glad in our package cache, and it's a nice thing
-to see once anyway, so we write the loader ourselves. It's 30 lines.
-
-The list of functions we use, as an X-macro:
-
-@snippet renderer_opengl/src/glr/gl.hpp gl_list
-
-Each line is `X(type, name)`. The 1.1 functions are declared by SDL's
-`SDL_opengl.h`, so `decltype(&::glClear)` gives us their pointer type for
-free. Newer ones only exist as typedefs in the same header, named
-`PFNGL<NAME>PROC`. The macro expands twice: once into a struct with one
-pointer per function, and once into the loader:
-
-@snippet renderer_opengl/src/glr/gl.cpp gl_load
-
-`SDL_GL_GetProcAddress` wraps `wglGetProcAddress` on Windows and
-`glXGetProcAddress`/`eglGetProcAddress` on Linux. We call through `gl.Clear(...)`
-instead of `glClear(...)` from then on.
-
-\note The pointers are only valid while a context from the same driver is
-current. With one context and one thread, which is our case, that's always.
-If you ever create a second context on a different GPU, load a second table.
-
-\hood
-Why `SDL_opengl.h` and not the Khronos headers? The cached `opengl-headers`
-package doesn't ship `KHR/khrplatform.h`, which `glcorearb.h` includes, and
-adding a package that downloads was off the table for these examples. SDL's
-copy of the GL headers is self-contained. In your own extension, glad2 or
-`glbinding` are fine choices and remove this file entirely.
-\endhood
-
-## Step 3: a window of our own
-
-`GlWindow` opens the window, makes the context, and turns SDL events into
-engine window events. The full story (why we can't use the engine's window,
-how the engine's window is kept hidden, how input is forwarded and what's
-lost) is on its own page:
-
-@subpage tutorial_renderer_opengl_window
-
-Here's the opening half:
-
-@snippet renderer_opengl/src/glr/window.cpp window_open
-
-In order:
-
-1. **`SDL_RegisterApp`** with a class name of our own. Both copies of SDL
-   would register a Win32 window class named `SDL_app` for the same
-   executable, and the second registration fails. Giving ours a different
-   name avoids it. This must come before `SDL_InitSubSystem`.
-2. **`SDL_InitSubSystem(SDL_INIT_VIDEO)`** starts our SDL's video system. It's
-   reference counted, and `close()` balances it with `SDL_QuitSubSystem`.
-3. **Context attributes** ask for a 3.3 core profile with a 24-bit depth
-   buffer. Core profile means no fixed-function leftovers: everything goes
-   through shaders and vertex arrays.
-4. **`SDL_CreateWindow`** with `SDL_WINDOW_OPENGL`. `HIGH_PIXEL_DENSITY` makes
-   the drawable size match real pixels on high-DPI displays, which is what
-   the engine reports as the window size too.
-5. **`SDL_GL_CreateContext`** and make it current on this thread. Every GL
-   call from now on goes to this context, so every GL call has to come from
-   this thread, which is the engine's main thread.
-6. **`SDL_StartTextInput`** so typed characters arrive as text events. The
-   console and UI text fields need those, not raw key codes.
-
-`present()` is `SDL_GL_SwapWindow`, and `setVsync()` is
-`SDL_GL_SetSwapInterval(1 or 0)`.
-
-## Step 4: the extension and its hooks
-
-Now the extension itself. It's small because the work lives in the other files:
+Open `extension.cpp` and add the extension class:
 
 @snippet renderer_opengl/src/glr/extension.cpp ext_hooks
 
-Five hooks, all called on the main thread.
+When a game starts, the engine loads every extension and calls `init()`, and only
+then creates the window. That makes `init()` the right place for
+`requestOpenGL()`. Once the window exists the engine calls `windowCreated()`, and
+from there we can start drawing.
 
-| Hook | When | What we do |
-|------|------|------------|
-| `init` | the extension loaded (first start, or after a hot reload) | create the settings group; if a window already exists, start |
-| `windowCreated` | the engine made its window, before showing it | start |
-| `earlyTick` | every frame, before nodes tick | pump our window's events |
-| `tick` | every frame, after nodes and late ticks | draw |
-| `destroy` | the extension is going away | stop |
+The `if` in `init()` is for hot reload. When you recompile the extension while the
+game is running, the window is already open and `windowCreated()` won't be called
+a second time, so we start straight away.
 
-Why start in two places? On a normal launch the engine loads extensions,
-calls `init`, and only later creates its window and calls `windowCreated`.
-But after a hot reload the window already exists and `windowCreated` won't
-come again, so `init` checks `toast::window::native()` (non-null when the
-engine has a window) and starts right away. In the editor there's no engine
-window at all and neither path starts: this extension draws nothing in the
-editor. @ref tutorial_renderer_editor fixes that.
+\note Only one renderer can own the window. If two extensions ask for different
+kinds, the first one gets its way and the second gets an error in the log.
+@ref manual_window has the details, along with everything else the window can do.
 
-Starting and stopping:
+`settings()` belongs to the vsync setting we'll add at the end. Leave that line
+out until then.
 
-@snippet renderer_opengl/src/glr/extension.cpp ext_start
+## Loading the OpenGL functions
 
-`toast::window::holdReveal()` is the important call. The engine creates its
-window hidden, calls every extension's `windowCreated`, and then shows it
-unless someone asked it not to. We ask, because we're about to open the
-window the player should see. If anything fails we call
-`toast::window::show()` instead, so there's at least a window to close.
+You might expect to call `glClear()` and be done. Unfortunately, OpenGL
+functions live in the graphics driver, and a program has to look up each one by
+name while it's running. Most projects use a library such as
+[glad](https://glad.dav1d.de) for this. We only need about thirty functions, so
+we'll do it by hand.
 
-The rest of `start()` makes the renderer, provides the debug-draw service
-(step 10) and subscribes to `WindowResize` (step 9).
+In `gl.hpp`, list the functions we're going to use:
 
-`stop()` undoes it in reverse. Withdrawing the service by hand isn't strictly
-needed (the engine withdraws everything an extension provided when it unloads),
-but `stop()` also runs when `start()` fails halfway, and then the extension
-isn't unloading.
+@snippet renderer_opengl/src/glr/gl.hpp gl_list
 
-\hood
-`std::unique_ptr<event::Listener>` rather than a plain member is about
-timing: a Listener unsubscribes in its destructor, and we want that to happen
-in `stop()`, not whenever the extension object happens to be destroyed. The
-same goes for the DebugDraw: services hold raw pointers, so the object must
-outlive its registration.
-\endhood
+Each line has the function's pointer type, which comes from the header, and its
+name without the `gl` in front. Keeping them in a macro means we only write the
+list once. The struct below it turns every line into a member, and in `gl.cpp`
+the loader turns every line into a lookup:
 
-## Step 5: clear the screen and draw a triangle
+@snippet renderer_opengl/src/glr/gl.cpp gl_load
 
-Before any scene, make sure pixels reach the window. `beginFrame` sets the
-viewport and clears color and depth:
+`toast::window::glProcAddress()` does the actual search. From here on we write
+`gl.Clear(...)` where OpenGL documentation says `glClear(...)`.
 
-@snippet renderer_opengl/src/glr/renderer.cpp begin_frame
+\note If you'd rather use glad, pass `toast::window::glProcAddress` to
+`gladLoadGL()` and skip both files.
 
-The triangle needs no vertex buffer. Its vertex shader makes its three
-corners from `gl_VertexID`, the index of the vertex being processed:
+## Drawing a triangle
+
+It's tempting to go straight for the cubes, but when the screen stays black it's
+hard to tell which of twenty things went wrong. A triangle needs almost nothing,
+so let's get that on the screen first.
+
+Start with a small `Renderer` class in `renderer.hpp`:
+
+```cpp
+#pragma once
+
+#include "glr/gl.hpp"
+
+#include <glm/glm.hpp>
+#include <toast/types.hpp>
+
+namespace glr {
+
+class Renderer {
+public:
+	auto create() -> bool;
+	void destroy();
+	void resize(u32 width, u32 height);
+	void beginFrame(glm::vec4 color);
+	void drawTriangle();
+
+private:
+	u32 m_width = 1;
+	u32 m_height = 1;
+	GLuint m_triangle_program = 0;
+	GLuint m_empty_vao = 0;
+};
+
+}
+```
+
+A triangle needs two shaders. The vertex shader decides where its corners go, and
+the fragment shader decides the color of each pixel inside. Add them at the top of
+`renderer.cpp`:
 
 @snippet renderer_opengl/src/glr/renderer.cpp shader_triangle
 
-@snippet renderer_opengl/src/glr/renderer.cpp draw_triangle
+Normally the corners come from a buffer we fill in ourselves. This shader has them
+written into it, and uses `gl_VertexID` to pick the first, second or third.
 
-`DrawArrays(GL_TRIANGLES, 0, 3)` runs the vertex shader three times with
-`gl_VertexID` 0, 1 and 2. Core profile insists that *some* vertex array object
-is bound for any draw, even one that reads nothing, so we bind an empty one.
-
-The shaders are compiled and linked by two small helpers that log the
-driver's message when something's wrong:
+The driver compiles shaders while the game runs, so a typo in one won't stop your
+build. These two helpers compile and link them, and put the driver's message in
+the log when it finds a mistake:
 
 @snippet renderer_opengl/src/glr/renderer.cpp compile
 
-Build the extension, add it to a project (@ref tutorial_engine_extension shows how),
-build the project with **F8** (**Build > Build project**) and run the
-`player.exe` it writes to the project's `build/` folder. Play in the editor
-won't do it, not even **Play in window**: the editor never creates an engine
-window, so `windowCreated` never fires and the renderer never starts (@ref
-tutorial_renderer_editor fixes that). You should get a dark window with a
-colored triangle in the middle.
+Now we can write the first version of the class:
 
-@image html renderer_gl_triangle.svg "The test triangle in our window: red, green and blue corners blended across the face. If you see this, the context, the shaders and the swap all work"
+```cpp
+auto Renderer::create() -> bool {
+	m_triangle_program = link(triangle_vs, triangle_fs);
+	gl.GenVertexArrays(1, &m_empty_vao);
+	return m_triangle_program != 0;
+}
 
-If you don't, the log says why. `OpenGL: 3.3.0 NVIDIA ... on NVIDIA GeForce
-...` at startup means the context works; a shader error means a typo in the
-GLSL; nothing at all from `OpenGL` means `start()` never ran, which usually
-means you're in the editor (no engine window there yet).
+void Renderer::destroy() {
+	gl.DeleteProgram(m_triangle_program);
+	gl.DeleteVertexArrays(1, &m_empty_vao);
+}
 
-## Step 6: something to draw
+void Renderer::resize(u32 width, u32 height) {
+	m_width = width;
+	m_height = height;
+}
+```
 
-A renderer needs to know what's in the world. That's harder than it sounds:
-the World class isn't exported to extensions, and an owner's list of nodes is
-protected, so there's no public "give me every node" call. Instead, the
-renderer defines the node types it can draw, and each one adds itself to a
-list when it enters a world. This is also how mafia-voxels finds its meshes,
-lights and cameras.
+@snippet renderer_opengl/src/glr/renderer.cpp begin_frame
+
+@snippet renderer_opengl/src/glr/renderer.cpp draw_triangle
+
+`beginFrame()` wipes the last frame away and `drawTriangle()` asks for three
+vertices. The vertex array is empty. OpenGL insists that one is bound whenever you
+draw, even if the shader never reads from it.
+
+What's left is to call all this from the extension. Add these to the private part
+of `RendererExtension`:
+
+```cpp
+void start() {
+	m_context = toast::window::createGlContext();
+	if (m_context == nullptr) {
+		return;    // the engine has logged why
+	}
+	if (!loadGl() || !m_renderer.create()) {
+		stop();
+		return;
+	}
+	const toast::window::PixelSize size = toast::window::pixelSize();
+	m_renderer.resize(size.width, size.height);
+	m_running = true;
+}
+
+void stop() {
+	m_running = false;
+	m_renderer.destroy();
+	toast::window::destroyGlContext(m_context);
+	m_context = nullptr;
+}
+
+void drawFrame() {
+	m_renderer.beginFrame({0.08F, 0.09F, 0.11F, 1.0F});
+	m_renderer.drawTriangle();
+	toast::window::swapBuffers();
+}
+
+void* m_context = nullptr;
+Renderer m_renderer;
+bool m_running = false;
+```
+
+The order in `start()` matters. A *context* is OpenGL's connection to our window,
+and no OpenGL function works without one, so we create it first, load the functions
+second, and only then make our shaders. `stop()` goes the other way around.
+
+We draw into a hidden copy of the picture, called the back buffer, so nobody sees
+it half finished. `swapBuffers()` puts it in the window.
+
+### Running it
+
+Build the extension once from its folder to catch any typos:
+
+```powershell
+xmake f -P . -p windows -a x64 -m releasedbg
+xmake -P .
+```
+
+Then open a project in the editor and add the folder in **Toast Engine >
+Extensions**, the same way as in @ref tutorial_engine_extension. An empty project
+is fine. Open or create a scene, save it, and press **F6** (**Build > Play in
+player**).
+
+The game opens in a window of its own, with our triangle in the middle:
+
+@image html renderer_gl_triangle.svg "Our first picture. OpenGL blends the three corner colors across the triangle by itself"
+
+Press **F6** again, or close the window, to go back to work.
+
+\note Why F6 and not F5? F5 plays the scene inside the editor's viewport, and our
+renderer doesn't know how to draw there yet. F6 starts the real player, where any
+renderer works. We'll use it for the rest of this tutorial, and
+@ref tutorial_renderer_editor adds support for the viewport later.
+
+If you get an empty window, look at the **Logs** panel. The game logs there too,
+and a shader that doesn't compile or a function the driver doesn't have will both
+show up as an error from `OpenGL`.
+
+## Adding a camera and a cube
+
+We want to place things in the editor, so the renderer needs node types. Two are
+enough: a `Camera` to look through, and a `Cube` to look at. Put them in
+`scene.hpp`:
 
 @snippet renderer_opengl/src/glr/scene.hpp scene_nodes
 
-Both derive from `toast::Node3D`, so they get a position, rotation, scale and
-a gizmo in the editor for free. The attributes in double brackets are read by
-the reflection generator (@ref manual_reflection): `[[ToastNode]]` registers
-the class as a node type, `[[Reflect]]` makes a field show in the inspector
-and save with the scene, and `Unit`, `Range` and `Color` shape how the
-inspector shows it. `GLR_API` exports the class so the engine can create it.
+Both inherit from `toast::Node3D`, which already has a position, a rotation and a
+scale, and can be moved around with the gizmo. We only add what's missing. Fields
+marked with `[[Reflect]]` appear in the Inspector and are saved with the scene.
+@ref tutorial_node_type explains these attributes properly, if you haven't met them
+before.
 
-`Cube` is a unit cube from -0.5 to 0.5 on each axis; its node scale sets its
-size. Its `color` gets a color picker in the inspector.
+### Finding the nodes again
 
-The list, and the `init`/`destroy` that keep it current:
+Later, when it's time to draw, we'll need to know which cubes exist. An extension
+can't ask the world for a list of all its nodes. What we can do is have every cube
+and camera sign up when it's created, and sign off when it's destroyed:
 
 @snippet renderer_opengl/src/glr/scene.cpp scene_registry
 
-Every gotcha in a renderer's relationship with the world shows up in these
-twenty lines: which thread runs `init`, why the list holds `Box`es instead of
-pointers, what happens when a scene is cached or a node is disabled. They have
-their own page:
+```cpp
+void Cube::init() {
+	track(g_cubes, *this);
+}
 
-@subpage tutorial_renderer_opengl_scene
+void Cube::destroy() {
+	untrack(g_cubes, *this);
+}
+```
 
-Each frame we copy what we need out of the list:
+`Camera` does the same with `g_cameras`.
+
+There are two things to watch out for. Scenes can load on another thread while the
+game keeps drawing, so the lists need a mutex. And we store a `toast::Box`, which
+knows when its node is gone, because a plain pointer would keep pointing at freed
+memory.
+
+### Copying the scene
+
+Once per frame we go through both lists and copy out what we need. The structs for
+that also go in `scene.hpp`:
+
+```cpp
+struct View {
+	glm::vec3 position {0.0F};
+	glm::quat rotation {1.0F, 0.0F, 0.0F, 0.0F};
+	f32 fov = 70.0F;
+	f32 near_plane = 0.1F;
+	f32 far_plane = 500.0F;
+};
+
+struct BoxInstance {
+	glm::mat4 world {1.0F};
+	glm::vec4 color {1.0F};
+};
+
+struct SceneFrame {
+	std::vector<BoxInstance> boxes;
+	std::optional<View> camera;
+};
+```
 
 @snippet renderer_opengl/src/glr/scene.cpp scene_gather
 
-`drawable()` filters out nodes that shouldn't be seen: disabled ones, ones in
-a cached or loading tree, ones whose owner doesn't render.
+After this function returns, we never touch a node again until the next frame.
+That saves a lot of headaches, since a node that's destroyed halfway through
+drawing can't hurt us.
+
+Not every cube in the list should be drawn. Someone may have disabled it, or it may
+belong to a scene that's loaded but not on screen yet:
 
 @snippet renderer_opengl/src/glr/scene.cpp scene_filter
 
-The result is a `SceneFrame`: a vector of `BoxInstance { mat4 world; vec4
-color; }` and an optional camera. It's a plain copy. Once we have it, the
-world can do what it likes; we draw from our copy.
+You can take this function as it is for now. When you want to know what each check
+is for, or you're wondering whether you need a lock, read:
 
-## Step 7: from world to screen
+@subpage tutorial_renderer_opengl_scene
 
-Three matrices take a cube's corner to a pixel.
+## Looking through the camera
 
-\htmlonly
-<pre class="mermaid">
-flowchart LR
-  A["corner of the unit cube<br/>(-0.5 .. 0.5)"] -->|"world<br/>(node transform)"| B["world space<br/>Z up, +Y forward"]
-  B -->|"view<br/>(camera inverse)"| C["view space<br/>camera at origin,<br/>looking down -Z"]
-  C -->|"projection<br/>(fov, aspect, near, far)"| D["clip space<br/>x, y, z, w"]
-  D -->|"divide by w,<br/>viewport"| E["pixel + depth"]
-</pre>
-\endhtmlonly
+The graphics card only knows about its own screen, which goes from -1 to 1 in both
+directions. To get a cube there we multiply its corners by three matrices, one
+after the other:
 
-The **world** matrix is the node's `getWorldTransform()`. The **view** and
-**projection** come from the camera:
+- The *world* matrix puts the cube where the node is. We've already copied it.
+- The *view* matrix moves everything so that the camera is at the origin.
+- The *projection* matrix adds perspective, so far things look small.
+
+The last two depend on the camera, and glm can build both:
 
 @snippet renderer_opengl/src/glr/scene.cpp scene_matrices
 
-Toast Engine's world is Z-up with +Y forward and +X right, and a `Node3D` with no
-rotation looks down +Y. `glm::lookAt` builds a view matrix from an eye, a
-point to look at and an up direction, so we rotate the engine's forward
-(`world_forward`, +Y) and up (`world_up`, +Z) by the camera's rotation and
-hand those over. That's the whole conversion from Toast Engine's conventions to
-OpenGL's; there's no axis swapping anywhere else.
+In Toast Engine, Z is up and a node with no rotation looks along +Y. We turn those
+two directions by the camera's rotation and `glm::lookAt()` takes care of the rest.
 
-`glm::perspective` takes the *vertical* field of view, the aspect ratio
-(width over height) and the two clip planes, and produces OpenGL's clip space
-where depth runs from -1 at the near plane to 1 at the far plane.
+If matrices are still a bit of a mystery, the
+[Coordinate Systems](https://learnopengl.com/Getting-started/Coordinate-Systems)
+chapter of Learn OpenGL has pictures of every step.
 
-\hood
-Other APIs want depth from 0 to 1 instead, and Vulkan also points clip-space
-Y down. The Vulkan and DirectX pages change this one function and nothing
-else: `glm::perspectiveRH_ZO`, plus a flipped Y for Vulkan. The editor's own
-`CameraView` uses reversed Z (near at 1, far at 0), which gives far better
-depth precision. For a tutorial-sized scene with a far plane of 500 m, 24-bit
-depth and the classic mapping are fine.
-\endhood
+## Drawing the cubes
 
-## Step 8: drawing every cube in one call
-
-Drawing each cube with its own draw call works, and is fine for a dozen. We
-do something better that's barely more code: **instancing**. One mesh (the
-cube), one buffer of per-instance data (world matrix and color for each
-cube), one draw call that tells the GPU "draw the mesh N times".
-
-The mesh first. A cube has 8 corners, but for flat shading every face needs
-its own normal, so each face gets its own four vertices: 24 vertices and 36
-indices.
+A cube has eight corners, but we'll send 24. A corner is shared by three faces that
+point in different directions, and since the lighting depends on that direction, each
+face needs its own copy.
 
 @snippet renderer_opengl/src/glr/renderer.cpp cube_mesh
 
-For each face we pick two axes `u` and `v` lying in the face so that `u × v`
-points the same way as the normal. Walking the corners `(-1,-1), (1,-1),
-(1,1), (-1,1)` in that frame then goes counter-clockwise seen from outside,
-which is OpenGL's default front face. That's what lets us turn on back-face
-culling and skip the inside faces.
+The indices list which corners make up each triangle, two triangles per face.
 
-Now the vertex layout. A vertex array object (VAO) records which buffer feeds
-which shader input:
+All cubes have the same shape. The only things that change are the world matrix and
+the color, so we upload the shape once and let OpenGL repeat it for every
+`BoxInstance` we have. This is called
+[instancing](https://learnopengl.com/Advanced-OpenGL/Instancing), and it means a
+thousand cubes still take a single draw call.
+
+Add this to `Renderer::create()`. It makes the buffers and describes what's in them:
 
 @snippet renderer_opengl/src/glr/renderer.cpp box_buffers
 
-Attributes 0 and 1 (position, normal) come from the mesh buffer and advance
-per vertex. Attributes 2 to 6 come from the instance buffer. A `mat4`
-attribute takes four slots, one per column, so the world matrix is 2, 3, 4
-and 5, and the color is 6. `VertexAttribDivisor(slot, 1)` is the instancing
-switch: it makes the attribute advance once per instance instead of once per
-vertex. `BoxInstance` is laid out exactly as the shader reads it, so the
-vector we gathered goes to the GPU as is.
+It's a long block, but it's the same call over and over. Slots 0 and 1 are the
+position and the normal of a corner. The world matrix takes slots 2 to 5, one for
+each column, and slot 6 is the color. Those numbers match the `location` numbers in
+the shader below. `VertexAttribDivisor(slot, 1)` tells OpenGL to move on to the next
+value once per cube, when it would otherwise do so at every corner.
 
-The shaders:
+The shaders come next:
 
 @snippet renderer_opengl/src/glr/renderer.cpp shader_box
 
-The vertex shader places the corner with `u_view_projection * a_world *
-position`, turns the normal with the upper 3×3 of the world matrix, and
-passes the color along. The fragment shader does the simplest lighting that
-still reads as 3D: a fixed direction, the cosine between it and the normal,
-and a 30% floor so faces turned away aren't black.
+The lighting is as simple as it gets. A face that points at the light is bright, one
+that points away gets 30%, and everything else is somewhere in between.
 
-\note Turning normals with `mat3(a_world)` is only exact for uniform scale.
-With a non-uniform scale (a cube stretched to 1 × 1 × 4) the normals tilt a
-little. The proper fix is the inverse-transpose; for flat-shaded boxes the
-error doesn't show, so we skip it.
+\note `mat3(a_world) * a_normal` is slightly off when a cube is stretched more in one
+direction than another. You won't notice on flat boxes. If you add round shapes, use
+the inverse transpose of the matrix.
 
-And the draw:
+Compile the new shaders in `create()` with `link()`, like we did for the triangle,
+and ask for the location of the matrix:
+
+```cpp
+m_box_program = link(box_vs, box_fs);
+m_box_view_projection = gl.GetUniformLocation(m_box_program, "u_view_projection");
+```
+
+And finally, the function that draws them:
 
 @snippet renderer_opengl/src/glr/renderer.cpp draw_boxes
 
-`BufferData` with the new contents every frame is called *orphaning*: we hand
-the driver a fresh block of memory instead of overwriting the one last
-frame's draw might still be reading, so nothing waits. `DrawElementsInstanced`
-draws 36 indices, `boxes.size()` times.
+Two of these calls are easy to forget. Without the depth test, cubes appear in the
+order they were created, and the ones at the back cover the ones at the front. Face
+culling skips the inside of each cube, which nobody can see anyway.
 
-### Putting the frame together
-
-@snippet renderer_opengl/src/glr/extension.cpp ext_frame
-
-No camera means nothing to look through, so we show the test triangle;
-that's a quick way to tell "the renderer works but my scene has no camera"
-apart from "the renderer is broken". With a camera, it's view-projection,
-boxes, then debug lines (step 10), then swap.
-
-Try it: in the editor, add a `Camera` and a few `Cube`s to a scene, move the
-camera back so it sees them, and play.
-
-@image html renderer_gl_cubes_editor.svg "The Select Node type dialog with the extension's Camera and Cube under Node3D, each tagged Docs OpenGL Renderer"
-
-## Step 9: resizing
-
-When the window changes size, three things need to follow: the GL viewport,
-the aspect ratio in the projection, and nothing else (the default framebuffer
-resizes itself). Our window sends `WindowResize` with the new pixel size
-whenever SDL reports `SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED`, and the extension
-listens for it:
+Now use it in `drawFrame()`:
 
 ```cpp
+void drawFrame() {
+	const SceneFrame scene = gatherScene(nullptr);
+
+	m_renderer.beginFrame({0.08F, 0.09F, 0.11F, 1.0F});
+	if (!scene.camera) {
+		m_renderer.drawTriangle();
+	} else {
+		const glm::mat4 view_projection =
+		    projectionMatrix(*scene.camera, m_renderer.aspect()) * viewMatrix(*scene.camera);
+		m_renderer.drawBoxes(view_projection, scene.boxes);
+	}
+	toast::window::swapBuffers();
+}
+```
+
+`aspect()` is the width divided by the height. We keep the triangle around for scenes
+that have no camera. If you see it later, you know that the renderer is fine and
+you only forgot the camera.
+
+### Trying it out
+
+Press **F7** in the editor to recompile the extension, then build a scene to look at:
+
+1. Add a **Camera** and move it to `0 -10 2`. It'll look along +Y, towards the
+   origin.
+2. Add a few **Cube** nodes around the origin.
+3. Give them different colors, and rotate and scale some of them.
+
+@image html renderer_gl_cubes_editor.svg "Our two node types in the Select Node type dialog, ready to be added"
+
+Save the scene and press **F6**. There are your cubes!
+
+@image html renderer_gl_inspector.svg "A Cube in the Inspector. Its type (1) and color (2) are ours. The transform (3) comes from Node3D"
+
+You'll notice that you're placing cubes without seeing them, because the viewport
+is still empty. That's fixed in @ref tutorial_renderer_editor. Until then, keep the
+player open on the side: press F6, look, press F6 again, move something.
+
+## Following the window size
+
+Drag a corner of the game's window and the cubes get squashed. We told the renderer
+how big the window is at the start and never told it again.
+
+The engine sends a `WindowResize` event whenever the size changes. Subscribe to it in
+`start()`, after creating the renderer:
+
+```cpp
+m_listener = std::make_unique<event::Listener>();
 m_listener->subscribe<event::WindowResize>([this](const event::WindowResize& e) {
-    m_renderer.resize(static_cast<u32>(e.width), static_cast<u32>(e.height));
-    return false;    // others (UI, cameras) want it too
+	m_renderer.resize(static_cast<u32>(e.width), static_cast<u32>(e.height));
+	return false;    // others (UI, cameras) want it too
 });
 ```
 
-Returning `false` lets the event continue to other listeners. UI layers and
-camera code listen for the same event, and returning `true` would hide it from
-them (see @ref manual_events for priorities and consumption).
+Returning `true` would stop the event there, and a UI extension waiting for it would
+never find out.
 
-Why go through the event bus at all, when `GlWindow` could call
-`m_renderer.resize()` directly? Because the event is the engine's contract:
-everything else that cares about the window size (an RmlUi layer, a script
-listening for `WindowResize`) only hears about it through the event, so we
-have to send it anyway. Listening to our own event keeps one source of truth.
+`m_listener` is a `std::unique_ptr<event::Listener>` member. Reset it at the top of
+`stop()`, so that no event can reach a renderer that's already gone.
 
-## Step 10: debug drawing
+\warning A minimized window can have a height of zero, and dividing by it fills the projection
+matrix with garbage. That's why `resize()` in the finished example never goes below 1.
 
-The engine has a debug-drawing API: `toast::debug::line()`, `box()`,
-`sphere()`, `frustum()` and more, from C++ and from Lua (@ref
-manual_debug_draw). Those functions don't draw anything themselves. They look
-up a service called `toast.debug_draw` (`toast::debug::IDebugDraw`) and
-forward to it, and do nothing if nobody provides it. Providing it is the
-renderer's job.
+## Drawing debug lines
 
-Our `DebugDraw` turns every shape into colored line segments. Boxes become
-12 edges, spheres three circles, frustums the 12 edges of the inverse
-view-projection's corners. Text, billboards and meshes draw nothing in this
-tutorial. Shapes are stored in batches with an expiry time: `Style::duration`
-of 0 means "this frame only", anything else keeps the shape that many
-seconds. Each frame, `take(Time::uptime())` hands back the lines to draw and
-drops the expired ones. It splits them into depth-tested lines and on-top
-lines (`Style::depth_test = false`), which we draw in two passes.
+The engine has functions like `toast::debug::line()` and `toast::debug::box()` for
+drawing quick shapes from C++ and Lua (see @ref manual_debug_draw). Try one now and
+nothing happens. They hand their shapes to whichever extension offers to draw them,
+and so far nobody does.
 
-The implementation is ordinary geometry and lives in
-`src/glr/debug_draw.cpp`; the interface it implements is in
-`toast/debug/draw.hpp`.
+To volunteer, we implement the `toast::debug::IDebugDraw` interface. Our version is in
+`debug_draw.cpp`. It turns every shape into colored line segments: a box becomes twelve
+of them, a sphere becomes three circles. There's a good amount of geometry in there and
+not much to learn about the engine, so copy `debug_draw.hpp` and `debug_draw.cpp` from
+the example.
 
-Two calls make it work:
+\threadsafe Nodes tick on several threads, and any of them may draw a line. That's why
+every method in `DebugDraw` locks a mutex.
 
-- `toast::services::provide<toast::debug::IDebugDraw>(m_debug.get())` in
-  `start()`, so the free functions find us.
-- `toast::debug::runDrawers()` at the start of each frame. Node types can
-  register a *drawer*, a callback that draws their gizmo (a Volume's box, a
-  light's range). The engine doesn't call them on its own because only the
-  renderer knows when a frame starts and which owners it draws.
+You'll also need `drawLines()` from the example's `renderer.cpp`. It works like
+`drawBoxes()` with a simpler shader.
 
-\threadsafe The `IDebugDraw` methods can be called from any thread: node
-ticks run on worker threads and a script may draw from there. That's why
-`DebugDraw` locks a mutex in every method. `take()` runs on the main thread.
+With those in place, `start()` and `stop()` get their final form:
 
-\hood
-`IDebugDraw::frustum()` gets a view-projection matrix and has to invert it to
-find the corners, which means it has to assume a depth range. Ours assumes
-OpenGL's -1 to 1, which is right when the matrix came from our own
-`projectionMatrix()`. A matrix built for a 0-to-1 API would come out with its
-near face in the wrong place. The engine's newer
-`toast::debug::frustum(position, rotation, fov, aspect, near, far)` overload
-sidesteps that: it works out the eight corners itself and sends plain lines,
-so no renderer ever has to guess. Prefer it in gameplay code.
-\endhood
+@snippet renderer_opengl/src/glr/extension.cpp ext_start
 
-## Step 11: a setting
+`toast::services::provide()` announces that we're the ones who draw debug shapes, and
+`withdraw()` takes it back before the object goes away.
 
-Vsync is the classic renderer setting. Settings in Toast Engine are declared as a
-group of params (@ref manual_settings):
+And this is the finished frame:
+
+@snippet renderer_opengl/src/glr/extension.cpp ext_frame
+
+`runDrawers()` gives nodes a chance to draw their own helpers, such as the outline of a
+Volume. After that we take this frame's lines and draw them in two batches: the ones that
+can be hidden behind a cube, and the ones that should always show.
+
+To see it work, attach this script to any node and press **F6**:
+
+```lua
+local M = {}
+function M:tick()
+	Debug.drawLine(vec3(-3, 0, 0), vec3(3, 0, 3), vec4(0, 1, 0, 1))
+end
+return M
+```
+
+## Adding a vsync setting
+
+You may have seen `settings()` in the last few snippets. Players expect to be able to turn
+vsync off, so let's give them the option. This is all of `settings.hpp`:
 
 @snippet renderer_opengl/src/glr/settings.hpp settings
 
-`Group<"glr">` names the group, so the param is `glr.vsync` in the console and
-in project settings. `Kind::user` puts it among the settings a player can
-change (graphics options), as opposed to project settings. The group must
-exist before settings files are read, which is why `init()` calls
-`settings()` once even though nothing reads it yet.
+That one declaration gets you a checkbox in Project Settings and a `glr.vsync` variable in
+the console. `Kind::user` marks it as something a player may change, which also puts it on
+the **Editor** page of Project Settings, with your other personal preferences.
 
-The frame checks it every time and calls `SDL_GL_SetSwapInterval` when it
-changes. Type `set glr.vsync false` in the console and the frame rate is no
-longer capped to the display.
+Settings files are read right after `init()`, and the group has to exist by then. This is why
+`init()` calls `settings()` and ignores the result.
 
-## Running it
+`drawFrame()` compares the setting with the last value it saw and calls `setSwapInterval()`
+when it's different. To try it, turn Vsync off, save, and press **F6**. The game now runs as
+fast as your graphics card allows.
 
-1. Build: `xmake f -m releasedbg && xmake` in `renderer_opengl/`.
-2. Add the folder to a project's extensions.
-3. Make a scene with one `Camera` and some `Cube`s. Give the cubes different
-   colors, rotations and scales.
-4. Build with **F8** and run `build/player.exe`. The engine's
-   window stays hidden and a window called "Toast Engine (OpenGL)" opens instead:
-   that's ours. Move nodes in a script and watch them move.
+\note The console (**F12**) works in our game, but you can't see it: drawing it is one more job
+for the renderer. @ref manual_console shows how, if you'd like to add it.
 
-@image html renderer_gl_inspector.svg "The Inspector on a Cube. (1) The node type, glr::Cube. (2) The color field: the Color attribute turns a vec4 into a swatch with a picker. (3) Position, rotation and scale come from Node3D, and are all the renderer reads to place the cube"
+## Where to go from here
 
-What you won't see in the editor's viewport is anything at all. The editor
-doesn't create an engine window, so our renderer never starts there. @ref
-tutorial_renderer_editor teaches it to draw into the viewport.
+You now have a working renderer, and every part of it can be extended. Loading a mesh in place
+of the built-in cube is a good next exercise. So is a second light, or a texture.
 
-## What this renderer doesn't do
+- @ref tutorial_renderer_editor continues with this extension and makes it draw in the
+  editor's viewport, with selection and gizmos.
+- If you're curious how other graphics APIs compare, pick one from the table below. They all
+  draw the same scene.
 
-It's a tutorial renderer, and it's honest about it:
-
-- **One light, no shadows, no textures, no meshes.** Each of those is a
-  chapter of its own and has nothing to do with the extension side.
-- **Its own window.** Because of the SDL situation above. If the engine
-  grows a way to create its window for OpenGL, this extension can draw straight
-  into it like the Vulkan one does.
-- **One frame of input lag** from forwarding input in `earlyTick`.
-- **Mouse lock isn't forwarded.** A script that locks the mouse
-  (`WindowMouseLock`) locks the hidden engine window. Handling that event in
-  `GlWindow` with `SDL_SetWindowRelativeMouseMode` is a good exercise.
-- **Draws nothing in the editor** until @ref tutorial_renderer_editor.
-
-## The same renderer in other APIs
-
-Everything above the drawing code stays the same in the next four pages:
-the extension hooks, the node types, the tracked list, the gather, the
-matrices, the resize event. Only `Renderer` (and, where needed, `GlWindow`)
-changes. To compare, here's how they stack up. "Drawing code" is the
-backend-specific part: renderer, API loading and window, without the shared
-scene code.
-
-| | OpenGL (this page) | @ref tutorial_renderer_vulkan "Vulkan" | @ref tutorial_renderer_dx12 "DirectX 12" | @ref tutorial_renderer_software "Software" | @ref tutorial_renderer_cuda "CUDA" |
-|---|---|---|---|---|---|
-| Drawing code | ~680 lines (+240 debug draw) | ~750 | ~730 | ~450 | ~650 |
-| Window | its own (SDL + GL context) | the engine's | its own (SDL, HWND) | its own (SDL surface) | its own (SDL surface) |
-| Extra setup | none | Vulkan driver; SDK only to recompile shaders | Windows SDK (comes with Visual Studio) | none | CUDA toolkit, NVIDIA GPU |
-| Platforms | Windows, Linux | Windows, Linux | Windows | anywhere SDL runs | Windows, Linux with NVIDIA |
-| Hardest part | function loading | synchronization | resource states and fences | clipping and edge rules | host/device split |
-| Pick it when | you want results fast, or teach | you want the engine's window and modern GPU features | you target Windows/Xbox and know D3D | you want to understand rasterization or have no GPU | you have per-pixel work that's naturally parallel |
-
-## Next
-
-- @ref tutorial_renderer_vulkan. The same extension on the engine's own window.
-- @ref tutorial_renderer_editor. Show this renderer's picture in the editor
-  viewport, with camera control, selection outlines and view modes.
-- @ref manual_debug_draw for everything the debug-draw API can do, and @ref
-  manual_window for the window functions and events.
+| | Runs on | You'll also need | Good to know |
+|---|---|---|---|
+| OpenGL | Windows, Linux | | The shortest way to a picture on the screen |
+| @ref tutorial_renderer_vulkan "Vulkan" | Windows, Linux | The Vulkan SDK, if you edit the shaders | You manage memory and synchronization yourself |
+| @ref tutorial_renderer_dx12 "DirectX 12" | Windows | The Windows SDK, which Visual Studio installs | Close to Vulkan in spirit, with good debugging tools |
+| @ref tutorial_renderer_software "Software" | Anywhere | | No graphics API: we fill in the pixels ourselves |
+| @ref tutorial_renderer_cuda "CUDA" | Computers with an NVIDIA card | The CUDA toolkit | The software renderer, moved to the graphics card |

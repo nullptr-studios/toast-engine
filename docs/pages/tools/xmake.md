@@ -96,6 +96,7 @@ Every rule and what it does to your target, at a glance:
 | Rule | Pulled in by | `on_load` changes | Before the build | After the build |
 |---|---|---|---|---|
 | `toast.extension` | you | `kind = "shared"`, `basename` from the id, the export macro, `TOAST_EXPORT_<NS>`, `src/` include dir, the `lib/` link dir for dependents | nothing | moves `.lib` and `.exp` into `lib/` (Windows); writes the install layout on `xmake install` |
+| `toast.symbols` | `toast.extension`, `toast.tests`, the engine repo's root | `symbols = "debug", "embed"` (Windows, not in `release`) | creates `pdb/`; the linker writes the PDB there | deletes the PDBs older builds left next to the DLL |
 | `toast.sdk` | `toast.extension`, `toast.tests` | C++23, `MD`, `NOMINMAX`, `WIN32_LEAN_AND_MEAN`, `/wd4251 /wd4275 /utf-8`, SDK `include/` and `lib/`, links `toast_engine`, Tracy defines | nothing | copies the SDK's `*.dll` next to binary targets |
 | `toast.public_headers` | `toast.extension` | `include/` as an interface include dir | mirrors public headers into `include/`, prunes the rest | nothing |
 | `toast.reflect` | `toast.extension` | adds `reflect.generated.cpp` to the sources, `generated/<target>` to the include dirs | runs the generator | nothing |
@@ -228,6 +229,7 @@ in, all in one place:
 |---|---|---|---|
 | `toast.public_headers` | you set | none | Extra headers to publish (relative to `src/`). Same as `add_toast_public_headers`. |
 | `toast.bin_files` | you set | none | Extra runtime files for `bin/`. Same as `add_toast_bin_files`. |
+| `toast.lua_sources` | set by the rule | `true` | Link the Lua stubs to your headers by absolute path, for Go to Definition. The engine leaves it unset. |
 | `toast.reflect_input` | you set | `src` | Folders the generator scans. |
 | `toast.reflect_root` | you set | `src` | Root of the generated `#include` lines. |
 | `toast.format` | you set | `true` | `false` skips clang-format for this target. |
@@ -279,8 +281,10 @@ add_toast_public_headers("physics/body.hpp", "physics/shape.hpp")
 Prefer the `@api` line. It keeps the decision in the header, where the next
 person to edit it will see it.
 
-Three more things happen on every build:
+Four more things happen on every build:
 
+- Every copy starts with an `AUTO-GENERATED FILE` comment. Edit the header in
+  `src/`, changes to the copy are lost.
 - An `.inl` file included by a public header is copied along with it, whether
   the include is relative (`"event.inl"`) or rooted at `src/`.
 - A file is only rewritten when its content changed, so nothing that includes
@@ -389,6 +393,7 @@ reflection_generator
   --api-macro       PHYSICS_API
   --lua-stubs       build/windows/x64/releasedbg/reflect/physics/types.d.lua
   --event-lua-stubs build/windows/x64/releasedbg/reflect/physics/events.d.lua
+  --lua-sources
   --input           C:/dev/mafia-physics/src
 ```
 
@@ -644,17 +649,16 @@ From the engine repo root:
 
 ```powershell
 xmake f -y -m releasedbg
-xmake build -a
+xmake
 ```
 
-`-a` matters. Plain `xmake` builds the engine, the reflection generator and the
-`layout` target (which pulls in the dummy game). The packer, the log server and
-the player aren't built by default, and an SDK without them can't build a game.
+Plain `xmake` builds everything an SDK ships: the engine, the player, the tools
+and the `layout` target. `xmake build -a` adds the self-tests and the dummy game.
 The engine comes in three modes (`debug`, `releasedbg`, `release`), and
 extensions are built in the same mode as the engine that loads them.
 
 The `layout` target is what makes the build folder usable. It copies the public
-headers, the FFI headers, the dummy game's headers, the headers of the packages
+headers, the FFI headers, the headers of the packages
 in our public API (glm, Tracy, toml++, nlohmann/json), the xmake rules, the
 engine assets and the protos into `build/<plat>/<arch>/<mode>/`. After it runs,
 that folder has the same shape as a downloaded SDK:
@@ -662,10 +666,12 @@ that folder has the same shape as a downloaded SDK:
 | In the build folder | What it is |
 |---|---|
 | `toast_engine.dll`, `TracyClient.dll`, other package DLLs | The engine and its runtime dependencies |
-| `player.exe`, `packer.exe`, `unpacker.exe`, `pack_viewer.exe`, `log_server.exe`, `reflection_generator.exe` | The tools, after `xmake build -a` |
-| `com_toast_dummy.dll` | @ref tools_dummy_game "The dummy game" |
+| `player.exe`, `packer.exe`, `unpacker.exe`, `pack_viewer.exe`, `log_server.exe`, `toast-dap.exe`, `reflection_generator.exe` | The player and the tools |
+| `com_toast_dummy.dll` | @ref tools_dummy_game "The dummy game", after `xmake build -a` |
 | `include/` | Public headers, FFI headers, third-party headers |
 | `lib/` | `toast_engine.lib` |
+| `pdb/` | Debug symbols, one `.pdb` for each DLL and tool (Windows) |
+| `tests/` | The self-tests, after `xmake build -a` |
 | `reflect/engine.json` | The engine's reflection database |
 | `xmake/` | The rules this page describes |
 | `assets/` | Engine assets, including the Lua stubs |
@@ -676,7 +682,8 @@ the editor expects when you add an SDK in Manage SDKs: it looks for
 `toast_engine.dll` at the top of the folder, and for the packer, the player and
 `log_server.exe` next to it.
 A release SDK is exactly this folder zipped by `xmake/scripts/package_sdk.lua`, minus
-the compiler intermediates.
+the compiler intermediates and `tests/`. The PDBs stay in, so the engine can be debugged
+with a downloaded SDK too.
 
 The engine build also refreshes two files in the repo, not just the build
 folder: `engine/assets/lua/types.d.lua` and `engine/assets/lua/events.d.lua`.
@@ -691,8 +698,9 @@ rather than touching these.
 
 | Path | Contents |
 |---|---|
-| (root) | `toast_engine.dll` with its PDB, the DLLs of every package it uses, and `.clang-format` |
+| (root) | `toast_engine.dll`, the DLLs of every package it uses, and `.clang-format` |
 | `lib/` | The import library and `TracyClient.lib` |
+| `pdb/` | The engine's PDB |
 | `include/` | The public headers, the FFI headers, and glm, Tracy, toml++ and nlohmann/json |
 | `reflect/engine.json` | The engine's reflection database |
 | `xmake/` | The rules, plus `tracy_defines.txt` for `toast.sdk` to replay |
@@ -727,7 +735,7 @@ clang-format ones are warnings and the build carries on.
 |---|---|---|---|
 | `toast: set TOAST_SDK or pass --toast_sdk with the folder of the Toast Engine SDK` | `toast.sdk`, `toast.extensions` | No SDK configured | Set the variable, or `xmake f --toast_sdk=<dir>` |
 | `<target>: set --toast_sdk=<engine sdk> (or TOAST_SDK) to find the reflection generator` | `toast.reflect` | Same, noticed by the generator lookup first | Same |
-| `reflection generator not found at <path>` | `toast.reflect` | The SDK has no `reflection_generator` | Use a full SDK, or `xmake build -a` the engine |
+| `reflection generator not found at <path>` | `toast.reflect` | The SDK has no `reflection_generator` | Use a full SDK, or build the engine with `xmake` |
 | ``toast: no manifest in <dir> (a .toast file with an `id`)`` | `toast.extension` | No `*.toast` with an `id =` line next to the `xmake.lua` | Add one, or move it next to the `xmake.lua` |
 | ``toast: <file> needs `id` and `namespace` `` | `toast.extension` | The keys are missing, multi-line, or below a `[Section]` | Move them to the top as one-line strings |
 | `public header leaks private headers (add <NS>_API to them or move the include to the .cpp):` | `toast.public_headers` | A public header includes a non-public one from `src/` | Make the included header public, or include it from the `.cpp` |

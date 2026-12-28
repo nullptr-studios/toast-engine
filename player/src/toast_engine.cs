@@ -89,11 +89,27 @@ internal sealed partial class ToastEngine : IDisposable
 	public void Init() => toast_init();
 	/**
 	 * @brief Opens the game window
-	 * @param title  Window title; empty uses the project name
+	 * @param title  Window title; empty uses the `window.title` setting, or the project name
 	 */
 	public void CreateWindow(string title) => toast_create_window(title);
+	/**
+	 * @brief Lets `toast-dap` attach, call after Init(); Shutdown() ends it
+	 * @param infoPath  File to write how to connect to
+	 */
+	public void StartDebugServer(string infoPath) => toast_debug_start(infoPath);
+	/**
+	 * @brief Lets `toast-dap` attach to a development package, which it finds by project
+	 * @param infoPath  File to write how to connect to
+	 * @param project   `id` of the project
+	 */
+	public void StartDebugServer(string infoPath, string project) => toast_debug_start_game(infoPath, project);
 	/// Loads the start scene from the `gameplay.init_scene` setting
 	public void StartGame() => toast_start_game();
+	/**
+	 * @brief Loads a scene other than the project's start scene
+	 * @param scene  UID or URI of the scene
+	 */
+	public void StartScene(string scene) => toast_start_scene(scene);
 	/// Runs one frame, the engine doesn't sleep; pacing is the caller's job
 	public void Tick() => toast_tick();
 	/**
@@ -136,69 +152,27 @@ internal sealed partial class ToastEngine : IDisposable
 	public string ImportAsset(string type, string source, string destination, string settingsJson) =>
 		Marshal.PtrToStringUTF8(toast_asset_import(type, source, destination, settingsJson)) ?? "{}";
 
-	// The native entry points; each mirrors the C function of the same name in engine.h.
-	/// @return The engine handle, or zero
 	[LibraryImport(Engine)] private static partial IntPtr toast_create();
-	/// @param engine  Handle from toast_create()
 	[LibraryImport(Engine)] private static partial void toast_destroy(IntPtr engine);
-	/**
-	 * @param project  Project root
-	 * @param artwork  Source art folder
-	 * @param cache    Cache folder
-	 * @param saved    Save folder
-	 * @param core     Core assets folder
-	 */
 	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)]
 	private static partial void toast_set_working_directory(string project, string artwork, string cache, string saved, string core);
-	/// @param allowed  Nonzero to allow network access
 	[LibraryImport(Engine)] private static partial void toast_set_network(int allowed);
-	/// @param mode  0 editor, 1 dev, 2 packed
 	[LibraryImport(Engine)] private static partial void toast_set_run_mode(int mode);
-	/// @param mode  1 for game mode, anything else for editor mode
 	[LibraryImport(Engine)] private static partial void toast_set_load_mode(int mode);
-	/**
-	 * @param path  Database file
-	 * @return 1 on success
-	 */
 	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial int toast_open_asset_database(string path);
-	/// Starts every subsystem
 	[LibraryImport(Engine)] private static partial void toast_init();
-	/// @param title  Window title
 	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial void toast_create_window(string title);
-	/// Loads the start scene
+	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial int toast_debug_start(string infoPath);
+	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial int toast_debug_start_game(string infoPath, string project);
 	[LibraryImport(Engine)] private static partial void toast_start_game();
-	/// Runs one frame
+	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)] private static partial void toast_start_scene(string scene);
 	[LibraryImport(Engine)] private static partial void toast_tick();
-	/// @return 1 once close was requested
 	[LibraryImport(Engine)] private static partial int toast_should_close();
-	/// @return Frame cap, 0 for uncapped
 	[LibraryImport(Engine)] private static partial uint toast_max_tick_rate();
-	/// Closes the project
 	[LibraryImport(Engine)] private static partial void toast_shutdown();
-	/**
-	 * @param type      Asset type name
-	 * @param source    Source file
-	 * @param uid       Asset UID string, or empty
-	 * @param size      Edge length in pixels
-	 * @param rgba      Output buffer
-	 * @param capacity  Buffer size in bytes
-	 * @return 1 when filled
-	 */
 	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)]
 	private static partial int toast_asset_thumbnail(string type, string source, string uid, uint size, [Out] byte[] rgba, uint capacity);
-	/**
-	 * @param ids    Array of extension id strings, or zero
-	 * @param count  Number of ids; 0 means all
-	 * @return 1 on success
-	 */
 	[LibraryImport(Engine)] private static partial int toast_extensions_recompile(IntPtr ids, uint count);
-	/**
-	 * @param type          Asset type name
-	 * @param source        Source file
-	 * @param destination   Output folder
-	 * @param settingsJson  Settings JSON
-	 * @return Pointer to a UTF-8 JSON string in the engine's thread-local buffer; valid until the next call
-	 */
 	[LibraryImport(Engine, StringMarshalling = StringMarshalling.Utf8)]
 	private static partial IntPtr toast_asset_import(string type, string source, string destination, string settingsJson);
 }

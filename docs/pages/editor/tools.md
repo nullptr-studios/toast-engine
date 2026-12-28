@@ -103,7 +103,7 @@ tool of your own is on @ref editor_manual_extensions.
 |---|---|---|
 | Play | F5 | @ref editor_manual_play |
 | Simulate | Shift+F5 | @ref editor_manual_play |
-| Play in window | F6 | @ref editor_manual_play |
+| Play in player | F6 | @ref editor_manual_play |
 | Recompile extensions | F7 | rebuilds and hot-reloads every extension |
 | Build project (development, RelWithDebInfo) | F8 | "Optimized build with the dev tools, Tracy and full symbols" |
 | Build project (release) | Ctrl+F8 | "Maximum optimization, no dev tools or Tracy" |
@@ -147,6 +147,7 @@ flowchart TD
 |---|---|---|
 | Build type | RelWithDebInfo | Release |
 | `.pdb` symbol files | kept | dropped |
+| Debugger (@ref tools_toast_dap_packaged) | can attach | can't |
 | Dev tools (console, debug draw...) | in | out |
 | Tracy profiler | in | out |
 | Use it for | testers, profiling, crash reports with symbols | what you ship |

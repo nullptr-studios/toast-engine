@@ -58,6 +58,19 @@ local function prose(s)
 	return table.concat(parts)
 end
 
+--- Doc lines as one table cell, which can't hold a code block.
+local function cell(doc)
+	local out, fence = {}, false
+	for _, line in ipairs(doc) do
+		if line:trim():startswith("```") then
+			fence = not fence
+		elseif not fence and #line:trim() > 0 then
+			table.insert(out, line:trim())
+		end
+	end
+	return table.concat(out, " ")
+end
+
 --- Splits "type [description]" into the type and the description.
 local function split_desc(text)
 	local typ, desc = text:match("^(.-)%s*%[(.*)%]%s*$")
@@ -136,7 +149,7 @@ local function parse_stub(file)
 			reset()
 
 		elseif enum_open and ename then
-			table.insert(enum_open.values, { name = ename, value = evalue:trim(), desc = table.concat(pending.doc, " ") })
+			table.insert(enum_open.values, { name = ename, value = evalue:trim(), desc = cell(pending.doc) })
 			pending.doc = {}
 
 		elseif s:startswith("---@enum") then
@@ -188,7 +201,7 @@ local function parse_stub(file)
 					end
 					table.insert(current.funcs, f)
 				else
-					table.insert(current.fields, { name = fname, type = ftype, desc = #desc > 0 and desc or table.concat(pending.doc, " ") })
+					table.insert(current.fields, { name = fname, type = ftype, desc = #desc > 0 and desc or cell(pending.doc) })
 				end
 			end
 			pending.doc = {}
@@ -224,10 +237,8 @@ local function parse_stub(file)
 				table.insert(pending.usage, (raw:match("^%s*%-%-%- ?(.*)$") or ""))
 				goto continue
 			end
-			local text = s:sub(4):trim()
-			if #text > 0 then
-				table.insert(pending.doc, text)
-			end
+			-- blank lines and indentation matter to paragraphs, lists and code blocks
+			table.insert(pending.doc, (raw:match("^%s*%-%-%- ?(.-)%s*$")))
 
 		elseif current and (s:match("^local%s+([%w_]+)%s*=%s*{%s*}") or s:match("^([%w_]+)%s*=%s*{%s*}")) then
 			locals[s:match("^local%s+([%w_]+)") or s:match("^([%w_]+)")] = current.name
@@ -298,7 +309,7 @@ local function render_stub(stem, title, blurb, classes)
 				table.insert(out, string.format("`%s` is also a global type marker, so you can pass it to `searchType`, `getChildren` and `create`.\n", k.name))
 			end
 			if #k.doc > 0 then
-				table.insert(out, table.concat(k.doc, " ") .. "\n")
+				table.insert(out, table.concat(k.doc, "\n") .. "\n")
 			end
 			if #k.fields > 0 then
 				table.insert(out, "| Field | Type | Notes |")
@@ -329,7 +340,7 @@ local function render_stub(stem, title, blurb, classes)
 				table.insert(out, "```")
 				table.insert(out, "")
 				if #f.doc > 0 then
-					table.insert(out, table.concat(f.doc, " ") .. "\n")
+					table.insert(out, table.concat(f.doc, "\n") .. "\n")
 				end
 				if f.usage and #f.usage > 0 then
 					table.insert(out, "```lua")

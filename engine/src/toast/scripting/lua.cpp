@@ -40,6 +40,7 @@ struct FunctionRecord {
 	ModuleId module;       ///< Owner
 	bool alive = true;     ///< false once the owner unloaded
 	std::string name;      ///< `path.name` or `Class:method`, for error messages
+	u64 target = 0;        ///< Code address for the debugger, 0 if it has to come from invoke()
 };
 
 /// One thing set on a global table path: a function, a value, or a nested table
@@ -135,6 +136,11 @@ static auto thunk(lua_State* l) -> int {
 			);
 		} else {
 			try {
+				using scripting::debug::CrossingKind;
+				const bool known = record->target != 0;
+				const scripting::debug::CrossingScope crossing(
+				    l, known ? CrossingKind::address : CrossingKind::raw, record->target, record->name, known
+				);
 				return record->fn(l);
 			} catch (const std::exception& e) {
 				std::snprintf(message.data(), message.size(), "%s: %s", record->name.c_str(), e.what());
@@ -445,8 +451,8 @@ auto Namespace::sub(std::string_view name) const -> Namespace {
 	return child;
 }
 
-auto Namespace::raw(std::string_view name, std::function<i32(lua_State*)> fn) -> Namespace& {
-	addFunction(name, std::move(fn), {{"..."}, "any"});
+auto Namespace::rawFunction(std::string_view name, std::function<i32(lua_State*)> fn, u64 target) -> Namespace& {
+	addFunction(name, std::move(fn), {.params = {"..."}, .result = "any", .target = target});
 	return *this;
 }
 
@@ -455,6 +461,7 @@ void Namespace::addFunction(std::string_view name, _detail::Native fn, _detail::
 	  .fn = std::move(fn),
 	  .module = currentModule(),
 	  .name = m_path + "." + std::string(name),
+	  .target = stub.target,
 	});
 	record(
 	    Entry {

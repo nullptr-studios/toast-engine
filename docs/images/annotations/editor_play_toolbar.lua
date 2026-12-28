@@ -1,6 +1,6 @@
 {
 	source = "editor_play_toolbar.png",
-	scale = 2,
+	scale = 1.5,
 	marks = {
 	},
 }

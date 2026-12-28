@@ -31,10 +31,13 @@ log_server_target("log_server", "src/main.cpp")
 if is_plat("windows") then
 	target("log_server", function()
 		add_ldflags("/SUBSYSTEM:WINDOWS", "/ENTRY:mainCRTStartup", { force = true })
+		add_files("src/icon.rc")
+		add_includedirs("$(projectdir)/icons/ico")
 	end)
 end
 
 log_server_target("log_server_checks", "checks/checks.cpp")
 target("log_server_checks", function()
 	set_default(false)
+	set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/tests")
 end)

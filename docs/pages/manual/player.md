@@ -62,6 +62,16 @@ the `gameplay.init_scene` setting. A project without one logs `The project has n
 (gameplay.init_scene)` and sits there with an empty window. Pick the scene under **Project Settings > Game > Start
 scene** in the editor.
 
+While you work on one level, you don't want to change that setting all the time. `--scene` starts the project somewhere
+else:
+
+```sh
+player C:/games/mygame --scene assets://levels/yard.tnode
+```
+
+That's also how the editor's **F6** works. It runs the player on your project with the scene in the front tab, and
+`--title` to put its name on the window (@ref editor_manual_play).
+
 Your code can ask which case it's in with `toast::runMode()`, or `toast::isPackedGame()` for the common question.
 Hide cheats and debug menus behind the latter.
 
@@ -96,11 +106,19 @@ build/
   saveData/           created by the player on the first run
 ```
 
+### Debugging it
+
+A player from a `debug` or `releasedbg` SDK lets a debugger attach while it runs a project folder or a development
+build (F8), for Lua and C++. In a release build it doesn't, see @ref tools_toast_dap_packaged.
+@ref start_debugging_breakpoints shows how to set one up. It costs the game nothing until one attaches.
+
 ## Command line
 
 | Flag | What it does |
 |---|---|
 | `--editor-mode` | Use the `editor` run mode instead of `dev`. Only matters for code that checks `runMode()` |
+| `--scene <uid or uri>` | Start in this scene instead of the project's start scene. A packaged game ignores it |
+| `--title <text>` | Show this text in the title bar instead of the `window.title` setting. A packaged game ignores it |
 | `--headless` | Don't create a window. Combine with `--frames` for automated runs |
 | `--frames N` | Stop after N frames |
 | `--reload-at N` | Recompile and hot reload every extension at frame N. We use it to test hot reload |
@@ -122,14 +140,9 @@ window. You won't normally type them.
 player C:/games/mygame --headless --frames 600     # a smoke test for CI
 ```
 
-The project path has to come first when you use `--thumbnail`. Its values aren't removed from the list of
-positional arguments, so `player --thumbnail texture a.png out.png C:/games/mygame` would treat `texture` as the
-project. The parser is simple in another way too: `--frames 600` drops any positional argument that's literally
-`600`, so a project folder named `600` won't work with it. Neither has bothered anyone yet.
-
-Two more quirks from the same parser. Without `--frames` or `--reload-at` their value is 0, and the same rule
-removes a positional argument that's literally `0`. And `--thumbnail` or `--import` with too few values after them
-aren't errors: the flag is ignored and the player does a normal run.
+The project path has to come first when you use `--thumbnail` or `--import`. In
+`player --thumbnail texture a.png out.png C:/games/mygame` the player would take `texture` for the project. If you leave
+out some of their values it isn't an error either: the flag is ignored and the player does a normal run.
 
 `--frames N` counts ticks, so with the default 500 Hz cap, `--frames 600` is a bit over a second of game time.
 `--reload-at N` recompiles right after the tick numbered N (counting from 0), on the main thread, so that frame
@@ -168,7 +181,7 @@ camera.
 
 ## Building the player
 
-The player is an xmake target that isn't built by default:
+`xmake` in the engine repo builds the player with everything else. To build only the player:
 
 ```sh
 xmake build player
@@ -191,7 +204,7 @@ The whole boot sequence, in the order the C API needs it:
    `toast_set_run_mode()`.
 3. For a packaged game: `toast_set_load_mode(1)` and `toast_open_asset_database(game.db)`.
 4. `toast_init()`. The thumbnail and import tools run here and exit.
-5. `toast_create_window("")` unless headless, then `toast_start_game()`.
+5. `toast_create_window()` unless headless, then `toast_start_game()`, or `toast_start_scene()` with `--scene`.
 6. `toast_tick()` until `toast_should_close()`, paced by `toast_max_tick_rate()`.
 7. `toast_shutdown()`, then `toast_destroy()` when the wrapper is disposed.
 

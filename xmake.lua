@@ -3,7 +3,8 @@
  * @author Xein
  * @date 11 Dec 2026
  *
- * `xmake` builds the engine and the default tools
+ * `xmake` builds everything an SDK ships: the engine, the player and the tools
+ * `xmake build -a` adds the self-tests and the dummy game
  *
  * `xmake install -o <dir> toast-engine` produces an SDK, and `xmake build layout` prepares the build
  * folder out like one so it can be used as TOAST_SDK directly
@@ -37,12 +38,13 @@ add_rules("plugin.compile_commands.autoupdate", { outputdir = "." })
 
 includes("xmake/rules")
 
-add_rules("toast.format")
+add_rules("toast.format", "toast.symbols")
 
 includes("engine")
 includes("player")
 includes("tools")
 includes("docs/xmake")
+includes("xmake/scripts/tidy.lua")
 
 -- "layout" copies headers, third-party includes, the xmake rules, assets and
 -- protos into the engine's build folder
@@ -51,7 +53,7 @@ includes("docs/xmake")
 -- without installing anything
 target("layout", function ()
 	set_kind("phony")
-	add_deps("toast-engine", "dummy_game")
+	add_deps("toast-engine")
 
 	on_build( function (target)
 		import("core.project.project")
@@ -68,7 +70,6 @@ target("layout", function ()
 		local include = path.join(out, "include")
 		copy(path.join(root, "engine", "include", "*"), include)
 		copy(path.join(root, "engine", "src", "toast", "ffi"), path.join(include, "toast"))
-		copy(path.join(root, "tools", "dummy_game", "include", "*"), include)
 		for _, name in ipairs({ "glm", "tracy", "toml++", "nlohmann_json" }) do
 			local pkg = engine:pkg(name)
 			if pkg then

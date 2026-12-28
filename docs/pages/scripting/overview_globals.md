@@ -210,7 +210,7 @@ What `node:playMode()` returns: whether the node's tree is being edited, played 
 | Value | Number | When |
 |---|---|---|
 | `PlayMode.editor` | 0 | A level open in an editor tab, in edit mode |
-| `PlayMode.play` | 1 | Play in the editor (F5, F6), the player, a shipped game |
+| `PlayMode.play` | 1 | Play in the editor (F5), the player (F6), a shipped game |
 | `PlayMode.simulate` | 2 | Simulate in the editor (Shift+F5): the game runs, you keep the editor camera |
 
 They're plain numbers, so compare with `==` or use them as table keys. The usual use is keeping `begin` quiet while

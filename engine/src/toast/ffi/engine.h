@@ -100,12 +100,18 @@ TOAST_C_API void toast_shutdown(void) NOEXCEPT;
 
 /**
  * @brief Opens the game window, the player skips this with `--headless`; the editor never calls it
- * @param title  Window title; null or empty uses the project name
+ * @param title  Window title, shown as it is; null or empty uses the `window.title` setting
  */
 TOAST_C_API void toast_create_window(const char* title) NOEXCEPT;
 
 /// Loads the start scene from the `gameplay.init_scene` setting
 TOAST_C_API void toast_start_game(void) NOEXCEPT;
+
+/**
+ * @brief Loads another scene in place of the start scene, for the player's `--scene`
+ * @param scene  Uid or URI of a `node` asset
+ */
+TOAST_C_API void toast_start_scene(const char* scene) NOEXCEPT;
 
 /**
  * @brief Returns the frame cap the host loop should keep to

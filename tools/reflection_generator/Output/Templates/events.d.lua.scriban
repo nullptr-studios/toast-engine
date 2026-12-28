@@ -46,14 +46,14 @@ function event.send(descriptor, payload) end
 
 ---@class EventsTable
 {{ for event in events ~}}
----@field {{ event.name }} EventDescriptor<{{ event.name }}>
+{{ event.descriptor_doc }}---@field {{ event.name }} EventDescriptor<{{ event.name }}>
 {{ end ~}}
 Events = {}
 
 {{ for event in events ~}}
----@class {{ event.name }}
+{{ event.doc }}---@class {{ event.name }}
 {{ for field in event.fields ~}}
----@field {{ field.name }} {{ field.lua_type }}
+{{ field.doc }}---@field {{ field.name }} {{ field.lua_type }}
 {{ end ~}}
 
 {{ end ~}}

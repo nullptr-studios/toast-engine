@@ -92,8 +92,18 @@ rule("toast.public_headers")
 				macro, table.concat(errors, "\n  "))
 		end
 
+		-- the same comment as in the reflection generator's files
+		local banner = [[
+// ============================================================
+// AUTO-GENERATED FILE - DO NOT MODIFY DIRECTLY
+// Changes will not persist
+// ============================================================
+
+]]
+
 		local wanted = {}
 		local function mirror(rel, content)
+			content = banner .. content
 			local dst = path.join(outdir, rel)
 			wanted[path.normalize(dst)] = true
 			if not os.isfile(dst) or io.readfile(dst) ~= content then

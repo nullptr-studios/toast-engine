@@ -380,6 +380,12 @@ engine's:
 | `project.max_tick_rate` | 500 Hz | | Frame cap in the editor and the player. 0 is uncapped. |
 | `gameplay.init_scene` | none | | Scene loaded when the game starts. **Project Settings > Game > Gameplay > Start scene**. |
 | `gameplay.player` | none | | Prefab spawned when the game starts. **Project Settings > Game > Player**. Not read by the engine yet. |
+| `window.title` | `$project v$version ($fpsfps)` | | Title of the game's window. @ref manual_window lists the variables. |
+| `window.width` | 1600 px | | Needs a restart, like the rest of the group. |
+| `window.height` | 900 px | | |
+| `window.mode` | `windowed` | `windowed`, `maximized`, `fullscreen` | |
+| `window.resizable` | true | | |
+| `window.borderless` | false | | |
 | `assets.hot_reload.enabled` | true | | See @ref manual_assets. |
 | `assets.hot_reload.interval` | 1.0 s | 0.1 to 60 | |
 | `assets.unload.interval` | 30.0 s | 0 to 3600 | 0 keeps everything loaded. |

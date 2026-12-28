@@ -141,7 +141,10 @@ public:
 	void requestClose();
 
 	/**
-	 * @brief Opens the game window: 1600x900, resizable, high-DPI aware, Vulkan-capable
+	 * @brief Opens the game window, sized and titled by the `window` settings
+	 *
+	 * It's made for the graphics API an extension asked for in init() (see
+	 * window::requestOpenGL()), or for Vulkan if none did.
 	 *
 	 * The window starts hidden (except on Wayland, which can't show a window
 	 * again once hidden) and extensions get `windowCreated()` first, so a
@@ -149,7 +152,7 @@ public:
 	 * called window::holdReveal() the window is shown right after; otherwise
 	 * it waits for window::show().
 	 *
-	 * @param title  Window title, empty uses the project name, or "Toast Engine" with no project
+	 * @param title  Window title, shown as it is. Empty uses the `window.title` setting
 	 */
 	void createWindow(std::string_view title);
 
@@ -166,6 +169,12 @@ public:
 	 * Logs a warning and does nothing when the setting is empty
 	 */
 	void startGame();
+
+	/**
+	 * @brief Loads a scene in place of the start scene
+	 * @param scene  Uid or URI of a `node` asset
+	 */
+	void startScene(std::string_view scene);
 
 	/**
 	 * @brief Closes the project, safe to call more than once

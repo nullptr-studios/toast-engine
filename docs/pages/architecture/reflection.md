@@ -76,6 +76,7 @@ reflection_generator
   --api-macro  <NS>_API
   --lua-stubs  .../types.d.lua
   --event-lua-stubs .../events.d.lua
+  --lua-sources
   --input      src
 ```
 

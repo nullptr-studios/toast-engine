@@ -26,6 +26,11 @@ auto gameplayParams() -> GameplayParams& {
 	return params;
 }
 
+auto windowParams() -> WindowParams& {
+	static WindowParams params;
+	return params;
+}
+
 }
 
 namespace _detail {
@@ -42,6 +47,8 @@ ProjectSettings::ProjectSettings(std::filesystem::path file) : m_file(std::move(
 	try {
 		const toml::table table = toml::parse_file(m_file.string());
 		m_name = table["name"].value_or(m_name);
+		m_author = table["author"].value_or(m_author);
+		m_id = table["id"].value_or(m_id);
 		if (const auto* version = table["version"].as_array()) {
 			for (usize i = 0; i < std::min<usize>(3, version->size()); ++i) {
 				m_version[i] = static_cast<u32>((*version)[i].value_or(0));
@@ -62,6 +69,8 @@ auto ProjectSettings::fromPack(const std::filesystem::path& configs_pak) -> Proj
 		}
 		const auto document = params::Document::from_bson(*bytes);
 		settings.m_name = document.value("name", settings.m_name);
+		settings.m_author = document.value("author", settings.m_author);
+		settings.m_id = document.value("id", settings.m_id);
 		if (const auto version = document.find("version"); version != document.end() && version->is_array()) {
 			for (usize i = 0; i < std::min<usize>(3, version->size()); ++i) {
 				settings.m_version[i] = (*version)[i].is_number_integer() ? (*version)[i].get<u32>() : 0;

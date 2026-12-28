@@ -57,7 +57,7 @@ closed, and **Window > Save Layout As...** keeps an arrangement you like.
 | **Toast Engine** | Project settings (Ctrl+,), Extensions (the project's extensions), Close project (Ctrl+Q), Quit Toast Engine (Ctrl+Shift+Q) |
 | **File** | New Node file (Ctrl+N), Open Node file (Ctrl+O), Close Node file (Ctrl+W), Save (Ctrl+S), Save as... (Ctrl+Shift+S), Save all nodes (Ctrl+Alt+S) |
 | **Edit** | Undo (Ctrl+Z), Redo (Ctrl+Shift+Z or Ctrl+Y), clipboard, Duplicate (Ctrl+D), New child node... (Ctrl+A), Spawn prefab... (Ctrl+Shift+A), Rename (F2), Change type..., Change parent..., Promote to prefab..., and the history graph operations |
-| **Build** | Play (F5), Simulate (Shift+F5), Play in window (F6), Recompile extensions (F7), Build project for development (F8) or release (Ctrl+F8), Clean baked lighting cache |
+| **Build** | Play (F5), Simulate (Shift+F5), Play in player (F6), Recompile extensions (F7), Build project for development (F8) or release (Ctrl+F8), Clean baked lighting cache |
 | **Git** | Commit..., Pull (Ctrl+P), Push (Ctrl+Shift+P), Lock Artwork... |
 | **Tools** | Show or hide each panel: Hierarchy, Inspector, Signals, History, Locks, Data Editor, Schema Editor, Logs, plus any panels editor extensions add |
 | **Window** | Minimize, maximize, and saved layouts |
@@ -85,7 +85,7 @@ belong to the prefab file, not to this scene. Open the prefab to change them.
 
 ### 3. The viewport toolbar
 
-@image html start_tour_toolbar.svg "The viewport toolbar: tools (1), World/Local (2), snap toggles and steps (3), camera (4), view mode (5), and Play, Simulate, Pause and Play in window (6)"
+@image html start_tour_toolbar.svg "The viewport toolbar: tools (1), World/Local (2), snap toggles and steps (3), camera (4), view mode (5), and Play, Simulate, Pause and Play in player (6)"
 
 | Control | Keys | What it does |
 |---|---|---|
@@ -95,7 +95,7 @@ belong to the prefab file, not to this scene. Open the prefab to change them.
 | Camera mode | | Free (fly) or Orbit. Node3D scenes open in Orbit, others in Free, and the choice is remembered per file |
 | Camera speed | wheel while flying | Fly speed: 0.5, 1, 2, 5 (default), 10, 20, 50 |
 | View | | Debug views the renderer offers. The list comes from the renderer, so it's empty without one |
-| Play, Simulate, Play in window, Pause | F5, Shift+F5, F6 | Run the scene. See below |
+| Play, Simulate, Play in player, Pause | F5, Shift+F5, F6 | Run the scene. See below |
 
 W isn't a tool key on purpose: it's the forward key while flying.
 
@@ -171,17 +171,21 @@ here under "Lua". @ref editor_manual_logs covers it.
 |---|---|---|
 | Play | F5 | The scene, in this tab, through the game's own camera |
 | Simulate | Shift+F5 | The scene, in this tab, but you keep the editor camera |
-| Play in window | F6 | The scene, in a separate 1280x720 window |
+| Play in player | F6 | The scene, as a separate game with its own window |
 
-Pressing play clones the open scene and runs the clone. Anything you change
+Pressing F5 or Shift+F5 clones the open scene and runs the clone. Anything you change
 while it runs, in the Hierarchy or the Inspector, happens to the clone and is
 thrown away when you stop. The file on disk and the tab you were editing are
 untouched. That's deliberate: tweak values live to find what feels right,
 then write the numbers down and set them after stopping.
 
-While the game runs, click the viewport to give it the keyboard and mouse.
+Click the viewport to give the running game your keyboard and mouse.
 If the game locks the cursor, press the backtick key (the one left of 1) to
 get it back. Press F5 again, or the stop button, to stop.
+
+F6 is different. It starts the player, the same program that runs your finished
+game, and you can keep editing while it runs. Press F6 again or close the
+window when you're done.
 
 @htmlonly
 <pre class="mermaid">
@@ -192,8 +196,7 @@ stateDiagram-v2
   Playing --> Editing: F5 or Stop
   Editing --> Simulating: Shift+F5
   Simulating --> Editing: Shift+F5 or Stop
-  Editing --> PlayingInWindow: F6
-  PlayingInWindow --> Editing: F6 or close it
+
   Playing --> Paused: Pause
   Paused --> Playing: Pause again
 </pre>
@@ -227,7 +230,7 @@ has the details.
 | Ctrl+D | Duplicate the selection |
 | Ctrl+A | Add a child node |
 | F2 | Rename |
-| F5, Shift+F5, F6 | Play, simulate, play in a window |
+| F5, Shift+F5, F6 | Play, simulate, play in the player |
 | F7 | Recompile and hot reload every extension |
 | Backtick | Get the mouse back from the game |
 | Ctrl+, | Project settings |

@@ -71,7 +71,7 @@ process die.
 The dump is a full-memory minidump named `<process>_<pid>_<yyyyMMdd_HHmmss>.dmp`. Full memory makes it big (as big as
 the process's working set, often gigabytes for the editor), and it makes it useful: every heap object is in it. Open it
 in Visual Studio or WinDbg with the matching PDBs. Extensions run from shadow copies under
-`.toast/cache/extensions/<id>/.loaded/<n>`, and their PDBs are copied next to them, so the debugger finds them there as
+`.toast/cache/extensions/<id>/.loaded/<pid>-<n>`, and their PDBs are copied next to them, so the debugger finds them there as
 long as you haven't rebuilt since.
 
 With `crash.open_reporter` off, or with no reporter found, the vectored handler only flushes the log and lets the

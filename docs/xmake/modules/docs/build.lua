@@ -62,10 +62,10 @@ function main(args, opt)
 	-- doxygen writes warnings to a log instead of the console (QUIET=YES), so
 	-- count them here; nobody reads a log they don't know about
 	local log = path.join(out, "warnings.log")
-	local found = warnings.classify(log)
+	local found = warnings.classify(log, path.join(out, "xml"), editor)
 	local count = #found.failing
 	local index = path.join(out, "html", "index.html")
-	cprint("${bright}-- done:${clear} %s (%d warnings, %d from the cppreference tag file, %d graphs over the size cap, %d undocumented in tools/ and the extensions; see %s)",
+	cprint("${bright}-- done:${clear} %s (%d warnings, %d from the cppreference tag file, %d graphs over the size cap, %d undocumented in .cpp files, tools/, the editor and the extensions; see %s)",
 		index, count, found.noise, found.capped, found.relaxed, log)
 	-- a CI log is all there is to look at when this fails there
 	for _, line in ipairs(found.failing) do

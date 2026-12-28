@@ -8,7 +8,6 @@
 #include "glr/renderer.hpp"
 #include "glr/scene.hpp"
 #include "glr/settings.hpp"
-#include "glr/window.hpp"
 
 #include <memory>
 #include <toast/debug/draw.hpp>
@@ -27,20 +26,16 @@ public:
 	//! [ext_hooks]
 	void init(toast::ExtensionContext& /*ctx*/) override {
 		settings();
-		// After a hot reload windowCreated() doesn't run again, so a window that
-		// already exists means we start right away.
+		// the window doesn't exist yet, so this is the time to say what we want
+		toast::window::requestOpenGL({.major = 3, .minor = 3});
+
+		// after a hot reload it does exist, and windowCreated() won't run again
 		if (toast::window::native() != nullptr) {
 			start();
 		}
 	}
 
 	void windowCreated(toast::ExtensionContext& /*ctx*/) override { start(); }
-
-	void earlyTick(toast::ExtensionContext& /*ctx*/) override {
-		if (m_running) {
-			m_window.pumpEvents();
-		}
-	}
 
 	void tick(toast::ExtensionContext& /*ctx*/) override {
 		if (m_running) {
@@ -55,19 +50,18 @@ public:
 private:
 	//! [ext_start]
 	void start() {
-		// The engine's window can't take a GL context. Keep it hidden and show ours instead.
-		toast::window::holdReveal();
-		const toast::window::PixelSize size = toast::window::pixelSize();
-		if (!m_window.open("Toast Engine (OpenGL)", size.width, size.height) || !loadGl() || !m_renderer.create()) {
+		m_context = toast::window::createGlContext();
+		if (m_context == nullptr) {
+			return;    // the engine has logged why
+		}
+		if (!loadGl() || !m_renderer.create()) {
 			stop();
-			// better an empty engine window than no window to close
-			toast::window::show();
 			return;
 		}
-		const glm::uvec2 pixels = m_window.pixelSize();
-		m_renderer.resize(pixels.x, pixels.y);
+		const toast::window::PixelSize size = toast::window::pixelSize();
+		m_renderer.resize(size.width, size.height);
 		m_vsync = settings().vsync;
-		m_window.setVsync(m_vsync);
+		toast::window::setSwapInterval(m_vsync ? 1 : 0);
 
 		m_debug = std::make_unique<DebugDraw>();
 		toast::services::provide<toast::debug::IDebugDraw>(m_debug.get());
@@ -88,7 +82,8 @@ private:
 			m_debug.reset();
 		}
 		m_renderer.destroy();
-		m_window.close();
+		toast::window::destroyGlContext(m_context);
+		m_context = nullptr;
 	}
 
 	//! [ext_start]
@@ -97,7 +92,7 @@ private:
 	void drawFrame() {
 		if (settings().vsync != m_vsync) {
 			m_vsync = settings().vsync;
-			m_window.setVsync(m_vsync);
+			toast::window::setSwapInterval(m_vsync ? 1 : 0);
 		}
 
 		// nodes like Volume draw their gizmo lines through registered drawers
@@ -115,12 +110,12 @@ private:
 			m_renderer.drawLines(view_projection, lines.depth_tested, true);
 			m_renderer.drawLines(view_projection, lines.on_top, false);
 		}
-		m_window.present();
+		toast::window::swapBuffers();
 	}
 
 	//! [ext_frame]
 
-	GlWindow m_window;
+	void* m_context = nullptr;
 	Renderer m_renderer;
 	std::unique_ptr<DebugDraw> m_debug;
 	std::unique_ptr<event::Listener> m_listener;

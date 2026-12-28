@@ -25,8 +25,7 @@ The engine spawns a server even if one is already running. On Windows the new
 one fails to bind and exits, and the engine talks to whichever process owns the port. It
 tries to connect 10 times, one second apart. If that never works, the logger
 gives up for the rest of the run and every record is dropped. So if logs never
-appear anywhere, check that `log_server` is actually in the SDK: a build without
-`xmake build -a` doesn't have it.
+appear anywhere, check that `log_server` is actually in the SDK.
 
 Here's everything that talks to the server, and on which port:
 
@@ -117,22 +116,25 @@ sequenceDiagram
   Note over S: exits now, unless --infinite
 </pre>\endhtmlonly
 
-## One session per engine run
+## Sessions
 
-The server handles one engine connection at a time and calls each one a
-session. For every session it:
+A session starts when an engine connects and ends when the last one leaves.
+Usually there's only one. When you press F6 in the editor there are two, the
+editor and the game, and both write to the same session. That's why you see
+the game's messages in the Logs panel. For every session the server:
 
 1. creates a new CSV file and logs `Saving logs to <path>` as its first row
 2. appends every batch to the file as it arrives, so a crash of the *server*
    still leaves everything written so far
-3. when the engine leaves, adds a final row: INFO `Toast Engine exited cleanly`
+3. when an engine leaves, adds a row for it: INFO `Toast Engine exited cleanly`
    after a goodbye frame, or CRITICAL
    `Toast Engine connection lost (probable crash or kill)` after a plain
    disconnect
-4. gives viewers up to 500 ms to receive the tail, then closes the file
+4. after the last engine, gives viewers up to 500 ms to receive the tail, then
+   closes the file
 
 Without `--infinite`, the process exits right after the first session. A frame
-longer than 64 MiB is treated as a corrupt stream and ends the session. A frame
+longer than 64 MiB is treated as a corrupt stream and drops that engine. A frame
 that doesn't decode as a `LogBatch` adds a warning row and the session carries
 on.
 

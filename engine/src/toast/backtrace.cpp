@@ -5,13 +5,26 @@
 
 #include "backtrace.hpp"
 
+#include "log.hpp"
+
+#include <algorithm>
 #include <cctype>
 #include <cpptrace/basic.hpp>
 #include <cpptrace/utils.hpp>
+#include <filesystem>
+#include <format>
+#include <mutex>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
 
 #ifdef _WIN32
+#include <array>
 #include <unordered_set>
+// clang-format off
 #include <windows.h>
+#include <dbghelp.h>    // needs windows.h first
+// clang-format on
 #else
 #include <dlfcn.h>
 #include <execinfo.h>
@@ -28,6 +41,7 @@ constexpr usize k_kept_frames = 16;    ///< Most lines formatBacktrace() keeps
 #define TOAST_BACKTRACE_AVOID_DBGHELP
 #endif
 
+static std::mutex g_symbol_mutex;
 static std::mutex g_cache_mutex;                                   ///< Guards the cache, its generation and the loaded-module set
 static std::unordered_map<std::uintptr_t, std::string> g_cache;    ///< Formatted line per address
 static u64 g_cache_generation = 0;                                 ///< A resolve that started before doesn't store a stale line
@@ -35,34 +49,33 @@ static u64 g_cache_generation = 0;                                 ///< A resolv
 static std::unordered_set<std::uintptr_t> g_symbol_loaded_modules;    ///< Bases we asked cpptrace to load symbols for
 
 /**
+ * @brief Calls @p use with every dbghelp session of this process
+ *
+ * We don't know which handle dbghelp was initialized with (cpptrace and Tracy
+ * each pick their own), so after the current process handle we brute-force every
+ * small handle value from 4 to 0x10000. Calls on handles that aren't dbghelp
+ * sessions just fail. It's ugly, and it's the only way we found.
+ */
+template<typename F>
+static void forEachDbghelpSession(const F& use) {
+	use(GetCurrentProcess());
+	constexpr std::uintptr_t k_max_handle = 0x10000;
+	for (std::uintptr_t value = 4; value < k_max_handle; value += 4) {
+		use(reinterpret_cast<HANDLE>(value));
+	}
+}
+
+/**
  * @brief Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten
  *
- * Log backtraces load PDBs that need unloading. We don't know which handle
- * dbghelp was initialized with (cpptrace and Tracy each pick their own), so
- * after the current process handle we brute-force every small handle value
- * from 4 to 0x10000. Calls on handles that aren't dbghelp sessions just fail.
- * It's ugly, and it's the only way we found to get dbghelp to let go of a
- * extension's PDB before the extension is rebuilt.
+ * Log backtraces load PDBs, and dbghelp has to let go of an extension's before
+ * the extension is rebuilt.
  */
 static void unloadDbghelpSymbols() noexcept {
-	using EnumCallback = BOOL(CALLBACK*)(PCSTR, DWORD64, PVOID);
-	using EnumModules = BOOL(WINAPI*)(HANDLE, EnumCallback, PVOID);
-	using UnloadModule = BOOL(WINAPI*)(HANDLE, DWORD64);
-
-	const HMODULE dbghelp = GetModuleHandleA("dbghelp.dll");
-	if (dbghelp == nullptr) {
-		return;
-	}
-	const auto enum_modules = reinterpret_cast<EnumModules>(GetProcAddress(dbghelp, "SymEnumerateModules64"));
-	const auto unload_module = reinterpret_cast<UnloadModule>(GetProcAddress(dbghelp, "SymUnloadModule64"));
-	if (enum_modules == nullptr || unload_module == nullptr) {
-		return;
-	}
-
-	const auto unload_session = [&](HANDLE process) {
+	forEachDbghelpSession([](HANDLE session) {
 		std::vector<DWORD64> bases;
-		enum_modules(
-		    process,
+		SymEnumerateModules64(
+		    session,
 		    [](PCSTR, DWORD64 base, PVOID user) -> BOOL {
 			    static_cast<std::vector<DWORD64>*>(user)->push_back(base);
 			    return TRUE;
@@ -70,15 +83,9 @@ static void unloadDbghelpSymbols() noexcept {
 		    &bases
 		);
 		for (const DWORD64 base : bases) {
-			unload_module(process, base);
+			SymUnloadModule64(session, base);
 		}
-	};
-
-	unload_session(GetCurrentProcess());
-	constexpr std::uintptr_t k_max_handle = 0x10000;
-	for (std::uintptr_t value = 4; value < k_max_handle; value += 4) {
-		unload_session(reinterpret_cast<HANDLE>(value));
-	}
+	});
 }
 #endif
 
@@ -120,39 +127,73 @@ static auto moduleOf(std::uintptr_t address) -> Module {
 
 #ifdef _WIN32
 /**
+ * @brief Loads the PDB of @p module from its own folder or the `pdb/` in it, if dbghelp didn't find one
+ *
+ * dbghelp tries the path in the DLL and its search path. An extension only holds
+ * the name of its PDB, and the path in a downloaded SDK's DLLs is from the machine
+ * that built them. For a DLL that's running it doesn't try the DLL's folder.
+ *
+ * @param module  A module dbghelp already knows
+ */
+static void loadNearbyPdb(const Module& module) {
+	const auto folder = std::filesystem::path(module.path).parent_path();
+	const std::wstring nearby = folder.wstring() + L";" + (folder / "pdb").wstring();
+	forEachDbghelpSession([&](HANDLE session) {
+		IMAGEHLP_MODULEW64 info {.SizeOfStruct = sizeof(IMAGEHLP_MODULEW64)};
+		if (!SymGetModuleInfoW64(session, module.base, &info) || info.SymType == SymPdb) {
+			return;
+		}
+		std::array<wchar_t, 4096> search_path {};
+		SymGetSearchPathW(session, search_path.data(), static_cast<DWORD>(search_path.size()));
+		SymSetSearchPathW(session, nearby.c_str());
+		SymUnloadModule64(session, module.base);
+		SymLoadModuleExW(session, nullptr, info.ImageName, nullptr, module.base, info.ImageSize, nullptr, 0);
+		SymSetSearchPathW(session, search_path.data());
+	});
+}
+
+/**
  * @brief Asks cpptrace to load symbols for @p module, once per module base
  *
  * An extension DLL loaded after the symbolizer started isn't known to dbghelp
- * until someone loads it explicitly.
+ * until someone loads it explicitly, and invalidateBacktraceCache() makes it
+ * forget every module.
  *
  * @param module  The module
- * @return True if a load was attempted now and didn't throw; false if it was already tried
  */
-static auto loadSymbolsOnce(const Module& module) -> bool {
+static void loadSymbolsOnce(const Module& module) {
 	{
 		std::lock_guard lock(g_cache_mutex);
 		if (!g_symbol_loaded_modules.insert(module.base).second) {
-			return false;
+			return;
 		}
 	}
 	try {
 		cpptrace::load_symbols_for_file(module.path);
-		return true;
-	} catch (...) { return false; }
+		loadNearbyPdb(module);
+	} catch (...) { (void)0; }
 }
 #endif
 
 /**
  * @brief Resolves one address with cpptrace
+ *
+ * cpptrace writes " ?? " for a name it can't find. That comes back empty here,
+ * so callers have one thing to look for.
+ *
  * @param address  The address
- * @return The frame; empty if nothing resolved
+ * @return The frame; its symbol is empty if nothing resolved
  */
 static auto resolveFrame(std::uintptr_t address) -> cpptrace::stacktrace_frame {
 	cpptrace::stacktrace resolved = cpptrace::raw_trace {{address}}.resolve();
 	if (resolved.frames.empty()) {
 		return {};
 	}
-	return std::move(resolved.frames.front());
+	cpptrace::stacktrace_frame frame = std::move(resolved.frames.front());
+	if (frame.symbol.find_first_not_of(" ?") == std::string::npos) {
+		frame.symbol.clear();
+	}
+	return frame;
 }
 
 /**
@@ -175,12 +216,11 @@ static auto resolveLine(std::uintptr_t address) -> std::string {
 #ifdef TOAST_BACKTRACE_AVOID_DBGHELP
 	return module_location;
 #else
-	cpptrace::stacktrace_frame frame = resolveFrame(address);
+	const std::lock_guard symbols(g_symbol_mutex);
 #ifdef _WIN32
-	if (frame.symbol.empty() && loadSymbolsOnce(module)) {
-		frame = resolveFrame(address);
-	}
+	loadSymbolsOnce(module);
 #endif
+	const cpptrace::stacktrace_frame frame = resolveFrame(address);
 	if (frame.symbol.empty()) {
 		return module_location;
 	}
@@ -306,7 +346,8 @@ void warmUpBacktrace() noexcept {
 }
 
 void invalidateBacktraceCache() noexcept {
-	std::lock_guard lock(g_cache_mutex);
+	const std::lock_guard symbols(g_symbol_mutex);
+	const std::lock_guard lock(g_cache_mutex);
 	g_cache.clear();
 	++g_cache_generation;
 #ifdef _WIN32

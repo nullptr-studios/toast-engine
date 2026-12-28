@@ -5,6 +5,8 @@
 
 #include "startup_splash.hpp"
 
+#include "window_icon.hpp"
+
 namespace toast {
 
 namespace _detail {
@@ -62,6 +64,7 @@ void StartupSplash::update(std::string_view title, size_t finished, size_t total
 			TOAST_WARN("SDLWindow", "Startup splash window failed: {}", SDL_GetError());
 			return;
 		}
+		setWindowIcon(m_window);
 		m_renderer = SDL_CreateRenderer(m_window, "software");
 		if (m_renderer == nullptr) {
 			TOAST_WARN("SDLWindow", "Startup splash renderer failed: {}", SDL_GetError());

@@ -53,8 +53,8 @@ start, set the same way.
 
 @image html editor_settings_start_scene.svg "Project Settings on Game: the Start scene slot holding Pong's court node file (1), the empty Player slot (2), and the reset arrow that appears because Start scene differs from its default (3)"
 
-Play in the editor doesn't use the start scene: F5, Shift+F5 and F6 all play the tab in front. The start scene is
-what the player and a packaged build load (@ref editor_manual_tools).
+Play in the editor doesn't use the start scene: F5, Shift+F5 and F6 all play the tab in front. Only when no tab is open,
+F6 plays the start scene. It's also what a packaged build loads (@ref editor_manual_tools).
 
 ## Finding a setting
 

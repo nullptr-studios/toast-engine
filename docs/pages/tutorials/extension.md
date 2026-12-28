@@ -276,7 +276,7 @@ Build the extension and add it to a project (the Sentries one, say) through
 1. Open **Project Settings**. There's a new **Score** page with the three
    settings. Set **Goal** to 50 and press **Save**; `config/score.toml` now
    holds `goal = 50`.
-2. Press **F6** (**Build > Play in window**) to run the game in its own window,
+2. Press **F6** (**Build > Play in player**) to run the game in its own window,
    and press **F12** there to open the console.
 3. Type `score` and press Enter: `score = 0`. Type `sc`, and the completion
    shows the command with its description. `score add 30` prints

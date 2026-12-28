@@ -2,227 +2,128 @@
 
 @tableofcontents
 
-Every renderer so far has handed triangles to a GPU and trusted it to turn
-them into pixels. This one does that part itself, on the CPU, in about 180
-lines of plain C++. Same extension skeleton, same `Camera` and `Cube` nodes,
-same picture. No graphics API at all: SDL only copies our finished pixels to
-the window.
+What does a graphics card do with a triangle? In this tutorial we'll find out by doing its job ourselves. We're going to draw the scene from @ref tutorial_renderer_opengl without any
+graphics API, working out the color of every pixel in plain C++.
 
-It's slow next to a GPU (one core, no SIMD), and that's not the point. The
-point is that after this page, "the GPU rasterizes the triangle" stops being
-magic, and the next page can move the per-pixel loop onto a GPU with CUDA and
-keep everything else.
+@image html renderer_sw_result.svg "Every pixel in this picture was filled in by our own code"
 
-The finished project is `docs/examples/renderer_software/`. It needs nothing
-beyond the SDK and runs anywhere SDL does.
+It won't be fast. All of it runs on a single processor core. But the part that matters is about 200 lines long, it runs on any computer, and it'll teach you things about graphics that are hard to see from the
+outside.
 
-## The pipeline we're writing
+You only need the SDK. The math is multiplication and a bit of geometry.
 
-A GPU's fixed-function pipeline, cut down to what our cubes need:
+\note The finished extension is in `docs/examples/renderer_software/`.
 
-\htmlonly
-<pre class="mermaid">
-flowchart TB
-  subgraph setup["setup: once per triangle"]
-    direction LR
-    A["cube faces<br/>model space"] --> B["× world × view × projection<br/>clip space"]
-    B --> C["clip against<br/>the near plane"]
-    C --> D["divide by w,<br/>map to pixels"]
-    D --> E["flat color<br/>from the face normal"]
-  end
-  subgraph raster["raster: once per pixel"]
-    direction LR
-    F["bounding box"] --> G["edge functions:<br/>inside?"]
-    G --> H["interpolate depth,<br/>depth test"]
-    H --> I["write color"]
-  end
-  setup --> raster
-  raster --> J["SDL blit to window"]
-</pre>
-\endhtmlonly
+## Setting up the extension
 
-The split between *setup* and *raster* is the same one a GPU makes, and it's
-the line the CUDA page cuts along: setup stays on the CPU, raster moves to
-the GPU.
+Copy the OpenGL extension and rename its namespace to `swr`. Remove everything except `extension.cpp` and the two `scene` files, then add `rasterizer.hpp` and `rasterizer.cpp`. *Rasterizing* is the
+name for turning shapes into pixels.
 
-## The window
+In `extension.cpp` we ask for a plain window:
 
-The same `window.cpp` as OpenGL without the context: `SDL_CreateWindow`
-without `SDL_WINDOW_OPENGL`, input forwarded as toast window events, the
-engine's window held hidden (@ref tutorial_renderer_opengl_window has the
-reasons). Instead of swapping GL buffers, `present()` copies our pixels:
+@snippet renderer_software/src/swr/extension.cpp sw_init
 
-@snippet renderer_software/src/swr/window.cpp window_present
-
-`SDL_GetWindowSurface` gives a CPU-side image that SDL keeps in sync with the
-window (and recreates on resize). `SDL_CreateSurfaceFrom` wraps our buffer
-without copying it, `SDL_BlitSurface` converts from our format (`ARGB8888`,
-`0xAARRGGBB` per pixel) to whatever the window uses, and
-`SDL_UpdateWindowSurface` shows it.
-
-## The frame
+And this is a whole frame:
 
 @snippet renderer_software/src/swr/extension.cpp sw_frame
 
-Gather the scene as always. With a camera, turn every box into screen
-triangles; without one, the test triangle. Clear, rasterize, present. The
-`Target` (color and depth buffers) is resized from `WindowResize` like every
-other renderer's framebuffer.
+`m_target` is our picture. It has a color for each pixel, stored as a number like `0x00FF8800`, and a depth that we'll use later. When it's finished,
+`toast::window::presentPixels()` copies it to the window.
 
-## Setup: from boxes to screen triangles
+The work is split in two. `setupBoxes()` finds out where every triangle ends up on the screen, and `rasterize()` fills them in.
+
+## From cubes to triangles
 
 @snippet renderer_software/src/swr/rasterizer.cpp sw_setup
 
-For each box and each of its six faces:
+Each cube has six faces. For every face we do three things.
 
-- **Shading.** The face normal is turned by the box's world matrix, and the
-  same lighting formula as the GPU shaders (`0.3 + 0.7 × max(n·l, 0)`) gives
-  one color for the whole face. That's flat shading, and it's why the
-  rasterizer can interpolate color without caring what it means.
-- **Transform.** The four corners go to clip space with `projection × view ×
-  world`. Same matrices as OpenGL, from the same `scene.cpp`.
-- **Two triangles** per face, `(0, 1, 2)` and `(0, 2, 3)`.
+First we choose its color. The light works the same as in the other renderers, except that we calculate it once for the whole face.
 
-### Clipping against the near plane
+Then we multiply the four corners by the camera's matrices, exactly like the vertex shader did.
+
+At the end we cut the face into two triangles, because a triangle is always flat and three points are easy to reason about.
+
+### Triangles behind the camera
+
+There's a problem we have to deal with before going on. Suppose you're standing inside a long wall, so that one end is in front of you and the other is behind. Perspective divides by the distance to
+the camera, and behind the camera that distance is negative. The far corner would flip to the opposite side of the screen and the wall would smear across the picture.
+
+So we cut off the part of the triangle that's behind us:
 
 @snippet renderer_software/src/swr/rasterizer.cpp sw_clip
 
-A GPU clips triangles against all six sides of the view volume. We only clip
-against one, the near plane, because it's the only one we can't skip:
+We walk around the triangle from corner to corner. Corners in front of the camera stay. Whenever an edge crosses from front to back, we add a new corner at the crossing.
 
-- A corner **behind the camera** has `w <= 0`, and dividing by it flips the
-  point to the other side of the screen. A triangle with one corner behind you
-  would smear across the whole frame.
-- The other five planes don't need clipping. The raster loop already clamps
-  to the screen rectangle, and depth beyond the far plane fails the depth test.
+Cutting one corner off a triangle leaves four, so the result can be two triangles.
 
-In OpenGL clip space a point is in front of the near plane when `z >= -w`.
-Walk the triangle's edges; keep corners on the right side; where an edge
-crosses the plane, add the crossing point (found by interpolating along the
-edge by `t = da / (da - db)`). A triangle with one corner behind the plane
-becomes a quad, with two behind becomes a smaller triangle, with three
-disappears.
+Graphics cards do this for all sides of the screen. We don't have to. The loop that fills in pixels never goes outside the picture anyway.
 
-### To pixels
+### Finding the pixels
 
 @snippet renderer_software/src/swr/rasterizer.cpp sw_project
 
-Divide by `w` to get normalized device coordinates (-1 to 1), then map to
-pixels. Two details:
+After dividing by `w`, the screen goes from -1 to 1. We turn that into pixels by scaling it to the width and height. Y is flipped, since row 0 of our picture is at the top.
 
-- Screen Y points **down** (row 0 is the top), NDC Y points up, so Y is
-  `0.5 - ndc.y × 0.5`.
-- Depth goes from -1..1 to 0..1, with 0 at the near plane.
+## Filling in a triangle
 
-## Raster: edge functions
-
-Here's the core of every rasterizer since the late 1980s:
+Now for the interesting part:
 
 @snippet renderer_software/src/swr/rasterizer.cpp sw_raster
 
-### The edge function
+To fill a triangle we need to know which pixels are inside it. Take one edge and look along it. Every point is either on its left or on its right. A point is inside the triangle when it's on
+the same side of all three edges.
 
-For an edge from `a` to `b` and a point `p`,
+This little formula tells us the side:
 
 ```
-edge(a, b, p) = (b.x - a.x)(p.y - a.y) - (b.y - a.y)(p.x - a.x)
+edge(a, b, p) = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
 ```
 
-is the 2D cross product of `b - a` and `p - a`. Its sign says which side of
-the line through `a` and `b` the point is on; its value is twice the area of
-the triangle `a, b, p`. A point is inside the triangle when it's on the same
-side of all three edges.
+It's positive on one side of the line from `a` to `b`, negative on the other and zero exactly on it.
 
-\htmlonly
-<pre class="mermaid">
-flowchart TB
-  P["pixel center p = (x + 0.5, y + 0.5)"] --> E0["w0 = edge(b, c, p) / area"]
-  P --> E1["w1 = edge(c, a, p) / area"]
-  P --> E2["w2 = edge(a, b, p) / area"]
-  E0 --> T{{"all three >= 0?"}}
-  E1 --> T
-  E2 --> T
-  T -->|no| S["skip"]
-  T -->|yes| Z["depth = w0·z0 + w1·z1 + w2·z2"]
-  Z --> D{{"depth < depth buffer?"}}
-  D -->|no| S
-  D -->|yes| W["write depth and color = w0·c0 + w1·c1 + w2·c2"]
-</pre>
-\endhtmlonly
+We could check every pixel on the screen for every triangle, but most of them would be nowhere near it. We find the smallest rectangle that contains the triangle and only look in there.
 
-Dividing each edge value by the triangle's own `edge(a, b, c)` (its signed
-area) does two jobs at once:
+### Blending between corners
 
-- The three results become **barycentric weights**: they're each between 0
-  and 1 inside the triangle and always add up to 1. `w0` is how much of
-  corner `a` is in this pixel. Anything stored per corner (depth, color,
-  UVs) is interpolated as `w0·value_a + w1·value_b + w2·value_c`.
-- The **winding stops mattering**. A clockwise triangle has negative area and
-  negative edge values inside, and the division makes them positive. That's
-  why we don't cull: it's not needed for correctness, and the inside faces of
-  a cube lose the depth test anyway.
+The three edge results are useful for more than their sign. Divide them by the area of the triangle and you get three weights that add up to 1. At a corner, that corner's weight is 1 and the
+others are 0. In the middle, each is about a third.
 
-### The bounding box
+With them we can blend anything that's stored at the corners. The depth of a pixel is
 
-Testing every pixel of the screen against every triangle would be
-`width × height × triangles` edge tests: 2 million pixels × 120 triangles for
-ten cubes at 1080p. Only pixels inside the triangle's bounding box can be
-covered, so we loop over that box, clamped to the screen. Small and distant
-triangles then cost almost nothing.
+```
+depth = w0 * a.depth + w1 * b.depth + w2 * c.depth
+```
 
-### Depth
+and the color works the same way. That's how the test triangle gets its rainbow.
 
-`depth` holds one float per pixel, cleared to 1 (the far plane). A pixel is
-written only if the triangle is nearer than what's there. That's the whole
-depth test, and it's the same `LESS` comparison the GPU renderers ask for.
+### What's in front
+
+Two cubes can cover the same pixel, and we want to see the closer one. That's what the depth is for. We only write a pixel when it's nearer than what's already there, and then we remember the
+new depth.
+
+The other renderers do exactly this when they turn on the depth test.
 
 \hood
-Interpolating depth with the screen-space barycentrics is correct, because
-NDC depth `z/w` is linear across the screen. Interpolating *color* that way
-isn't, in general: anything that varies across a triangle in world space
-needs perspective-correct interpolation (interpolate `value / w` and `1 / w`,
-then divide). Our faces are one flat color, so the error is zero. Texture
-coordinates would show it immediately as warping.
+Blending colors like this isn't quite right on a surface that goes off into the distance. Our faces have only one color, so you can't tell. If you add textures you'll see them bend. The fix is to
+blend `value / w` and `1 / w`, and divide one by the other for each pixel.
 \endhood
-
-### Edges shared by two triangles
-
-A pixel center that lands exactly on the edge between two triangles gives
-`w = 0` for both, and our `< 0` test accepts it for both. So it's drawn twice,
-which is harmless for opaque cubes. A GPU uses a *top-left rule* so every
-such pixel belongs to exactly one triangle, which matters when blending
-(otherwise shared edges come out darker). Adding the rule is a nice exercise:
-treat `w == 0` as inside only for top and left edges.
-
-## Speed
-
-Everything here runs on one core, a pixel at a time. It's fine for a window
-of cubes and falls over with anything big. The usual next steps, roughly in
-order of payoff:
-
-1. **Threads.** Split the screen into tiles and rasterize tiles in parallel.
-   No locking needed if each thread owns its tiles' pixels. The engine's
-   thread pool (@ref manual_time) is right there.
-2. **Incremental edge functions.** Each edge function is linear in `x` and
-   `y`, so stepping one pixel right adds a constant. No multiplies in the
-   inner loop.
-3. **SIMD.** Evaluate four or eight pixels at once.
-4. **A GPU.** That's the next page.
 
 ## Running it
 
-Build, add to a project, play. A window titled "Toast Engine (software)" shows the
-same scene as the GPU renderers. Make the window bigger and watch the frame
-time grow with it; that's per-pixel cost made visible.
+Build the extension and add it to a project. Without a camera in the scene you'll get the test triangle, just like in the OpenGL tutorial. Add a **Camera** and some **Cube** nodes and press
+**F6** to see them in the player.
 
-@image html renderer_sw_result.svg "The same scene from the software renderer. (1) Every pixel here came from the CPU; the window only shows the finished framebuffer. Flat-shaded faces, same as the GPU versions"
+Use F6 here, since F5 plays in the editor's viewport and this renderer doesn't draw there.
 
-## Compared with the others
+Now make the window bigger, or press **F11** for fullscreen. The game slows down, because there are more pixels to fill.
 
-| | @ref tutorial_renderer_opengl "OpenGL" | @ref tutorial_renderer_vulkan "Vulkan" | @ref tutorial_renderer_dx12 "DirectX 12" | Software (this page) | @ref tutorial_renderer_cuda "CUDA" |
-|---|---|---|---|---|---|
-| Drawing code | ~680 lines | ~750 | ~730 | ~450 (180 of it the rasterizer) | ~650 |
-| Who rasterizes | GPU | GPU | GPU | one CPU core | GPU, our kernel |
-| Extra setup | none | Vulkan driver | Windows SDK | none | CUDA toolkit |
-| Platforms | Windows, Linux | Windows, Linux | Windows | anywhere SDL runs | NVIDIA GPUs |
-| Pick it when | fast results | the engine's window | Windows only | understanding, or no GPU (servers, CI screenshots) | parallel per-pixel work |
+## Making it faster
+
+There's a lot of room for improvement, and trying these is a great way to learn more:
+
+- Split the screen into tiles and give each one to a different thread. Threads that never touch the same pixels don't need locks. The engine's thread pool is described in @ref manual_time.
+- Moving one pixel to the right changes each edge result by the same amount every time. Add that amount and you can skip the multiplications.
+- Modern processors can work on eight pixels at once with SIMD instructions.
+
+Or you can move the whole loop to a graphics card. That's what we do in @ref tutorial_renderer_cuda.

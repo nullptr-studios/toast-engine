@@ -19,7 +19,7 @@ Optional extras, none needed for a first build:
 
 | Tool | For |
 |---|---|
-| Doxygen and Graphviz | Building this site (@ref contributing_docs) |
+| Doxygen and Graphviz | Building this site |
 | LLVM 23 | `clang-format` and `clang-tidy`, which CI runs on pull requests |
 | Tracy profiler 0.15 | Connecting to a running engine to profile it (@ref manual_logging) |
 | VS Code with the "Lua" extension (LuaLS) | Writing scripts with autocomplete. The editor writes a `.luarc.json` for you |
@@ -49,7 +49,7 @@ From `toast-engine`:
 
 ```powershell
 xmake f -y -m releasedbg
-xmake build -a
+xmake
 ```
 
 The first line configures. `-m releasedbg` picks optimized code with full
@@ -59,22 +59,22 @@ package download, and there are a lot of them on the first run: protobuf
 lz4, sqlite3, cpptrace, asio, glm and a few the tools need. They go into
 xmake's global package cache and every later project reuses them.
 
-The second line builds every target. `xmake` on its own builds only the
-default ones (the engine and the `layout` step), which is enough to load the
-engine but not enough for the editor to do everything:
+The second line builds everything an SDK has: the engine, the player and the
+tools. `xmake build -a` adds the self-tests and the dummy game, which you only
+need when you work on the engine itself:
 
 | Target | Built by `xmake` | Built by `xmake build -a` | What it is |
 |---|---|---|---|
 | `toast-engine` | yes | yes | `toast_engine.dll`, the engine itself |
 | `layout` | yes | yes | Copies headers, rules, assets and protos into the build folder so it can be used as an SDK |
-| `reflection_generator` | as a dependency | yes | The C# tool that reads `[[ToastNode]]`, `[[Reflect]]` and friends and writes the reflection code |
-| `dummy_game` | as a dependency | yes | A tiny test extension (`com_toast_dummy.dll`) |
-| `log_server` | no | yes | The process logs go to. Without it the editor's Logs panel stays empty |
-| `packer`, `unpacker`, `pack_viewer` | no | yes | Asset pak tools. The editor's Build menu refuses to ship a game without `packer` |
-| `player` | no | yes | The C# launcher that runs a game outside the editor |
-| `log_server_checks` | no | yes | The log server's self-tests |
-
-So use `-a` unless you know you only need the DLL.
+| `reflection_generator` | yes | yes | The C# tool that reads `[[ToastNode]]`, `[[Reflect]]` and friends and writes the reflection code |
+| `dummy_game` | no | yes | A tiny test extension (`com_toast_dummy.dll`) |
+| `log_server` | yes | yes | The process logs go to. Without it the editor's Logs panel stays empty |
+| `toast_dap` | yes | yes | `toast-dap.exe`, which connects code editors to the C++ and Lua debuggers |
+| `packer`, `unpacker`, `pack_viewer` | yes | yes | Asset pak tools. The editor's Build menu refuses to ship a game without `packer` |
+| `player` | yes | yes | The C# launcher that runs a game outside the editor |
+| `log_server_checks`, `toast_dap_checks`, `debug_checks`, `backtrace_checks` | no | yes | Self-tests of the log server, the debugger and log backtraces. They go to `tests/` |
+| `reflection_checks` | no | yes | Self-test of the Lua stubs the reflection generator writes. Run it with `xmake test` |
 
 When it finishes, everything is in `build/windows/x64/releasedbg/`. That
 folder is laid out like an installed SDK, which is why the editor and
@@ -82,11 +82,13 @@ extensions can point at it directly:
 
 | Path in the build folder | What's there |
 |---|---|
-| `toast_engine.dll`, `.pdb` | The engine |
+| `toast_engine.dll` | The engine |
 | `TracyClient.dll` | The Tracy profiler client. Most other packages are linked in statically |
 | `reflection_generator.exe`, `log_server.exe`, `packer.exe`, `player.exe` | The tools |
 | `include/` | The public headers, the C API (`toast/ffi/*.h`), and the headers of glm, Tracy, toml++ and nlohmann_json, which appear in our public API |
 | `lib/` | `toast_engine.lib` and `TracyClient.lib`, the import libraries extensions link against |
+| `pdb/` | The debug symbols of the engine and the tools, one `.pdb` each (Windows) |
+| `tests/` | The self-tests, after `xmake build -a`. The SDKs we release leave them out |
 | `xmake/` | The `toast.*` xmake rules every extension uses (@ref tools_xmake) |
 | `assets/` | Engine assets, mounted as `core://` at runtime, including the Lua stubs in `assets/lua/` |
 | `protos/` | The `.proto` files of the engine's events |
@@ -188,6 +190,6 @@ releasedbg --toolchain=gcc`, or `clang`), and expect the output under
 |---|---|---|
 | "dotnet was not found, it is needed to build the reflection generator" | The .NET SDK isn't on `PATH` | Install it and open a new terminal |
 | xmake can't find `tracy v0.15.0` | Your copy of the xmake-repo package index is older than December 2026 | Run `xmake repo -u` |
-| "Log Server in ... not found" in the editor's output, and an empty Logs panel | The build has no `log_server.exe` | Rebuild the engine with `xmake build -a` |
-| "Cannot build the game: the SDK (...) has no player or packer" | Same thing, for shipping | `xmake build -a` |
+| "Log Server in ... not found" in the editor's output, and an empty Logs panel | The build has no `log_server.exe` | Rebuild the engine with `xmake` |
+| "Cannot build the game: the SDK (...) has no player or packer" | Same thing, for shipping | `xmake` |
 | "no editor.toast above ..." | `editor.exe` was moved out of the checkout | Run it from `build/windows/x64/<mode>/` |

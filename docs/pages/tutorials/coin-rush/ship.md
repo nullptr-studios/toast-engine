@@ -26,10 +26,13 @@ Changes", **Save All**). Then a loader lists each step as it runs.
 @image html start_game_ship_loader.svg "The build loader at step 7 of 8. The level, the coin prefab and the rest of assets:// are packed, and the packer reports the file count and compression (1). Now the scenes that ship with the extensions are being baked to binary (2) before they go into core.pak. The bar (3) counts steps"
 
 When it closes, the game is in `coin_rush/build/`. Open that folder and run
-`player.exe`. The window is titled with the project's name, "Coin Rush", and
-the game starts straight into the arena. F11 toggles fullscreen.
+`player.exe`. The game starts straight into the arena. F11 toggles fullscreen.
 
-@image html start_game_ship_running.svg "The shipped build running from build/player.exe, with no editor anywhere: the window takes the project's name (1), and the HUD and rules work the same as in play mode (2)"
+The title bar has the name of the project, its version and the frame rate. The
+last two are for you and not for your players, so go to **Project Settings >
+Game > Window**, change **Title** to `$project` and build again.
+
+@image html start_game_ship_running.svg "The shipped build running from build/player.exe, with no editor anywhere: the window takes its title from the project (1), and the HUD and rules work the same as in play mode (2)"
 
 That folder is the whole game. Copy it to another Windows PC with a Vulkan
 driver and it runs: the player is a self-contained .NET executable, so the
@@ -108,7 +111,7 @@ log will tell you where.
 
 | Message | Fix |
 |---|---|
-| "Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs" | Pick a downloaded SDK, which has both. In a build of your own, `xmake build -a` makes them (@ref start_build) |
+| "Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs" | Pick a downloaded SDK, which has both. In a build of your own, `xmake` makes them (@ref start_build) |
 | "packer exited with code N for ..." | The packer couldn't read a file. The lines above it in the build log say which |
 | "extension ... ships ..., which another extension ships with other content" | Two extensions both put a different file with the same name in their `bin/`. Rename one |
 | "could not bake the config files; the log says which one" | A file in `config/` isn't valid TOML |

@@ -2,125 +2,97 @@
 
 @tableofcontents
 
-The Vulkan renderer in @ref tutorial_renderer_vulkan keeps two frames in
-flight, uses one fence and one semaphore per frame slot, and one more
-semaphore per swapchain image. This page explains each of those choices.
-None of it is Toast Engine-specific; it's the part of Vulkan that every renderer gets
-wrong at least once, and the part the validation layer complains about most.
+When `drawFrame()` returns, the graphics card has barely started. It works through our commands while the game is already busy with the next frame. This page explains how
+@ref tutorial_renderer_vulkan keeps the two from getting in each other's way.
 
-## The problem
+Nothing here is specific to Toast Engine. If you know Vulkan's fences and semaphores, you can skip it.
 
-The CPU and the GPU run at the same time. When `drawFrame()` returns, the GPU
-has barely started on that frame. If the next `drawFrame()` overwrites the
-instance buffer or re-records the command buffer straight away, it changes
-data the GPU is still reading. OpenGL hides this by copying or stalling for
-you. Vulkan doesn't.
+## Two of everything
 
-There are three separate things to coordinate:
+Imagine we had a single buffer for our cubes. We fill it in, send the frame to the card, and start on the next one. Now we'd write new positions into a buffer that's
+still being read, and some cubes would be drawn halfway between two frames.
 
-| Who waits | For what | With |
-|-----------|----------|------|
-| CPU | the GPU to finish a frame, before reusing its command buffer and instance buffer | a **fence** per frame slot |
-| GPU | the presentation engine to release a swapchain image, before drawing into it | a **semaphore** signalled by acquire |
-| presentation engine | the GPU to finish drawing an image, before showing it | a **semaphore** signalled by submit |
+We could wait for the card to finish first. That works, but then one of them is always sitting still while the other works.
 
-Fences are for the CPU to wait on. Semaphores are GPU-to-GPU (or GPU to
-presentation engine) and the CPU never waits on them.
+Instead we keep two sets of everything that changes: two command buffers, two instance buffers, and so on. Frame 0 uses the first set, frame 1 the second, and frame 2 goes
+back to the first. By then the card has usually finished with it. These are called *frames in flight*, and in the code they're `frames_in_flight = 2`.
 
-## Two frames in flight
+Three would work too. The picture would be a bit smoother when a frame takes too long, but it'd take longer for a key press to reach the screen.
 
-`frames_in_flight = 2` means the CPU may record frame N+1 while the GPU is
-still drawing frame N, but not frame N+2. Each slot has its own command
-buffer, its own instance buffer, its own fence and its own `image_ready`
-semaphore. Frame N uses slot N mod 2.
+## Fences and semaphores
+
+"Usually finished" isn't good enough, so we have to check. Vulkan has two tools for waiting, and they're easy to mix up:
+
+- A **fence** makes our code wait for the graphics card.
+- A **semaphore** makes one job on the graphics card wait for another. Our code never waits for it.
+
+Each set has a fence, `done`. The card signals it when that frame is finished, and we wait for it before we touch the set again.
+
+The semaphores deal with the swapchain. `image_ready` is signaled when the image we borrowed is really free, and drawing waits for it. `render_done` is signaled when we've
+finished drawing, and showing the image waits for that.
 
 \htmlonly
 <pre class="mermaid">
 sequenceDiagram
-  participant C as CPU (drawFrame)
-  participant G as GPU queue
-  participant P as Presentation
-  Note over C: frame 0, slot 0
-  C->>C: wait fence[0] (signalled at creation)
-  C->>P: acquire, signal image_ready[0]
-  C->>G: submit cmd[0]: wait image_ready[0], signal render_done[img], fence[0]
-  C->>P: present img: wait render_done[img]
-  Note over C: frame 1, slot 1
-  C->>C: wait fence[1] (signalled at creation)
-  C->>P: acquire, signal image_ready[1]
-  C->>G: submit cmd[1]
-  G-->>C: fence[0] signalled (frame 0 done)
-  Note over C: frame 2, slot 0 again
-  C->>C: wait fence[0]: already done, no stall
-  C->>C: reset cmd[0], rewrite instances[0]
+  participant C as Our code
+  participant G as Graphics card
+  participant S as Screen
+  C->>C: wait for the fence "done"
+  C->>S: borrow an image
+  C->>G: send the commands
+  S-->>G: image_ready
+  G->>G: draw
+  G-->>S: render_done
+  S->>S: show the image
+  G-->>C: done
 </pre>
 \endhtmlonly
 
-Why two? One would make the CPU wait for the GPU every frame, so neither ever
-works while the other does. Three gives more slack but adds a frame of
-latency between input and screen. Two is the usual compromise.
+The very first frame has nothing to wait for. That's why the fences are created already signaled. Without it, the game would hang before showing anything.
 
-Fences are created **signalled** so the very first wait on each slot returns
-at once.
+## Common mistakes
 
-## Why render_done is per image
-
-`image_ready` lives with the frame slot, but `render_done` lives with the
-swapchain image. That asymmetry isn't an accident.
-
-Present waits on `render_done`, but nothing tells the CPU when the
-presentation engine has *consumed* that wait. If `render_done` were per
-frame slot, frame N+2 could signal the same semaphore again while the present
-from frame N is still waiting on it, which the spec forbids. A swapchain
-image, on the other hand, can't be acquired again until its previous present
-is done with it, so a semaphore tied to the image index is guaranteed free by
-the time we signal it again.
-
-Recent validation layers report the per-slot version as a semaphore being
-signalled while a present may still be waiting on it; per image is the fix.
-
-## When the fence is reset
+### Resetting the fence too early
 
 ```cpp
 vkWaitForFences(device, 1, &frame.done, VK_TRUE, UINT64_MAX);
 u32 image = 0;
-VkResult result = vkAcquireNextImageKHR(..., frame.image_ready, ..., &image);
+VkResult result = vkAcquireNextImageKHR(/* ... */ frame.image_ready, /* ... */ &image);
 if (result == VK_ERROR_OUT_OF_DATE_KHR) {
     m_swapchain_dirty = true;
-    return;                          // fence still signalled: next frame won't hang
+    return;
 }
-vkResetFences(device, 1, &frame.done);   // only now, when we're sure to submit
+vkResetFences(device, 1, &frame.done);    // not before this point
 ```
 
-Resetting the fence before acquire looks natural and is a classic deadlock:
-if acquire fails and we return, no submit ever signals the fence, and the
-next time this slot comes round `vkWaitForFences` waits forever. Reset only
-once you know a submit will follow.
+A fence has to be reset before it can be used again, and it looks tidy to do that right after waiting. But if the window was just resized, we can't borrow an image, and we return without
+sending anything to the card. Nobody will ever signal the fence, and two frames later the game freezes.
 
-## Pipeline stages
+Only reset it when you're sure that you're going to submit.
 
-The submit waits on `image_ready` at
-`VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT`, not at the top of the
-pipe. That lets the GPU run the vertex shader for this frame before the image
-is even available; only writing color has to wait. The render pass's
-subpass dependency mirrors it: the layout transition of the color image
-happens at the same stage, after the wait.
+### One render_done per frame
+
+You'd expect `render_done` to be part of the set, next to `image_ready`. It isn't. There's one for every image in the swapchain.
+
+The fence tells us when drawing has finished, but not when the image has been shown. If `render_done` belonged to the set, we could signal it again while the screen was still waiting for it from
+last time. A swapchain image, on the other hand, isn't handed out again until the screen is done with it. By tying the semaphore to the image we know that it's free.
+
+Many older tutorials get this wrong, and newer versions of the validation layers complain about it.
+
+### Waiting at the wrong stage
+
+When we submit, we say *where* the card should wait for `image_ready`. We use `VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT`, the moment it starts writing colors. The vertex shader doesn't touch the image,
+so it can run before that.
+
+If you wait at the top of the pipe it still works, and it's a little slower.
 
 ## Resizing
 
-Recreating the swapchain while any frame still uses its images is invalid.
-Our renderer calls `vkDeviceWaitIdle()` first, which waits for every queue to
-finish, and then destroys and recreates. That's a visible hitch during a drag
-resize, which is acceptable for a tutorial.
+The old swapchain can't be destroyed while a frame is using it. We call `vkDeviceWaitIdle()`, which waits for everything, and then make a new one. You may notice a small stutter while dragging the window.
 
-The non-stalling way passes the old swapchain in
-`VkSwapchainCreateInfoKHR::oldSwapchain`, keeps it alive until the frames
-that used it have finished (their fences tell you), and destroys it then.
+To avoid it, pass the old swapchain in `oldSwapchain` when you create the new one, and destroy it once the frames that used it are done.
 
 ## Further reading
 
-- [Synchronization examples](https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples)
-  on the Vulkan-Docs wiki have the barrier and dependency patterns for
-  everything beyond one render pass.
-- mafia-voxels' `src/renderer/core/vulkan_swapchain.cpp` and `gpu_sync.cpp`
-  are the production version of everything on this page.
+- The [Vulkan guide on synchronization](https://docs.vulkan.org/guide/latest/synchronization.html).
+- [Synchronization examples](https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples), for when you need more than one render pass.

@@ -9,10 +9,103 @@ has to work when there isn't one.
 
 ## The window the player makes
 
-`toast_create_window(title)` makes an SDL3 window of 1600x900 with the `VULKAN`, `RESIZABLE` and
-`HIGH_PIXEL_DENSITY` flags. An empty title means "use the project's name". The window starts hidden. Every
-extension's `windowCreated()` hook runs next, which is where a renderer builds its surface and swapchain, and only
-then does the window appear. That way the first frame anyone sees is a real one and not a blank white rectangle.
+`toast_create_window(title)` makes an SDL3 window. It starts hidden. Every extension's `windowCreated()` hook runs
+next, which is where a renderer builds its swapchain or context, and only then does the window appear. That way the
+first frame anyone sees is a real one and not a blank white rectangle.
+
+An empty title means "use the one in the settings". A title you do pass is shown exactly as it is, and stays.
+
+### How it opens
+
+You choose the size and the title in **Project Settings > Game > Window**. They're saved in `config/window.toml` and
+ship with the game:
+
+| Setting | Default | |
+|---|---|---|
+| `window.title` | `$project v$version ($fpsfps)` | Text for the title bar, see below |
+| `window.width`, `window.height` | 1600, 900 | Size of the window when it isn't maximized or fullscreen |
+| `window.mode` | `windowed` | `windowed`, `maximized` or `fullscreen` |
+| `window.resizable` | true | Whether the player can drag the edges |
+| `window.borderless` | false | Leaves out the title bar and the frame |
+
+All of them except the title are read once, when the window is made, so a change needs a restart. The editor doesn't
+use any of them. For a game started with F6 it only replaces the title, with "Play" and the name of the scene.
+
+The title can have variables in it:
+
+| Variable | Becomes | For example |
+|---|---|---|
+| `$project` | The project's name | `Pong` |
+| `$version` | The project's version | `1.0.0` |
+| `$author` | The project's author | `Ana` |
+| `$id` | The project's id | `com.game.pong` |
+| `$engine_version` | The version of Toast Engine | `3.0.0` |
+| `$fps` | Ticks per second, averaged over the last half second | `143.8` |
+
+They're replaced wherever they appear, even in the middle of a word, so `$fpsfps` gives `143.8fps`. Anything else that
+starts with a `$` is left alone. If the setting is empty, the title is the project's name.
+
+\note The frame rate in the title is there to help you during development. Before you ship, set the title to
+`$project`.
+
+### Choosing what draws into it
+
+A window can only be used with the graphics API it was made for. The engine makes one for Vulkan unless your renderer
+asks for something else. Do that in `init()`, because the window is made right after it.
+
+For OpenGL, say which version you want, and create the context when the window is there:
+
+```cpp
+void Renderer::init(toast::ExtensionContext&) {
+	toast::window::requestOpenGL({.major = 4, .minor = 1});
+}
+
+void Renderer::windowCreated(toast::ExtensionContext&) {
+	m_context = toast::window::createGlContext();
+	auto* get_string = reinterpret_cast<PFNGLGETSTRINGPROC>(toast::window::glProcAddress("glGetString"));
+	toast::window::setSwapInterval(1);
+}
+
+void Renderer::tick(toast::ExtensionContext&) {
+	// ... draw ...
+	toast::window::swapBuffers();
+}
+```
+
+Direct3D and Metal make their own swapchain and only want the system's window. Ask for a plain one:
+
+```cpp
+void Renderer::init(toast::ExtensionContext&) {
+	toast::window::requestPlain();
+}
+
+void Renderer::windowCreated(toast::ExtensionContext&) {
+	const toast::window::NativeHandle handle = toast::window::nativeHandle();
+	createSwapchain(static_cast<HWND>(handle.window));
+}
+```
+
+If you compute the picture yourself, a plain window is also what you need. Fill a buffer with `0xXXRRGGBB` pixels, top
+row first, and show it:
+
+```cpp
+const auto [width, height] = toast::window::pixelSize();
+m_pixels.resize(width * height);
+// ... fill them in ...
+toast::window::presentPixels(m_pixels, width, height);
+```
+
+There's only one window, so all your extensions have to agree on it. The first one to ask decides. A later request for
+another API returns false and logs an error, and so does changing your mind in a hot reload, since the window already
+exists by then. Restart the game in that case.
+
+On a computer without a driver for the API you asked for, the engine logs the problem and makes a plain window. Check
+what `createGlContext()` or `createVulkanSurface()` returns before you use it.
+
+@ref tutorial_renderer_opengl, @ref tutorial_renderer_dx12 and @ref tutorial_renderer_software build a whole renderer on
+top of each of these.
+
+### Taking longer to start
 
 If your extension needs longer than one hook call before it can draw (compiling a few hundred shaders, say), call
 `toast::window::holdReveal()` from `windowCreated()` and `toast::window::show()` once you're ready. While you work,
@@ -57,12 +150,22 @@ stateDiagram-v2
 
 ## The window API
 
-Everything is a free function in `toast::window`, declared in `toast/window/window.hpp`. They're all main thread
-only. Each one has a "no window" answer, which is what you get in the editor and in a headless player:
+Everything is a free function in `toast::window`, declared in `toast/window/window.hpp`. They're main thread
+only, except for `makeGlCurrent()`, which is how another thread gets to use a context. Each one has a "no window" answer,
+which is what you get in the editor and in a headless player:
 
 | Function | What it gives you | With no window |
 |---|---|---|
 | `native()` | The `SDL_Window*` | null |
+| `requestOpenGL(config)`, `requestPlain()` | Choose the kind of window. Call them in `init()` | true, and nothing else happens |
+| `graphicsApi()` | What the window is for: `vulkan`, `opengl` or `none` | what was asked for |
+| `nativeHandle()` | `{system, window, display}`: an `HWND`, X11 window, `wl_surface*` or `NSWindow*` | `WindowSystem::none` |
+| `createGlContext()` | An OpenGL context, already current on this thread | a context on a hidden window, for drawing offscreen |
+| `makeGlCurrent(context)` | Moves the context to this thread. Null lets go of it | the same |
+| `destroyGlContext(context)` | | the same |
+| `glProcAddress(name)` | The address of an OpenGL function | the same, once there's a context |
+| `swapBuffers()`, `setSwapInterval(interval)` | Show the frame, and turn vsync on (1) or off (0) | does nothing |
+| `presentPixels(pixels, width, height)` | Copies an image to the window | false |
 | `pixelSize()` | Drawable size in physical pixels, for the swapchain | 0x0 |
 | `displayScale()` | Content scale: 1.0 at 96 DPI, 2.0 on most high-DPI laptops | 1.0 |
 | `displayHdr()` | `{enabled, sdr_white, headroom}` for the display the window is on | SDR defaults |
@@ -113,7 +216,7 @@ just what's on offer:
 | `event::WindowFocus` | `focused` | |
 | `event::WindowHdr` | `enabled`, `sdr_white`, `headroom` | Same values as `displayHdr()` |
 | `event::WindowDrop` | `files` | One event per dropped item |
-| `event::WindowClose` | `window_id` | The close button was clicked |
+| `event::WindowClose` | `window_id` | The close button was clicked, or Alt+F4 pressed |
 | `event::ExitApplication` | | Quit. The engine sets its close flag when it sees this |
 
 `action` is one of `event::window_input_released` (0), `event::window_input_pressed` (1) or
@@ -132,7 +235,7 @@ This is exactly what each SDL event becomes. Events for other windows (the start
 
 | SDL event | Engine event | Conversion |
 |---|---|---|
-| `SDL_EVENT_KEY_DOWN`, `_KEY_UP` | `WindowKey` | `action` 1, or 2 for OS repeat, or 0 on release. F11 is swallowed and toggles fullscreen. |
+| `SDL_EVENT_KEY_DOWN`, `_KEY_UP` | `WindowKey` | `action` 1, or 2 for OS repeat, or 0 on release. F11 and Alt+F4 are swallowed, see below. |
 | `SDL_EVENT_TEXT_INPUT` | `WindowChar` | One event per code point of the UTF-8 text. |
 | `SDL_EVENT_MOUSE_MOTION` | `WindowMousePosition` | Window coordinates times the pixel density. Held back and merged, see below. |
 | `SDL_EVENT_MOUSE_BUTTON_DOWN`, `_UP` | `WindowMouseButton` | `mods` is the modifier state at the time it's read, not at the click. |
@@ -155,7 +258,7 @@ A few behaviors to know about:
 - Mouse motion is coalesced. The latest position is held back and sent when any other event arrives, or at the end
   of the pump. So a 1000 Hz mouse costs one event per frame, and a click always lands after the position it happened
   at. With a click in the middle of a fast move you get two positions that frame, one before the click and one after.
-- F11 toggles fullscreen and never reaches you as a `WindowKey`.
+- F11 toggles fullscreen and Alt+F4 closes the window. Neither reaches you as a `WindowKey`.
 - Text input switches on by itself while the console is open, so typing into the console produces `WindowChar`.
 - Closing the window sends `WindowClose`, and SDL follows up with its quit event when the last window closes, which
   becomes `ExitApplication`. To quit from code, call `toast::requestQuit()` or send `event::ExitApplication`.

@@ -2,226 +2,132 @@
 
 @tableofcontents
 
-Same extension, same cubes, Direct3D 12 underneath. If you've just read @ref
-tutorial_renderer_vulkan, most of this will feel familiar: D3D12 and Vulkan
-were designed around the same ideas (explicit command lists, explicit
-synchronization, pipeline state objects), and the code lines up almost
-function for function. Where they differ, this page says so.
+In this tutorial we'll draw the cubes from @ref tutorial_renderer_opengl with DirectX 12, Microsoft's own graphics API. It only works on Windows, and if that's where your players are it's a
+very good choice.
 
-Direct3D 12 exists only on Windows (and Xbox), so this extension builds only on
-Windows. Its `docs-example.lua` tells the docs build to skip it elsewhere:
+@image html renderer_dx12_result.svg "Our scene again, this time drawn with DirectX 12"
 
-@include renderer_dx12/docs-example.lua
+DirectX 12 was designed at about the same time as Vulkan and for the same reasons. If you've done @ref tutorial_renderer_vulkan, most of this will feel familiar, and we'll mention
+what each part is called over there. You don't need to have read it.
 
-The finished project is `docs/examples/renderer_dx12/`. You need Windows 10 or
-later, a GPU with a D3D12 driver (anything from about 2015), and the Windows
-SDK, which Visual Studio installs with the C++ workload. Nothing to download
-beyond that: `d3d12.lib`, `dxgi.lib` and `d3dcompiler.lib` come with the SDK.
+You'll need Windows 10 or later and the Windows SDK, which Visual Studio installs along with its C++ tools. Everything we link against comes with it.
 
-## The window
+\note The finished extension is in `docs/examples/renderer_dx12/`. The snippets come from `dx12_renderer.cpp`. Microsoft's
+[Direct3D 12 programming guide](https://learn.microsoft.com/en-us/windows/win32/direct3d12/directx-12-programming-guide) explains every call in more depth than we can here.
 
-The engine's window is a Vulkan window owned by the engine's private SDL
-(see @ref tutorial_renderer_opengl_window). D3D12 doesn't need anything from
-a window except its `HWND`, and the engine doesn't hand that out either, so
-this renderer opens its own window exactly like the OpenGL one did, minus
-the GL context. It's the same `window.cpp` with `SDL_WINDOW_OPENGL` gone and
-one new function:
+## Setting up the extension
 
-```cpp
-auto NativeWindow::hwnd() const -> void* {
-    // every SDL window publishes its native handles as properties
-    return SDL_GetPointerProperty(SDL_GetWindowProperties(m_window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr);
-}
-```
-
-Input forwarding, the hidden engine window, the window class name
-(`ToastDx12Renderer`) and the one frame of input latency are all as described
-for OpenGL.
-
-## The build
+Start from a copy of the OpenGL extension. Rename the namespace to `dxr`, remove the `gl`, `debug_draw` and `settings` files, and replace `renderer` with
+`dx12_renderer.hpp` and `.cpp`.
 
 @include renderer_dx12/xmake.lua
 
-`set_enabled(is_plat("windows"))` makes the target vanish on other platforms
-instead of failing to compile. `add_syslinks` links the three system
-libraries.
+DirectX measures depth from 0 to 1, so change one line in `scene.cpp`:
 
-## The extension
+@snippet renderer_dx12/src/dxr/scene.cpp scene_matrices
+
+## Getting the window
+
+DirectX creates everything it needs by itself, as long as it knows which window to draw in. So this time we ask the engine for a plain window, one that isn't prepared for any graphics API:
+
+@snippet renderer_dx12/src/dxr/extension.cpp dx_init
+
+Once it's there, we pass it to our renderer:
 
 @snippet renderer_dx12/src/dxr/extension.cpp dx_start
 
-Same shape as OpenGL's `start()`: hold the engine's reveal, open our window,
-create the renderer on its `HWND`, subscribe to `WindowResize`. Note the
-order in `destroy()`: renderer first, window second, because the swapchain
-refers to the window.
+Windows identifies a window by its `HWND`, and that's what `nativeHandle().window` contains. If you ever port this to another system you'll find an X11, Wayland or macOS
+window in the same place.
 
-## Step 1: device and queue
+## Creating the device
 
 @snippet renderer_dx12/src/dxr/dx12_renderer.cpp dx_device
 
-| D3D12 | Vulkan equivalent | Notes |
-|-------|-------------------|-------|
-| `IDXGIFactory6` | `VkInstance` | DXGI is the layer that knows about GPUs and windows. |
-| `EnumAdapterByGpuPreference(HIGH_PERFORMANCE)` | enumerate physical devices, prefer discrete | DXGI sorts them for us. We skip the software adapter (WARP). |
-| `D3D12CreateDevice(adapter, 11_0)` | `vkCreateDevice` | Feature level 11.0 is the minimum D3D12 accepts. |
-| `ID3D12CommandQueue` (DIRECT) | `VkQueue` | DIRECT does graphics, compute and copies. |
-| `ID3D12CommandAllocator` | `VkCommandPool` | One per frame in flight: an allocator can only be reset when the GPU is done with everything recorded from it. |
-| `ID3D12GraphicsCommandList` | `VkCommandBuffer` | One list, reset onto a different allocator each frame. |
-| `ID3D12Fence` + Win32 event | `VkFence` | A D3D12 fence is a counter, more like a Vulkan timeline semaphore. |
+We ask Windows for the fastest graphics card and create a *device* for it. We also create a *command queue*, which is where we'll send our work. `D3D_FEATURE_LEVEL_11_0` is the lowest level
+that DirectX 12 accepts, and practically every card in use has it.
 
-In debug builds we turn on the debug layer before creating the device. It
-explains misuse in the debugger's output window, much like Vulkan's
-validation layer. It needs the "Graphics Tools" optional Windows feature.
+A *command list* is where we write down what to draw, and a *command allocator* is the memory behind it. There's one allocator per frame, since we can't wipe one while the card is still
+reading from it.
 
-Objects are held in `Microsoft::WRL::ComPtr`, which releases them when it goes
-out of scope or is `Reset()`. That's why `destroy()` is a list of `Reset()`
-calls.
+In a debug build we also turn on the debug layer. It checks everything we do and explains our mistakes in the debugger's output window. If it doesn't turn on, install
+**Graphics Tools** from the optional features in Windows Settings.
 
-## Step 2: the swapchain
+\note `ComPtr` is a smart pointer for DirectX objects. It releases them for us, and that's why there's so little cleanup code in this renderer.
+
+## Creating the swapchain
 
 @snippet renderer_dx12/src/dxr/dx12_renderer.cpp dx_swapchain
 
-`CreateSwapChainForHwnd` takes the *queue* (not the device), because present
-is a queue operation. `FLIP_DISCARD` is the only swap effect D3D12 allows.
-Two buffers, `R8G8B8A8_UNORM`.
+The swapchain has two images. While one is on the screen, we draw into the other.
 
-`MakeWindowAssociation(..., DXGI_MWA_NO_ALT_ENTER)` stops DXGI from handling
-Alt+Enter itself; SDL already does fullscreen (F11 in our window), and two
-things fighting over fullscreen is a classic source of black screens.
+DirectX would normally react to Alt+Enter by going fullscreen on its own. The engine already handles fullscreen with F11, and the two would fight over the window, so
+we turn it off with `MakeWindowAssociation()`.
 
-Then the views. D3D12 doesn't bind images directly; it binds **descriptors**,
-small records that describe a resource, stored in descriptor heaps. Render
-target views (RTVs) go in an RTV heap, one per back buffer. The depth view
-(DSV) goes in a DSV heap. The depth buffer itself is a committed resource
-(its own allocation) in the default heap, which is GPU memory.
+To draw into an image you need a *descriptor*, a small note that tells the card what the image is and where to find it. They're kept in *descriptor heaps*. We make one for the two color
+images and another one for the depth buffer.
 
-## Step 3: shaders and the pipeline state
+## Writing the shaders
 
-The shaders are HLSL, compiled when the extension starts with `D3DCompile`:
+DirectX shaders are written in HLSL. It isn't very different from GLSL, and you should be able to recognize ours:
 
 @snippet renderer_dx12/src/dxr/dx12_renderer.cpp dx_shader
 
-The world matrix arrives as four `float4` columns, exactly as `BoxInstance`
-stores it, and the shader multiplies by hand. That avoids the classic HLSL
-headache of row-major versus column-major matrices for the instance data.
-For `view_projection` we rely on HLSL's default, `column_major`, which reads
-a glm matrix's memory correctly, so `mul(view_projection, world)` matches
-`u_view_projection * world` in GLSL.
+The driver doesn't compile these. `D3DCompile()` does, when the extension starts.
+
+The world matrix comes in as four separate columns that we multiply by hand. HLSL and glm don't agree on how a matrix is stored, and this way we don't have to think about it.
 
 \hood
-`D3DCompile` (FXC) is old and only goes up to shader model 5.1. The modern
-compiler is DXC, which ships with the Windows SDK and the Vulkan SDK and
-produces shader model 6.x. For shaders this small FXC is fine and needs no
-extra DLL next to the extension. A real renderer compiles offline with DXC and
-embeds the bytecode, like the Vulkan extension does with SPIR-V.
+`D3DCompile()` is the old compiler and it stops at shader model 5.1. That's plenty for us. For newer features such as ray tracing you need
+[DXC](https://github.com/microsoft/DirectXShaderCompiler), which you'd run while building rather than when the game starts.
 \endhood
+
+## Building the pipeline
 
 @snippet renderer_dx12/src/dxr/dx12_renderer.cpp dx_pipeline
 
-The **root signature** is D3D12's pipeline layout: it says what the shaders
-can read. Ours has one parameter, 16 32-bit **root constants** at register
-`b0`, the D3D12 cousin of a Vulkan push constant. The **pipeline state
-object** bakes in everything else: shaders, input layout, rasterizer, depth
-test, render target formats.
+The *root signature* lists what we pass to our shaders. For us that's 16 numbers, the camera's matrix. Vulkan calls these push constants.
 
-The input layout is the instancing setup again. Slot 0 is per vertex
-(`POSITION`, `NORMAL`), slot 1 per instance (`WORLD0` to `WORLD3`,
-`COLOR`), with `PER_INSTANCE_DATA` and a step rate of 1.
+The *pipeline state* holds everything else: the shaders, the layout of our corners and cubes, the depth test. It's created once, and after that we can switch to it with a single call.
 
-Culling is off for the same reason as in Vulkan: D3D12's default front face
-is clockwise while our cube winds counter-clockwise, and the cubes are closed
-and depth-tested anyway. Set `FrontCounterClockwise = TRUE` and
-`CullMode = BACK` to skip back faces once you've seen it work.
+\warning DirectX considers clockwise triangles to be the front, and ours are counter-clockwise. If you turn on culling, set `FrontCounterClockwise` to `TRUE` as well, or you'll only see
+the inside of the cubes.
 
-## Step 4: buffers
+## Making buffers
 
-All buffers live in the **upload heap**: memory the CPU writes and the GPU
-reads across the bus. That's the D3D12 equivalent of the host-visible memory
-the Vulkan renderer uses, with the same trade-off (simple, a bit slower for
-the GPU, irrelevant at this size). Upload-heap resources can stay mapped for
-their whole life, so each frame's instance buffer is mapped once and
-`memcpy`'d into every frame.
+The buffers all live in the *upload heap*, which is memory that both the processor and the graphics card can reach. We can leave them open and copy new cubes in with `memcpy()` every frame.
 
-Vertex and index buffers are bound through *views*
-(`D3D12_VERTEX_BUFFER_VIEW`, `D3D12_INDEX_BUFFER_VIEW`): a GPU address, a size
-and a stride. No descriptors needed for those.
+It isn't the fastest memory for the card to read. For big meshes that never change you'd copy them over to the *default heap* once.
 
-## Step 5: fences and frame pacing
+## Waiting for the graphics card
+
+The card works through our commands in the background. Before we reuse anything from an earlier frame we have to know that it's finished.
 
 @snippet renderer_dx12/src/dxr/dx12_renderer.cpp dx_fence
 
-A D3D12 fence holds a 64-bit value. You ask the queue to `Signal(fence, n)`
-after some work; when the GPU gets there, the fence's value becomes `n`. The
-CPU reads it with `GetCompletedValue()`, or sleeps on a Win32 event with
-`SetEventOnCompletion(n, event)`.
+A *fence* in DirectX is a number that goes up. After every frame we ask the queue to set it to the next number, and we remember which number that was. When we come back to that frame's buffers
+two frames later, we look at the fence. If it has reached our number, the card is done. If it hasn't, we sleep until it does.
 
-We keep one counter, `m_next_fence_value`, and give each frame the next
-number. Each back buffer remembers the value of the last frame that used it.
-Before reusing a back buffer's allocator and instance buffer, we wait for its
-value.
+`waitIdle()` waits for all the work we've sent. We use it before resizing and before shutting down.
 
-\htmlonly
-<pre class="mermaid">
-sequenceDiagram
-  participant C as CPU
-  participant Q as GPU queue
-  Note over C: back buffer 0
-  C->>Q: execute list, Present
-  C->>Q: Signal(fence, 1), frames[0].fence_value = 1
-  Note over C: back buffer 1
-  C->>Q: execute list, Present
-  C->>Q: Signal(fence, 2), frames[1].fence_value = 2
-  Note over C: back buffer 0 again
-  C->>C: GetCompletedValue() >= 1? else wait on event
-  Q-->>C: fence reaches 1
-  C->>C: reset allocator[0], rewrite instances[0]
-</pre>
-\endhtmlonly
-
-`waitIdle()` signals a fresh value and waits for it: everything submitted so
-far is done. Resize and teardown use it.
-
-\note Unlike Vulkan, there's no semaphore between "image available" and
-"draw" here. DXGI's flip model handles that inside `Present` and
-`GetCurrentBackBufferIndex`: the queue won't run our commands on a back
-buffer that's still being shown.
-
-## Step 6: one frame
+## Drawing a frame
 
 @snippet renderer_dx12/src/dxr/dx12_renderer.cpp dx_frame
 
-Line by line, the frame is:
+The two *resource barriers* are the part that surprises people. An image can be used for showing or for drawing, and the card has to be told when that changes. We switch it to drawing before we clear it,
+and back before `Present()`. The debug layer complains loudly if you leave one out.
 
-1. Resize if asked: wait idle, drop every reference to the back buffers and
-   the depth buffer, `ResizeBuffers`, recreate the views. `ResizeBuffers`
-   fails if anything still holds a back buffer.
-2. `GetCurrentBackBufferIndex()` says which back buffer is ours this frame;
-   wait for its fence value.
-3. Copy the instances in, reset the allocator and the list.
-4. **Resource barrier**: the back buffer goes from `PRESENT` to
-   `RENDER_TARGET`. D3D12 tracks a *state* per resource and you declare every
-   change. Vulkan does the same with image layouts, but our render pass did
-   it for us there.
-5. Clear color and depth, bind the targets, set viewport and scissor, root
-   signature, root constants, vertex and index buffers, and draw.
-6. Barrier back to `PRESENT`, close the list, execute it, present with sync
-   interval 1 (vsync), signal the fence.
+Resizing is at the top of the function. `ResizeBuffers()` fails if anything is still holding on to the old images, so we wait for the card and release them all first.
 
 ## Running it
 
-Build on Windows, add to a project, play. A window titled "Toast Engine (Direct3D
-12)" opens with the same scene. Run a debug build (`xmake f -m debug`) with
-the debugger attached to see the debug layer's messages.
+Build the extension, add it to a project and make a scene with a camera and a few cubes. Press **F6** to open it in the player. F5 won't show anything, because this renderer can't draw in the
+editor's viewport.
 
-@image html renderer_dx12_result.svg "The cube scene drawn by the Direct3D 12 renderer in the player. (1) Its own window, like the OpenGL one: the engine window stays hidden"
+If you only see the background, check that there's a camera in the scene. If the window doesn't get even that far, build with `xmake f -m debug`, attach your debugger to `player.exe` and
+read what the debug layer has to say.
 
-## Compared with the others
+## Where to go from here
 
-| | @ref tutorial_renderer_opengl "OpenGL" | @ref tutorial_renderer_vulkan "Vulkan" | DirectX 12 (this page) | @ref tutorial_renderer_software "Software" | @ref tutorial_renderer_cuda "CUDA" |
-|---|---|---|---|---|---|
-| Drawing code | ~680 lines | ~750 | ~730 | ~450 | ~650 |
-| Window | its own | the engine's | its own (HWND) | its own | its own |
-| Shaders | GLSL at runtime | SPIR-V, compiled ahead | HLSL at runtime (FXC) | C++ | CUDA C++ |
-| Sync you write | none | fences + semaphores | one fence counter | none | none (blocking copies) |
-| Platforms | Windows, Linux | Windows, Linux | Windows | anywhere SDL runs | NVIDIA GPUs |
-| Pick it when | fast results | the engine's window, full GPU control | you ship on Windows or Xbox and know D3D | learning rasterization | parallel per-pixel work |
+Try bringing back debug drawing from the OpenGL extension. `debug_draw.cpp` doesn't contain any OpenGL, so you only have to write `drawLines()`.
+
+For the viewport, see @ref tutorial_renderer_editor and its section on other graphics APIs.

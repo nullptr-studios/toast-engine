@@ -23,7 +23,7 @@
 ---     add_deps("my_extension")
 ---     add_files("tests/**.cpp")
 rule("toast.tests")
-	add_deps("toast.sdk", "toast.extensions")
+	add_deps("toast.sdk", "toast.extensions", "toast.symbols")
 
 	on_load(function(target)
 		if not target:get("kind") then

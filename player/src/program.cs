@@ -18,6 +18,8 @@ namespace Toast.Player;
  * player                                    # run the packaged game next to the exe (game.db present)
  * player C:/games/mygame                    # run a project folder in development mode
  * player C:/games/mygame --editor-mode      # same, but with the editor run mode
+ * player C:/games/mygame --scene assets://levels/yard.tnode   # start in a scene of your choice
+ * player C:/games/mygame --title "Play yard"   # another title for the window
  * player C:/games/mygame --headless --frames 600   # no window, stop after 600 frames
  * player C:/games/mygame --reload-at 120    # recompile extensions at frame 120 (hot reload test)
  * player C:/games/mygame --thumbnail texture artwork/brick.png out.png 128
@@ -63,20 +65,22 @@ internal static class Program
 	{
 		// Parse the command line. Positional arguments are everything that
 		// doesn't start with `--`, minus whatever follows `--import` and minus
-		// the `--frames` / `--reload-at` values (matched by text, so a project
-		// literally named "600" would be dropped too)
+		// the values of the options below
 		var basePath = AppContext.BaseDirectory;
 		var importAt = Array.IndexOf(args, "--import");
-		var positional = args.Where(a => !a.StartsWith("--", StringComparison.Ordinal))
-			.Where((a, i) => importAt < 0 || Array.IndexOf(args, a) < importAt).ToList();
+		string[] withValue = ["--frames", "--reload-at", "--scene", "--title"];
+		var positional = args.Where((a, i) => !a.StartsWith("--", StringComparison.Ordinal)
+			&& (importAt < 0 || i < importAt)
+			&& (i == 0 || !withValue.Contains(args[i - 1]))).ToList();
+		string Value(string option)
+		{
+			var at = Array.IndexOf(args, option);
+			return at >= 0 && at + 1 < args.Length ? args[at + 1] : "";
+		}
 		var headless = args.Contains("--headless");
-		var frames = 0L;
-		var framesAt = Array.IndexOf(args, "--frames");
-		if (framesAt >= 0 && framesAt + 1 < args.Length) long.TryParse(args[framesAt + 1], out frames);
-		var reloadAt = 0L;
-		var reloadIndex = Array.IndexOf(args, "--reload-at");
-		if (reloadIndex >= 0 && reloadIndex + 1 < args.Length) long.TryParse(args[reloadIndex + 1], out reloadAt);
-		positional.RemoveAll(a => a == frames.ToString() || a == reloadAt.ToString());
+		_ = long.TryParse(Value("--frames"), out var frames);
+		_ = long.TryParse(Value("--reload-at"), out var reloadAt);
+		var scene = Value("--scene");
 		// a shipped game always runs itself, stores add arguments of their own (Steam starts an accepted invite with
 		// `+connect_lobby <id>`) and those aren't a project folder
 		var shipped = File.Exists(Path.Combine(basePath, "game.db"));
@@ -127,13 +131,50 @@ internal static class Program
 			return 0;
 		}
 		// Normal run
-		// Window (an empty title lets the engine use the project's), start, loop, shut down
-		if (!headless) engine.CreateWindow("");
-		engine.StartGame();
+		// Window (an empty title lets the engine use the one in the settings), start, loop, shut down
+		if (!headless) engine.CreateWindow(packaged ? "" : Value("--title"));
+#if TOAST_DEBUGGER
+		if (packaged) DebugPackage(engine, project);
+		// not debug.json: the editor may have the same project open
+		else engine.StartDebugServer(Path.Combine(project, ".toast", "cache", "debug-player.json"));
+#endif
+		// a shipped game always starts at its own start scene
+		if (scene.Length > 0 && !packaged) engine.StartScene(scene);
+		else engine.StartGame();
 		Run(engine, frames, reloadAt);
 		engine.Shutdown();
 		return 0;
 	}
+
+#if TOAST_DEBUGGER
+	/**
+	 * @brief Starts the debug server in a development package
+	 *
+	 * The editor writes `development.json` with the project's `id` next to the game when it builds one (F8). A
+	 * release build has none, and a game without it can't be debugged.
+	 *
+	 * @param engine  Engine after Init()
+	 * @param folder  Folder of the game
+	 */
+	private static void DebugPackage(ToastEngine engine, string folder)
+	{
+		var marker = Path.Combine(folder, "development.json");
+		if (!File.Exists(marker)) return;
+		try
+		{
+			using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(marker));
+			var project = json.RootElement.GetProperty("project").GetString();
+			if (string.IsNullOrEmpty(project)) return;
+			// the game doesn't know where its project is, toast-dap looks here too
+			var data = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create);
+			engine.StartDebugServer(Path.Combine(data, "toast", "debug", $"{Environment.ProcessId}.json"), project);
+		}
+		catch (Exception e) when (e is System.Text.Json.JsonException or IOException or KeyNotFoundException or InvalidOperationException)
+		{
+			Console.Error.WriteLine($"This game can't be debugged, {marker} is broken: {e.Message}");
+		}
+	}
+#endif
 
 	/**
 	 * @brief The main loop

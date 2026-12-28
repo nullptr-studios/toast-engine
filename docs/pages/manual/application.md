@@ -42,7 +42,8 @@ The host's side of the lifecycle is short:
 
 1. `toast_create()`, then `toast_set_working_directory()`, `toast_set_run_mode()` and `toast_set_network()`
 2. `toast_init()`
-3. `toast_create_window()` (skipped when headless) and `toast_start_game()`
+3. `toast_create_window()` (skipped when headless) and `toast_start_game()`, or `toast_start_scene()` to begin in
+   another scene
 4. `toast_tick()` until `toast_should_close()` returns 1
 5. `toast_shutdown()`, then `toast_destroy()`
 
@@ -105,8 +106,9 @@ with the scene's URI, so a URI that doesn't resolve logs the asset manager's `Co
 
 ### The window
 
-`toast_create_window(title)` opens one SDL window, 1600 by 900, resizable, high-DPI aware and Vulkan-capable. An
-empty title uses the project's name (or "Toast Engine" with no project). The window starts hidden, every extension's
+`toast_create_window(title)` opens one SDL window. Its size comes from the `window` settings, and so does the title
+when you pass an empty one. It's made for Vulkan unless a renderer asked for OpenGL or a plain window in its `init()`.
+The window starts hidden, every extension's
 `windowCreated()` runs, and then it's shown, so the player never sees an empty white frame while the renderer
 builds its swapchain. A renderer that needs longer (compiling shaders, say) calls `toast::window::holdReveal()` from
 `windowCreated()` and `toast::window::show()` when it's ready. Wayland can't show a hidden window again,
@@ -121,7 +123,7 @@ The host only ever talks to the engine through `ffi/engine.h` and its siblings. 
 | Lifecycle | `toast_create`, `toast_init`, `toast_tick`, `toast_should_close`, `toast_request_close`, `toast_shutdown`, `toast_destroy` |
 | Configure before init | `toast_set_working_directory`, `toast_set_run_mode`, `toast_set_network`, `toast_set_load_mode` |
 | Shipped content | `toast_open_asset_database`, `toast_mount_pack` |
-| The game | `toast_create_window`, `toast_start_game`, `toast_max_tick_rate` |
+| The game | `toast_create_window`, `toast_start_game`, `toast_start_scene`, `toast_max_tick_rate` |
 | Project and assets | `toast_reload_project_settings`, `toast_reload_manifest`, `toast_asset_create`, `toast_asset_thumbnail`, `toast_asset_types_json` |
 | Extensions (editor) | `toast_extensions_json`, `toast_extensions_plan`, `toast_extensions_add`, `_remove`, `_set_enabled`, `_recompile`, `_set_override`, `_check_updates`, `_update`, `_skip_update`, `toast_extensions_add_host` |
 | Console | `toast_console_is_open` |

@@ -5,6 +5,9 @@
 
 #include "sdl_window.hpp"
 
+#include "window_graphics.hpp"
+#include "window_icon.hpp"
+
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_video.h>
 #include <SDL3/SDL_vulkan.h>
@@ -89,7 +92,7 @@ auto SDLWindow::queryDisplayHdr(SDL_Window* window) -> DisplayHdr {
 
 SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, u64 flags) {
 	ZoneScoped;
-	const bool sdl_initialized = SDL_Init(SDL_INIT_VIDEO);
+	const bool sdl_initialized = window::graphics::initVideo();
 	TOAST_ASSERT(sdl_initialized, "Window", "SDL cannot be initialized");
 
 	if ((flags & SDL_WINDOW_VULKAN) != 0) {
@@ -122,16 +125,28 @@ SDLWindow::SDLWindow(const char* title, unsigned width, unsigned height, u64 fla
 		return false;
 	});
 
-	m.sdl_window = std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)>(
-	    SDL_CreateWindow(title, width, height, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | flags), SDL_DestroyWindow
-	);
+	m.sdl_window =
+	    std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)>(SDL_CreateWindow(title, width, height, flags), SDL_DestroyWindow);
 
 	if (!m.sdl_window) {
 		TOAST_ERROR("SDLWindow", "SDL_CreateWindow failed: {}", SDL_GetError());
+
+		// usually a missing Vulkan or OpenGL driver
+		// an empty window can at least be closed
+		constexpr u64 graphics_flags = SDL_WINDOW_VULKAN | SDL_WINDOW_OPENGL;
+		if ((flags & graphics_flags) != 0) {
+			m.sdl_window.reset(SDL_CreateWindow(title, width, height, flags & ~graphics_flags));
+		}
 	}
 	TOAST_ASSERT(m.sdl_window, "Window", "SDL Window couldn't be created: {}", SDL_GetError());
+	window::graphics::windowOpened(m.sdl_window.get());
+	setWindowIcon(m.sdl_window.get());
 
 	event::send<event::WindowDisplayScale>(SDL_GetWindowDisplayScale(m.sdl_window.get()));
+}
+
+SDLWindow::~SDLWindow() {
+	window::graphics::windowClosed();
 }
 
 auto SDLWindow::shouldClose() const -> bool {
@@ -201,6 +216,14 @@ void SDLWindow::pollEvents() {
 				if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat && event.key.key == SDLK_F11) {
 					const bool fs = (SDL_GetWindowFlags(m.sdl_window.get()) & SDL_WINDOW_FULLSCREEN) != 0;
 					SDL_SetWindowFullscreen(m.sdl_window.get(), !fs);
+					break;
+				}
+
+				// hardcode alt f4 for closing the window
+				if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_F4 && (event.key.mod & SDL_KMOD_ALT) != 0) {
+					if (!event.key.repeat) {
+						event::send<event::WindowClose>(event.key.windowID);
+					}
 					break;
 				}
 

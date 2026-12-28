@@ -79,15 +79,8 @@ anything and the log says:
 Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs
 ```
 
-If you build the engine yourself, the default targets don't include them.
-From the engine repository:
-
-```sh
-xmake build packer
-xmake build unpacker
-xmake build pack_viewer
-xmake build player
-```
+If you build the engine yourself, plain `xmake` in the engine repository makes
+both.
 
 The player is a small C# program, so building it needs the .NET SDK; xmake
 runs `dotnet publish` and produces a single self-contained `player.exe`.
@@ -100,6 +93,15 @@ memory. If anything is unsaved, the editor asks first:
 | **Save All** | Saves every modified scene tab and data editor, then builds. |
 | **Don't Save** | Builds what's on disk; your unsaved edits won't be in the game. |
 | **Cancel** | Stops. |
+
+**A last look with F6.** It runs the same player that the build copies, but on
+your project folder, so it starts in seconds. If the game doesn't work there, it
+won't work once it's packed either.
+
+**The window's title.** By default it shows the version and the frame rate next
+to the name. Set **Project Settings > Game > Window > Title** to `$project` if you
+don't want your players to see them. The size of the window and fullscreen are on
+the same page (@ref manual_window).
 
 ## Step 2: run the build
 
@@ -124,7 +126,7 @@ A progress window lists the steps and streams each step's log.
 | Step | What happens | Fails when |
 |---|---|---|
 | **clean the output** | Deletes everything in `<project>/build/` *except* `saveData/`, so your test saves survive rebuilds. | A file is open in another program. |
-| **copy the engine** | Copies every file at the SDK's root into `build/`. Skips `packer`, `unpacker`, `pack_viewer`, `reflection_generator` and the dummy extension, dotfiles such as `.clang-format`, and `.pdb` files in a release build. | |
+| **copy the engine** | Copies every file at the SDK's root, and the symbols in its `pdb/`, into `build/`. Skips `packer`, `unpacker`, `pack_viewer`, `reflection_generator`, `toast-dap` and the dummy extension, dotfiles such as `.clang-format`, and `.pdb` files in a release build. | |
 | **copy the extensions** | Copies the `bin/` folder of every extension that's loaded, enabled and built (except the editor's own) into `build/extensions/`. A `crash_reporter.exe` goes next to the player instead. | Two extensions ship the same file with different contents: `extension <id> ships <file>, which another extension ships with other content`. |
 | **bake configs** | Turns `config/` into its baked form against the project manifest, adds each shipped extension's manifest as `extensions/<id>.toast`, and packs it all into `configs.pak`. | A config file doesn't parse: `could not bake the config files; the log says which one`. |
 | **copy baked lighting and shaders** | Copies `irradiance/`, `probes/` and `shaders/` from the project cache into `build/cache/`. These never go into a pak. | |
@@ -267,11 +269,12 @@ bake scenes, so only patch stages the editor already baked.
 ## Step 8: test without packing
 
 The player runs a project folder directly, too, without any of the steps
-above. That's the fastest way to check that a project starts outside the
-editor, and the flags make it scriptable:
+above. **F6** in the editor does exactly that with the scene you have open. You
+can also start it from a terminal, which is useful for scripts:
 
 ```sh
 player C:/games/sentries                          # run the project in a window
+player C:/games/sentries --scene assets://levels/yard.tnode  # start in another scene
 player C:/games/sentries --headless --frames 600  # no window, stop after 600 frames
 player C:/games/sentries --editor-mode            # run with the editor run mode
 player C:/games/sentries --reload-at 120          # recompile extensions at frame 120
@@ -280,15 +283,16 @@ player C:/games/sentries --reload-at 120          # recompile extensions at fram
 | Flag | Effect |
 |---|---|
 | (first argument) | The project folder. Without one, the folder the player is in. A shipped game ignores it. |
+| `--scene <uid or uri>` | Start in this scene instead of the start scene (project folders only). |
+| `--title <text>` | Text for the title bar, instead of the one in the settings (project folders only). |
 | `--headless` | No window. The game still ticks. |
 | `--frames N` | Stop after N frames. Without it, run until the window closes. |
 | `--editor-mode` | Use the editor run mode instead of the game one (project folders only). |
 | `--reload-at N` | Recompile and hot-reload the extensions at frame N, to test hot reload. |
 | `--thumbnail`, `--import` | One-shot tools the editor uses internally; they print one JSON line and exit. |
 
-\note Put the project path first. The player removes flag values from the
-argument list by matching their text, and the `--thumbnail` values aren't
-removed, so a project path after them would be misread.
+\note Put the project path first. The player would take the values of
+`--thumbnail` for a path if they came before it.
 
 `--headless --frames 600` exits with status 0 after 600 frames (about a
 second, since the player caps the frame rate at the project's maximum tick

@@ -277,9 +277,11 @@ public:
 	virtual void afterReload(ExtensionContext& /*ctx*/) { }
 
 	/**
-	 * @brief Called after the engine creates its window (SDL, Vulkan-capable)
+	 * @brief Called after the engine creates its window
 	 *
-	 * The place for a renderer to create its surface. The window stays
+	 * The place for a renderer to create its surface, context or swapchain.
+	 * The window is a Vulkan one unless somebody asked for another kind in
+	 * init(), see `window::requestOpenGL()` and `window::requestPlain()`. It stays
 	 * hidden until every extension has returned from this hook (except on
 	 * Wayland, which can't show a window again), so you can set it up before
 	 * the first frame shows. Call `window::holdReveal()` here to keep it
@@ -319,7 +321,7 @@ public:
 };
 
 /// Bumped when the Extension vtable or ExtensionEntry layout changes, a library built against another value is refused
-inline constexpr u32 extension_abi_version = 2;
+inline constexpr u32 extension_abi_version = 3;
 
 // the tag adds compiler and debug/release: an MSVC debug build can't share STL types with a release one
 #if defined(_MSC_VER) && !defined(__clang__)

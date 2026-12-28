@@ -66,7 +66,7 @@ differ in where they can draw:
 | | `renderer_opengl` (tutorial 9) | `renderer_editor` (tutorial 10) |
 |---|---|---|
 | Node types | `glr::Camera`, `glr::Cube` | `edr::Camera`, `edr::Cube` |
-| Draws in the player and a shipped game | Yes | Yes |
+| Draws in the player (F6) and a shipped game | Yes | Yes |
 | Draws in the editor's viewport (edit mode and Play) | No: the viewport says "This project does not have a renderer" | Yes, when it was built with the editor SDK headers |
 
 We want to press F5 and play in the viewport, so `renderer_editor` it is.
@@ -79,8 +79,8 @@ which the editor sets when it starts, so inside the editor there's nothing to
 do. Built from a terminal that never saw the editor, it still builds and still
 works in the player, but the viewport stays empty. @ref tutorial_renderer_editor
 has the details. If
-you're stuck without the headers, every step in this tutorial also runs in the
-player (@ref manual_player), just not inside the editor.
+you're stuck without the headers, press F6 wherever this tutorial says F5. The
+game then opens in the player (@ref manual_player) and works the same.
 
 ## What happens when the project opens
 
@@ -142,7 +142,7 @@ are, the project is ready.
 | `... has no manifest (a .toast file with an `id`)` in the log | A path in `dependencies` doesn't point at the extension's folder | Check the path; it's the folder that holds `renderer_editor.toast`, not the `.toast` file itself |
 | `Docs OpenGL Renderer (editor): build failed, see the log` | The renderer didn't compile. Most often xmake couldn't fetch `libsdl3` | Read the xmake lines above it; build the folder by hand as @ref tutorial_game_project shows for `lib/` |
 | No Camera or Cube in the Add menu | The renderer isn't loaded | The Extensions page shows whether it's there, and the log says why not |
-| The viewport says "This project does not have a renderer" | The renderer was built without the editor headers | See the note above; or run the player |
+| The viewport says "This project does not have a renderer" | The renderer was built without the editor headers | See the note above, or play with F6 |
 
 \warning The dialog's `.gitignore` doesn't ignore `saveData/`, `lib/build/`
 or `lib/.xmake/`. Add them before your first commit. The example's

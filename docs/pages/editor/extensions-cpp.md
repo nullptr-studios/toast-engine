@@ -157,7 +157,33 @@ it. Children are visited either way. Use it for things that should look alive
 while editing: particle previews, animated materials, a spinning pickup.
 
 \warning A preview ticker runs while the user edits. Don't change saved fields from
-it, or every frame marks the scene modified and floods the undo history.
+it, or every frame marks the scene modified and floods the undo history. If showing
+saved fields with other values is the point, use a capture hook too.
+
+### Capture hooks
+
+Saving, autosaving, undo steps, Play, copy, duplicate, promote and prefab reloads
+all read the scene's fields as they are at that moment. If you preview something by
+writing into those fields, a capture hook keeps the preview out of all of them. The
+hooks are a service of their own, `editor::ICaptureHooks`, so an older editor just
+returns null. Don't preview that way without it:
+
+```cpp
+if (auto* hooks = toast::services::get<editor::ICaptureHooks>()) {
+    m_capture_id = hooks->registerCaptureHook([this](editor::IWorkspace& ws, editor::CapturePhase phase) {
+        if (phase == editor::CapturePhase::before) {
+            putRealValuesBack(ws);
+        } else {
+            showPreviewAgain(ws);
+        }
+    });
+}
+```
+
+The calls come in pairs and never nest for one workspace. Only set fields in the
+hook: don't add or remove nodes, record history or throw. Undo makes every node
+anew, so remember the real values by node uid. The reference user is
+`toast-animative/src/anim/editor/anim_editor.cpp`.
 
 ## IWorkspace: one open scene
 

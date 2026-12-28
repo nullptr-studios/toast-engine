@@ -11,8 +11,6 @@ add_rules("mode.debug", "mode.releasedbg", "mode.release")
 
 includes(path.join(os.getenv("TOAST_SDK"), "xmake"))
 
-add_requires("libsdl3")
-
 target("renderer_cuda", function()
 	add_rules("toast.extension")
 	add_files("src/**.cpp")
@@ -24,5 +22,4 @@ target("renderer_cuda", function()
 	-- the target is C++23 for the toast headers; nvcc can't do that with MSVC as its host compiler, and
 	-- the .cu file only needs C++17. nvcc warns that -std was given twice and uses this one, the last
 	add_cuflags("-std=c++17", { force = true })
-	add_packages("libsdl3")
 end)

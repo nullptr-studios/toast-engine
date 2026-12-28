@@ -17,7 +17,7 @@ namespace ReflectionGenerator;
  *     --output build/.../include/generated/game --include-root <module>/src
  *     --register-fn registerModuleTypes --module com.me.game --namespace game
  *     --api-macro GAME_API --lua-stubs .../types.d.lua --event-lua-stubs .../events.d.lua
- *     --input <module>/src
+ *     --lua-sources --input <module>/src
  * @endcode
  *
  * @ingroup tool_reflect
@@ -37,6 +37,7 @@ internal sealed class Options
 		  --attribute <name>         attribute added to every node, repeatable
 		  --lua-stubs <file>         lua types for the reflected nodes
 		  --event-lua-stubs <file>   lua types for the events
+		  --lua-sources              link the lua stubs to the headers with absolute paths, for stubs that stay on this machine
 		  --module <id>              id of the module (engine, the game or an extension id), written to the json
 		  --namespace <name>         lua and C++ namespace of the module, written to the json
 		""";
@@ -51,6 +52,7 @@ internal sealed class Options
 	public List<string> Attributes { get; } = [];
 	public string? LuaStubs { get; private set; }
 	public string? EventLuaStubs { get; private set; }
+	public bool LuaSources { get; private set; }
 	public string Module { get; private set; } = "engine";
 	public string Namespace { get; private set; } = "toast";
 
@@ -83,6 +85,7 @@ internal sealed class Options
 				case "--attribute": options.Attributes.Add(Value()); break;
 				case "--lua-stubs": options.LuaStubs = Value(); break;
 				case "--event-lua-stubs": options.EventLuaStubs = Value(); break;
+				case "--lua-sources": options.LuaSources = true; break;
 				case "--module": options.Module = Value(); break;
 				case "--namespace": options.Namespace = Value(); break;
 				default: throw new GeneratorException($"unknown argument '{args[i]}'\n{Usage}");

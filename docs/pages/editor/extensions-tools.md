@@ -289,6 +289,33 @@ host.AddToolbarItem("renderer.debug_windows", () => new DebugWindowsToggle());
 Keep them small: the toolbar is shared by every extension. An icon button with a
 flyout, like mafia-voxels' render passes picker, is the house style.
 
+## Controls next to Inspector fields
+
+`host.AddFieldAccessory(id, create, order)` puts a small control to the right of
+fields in the Inspector. `create` runs for every field on screen and for every
+element of an array, so keep it quick and return `null` where you have nothing to
+show. A row without accessories looks as it always did.
+
+```cs
+host.AddFieldAccessory("dice", field => {
+	if (field.Kind != WidgetKind.Float || field.ReadOnly) return null;
+	var button = new Button { Content = "?" };
+	button.Click += (_, _) => Events.Send(new NodeChangeParam {
+		Node = field.NodeUid, Parameter = field.ParameterName, Value = "4"
+	});
+	return button;
+});
+```
+
+Script variables have `IsLua` set and take a `NodeChangeLuaParam` instead. Fields
+of nodes inside a prefab instance get no accessories, since they can't be edited
+there.
+
+`host.AddFieldLock(locked)` makes fields read-only for as long as your predicate
+returns true. Call `host.RefreshInspector()` when the answer changes. toast-animative
+uses all three: a keyframe button on every field it can animate, and a lock on the
+others while it records.
+
 ## Settings panels
 
 `host.AddSettingsPanel(pageKey, create)` puts a control at the top of a Project

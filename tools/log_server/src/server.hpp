@@ -79,20 +79,29 @@ public:
 	auto runDiscovery(u16 tui_port) -> asio::awaitable<void>;
 
 	/**
-	 * @brief Accepts engine connections one at a time and records each as a session
+	 * @brief Accepts engine connections and records them as sessions
 	 *
-	 * For every engine: open a new CSV session, read frames until a
-	 * zero-length goodbye frame or a disconnect, log how it ended, give
-	 * viewers up to 500 ms to receive the tail, close the CSV and spawn the
-	 * uploader. A second engine waits in the accept backlog meanwhile.
+	 * The first engine opens a new CSV session. Engines that connect while it
+	 * runs, like a game played from the editor, write to the same one. Each is
+	 * read until a zero-length goodbye frame or a disconnect. When the last one
+	 * leaves, viewers get up to 500 ms to receive the tail, then the CSV is
+	 * closed and the uploader spawned.
 	 *
 	 * @param port      TCP port the engine logger connects to, 12800 by default
-	 * @param infinite  Keep accepting engines, without it the process exits right after the first session
+	 * @param infinite  Keep running after a session ends, without it the process exits
 	 * @return Never completes normally; throws if the port can't be bound
 	 */
 	auto runEngineListener(u16 port, bool infinite) -> asio::awaitable<void>;
 
 private:
+	/**
+	 * @brief Reads one engine until it leaves, and ends the session if it was the last
+	 * @param socket    Accepted connection
+	 * @param infinite  Same as in runEngineListener()
+	 * @return Completes when the engine is gone
+	 */
+	auto serveEngine(asio::ip::tcp::socket socket, bool infinite) -> asio::awaitable<void>;
+
 	/**
 	 * @brief Serves one viewer until it disconnects or a write fails
 	 * @param socket  Accepted connection
@@ -110,6 +119,7 @@ private:
 
 	LogStorage& storage;
 	std::set<TuiSession*> tui_sessions;
+	u32 engines = 0;
 };
 
 }    // namespace log_server
