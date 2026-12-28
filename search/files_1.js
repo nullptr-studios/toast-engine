@@ -10,6 +10,8 @@ var searchData=
   ['bitset_7',['bitset',['https://en.cppreference.com/w/cpp/header/bitset.html',1,'']]],
   ['box_2ehpp_8',['box.hpp',['../box_8hpp.html',1,'']]],
   ['box_2einl_9',['box.inl',['../box_8inl.html',1,'']]],
-  ['builtin_5fdevices_2ecpp_10',['builtin_devices.cpp',['../builtin__devices_8cpp.html',1,'']]],
-  ['builtin_5fdevices_2ehpp_11',['builtin_devices.hpp',['../builtin__devices_8hpp.html',1,'']]]
+  ['breakpoints_2ecpp_10',['breakpoints.cpp',['../breakpoints_8cpp.html',1,'']]],
+  ['breakpoints_2ehpp_11',['breakpoints.hpp',['../breakpoints_8hpp.html',1,'']]],
+  ['builtin_5fdevices_2ecpp_12',['builtin_devices.cpp',['../builtin__devices_8cpp.html',1,'']]],
+  ['builtin_5fdevices_2ehpp_13',['builtin_devices.hpp',['../builtin__devices_8hpp.html',1,'']]]
 ];

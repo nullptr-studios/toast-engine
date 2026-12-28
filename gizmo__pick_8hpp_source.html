@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -217,22 +217,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('gizmo__pick_8h
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="gizmo__pick_8hpp.html#a50f3b42195fce2d063ef1fd597fc366a">   78</a></span><span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="gizmo__pick_8hpp.html#a50f3b42195fce2d063ef1fd597fc366a">gizmoProjection</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeditor_1_1CameraView.html">editor::CameraView</a>&amp; camera, glm::vec2 viewport_size, <span class="keyword">const</span> glm::vec3&amp; origin)</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    -&gt; <a class="code hl_struct" href="structtoast_1_1GizmoProjection.html">GizmoProjection</a> {</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_struct" href="structtoast_1_1GizmoProjection.html">GizmoProjection</a> out;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#af749e3651fe996d1a3b71a961fb3f729">viewport_size</a> = viewport_size;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    out.viewport_size = viewport_size;</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> aspect = viewport_size.y &gt; 0.0f ? viewport_size.x / viewport_size.y : 1.0f;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#a14401f5b543dbbd233490e8371ee6900">view_projection</a> = <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">editor::projection</a>(camera, aspect) * <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">editor::view</a>(camera);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    out.view_projection = <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">editor::projection</a>(camera, aspect) * <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">editor::view</a>(camera);</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">const</span> glm::vec3 forward = <a class="code hl_function" href="camera__view_8hpp.html#a1229a98b74f7b014d6e4c1921510a083">editor::forward</a>(camera);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#a74ab0d52433b188833951a9cce87d806">up</a> = <a class="code hl_function" href="camera__view_8hpp.html#ac9bfcf67564463a665bd342662f96124">editor::up</a>(camera);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#abac75d59d76d8a2af9897dc02d7f7b3d">right</a> = glm::normalize(glm::cross(forward, out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#a74ab0d52433b188833951a9cce87d806">up</a>));</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    out.up = <a class="code hl_function" href="camera__view_8hpp.html#ac9bfcf67564463a665bd342662f96124">editor::up</a>(camera);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    out.right = glm::normalize(glm::cross(forward, out.up));</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">const</span> glm::vec3 to_origin = origin - camera.position;</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> perspective = camera.projection == <a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga99054d74b64749475c40860722eb65d8ac77848cc02fefd0c360ce733a4affd93">editor::Projection::perspective</a>;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#a6b1b6bc59d92a64f7b6794a1bbafff13">view_dir</a> = perspective &amp;&amp; glm::length(to_origin) &gt; 1e-5f ? glm::normalize(to_origin) : forward;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    out.view_dir = perspective &amp;&amp; glm::length(to_origin) &gt; 1e-5f ? glm::normalize(to_origin) : forward;</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="comment">// one meter along camera right at the origin, measured on screen</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">const</span> <span class="keyword">auto</span> a = out.<a class="code hl_function" href="structtoast_1_1GizmoProjection.html#a6ca8632b0810931556d65b1f1ea8b7bc">toPixels</a>(origin);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">const</span> <span class="keyword">auto</span> b = out.<a class="code hl_function" href="structtoast_1_1GizmoProjection.html#a6ca8632b0810931556d65b1f1ea8b7bc">toPixels</a>(origin + out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#abac75d59d76d8a2af9897dc02d7f7b3d">right</a>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">const</span> <span class="keyword">auto</span> a = out.toPixels(origin);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">const</span> <span class="keyword">auto</span> b = out.toPixels(origin + out.right);</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">if</span> (a.has_value() &amp;&amp; b.has_value() &amp;&amp; glm::distance(*a, *b) &gt; 1e-6f) {</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        out.<a class="code hl_variable" href="structtoast_1_1GizmoProjection.html#a9f7e125d153ce24a7d0a47779dda79c9">world_per_px</a> = 1.0f / glm::distance(*a, *b);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        out.world_per_px = 1.0f / glm::distance(*a, *b);</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">return</span> out;</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>}</div>
@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('gizmo__pick_8h
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>src</b></li><li class="navelem"><b>editor</b></li><li class="navelem"><a href="gizmo__pick_8hpp.html">gizmo_pick.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

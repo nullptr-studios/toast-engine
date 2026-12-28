@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -132,50 +132,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tutorial_rende
   <div class="headertitle"><div class="title">9a. The same renderer in Vulkan </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>This is the renderer from <a class="el" href="tutorial_renderer_opengl.html" title="9. A renderer from scratch (OpenGL)">9. A renderer from scratch (OpenGL)</a> again, cubes, camera, resize and all, with Vulkan doing the drawing. It's the one backend that draws straight into the engine's own window, because the engine creates that window for Vulkan. No second SDL, no input forwarding, no hidden window.</p>
-<p>In exchange, Vulkan asks you to spell out what OpenGL did behind your back: which GPU, which queue, what memory a buffer lives in, when the CPU may reuse something the GPU is reading. The drawing code grows from about 380 lines to about 750. This page goes through it in the order you'd write it, and the synchronization, which is the part people get wrong, has its own page:</p>
-<p><a class="el" href="tutorial_renderer_vulkan_frames.html" title="Frames in flight and synchronization">Frames in flight and synchronization</a></p>
-<p>The finished project is <span class="tt">docs/examples/renderer_vulkan/</span>. You need what the OpenGL tutorial needed, plus a Vulkan 1.1 driver (every desktop GPU from the last ten years). The Vulkan SDK is only needed if you change the shaders.</p>
-<p>For a production Vulkan renderer on Toast Engine, read mafia-voxels' <span class="tt">src/renderer/core/</span> (<span class="tt">vulkan_core.cpp</span>, <span class="tt">vulkan_swapchain.cpp</span>, <span class="tt">gpu_sync.cpp</span>) after this page. It does everything here with more care, and adds what a real renderer needs: memory allocation through VMA, async compute, ray tracing.</p>
-<h2 class="doxsection"><a class="anchor" id="what-stays-what-changes"></a>
-What stays, what changes</h2>
-<p>Copied unchanged from the OpenGL extension, apart from the namespace (<span class="tt">vkr</span>): the <span class="tt">Camera</span> and <span class="tt">Cube</span> nodes, the tracked list and <span class="tt">gatherScene()</span>, the view matrix. Gone: <span class="tt">GlWindow</span>, <span class="tt">gl.hpp</span>, the debug-draw service and the vsync setting (to keep the page on Vulkan; nothing about them is API-specific, so port them over from the OpenGL extension when you want them). New: <span class="tt">VulkanRenderer</span>.</p>
-<p> 
-<pre class="mermaid">
-flowchart TB
-  subgraph same["the same as OpenGL"]
-    N["Camera, Cube nodes"] --> G["gatherScene()"]
-    G --> V["viewMatrix()"]
-  end
-  subgraph changed["changed"]
-    P["projectionMatrix()<br/>depth 0..1, Y flipped"]
-    E["RendererExtension<br/>no window to open, no events to pump"]
-    R["VulkanRenderer<br/>instance, device, swapchain,<br/>render pass, pipeline, frames"]
-  end
-  G --> E
-  V --> E
-  P --> E
-  E --> R
-  R --> W["engine window<br/>(Vulkan surface)"]
-</pre>
-</p>
-<p>One function changes in <span class="tt">scene.cpp</span>, the projection:</p>
-<div class="fragment"><div class="line"><span class="keyword">auto</span> viewMatrix(<span class="keyword">const</span> View&amp; view) -&gt; glm::mat4 {</div>
-<div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/utility/forward.html">forward</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#af526fe992b806cac3e0e10eccdf8f97d">toast::Node3D::world_forward</a>;    <span class="comment">// +Y</span></div>
-<div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_function" href="camera__view_8hpp.html#ac9bfcf67564463a665bd342662f96124">up</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#aaa5413dea5ff37b7034cb121a76df74f">toast::Node3D::world_up</a>;              <span class="comment">// +Z</span></div>
-<div class="line">    <span class="keywordflow">return</span> glm::lookAt(<a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.position, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.position + forward, up);</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">auto</span> projectionMatrix(<span class="keyword">const</span> View&amp; view, <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> aspect) -&gt; glm::mat4 {</div>
-<div class="line">    <span class="comment">// Vulkan&#39;s clip space has depth 0..1 and y pointing down, so we ask glm for 0..1 and flip y</span></div>
-<div class="line">    glm::mat4 <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">projection</a> = glm::perspectiveRH_ZO(glm::radians(<a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.fov), aspect, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.near_plane, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.far_plane);</div>
-<div class="line">    <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">projection</a>[1][1] *= -1.0F;</div>
-<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">projection</a>;</div>
-<div class="line">}</div>
-<div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Vulkan's clip space differs from OpenGL's in two ways: depth runs 0 to 1 instead of -1 to 1 (<span class="tt">perspectiveRH_ZO</span>, "zero to one"), and Y points down. Negating <span class="tt">[1][1]</span> flips Y. That flip also mirrors every triangle, so counter-clockwise faces turn clockwise on screen, which matters for culling (see step 6).</p>
-<h2 class="doxsection"><a class="anchor" id="the-build-2"></a>
-The build</h2>
+<div class="textblock"><p>Here we'll draw the scene from <a class="el" href="tutorial_renderer_opengl.html" title="9. A renderer from scratch (OpenGL)">9. A renderer from scratch (OpenGL)</a> with Vulkan. The nodes, the camera and the way we read the world don't change at all, so this page is only about the drawing.</p>
+<p>There's more of it than before. OpenGL made a lot of decisions for us: which graphics card to use, where in memory to put a buffer, when it's safe to write to it again. Vulkan leaves those to you. You'll write about twice as much code, and in return you'll know what every part of the frame costs.</p>
+<div class="image">
+<object type="image/svg+xml" data="renderer_vk_result.svg" style="pointer-events: none;"></object>
+<div class="caption">
+The same scene, drawn with Vulkan. It's lighter than the OpenGL version, and we'll see why</div></div>
+<p>You'll need everything from the OpenGL tutorial and a driver with Vulkan 1.1. Install the <a href="https://vulkan.lunarg.com">Vulkan SDK</a> too. You can build without it, but it comes with the validation layers, and writing Vulkan without those is no fun.</p>
+<p>This page explains how the pieces fit together and how they connect to Toast Engine. It can't teach you all of Vulkan on the way. For that, keep the <a href="https://docs.vulkan.org/tutorial/latest/00_Introduction.html">Khronos Vulkan Tutorial</a> open next to it.</p>
+<dl class="section note"><dt>Note</dt><dd>The finished extension is in <span class="tt">docs/examples/renderer_vulkan/</span>. The snippets below are the interesting parts of <span class="tt">vulkan_renderer.cpp</span>. The file also has some plain helper functions that we don't show.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="setting-up-the-extension-4"></a>
+Setting up the extension</h2>
+<p>Copy the OpenGL extension and rename its namespace to <span class="tt">vkr</span>. Keep <span class="tt">scene.hpp</span> and <span class="tt">scene.cpp</span>. You can delete the <span class="tt">gl</span> files, the debug drawing and the setting, and replace <span class="tt">renderer</span> with <span class="tt">vulkan_renderer.hpp</span> and <span class="tt">.cpp</span>.</p>
 <div class="fragment"><div class="line">--[[</div>
 <div class="line"> * @file xmake.lua</div>
 <div class="line"> * @brief Tutorial 9a: the Vulkan renderer extension.</div>
@@ -195,9 +163,21 @@ The build</h2>
 <div class="line">    add_files(&quot;src/**.cpp&quot;)</div>
 <div class="line">    add_packages(&quot;vulkan-headers&quot;, &quot;vulkan-loader&quot;)</div>
 <div class="line">end)</div>
-</div><!-- fragment --><p><span class="tt">vulkan-headers</span> gives us <span class="tt">vulkan/vulkan.h</span>, and <span class="tt">vulkan-loader</span> links <span class="tt">vulkan-1</span> (the loader that finds the installed driver at runtime). No SDL: the surface comes from the engine.</p>
-<h2 class="doxsection"><a class="anchor" id="the-extension-1"></a>
-The extension</h2>
+</div><!-- fragment --><p>There's one change to make in <span class="tt">scene.cpp</span>. Vulkan measures depth from 0 to 1, where OpenGL goes from -1 to 1, and its Y axis points down:</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> viewMatrix(<span class="keyword">const</span> View&amp; view) -&gt; glm::mat4 {</div>
+<div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/utility/forward.html">forward</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#af526fe992b806cac3e0e10eccdf8f97d">toast::Node3D::world_forward</a>;    <span class="comment">// +Y</span></div>
+<div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_function" href="camera__view_8hpp.html#ac9bfcf67564463a665bd342662f96124">up</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#aaa5413dea5ff37b7034cb121a76df74f">toast::Node3D::world_up</a>;              <span class="comment">// +Z</span></div>
+<div class="line">    <span class="keywordflow">return</span> glm::lookAt(<a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.position, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.position + forward, up);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">auto</span> projectionMatrix(<span class="keyword">const</span> View&amp; view, <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> aspect) -&gt; glm::mat4 {</div>
+<div class="line">    <span class="comment">// Vulkan&#39;s clip space has depth 0..1 and y pointing down, so we ask glm for 0..1 and flip y</span></div>
+<div class="line">    glm::mat4 <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">projection</a> = glm::perspectiveRH_ZO(glm::radians(<a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.fov), aspect, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.near_plane, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.far_plane);</div>
+<div class="line">    <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">projection</a>[1][1] *= -1.0F;</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="camera__view_8hpp.html#af5aa5950e1f365bb18d2223c1b8af06a">projection</a>;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+</div><!-- fragment --><p>The extension class is shorter than last time:</p>
 <div class="fragment"><div class="line"><span class="keyword">class </span>RendererExtension final : <span class="keyword">public</span> toast::Extension {</div>
 <div class="line"><span class="keyword">public</span>:</div>
 <div class="line">    <span class="keywordtype">void</span> <a class="code hl_enumvalue" href="reflect__node_8hpp.html#a16c33527d41077b39fa5026cf712e97dae37f0136aa3ffaf149b351f6a4c948e9">init</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
@@ -253,14 +233,10 @@ The extension</h2>
 <div class="line">    <span class="keywordtype">bool</span> m_running = <span class="keyword">false</span>;</div>
 <div class="line">};</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Compared to OpenGL, three hooks disappear or shrink:</p>
-<ul>
-<li>No <span class="tt">holdReveal()</span>. We <em>want</em> the engine to show its window: it's the one we draw into. And since <span class="tt">windowCreated</span> runs before the window is shown, the swapchain exists by the first visible frame.</li>
-<li>No <span class="tt">earlyTick</span>. The engine pumps its own window and sends the window events itself, so there's no input forwarding and no extra frame of latency.</li>
-<li><span class="tt">WindowResize</span> now comes from the engine's window. We don't resize straight away; we mark the swapchain for recreation at the start of the next frame, where it's safe.</li>
-</ul>
-<h2 class="doxsection"><a class="anchor" id="step-1-the-instance-and-the-surface"></a>
-Step 1: the instance and the surface</h2>
+</div><!-- fragment --><p>There's no request in <span class="tt">init()</span>, because a Vulkan window is what the engine makes if nobody asks for another.</p>
+<h2 class="doxsection"><a class="anchor" id="connecting-to-the-window"></a>
+Connecting to the window</h2>
+<p>Everything in Vulkan starts with an <em>instance</em>. We also need a <em>surface</em>, which is Vulkan's name for a window it can draw into:</p>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> VulkanRenderer::createInstance() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    <span class="comment">// the extensions the window system needs (VK_KHR_surface plus the platform one), straight from the engine</span></div>
 <div class="line">    <span class="keyword">const</span> std::vector&lt;const char*&gt; extensions = <a class="code hl_function" href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d">toast::window::vulkanInstanceExtensions</a>();</div>
@@ -289,11 +265,11 @@ Step 1: the instance and the surface</h2>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>A <span class="tt">VkInstance</span> is your connection to the Vulkan loader. It has to be created with the extensions the window system needs to present: <span class="tt">VK_KHR_surface</span> plus a platform one (<span class="tt">VK_KHR_win32_surface</span>, <span class="tt">VK_KHR_xlib_surface</span>, <span class="tt">VK_KHR_wayland_surface</span>). Which ones depends on how the engine's window was made, so we ask the engine: <span class="tt"><a class="el" href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d" title="Returns the Vulkan instance extensions the window needs for a surface.">toast::window::vulkanInstanceExtensions()</a></span> returns exactly what SDL reported for it. An empty list means there's no engine window, which in practice means we're running in the editor.</p>
-<p>Then <span class="tt">toast::window::createVulkanSurface(instance)</span> asks the engine's SDL to make a <span class="tt">VkSurfaceKHR</span> for its window. It's returned as a <span class="tt"><a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d" title="Unsigned 64-bit integer.">u64</a></span> because <span class="tt"><a class="el" href="window_8hpp.html" title="Window access for extensions.">window.hpp</a></span> doesn't include Vulkan headers; on 64-bit platforms a <span class="tt">VkSurfaceKHR</span> is a pointer-sized handle, so a cast turns it back. Whoever creates the surface destroys it: at shutdown we call <span class="tt">toast::window::destroyVulkanSurface(instance, surface)</span> rather than <span class="tt">vkDestroySurfaceKHR</span>.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> No validation layers are enabled in code. Turn them on from outside, without rebuilding: run with <span class="tt">VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation</span> in the environment (the Vulkan SDK must be installed for the layer to exist), or use the SDK's Vulkan Configurator. Every mistake on this page that compiles but misbehaves is reported by the validation layer with the spec section it breaks. Use it whenever you change this code.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="step-2-picking-a-gpu-and-making-a-device"></a>
-Step 2: picking a GPU and making a device</h2>
+</div><!-- fragment --><p>Every platform needs different extensions to show something in a window. We don't have to keep track of them, since <span class="tt"><a class="el" href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d" title="Returns the Vulkan instance extensions the window needs for a surface.">toast::window::vulkanInstanceExtensions()</a></span> returns the right ones. When the list is empty there's no window. That happens in the editor, and we stop there.</p>
+<p>The surface comes back as a <span class="tt"><a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d" title="Unsigned 64-bit integer.">u64</a></span> so that the engine's header doesn't have to include Vulkan. Cast it, and give it back to <span class="tt"><a class="el" href="engine_8cpp.html#a605c6f2dcfb99a573f81ab7a7ce1604a" title="Destroys a surface from createVulkanSurface().">toast::window::destroyVulkanSurface()</a></span> when you're done.</p>
+<dl class="section note"><dt>Note</dt><dd>To turn on the validation layers, set the environment variable <span class="tt">VK_INSTANCE_LAYERS</span> to <span class="tt">VK_LAYER_KHRONOS_validation</span> before you open the editor. They check every call you make and print what you did wrong. Leave them on the whole time you work on this.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="choosing-a-graphics-card"></a>
+Choosing a graphics card</h2>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> VulkanRenderer::pickDevice() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    <a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/count.html">count</a> = 0;</div>
 <div class="line">    vkEnumeratePhysicalDevices(m_instance, &amp;count, <span class="keyword">nullptr</span>);</div>
@@ -379,13 +355,12 @@ Step 2: picking a GPU and making a device</h2>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">pickDevice()</span> enumerates physical devices and, for each, its queue families. We need one family that can do graphics (<span class="tt">VK_QUEUE_GRAPHICS_BIT</span>) <em>and</em> present to our surface (<span class="tt">vkGetPhysicalDeviceSurfaceSupportKHR</span>). On every desktop GPU family 0 does both. A discrete GPU wins over an integrated one; otherwise the first match is used.</p>
-<p><span class="tt">createDevice()</span> creates the logical device with one queue from that family and the <span class="tt">VK_KHR_swapchain</span> device extension, gets the queue, and makes a command pool for it. <span class="tt">RESET_COMMAND_BUFFER_BIT</span> lets us reset command buffers one at a time, which is what we do each frame.</p>
-<p>It also picks the swapchain's color format, because the render pass needs it and the render pass comes before the swapchain. We prefer <span class="tt">B8G8R8A8_SRGB</span> with the sRGB color space: the GPU then converts our linear shader output to sRGB when writing, which is what the display expects. If the surface doesn't offer it, we take the first format it does.</p>
-<dl class="section note"><dt>Note</dt><dd>The OpenGL renderer writes linear values to a non-sRGB framebuffer, so the Vulkan cubes look a little lighter in the shadows. That's the Vulkan one being right. Add <span class="tt">GL_FRAMEBUFFER_SRGB</span> and an sRGB default framebuffer to the OpenGL one if you want them to match.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="step-3-the-swapchain"></a>
-Step 3: the swapchain</h2>
-<p>A swapchain is a ring of images owned by the presentation engine. Each frame you borrow one (acquire), draw into it, and give it back to be shown (present).</p>
+</div><!-- fragment --><p>A computer can have several cards, a laptop often has two, and we have to pick. We go through them looking for one that can both draw and show the result in our surface. If there's a dedicated card we prefer it.</p>
+<p>You talk to the card through a <em>device</em>, and you give it work through a <em>queue</em>. We make one of each.</p>
+<p>This is also where the color format is chosen. We ask for an sRGB one, which means that the card converts our colors to what the monitor expects. The OpenGL renderer skips that conversion, and that's why its picture is darker. This one is correct.</p>
+<h2 class="doxsection"><a class="anchor" id="creating-the-swapchain-1"></a>
+Creating the swapchain</h2>
+<p>OpenGL gave us a back buffer and <span class="tt">swapBuffers()</span>. In Vulkan we make those buffers ourselves, and together they're called the <em>swapchain</em>. Every frame we borrow one of its images. When we've drawn into it, we hand it back to be shown.</p>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> VulkanRenderer::createSwapchain() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    VkSurfaceCapabilitiesKHR caps {};</div>
 <div class="line">    vkGetPhysicalDeviceSurfaceCapabilitiesKHR(m_physical, m_surface, &amp;caps);</div>
@@ -500,26 +475,11 @@ Step 3: the swapchain</h2>
 <div class="line">    m_swapchain = VK_NULL_HANDLE;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>The decisions, in order:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Setting  </th><th class="markdownTableHeadNone">Value  </th><th class="markdownTableHeadNone">Why  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">extent  </td><td class="markdownTableBodyNone"><span class="tt">currentExtent</span>, or our size clamped to the limits  </td><td class="markdownTableBodyNone">Most platforms dictate the size (the window's). Wayland lets you choose and reports <span class="tt">0xFFFFFFFF</span>.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">image count  </td><td class="markdownTableBodyNone"><span class="tt">minImageCount + 1</span>  </td><td class="markdownTableBodyNone">One more than the minimum, so we're not waiting on the presentation engine to release an image.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">present mode  </td><td class="markdownTableBodyNone"><span class="tt">FIFO</span>  </td><td class="markdownTableBodyNone">Vsync. The only mode every driver must support. <span class="tt">MAILBOX</span> is lower latency where available.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">usage  </td><td class="markdownTableBodyNone">color attachment  </td><td class="markdownTableBodyNone">We only render into it.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">sharing  </td><td class="markdownTableBodyNone">exclusive  </td><td class="markdownTableBodyNone">One queue family does everything.  </td></tr>
-</table>
-<p>A size of zero means the window is minimized; we create nothing and try again next frame.</p>
-<p>The swapchain gives us images; to draw into them we need an image view for each, a depth image (one is enough, since only one frame draws at a time on the GPU), and a framebuffer per swapchain image that binds the color view and the depth view together. We also make one "render done" semaphore per image (see <a class="el" href="tutorial_renderer_vulkan_frames.html" title="Frames in flight and synchronization">Frames in flight and synchronization</a> for why per image and not per frame).</p>
-<p><span class="tt">destroySwapchain()</span> undoes all of it, and the frame loop calls <span class="tt">destroySwapchain()</span> + <span class="tt">createSwapchain()</span> when the window is resized or the driver says the swapchain is out of date.</p>
-<h2 class="doxsection"><a class="anchor" id="step-4-the-render-pass"></a>
-Step 4: the render pass</h2>
+</div><!-- fragment --><p><span class="tt">FIFO</span> is vsync, and it's the one mode every driver has. We ask for one image more than the minimum so there's usually a free one waiting. If the size is zero, the window is minimized. We create nothing and try again next frame.</p>
+<p>The rest of the function makes what each image needs before we can draw into it: a view, a framebuffer, and one depth buffer that they share.</p>
+<p>A swapchain has a fixed size. When the window is resized it has to be thrown away and made again, so <span class="tt">resize()</span> sets a flag and the next frame takes care of it.</p>
+<h2 class="doxsection"><a class="anchor" id="describing-the-render-pass"></a>
+Describing the render pass</h2>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> VulkanRenderer::createRenderPass() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    VkAttachmentDescription attachments[2] {};</div>
 <div class="line">    <span class="comment">// color: cleared at the start, kept, and handed to the presentation engine at the end</span></div>
@@ -569,46 +529,44 @@ Step 4: the render pass</h2>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>A render pass declares, ahead of time, which images a draw writes and what happens to them at the start and end. That lets the driver plan memory traffic, which matters a lot on mobile GPUs and a little on desktop ones.</p>
-<ul>
-<li><b>Color</b>: <span class="tt">CLEAR</span> at the start (this is our clear color), <span class="tt">STORE</span> at the end (we want the result), and the layout goes from <span class="tt">UNDEFINED</span> (we don't care what was there) to <span class="tt">PRESENT_SRC_KHR</span> (ready to show).</li>
-<li><b>Depth</b>: <span class="tt">CLEAR</span> to 1.0, <span class="tt">DONT_CARE</span> at the end: nobody reads depth after the frame, so the GPU doesn't have to write it back.</li>
-</ul>
-<p>The subpass dependency tells Vulkan not to start writing color until the image is actually available, and not to clear depth while the previous frame might still be testing against it.</p>
-<h2 class="doxsection"><a class="anchor" id="step-5-buffers"></a>
-Step 5: buffers</h2>
+</div><!-- fragment --><p>A render pass tells the driver what will happen to our images. We want both of them cleared at the start. At the end we keep the color, because it's going on the screen, and we don't care about the depth.</p>
+<p><span class="tt">finalLayout</span> says what the color image is for afterwards: <span class="tt">PRESENT_SRC_KHR</span> means that it's ready to be shown. If you forget it, the validation layers will tell you.</p>
+<h2 class="doxsection"><a class="anchor" id="making-buffers-1"></a>
+Making buffers</h2>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> VulkanRenderer::createBuffer(VkDeviceSize size, VkBufferUsageFlags usage, <span class="keyword">const</span> <span class="keywordtype">void</span>* data, Buffer&amp; out) -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    VkBufferCreateInfo <a class="code hl_enumvalue" href="namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c">info</a> {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};</div>
 <div class="line">    <a class="code hl_enumvalue" href="namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c">info</a>.size = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>;</div>
 <div class="line">    <a class="code hl_enumvalue" href="namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c">info</a>.usage = usage;</div>
 <div class="line">    <a class="code hl_enumvalue" href="namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c">info</a>.sharingMode = VK_SHARING_MODE_EXCLUSIVE;</div>
-<div class="line">    VKR_CHECK(vkCreateBuffer(m_device, &amp;info, <span class="keyword">nullptr</span>, &amp;out.buffer), <span class="stringliteral">&quot;vkCreateBuffer&quot;</span>);</div>
+<div class="line">    VKR_CHECK(vkCreateBuffer(m_device, &amp;info, <span class="keyword">nullptr</span>, &amp;<a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.buffer), <span class="stringliteral">&quot;vkCreateBuffer&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">    VkMemoryRequirements req {};</div>
-<div class="line">    vkGetBufferMemoryRequirements(m_device, out.buffer, &amp;req);</div>
+<div class="line">    vkGetBufferMemoryRequirements(m_device, <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.buffer, &amp;req);</div>
 <div class="line">    VkMemoryAllocateInfo alloc {VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};</div>
 <div class="line">    alloc.allocationSize = req.size;</div>
 <div class="line">    <span class="comment">// host visible and coherent: the CPU writes, the GPU reads, no flush or staging copy needed</span></div>
 <div class="line">    alloc.memoryTypeIndex =</div>
 <div class="line">        memoryType(req.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);</div>
-<div class="line">    VKR_CHECK(vkAllocateMemory(m_device, &amp;alloc, <span class="keyword">nullptr</span>, &amp;out.memory), <span class="stringliteral">&quot;vkAllocateMemory&quot;</span>);</div>
-<div class="line">    vkBindBufferMemory(m_device, out.buffer, out.memory, 0);</div>
+<div class="line">    VKR_CHECK(vkAllocateMemory(m_device, &amp;alloc, <span class="keyword">nullptr</span>, &amp;<a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.memory), <span class="stringliteral">&quot;vkAllocateMemory&quot;</span>);</div>
+<div class="line">    vkBindBufferMemory(m_device, <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.buffer, <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.memory, 0);</div>
 <div class="line"> </div>
 <div class="line">    <span class="keywordflow">if</span> (data != <span class="keyword">nullptr</span>) {</div>
 <div class="line">        <span class="keywordtype">void</span>* mapped = <span class="keyword">nullptr</span>;</div>
-<div class="line">        vkMapMemory(m_device, out.memory, 0, size, 0, &amp;mapped);</div>
+<div class="line">        vkMapMemory(m_device, <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.memory, 0, size, 0, &amp;mapped);</div>
 <div class="line">        <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/string/byte/memcpy.html">std::memcpy</a>(mapped, data, size);</div>
-<div class="line">        vkUnmapMemory(m_device, out.memory);</div>
+<div class="line">        vkUnmapMemory(m_device, <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.memory);</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>In OpenGL, <span class="tt">glBufferData</span> picks memory for you. In Vulkan you create the buffer, ask what memory it can live in (<span class="tt">vkGetBufferMemoryRequirements</span>), pick a memory type, allocate and bind. We pick <b>host-visible, host-coherent</b> memory for everything: the CPU can map it and write, and the GPU sees the writes without a flush. It's slower for the GPU to read than device-local memory, but for 24 vertices and a few hundred instances you won't measure it.</p>
-<p>The cube mesh is the same 24-vertex, 36-index cube as the OpenGL version, uploaded once. Instance buffers are per frame in flight and stay mapped; each frame <span class="tt">ensureInstances()</span> grows the current one if the scene got bigger.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> A real renderer allocates through VMA (Vulkan Memory Allocator, cached as <span class="tt">vulkan-memory-allocator</span>), puts static meshes in device-local memory via a staging copy, and sub-allocates many buffers from a few big blocks. Drivers limit the number of separate allocations (<span class="tt">maxMemoryAllocationCount</span>, often 4096), so one <span class="tt">vkAllocateMemory</span> per buffer doesn't scale. For two buffers plus two instance buffers, it's fine.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="step-6-the-pipeline"></a>
-Step 6: the pipeline</h2>
-<p>The shaders are the OpenGL ones translated to Vulkan GLSL. Instead of a uniform, the view-projection matrix arrives as a <b>push constant</b>, 64 bytes written straight into the command buffer:</p>
+</div><!-- fragment --><p>This function does the job of <span class="tt">glBufferData()</span>. We create the buffer, ask what kind of memory it can live in, find a type that fits, and connect the two.</p>
+<p>All our buffers use memory that the processor can write to directly. It's slower for the graphics card to read, but we have 24 corners and a handful of cubes. A game with real meshes would copy them to the card's own memory.</p>
+<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> Don't call <span class="tt">vkAllocateMemory()</span> for every buffer in a real project. Drivers only allow a limited number of allocations, often</p><ol type="1">
+<li><a href="https://gpuopen.com/vulkan-memory-allocator/">Vulkan Memory Allocator</a> is the usual answer. It makes a few big ones and splits them up, and mafia-voxels uses it too.  </div></li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="compiling-the-shaders"></a>
+Compiling the shaders</h2>
+<p>The shaders are almost the same as before. The matrix now arrives as a <em>push constant</em>, a tiny amount of data that we can send along with the drawing commands:</p>
 <div class="fragment"><div class="line">// The box shader&#39;s vertex stage. After editing, rebuild the SPIR-V header with:</div>
 <div class="line">//   glslangValidator -V --vn box_vert -o box.vert.h box.vert</div>
 <div class="line">#version 450</div>
@@ -630,7 +588,11 @@ Step 6: the pipeline</h2>
 <div class="line">    v_color = a_color.rgb;</div>
 <div class="line">    gl_Position = u.view_projection * a_world * vec4(a_position, 1.0);</div>
 <div class="line">}</div>
-</div><!-- fragment --><p>Vulkan doesn't take GLSL; it takes SPIR-V. We compile ahead of time with <span class="tt">glslangValidator -V --vn box_vert -o box.vert.h box.vert</span>, which writes a C array we can <span class="tt">#include</span>. The headers are checked in, so building the extension needs no shader compiler. Only changing a shader does.</p>
+</div><!-- fragment --><p>Vulkan doesn't read GLSL. It wants SPIR-V, a compiled format, and <span class="tt">glslangValidator</span> from the Vulkan SDK makes it for us:</p>
+<div class="fragment"><div class="line">glslangValidator -V --vn box_vert -o box.vert.h box.vert</div>
+</div><!-- fragment --><p>This writes a header with the shader in an array, so we can <span class="tt">#include</span> it. The example comes with both headers already made. Run the command again whenever you change a shader.</p>
+<h2 class="doxsection"><a class="anchor" id="building-the-pipeline-1"></a>
+Building the pipeline</h2>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> VulkanRenderer::createPipeline() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    VkPushConstantRange push {VK_SHADER_STAGE_VERTEX_BIT, 0, <span class="keyword">sizeof</span>(glm::mat4)};</div>
 <div class="line">    VkPipelineLayoutCreateInfo <a class="code hl_function" href="layout_8cpp.html#a34084ed70690c55af94d07e0166f46d0">layout</a> {VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};</div>
@@ -721,10 +683,12 @@ Step 6: the pipeline</h2>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>A Vulkan pipeline bakes in nearly all state that OpenGL lets you change with <span class="tt">glEnable</span> calls: vertex layout, primitive type, rasterizer, depth test, blending. The vertex input is the same as the OpenGL VAO: binding 0 per vertex (position, normal), binding 1 per instance (four matrix columns and the color at locations 2 to 6). Viewport and scissor are <em>dynamic</em>, set while recording, so a resize doesn't need a new pipeline.</p>
-<p><b>Culling is off.</b> The Y flip in the projection reverses the winding, so the cube's counter-clockwise faces are clockwise on screen. Rather than reason about it, we turn culling off: the cubes are closed and depth-tested, so back faces are always hidden behind front faces anyway. You pay for rasterizing the back faces; with culling on and <span class="tt">frontFace = CLOCKWISE</span> you wouldn't. Getting that one setting wrong shows nothing but the insides of your cubes, which is a good reason to leave it off until you can look at the result.</p>
-<h2 class="doxsection"><a class="anchor" id="step-7-one-frame"></a>
-Step 7: one frame</h2>
+</div><!-- fragment --><p>In OpenGL we turned things on and off as we went, with calls like <span class="tt">gl.Enable(GL_DEPTH_TEST)</span>. Vulkan wants all of that decided up front, in one object. It's a lot of typing. Most of it is the default you'd expect, and you'll recognize the vertex attributes: they're the same seven slots.</p>
+<p>The size of the window is the exception. We mark it as dynamic, or we'd have to build a new pipeline each time somebody drags the corner.</p>
+<dl class="section warning"><dt>Warning</dt><dd>Flipping Y in the projection also flips the direction of every triangle. If you turn on culling and see the inside of your cubes, change <span class="tt">frontFace</span> to <span class="tt">VK_FRONT_FACE_CLOCKWISE</span>. We've left culling off in the example so it can't go wrong.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="drawing-a-frame-1"></a>
+Drawing a frame</h2>
+<p>Now everything comes together:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> VulkanRenderer::drawFrame(glm::vec4 clear, <span class="keyword">const</span> glm::mat4&amp; view_projection, std::span&lt;const BoxInstance&gt; boxes) {</div>
 <div class="line">    <span class="keywordflow">if</span> (m_device == VK_NULL_HANDLE) {</div>
 <div class="line">        <span class="keywordflow">return</span>;</div>
@@ -825,48 +789,22 @@ Step 7: one frame</h2>
 <div class="line">    m_frame = (m_frame + 1) % frames_in_flight;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>The six numbered steps are the heart of every Vulkan renderer:</p>
-<ol type="1">
-<li><b>Wait</b> for this frame slot's fence, so the GPU is done with its command buffer and instance buffer from two frames ago.</li>
-<li><b>Acquire</b> the next swapchain image. The call returns at once with an index; <span class="tt">image_ready</span> is signalled when the image is really free.</li>
-<li><b>Write</b> this frame's instances into the slot's mapped buffer.</li>
-<li><b>Record</b>: begin the render pass (clears color and depth), set viewport and scissor, bind the pipeline, push the matrix, bind the two vertex buffers and the index buffer, draw 36 indices × N instances, end.</li>
-<li><b>Submit</b>: wait on <span class="tt">image_ready</span> before writing color, signal <span class="tt">render_done[image]</span> when finished, and the slot's fence for step 1.</li>
-<li><b>Present</b>: wait on <span class="tt">render_done[image]</span>, then show it.</li>
-</ol>
-<p>How those semaphores and fences line up, and what goes wrong if they don't, is the subject of <a class="el" href="tutorial_renderer_vulkan_frames.html" title="Frames in flight and synchronization">Frames in flight and synchronization</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="resizing-and-minimizing"></a>
-Resizing and minimizing</h2>
-<p><span class="tt">VK_ERROR_OUT_OF_DATE_KHR</span> from acquire or present means the swapchain no longer matches the window; <span class="tt">VK_SUBOPTIMAL_KHR</span> from present means it still works but isn't ideal. Both, and our own <span class="tt">resize()</span>, set <span class="tt">m_swapchain_dirty</span>. The next <span class="tt">drawFrame()</span> waits for the GPU to go idle, destroys the swapchain and everything sized to it, and creates new ones. Waiting for idle is the simple way; passing the old swapchain as <span class="tt">oldSwapchain</span> lets the driver hand over without a stall.</p>
-<h2 class="doxsection"><a class="anchor" id="teardown"></a>
-Teardown</h2>
-<p><span class="tt">destroy()</span> waits for the device to go idle (nothing may be destroyed while in use), then destroys in reverse order of creation: swapchain, per-frame objects, buffers, pipeline, layout, render pass, command pool (which frees its command buffers), device, then the surface through the engine, then the instance.</p>
-<h2 class="doxsection"><a class="anchor" id="running-it-5"></a>
+</div><!-- fragment --><p>The comments number the steps. We wait until the graphics card is done with the buffers we're about to reuse, and then borrow an image. We write down the commands to draw our cubes and send them off. Then we ask for the image to be shown once they've finished.</p>
+<p>Notice how much of this is waiting. The graphics card works in the background while our code carries on, and if we don't tell the two when to wait for each other, they'll use the same memory at the same time. It's the hardest part of Vulkan, so it has a page to itself:</p>
+<p><a class="el" href="tutorial_renderer_vulkan_frames.html" title="Frames in flight and synchronization">Frames in flight and synchronization</a></p>
+<h2 class="doxsection"><a class="anchor" id="running-it-4"></a>
 Running it</h2>
-<p>Build it like the OpenGL one and add it to a project. The engine window shows your cubes; there's no second window. In the editor it draws nothing (no engine window there). <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> shows the readback route with OpenGL; for Vulkan, the editor's shared-texture path (Vulkan external memory on Linux, a D3D11 shared handle on Windows) is how mafia-voxels does it.</p>
-<div class="image">
-<object type="image/svg+xml" data="renderer_vk_result.svg" style="pointer-events: none;"></object>
-<div class="caption">
-The same cube scene drawn by the Vulkan renderer. (1) This is the engine's own window, titled with the project name: there is no second window this time</div></div>
-<dl class="section note"><dt>Note</dt><dd>This example is checked by building it. It hasn't been run as part of writing this page, so if a validation message comes up that this page doesn't explain, trust the validation layer.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="compared-with-the-others-3"></a>
-Compared with the others</h2>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_opengl.html" title="9. A renderer from scratch (OpenGL)">OpenGL</a>  </th><th class="markdownTableHeadNone">Vulkan (this page)  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_dx12.html" title="9b. The same renderer in DirectX 12">DirectX 12</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">Software</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_cuda.html" title="9d. The software renderer on CUDA">CUDA</a>  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Drawing code  </td><td class="markdownTableBodyNone">~680 lines  </td><td class="markdownTableBodyNone">~750  </td><td class="markdownTableBodyNone">~730  </td><td class="markdownTableBodyNone">~450  </td><td class="markdownTableBodyNone">~650  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Window  </td><td class="markdownTableBodyNone">its own  </td><td class="markdownTableBodyNone"><b>the engine's</b>  </td><td class="markdownTableBodyNone">its own  </td><td class="markdownTableBodyNone">its own  </td><td class="markdownTableBodyNone">its own  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Input latency  </td><td class="markdownTableBodyNone">+1 frame  </td><td class="markdownTableBodyNone">none added  </td><td class="markdownTableBodyNone">+1 frame  </td><td class="markdownTableBodyNone">+1 frame  </td><td class="markdownTableBodyNone">+1 frame  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Extra setup  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">Vulkan driver; SDK to edit shaders  </td><td class="markdownTableBodyNone">Windows SDK  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">CUDA toolkit  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Platforms  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">anywhere SDL runs  </td><td class="markdownTableBodyNone">NVIDIA GPUs  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Pick it when  </td><td class="markdownTableBodyNone">you want something on screen this afternoon  </td><td class="markdownTableBodyNone">you want the engine's window and full control of the GPU  </td><td class="markdownTableBodyNone">you only ship on Windows or Xbox  </td><td class="markdownTableBodyNone">you want to learn rasterization  </td><td class="markdownTableBodyNone">you have parallel per-pixel work  </td></tr>
-</table>
+<p>Build the extension and add it to a project. Make a scene with a camera and some cubes, then press <b>F6</b>.</p>
+<p>As with OpenGL, F6 opens the game in the player. The editor's viewport stays empty for now, so F5 won't show you anything.</p>
+<p>If the window is blank, look for messages from the validation layers first. After that, check that your scene has a camera. This renderer has no test triangle, so without one you only get the background color.</p>
+<h2 class="doxsection"><a class="anchor" id="cleaning-up"></a>
+Cleaning up</h2>
+<p>Vulkan objects have to be destroyed by hand, in the opposite order from how they were made, and never while the card is still using them. <span class="tt">destroy()</span> starts with <span class="tt">vkDeviceWaitIdle()</span> to be sure of that. The surface and the instance go last.</p>
+<p>You can test it by pressing <b>F7</b> in the editor while the game is closed and running it again with the validation layers on. They list everything you forgot.</p>
+<h2 class="doxsection"><a class="anchor" id="where-to-go-from-here-2"></a>
+Where to go from here</h2>
+<p>mafia-voxels is a complete Vulkan renderer for Toast Engine. <span class="tt">vulkan_core.cpp</span> and <span class="tt">vulkan_swapchain.cpp</span> in its <span class="tt">src/renderer/core/</span> folder should look familiar now, and they show what a production version has to handle on top of this.</p>
+<p>To see your cubes in the editor's viewport, read <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a>. It uses OpenGL, and has a section on what's different for other APIs. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
@@ -883,7 +821,7 @@ Compared with the others</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

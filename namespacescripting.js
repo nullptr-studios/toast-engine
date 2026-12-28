@@ -67,6 +67,7 @@ var namespacescripting =
     [ "anyValueToLuaRef", "namespacescripting.html#afb0070094e9417f78b1013800fdce599", null ],
     [ "luaRefValueToAny", "namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859", null ],
     [ "nodeProxyIndex", "namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf", null ],
+    [ "firstDeclaration", "namespacescripting.html#a4a6f06facc58394f0f92ea4d769150f9", null ],
     [ "nodeProxyDispatchMethod", "namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520", null ],
     [ "nodeProxyNewindex", "namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937", null ],
     [ "currentScriptNode", "namespacescripting.html#adb308a932ff4c0741501a97ae9abf603", null ],

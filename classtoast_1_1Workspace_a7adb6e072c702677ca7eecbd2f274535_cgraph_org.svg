@@ -90,58 +90,58 @@
 </a>
 </g>
 </g>
-<!-- Node361 -->
-<g id="Node000361" class="node">
-<title>Node361</title>
-<g id="a_Node000361"><a xlink:href="classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" target="_top" xlink:title="Creates the history.">
+<!-- Node374 -->
+<g id="Node000374" class="node">
+<title>Node374</title>
+<g id="a_Node000374"><a xlink:href="classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" target="_top" xlink:title="Creates the history.">
 <polygon fill="#fff0f0" stroke="red" points="575.25,-137.5 427.25,-137.5 427.25,-104 575.25,-104 575.25,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="435.25" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::initialize</text>
 <text xml:space="preserve" text-anchor="middle" x="501.25" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">History</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node361 -->
-<g id="edge7_Node000002_Node000361" class="edge">
-<title>Node2&#45;&gt;Node361</title>
-<g id="a_edge7_Node000002_Node000361"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node374 -->
+<g id="edge7_Node000002_Node000374" class="edge">
+<title>Node2&#45;&gt;Node374</title>
+<g id="a_edge7_Node000002_Node000374"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M366.18,-134.59C382.35,-132.92 399.43,-131.16 415.78,-129.47"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="415.87,-132.98 425.46,-128.47 415.15,-126.02 415.87,-132.98"/>
 </a>
 </g>
 </g>
-<!-- Node230 -->
-<g id="Node000230" class="node">
-<title>Node230</title>
-<g id="a_Node000230"><a xlink:href="classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" target="_top" xlink:title="Allocates a node of a reflected type and registers its control block.">
+<!-- Node245 -->
+<g id="Node000245" class="node">
+<title>Node245</title>
+<g id="a_Node000245"><a xlink:href="classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" target="_top" xlink:title="Allocates a node of a reflected type and registers its control block.">
 <polygon fill="#fff0f0" stroke="red" points="557.62,-85.5 444.88,-85.5 444.88,-52 557.62,-52 557.62,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="452.88" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="501.25" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">nodeAllocation</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node230 -->
-<g id="edge8_Node000002_Node000230" class="edge">
-<title>Node2&#45;&gt;Node230</title>
-<g id="a_edge8_Node000002_Node000230"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node245 -->
+<g id="edge8_Node000002_Node000245" class="edge">
+<title>Node2&#45;&gt;Node245</title>
+<g id="a_edge8_Node000002_Node000245"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M310.03,-132.05C332.92,-121.62 369.27,-105.78 401.75,-94.75 411.94,-91.29 422.86,-88 433.57,-85.01"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="434.44,-88.4 443.17,-82.39 432.6,-81.65 434.44,-88.4"/>
 </a>
 </g>
 </g>
-<!-- Node334 -->
-<g id="Node000334" class="node">
-<title>Node334</title>
-<g id="a_Node000334"><a xlink:href="classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" target="_top" xlink:title="Drops everything up to the last :: of a type name.">
+<!-- Node347 -->
+<g id="Node000347" class="node">
+<title>Node347</title>
+<g id="a_Node000347"><a xlink:href="classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" target="_top" xlink:title="Drops everything up to the last :: of a type name.">
 <polygon fill="white" stroke="#666666" points="557.62,-33.5 444.88,-33.5 444.88,0 557.62,0 557.62,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="452.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="501.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">stripNamespace</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node334 -->
-<g id="edge9_Node000002_Node000334" class="edge">
-<title>Node2&#45;&gt;Node334</title>
-<g id="a_edge9_Node000002_Node000334"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node347 -->
+<g id="edge9_Node000002_Node000347" class="edge">
+<title>Node2&#45;&gt;Node347</title>
+<g id="a_edge9_Node000002_Node000347"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M296.35,-131.9C314.44,-111.34 356.72,-66.63 401.75,-42.75 411.59,-37.53 422.56,-33.3 433.49,-29.9"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="434.29,-33.31 442.93,-27.18 432.35,-26.59 434.29,-33.31"/>
 </a>

@@ -1,54 +1,62 @@
 <map id="toast::INodeOwner::searchFrom" name="toast::INodeOwner::searchFrom">
-<area shape="rect" id="Node000001" title="Implements Node::search()." alt="" coords="5,213,156,258"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#ae22cef7cf8a15275bb41a26c670b6e4e" title="Frees graveyard control blocks whose last Box is gone, the engine calls it once per frame &#160;&lt;span clas..." alt="" coords="204,33,403,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,211,137,150,167,117,202,88,213,83,210,87,205,92,171,120,141,153,98,213"/>
-<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#ae9d1204844481bda3f86ff2fbec58444" title="Re&#45;assigns every reflected asset handle field that points at an asset, so it picks up a reloaded copy..." alt="" coords="228,102,379,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,211,202,163,232,151,229,156,205,168,121,214"/>
-<area shape="rect" id="Node000008" href="$classtoast_1_1INodeOwner.html#aebd69c82c017e098c059ace8e6113fe0" title="Re&#45;resolves every node&#39;s NodeInfo after a module reload." alt="" coords="228,178,378,223"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="154,221,214,213,211,216,157,226"/>
-<area shape="rect" id="Node000009" href="$classtoast_1_1INodeOwner.html#aca04da31435994da0447b93edf2079ec" title="Calls Node::reloadScripts() on every node that uses a script." alt="" coords="228,248,378,292"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="154,245,215,254,210,257,157,249"/>
-<area shape="rect" id="Node000011" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="219,534,388,579"/>
-<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="98,255,280,520,275,522,97,260"/>
-<area shape="rect" id="Node000027" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="219,780,388,824"/>
-<area shape="poly" id="edge24_Node000001_Node000027" title=" " alt="" coords="89,255,137,399,206,590,248,685,287,766,281,766,243,688,201,592,131,400,89,261"/>
-<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="472,5,580,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="376,100,402,88,426,69,450,49,474,38,471,42,452,53,429,73,404,92,380,104"/>
-<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="652,251,797,278"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="378,104,451,93,529,79,563,79,603,93,643,122,674,160,698,200,715,236,710,236,694,202,670,163,639,126,600,98,562,84,529,84,451,98,381,109"/>
-<area shape="rect" id="Node000006" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="464,107,588,134"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="378,121,451,120,447,123,381,125"/>
-<area shape="rect" id="Node000007" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="451,182,601,227"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="367,145,450,175,445,178,369,150"/>
-<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="488,181,487,172,493,163,506,158,526,156,547,158,562,166,556,167,546,163,526,161,508,163,497,167,492,173,493,182"/>
-<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="377,200,438,201,433,204,380,204"/>
-<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="378,266,638,264,634,267,380,271"/>
-<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="377,246,438,229,434,233,380,250"/>
-<area shape="rect" id="Node000010" href="$classtoast_1_1INodeOwner.html#a9ee73fcf3ab97fc88c736a564ea2138d" title="Returns whether the owner is an editor workspace in edit mode." alt="" coords="451,326,601,371"/>
-<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="368,290,449,319,444,322,370,295"/>
-<area shape="poly" id="edge14_Node000010_Node000010" title=" " alt="" coords="488,325,487,316,493,307,506,302,526,300,547,302,562,310,556,311,546,307,526,305,508,307,497,311,492,317,493,326"/>
-<area shape="rect" id="Node000012" href="$classtoast_1_1INodeOwner.html#a8d483a87c9bf701ec803ac0bb792b300" title="Gives a node a new random UID." alt="" coords="451,465,601,510"/>
-<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="376,531,440,513,435,516,379,536"/>
-<area shape="rect" id="Node000013" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="649,708,800,752"/>
-<area shape="poly" id="edge17_Node000011_Node000013" title=" " alt="" coords="388,574,509,607,602,639,648,666,689,698,683,698,645,671,600,644,507,612,388,580"/>
-<area shape="rect" id="Node000017" href="$classtoast_1_1INodeOwner.html#a1fbe70cdb278a0fe95673480df55a521" title="Tells the owner its tick schedule is out of date: a node was spawned at runtime." alt="" coords="451,654,601,699"/>
-<area shape="poly" id="edge18_Node000011_Node000017" title=" " alt="" coords="347,577,472,645,467,647,347,582"/>
-<area shape="rect" id="Node000018" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="478,747,575,774"/>
-<area shape="poly" id="edge19_Node000011_Node000018" title=" " alt="" coords="323,576,380,639,453,709,490,738,485,738,449,713,376,643,323,582"/>
-<area shape="rect" id="Node000022" href="$classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" title="Drops everything up to the last :: of a type name." alt="" coords="451,396,601,440"/>
-<area shape="poly" id="edge21_Node000011_Node000022" title=" " alt="" coords="331,532,385,492,450,450,461,446,457,449,452,455,388,496,335,536"/>
-<area shape="rect" id="Node000023" href="$classtoast_1_1INodeOwner.html#a40dddacaed8a358688f80c3eebdace0f" title="Returns base, or base 2, base 3, ... if a child of parent already has the name." alt="" coords="451,534,601,579"/>
-<area shape="poly" id="edge22_Node000011_Node000023" title=" " alt="" coords="387,554,438,555,433,558,389,559"/>
-<area shape="poly" id="edge20_Node000018_Node000018" title=" " alt="" coords="492,745,486,738,491,728,504,722,526,720,550,723,564,731,558,731,548,728,526,725,506,727,494,732,492,737,497,747"/>
-<area shape="poly" id="edge23_Node000023_Node000005" title=" " alt="" coords="585,532,599,520,623,493,643,464,676,401,700,341,715,296,718,291,705,343,681,403,648,467,627,497,603,524,588,536"/>
-<area shape="poly" id="edge28_Node000027_Node000017" title=" " alt="" coords="337,777,450,709,463,705,458,707,452,713,340,781"/>
-<area shape="poly" id="edge30_Node000027_Node000018" title=" " alt="" coords="387,784,465,771,460,773,389,789"/>
-<area shape="rect" id="Node000028" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="451,822,601,867"/>
-<area shape="poly" id="edge25_Node000027_Node000028" title=" " alt="" coords="388,815,438,827,433,828,388,821"/>
-<area shape="rect" id="Node000233" href="$classtoast_1_1INodeOwner.html#a822e1c4eaebe8bd8f270066b2f05fae0" title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent." alt="" coords="451,892,601,936"/>
-<area shape="poly" id="edge29_Node000027_Node000233" title=" " alt="" coords="347,822,452,877,464,885,459,884,450,882,346,827"/>
-<area shape="rect" id="Node000235" href="$structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="467,960,585,988"/>
-<area shape="poly" id="edge31_Node000027_Node000235" title=" " alt="" coords="323,822,377,884,413,917,452,946,462,954,457,953,450,951,410,921,373,887,321,827"/>
-<area shape="poly" id="edge27_Node000028_Node000013" title=" " alt="" coords="565,819,669,761,674,759,568,824"/>
-<area shape="poly" id="edge26_Node000028_Node000028" title=" " alt="" coords="488,820,487,812,493,803,506,798,526,796,547,798,562,807,556,806,546,803,526,801,508,803,497,807,492,813,493,823"/>
+<area shape="rect" id="Node000001" title="Implements Node::search()." alt="" coords="5,396,156,440"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a9ff7b0f2da990741feacd07b1537c685" title="Lists every live node, for the debugger." alt="" coords="228,396,378,440"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,416,215,416,211,420,157,420"/>
+<area shape="rect" id="Node000006" href="$classtoast_1_1INodeOwner.html#ae22cef7cf8a15275bb41a26c670b6e4e" title="Frees graveyard control blocks whose last Box is gone, the engine calls it once per frame &#160;&lt;span clas..." alt="" coords="204,909,403,954"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="85,438,102,538,127,674,144,744,162,807,183,859,206,895,209,899,203,899,202,898,178,862,157,809,139,745,122,675,97,539,85,443"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1INodeOwner.html#ae9d1204844481bda3f86ff2fbec58444" title="Re&#45;assigns every reflected asset handle field that points at an asset, so it picks up a reloaded copy..." alt="" coords="228,98,379,143"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="94,394,140,322,202,235,273,152,270,157,206,238,145,325,99,396"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1INodeOwner.html#aebd69c82c017e098c059ace8e6113fe0" title="Re&#45;resolves every node&#39;s NodeInfo after a module reload." alt="" coords="228,326,378,371"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="153,393,216,374,213,378,156,397"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1INodeOwner.html#aca04da31435994da0447b93edf2079ec" title="Calls Node::reloadScripts() on every node that uses a script." alt="" coords="228,249,378,294"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="102,394,147,353,202,312,229,299,226,303,205,316,150,357,107,396"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable." alt="" coords="219,617,388,662"/>
+<area shape="poly" id="edge19_Node000001_Node000014" title=" " alt="" coords="105,438,271,605,267,607,104,443"/>
+<area shape="rect" id="Node000030" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="219,840,388,884"/>
+<area shape="poly" id="edge28_Node000001_Node000030" title=" " alt="" coords="93,438,206,673,285,826,280,827,201,675,92,443"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="451,326,601,371"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,393,440,374,436,378,379,397"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="480,445,573,473"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="378,429,466,446,462,449,379,434"/>
+<area shape="rect" id="Node000005" href="$classtoast_1_1INodeOwner.html#a072187d69dc756e2a6ce2cc727d08028" title="Returns the prefab this owner is editing, so a workspace can&#39;t instance a prefab into itself." alt="" coords="649,714,800,759"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="378,399,432,393,491,394,549,405,577,416,603,432,633,459,658,491,678,527,694,564,714,638,723,700,718,698,709,639,689,566,673,529,654,494,629,462,600,436,575,421,548,411,490,399,432,398,380,404"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="488,325,487,316,493,307,506,302,526,300,547,302,562,310,556,311,546,307,526,305,508,307,497,311,492,317,493,326"/>
+<area shape="poly" id="edge11_Node000007_Node000003" title=" " alt="" coords="327,141,495,314,490,316,327,146"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/any/any_cast.html#" title=" " alt="" coords="472,107,580,134"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="378,118,459,119,455,122,381,123"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/all_any_none_of.html#" title=" " alt="" coords="652,251,797,278"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="362,96,416,81,478,72,542,74,573,81,603,93,643,122,674,160,698,200,715,236,710,236,694,202,670,163,639,126,600,97,571,86,541,79,478,77,417,86,366,100"/>
+<area shape="rect" id="Node000010" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="464,5,588,33"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="350,96,450,49,479,38,476,41,452,54,354,100"/>
+<area shape="poly" id="edge13_Node000011_Node000003" title=" " alt="" coords="377,346,438,347,433,350,380,351"/>
+<area shape="poly" id="edge16_Node000012_Node000003" title=" " alt="" coords="369,292,448,319,443,322,371,297"/>
+<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="378,268,638,264,634,268,380,272"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1INodeOwner.html#a9ee73fcf3ab97fc88c736a564ea2138d" title="Returns whether the owner is an editor workspace in edit mode." alt="" coords="451,182,601,227"/>
+<area shape="poly" id="edge17_Node000012_Node000013" title=" " alt="" coords="377,247,438,230,434,233,380,251"/>
+<area shape="poly" id="edge18_Node000013_Node000013" title=" " alt="" coords="488,181,487,172,493,163,506,158,526,156,547,158,562,166,556,167,546,163,526,161,508,163,497,167,492,173,493,182"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1INodeOwner.html#a8d483a87c9bf701ec803ac0bb792b300" title="Gives a node a new random UID." alt="" coords="451,617,601,662"/>
+<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="387,637,438,638,433,640,389,642"/>
+<area shape="rect" id="Node000016" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="649,796,800,840"/>
+<area shape="poly" id="edge21_Node000014_Node000016" title=" " alt="" coords="348,614,404,592,471,576,506,574,540,576,573,585,603,602,621,621,631,641,634,661,634,682,634,725,639,747,651,770,666,786,661,786,647,773,634,749,628,726,628,682,629,662,626,642,617,624,600,607,571,590,539,581,506,579,472,581,406,597,351,618"/>
+<area shape="rect" id="Node000020" href="$classtoast_1_1INodeOwner.html#a1fbe70cdb278a0fe95673480df55a521" title="Tells the owner its tick schedule is out of date: a node was spawned at runtime." alt="" coords="451,756,601,800"/>
+<area shape="poly" id="edge22_Node000014_Node000020" title=" " alt="" coords="333,659,388,699,452,741,462,748,457,748,450,745,385,704,333,665"/>
+<area shape="rect" id="Node000021" href="$namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" title="Queues an event of type T, built from args, for the next pollEvents()." alt="" coords="478,848,575,876"/>
+<area shape="poly" id="edge23_Node000014_Node000021" title=" " alt="" coords="321,659,377,730,413,772,453,810,489,839,484,839,449,815,410,775,373,734,320,664"/>
+<area shape="rect" id="Node000025" href="$classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" title="Drops everything up to the last :: of a type name." alt="" coords="451,686,601,731"/>
+<area shape="poly" id="edge25_Node000014_Node000025" title=" " alt="" coords="377,659,440,680,435,682,378,665"/>
+<area shape="rect" id="Node000026" href="$classtoast_1_1INodeOwner.html#a40dddacaed8a358688f80c3eebdace0f" title="Returns base, or base 2, base 3, ... if a child of parent already has the name." alt="" coords="451,497,601,542"/>
+<area shape="poly" id="edge26_Node000014_Node000026" title=" " alt="" coords="345,614,471,548,467,551,348,618"/>
+<area shape="poly" id="edge24_Node000021_Node000021" title=" " alt="" coords="492,847,486,839,491,829,504,823,526,821,550,824,564,833,558,833,548,829,526,827,506,829,494,833,492,839,497,848"/>
+<area shape="poly" id="edge27_Node000026_Node000009" title=" " alt="" coords="584,494,600,483,639,436,671,384,695,333,712,295,715,291,700,336,676,387,644,439,603,486,588,498"/>
+<area shape="poly" id="edge32_Node000030_Node000020" title=" " alt="" coords="364,836,453,805,448,808,366,841"/>
+<area shape="poly" id="edge35_Node000030_Node000021" title=" " alt="" coords="387,859,464,861,459,863,388,864"/>
+<area shape="rect" id="Node000031" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="451,1045,601,1090"/>
+<area shape="poly" id="edge29_Node000030_Node000031" title=" " alt="" coords="387,882,405,895,425,922,432,950,438,977,453,1007,480,1036,474,1034,449,1010,433,979,427,951,420,925,401,898,387,887"/>
+<area shape="rect" id="Node000250" href="$classtoast_1_1INodeOwner.html#a822e1c4eaebe8bd8f270066b2f05fae0" title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent." alt="" coords="451,952,601,996"/>
+<area shape="poly" id="edge33_Node000030_Node000250" title=" " alt="" coords="380,882,404,894,429,915,453,937,461,944,456,944,449,941,426,919,402,899,380,887"/>
+<area shape="rect" id="Node000251" href="$structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="467,900,585,928"/>
+<area shape="poly" id="edge36_Node000030_Node000251" title=" " alt="" coords="388,879,455,896,449,897,388,884"/>
+<area shape="poly" id="edge31_Node000031_Node000016" title=" " alt="" coords="560,1042,599,1007,631,968,659,927,703,855,707,852,664,929,635,971,603,1010,562,1047"/>
+<area shape="poly" id="edge30_Node000031_Node000031" title=" " alt="" coords="488,1043,487,1035,493,1026,506,1020,526,1018,547,1021,562,1030,556,1029,546,1026,526,1023,508,1025,497,1030,492,1036,493,1046"/>
+<area shape="poly" id="edge34_Node000250_Node000005" title=" " alt="" coords="587,949,599,937,613,918,620,899,624,862,627,824,634,803,647,782,661,770,666,767,651,785,639,805,633,825,629,862,625,900,618,920,603,941,589,953"/>
 </map>

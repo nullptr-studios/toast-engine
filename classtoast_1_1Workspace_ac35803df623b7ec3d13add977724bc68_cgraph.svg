@@ -189,56 +189,56 @@
 </a>
 </g>
 </g>
-<!-- Node131 -->
-<g id="Node000131" class="node">
-<title>Node131</title>
-<g id="a_Node000131"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
+<!-- Node133 -->
+<g id="Node000133" class="node">
+<title>Node133</title>
+<g id="a_Node000133"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="309.5,-264.75 207.25,-264.75 207.25,-244 309.5,-244 309.5,-264.75"/>
 <text xml:space="preserve" text-anchor="middle" x="258.38" y="-251.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::make_unique</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node131 -->
-<g id="edge35_Node000001_Node000131" class="edge">
-<title>Node1&#45;&gt;Node131</title>
-<g id="a_edge35_Node000001_Node000131"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node133 -->
+<g id="edge35_Node000001_Node000133" class="edge">
+<title>Node1&#45;&gt;Node133</title>
+<g id="a_edge35_Node000001_Node000133"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M88.74,-337.43C108.49,-319.23 142.34,-290.72 176.5,-274.38 182.75,-271.38 189.49,-268.81 196.33,-266.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="197.03,-270.05 205.63,-263.87 195.05,-263.34 197.03,-270.05"/>
 </a>
 </g>
 </g>
-<!-- Node227 -->
-<g id="Node000227" class="node">
-<title>Node227</title>
-<g id="a_Node000227"><a xlink:href="classtoast_1_1INodeOwner.html#a822e1c4eaebe8bd8f270066b2f05fae0" target="_top" xlink:title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent.">
+<!-- Node243 -->
+<g id="Node000243" class="node">
+<title>Node243</title>
+<g id="a_Node000243"><a xlink:href="classtoast_1_1INodeOwner.html#a822e1c4eaebe8bd8f270066b2f05fae0" target="_top" xlink:title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent.">
 <polygon fill="white" stroke="#666666" points="314.75,-206.12 202,-206.12 202,-172.62 314.75,-172.62 314.75,-206.12"/>
 <text xml:space="preserve" text-anchor="start" x="210" y="-192.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="258.38" y="-179.88" font-family="Helvetica,sans-Serif" font-size="10.00">seedPrefabContext</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node227 -->
-<g id="edge36_Node000001_Node000227" class="edge">
-<title>Node1&#45;&gt;Node227</title>
-<g id="a_edge36_Node000001_Node000227"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node243 -->
+<g id="edge36_Node000001_Node000243" class="edge">
+<title>Node1&#45;&gt;Node243</title>
+<g id="a_edge36_Node000001_Node000243"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M83.38,-337.41C101.58,-312.79 137.96,-266.66 176.5,-235.38 187.18,-226.71 199.7,-218.71 211.66,-211.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="213.12,-215.1 220.2,-207.21 209.75,-208.97 213.12,-215.1"/>
 </a>
 </g>
 </g>
-<!-- Node229 -->
-<g id="Node000229" class="node">
-<title>Node229</title>
-<g id="a_Node000229"><a xlink:href="namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" target="_top" xlink:title="Queues an event of type T, built from args, for the next pollEvents().">
+<!-- Node245 -->
+<g id="Node000245" class="node">
+<title>Node245</title>
+<g id="a_Node000245"><a xlink:href="namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7" target="_top" xlink:title="Queues an event of type T, built from args, for the next pollEvents().">
 <polygon fill="white" stroke="#666666" points="294.88,-97.75 221.88,-97.75 221.88,-77 294.88,-77 294.88,-97.75"/>
 <text xml:space="preserve" text-anchor="middle" x="258.38" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">event::send</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node229 -->
-<g id="edge38_Node000001_Node000229" class="edge">
-<title>Node1&#45;&gt;Node229</title>
-<g id="a_edge38_Node000001_Node000229"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node245 -->
+<g id="edge38_Node000001_Node000245" class="edge">
+<title>Node1&#45;&gt;Node245</title>
+<g id="a_edge38_Node000001_Node000245"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M78.5,-337.21C93.67,-302.4 131.11,-221.85 176.5,-163.38 193.65,-141.29 217.34,-119.82 234.65,-105.36"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="236.84,-108.1 242.36,-99.06 232.4,-102.68 236.84,-108.1"/>
 </a>
@@ -468,94 +468,94 @@
 </a>
 </g>
 </g>
-<!-- Node209 -->
-<g id="Node000209" class="node">
-<title>Node209</title>
-<g id="a_Node000209"><a xlink:href="classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" target="_top" xlink:title="Allocates a node of a reflected type and registers its control block.">
+<!-- Node225 -->
+<g id="Node000225" class="node">
+<title>Node225</title>
+<g id="a_Node000225"><a xlink:href="classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" target="_top" xlink:title="Allocates a node of a reflected type and registers its control block.">
 <polygon fill="#fff0f0" stroke="red" points="686.5,-843.12 573.75,-843.12 573.75,-809.62 686.5,-809.62 686.5,-843.12"/>
 <text xml:space="preserve" text-anchor="start" x="581.75" y="-829.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="630.12" y="-816.88" font-family="Helvetica,sans-Serif" font-size="10.00">nodeAllocation</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node209 -->
-<g id="edge32_Node000017_Node000209" class="edge">
-<title>Node17&#45;&gt;Node209</title>
-<g id="a_edge32_Node000017_Node000209"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node225 -->
+<g id="edge32_Node000017_Node000225" class="edge">
+<title>Node17&#45;&gt;Node225</title>
+<g id="a_edge32_Node000017_Node000225"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M279.69,-775.55C301.79,-793.01 338.98,-818.94 376.25,-829.38 437.47,-846.51 510.34,-843.3 562.09,-837.28"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="562.46,-840.76 571.95,-836.06 561.6,-833.82 562.46,-840.76"/>
 </a>
 </g>
 </g>
-<!-- Node211 -->
-<g id="Node000211" class="node">
-<title>Node211</title>
-<g id="a_Node000211"><a xlink:href="classtoast_1_1INodeOwner.html#afd1d8e899216b726418fd44cc525d5b5" target="_top" xlink:title="Links deserialized nodes into a tree and resolves everything that refers to other nodes.">
+<!-- Node227 -->
+<g id="Node000227" class="node">
+<title>Node227</title>
+<g id="a_Node000227"><a xlink:href="classtoast_1_1INodeOwner.html#afd1d8e899216b726418fd44cc525d5b5" target="_top" xlink:title="Links deserialized nodes into a tree and resolves everything that refers to other nodes.">
 <polygon fill="#fff0f0" stroke="red" points="513.38,-1052.12 400.62,-1052.12 400.62,-1018.62 513.38,-1018.62 513.38,-1052.12"/>
 <text xml:space="preserve" text-anchor="start" x="408.62" y="-1038.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-1025.88" font-family="Helvetica,sans-Serif" font-size="10.00">buildTree</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node211 -->
-<g id="edge21_Node000017_Node000211" class="edge">
-<title>Node17&#45;&gt;Node211</title>
-<g id="a_edge21_Node000017_Node000211"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node227 -->
+<g id="edge21_Node000017_Node000227" class="edge">
+<title>Node17&#45;&gt;Node227</title>
+<g id="a_edge21_Node000017_Node000227"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M267.03,-775.37C291.54,-829.65 366.99,-995.76 376.25,-1004.38 380.49,-1008.32 385.29,-1011.78 390.38,-1014.82"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="388.65,-1017.86 399.12,-1019.44 391.92,-1011.67 388.65,-1017.86"/>
 </a>
 </g>
 </g>
-<!-- Node155 -->
-<g id="Node000155" class="node">
-<title>Node155</title>
-<g id="a_Node000155"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html#" xlink:title=" ">
+<!-- Node157 -->
+<g id="Node000157" class="node">
+<title>Node157</title>
+<g id="a_Node000157"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="677.12,-1022.75 583.12,-1022.75 583.12,-1002 677.12,-1002 677.12,-1022.75"/>
 <text xml:space="preserve" text-anchor="middle" x="630.12" y="-1009.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::ranges::find</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node155 -->
-<g id="edge26_Node000017_Node000155" class="edge">
-<title>Node17&#45;&gt;Node155</title>
-<g id="a_edge26_Node000017_Node000155"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node157 -->
+<g id="edge26_Node000017_Node000157" class="edge">
+<title>Node17&#45;&gt;Node157</title>
+<g id="a_edge26_Node000017_Node000157"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M266.38,-775.36C285.66,-821.27 340.42,-946.07 376.25,-971.38 406.88,-993.01 506.88,-1003.93 571.57,-1008.87"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="571.07,-1012.34 581.3,-1009.58 571.59,-1005.36 571.07,-1012.34"/>
 </a>
 </g>
 </g>
-<!-- Node223 -->
-<g id="Node000223" class="node">
-<title>Node223</title>
-<g id="a_Node000223"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/equal.html#" xlink:title=" ">
+<!-- Node239 -->
+<g id="Node000239" class="node">
+<title>Node239</title>
+<g id="a_Node000239"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/equal.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="508.5,-768.75 405.5,-768.75 405.5,-748 508.5,-748 508.5,-768.75"/>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-755.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::ranges::equal</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node223 -->
-<g id="edge24_Node000017_Node000223" class="edge">
-<title>Node17&#45;&gt;Node223</title>
-<g id="a_edge24_Node000017_Node000223"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node239 -->
+<g id="edge24_Node000017_Node000239" class="edge">
+<title>Node17&#45;&gt;Node239</title>
+<g id="a_edge24_Node000017_Node000239"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M315.19,-758.38C339.71,-758.38 368.59,-758.38 393.8,-758.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="393.57,-761.88 403.57,-758.38 393.57,-754.88 393.57,-761.88"/>
 </a>
 </g>
 </g>
-<!-- Node224 -->
-<g id="Node000224" class="node">
-<title>Node224</title>
-<g id="a_Node000224"><a xlink:href="classassets_1_1AssetManager.html#a352f8eab5e30bac2eab41b1e73516353" target="_top" xlink:title="Returns the virtual path of uid.">
+<!-- Node240 -->
+<g id="Node000240" class="node">
+<title>Node240</title>
+<g id="a_Node000240"><a xlink:href="classassets_1_1AssetManager.html#a352f8eab5e30bac2eab41b1e73516353" target="_top" xlink:title="Returns the virtual path of uid.">
 <polygon fill="white" stroke="#666666" points="518.62,-730.12 395.38,-730.12 395.38,-696.62 518.62,-696.62 518.62,-730.12"/>
 <text xml:space="preserve" text-anchor="start" x="403.38" y="-716.62" font-family="Helvetica,sans-Serif" font-size="10.00">assets::AssetManager</text>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-703.88" font-family="Helvetica,sans-Serif" font-size="10.00">::getURI</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node224 -->
-<g id="edge27_Node000017_Node000224" class="edge">
-<title>Node17&#45;&gt;Node224</title>
-<g id="a_edge27_Node000017_Node000224"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node240 -->
+<g id="edge27_Node000017_Node000240" class="edge">
+<title>Node17&#45;&gt;Node240</title>
+<g id="a_edge27_Node000017_Node000240"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M315.19,-745.6C336.66,-740.69 361.47,-735.01 384.23,-729.8"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="384.77,-733.27 393.74,-727.62 383.21,-726.44 384.77,-733.27"/>
 </a>
@@ -580,203 +580,203 @@
 </a>
 </g>
 </g>
-<!-- Node130 -->
-<g id="Node000130" class="node">
-<title>Node130</title>
-<g id="a_Node000130"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html#" xlink:title=" ">
+<!-- Node132 -->
+<g id="Node000132" class="node">
+<title>Node132</title>
+<g id="a_Node000132"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="508.12,-626.75 405.88,-626.75 405.88,-606 508.12,-606 508.12,-626.75"/>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-613.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::make_shared</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node130 -->
-<g id="edge30_Node000017_Node000130" class="edge">
-<title>Node17&#45;&gt;Node130</title>
-<g id="a_edge30_Node000017_Node000130"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node132 -->
+<g id="edge30_Node000017_Node000132" class="edge">
+<title>Node17&#45;&gt;Node132</title>
+<g id="a_edge30_Node000017_Node000132"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M270.46,-741.51C289.02,-714.69 329.02,-662.57 376.25,-635.38 381.94,-632.1 388.17,-629.39 394.56,-627.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="395.43,-630.54 403.94,-624.23 393.36,-623.85 395.43,-630.54"/>
 </a>
 </g>
 </g>
-<!-- Node225 -->
-<g id="Node000225" class="node">
-<title>Node225</title>
-<g id="a_Node000225"><a xlink:href="classscripting_1_1LuaState.html#ac1ae104f5ce89ac2b851875f873aae30" target="_top" xlink:title=" ">
+<!-- Node241 -->
+<g id="Node000241" class="node">
+<title>Node241</title>
+<g id="a_Node000241"><a xlink:href="classscripting_1_1LuaState.html#ac1ae104f5ce89ac2b851875f873aae30" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="510.38,-588.12 403.62,-588.12 403.62,-554.62 510.38,-554.62 510.38,-588.12"/>
 <text xml:space="preserve" text-anchor="start" x="411.62" y="-574.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-561.88" font-family="Helvetica,sans-Serif" font-size="10.00">::newGroup</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node225 -->
-<g id="edge31_Node000017_Node000225" class="edge">
-<title>Node17&#45;&gt;Node225</title>
-<g id="a_edge31_Node000017_Node000225"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node241 -->
+<g id="edge31_Node000017_Node000241" class="edge">
+<title>Node17&#45;&gt;Node241</title>
+<g id="a_edge31_Node000017_Node000241"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M267.21,-741.3C283.09,-708.56 322.21,-636.7 376.25,-597.38 381.46,-593.59 387.24,-590.33 393.25,-587.54"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="394.23,-590.92 402.12,-583.85 391.54,-584.46 394.23,-590.92"/>
 </a>
 </g>
 </g>
-<!-- Node226 -->
-<g id="Node000226" class="node">
-<title>Node226</title>
-<g id="a_Node000226"><a xlink:href="classtoast_1_1ThreadPool.html#aae3141110c30bd3f89e280ad238346f2" target="_top" xlink:title="Returns true when called from one of the pool&#39;s workers.">
+<!-- Node242 -->
+<g id="Node000242" class="node">
+<title>Node242</title>
+<g id="a_Node000242"><a xlink:href="classtoast_1_1ThreadPool.html#aae3141110c30bd3f89e280ad238346f2" target="_top" xlink:title="Returns true when called from one of the pool&#39;s workers.">
 <polygon fill="white" stroke="#666666" points="510.75,-536.12 403.25,-536.12 403.25,-502.62 510.75,-502.62 510.75,-536.12"/>
 <text xml:space="preserve" text-anchor="start" x="411.25" y="-522.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::ThreadPool::</text>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-509.88" font-family="Helvetica,sans-Serif" font-size="10.00">onWorkerThread</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node226 -->
-<g id="edge33_Node000017_Node000226" class="edge">
-<title>Node17&#45;&gt;Node226</title>
-<g id="a_edge33_Node000017_Node000226"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node242 -->
+<g id="edge33_Node000017_Node000242" class="edge">
+<title>Node17&#45;&gt;Node242</title>
+<g id="a_edge33_Node000017_Node000242"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M264.03,-741.2C275.81,-700.93 310.65,-599.75 376.25,-545.38 381.21,-541.27 386.83,-537.8 392.74,-534.88"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="393.73,-538.27 401.5,-531.07 390.94,-531.85 393.73,-538.27"/>
 </a>
 </g>
 </g>
-<!-- Node156 -->
-<g id="Node000156" class="node">
-<title>Node156</title>
-<g id="a_Node000156"><a xlink:href="classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" target="_top" xlink:title=" ">
+<!-- Node158 -->
+<g id="Node000158" class="node">
+<title>Node158</title>
+<g id="a_Node000158"><a xlink:href="classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="510.38,-484.12 403.62,-484.12 403.62,-450.62 510.38,-450.62 510.38,-484.12"/>
 <text xml:space="preserve" text-anchor="start" x="411.62" y="-470.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-457.88" font-family="Helvetica,sans-Serif" font-size="10.00">::ownsAnyState</text>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node156 -->
-<g id="edge34_Node000017_Node000156" class="edge">
-<title>Node17&#45;&gt;Node156</title>
-<g id="a_edge34_Node000017_Node000156"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node158 -->
+<g id="edge34_Node000017_Node000158" class="edge">
+<title>Node17&#45;&gt;Node158</title>
+<g id="a_edge34_Node000017_Node000158"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M261.98,-741.32C270.01,-694.63 298.68,-563.53 376.25,-493.38 381.16,-488.93 386.85,-485.25 392.87,-482.19"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="394.14,-485.46 401.88,-478.23 391.32,-479.05 394.14,-485.46"/>
 </a>
 </g>
 </g>
-<!-- Node23&#45;&gt;Node209 -->
-<g id="edge20_Node000023_Node000209" class="edge">
-<title>Node23&#45;&gt;Node209</title>
-<g id="a_edge20_Node000023_Node000209"><a xlink:title=" ">
+<!-- Node23&#45;&gt;Node225 -->
+<g id="edge20_Node000023_Node000225" class="edge">
+<title>Node23&#45;&gt;Node225</title>
+<g id="a_edge20_Node000023_Node000225"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M513.56,-810.84C529.1,-812.93 546.15,-815.22 562.28,-817.39"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="561.38,-820.8 571.76,-818.66 562.31,-813.86 561.38,-820.8"/>
 </a>
 </g>
 </g>
-<!-- Node211&#45;&gt;Node6 -->
-<g id="edge22_Node000211_Node000006" class="edge">
-<title>Node211&#45;&gt;Node6</title>
-<g id="a_edge22_Node000211_Node000006"><a xlink:title=" ">
+<!-- Node227&#45;&gt;Node6 -->
+<g id="edge22_Node000227_Node000006" class="edge">
+<title>Node227&#45;&gt;Node6</title>
+<g id="a_edge22_Node000227_Node000006"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M513.59,-1051.57C521.82,-1054.52 530.1,-1057.8 537.75,-1061.38 561.66,-1072.53 586.97,-1088.7 604.87,-1100.97"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="602.8,-1103.79 613.01,-1106.64 606.8,-1098.05 602.8,-1103.79"/>
 </a>
 </g>
 </g>
-<!-- Node211&#45;&gt;Node155 -->
-<g id="edge23_Node000211_Node000155" class="edge">
-<title>Node211&#45;&gt;Node155</title>
-<g id="a_edge23_Node000211_Node000155"><a xlink:title=" ">
+<!-- Node227&#45;&gt;Node157 -->
+<g id="edge23_Node000227_Node000157" class="edge">
+<title>Node227&#45;&gt;Node157</title>
+<g id="a_edge23_Node000227_Node000157"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M513.56,-1027.91C532.07,-1025.42 552.72,-1022.64 571.39,-1020.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="571.77,-1023.61 581.22,-1018.81 570.84,-1016.68 571.77,-1023.61"/>
 </a>
 </g>
 </g>
-<!-- Node228 -->
-<g id="Node000228" class="node">
-<title>Node228</title>
-<g id="a_Node000228"><a xlink:href="classtoast_1_1INodeOwner.html#a072187d69dc756e2a6ce2cc727d08028" target="_top" xlink:title="Returns the prefab this owner is editing, so a workspace can&#39;t instance a prefab into itself.">
+<!-- Node244 -->
+<g id="Node000244" class="node">
+<title>Node244</title>
+<g id="a_Node000244"><a xlink:href="classtoast_1_1INodeOwner.html#a072187d69dc756e2a6ce2cc727d08028" target="_top" xlink:title="Returns the prefab this owner is editing, so a workspace can&#39;t instance a prefab into itself.">
 <polygon fill="white" stroke="#666666" points="513.38,-186.12 400.62,-186.12 400.62,-152.62 513.38,-152.62 513.38,-186.12"/>
 <text xml:space="preserve" text-anchor="start" x="408.62" y="-172.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-159.88" font-family="Helvetica,sans-Serif" font-size="10.00">owningPrefabUid</text>
 </a>
 </g>
 </g>
-<!-- Node227&#45;&gt;Node228 -->
-<g id="edge37_Node000227_Node000228" class="edge">
-<title>Node227&#45;&gt;Node228</title>
-<g id="a_edge37_Node000227_Node000228"><a xlink:title=" ">
+<!-- Node243&#45;&gt;Node244 -->
+<g id="edge37_Node000243_Node000244" class="edge">
+<title>Node243&#45;&gt;Node244</title>
+<g id="a_edge37_Node000243_Node000244"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M315.19,-183.7C338.23,-181.35 365.11,-178.62 389.18,-176.17"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="389.28,-179.68 398.88,-175.19 388.57,-172.72 389.28,-179.68"/>
 </a>
 </g>
 </g>
-<!-- Node229&#45;&gt;Node229 -->
-<g id="edge44_Node000229_Node000229" class="edge">
-<title>Node229&#45;&gt;Node229</title>
-<g id="a_edge44_Node000229_Node000229"><a xlink:title=" ">
+<!-- Node245&#45;&gt;Node245 -->
+<g id="edge44_Node000245_Node000245" class="edge">
+<title>Node245&#45;&gt;Node245</title>
+<g id="a_edge44_Node000245_Node000245"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M228.06,-98.15C215.94,-106.81 226.04,-115.75 258.38,-115.75 276.06,-115.75 287.09,-113.08 291.48,-109.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="294.89,-108.46 289.06,-99.62 288.1,-110.17 294.89,-108.46"/>
 </a>
 </g>
 </g>
-<!-- Node230 -->
-<g id="Node000230" class="node">
-<title>Node230</title>
-<g id="a_Node000230"><a xlink:href="namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" target="_top" xlink:title="Allocates room for one event in the current queue buffer and queues it.">
+<!-- Node246 -->
+<g id="Node000246" class="node">
+<title>Node246</title>
+<g id="a_Node000246"><a xlink:href="namespaceevent_1_1__detail.html#a2a915beb8f6cdf94b2409f5063c193c9" target="_top" xlink:title="Allocates room for one event in the current queue buffer and queues it.">
 <polygon fill="white" stroke="#666666" points="520.88,-116.75 393.12,-116.75 393.12,-96 520.88,-96 520.88,-116.75"/>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-103.25" font-family="Helvetica,sans-Serif" font-size="10.00">event::_detail::allocate</text>
 </a>
 </g>
 </g>
-<!-- Node229&#45;&gt;Node230 -->
-<g id="edge39_Node000229_Node000230" class="edge">
-<title>Node229&#45;&gt;Node230</title>
-<g id="a_edge39_Node000229_Node000230"><a xlink:title=" ">
+<!-- Node245&#45;&gt;Node246 -->
+<g id="edge39_Node000245_Node000246" class="edge">
+<title>Node245&#45;&gt;Node246</title>
+<g id="a_edge39_Node000245_Node000246"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M294.98,-90.82C319.12,-93.15 351.92,-96.32 381.62,-99.19"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="381.02,-102.65 391.31,-100.12 381.7,-95.68 381.02,-102.65"/>
 </a>
 </g>
 </g>
-<!-- Node231 -->
-<g id="Node000231" class="node">
-<title>Node231</title>
-<g id="a_Node000231"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/utility/forward.html#" xlink:title=" ">
+<!-- Node247 -->
+<g id="Node000247" class="node">
+<title>Node247</title>
+<g id="a_Node000247"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/utility/forward.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="494.25,-77.75 419.75,-77.75 419.75,-57 494.25,-57 494.25,-77.75"/>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-64.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::forward</text>
 </a>
 </g>
 </g>
-<!-- Node229&#45;&gt;Node231 -->
-<g id="edge41_Node000229_Node000231" class="edge">
-<title>Node229&#45;&gt;Node231</title>
-<g id="a_edge41_Node000229_Node000231"><a xlink:title=" ">
+<!-- Node245&#45;&gt;Node247 -->
+<g id="edge41_Node000245_Node000247" class="edge">
+<title>Node245&#45;&gt;Node247</title>
+<g id="a_edge41_Node000245_Node000247"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M294.98,-83.75C326.6,-80.54 373.07,-75.81 407.97,-72.26"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="408.22,-75.75 417.82,-71.26 407.52,-68.79 408.22,-75.75"/>
 </a>
 </g>
 </g>
-<!-- Node232 -->
-<g id="Node000232" class="node">
-<title>Node232</title>
-<g id="a_Node000232"><a xlink:href="namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" target="_top" xlink:title=" ">
+<!-- Node248 -->
+<g id="Node000248" class="node">
+<title>Node248</title>
+<g id="a_Node000248"><a xlink:href="namespaceevent_1_1__detail.html#abe4c2b6e687b872fec5ae0dbf439d870" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="531.75,-20.75 382.25,-20.75 382.25,0 531.75,0 531.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="457" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">event::_detail::queueMutex</text>
 </a>
 </g>
 </g>
-<!-- Node229&#45;&gt;Node232 -->
-<g id="edge42_Node000229_Node000232" class="edge">
-<title>Node229&#45;&gt;Node232</title>
-<g id="a_edge42_Node000229_Node000232"><a xlink:title=" ">
+<!-- Node245&#45;&gt;Node248 -->
+<g id="edge42_Node000245_Node000248" class="edge">
+<title>Node245&#45;&gt;Node248</title>
+<g id="a_edge42_Node000245_Node000248"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M287.13,-76.51C321.38,-63.09 379.79,-40.22 418.14,-25.2"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="418.94,-28.65 426.98,-21.74 416.39,-22.13 418.94,-28.65"/>
 </a>
 </g>
 </g>
-<!-- Node230&#45;&gt;Node230 -->
-<g id="edge40_Node000230_Node000230" class="edge">
-<title>Node230&#45;&gt;Node230</title>
-<g id="a_edge40_Node000230_Node000230"><a xlink:title=" ">
+<!-- Node246&#45;&gt;Node246 -->
+<g id="edge40_Node000246_Node000246" class="edge">
+<title>Node246&#45;&gt;Node246</title>
+<g id="a_edge40_Node000246_Node000246"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M429.1,-117.15C417.95,-125.81 427.24,-134.75 457,-134.75 473.27,-134.75 483.43,-132.08 487.46,-128.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="490.9,-127.57 485.24,-118.62 484.08,-129.15 490.9,-127.57"/>
 </a>
 </g>
 </g>
-<!-- Node232&#45;&gt;Node232 -->
-<g id="edge43_Node000232_Node000232" class="edge">
-<title>Node232&#45;&gt;Node232</title>
-<g id="a_edge43_Node000232_Node000232"><a xlink:title=" ">
+<!-- Node248&#45;&gt;Node248 -->
+<g id="edge43_Node000248_Node000248" class="edge">
+<title>Node248&#45;&gt;Node248</title>
+<g id="a_edge43_Node000248_Node000248"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M429.1,-21.15C417.95,-29.81 427.24,-38.75 457,-38.75 473.27,-38.75 483.43,-36.08 487.46,-32.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="490.9,-31.57 485.24,-22.62 484.08,-33.15 490.9,-31.57"/>
 </a>

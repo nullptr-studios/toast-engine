@@ -1,0 +1,14 @@
+<map id="toast_debug_start_game" name="toast_debug_start_game">
+<area shape="rect" id="Node000001" title="toast_debug_start() for a packaged game, which has no project folder to write in" alt="" coords="5,113,188,141"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="54,113,47,104,53,95,70,89,97,87,126,89,143,97,138,99,124,94,96,92,71,94,56,99,53,104,59,112"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1uri.html#ac3be46c6ac03a3c6126a8e1829a1ca06" title="Lists the current core:// mounts." alt="" coords="263,29,426,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,111,176,88,235,66,262,60,257,63,237,71,179,93,129,115"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="273,105,416,150"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="188,125,260,126,255,128,188,130"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1DebugServer.html#abf2b18949e7ece0a8960fad0d459ef78" title="Starts listening and writes the info file clients connect with." alt="" coords="236,174,453,219"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="149,139,250,168,245,171,148,144"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="305,28,300,20,305,11,320,5,344,3,371,5,387,14,381,14,369,10,344,8,321,10,308,15,305,20,311,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="302,103,300,95,307,86,322,80,344,78,369,81,385,90,379,90,367,86,344,83,323,85,310,90,305,96,306,106"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="501,183,637,210"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="453,194,488,196,483,197,454,199"/>
+</map>

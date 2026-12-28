@@ -14,10 +14,10 @@
 <area shape="poly" id="edge9_Node000002_Node000044" title=" " alt="" coords="509,203,559,211,553,211,510,208"/>
 <area shape="rect" id="Node000045" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="583,269,724,314"/>
 <area shape="poly" id="edge10_Node000002_Node000045" title=" " alt="" coords="455,213,558,255,577,264,571,263,556,259,455,219"/>
-<area shape="rect" id="Node000048" href="$namespacetoast_1_1modules.html#a69977d05157c222b6bd1be89ac090fa3" title="Runs every unload step for id, then drops the steps id registered." alt="" coords="568,362,739,390"/>
-<area shape="poly" id="edge11_Node000002_Node000048" title=" " alt="" coords="424,213,484,267,558,324,609,355,604,354,556,329,481,271,423,218"/>
+<area shape="rect" id="Node000049" href="$namespacetoast_1_1modules.html#a69977d05157c222b6bd1be89ac090fa3" title="Runs every unload step for id, then drops the steps id registered." alt="" coords="568,362,739,390"/>
+<area shape="poly" id="edge11_Node000002_Node000049" title=" " alt="" coords="424,213,484,267,558,324,609,355,604,354,556,329,481,271,423,218"/>
 <area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="607,28,605,19,613,10,629,5,654,3,680,5,698,14,693,14,679,10,654,8,630,10,616,15,610,21,612,30"/>
 <area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="740,60,786,67,781,68,741,65"/>
 <area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="859,67,852,60,858,50,875,44,902,42,931,44,948,53,942,53,929,50,901,47,876,49,861,54,858,59,864,69"/>
-<area shape="poly" id="edge12_Node000048_Node000048" title=" " alt="" coords="611,360,605,353,610,343,627,337,654,335,683,338,700,347,695,346,681,343,654,340,628,342,613,347,610,353,616,362"/>
+<area shape="poly" id="edge12_Node000049_Node000049" title=" " alt="" coords="611,360,605,353,610,343,627,337,654,335,683,338,700,347,695,346,681,343,654,340,628,342,613,347,610,353,616,362"/>
 </map>

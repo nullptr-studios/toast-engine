@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="570" data-view-height="269" data-section-id="dynsection-10">
+<svg id="graph" class="graph" data-view-width="570" data-view-height="269" data-section-id="dynsection-14">
 <g id="viewport">
 <title>logging::_detail::cachedLine</title>
 <!-- Node1 -->
@@ -134,8 +134,8 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="namespacelogging_1_1__detail.html#a9e39adf37ef740ff66a0acf6ae60588c" target="_top" xlink:title="Asks cpptrace to load symbols for module, once per module base.">
-<polygon fill="white" stroke="#666666" points="561.75,-147.12 377,-147.12 377,-126.38 561.75,-126.38 561.75,-147.12"/>
+<g id="a_Node000005"><a xlink:href="namespacelogging_1_1__detail.html#a5fd64482af7cd61fa177fe05b1453141" target="_top" xlink:title="Asks cpptrace to load symbols for module, once per module base.">
+<polygon fill="#fff0f0" stroke="red" points="561.75,-147.12 377,-147.12 377,-126.38 561.75,-126.38 561.75,-147.12"/>
 <text xml:space="preserve" text-anchor="middle" x="469.38" y="-133.62" font-family="Helvetica,sans-Serif" font-size="10.00">logging::_detail::loadSymbolsOnce</text>
 </a>
 </g>
@@ -149,38 +149,38 @@
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="namespacelogging_1_1__detail.html#ad98989f7f56b9ba0740623371f0ecada" target="_top" xlink:title="Finds the module containing address.">
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="namespacelogging_1_1__detail.html#ad98989f7f56b9ba0740623371f0ecada" target="_top" xlink:title="Finds the module containing address.">
 <polygon fill="white" stroke="#666666" points="541.88,-90.12 396.88,-90.12 396.88,-69.38 541.88,-69.38 541.88,-90.12"/>
 <text xml:space="preserve" text-anchor="middle" x="469.38" y="-76.62" font-family="Helvetica,sans-Serif" font-size="10.00">logging::_detail::moduleOf</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node6 -->
-<g id="edge8_Node000002_Node000006" class="edge">
-<title>Node2&#45;&gt;Node6</title>
-<g id="a_edge8_Node000002_Node000006"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node8 -->
+<g id="edge8_Node000002_Node000008" class="edge">
+<title>Node2&#45;&gt;Node8</title>
+<g id="a_edge8_Node000002_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M304.04,-125.89C336.63,-116.74 383.48,-103.59 418.82,-93.66"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="419.72,-97.05 428.4,-90.97 417.83,-90.31 419.72,-97.05"/>
 </a>
 </g>
 </g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="namespacelogging_1_1__detail.html#af6e6c340010819d660325d506a859cf1" target="_top" xlink:title="Resolves one address with cpptrace.">
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="namespacelogging_1_1__detail.html#af6e6c340010819d660325d506a859cf1" target="_top" xlink:title="Resolves one address with cpptrace.">
 <polygon fill="white" stroke="#666666" points="535.88,-33.5 402.88,-33.5 402.88,0 535.88,0 535.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="410.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">logging::_detail::resolve</text>
 <text xml:space="preserve" text-anchor="middle" x="469.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Frame</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node7 -->
-<g id="edge10_Node000002_Node000007" class="edge">
-<title>Node2&#45;&gt;Node7</title>
-<g id="a_edge10_Node000002_Node000007"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node9 -->
+<g id="edge10_Node000002_Node000009" class="edge">
+<title>Node2&#45;&gt;Node9</title>
+<g id="a_edge10_Node000002_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M279.73,-125.95C300.56,-110.52 340.65,-81.72 377,-60.75 390.37,-53.04 405.3,-45.45 419.15,-38.8"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="420.57,-42 428.12,-34.56 417.58,-35.67 420.57,-42"/>
 </a>
@@ -204,19 +204,19 @@
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node6 -->
-<g id="edge9_Node000006_Node000006" class="edge">
-<title>Node6&#45;&gt;Node6</title>
-<g id="a_edge9_Node000006_Node000006"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node8 -->
+<g id="edge9_Node000008_Node000008" class="edge">
+<title>Node8&#45;&gt;Node8</title>
+<g id="a_edge9_Node000008_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M436.34,-90.52C423.13,-99.18 434.14,-108.12 469.38,-108.12 488.64,-108.12 500.67,-105.45 505.45,-101.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="508.83,-100.7 502.81,-91.98 502.08,-102.55 508.83,-100.7"/>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node7 -->
-<g id="edge11_Node000007_Node000007" class="edge">
-<title>Node7&#45;&gt;Node7</title>
-<g id="a_edge11_Node000007_Node000007"><a xlink:title=" ">
+<!-- Node9&#45;&gt;Node9 -->
+<g id="edge11_Node000009_Node000009" class="edge">
+<title>Node9&#45;&gt;Node9</title>
+<g id="a_edge11_Node000009_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M432.52,-33.91C426.26,-43.12 438.54,-51.5 469.38,-51.5 486.48,-51.5 497.87,-48.92 503.56,-45.05"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="506.95,-45.93 505.87,-35.39 500.14,-44.3 506.95,-45.93"/>
 </a>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -149,11 +149,12 @@ Changes", <b>Save All</b>). Then a loader lists each step as it runs.</p>
 <object type="image/svg+xml" data="start_game_ship_loader.svg" style="pointer-events: none;"></object>
 <div class="caption">
 The build loader at step 7 of 8. The level, the coin prefab and the rest of assets:// are packed, and the packer reports the file count and compression (1). Now the scenes that ship with the extensions are being baked to binary (2) before they go into core.pak. The bar (3) counts steps</div></div>
-<p>When it closes, the game is in <span class="tt">coin_rush/build/</span>. Open that folder and run <span class="tt">player.exe</span>. The window is titled with the project's name, "Coin Rush", and the game starts straight into the arena. F11 toggles fullscreen.</p>
+<p>When it closes, the game is in <span class="tt">coin_rush/build/</span>. Open that folder and run <span class="tt">player.exe</span>. The game starts straight into the arena. F11 toggles fullscreen.</p>
+<p>The title bar has the name of the project, its version and the frame rate. The last two are for you and not for your players, so go to <b>Project Settings &gt; Game &gt; Window</b>, change <b>Title</b> to <span class="tt">$project</span> and build again.</p>
 <div class="image">
 <object type="image/svg+xml" data="start_game_ship_running.svg" style="pointer-events: none;"></object>
 <div class="caption">
-The shipped build running from build/player.exe, with no editor anywhere: the window takes the project's name (1), and the HUD and rules work the same as in play mode (2)</div></div>
+The shipped build running from build/player.exe, with no editor anywhere: the window takes its title from the project (1), and the HUD and rules work the same as in play mode (2)</div></div>
 <p>That folder is the whole game. Copy it to another Windows PC with a Vulkan driver and it runs: the player is a self-contained .NET executable, so the other machine doesn't need .NET installed.</p>
 <dl class="section warning"><dt>Warning</dt><dd>Read this before you send a build to anyone. The engine starts <span class="tt">log_server.exe</span> next to itself, and when a session ends the log server uploads that session's log to our server (<span class="tt"><a href="http://kenzo.nullptr.es:8080">http://kenzo.nullptr.es:8080</a></span>), including the machine's host name and the user's account name. We use it to collect logs from our own testers. For your players, either delete <span class="tt">log_server.exe</span> from <span class="tt">build/</span> before shipping (the game still runs, its logs just go nowhere), or make sure <span class="tt">KENZO_NO_UPLOAD=1</span> is set in the environment the game runs in. <span class="tt">KENZO_REMOTE_URL</span> points uploads at your own server instead. <a class="el" href="manual_logging.html" title="Logging, diagnostics and profiling">Logging, diagnostics and profiling</a> has the details.</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="whats-in-the-folder"></a>
@@ -209,7 +210,7 @@ When the build refuses</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Message  </th><th class="markdownTableHeadNone">Fix  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">"Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs"  </td><td class="markdownTableBodyNone">Pick a downloaded SDK, which has both. In a build of your own, <span class="tt">xmake build -a</span> makes them (<a class="el" href="start_build.html" title="Building from source">Building from source</a>)  </td></tr>
+<td class="markdownTableBodyNone">"Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs"  </td><td class="markdownTableBodyNone">Pick a downloaded SDK, which has both. In a build of your own, <span class="tt">xmake</span> makes them (<a class="el" href="start_build.html" title="Building from source">Building from source</a>)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">"packer exited with code N for ..."  </td><td class="markdownTableBodyNone">The packer couldn't read a file. The lines above it in the build log say which  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -257,7 +258,7 @@ You made a game</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li><li class="navelem"><a href="tutorial_coin_rush.html">Your first game: Coin Rush</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

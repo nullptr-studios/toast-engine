@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -179,11 +179,11 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l00985">985</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l00992">992</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l00985">apply()</a>, <a class="el" href="lua_8cpp_source.html#l00309">toast::lua::_detail::applyEntry()</a>, <a class="el" href="lua_8cpp_source.html#l00289">toast::lua::_detail::installMetatable()</a>, and <a class="el" href="lua_8cpp_source.html#l00095">toast::lua::_detail::state()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l00992">apply()</a>, <a class="el" href="lua_8cpp_source.html#l00315">toast::lua::_detail::applyEntry()</a>, <a class="el" href="lua_8cpp_source.html#l00295">toast::lua::_detail::installMetatable()</a>, and <a class="el" href="lua_8cpp_source.html#l00096">toast::lua::_detail::state()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l00985">apply()</a>, and <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l00992">apply()</a>, and <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -229,11 +229,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The converter, or nullptr if nobody registered that type; the pointer stays valid until the owning module unloads </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l00997">997</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01004">1004</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l00997">converterFor()</a>, and <a class="el" href="lua_8cpp_source.html#l00095">toast::lua::_detail::state()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01004">converterFor()</a>, and <a class="el" href="lua_8cpp_source.html#l00096">toast::lua::_detail::state()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l00997">converterFor()</a>, <a class="el" href="lua_8cpp_source.html#l01028">getAny()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l00118">scripting::_detail::luaArgToAny()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01004">converterFor()</a>, <a class="el" href="lua_8cpp_source.html#l01035">getAny()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l00119">scripting::_detail::luaArgToAny()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -276,11 +276,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if a converter took it and pushed one value; false if nothing matched and the stack is unchanged </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01007">1007</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01014">1014</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01007">pushAny()</a>, and <a class="el" href="lua_8cpp_source.html#l00095">toast::lua::_detail::state()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01014">pushAny()</a>, and <a class="el" href="lua_8cpp_source.html#l00096">toast::lua::_detail::state()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l00348">scripting::_detail::anyReturnToLuaRef()</a>, and <a class="el" href="lua_8cpp_source.html#l01007">pushAny()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l00349">scripting::_detail::anyReturnToLuaRef()</a>, and <a class="el" href="lua_8cpp_source.html#l01014">pushAny()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -335,11 +335,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The value, or nullopt if no converter is registered; throws <a class="el" href="classtoast_1_1lua_1_1Error.html" title="Throw from a bound function to raise a Lua error with your message.">toast::lua::Error</a> if the Lua value has the wrong shape </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01028">1028</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01035">1035</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l00997">converterFor()</a>, and <a class="el" href="lua_8cpp_source.html#l01028">getAny()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01004">converterFor()</a>, and <a class="el" href="lua_8cpp_source.html#l01035">getAny()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01028">getAny()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l00118">scripting::_detail::luaArgToAny()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01035">getAny()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l00119">scripting::_detail::luaArgToAny()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -388,11 +388,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of values the hook pushed, 0 if none of them claimed the key </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01313">1313</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01320">1320</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01057">toast::lua::_detail::nodeHooks()</a>, <a class="el" href="lua_8cpp_source.html#l01313">nodeIndex()</a>, and <a class="el" href="lua_8cpp_source.html#l00095">toast::lua::_detail::state()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01064">toast::lua::_detail::nodeHooks()</a>, <a class="el" href="lua_8cpp_source.html#l01320">nodeIndex()</a>, and <a class="el" href="lua_8cpp_source.html#l00096">toast::lua::_detail::state()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01313">nodeIndex()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l01343">scripting::nodeProxyIndex()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01320">nodeIndex()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l01344">scripting::nodeProxyIndex()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -447,11 +447,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true as soon as one hook handles it </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01339">1339</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01346">1346</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01339">nodeAssign()</a>, <a class="el" href="lua_8cpp_source.html#l01057">toast::lua::_detail::nodeHooks()</a>, and <a class="el" href="lua_8cpp_source.html#l00095">toast::lua::_detail::state()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01346">nodeAssign()</a>, <a class="el" href="lua_8cpp_source.html#l01064">toast::lua::_detail::nodeHooks()</a>, and <a class="el" href="lua_8cpp_source.html#l00096">toast::lua::_detail::state()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01339">nodeAssign()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01644">scripting::nodeProxyNewindex()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00545">scripting::_detail::scriptInstanceNewindex()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01346">nodeAssign()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01671">scripting::nodeProxyNewindex()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00545">scripting::_detail::scriptInstanceNewindex()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -500,11 +500,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if a method closure was pushed, 0 otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01357">1357</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8cpp_source.html#l01364">1364</a> of file <a class="el" href="lua_8cpp_source.html">lua.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01357">assetIndex()</a>, <a class="el" href="lua_8cpp_source.html#l01153">toast::lua::_detail::pushAssetMethod()</a>, and <a class="el" href="lua_8cpp_source.html#l00095">toast::lua::_detail::state()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01364">assetIndex()</a>, <a class="el" href="lua_8cpp_source.html#l01160">toast::lua::_detail::pushAssetMethod()</a>, and <a class="el" href="lua_8cpp_source.html#l00096">toast::lua::_detail::state()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01357">assetIndex()</a>, and <a class="el" href="asset__proxy_8cpp_source.html#l00197">scripting::assetProxyIndex()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8cpp_source.html#l01364">assetIndex()</a>, and <a class="el" href="asset__proxy_8cpp_source.html#l00197">scripting::assetProxyIndex()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -533,7 +533,7 @@ Here is the caller graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="namespacescripting.html">scripting</a></li><li class="navelem"><a href="namespacescripting_1_1bindings.html">bindings</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,15 @@
+<map id="scripting::debug::LuaDebugger::Parked::addMembers" name="scripting::debug::LuaDebugger::Parked::addMembers">
+<area shape="rect" id="Node000001" title="Adds what the host knows a value to have to its own fields." alt="" coords="5,31,225,75"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a4ea8d3ed3fe6bdd92ee187d17749ef0f" title=" " alt="" coords="807,5,1027,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,37,272,33,516,18,759,20,794,23,789,23,759,25,516,24,273,38,226,43"/>
+<area shape="rect" id="Node000005" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#ad984e83e5a542dcf76acd204ba96673c" title=" " alt="" coords="540,35,759,79"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="225,51,526,54,524,59,225,56"/>
+<area shape="rect" id="Node000006" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a3e4d681da2e2b3ad77230e40d6d6ac3e" title="Pops a value and describes it." alt="" coords="273,91,492,135"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="218,73,268,87,263,87,217,79"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#aae98a6f5838b28541c8f381fff80b073" title="Runs a question on a parked thread and waits for the answer." alt="" coords="1075,14,1325,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1027,25,1062,28,1057,28,1027,30"/>
+<area shape="poly" id="edge4_Node000005_Node000002" title=" " alt="" coords="759,42,794,41,789,42,760,48"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="492,87,522,84,527,83,492,93"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="603,103,696,131"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="492,112,590,116,585,116,492,117"/>
+</map>

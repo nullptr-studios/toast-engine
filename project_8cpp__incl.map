@@ -1,6 +1,6 @@
 <map id="engine/src/toast/settings/project.cpp" name="engine/src/toast/settings/project.cpp">
 <area shape="rect" id="Node000001" title=" " alt="" coords="1106,5,1288,50"/>
-<area shape="rect" id="Node000002" href="$project_8hpp.html" title="The project file (&lt;name&gt;.toast) and the engine&#39;s project and gameplay param groups." alt="" coords="630,98,724,126"/>
+<area shape="rect" id="Node000002" href="$project_8hpp.html" title="The project file (&lt;name&gt;.toast) and the engine&#39;s project, gameplay and window param groups." alt="" coords="630,98,724,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1103,44,740,103,739,98,1109,42"/>
 <area shape="rect" id="Node000030" href="$engine_2src_2toast_2assets_2pack_8hpp.html" title="PackArchive: a mounted .pak file that serves reads for one URI scheme." alt="" coords="355,98,493,126"/>
 <area shape="poly" id="edge16_Node000001_Node000030" title=" " alt="" coords="1105,41,509,104,508,99,1107,36"/>

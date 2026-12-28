@@ -10,6 +10,7 @@ var structtoast_1_1Engine_1_1Impl =
     [ "lua_state", "structtoast_1_1Engine_1_1Impl.html#a7945e44c0ddd32de0e79fe455ce31280", null ],
     [ "extensions", "structtoast_1_1Engine_1_1Impl.html#a073f7337cfe7f84c7e6f98ff476febb2", null ],
     [ "window", "structtoast_1_1Engine_1_1Impl.html#afdc7c6a52a5fe49daf642c96fcc31c0c", null ],
+    [ "window_title", "structtoast_1_1Engine_1_1Impl.html#adf290e330a7085213c4588f4c999b74b", null ],
     [ "accumulator", "structtoast_1_1Engine_1_1Impl.html#a9803af077030e469a2b8780b246e7c37", null ],
     [ "world_handle", "structtoast_1_1Engine_1_1Impl.html#acf87b88e3d6ffc1083087687a3af93cb", null ],
     [ "listener", "structtoast_1_1Engine_1_1Impl.html#a28af17debc313a69c389983d86628d31", null ],

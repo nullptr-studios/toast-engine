@@ -1,52 +1,55 @@
 <map id="assets::AssetManager::getURI" name="assets::AssetManager::getURI">
-<area shape="rect" id="Node000001" title="Returns the virtual path of uid." alt="" coords="863,296,1028,341"/>
+<area shape="rect" id="Node000001" title="Returns the virtual path of uid." alt="" coords="863,327,1028,371"/>
 <area shape="rect" id="Node000002" href="$node__command_8cpp.html#ad3743395aab79355f9fe49c81ed2bef9" title="Prints a reflected value the way you&#39;d type it back." alt="" coords="626,5,791,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="932,280,915,235,891,178,857,121,814,71,788,53,787,48,817,67,861,118,895,176,920,233,937,282"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="934,310,919,259,895,194,860,128,838,98,814,71,789,53,789,48,817,67,843,95,865,126,900,192,924,257,939,312"/>
 <area shape="rect" id="Node000003" href="$classassets_1_1AssetManager.html#a50291c7e9e5ae099fcdca733b267659c" title="Reloads everything in the pending set, then sends the matching events." alt="" coords="352,85,521,130"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="930,280,914,240,890,194,857,149,837,131,814,115,779,99,742,88,704,81,665,78,589,80,523,89,520,85,589,75,665,73,704,76,743,83,781,94,817,111,840,127,861,146,894,191,919,238,936,282"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="934,311,919,264,895,209,861,156,839,134,814,115,779,98,743,86,704,79,665,76,589,79,523,88,520,84,589,73,666,71,705,74,744,81,781,93,817,111,842,130,865,153,900,207,924,263,939,312"/>
 <area shape="rect" id="Node000004" href="$node__command_8cpp.html#a66a03961f1f3314ad64ae042d42c5e99" title="Completes an asset URI one level at a time." alt="" coords="604,124,813,152"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="921,282,877,223,848,192,814,166,793,155,792,150,817,161,851,188,881,219,927,283"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="926,312,908,278,883,238,851,199,814,166,795,155,794,150,817,161,855,195,887,235,913,275,931,313"/>
 <area shape="rect" id="Node000005" href="$classassets_1_1AssetManager.html#a991890cd450725d5426da953133cca5c" title="Turns file bytes into an asset using the type&#39;s loader." alt="" coords="626,176,791,221"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="895,288,814,242,774,224,773,219,817,237,901,287"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="909,316,866,279,814,242,778,224,778,218,817,237,869,275,914,316"/>
 <area shape="rect" id="Node000008" href="$classassets_1_1AssetManager.html#a4d007c760dc434758decfa7a89c98182" title="Loads every asset whose virtual path contains query." alt="" coords="56,207,220,251"/>
-<area shape="poly" id="edge26_Node000001_Node000008" title=" " alt="" coords="851,292,815,286,650,263,486,248,221,233,220,228,486,242,651,258,816,281,856,291"/>
+<area shape="poly" id="edge28_Node000001_Node000008" title=" " alt="" coords="893,319,856,302,815,286,764,275,697,266,534,251,221,234,220,229,535,245,698,261,765,270,816,281,858,297,898,318"/>
 <area shape="rect" id="Node000009" href="$classassets_1_1AssetManager.html#a71a60b45c621d086c08d379fd4a544d2" title="Drops every cached and retired asset of the given types, referenced or not." alt="" coords="626,296,791,341"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="846,319,792,321,791,316,851,317"/>
-<area shape="rect" id="Node000037" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="634,436,784,481"/>
-<area shape="poly" id="edge10_Node000001_Node000037" title=" " alt="" coords="891,350,750,438,747,433,895,347"/>
-<area shape="rect" id="Node000026" href="$asset__manager_8cpp.html#a0fd20404003add7788e595ecdbfd332c" title="Loads the asset with uid, or returns the cached one." alt="" coords="659,504,758,532"/>
-<area shape="poly" id="edge23_Node000001_Node000026" title=" " alt="" coords="929,353,911,390,885,428,854,464,817,495,789,509,760,516,758,511,787,504,814,491,850,461,881,424,906,387,925,357"/>
-<area shape="rect" id="Node000027" href="$data__schema__codegen_8cpp.html#a6767e0c35b9f1671bec06b5f849d7a9a" title="Loads every schema asset in the manifest and names it." alt="" coords="602,556,815,584"/>
-<area shape="poly" id="edge24_Node000001_Node000027" title=" " alt="" coords="935,354,919,400,894,452,860,503,817,546,795,558,793,553,814,542,856,499,889,449,914,398,931,358"/>
-<area shape="rect" id="Node000028" href="$node__command_8cpp.html#a78bd442d1dd8c536c0fb4a9881e54724" title="Parses one argument for a reflected function parameter." alt="" coords="626,608,791,653"/>
-<area shape="poly" id="edge25_Node000001_Node000028" title=" " alt="" coords="938,354,925,410,901,475,866,540,843,571,817,598,793,614,790,609,814,594,839,567,861,538,896,472,920,408,935,358"/>
-<area shape="rect" id="Node000064" href="$asset__manager_8cpp.html#a3976e47e69b3dcf628e30ee5cd65568b" title="Returns the virtual path of uid, e.g." alt="" coords="657,676,760,704"/>
-<area shape="poly" id="edge27_Node000001_Node000064" title=" " alt="" coords="943,354,934,423,913,507,897,551,875,593,849,633,817,667,791,683,761,691,760,685,789,678,814,663,845,629,871,591,892,549,908,506,929,422,940,358"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="846,337,792,332,791,326,851,336"/>
+<area shape="rect" id="Node000037" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="70,390,206,418"/>
+<area shape="poly" id="edge10_Node000001_Node000037" title=" " alt="" coords="847,358,207,402,206,397,849,353"/>
+<area shape="rect" id="Node000038" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="634,501,784,546"/>
+<area shape="poly" id="edge11_Node000001_Node000038" title=" " alt="" coords="904,379,742,503,739,499,900,382"/>
+<area shape="rect" id="Node000026" href="$asset__manager_8cpp.html#a0fd20404003add7788e595ecdbfd332c" title="Loads the asset with uid, or returns the cached one." alt="" coords="659,570,758,598"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="933,384,917,428,892,475,858,521,817,561,789,575,760,582,758,577,787,570,814,556,854,518,887,472,912,425,930,388"/>
+<area shape="rect" id="Node000027" href="$data__schema__codegen_8cpp.html#a6767e0c35b9f1671bec06b5f849d7a9a" title="Loads every schema asset in the manifest and names it." alt="" coords="602,622,815,650"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="938,384,924,438,900,499,865,559,842,587,817,611,796,624,794,619,814,607,839,583,860,556,895,496,919,436,934,388"/>
+<area shape="rect" id="Node000028" href="$node__command_8cpp.html#a78bd442d1dd8c536c0fb4a9881e54724" title="Parses one argument for a reflected function parameter." alt="" coords="626,673,791,718"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="941,385,929,447,906,521,890,560,870,597,846,632,817,663,792,680,790,675,814,659,841,629,865,594,885,557,901,519,924,446,937,389"/>
+<area shape="rect" id="Node000065" href="$asset__manager_8cpp.html#a3976e47e69b3dcf628e30ee5cd65568b" title="Returns the virtual path of uid, e.g." alt="" coords="657,742,760,770"/>
+<area shape="poly" id="edge29_Node000001_Node000065" title=" " alt="" coords="944,385,938,461,918,554,901,602,880,650,852,694,817,732,791,748,762,756,760,751,789,743,814,728,847,691,875,647,896,601,913,552,933,460,941,389"/>
 <area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="621,172,601,166,505,133,504,128,603,161,626,170"/>
 <area shape="rect" id="Node000006" href="$classassets_1_1AssetManager.html#afc51a03457051a48061100ea254bb4aa" title="Returns the cached asset or loads it." alt="" coords="354,176,518,221"/>
 <area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="609,200,520,201,518,196,613,197"/>
 <area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="337,210,222,223,219,218,341,206"/>
 <area shape="rect" id="Node000010" href="$classassets_1_1AssetManager.html#a8b5705260aeff44a6fec0bbb6178050b" title="Becomes the global instance, reads the manifest and starts listening for asset events." alt="" coords="354,296,518,341"/>
 <area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="609,320,520,321,518,316,613,317"/>
-<area shape="poly" id="edge16_Node000037_Node000037" title=" " alt="" coords="746,421,733,417,709,415,687,417,673,421,667,427,669,436,664,434,662,426,670,417,685,411,709,409,734,412,751,421"/>
-<area shape="rect" id="Node000038" href="$classtoast_1_1Workspace.html#a7351a8ad0e60cfe34d6f2be7cb8294e4" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="319,364,554,392"/>
-<area shape="poly" id="edge11_Node000037_Node000038" title=" " alt="" coords="619,432,553,413,492,395,491,390,555,408,624,430"/>
-<area shape="rect" id="Node000040" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,415,271,443"/>
-<area shape="poly" id="edge13_Node000037_Node000040" title=" " alt="" coords="616,456,272,438,271,433,620,452"/>
-<area shape="rect" id="Node000049" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="348,467,524,511"/>
-<area shape="poly" id="edge14_Node000037_Node000049" title=" " alt="" coords="616,470,526,482,524,477,620,467"/>
-<area shape="rect" id="Node000051" href="$classtoast_1_1Workspace.html#acecbe8833a3838a8a3fe77aa661b2d1d" title="Instantiates a prefab as the world root and runs init and begin." alt="" coords="339,536,534,581"/>
-<area shape="poly" id="edge15_Node000037_Node000051" title=" " alt="" coords="617,487,603,495,579,511,555,526,526,538,523,533,553,521,577,506,601,491,622,484"/>
-<area shape="rect" id="Node000052" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="352,604,521,632"/>
-<area shape="poly" id="edge17_Node000037_Node000052" title=" " alt="" coords="622,479,604,495,593,507,587,519,581,544,575,570,568,583,556,595,523,612,520,607,552,591,564,580,570,568,576,543,582,517,589,504,600,491,617,482"/>
-<area shape="rect" id="Node000044" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="356,656,517,701"/>
-<area shape="poly" id="edge18_Node000037_Node000044" title=" " alt="" coords="622,478,604,495,590,513,583,531,581,569,578,607,571,626,556,646,538,659,518,668,516,664,535,654,552,642,566,624,573,606,576,568,578,530,585,511,600,491,617,481"/>
-<area shape="rect" id="Node000057" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="352,725,520,770"/>
-<area shape="poly" id="edge19_Node000037_Node000057" title=" " alt="" coords="622,477,604,495,586,522,578,549,578,576,581,603,584,631,583,659,575,687,556,715,540,728,522,737,520,732,537,723,552,711,570,684,578,658,579,631,576,604,573,576,573,548,581,520,600,491,618,480"/>
-<area shape="rect" id="Node000062" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="343,795,530,839"/>
-<area shape="poly" id="edge21_Node000037_Node000062" title=" " alt="" coords="622,477,604,495,582,531,573,566,575,602,581,638,587,674,589,710,580,747,556,784,532,803,529,798,552,781,575,745,583,710,582,674,576,639,570,603,568,566,577,529,600,491,618,480"/>
-<area shape="rect" id="Node000063" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="362,863,511,891"/>
-<area shape="poly" id="edge22_Node000037_Node000063" title=" " alt="" coords="622,476,604,495,588,517,577,540,571,562,569,585,573,629,583,674,593,718,596,763,593,786,586,808,574,831,556,854,536,869,512,877,511,872,533,864,552,850,569,828,581,806,587,785,590,763,587,719,578,675,568,630,564,585,566,561,572,538,583,515,600,491,618,479"/>
-<area shape="poly" id="edge12_Node000038_Node000040" title=" " alt="" coords="334,397,225,417,222,412,338,393"/>
-<area shape="poly" id="edge20_Node000057_Node000040" title=" " alt="" coords="336,725,317,715,281,684,250,647,198,569,162,496,144,446,144,441,167,493,203,566,254,644,285,680,320,711,341,725"/>
+<area shape="poly" id="edge17_Node000038_Node000038" title=" " alt="" coords="746,486,733,482,709,480,687,482,673,487,667,493,669,502,664,500,662,491,670,482,685,477,709,475,734,477,751,486"/>
+<area shape="rect" id="Node000039" href="$classtoast_1_1Workspace.html#a7351a8ad0e60cfe34d6f2be7cb8294e4" title="Copies a subtree with fresh UIDs and a unique name." alt="" coords="319,726,554,754"/>
+<area shape="poly" id="edge12_Node000038_Node000039" title=" " alt="" coords="622,543,604,560,590,579,583,598,582,637,579,676,571,696,556,715,537,728,535,723,552,711,567,693,574,675,576,636,578,597,585,576,600,556,617,546"/>
+<area shape="rect" id="Node000041" href="$classtoast_1_1Workspace.html#ac2db12e1462d1dd39ae4ff4afbd19ad2" title="Subscribes to every app event the workspace handles, called by each constructor." alt="" coords="5,726,271,754"/>
+<area shape="poly" id="edge14_Node000038_Node000041" title=" " alt="" coords="622,542,604,560,587,586,581,612,581,639,584,665,588,692,586,718,577,744,556,767,509,795,456,809,402,813,347,809,293,798,245,785,170,757,170,751,246,780,295,793,347,803,402,808,456,804,507,790,552,763,572,741,581,717,582,692,579,666,576,639,575,611,582,584,600,557,618,546"/>
+<area shape="rect" id="Node000050" href="$classtoast_1_1Workspace.html#a71b19e427deb86bf6a73fb700fe266cc" title="Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects whe..." alt="" coords="348,828,524,873"/>
+<area shape="poly" id="edge15_Node000038_Node000050" title=" " alt="" coords="622,542,604,560,584,591,576,622,576,652,580,683,585,714,585,746,577,778,556,811,526,833,524,829,552,807,572,776,579,745,579,715,575,684,571,653,571,621,579,589,600,557,618,545"/>
+<area shape="rect" id="Node000052" href="$classtoast_1_1Workspace.html#acecbe8833a3838a8a3fe77aa661b2d1d" title="Instantiates a prefab as the world root and runs init and begin." alt="" coords="339,897,534,942"/>
+<area shape="poly" id="edge16_Node000038_Node000052" title=" " alt="" coords="622,542,604,560,589,581,579,601,571,641,573,681,581,722,589,762,591,803,582,845,572,866,556,887,536,903,534,898,552,883,567,863,577,843,586,803,584,763,576,723,568,682,565,641,574,599,585,578,600,557,617,545"/>
+<area shape="rect" id="Node000053" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="352,415,521,443"/>
+<area shape="poly" id="edge18_Node000038_Node000053" title=" " alt="" coords="647,495,553,457,515,446,514,441,555,452,652,493"/>
+<area shape="rect" id="Node000045" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="356,467,517,511"/>
+<area shape="poly" id="edge20_Node000038_Node000045" title=" " alt="" coords="615,513,518,502,517,497,620,511"/>
+<area shape="rect" id="Node000058" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="352,536,520,581"/>
+<area shape="poly" id="edge21_Node000038_Node000058" title=" " alt="" coords="615,536,522,550,520,545,620,534"/>
+<area shape="rect" id="Node000063" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="343,605,530,650"/>
+<area shape="poly" id="edge23_Node000038_Node000063" title=" " alt="" coords="617,552,603,561,580,578,555,595,527,607,525,602,553,591,577,574,601,556,622,549"/>
+<area shape="rect" id="Node000064" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="362,674,511,702"/>
+<area shape="poly" id="edge24_Node000038_Node000064" title=" " alt="" coords="622,545,604,560,593,573,587,585,581,612,575,638,568,652,556,664,535,677,512,685,510,680,533,672,552,660,564,649,570,636,576,611,582,584,588,570,600,556,617,548"/>
+<area shape="poly" id="edge13_Node000039_Node000041" title=" " alt="" coords="301,741,272,742,270,737,306,739"/>
+<area shape="poly" id="edge19_Node000053_Node000037" title=" " alt="" coords="334,422,207,412,205,407,338,419"/>
+<area shape="poly" id="edge22_Node000058_Node000041" title=" " alt="" coords="336,586,320,595,269,627,222,664,155,727,151,724,218,660,266,623,317,591,340,582"/>
 </map>

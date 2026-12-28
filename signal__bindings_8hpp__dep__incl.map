@@ -4,15 +4,15 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,61,117,79,97,100,81,122,71,142,60,191,57,243,63,294,74,340,86,376,81,376,69,341,58,295,51,243,55,190,66,140,76,120,93,96,114,75,141,56"/>
 <area shape="rect" id="Node000003" href="$signals_8inl.html" title="Template bodies for signals::Signal." alt="" coords="107,98,280,143"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,63,196,98,191,97,193,68"/>
-<area shape="rect" id="Node000041" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="203,384,386,412"/>
-<area shape="poly" id="edge10_Node000001_Node000041" title=" " alt="" coords="251,56,275,74,294,96,328,155,344,207,344,262,332,329,320,360,305,386,302,382,315,358,327,327,339,262,338,208,323,157,290,100,272,78,251,61"/>
+<area shape="rect" id="Node000042" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="203,384,386,412"/>
+<area shape="poly" id="edge10_Node000001_Node000042" title=" " alt="" coords="251,56,275,74,294,96,328,155,344,207,344,262,332,329,320,360,305,386,302,382,315,358,327,327,339,262,338,208,323,157,290,100,272,78,251,61"/>
 <area shape="rect" id="Node000004" href="$signals_8hpp.html" title="signals::Signal, the per&#45;node synchronous callback list" alt="" coords="69,191,243,235"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="171,154,159,192,155,189,169,159"/>
-<area shape="rect" id="Node000022" href="$node_8hpp.html" title="The base class of everything that lives in a world." alt="" coords="152,283,317,328"/>
-<area shape="poly" id="edge9_Node000003_Node000022" title=" " alt="" coords="219,151,235,170,245,190,250,215,249,240,239,284,234,281,244,239,245,215,240,192,230,173,219,157"/>
+<area shape="rect" id="Node000023" href="$node_8hpp.html" title="The base class of everything that lives in a world." alt="" coords="152,283,317,328"/>
+<area shape="poly" id="edge9_Node000003_Node000023" title=" " alt="" coords="219,151,235,170,245,190,250,215,249,240,239,284,234,281,244,239,245,215,240,192,230,173,219,157"/>
 <area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="177,176,191,145,194,141,182,178"/>
-<area shape="poly" id="edge5_Node000004_Node000022" title=" " alt="" coords="185,245,219,283,213,283,184,250"/>
-<area shape="poly" id="edge6_Node000022_Node000002" title=" " alt="" coords="190,336,127,378,125,373,185,337"/>
-<area shape="poly" id="edge7_Node000022_Node000003" title=" " alt="" coords="258,268,268,231,268,211,264,192,249,166,231,146,231,141,254,163,269,190,274,210,273,231,263,271"/>
-<area shape="poly" id="edge8_Node000022_Node000041" title=" " alt="" coords="259,339,289,385,283,383,256,343"/>
+<area shape="poly" id="edge5_Node000004_Node000023" title=" " alt="" coords="185,245,219,283,213,283,184,250"/>
+<area shape="poly" id="edge6_Node000023_Node000002" title=" " alt="" coords="190,336,127,378,125,373,185,337"/>
+<area shape="poly" id="edge7_Node000023_Node000003" title=" " alt="" coords="258,268,268,231,268,211,264,192,249,166,231,146,231,141,254,163,269,190,274,210,273,231,263,271"/>
+<area shape="poly" id="edge8_Node000023_Node000042" title=" " alt="" coords="259,339,289,385,283,383,256,343"/>
 </map>

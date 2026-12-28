@@ -79,20 +79,20 @@
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" target="_top" xlink:title="Frees the library if one is loaded, anything still pointing into it is now dangling.">
+<!-- Node11 -->
+<g id="Node000011" class="node">
+<title>Node11</title>
+<g id="a_Node000011"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" target="_top" xlink:title="Frees the library if one is loaded, anything still pointing into it is now dangling.">
 <polygon fill="#fff0f0" stroke="red" points="390,-33.5 284,-33.5 284,0 390,0 390,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="292" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::extensions::</text>
 <text xml:space="preserve" text-anchor="middle" x="337" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Library::unload</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node10 -->
-<g id="edge8_Node000001_Node000010" class="edge">
-<title>Node1&#45;&gt;Node10</title>
-<g id="a_edge8_Node000001_Node000010"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node11 -->
+<g id="edge8_Node000001_Node000011" class="edge">
+<title>Node1&#45;&gt;Node11</title>
+<g id="a_edge8_Node000001_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M106.38,-37.92C153.37,-33.59 222.45,-27.22 272.55,-22.6"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="272.76,-26.1 282.39,-21.69 272.11,-19.13 272.76,-26.1"/>
 </a>
@@ -145,10 +145,10 @@
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node10 -->
-<g id="edge7_Node000002_Node000010" class="edge">
-<title>Node2&#45;&gt;Node10</title>
-<g id="a_edge7_Node000002_Node000010"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node11 -->
+<g id="edge7_Node000002_Node000011" class="edge">
+<title>Node2&#45;&gt;Node11</title>
+<g id="a_edge7_Node000002_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M242.23,-51.58C254.06,-47.19 266.91,-42.41 279.2,-37.85"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="280.24,-41.19 288.4,-34.43 277.81,-34.63 280.24,-41.19"/>
 </a>

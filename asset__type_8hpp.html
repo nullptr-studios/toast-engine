@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -200,7 +200,7 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a295e084ee64a4e52fcc3643712774dfa" id="r_a295e084ee64a4e52fcc3643712774dfa"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a295e084ee64a4e52fcc3643712774dfa template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a295e084ee64a4e52fcc3643712774dfa">assets::setHandleType</a> (<a class="el" href="structassets_1_1AssetTypeInfo.html">AssetTypeInfo</a> &amp;info)</td></tr>
-<tr class="memdesc:a295e084ee64a4e52fcc3643712774dfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills <a class="el" href="structassets_1_1AssetTypeInfo.html#a9299b65ceb6e899c0845b5fb244fc84a" title="typeid(Handle&lt;T&gt;), set by setHandleType(), lets reflection recognize handle fields of this type">AssetTypeInfo::handle_type</a> and <a class="el" href="structassets_1_1AssetTypeInfo.html#a177817d2784e521eb59f60a1433de6fb" title="Wraps a raw asset in a Handle&lt;T&gt; inside a std::any, set by setHandleType().">AssetTypeInfo::make_handle</a> for asset class <code class="param">T</code>.  <br /></td></tr>
+<tr class="memdesc:a295e084ee64a4e52fcc3643712774dfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills AssetTypeInfo::handle_type and AssetTypeInfo::make_handle for asset class <code class="param">T</code>.  <br /></td></tr>
 <tr class="memitem:a3c269d2ea1348099fdb034d773dbec90" id="r_a3c269d2ea1348099fdb034d773dbec90"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="asset__registry_8cpp.html#a3c269d2ea1348099fdb034d773dbec90">assets::registerType</a> (const <a class="el" href="structassets_1_1AssetTypeInfo.html">AssetTypeInfo</a> &amp;info)</td></tr>
 <tr class="memdesc:a3c269d2ea1348099fdb034d773dbec90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds <code class="param">info</code> to the registry, owned by the module that's currently running.  <br /></td></tr>
 <tr class="memitem:a3d0f64c0f314e9ec0299c39be9d1ee84" id="r_a3d0f64c0f314e9ec0299c39be9d1ee84"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="asset__registry_8cpp.html#a3d0f64c0f314e9ec0299c39be9d1ee84">assets::findType</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a> type) -&gt; const <a class="el" href="structassets_1_1AssetTypeInfo.html">AssetTypeInfo</a> *</td></tr>
@@ -240,11 +240,11 @@ Functions</h2></td></tr>
 <p>How AssetManager turns a file's bytes into an Asset before handing them to the type. </p>
 <p>Pick it with <span class="tt">Loader(...)</span> in <span class="tt">[[ToastAsset]]</span>; the default is <span class="tt">raw</span>. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aebd33de8d2cd7baa2cb589b45ec2e8bfabdd166af3a63f7be696dd17a218a6ffb" name="aebd33de8d2cd7baa2cb589b45ec2e8bfabdd166af3a63f7be696dd17a218a6ffb"></a>raw&#160;</td><td class="fielddoc"><p>Bytes go straight to <a class="el" href="structassets_1_1AssetTypeInfo.html#a40be8cff46d7d42e50b40e2a80591070" title="Builds the asset from the file&#39;s bytes, used with Loader::raw.">AssetTypeInfo::load_raw</a>, use it for binary formats and anything you parse yourself. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aebd33de8d2cd7baa2cb589b45ec2e8bfabdd166af3a63f7be696dd17a218a6ffb" name="aebd33de8d2cd7baa2cb589b45ec2e8bfabdd166af3a63f7be696dd17a218a6ffb"></a>raw&#160;</td><td class="fielddoc"><p>Bytes go straight to AssetTypeInfo::load_raw, use it for binary formats and anything you parse yourself. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="aebd33de8d2cd7baa2cb589b45ec2e8bfaec18ad9a83c312380533fa93ac6fc61c" name="aebd33de8d2cd7baa2cb589b45ec2e8bfaec18ad9a83c312380533fa93ac6fc61c"></a>toml&#160;</td><td class="fielddoc"><p>The file is parsed as TOML first and the table goes to <a class="el" href="structassets_1_1AssetTypeInfo.html#af90da67e7bcf98cc6f922a7eac1f97c9" title="Builds the asset from the parsed TOML, used with Loader::toml.">AssetTypeInfo::load_toml</a>. </p>
+<tr><td class="fieldname"><a id="aebd33de8d2cd7baa2cb589b45ec2e8bfaec18ad9a83c312380533fa93ac6fc61c" name="aebd33de8d2cd7baa2cb589b45ec2e8bfaec18ad9a83c312380533fa93ac6fc61c"></a>toml&#160;</td><td class="fielddoc"><p>The file is parsed as TOML first and the table goes to AssetTypeInfo::load_toml. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="aebd33de8d2cd7baa2cb589b45ec2e8bfa58006b4018aeca8a6b27a772070a1dca" name="aebd33de8d2cd7baa2cb589b45ec2e8bfa58006b4018aeca8a6b27a772070a1dca"></a>schema_toml&#160;</td><td class="fielddoc"><p>TOML whose <span class="tt">schema = "&lt;uid&gt;"</span> key names a <a class="el" href="classassets_1_1Schema.html" title="A parsed .schema.json asset (type id schema).">Schema</a> asset; the manager loads that schema and passes both to <a class="el" href="structassets_1_1AssetTypeInfo.html#a402ca70760b81862c55c553471734d57" title="Builds the asset from TOML plus its schema (empty handle if the file names none), used with.">AssetTypeInfo::load_schema_toml</a>. </p>
+<tr><td class="fieldname"><a id="aebd33de8d2cd7baa2cb589b45ec2e8bfa58006b4018aeca8a6b27a772070a1dca" name="aebd33de8d2cd7baa2cb589b45ec2e8bfa58006b4018aeca8a6b27a772070a1dca"></a>schema_toml&#160;</td><td class="fielddoc"><p>TOML whose <span class="tt">schema = "&lt;uid&gt;"</span> key names a <a class="el" href="classassets_1_1Schema.html" title="A parsed .schema.json asset (type id schema).">Schema</a> asset; the manager loads that schema and passes both to AssetTypeInfo::load_schema_toml. </p>
 </td></tr>
 </table>
 
@@ -277,7 +277,7 @@ Functions</h2></td></tr>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab2a6f458c74192141712892c6eac3238a334c4a4c42fdb79d7ebc3e73b517e6f8" name="ab2a6f458c74192141712892c6eac3238a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>Never reloaded, edits show up after the asset is freed and loaded again. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab2a6f458c74192141712892c6eac3238aa49f99ae99ae9daddd1fb79b73d2db28" name="ab2a6f458c74192141712892c6eac3238aa49f99ae99ae9daddd1fb79b73d2db28"></a>in_place&#160;</td><td class="fielddoc"><p><a class="el" href="structassets_1_1AssetTypeInfo.html#aaa7a1abc4b0bd35f5f5fbc2cd1867183" title="Rewrites an already loaded asset from new bytes, or returns false to keep the old contents; needed fo...">AssetTypeInfo::reload_in_place</a> rewrites the existing object, so every <a class="el" href="classassets_1_1Handle.html" title="Typed handle to an asset of class T.">Handle</a> keeps pointing at it. </p>
+<tr><td class="fieldname"><a id="ab2a6f458c74192141712892c6eac3238aa49f99ae99ae9daddd1fb79b73d2db28" name="ab2a6f458c74192141712892c6eac3238aa49f99ae99ae9daddd1fb79b73d2db28"></a>in_place&#160;</td><td class="fielddoc"><p>AssetTypeInfo::reload_in_place rewrites the existing object, so every <a class="el" href="classassets_1_1Handle.html" title="Typed handle to an asset of class T.">Handle</a> keeps pointing at it. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ab2a6f458c74192141712892c6eac3238a9dde360102c103867bd2f45872f1129c" name="ab2a6f458c74192141712892c6eac3238a9dde360102c103867bd2f45872f1129c"></a>replace&#160;</td><td class="fielddoc"><p>A new object is loaded and swapped into the cache, old handles keep the old object alive; listen to <a class="el" href="structevent_1_1AssetReplaced.html" title="Sent when hot reload swapped in a new object for an asset, node owners rebind their Handle fields to ...">event::AssetReplaced</a> to rebind. </p>
 </td></tr>
@@ -446,7 +446,7 @@ Here is the call graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>assets</b></li><li class="navelem"><a href="asset__type_8hpp.html">asset_type.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

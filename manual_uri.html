@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -290,7 +290,7 @@ The functions</h3>
 </table>
 <p><span class="tt"><a class="el" href="asset__manager_8cpp.html#a0fd20404003add7788e595ecdbfd332c" title="Loads the asset with uid, or returns the cached one.">assets::load()</a></span> and <span class="tt">resolveURI()</span> match URIs exactly against the manifest, case and slashes included. A path that resolves to the right file but is spelled differently (<span class="tt">assets://Levels/Intro.tnode</span>, <span class="tt">assets://levels//intro.tnode</span>) isn't found.</p>
 <p><span class="tt">tryLoadBytes()</span> holds the asset manager's lock for the whole read, file I/O included. Reading a 200 MB file with it stalls every other asset operation, on every thread, for as long as the read takes. For big files you control, resolve the URI and read the file yourself on a pool job, and accept that it won't work for packed schemes. Or keep big files in a scheme that's never packed.</p>
-<h3 class="doxsection"><a class="anchor" id="writing-1"></a>
+<h3 class="doxsection"><a class="anchor" id="writing"></a>
 Writing</h3>
 <p>Write only to <span class="tt">saved://</span> (anything that belongs to the player) and <span class="tt">cache://</span> (anything you can regenerate).</p>
 <div class="fragment"><div class="line"><span class="keyword">const</span> <a class="code hl_classRef" href="https://en.cppreference.com/w/cpp/container/vector.html">std::vector&lt;u8&gt;</a> data = serialize(m_save);</div>
@@ -469,7 +469,7 @@ Hashing</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

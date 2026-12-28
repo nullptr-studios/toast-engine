@@ -1,0 +1,9 @@
+<map id="engine/src/toast/window/window_graphics.hpp" name="engine/src/toast/window/window_graphics.hpp">
+<area shape="rect" id="Node000001" title="What Engine::createWindow() needs to know about the graphics API extensions asked for." alt="" coords="229,5,408,50"/>
+<area shape="rect" id="Node000002" href="$engine_8cpp.html" title=" " alt="" coords="5,106,206,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,57,137,108,135,103,251,56"/>
+<area shape="rect" id="Node000003" href="$sdl__window_8cpp.html" title=" " alt="" coords="229,98,408,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="321,64,321,99,317,96,317,68"/>
+<area shape="rect" id="Node000004" href="$window__graphics_8cpp.html" title=" " alt="" coords="433,98,612,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="382,54,477,97,471,97,381,59"/>
+</map>

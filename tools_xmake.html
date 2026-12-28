@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -161,16 +161,18 @@ What one build does</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toast.extension</span>  </td><td class="markdownTableBodyNone">you  </td><td class="markdownTableBodyNone"><span class="tt">kind = "shared"</span>, <span class="tt">basename</span> from the id, the export macro, <span class="tt">TOAST_EXPORT_&lt;NS&gt;</span>, <span class="tt">src/</span> include dir, the <span class="tt">lib/</span> link dir for dependents  </td><td class="markdownTableBodyNone">nothing  </td><td class="markdownTableBodyNone">moves <span class="tt">.lib</span> and <span class="tt">.exp</span> into <span class="tt">lib/</span> (Windows); writes the install layout on <span class="tt">xmake install</span>  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">toast.symbols</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>, <span class="tt">toast.tests</span>, the engine repo's root  </td><td class="markdownTableBodyNone"><span class="tt">symbols = "debug", "embed"</span> (Windows, not in <span class="tt">release</span>)  </td><td class="markdownTableBodyNone">creates <span class="tt">pdb/</span>; the linker writes the PDB there  </td><td class="markdownTableBodyNone">deletes the PDBs older builds left next to the DLL  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toast.sdk</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>, <span class="tt">toast.tests</span>  </td><td class="markdownTableBodyNone">C++23, <span class="tt">MD</span>, <span class="tt">NOMINMAX</span>, <span class="tt">WIN32_LEAN_AND_MEAN</span>, <span class="tt">/wd4251 /wd4275 /utf-8</span>, SDK <span class="tt">include/</span> and <span class="tt">lib/</span>, links <span class="tt">toast_engine</span>, Tracy defines  </td><td class="markdownTableBodyNone">nothing  </td><td class="markdownTableBodyNone">copies the SDK's <span class="tt">*.dll</span> next to binary targets  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.public_headers</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>  </td><td class="markdownTableBodyNone"><span class="tt">include/</span> as an interface include dir  </td><td class="markdownTableBodyNone">mirrors public headers into <span class="tt">include/</span>, prunes the rest  </td><td class="markdownTableBodyNone">nothing  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toast.reflect</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>  </td><td class="markdownTableBodyNone">adds <span class="tt">reflect.generated.cpp</span> to the sources, <span class="tt">generated/&lt;target&gt;</span> to the include dirs  </td><td class="markdownTableBodyNone">runs the generator  </td><td class="markdownTableBodyNone">nothing  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="namespacetoast_1_1extensions.html" title="Finding, building, loading and ordering extensions; engine-internal.">toast.extensions</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>, <span class="tt">toast.tests</span>, <span class="tt">add_toast_extensions</span>  </td><td class="markdownTableBodyNone">resolves dependencies, adds their <span class="tt">include/</span>, <span class="tt">lib/</span> and link names, their <span class="tt">&lt;NS&gt;_API</span> as <span class="tt">dllimport</span>  </td><td class="markdownTableBodyNone">builds and installs dependencies that are out of date  </td><td class="markdownTableBodyNone">copies dependency <span class="tt">*.dll</span> next to binary targets  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">toast.format</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>, the engine repo's root  </td><td class="markdownTableBodyNone">nothing  </td><td class="markdownTableBodyNone">formats changed C++ files  </td><td class="markdownTableBodyNone">nothing  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="namespacetoast_1_1extensions.html" title="Finding, building, loading and ordering extensions; engine-internal.">toast.extensions</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>, <span class="tt">toast.tests</span>, <span class="tt">add_toast_extensions</span>  </td><td class="markdownTableBodyNone">resolves dependencies, adds their <span class="tt">include/</span>, <span class="tt">lib/</span> and link names, their <span class="tt">&lt;NS&gt;_API</span> as <span class="tt">dllimport</span>  </td><td class="markdownTableBodyNone">builds and installs dependencies that are out of date  </td><td class="markdownTableBodyNone">copies dependency <span class="tt">*.dll</span> next to binary targets  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">toast.format</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>, the engine repo's root  </td><td class="markdownTableBodyNone">nothing  </td><td class="markdownTableBodyNone">formats changed C++ files  </td><td class="markdownTableBodyNone">nothing  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.tests</span>  </td><td class="markdownTableBodyNone">you  </td><td class="markdownTableBodyNone"><span class="tt">kind = "binary"</span>, <span class="tt">default = false</span>, group <span class="tt">tests</span>, <span class="tt">undefines NDEBUG</span>, <span class="tt">src/</span> and <span class="tt">tests/</span> include dirs; <span class="tt">&lt;NS&gt;_API=</span> when needed  </td><td class="markdownTableBodyNone">nothing  </td><td class="markdownTableBodyNone">copies the extension DLLs it depends on next to the test  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="where-the-sdk-comes-from"></a>
@@ -258,20 +260,22 @@ What install writes</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.bin_files</span>  </td><td class="markdownTableBodyNone">you set  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">Extra runtime files for <span class="tt">bin/</span>. Same as <span class="tt">add_toast_bin_files</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">toast.lua_sources</span>  </td><td class="markdownTableBodyNone">set by the rule  </td><td class="markdownTableBodyNone"><span class="tt">true</span>  </td><td class="markdownTableBodyNone">Link the Lua stubs to your headers by absolute path, for Go to Definition. The engine leaves it unset.  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.reflect_input</span>  </td><td class="markdownTableBodyNone">you set  </td><td class="markdownTableBodyNone"><span class="tt">src</span>  </td><td class="markdownTableBodyNone">Folders the generator scans.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toast.reflect_root</span>  </td><td class="markdownTableBodyNone">you set  </td><td class="markdownTableBodyNone"><span class="tt">src</span>  </td><td class="markdownTableBodyNone">Root of the generated <span class="tt">#include</span> lines.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.format</span>  </td><td class="markdownTableBodyNone">you set  </td><td class="markdownTableBodyNone"><span class="tt">true</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span> skips clang-format for this target.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toast.format_dirs</span>  </td><td class="markdownTableBodyNone">you set  </td><td class="markdownTableBodyNone"><span class="tt">src</span>  </td><td class="markdownTableBodyNone">Folders clang-format walks.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.api_macro</span>  </td><td class="markdownTableBodyNone">set by the rule  </td><td class="markdownTableBodyNone"><span class="tt">&lt;NS&gt;_API</span>  </td><td class="markdownTableBodyNone">The export macro, for <span class="tt">toast.public_headers</span> and the generator.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">toast.module</span>  </td><td class="markdownTableBodyNone">set by the rule  </td><td class="markdownTableBodyNone">the manifest <span class="tt">id</span>  </td><td class="markdownTableBodyNone">Module id written into <span class="tt">reflect.json</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">toast.namespace</span>  </td><td class="markdownTableBodyNone">set by the rule  </td><td class="markdownTableBodyNone">the manifest <span class="tt">namespace</span>  </td><td class="markdownTableBodyNone">Namespace of the generated code.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">toast.module</span>  </td><td class="markdownTableBodyNone">set by the rule  </td><td class="markdownTableBodyNone">the manifest <span class="tt">id</span>  </td><td class="markdownTableBodyNone">Module id written into <span class="tt">reflect.json</span>.  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">toast.namespace</span>  </td><td class="markdownTableBodyNone">set by the rule  </td><td class="markdownTableBodyNone">the manifest <span class="tt">namespace</span>  </td><td class="markdownTableBodyNone">Namespace of the generated code.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toast.register_fn</span>  </td><td class="markdownTableBodyNone">set by the rule  </td><td class="markdownTableBodyNone"><span class="tt">registerModuleTypes</span>  </td><td class="markdownTableBodyNone">Name of the generated registration function.  </td></tr>
 </table>
 <p>Don't set the last four on a <span class="tt">toast.extension</span> target. <span class="tt">on_load</span> overwrites them from the manifest.</p>
@@ -291,8 +295,9 @@ toast.public_headers: what goes in include/</h2>
 <p>The older way still works: list the header in <span class="tt">xmake.lua</span>. mafia-physics does this for six headers.</p>
 <div class="fragment"><div class="line">add_toast_public_headers(&quot;physics/body.hpp&quot;, &quot;physics/shape.hpp&quot;)</div>
 </div><!-- fragment --><p>Prefer the <span class="tt">@api</span> line. It keeps the decision in the header, where the next person to edit it will see it.</p>
-<p>Three more things happen on every build:</p>
+<p>Four more things happen on every build:</p>
 <ul>
+<li>Every copy starts with an <span class="tt">AUTO-GENERATED FILE</span> comment. Edit the header in <span class="tt">src/</span>, changes to the copy are lost.</li>
 <li>An <span class="tt">.inl</span> file included by a public header is copied along with it, whether the include is relative (<span class="tt">"<a class="el" href="event_8inl.html" title="Template bodies for Event&lt;T&gt;, event::send() and event::hasSubscribers().">event.inl</a>"</span>) or rooted at <span class="tt">src/</span>.</li>
 <li>A file is only rewritten when its content changed, so nothing that includes it recompiles for no reason.</li>
 <li>Anything in <span class="tt">include/</span> the rule didn't write this time is deleted. A header that loses its macro disappears from the public API on the next build. Don't keep hand-written files in <span class="tt">include/</span>.</li>
@@ -365,6 +370,7 @@ toast.reflect: the generator runs before the compiler</h2>
 <div class="line">  --api-macro       PHYSICS_API</div>
 <div class="line">  --lua-stubs       build/windows/x64/releasedbg/reflect/physics/types.d.lua</div>
 <div class="line">  --event-lua-stubs build/windows/x64/releasedbg/reflect/physics/events.d.lua</div>
+<div class="line">  --lua-sources</div>
 <div class="line">  --input           C:/dev/mafia-physics/src</div>
 </div><!-- fragment --><p><span class="tt">on_load</span> writes a one-line placeholder <span class="tt">reflect.generated.cpp</span> if none exists yet, so the file is already in the target's source list on a fresh checkout. The generator replaces it before the compiler gets to it.</p>
 <h2 class="doxsection"><a class="anchor" id="toastextensions-depending-on-other-extensions"></a>
@@ -480,22 +486,26 @@ denied". The rule takes a lock file, <span class="tt">.xmake/toast-format.lock</
 Building the engine and the SDK</h2>
 <p>From the engine repo root:</p>
 <div class="fragment"><div class="line">xmake f -y -m releasedbg</div>
-<div class="line">xmake build -a</div>
-</div><!-- fragment --><p><span class="tt">-a</span> matters. Plain <span class="tt">xmake</span> builds the engine, the reflection generator and the <span class="tt">layout</span> target (which pulls in the dummy game). The packer, the log server and the player aren't built by default, and an SDK without them can't build a game. The engine comes in three modes (<span class="tt">debug</span>, <span class="tt">releasedbg</span>, <span class="tt">release</span>), and extensions are built in the same mode as the engine that loads them.</p>
-<p>The <span class="tt">layout</span> target is what makes the build folder usable. It copies the public headers, the FFI headers, the dummy game's headers, the headers of the packages in our public API (glm, Tracy, toml++, nlohmann/json), the xmake rules, the engine assets and the protos into <span class="tt">build/&lt;plat&gt;/&lt;arch&gt;/&lt;mode&gt;/</span>. After it runs, that folder has the same shape as a downloaded SDK:</p>
+<div class="line">xmake</div>
+</div><!-- fragment --><p>Plain <span class="tt">xmake</span> builds everything an SDK ships: the engine, the player, the tools and the <span class="tt">layout</span> target. <span class="tt">xmake build -a</span> adds the self-tests and the dummy game. The engine comes in three modes (<span class="tt">debug</span>, <span class="tt">releasedbg</span>, <span class="tt">release</span>), and extensions are built in the same mode as the engine that loads them.</p>
+<p>The <span class="tt">layout</span> target is what makes the build folder usable. It copies the public headers, the FFI headers, the headers of the packages in our public API (glm, Tracy, toml++, nlohmann/json), the xmake rules, the engine assets and the protos into <span class="tt">build/&lt;plat&gt;/&lt;arch&gt;/&lt;mode&gt;/</span>. After it runs, that folder has the same shape as a downloaded SDK:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">In the build folder  </th><th class="markdownTableHeadNone">What it is  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toast_engine.dll</span>, <span class="tt">TracyClient.dll</span>, other package DLLs  </td><td class="markdownTableBodyNone">The engine and its runtime dependencies  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">player.exe</span>, <span class="tt">packer.exe</span>, <span class="tt">unpacker.exe</span>, <span class="tt">pack_viewer.exe</span>, <span class="tt">log_server.exe</span>, <span class="tt">reflection_generator.exe</span>  </td><td class="markdownTableBodyNone">The tools, after <span class="tt">xmake build -a</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">player.exe</span>, <span class="tt">packer.exe</span>, <span class="tt">unpacker.exe</span>, <span class="tt">pack_viewer.exe</span>, <span class="tt">log_server.exe</span>, <span class="tt">toast-dap.exe</span>, <span class="tt">reflection_generator.exe</span>  </td><td class="markdownTableBodyNone">The player and the tools  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">com_toast_dummy.dll</span>  </td><td class="markdownTableBodyNone"><a class="el" href="tools_dummy_game.html" title="The dummy game">The dummy game</a>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">com_toast_dummy.dll</span>  </td><td class="markdownTableBodyNone"><a class="el" href="tools_dummy_game.html" title="The dummy game">The dummy game</a>, after <span class="tt">xmake build -a</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">include/</span>  </td><td class="markdownTableBodyNone">Public headers, FFI headers, third-party headers  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">lib/</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast_engine.lib</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">pdb/</span>  </td><td class="markdownTableBodyNone">Debug symbols, one <span class="tt">.pdb</span> for each DLL and tool (Windows)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">tests/</span>  </td><td class="markdownTableBodyNone">The self-tests, after <span class="tt">xmake build -a</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">reflect/engine.json</span>  </td><td class="markdownTableBodyNone">The engine's reflection database  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -505,7 +515,7 @@ Building the engine and the SDK</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">protos/</span>  </td><td class="markdownTableBodyNone">The <span class="tt">.proto</span> files, for extensions that speak proto events  </td></tr>
 </table>
-<p>So you can point <span class="tt">TOAST_SDK</span> straight at a fresh build. This is also the shape the editor expects when you add an SDK in Manage SDKs: it looks for <span class="tt">toast_engine.dll</span> at the top of the folder, and for the packer, the player and <span class="tt">log_server.exe</span> next to it. A release SDK is exactly this folder zipped by <span class="tt">xmake/scripts/package_sdk.lua</span>, minus the compiler intermediates.</p>
+<p>So you can point <span class="tt">TOAST_SDK</span> straight at a fresh build. This is also the shape the editor expects when you add an SDK in Manage SDKs: it looks for <span class="tt">toast_engine.dll</span> at the top of the folder, and for the packer, the player and <span class="tt">log_server.exe</span> next to it. A release SDK is exactly this folder zipped by <span class="tt">xmake/scripts/package_sdk.lua</span>, minus the compiler intermediates and <span class="tt">tests/</span>. The PDBs stay in, so the engine can be debugged with a downloaded SDK too.</p>
 <p>The engine build also refreshes two files in the repo, not just the build folder: <span class="tt">engine/assets/lua/types.d.lua</span> and <span class="tt">engine/assets/lua/events.d.lua</span>. They're the generator's stubs for the engine's own types, copied back after every build where they changed. Don't edit them by hand; document the C++ type instead and rebuild. Extensions ship their stubs as <span class="tt">&lt;namespace&gt;.types.d.lua</span> rather than touching these.</p>
 <h3 class="doxsection"><a class="anchor" id="xmake-install"></a>
 xmake install</h3>
@@ -514,16 +524,18 @@ xmake install</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Path  </th><th class="markdownTableHeadNone">Contents  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">(root)  </td><td class="markdownTableBodyNone"><span class="tt">toast_engine.dll</span> with its PDB, the DLLs of every package it uses, and <span class="tt">.clang-format</span>  </td></tr>
+<td class="markdownTableBodyNone">(root)  </td><td class="markdownTableBodyNone"><span class="tt">toast_engine.dll</span>, the DLLs of every package it uses, and <span class="tt">.clang-format</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">lib/</span>  </td><td class="markdownTableBodyNone">The import library and <span class="tt">TracyClient.lib</span>  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">pdb/</span>  </td><td class="markdownTableBodyNone">The engine's PDB  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">include/</span>  </td><td class="markdownTableBodyNone">The public headers, the FFI headers, and glm, Tracy, toml++ and nlohmann/json  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">reflect/engine.json</span>  </td><td class="markdownTableBodyNone">The engine's reflection database  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">xmake/</span>  </td><td class="markdownTableBodyNone">The rules, plus <span class="tt">tracy_defines.txt</span> for <span class="tt">toast.sdk</span> to replay  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">reflect/engine.json</span>  </td><td class="markdownTableBodyNone">The engine's reflection database  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">xmake/</span>  </td><td class="markdownTableBodyNone">The rules, plus <span class="tt">tracy_defines.txt</span> for <span class="tt">toast.sdk</span> to replay  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">assets/</span>  </td><td class="markdownTableBodyNone">Engine assets  </td></tr>
 </table>
 <p>Installing the <span class="tt">reflection_generator</span> target puts it in <span class="tt">tools/reflection_generator/</span>, the second place <span class="tt">toast.reflect</span> looks.</p>
@@ -561,7 +573,7 @@ When the build stops</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">&lt;target&gt;: set --toast_sdk=&lt;engine sdk&gt; (or TOAST_SDK) to find the reflection generator</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.reflect</span>  </td><td class="markdownTableBodyNone">Same, noticed by the generator lookup first  </td><td class="markdownTableBodyNone">Same  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">reflection generator not found at &lt;path&gt;</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.reflect</span>  </td><td class="markdownTableBodyNone">The SDK has no <span class="tt">reflection_generator</span>  </td><td class="markdownTableBodyNone">Use a full SDK, or <span class="tt">xmake build -a</span> the engine  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">reflection generator not found at &lt;path&gt;</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.reflect</span>  </td><td class="markdownTableBodyNone">The SDK has no <span class="tt">reflection_generator</span>  </td><td class="markdownTableBodyNone">Use a full SDK, or build the engine with <span class="tt">xmake</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast: no manifest in &lt;dir&gt; (a .toast file with an `id`)</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast.extension</span>  </td><td class="markdownTableBodyNone">No <span class="tt">*.toast</span> with an <span class="tt">id =</span> line next to the <span class="tt">xmake.lua</span>  </td><td class="markdownTableBodyNone">Add one, or move it next to the <span class="tt">xmake.lua</span>  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -607,7 +619,7 @@ When the build stops</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="tools.html">Tools</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

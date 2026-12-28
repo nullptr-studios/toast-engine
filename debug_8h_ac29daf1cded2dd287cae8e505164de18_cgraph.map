@@ -1,0 +1,8 @@
+<map id="toast_debug_resume_all" name="toast_debug_resume_all">
+<area shape="rect" id="Node000001" title="Resumes every script and ignores breakpoints until the next toast_debug_set_playing()." alt="" coords="5,29,186,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="53,29,47,20,52,11,69,5,96,3,124,5,142,14,136,14,123,10,95,8,70,10,55,15,52,20,58,29"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1DebugServer.html#a2079a1a7b727d27706b0db557672d067" title="Resumes every script and lets them run without stopping until the next setPlaying()." alt="" coords="234,21,451,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,41,221,43,215,43,186,46"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1DebugServer.html#aa70723065f46708048bf77f3dde411f1" title=" " alt="" coords="499,21,716,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="452,41,486,43,480,43,452,46"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="scripting::debug::LuaDebugger::wrapCoroutine" name="scripting::debug::LuaDebugger::wrapCoroutine">
+<area shape="rect" id="Node000001" title="Replaces coroutine.wrap, so wrapped coroutines go through resumeCoroutine() too." alt="" coords="5,5,225,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#adccb71c7a31c76a6667b8f9fbf5e2ff1" title="The function wrapCoroutine() returns." alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,25,260,28,254,28,225,30"/>
+</map>

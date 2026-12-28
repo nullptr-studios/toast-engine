@@ -189,39 +189,39 @@
 </a>
 </g>
 </g>
-<!-- Node161 -->
-<g id="Node000161" class="node">
-<title>Node161</title>
-<g id="a_Node000161"><a xlink:href="classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" target="_top" xlink:title="Calls the function and reads a boolean result, never queues.">
+<!-- Node163 -->
+<g id="Node000163" class="node">
+<title>Node163</title>
+<g id="a_Node000163"><a xlink:href="classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" target="_top" xlink:title="Calls the function and reads a boolean result, never queues.">
 <polygon fill="white" stroke="#666666" points="128.12,-85.5 4.88,-85.5 4.88,-52 128.12,-52 128.12,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="12.88" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaCallback</text>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::invokeBool</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node161 -->
-<g id="edge11_Node000007_Node000161" class="edge">
-<title>Node7&#45;&gt;Node161</title>
-<g id="a_edge11_Node000007_Node000161"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node163 -->
+<g id="edge11_Node000007_Node000163" class="edge">
+<title>Node7&#45;&gt;Node163</title>
+<g id="a_edge11_Node000007_Node000163"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M162.53,-68.75C151.19,-68.75 139.56,-68.75 128.5,-68.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="162.22,-72.25 172.22,-68.75 162.22,-65.25 162.22,-72.25"/>
 </a>
 </g>
 </g>
-<!-- Node162 -->
-<g id="Node000162" class="node">
-<title>Node162</title>
-<g id="a_Node000162"><a xlink:href="classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" target="_top" xlink:title="Calls the function with one argument and reads a boolean result, never queues.">
+<!-- Node164 -->
+<g id="Node000164" class="node">
+<title>Node164</title>
+<g id="a_Node000164"><a xlink:href="classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" target="_top" xlink:title="Calls the function with one argument and reads a boolean result, never queues.">
 <polygon fill="white" stroke="#666666" points="128.88,-33.5 4.13,-33.5 4.13,0 128.88,0 128.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="12.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaCallback</text>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::invokeWithArgument</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node162 -->
-<g id="edge12_Node000007_Node000162" class="edge">
-<title>Node7&#45;&gt;Node162</title>
-<g id="a_edge12_Node000007_Node000162"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node164 -->
+<g id="edge12_Node000007_Node000164" class="edge">
+<title>Node7&#45;&gt;Node164</title>
+<g id="a_edge12_Node000007_Node000164"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M168.52,-48.21C153.41,-43.5 137.49,-38.54 122.87,-33.99"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="167.32,-51.5 177.91,-51.13 169.4,-44.81 167.32,-51.5"/>
 </a>

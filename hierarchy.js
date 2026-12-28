@@ -91,6 +91,7 @@ var hierarchy =
     [ "curves::_detail::ParsedCurve", "structcurves_1_1__detail_1_1ParsedCurve.html", null ],
     [ "curves::_detail::SplineImpl", "structcurves_1_1__detail_1_1SplineImpl.html", null ],
     [ "curves::Spline", "classcurves_1_1Spline.html", null ],
+    [ "DebugBlock", "structDebugBlock.html", null ],
     [ "discord::_detail::Options", "structdiscord_1_1__detail_1_1Options.html", null ],
     [ "discord::_detail::Session", "structdiscord_1_1__detail_1_1Session.html", null ],
     [ "discord::invites::Invite", "structdiscord_1_1invites_1_1Invite.html", null ],
@@ -129,12 +130,16 @@ var hierarchy =
     [ "editor::_detail::Workspace::SceneHit", "structeditor_1_1__detail_1_1Workspace_1_1SceneHit.html", null ],
     [ "editor::_detail::Workspace::SnapSetting", "structeditor_1_1__detail_1_1Workspace_1_1SnapSetting.html", null ],
     [ "editor::CameraView", "structeditor_1_1CameraView.html", null ],
+    [ "editor::CaptureScope", "classeditor_1_1CaptureScope.html", null ],
     [ "editor::DebugView", "structeditor_1_1DebugView.html", null ],
     [ "editor::GizmoDrawList", "structeditor_1_1GizmoDrawList.html", null ],
     [ "editor::GizmoLabel", "structeditor_1_1GizmoLabel.html", null ],
     [ "editor::GizmoLine", "structeditor_1_1GizmoLine.html", null ],
     [ "editor::GizmoTriangle", "structeditor_1_1GizmoTriangle.html", null ],
     [ "editor::HistoryEntry", "structeditor_1_1HistoryEntry.html", null ],
+    [ "editor::ICaptureHooks", "classeditor_1_1ICaptureHooks.html", [
+      [ "editor::WorkspaceHost", "classeditor_1_1WorkspaceHost.html", null ]
+    ] ],
     [ "editor::IViewport", "classeditor_1_1IViewport.html", null ],
     [ "editor::IWorkspace", "classeditor_1_1IWorkspace.html", [
       [ "toast::WorkspaceAccess", "classtoast_1_1WorkspaceAccess.html", null ]
@@ -723,6 +728,37 @@ var hierarchy =
     [ "scripting::AssetProxy", "classscripting_1_1AssetProxy.html", null ],
     [ "scripting::Color3", "structscripting_1_1Color3.html", null ],
     [ "scripting::Color4", "structscripting_1_1Color4.html", null ],
+    [ "scripting::debug::_detail::DumpReader", "classscripting_1_1debug_1_1__detail_1_1DumpReader.html", null ],
+    [ "scripting::debug::_detail::Flag", "classscripting_1_1debug_1_1__detail_1_1Flag.html", null ],
+    [ "scripting::debug::_detail::FrameRef", "structscripting_1_1debug_1_1__detail_1_1FrameRef.html", null ],
+    [ "scripting::debug::_detail::Open", "structscripting_1_1debug_1_1__detail_1_1Open.html", null ],
+    [ "scripting::debug::_detail::Reference", "structscripting_1_1debug_1_1__detail_1_1Reference.html", null ],
+    [ "scripting::debug::_detail::ThreadCrossings", "structscripting_1_1debug_1_1__detail_1_1ThreadCrossings.html", null ],
+    [ "scripting::debug::Bound", "structscripting_1_1debug_1_1Bound.html", null ],
+    [ "scripting::debug::Breakpoint", "structscripting_1_1debug_1_1Breakpoint.html", null ],
+    [ "scripting::debug::BreakpointTable", "classscripting_1_1debug_1_1BreakpointTable.html", null ],
+    [ "scripting::debug::BreakpointTable::Active", "structscripting_1_1debug_1_1BreakpointTable_1_1Active.html", null ],
+    [ "scripting::debug::BreakpointTable::Script", "structscripting_1_1debug_1_1BreakpointTable_1_1Script.html", null ],
+    [ "scripting::debug::BreakpointTable::Snapshot", "structscripting_1_1debug_1_1BreakpointTable_1_1Snapshot.html", null ],
+    [ "scripting::debug::CrossingScope", "classscripting_1_1debug_1_1CrossingScope.html", null ],
+    [ "scripting::debug::DebugBlock", "structscripting_1_1debug_1_1DebugBlock.html", null ],
+    [ "scripting::debug::DebugCrossing", "structscripting_1_1debug_1_1DebugCrossing.html", null ],
+    [ "scripting::debug::DebugFrame", "structscripting_1_1debug_1_1DebugFrame.html", null ],
+    [ "scripting::debug::DebugServer", "classscripting_1_1debug_1_1DebugServer.html", null ],
+    [ "scripting::debug::DebugServer::Host", "structscripting_1_1debug_1_1DebugServer_1_1Host.html", null ],
+    [ "scripting::debug::DebugServer::Impl", "structscripting_1_1debug_1_1DebugServer_1_1Impl.html", null ],
+    [ "scripting::debug::DebugUid", "structscripting_1_1debug_1_1DebugUid.html", null ],
+    [ "scripting::debug::Description", "structscripting_1_1debug_1_1Description.html", null ],
+    [ "scripting::debug::Frame", "structscripting_1_1debug_1_1Frame.html", null ],
+    [ "scripting::debug::FunctionBreakpoint", "structscripting_1_1debug_1_1FunctionBreakpoint.html", null ],
+    [ "scripting::debug::FunctionLines", "structscripting_1_1debug_1_1FunctionLines.html", null ],
+    [ "scripting::debug::LuaDebugger", "classscripting_1_1debug_1_1LuaDebugger.html", null ],
+    [ "scripting::debug::LuaDebugger::Parked", "structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html", null ],
+    [ "scripting::debug::LuaDebugger::Vm", "structscripting_1_1debug_1_1LuaDebugger_1_1Vm.html", null ],
+    [ "scripting::debug::Member", "structscripting_1_1debug_1_1Member.html", null ],
+    [ "scripting::debug::NodeName", "structscripting_1_1debug_1_1NodeName.html", null ],
+    [ "scripting::debug::Stop", "structscripting_1_1debug_1_1Stop.html", null ],
+    [ "scripting::debug::Variable", "structscripting_1_1debug_1_1Variable.html", null ],
     [ "scripting::ListenerProxy", "classscripting_1_1ListenerProxy.html", null ],
     [ "scripting::LuaCallback", "classscripting_1_1LuaCallback.html", null ],
     [ "scripting::LuaCallback::Shared", "structscripting_1_1LuaCallback_1_1Shared.html", null ],
@@ -759,6 +795,9 @@ var hierarchy =
     [ "signals::ResolvedBinding", "structsignals_1_1ResolvedBinding.html", null ],
     [ "signals::Signal&lt; Args &gt;", "classsignals_1_1Signal.html", null ],
     [ "signals::Signal&lt; Args &gt;::Connection", "structsignals_1_1Signal_1_1Connection.html", null ],
+    [ "std::enable_shared_from_this&lt; Connection &gt;", "https://en.cppreference.com/w/cpp/memory/enable_shared_from_this.html", [
+      [ "scripting::debug::DebugServer::Impl::Connection", "structscripting_1_1debug_1_1DebugServer_1_1Impl_1_1Connection.html", null ]
+    ] ],
     [ "std::exception", "https://en.cppreference.com/w/cpp/error/exception.html", [
       [ "std::runtime_error", "https://en.cppreference.com/w/cpp/error/runtime_error.html", [
         [ "toast::lua::Error", "classtoast_1_1lua_1_1Error.html", null ]
@@ -1019,6 +1058,9 @@ var hierarchy =
       [ "toast::params::Group<\"project\">", "classtoast_1_1params_1_1Group.html", [
         [ "toast::params::ProjectParams", "structtoast_1_1params_1_1ProjectParams.html", null ]
       ] ],
+      [ "toast::params::Group<\"window\">", "classtoast_1_1params_1_1Group.html", [
+        [ "toast::params::WindowParams", "structtoast_1_1params_1_1WindowParams.html", null ]
+      ] ],
       [ "toast::params::Group< Name >", "classtoast_1_1params_1_1Group.html", null ]
     ] ],
     [ "toast::params::Id", "structtoast_1_1params_1_1Id.html", null ],
@@ -1064,8 +1106,15 @@ var hierarchy =
     [ "toast::uri::_detail::State", "structtoast_1_1uri_1_1__detail_1_1State.html", null ],
     [ "toast::uri::Parts", "structtoast_1_1uri_1_1Parts.html", null ],
     [ "toast::VolumeTarget", "structtoast_1_1VolumeTarget.html", null ],
+    [ "toast::window::_detail::Context", "structtoast_1_1window_1_1__detail_1_1Context.html", null ],
+    [ "toast::window::_detail::Request", "structtoast_1_1window_1_1__detail_1_1Request.html", null ],
+    [ "toast::window::_detail::State", "structtoast_1_1window_1_1__detail_1_1State.html", null ],
     [ "toast::window::DisplayHdr", "structtoast_1_1window_1_1DisplayHdr.html", null ],
+    [ "toast::window::NativeHandle", "structtoast_1_1window_1_1NativeHandle.html", null ],
+    [ "toast::window::OpenGlConfig", "structtoast_1_1window_1_1OpenGlConfig.html", null ],
     [ "toast::window::PixelSize", "structtoast_1_1window_1_1PixelSize.html", null ],
+    [ "toast::window::TitleVariables", "structtoast_1_1window_1_1TitleVariables.html", null ],
+    [ "toast::window::WindowTitle", "classtoast_1_1window_1_1WindowTitle.html", null ],
     [ "toast::Workspace::EmptyTag", "structtoast_1_1Workspace_1_1EmptyTag.html", null ],
     [ "toast::Workspace::PendingPrefabReload", "structtoast_1_1Workspace_1_1PendingPrefabReload.html", null ],
     [ "toast::Workspace::SceneHit", "structtoast_1_1Workspace_1_1SceneHit.html", null ],

@@ -1,0 +1,9 @@
+<map id="scripting::debug::LuaDebugger::onLine" name="scripting::debug::LuaDebugger::onLine">
+<area shape="rect" id="Node000001" title="Decides whether a line stops." alt="" coords="574,28,793,72"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a7f56610e03146261e98e57f9d6094fa7" title="The line hook installed on every armed state." alt="" coords="307,28,526,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="556,50,527,52,526,47,561,50"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="5,5,259,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="288,37,259,36,259,30,294,36"/>
+<area shape="rect" id="Node000185" href="$classscripting_1_1debug_1_1LuaDebugger.html#a4970bffad4f09139de9cf9b1eb76a6a5" title="Replaces coroutine.resume, to know which coroutines are running and hook them." alt="" coords="22,57,242,102"/>
+<area shape="poly" id="edge3_Node000002_Node000185" title=" " alt="" coords="289,63,242,71,242,65,294,62"/>
+</map>

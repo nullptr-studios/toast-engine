@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('debugger_8cpp_
 <div class="ttc" id="acstdlib_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/cstdlib.html">cstdlib</a></div></div>
 <div class="ttc" id="actime_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/ctime.html">ctime</a></div></div>
 <div class="ttc" id="agetenv_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/utility/program/getenv.html">std::getenv</a></div><div class="ttdeci">T getenv(T... args)</div></div>
-<div class="ttc" id="anamespacelogging_1_1__detail_html"><div class="ttname"><a href="namespacelogging_1_1__detail.html">logging::_detail</a></div><div class="ttdoc">Helpers the logging macros expand to, not for direct use.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00022">backtrace.cpp:22</a></div></div>
+<div class="ttc" id="anamespacelogging_1_1__detail_html"><div class="ttname"><a href="namespacelogging_1_1__detail.html">logging::_detail</a></div><div class="ttdoc">Helpers the logging macros expand to, not for direct use.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00035">backtrace.cpp:35</a></div></div>
 <div class="ttc" id="anamespacelogging_1_1__detail_html_a36cb4f3ef82fbb9d021dd9e19237c8b8"><div class="ttname"><a href="namespacelogging_1_1__detail.html#a36cb4f3ef82fbb9d021dd9e19237c8b8">logging::_detail::g_cache_expires_ms</a></div><div class="ttdeci">static std::atomic&lt; i64 &gt; g_cache_expires_ms</div><div class="ttdoc">When the cached result expires.</div><div class="ttdef"><b>Definition</b> <a href="#l00029">debugger.cpp:29</a></div></div>
 <div class="ttc" id="anamespacelogging_1_1__detail_html_a3c81bc521e693b2e917f80e66361e9d4"><div class="ttname"><a href="namespacelogging_1_1__detail.html#a3c81bc521e693b2e917f80e66361e9d4">logging::_detail::queryDebugger</a></div><div class="ttdeci">static auto queryDebugger() noexcept -&gt; bool</div><div class="ttdoc">Asks the OS whether a debugger is attached right now.</div><div class="ttdef"><b>Definition</b> <a href="#l00113">debugger.cpp:113</a></div></div>
 <div class="ttc" id="anamespacelogging_1_1__detail_html_a4d8433cddff659dd3913baa6def290bd"><div class="ttname"><a href="namespacelogging_1_1__detail.html#a4d8433cddff659dd3913baa6def290bd">logging::_detail::debuggerAttached</a></div><div class="ttdeci">auto debuggerAttached() noexcept -&gt; bool</div><div class="ttdoc">Returns whether a debugger is attached, cached for 250 ms.</div><div class="ttdef"><b>Definition</b> <a href="#l00149">debugger.cpp:149</a></div></div>
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('debugger_8cpp_
 <div class="ttc" id="anamespacelogging_1_1__detail_html_a7aa6bb9cf3225efb27998d837e7477b9"><div class="ttname"><a href="namespacelogging_1_1__detail.html#a7aa6bb9cf3225efb27998d837e7477b9">logging::_detail::g_opt_out_state</a></div><div class="ttdeci">static std::atomic&lt; u8 &gt; g_opt_out_state</div><div class="ttdoc">0 not read yet, 1 breaking allowed, 2 TOAST_NO_BREAK=1</div><div class="ttdef"><b>Definition</b> <a href="#l00027">debugger.cpp:27</a></div></div>
 <div class="ttc" id="anamespacelogging_1_1__detail_html_acde81e86bf931d4733bb30288382f721"><div class="ttname"><a href="namespacelogging_1_1__detail.html#acde81e86bf931d4733bb30288382f721">logging::_detail::readOptOut</a></div><div class="ttdeci">static auto readOptOut() noexcept -&gt; bool</div><div class="ttdoc">Reads TOAST_NO_BREAK.</div><div class="ttdef"><b>Definition</b> <a href="#l00039">debugger.cpp:39</a></div></div>
 <div class="ttc" id="anamespacelogging_1_1__detail_html_af0676a91c76d48f90442cdbef34110f1"><div class="ttname"><a href="namespacelogging_1_1__detail.html#af0676a91c76d48f90442cdbef34110f1">logging::_detail::g_cached_attached</a></div><div class="ttdeci">static std::atomic&lt; bool &gt; g_cached_attached</div><div class="ttdoc">Last debugger check result.</div><div class="ttdef"><b>Definition</b> <a href="#l00028">debugger.cpp:28</a></div></div>
-<div class="ttc" id="anamespacelogging_html"><div class="ttname"><a href="namespacelogging.html">logging</a></div><div class="ttdoc">The engine&#39;s logging front end, the macros below are the usual way in.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00020">backtrace.cpp:20</a></div></div>
+<div class="ttc" id="anamespacelogging_html"><div class="ttname"><a href="namespacelogging.html">logging</a></div><div class="ttdoc">The engine&#39;s logging front end, the macros below are the usual way in.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00033">backtrace.cpp:33</a></div></div>
 <div class="ttc" id="anamespacelogging_html_a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c"><div class="ttname"><a href="namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c">logging::Severity::info</a></div><div class="ttdeci">@ info</div><div class="ttdoc">Normal progress messages.</div><div class="ttdef"><b>Definition</b> <a href="log_8hpp_source.html#l00098">log.hpp:98</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_a254d32383658e016368673396e7afc1b"><div class="ttname"><a href="types_8hpp.html#a254d32383658e016368673396e7afc1b">u8</a></div><div class="ttdeci">std::uint8_t u8</div><div class="ttdoc">Unsigned 8-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00020">types.hpp:20</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_ac47ac2e28dd2cb38fbf05ce10f810407"><div class="ttname"><a href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a></div><div class="ttdeci">std::size_t usize</div><div class="ttdoc">Sizes and indices.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00025">types.hpp:25</a></div></div>
@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('debugger_8cpp_
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><a href="debugger_8cpp.html">debugger.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

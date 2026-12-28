@@ -73,46 +73,46 @@
 </a>
 </g>
 </g>
-<!-- Node33 -->
-<g id="Node000033" class="node">
-<title>Node33</title>
-<g id="a_Node000033"><a xlink:href="classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" target="_top" xlink:title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second.">
+<!-- Node34 -->
+<g id="Node000034" class="node">
+<title>Node34</title>
+<g id="a_Node000034"><a xlink:href="classlogging_1_1Logger.html#abdc5c34c817f9165c305dd994063c38c" target="_top" xlink:title="Queues a critical &quot;Crash&quot; record with trace and tries to send it within one second.">
 <polygon fill="#fff0f0" stroke="red" points="149.5,-77.75 0,-77.75 0,-57 149.5,-57 149.5,-77.75"/>
 <text xml:space="preserve" text-anchor="middle" x="74.75" y="-64.25" font-family="Helvetica,sans-Serif" font-size="10.00">logging::Logger::crashFlush</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node33 -->
-<g id="edge3_Node000002_Node000033" class="edge">
-<title>Node2&#45;&gt;Node33</title>
-<g id="a_edge3_Node000002_Node000033"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node34 -->
+<g id="edge3_Node000002_Node000034" class="edge">
+<title>Node2&#45;&gt;Node34</title>
+<g id="a_edge3_Node000002_Node000034"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M173.92,-67.38C165.87,-67.38 157.71,-67.38 149.71,-67.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="173.68,-70.88 183.68,-67.38 173.68,-63.88 173.68,-70.88"/>
 </a>
 </g>
 </g>
-<!-- Node35 -->
-<g id="Node000035" class="node">
-<title>Node35</title>
-<g id="a_Node000035"><a xlink:href="classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" target="_top" xlink:title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning.">
+<!-- Node36 -->
+<g id="Node000036" class="node">
+<title>Node36</title>
+<g id="a_Node000036"><a xlink:href="classlogging_1_1Logger.html#ae4becec8639a8abc126e48bdd974087f" target="_top" xlink:title="Queues one record, errors and criticals (severity 3 and up) are flushed before returning.">
 <polygon fill="#fff0f0" stroke="red" points="130.75,-20.75 18.75,-20.75 18.75,0 130.75,0 130.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="74.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">logging::Logger::log</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node35 -->
-<g id="edge4_Node000002_Node000035" class="edge">
-<title>Node2&#45;&gt;Node35</title>
-<g id="a_edge4_Node000002_Node000035"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node36 -->
+<g id="edge4_Node000002_Node000036" class="edge">
+<title>Node2&#45;&gt;Node36</title>
+<g id="a_edge4_Node000002_Node000036"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M188.35,-46.76C161.55,-38.1 131.5,-28.39 109.18,-21.18"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="187.17,-50.06 197.77,-49.81 189.33,-43.4 187.17,-50.06"/>
 </a>
 </g>
 </g>
-<!-- Node35&#45;&gt;Node35 -->
-<g id="edge5_Node000035_Node000035" class="edge">
-<title>Node35&#45;&gt;Node35</title>
-<g id="a_edge5_Node000035_Node000035"><a xlink:title=" ">
+<!-- Node36&#45;&gt;Node36 -->
+<g id="edge5_Node000036_Node000036" class="edge">
+<title>Node36&#45;&gt;Node36</title>
+<g id="a_edge5_Node000036_Node000036"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M106.14,-32.24C101.98,-36.08 91.52,-38.75 74.75,-38.75 44.09,-38.75 34.51,-29.81 46.01,-21.15"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="109.57,-31.53 103.84,-22.62 102.76,-33.16 109.57,-31.53"/>
 </a>

@@ -1,0 +1,15 @@
+<map id="scripting::debug::LuaDebugger::onError" name="scripting::debug::LuaDebugger::onError">
+<area shape="rect" id="Node000001" title="Reports a script error, from a message handler, while the failed frames still exist." alt="" coords="5,82,225,127"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1027c83ed8c08481e8c9dd1912eb3937" title="Reports a stop and keeps the thread here until it&#39;s resumed." alt="" coords="273,48,492,92"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,88,260,85,255,87,226,93"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="273,117,492,162"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="225,116,260,123,254,123,225,121"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="540,5,793,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="492,48,573,36,568,37,493,53"/>
+<area shape="rect" id="Node000014" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="841,31,896,58"/>
+<area shape="poly" id="edge5_Node000002_Node000014" title=" " alt="" coords="492,61,829,46,823,47,492,67"/>
+<area shape="rect" id="Node000013" href="$classscripting_1_1debug_1_1LuaDebugger.html#aebf137ed27bc9ae46aeb6d4885660bd8" title="Answers questions on a parked thread until it&#39;s released." alt="" coords="557,108,776,152"/>
+<area shape="poly" id="edge6_Node000002_Node000013" title=" " alt="" coords="492,90,545,104,540,104,491,95"/>
+<area shape="poly" id="edge3_Node000003_Node000014" title=" " alt="" coords="782,31,828,39,823,39,782,36"/>
+<area shape="poly" id="edge4_Node000014_Node000014" title=" " alt="" coords="838,33,829,25,831,14,844,7,869,4,899,9,907,15,908,24,904,21,903,18,897,14,868,9,846,12,835,17,834,23,843,34"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="scripting::debug::Bound" name="scripting::debug::Bound">
+<area shape="rect" id="Node000001" title="Where a breakpoint ended up." alt="" coords="5,222,180,250"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,99,44,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="32,139,43,169,57,197,79,221,74,222,53,200,38,171,31,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="68,99,117,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="95,141,95,222,90,221,90,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,99,228,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,140,172,172,155,200,140,214,123,224,121,219,137,209,150,197,167,169,177,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="115,5,254,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="186,63,187,100,182,98,183,68"/>
+</map>

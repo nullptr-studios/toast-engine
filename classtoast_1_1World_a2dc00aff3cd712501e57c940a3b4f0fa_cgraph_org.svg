@@ -71,55 +71,55 @@
 </a>
 </g>
 </g>
-<!-- Node225 -->
-<g id="Node000225" class="node">
-<title>Node225</title>
-<g id="a_Node000225"><a xlink:href="classtoast_1_1World.html#a55cf590ebd6e6fa2b4fab65a8b3ef6db" target="_top" xlink:title="Reparents a node under a node of the scene.">
+<!-- Node241 -->
+<g id="Node000241" class="node">
+<title>Node241</title>
+<g id="a_Node000241"><a xlink:href="classtoast_1_1World.html#a55cf590ebd6e6fa2b4fab65a8b3ef6db" target="_top" xlink:title="Reparents a node under a node of the scene.">
 <polygon fill="white" stroke="#666666" points="291.12,-81.12 147.62,-81.12 147.62,-60.38 291.12,-60.38 291.12,-81.12"/>
 <text xml:space="preserve" text-anchor="middle" x="219.38" y="-67.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::World::moveToChild</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node225 -->
-<g id="edge10_Node000001_Node000225" class="edge">
-<title>Node1&#45;&gt;Node225</title>
-<g id="a_edge10_Node000001_Node000225"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node241 -->
+<g id="edge10_Node000001_Node000241" class="edge">
+<title>Node1&#45;&gt;Node241</title>
+<g id="a_edge10_Node000001_Node000241"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M80.01,-126.9C97.84,-119.19 122.45,-108.66 144.25,-99.75 155.69,-95.08 168.18,-90.13 179.59,-85.67"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="180.68,-89 188.73,-82.12 178.14,-82.48 180.68,-89"/>
 </a>
 </g>
 </g>
-<!-- Node242 -->
-<g id="Node000242" class="node">
-<title>Node242</title>
-<g id="a_Node000242"><a xlink:href="classtoast_1_1World.html#a756d685d00031681e25dbe227af203b9" target="_top" xlink:title="Moves a cached tree into the global list and starts it (begin, onEnable).">
+<!-- Node257 -->
+<g id="Node000257" class="node">
+<title>Node257</title>
+<g id="a_Node000257"><a xlink:href="classtoast_1_1World.html#a756d685d00031681e25dbe227af203b9" target="_top" xlink:title="Moves a cached tree into the global list and starts it (begin, onEnable).">
 <polygon fill="white" stroke="#666666" points="294.5,-129.12 144.25,-129.12 144.25,-108.38 294.5,-108.38 294.5,-129.12"/>
 <text xml:space="preserve" text-anchor="middle" x="219.38" y="-115.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::World::moveToGlobal</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node242 -->
-<g id="edge13_Node000001_Node000242" class="edge">
-<title>Node1&#45;&gt;Node242</title>
-<g id="a_edge13_Node000001_Node000242"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node257 -->
+<g id="edge13_Node000001_Node000257" class="edge">
+<title>Node1&#45;&gt;Node257</title>
+<g id="a_edge13_Node000001_Node000257"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M108.58,-131.53C116.23,-130.64 124.25,-129.7 132.33,-128.76"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="132.73,-132.24 142.26,-127.61 131.92,-125.29 132.73,-132.24"/>
 </a>
 </g>
 </g>
-<!-- Node243 -->
-<g id="Node000243" class="node">
-<title>Node243</title>
-<g id="a_Node000243"><a xlink:href="classtoast_1_1World.html#a0ff40001fd328c6cdc2c42603c9f98ab" target="_top" xlink:title="Makes a cached or global tree the scene root.">
+<!-- Node258 -->
+<g id="Node000258" class="node">
+<title>Node258</title>
+<g id="a_Node000258"><a xlink:href="classtoast_1_1World.html#a0ff40001fd328c6cdc2c42603c9f98ab" target="_top" xlink:title="Makes a cached or global tree the scene root.">
 <polygon fill="white" stroke="#666666" points="278.38,-42.12 160.38,-42.12 160.38,-21.38 278.38,-21.38 278.38,-42.12"/>
 <text xml:space="preserve" text-anchor="middle" x="219.38" y="-28.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::World::setRoot</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node243 -->
-<g id="edge15_Node000001_Node000243" class="edge">
-<title>Node1&#45;&gt;Node243</title>
-<g id="a_edge15_Node000001_Node000243"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node258 -->
+<g id="edge15_Node000001_Node000258" class="edge">
+<title>Node1&#45;&gt;Node258</title>
+<g id="a_edge15_Node000001_Node000258"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M63.21,-126.99C77.5,-108.72 109.08,-71.68 144.25,-51.75 147.6,-49.85 151.13,-48.13 154.77,-46.56"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="155.73,-49.95 163.82,-43.1 153.23,-43.41 155.73,-49.95"/>
 </a>
@@ -180,38 +180,38 @@
 </a>
 </g>
 </g>
-<!-- Node220 -->
-<g id="Node000220" class="node">
-<title>Node220</title>
-<g id="a_Node000220"><a xlink:href="classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" target="_top" xlink:title="Returns the current scene root.">
+<!-- Node236 -->
+<g id="Node000236" class="node">
+<title>Node236</title>
+<g id="a_Node000236"><a xlink:href="classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" target="_top" xlink:title="Returns the current scene root.">
 <polygon fill="white" stroke="#666666" points="472.5,-176.12 372.5,-176.12 372.5,-155.38 472.5,-155.38 472.5,-176.12"/>
 <text xml:space="preserve" text-anchor="middle" x="422.5" y="-162.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::World::root</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node220 -->
-<g id="edge8_Node000004_Node000220" class="edge">
-<title>Node4&#45;&gt;Node220</title>
-<g id="a_edge8_Node000004_Node000220"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node236 -->
+<g id="edge8_Node000004_Node000236" class="edge">
+<title>Node4&#45;&gt;Node236</title>
+<g id="a_edge8_Node000004_Node000236"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M283.18,-163.69C307.96,-164.06 336.31,-164.48 360.87,-164.85"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="360.66,-168.34 370.71,-164.99 360.76,-161.34 360.66,-168.34"/>
 </a>
 </g>
 </g>
-<!-- Node221 -->
-<g id="Node000221" class="node">
-<title>Node221</title>
-<g id="a_Node000221"><a xlink:href="classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" target="_top" xlink:title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children.">
+<!-- Node237 -->
+<g id="Node000237" class="node">
+<title>Node237</title>
+<g id="a_Node000237"><a xlink:href="classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" target="_top" xlink:title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children.">
 <polygon fill="#fff0f0" stroke="red" points="480,-137.5 365,-137.5 365,-104 480,-104 480,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="373" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="422.5" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">::runLifecycle</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node221 -->
-<g id="edge9_Node000004_Node000221" class="edge">
-<title>Node4&#45;&gt;Node221</title>
-<g id="a_edge9_Node000004_Node000221"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node237 -->
+<g id="edge9_Node000004_Node000237" class="edge">
+<title>Node4&#45;&gt;Node237</title>
+<g id="a_edge9_Node000004_Node000237"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M272.43,-151.88C297.18,-146.71 327.08,-140.47 353.59,-134.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="354.16,-138.39 363.23,-132.92 352.73,-131.54 354.16,-138.39"/>
 </a>
@@ -226,48 +226,48 @@
 </a>
 </g>
 </g>
-<!-- Node226 -->
-<g id="Node000226" class="node">
-<title>Node226</title>
-<g id="a_Node000226"><a xlink:href="classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" target="_top" xlink:title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph.">
+<!-- Node242 -->
+<g id="Node000242" class="node">
+<title>Node242</title>
+<g id="a_Node000242"><a xlink:href="classtoast_1_1World.html#a20e880900d3bc874deb6df2d92e38ad9" target="_top" xlink:title="Collects every live, non&#45;dying node and rebuilds the tick schedule from the dependency graph.">
 <polygon fill="#fff0f0" stroke="red" points="514.5,-85.5 330.5,-85.5 330.5,-52 514.5,-52 514.5,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="338.5" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">toast::World::computeDependency</text>
 <text xml:space="preserve" text-anchor="middle" x="422.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">Graph</text>
 </a>
 </g>
 </g>
-<!-- Node225&#45;&gt;Node226 -->
-<g id="edge11_Node000225_Node000226" class="edge">
-<title>Node225&#45;&gt;Node226</title>
-<g id="a_edge11_Node000225_Node000226"><a xlink:title=" ">
+<!-- Node241&#45;&gt;Node242 -->
+<g id="edge11_Node000241_Node000242" class="edge">
+<title>Node241&#45;&gt;Node242</title>
+<g id="a_edge11_Node000241_Node000242"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M291.57,-70.04C300.48,-69.95 309.74,-69.86 319.02,-69.77"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="318.84,-73.27 328.81,-69.67 318.77,-66.27 318.84,-73.27"/>
 </a>
 </g>
 </g>
-<!-- Node241 -->
-<g id="Node000241" class="node">
-<title>Node241</title>
-<g id="a_Node000241"><a xlink:href="classtoast_1_1INodeOwner.html#a5b624ea80edd329eb719362dfd973121" target="_top" xlink:title="Points every Node3D affected by a reparent at its new transform parent.">
+<!-- Node256 -->
+<g id="Node000256" class="node">
+<title>Node256</title>
+<g id="a_Node000256"><a xlink:href="classtoast_1_1INodeOwner.html#a5b624ea80edd329eb719362dfd973121" target="_top" xlink:title="Points every Node3D affected by a reparent at its new transform parent.">
 <polygon fill="#fff0f0" stroke="red" points="490.12,-33.5 354.88,-33.5 354.88,0 490.12,0 490.12,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="362.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="422.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">refreshTransformParents</text>
 </a>
 </g>
 </g>
-<!-- Node225&#45;&gt;Node241 -->
-<g id="edge12_Node000225_Node000241" class="edge">
-<title>Node225&#45;&gt;Node241</title>
-<g id="a_edge12_Node000225_Node000241"><a xlink:title=" ">
+<!-- Node241&#45;&gt;Node256 -->
+<g id="edge12_Node000241_Node000256" class="edge">
+<title>Node241&#45;&gt;Node256</title>
+<g id="a_edge12_Node000241_Node000256"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M260.59,-59.95C285.19,-53.35 317.44,-44.69 346.59,-36.86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="347.39,-40.27 356.14,-34.3 345.57,-33.51 347.39,-40.27"/>
 </a>
 </g>
 </g>
-<!-- Node242&#45;&gt;Node226 -->
-<g id="edge14_Node000242_Node000226" class="edge">
-<title>Node242&#45;&gt;Node226</title>
-<g id="a_edge14_Node000242_Node000226"><a xlink:title=" ">
+<!-- Node257&#45;&gt;Node242 -->
+<g id="edge14_Node000257_Node000242" class="edge">
+<title>Node257&#45;&gt;Node242</title>
+<g id="a_edge14_Node000257_Node000242"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M264.02,-107.9C286.56,-102.3 314.79,-95.28 341.11,-88.74"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="341.91,-92.14 350.77,-86.33 340.22,-85.35 341.91,-92.14"/>
 </a>

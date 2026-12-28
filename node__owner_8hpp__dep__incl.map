@@ -1,83 +1,85 @@
 <map id="engine/src/toast/world/node_owner.hpp" name="engine/src/toast/world/node_owner.hpp">
-<area shape="rect" id="Node000001" title="The base of everything that allocates and owns nodes." alt="" coords="4680,5,4845,50"/>
-<area shape="rect" id="Node000002" href="$node_8hpp.html" title="The base class of everything that lives in a world." alt="" coords="2331,98,2496,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="4662,34,2497,118,2496,113,4667,32"/>
-<area shape="rect" id="Node000020" href="$node__owner_8cpp.html" title=" " alt="" coords="5,283,171,328"/>
-<area shape="poly" id="edge40_Node000001_Node000020" title=" " alt="" coords="4663,29,4146,32,3305,39,2288,60,1758,78,1237,101,1147,103,1063,99,908,82,769,59,640,40,578,35,516,35,455,40,393,52,329,72,264,101,196,141,126,193,109,212,99,236,91,284,86,282,94,234,105,209,122,189,194,137,262,96,327,67,391,47,454,34,516,29,578,30,641,35,770,54,909,77,1063,94,1147,97,1237,95,1757,72,2288,55,3305,34,4146,27,4668,28"/>
-<area shape="rect" id="Node000058" href="$world_8hpp.html" title="World, the runtime node owner: scene root, global trees, cache, async loading and the tick schedule." alt="" coords="4401,283,4567,328"/>
-<area shape="poly" id="edge43_Node000001_Node000058" title=" " alt="" coords="4778,63,4789,103,4794,149,4790,195,4782,217,4770,237,4757,249,4738,259,4687,276,4627,289,4567,298,4567,293,4626,284,4686,271,4736,254,4754,244,4766,234,4778,215,4785,194,4789,149,4784,104,4775,67"/>
-<area shape="rect" id="Node000059" href="$steam__extension_8cpp.html" title=" " alt="" coords="4559,376,4769,421"/>
-<area shape="poly" id="edge47_Node000001_Node000059" title=" " alt="" coords="4791,61,4809,97,4812,132,4808,177,4799,236,4775,279,4747,318,4689,378,4687,373,4743,315,4771,276,4793,234,4803,176,4806,132,4804,99,4788,65"/>
-<area shape="rect" id="Node000062" href="$tree__lock_8cpp.html" title=" " alt="" coords="4591,191,4756,235"/>
-<area shape="poly" id="edge42_Node000001_Node000062" title=" " alt="" coords="4748,63,4685,193,4682,188,4743,65"/>
-<area shape="rect" id="Node000084" href="$owners_8cpp.html" title=" " alt="" coords="4881,98,5047,143"/>
-<area shape="poly" id="edge41_Node000001_Node000084" title=" " alt="" coords="4825,54,4918,98,4913,97,4824,59"/>
-<area shape="rect" id="Node000069" href="$workspace_8hpp.html" title="Workspace: one open scene or prefab tab in the editor, as an engine node owner." alt="" coords="1249,106,1434,134"/>
-<area shape="poly" id="edge44_Node000001_Node000069" title=" " alt="" coords="4664,34,1434,119,1434,114,4664,29"/>
-<area shape="rect" id="Node000085" href="$discord__extension_8cpp.html" title=" " alt="" coords="5071,98,5252,143"/>
-<area shape="poly" id="edge46_Node000001_Node000085" title=" " alt="" coords="4861,48,5073,99,5068,98,4860,54"/>
-<area shape="rect" id="Node000003" href="$signal__bindings_8cpp.html" title=" " alt="" coords="3377,191,3551,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2511,122,2887,141,3125,160,3364,188,3380,193,3374,193,3364,193,3124,165,2886,146,2512,127"/>
-<area shape="rect" id="Node000004" href="$signals_8inl.html" title="Template bodies for signals::Signal." alt="" coords="3575,191,3748,235"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="2511,120,2703,125,2962,136,3255,156,3551,188,3577,195,3572,194,3550,193,3254,161,2961,141,2703,130,2511,125"/>
-<area shape="rect" id="Node000034" href="$asset__proxy_8cpp.html" title=" " alt="" coords="3773,191,3958,235"/>
-<area shape="poly" id="edge5_Node000002_Node000034" title=" " alt="" coords="2511,119,2735,122,3045,132,3400,153,3582,168,3760,188,3775,192,3770,192,3760,193,3582,174,3400,158,3045,138,2735,128,2511,124"/>
-<area shape="rect" id="Node000013" href="$lua_8cpp.html" title=" " alt="" coords="3982,191,4167,235"/>
-<area shape="poly" id="edge6_Node000002_Node000013" title=" " alt="" coords="2512,118,2766,119,3127,128,3545,149,3760,166,3970,188,3984,192,3979,192,3969,193,3759,171,3545,154,3127,133,2766,125,2512,124"/>
-<area shape="rect" id="Node000035" href="$lua__callback_8cpp.html" title=" " alt="" coords="4191,191,4377,235"/>
-<area shape="poly" id="edge7_Node000002_Node000035" title=" " alt="" coords="2512,121,3343,142,3826,162,4027,174,4179,188,4194,192,4188,192,4178,193,4026,180,3826,167,3343,148,2512,126"/>
-<area shape="rect" id="Node000014" href="$lua__event_8cpp.html" title=" " alt="" coords="446,191,631,235"/>
-<area shape="poly" id="edge8_Node000002_Node000014" title=" " alt="" coords="2313,124,1481,147,997,167,796,179,643,193,632,195,631,190,642,188,795,174,997,162,1481,142,2318,123"/>
-<area shape="rect" id="Node000036" href="$lua__value__codec_8cpp.html" title=" " alt="" coords="655,191,841,235"/>
-<area shape="poly" id="edge9_Node000002_Node000036" title=" " alt="" coords="2312,121,2061,126,1700,135,1284,156,1070,172,860,193,841,196,840,191,860,188,1069,167,1283,151,1700,130,2061,121,2317,121"/>
-<area shape="rect" id="Node000015" href="$node__proxy_8cpp.html" title=" " alt="" coords="195,283,381,328"/>
-<area shape="poly" id="edge10_Node000002_Node000015" title=" " alt="" coords="2314,126,1101,156,473,176,273,185,195,193,188,203,187,214,191,226,198,238,222,261,252,283,246,283,219,265,194,241,186,228,182,215,183,201,192,188,272,180,473,171,1101,151,2317,122"/>
-<area shape="rect" id="Node000037" href="$script__context_8cpp.html" title=" " alt="" coords="1199,191,1385,235"/>
-<area shape="poly" id="edge11_Node000002_Node000037" title=" " alt="" coords="2313,124,2142,133,1913,145,1656,165,1396,193,1385,195,1384,190,1396,188,1655,159,1913,140,2142,128,2318,124"/>
-<area shape="rect" id="Node000009" href="$script__runtime_8cpp.html" title=" " alt="" coords="1409,191,1594,235"/>
-<area shape="poly" id="edge12_Node000002_Node000009" title=" " alt="" coords="2313,127,1999,151,1803,169,1606,193,1595,195,1594,190,1605,188,1802,164,1998,145,2318,126"/>
-<area shape="rect" id="Node000016" href="$script__vars_8cpp.html" title=" " alt="" coords="1618,191,1803,235"/>
-<area shape="poly" id="edge13_Node000002_Node000016" title=" " alt="" coords="2312,131,2086,157,1815,193,1804,195,1803,190,1814,188,2086,152,2318,130"/>
-<area shape="rect" id="Node000017" href="$signal__proxy_8cpp.html" title=" " alt="" coords="1827,191,2013,235"/>
-<area shape="poly" id="edge14_Node000002_Node000017" title=" " alt="" coords="2318,138,2024,193,2013,195,2013,190,2024,188,2313,139"/>
-<area shape="rect" id="Node000018" href="$node__command_8cpp.html" title=" " alt="" coords="2036,191,2246,235"/>
-<area shape="poly" id="edge15_Node000002_Node000018" title=" " alt="" coords="2336,147,2207,193,2206,188,2331,149"/>
-<area shape="rect" id="Node000038" href="$control__box_8cpp.html" title=" " alt="" coords="2271,191,2436,235"/>
-<area shape="poly" id="edge16_Node000002_Node000038" title=" " alt="" coords="2393,154,2369,193,2366,188,2388,157"/>
-<area shape="rect" id="Node000019" href="$node_8cpp.html" title=" " alt="" coords="3471,376,3636,421"/>
-<area shape="poly" id="edge17_Node000002_Node000019" title=" " alt="" coords="2434,154,2465,202,2494,233,2529,251,2573,268,2684,299,2816,324,2960,345,3248,375,3473,393,3468,393,3247,380,2960,350,2815,329,2682,304,2571,273,2526,256,2490,237,2461,205,2432,159"/>
-<area shape="rect" id="Node000039" href="$node__3d_8hpp.html" title="A node that exists in the world with a position, rotation and scale." alt="" coords="205,191,371,235"/>
-<area shape="poly" id="edge18_Node000002_Node000039" title=" " alt="" coords="2313,124,1384,150,836,170,607,181,434,193,372,201,370,195,433,188,607,176,835,165,1384,145,2318,123"/>
-<area shape="poly" id="edge22_Node000002_Node000020" title=" " alt="" coords="2314,126,1095,160,462,179,260,187,180,193,153,212,131,236,100,284,96,281,127,232,150,208,178,188,260,182,462,174,1095,154,2316,122"/>
-<area shape="rect" id="Node000043" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="542,292,725,320"/>
-<area shape="poly" id="edge30_Node000002_Node000043" title=" " alt="" coords="2313,125,1513,154,1107,173,970,183,905,193,889,202,879,213,869,226,853,238,815,256,774,272,698,294,697,289,773,267,813,251,851,233,866,222,875,210,886,198,903,188,970,178,1107,168,1513,149,2318,124"/>
-<area shape="rect" id="Node000057" href="$tick__scheduler_8hpp.html" title="TickScheduler, which turns node dependencies into waves of nodes that can tick in parallel." alt="" coords="4401,191,4567,235"/>
-<area shape="poly" id="edge23_Node000002_Node000057" title=" " alt="" coords="2511,120,2898,126,3441,138,3989,158,4217,172,4390,188,4404,192,4398,192,4389,193,4217,177,3988,163,3441,143,2898,131,2511,125"/>
-<area shape="poly" id="edge28_Node000002_Node000058" title=" " alt="" coords="2450,150,2551,233,2596,245,2665,255,2864,272,3120,284,3410,292,3990,301,4404,304,4398,305,3990,306,3410,298,3120,289,2863,277,2664,260,2595,250,2548,238,2448,155"/>
-<area shape="poly" id="edge27_Node000002_Node000062" title=" " alt="" coords="2512,120,2932,124,3530,136,4135,156,4388,170,4579,188,4593,192,4588,192,4578,193,4388,176,4135,161,3530,141,2932,130,2512,125"/>
-<area shape="rect" id="Node000061" href="$play__workspace_8cpp.html" title=" " alt="" coords="863,292,1081,320"/>
-<area shape="poly" id="edge29_Node000002_Node000061" title=" " alt="" coords="2312,121,2058,125,1725,134,1556,143,1400,155,1266,172,1166,193,995,294,993,289,1164,188,1265,166,1399,150,1556,137,1725,129,2058,120,2318,121"/>
-<area shape="rect" id="Node000063" href="$workspace__events_8cpp.html" title="Each ProtoTraits&lt;T&gt; specialization maps one C++ event to its message in protos/workspace_events...." alt="" coords="1106,283,1262,328"/>
-<area shape="poly" id="edge31_Node000002_Node000063" title=" " alt="" coords="2312,124,2024,134,1659,147,1340,167,1235,179,1203,186,1188,193,1177,213,1173,236,1175,261,1179,285,1175,282,1170,262,1168,236,1172,211,1185,189,1202,181,1234,174,1339,161,1659,142,2024,128,2318,123"/>
-<area shape="rect" id="Node000064" href="$workspace__events_8hpp.html" title="The events the editor extension and the C# editor app talk through." alt="" coords="916,191,1073,235"/>
-<area shape="poly" id="edge32_Node000002_Node000064" title=" " alt="" coords="2312,122,2095,127,1791,136,1444,157,1266,173,1092,193,1074,196,1073,191,1092,188,1266,168,1444,152,1791,131,2095,121,2318,121"/>
-<area shape="rect" id="Node000076" href="$audio__context_8hpp.html" title="AudioContext, the node that keeps banks loaded." alt="" coords="2562,191,2750,235"/>
-<area shape="poly" id="edge36_Node000002_Node000076" title=" " alt="" coords="2486,146,2601,190,2595,190,2485,151"/>
-<area shape="rect" id="Node000078" href="$audio__emitter_8hpp.html" title="AudioEmitter, the emitter without a position." alt="" coords="2775,191,2961,235"/>
-<area shape="poly" id="edge37_Node000002_Node000078" title=" " alt="" coords="2512,138,2763,188,2777,193,2772,193,2762,193,2511,144"/>
-<area shape="rect" id="Node000032" href="$music__player_8hpp.html" title="MusicPlayer, a list of tracks with fades and crossfades." alt="" coords="2985,191,3167,235"/>
-<area shape="poly" id="edge38_Node000002_Node000032" title=" " alt="" coords="2512,129,2724,153,2974,188,2987,193,2982,192,2973,193,2724,158,2512,134"/>
-<area shape="rect" id="Node000080" href="$icontroller_8hpp.html" title="Base of the nodes that feed input to other nodes." alt="" coords="3191,191,3353,235"/>
-<area shape="poly" id="edge39_Node000002_Node000080" title=" " alt="" coords="2511,124,2811,145,2995,163,3179,188,3193,193,3188,193,3178,193,2994,169,2810,150,2511,129"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="3557,189,3407,173,3252,159,2949,139,2686,129,2497,125,2496,120,2686,124,2950,134,3252,154,3407,168,3562,189"/>
-<area shape="poly" id="edge19_Node000039_Node000015" title=" " alt="" coords="290,249,290,284,286,282,286,253"/>
-<area shape="poly" id="edge20_Node000039_Node000020" title=" " alt="" coords="224,244,137,285,135,280,228,240"/>
-<area shape="poly" id="edge21_Node000039_Node000043" title=" " alt="" coords="386,237,585,290,580,292,385,242"/>
-<area shape="poly" id="edge24_Node000057_Node000058" title=" " alt="" coords="4486,249,4486,285,4482,281,4482,253"/>
-<area shape="poly" id="edge25_Node000058_Node000019" title=" " alt="" coords="4389,316,3637,392,3636,386,4383,317"/>
-<area shape="poly" id="edge26_Node000058_Node000059" title=" " alt="" coords="4541,333,4624,376,4619,375,4540,338"/>
-<area shape="poly" id="edge34_Node000064_Node000043" title=" " alt="" coords="904,237,687,294,685,289,899,238"/>
-<area shape="poly" id="edge33_Node000064_Node000061" title=" " alt="" coords="988,249,977,293,973,289,984,252"/>
-<area shape="poly" id="edge35_Node000064_Node000063" title=" " alt="" coords="1054,240,1142,283,1136,283,1053,245"/>
-<area shape="poly" id="edge45_Node000069_Node000043" title=" " alt="" coords="1231,122,1019,128,768,138,650,147,549,158,474,174,450,183,435,193,425,209,426,224,437,238,455,251,507,273,567,291,562,291,505,278,452,255,433,242,421,226,420,208,431,189,447,178,473,169,548,153,649,141,767,133,1019,122,1236,121"/>
+<area shape="rect" id="Node000001" title="The base of everything that allocates and owns nodes." alt="" coords="4753,5,4918,50"/>
+<area shape="rect" id="Node000002" href="$debug__host_8cpp.html" title=" " alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="4735,30,3831,38,2413,50,1025,71,512,84,331,92,210,101,193,103,190,98,210,95,330,87,512,79,1025,65,2413,45,3831,32,4740,29"/>
+<area shape="rect" id="Node000003" href="$node_8hpp.html" title="The base class of everything that lives in a world." alt="" coords="2493,98,2658,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="4734,33,2659,118,2658,113,4740,32"/>
+<area shape="rect" id="Node000021" href="$node__owner_8cpp.html" title=" " alt="" coords="167,283,333,328"/>
+<area shape="poly" id="edge41_Node000001_Node000021" title=" " alt="" coords="4734,29,4228,32,3410,40,2420,61,1905,78,1399,101,1309,103,1225,99,1070,82,931,60,802,40,740,35,678,35,617,40,555,52,491,72,426,101,358,141,288,193,271,212,261,236,252,284,248,282,256,234,267,209,284,189,356,137,424,96,489,67,553,47,616,34,678,29,740,30,803,35,932,54,1071,77,1225,94,1309,97,1399,95,1905,73,2420,56,3410,35,4228,27,4740,29"/>
+<area shape="rect" id="Node000059" href="$world_8hpp.html" title="World, the runtime node owner: scene root, global trees, cache, async loading and the tick schedule." alt="" coords="4563,283,4729,328"/>
+<area shape="poly" id="edge44_Node000001_Node000059" title=" " alt="" coords="4871,58,4905,97,4934,142,4943,167,4947,191,4944,215,4932,237,4919,249,4900,259,4849,276,4789,289,4729,298,4729,293,4788,284,4848,271,4898,254,4916,244,4928,234,4939,213,4942,191,4938,168,4929,145,4901,100,4869,63"/>
+<area shape="rect" id="Node000060" href="$steam__extension_8cpp.html" title=" " alt="" coords="4721,376,4931,421"/>
+<area shape="poly" id="edge48_Node000001_Node000060" title=" " alt="" coords="4894,56,4918,74,4937,96,4958,132,4968,164,4968,197,4958,236,4937,279,4910,319,4853,378,4850,373,4905,315,4933,277,4953,234,4963,196,4963,164,4953,134,4933,100,4914,78,4892,61"/>
+<area shape="rect" id="Node000063" href="$tree__lock_8cpp.html" title=" " alt="" coords="4753,191,4918,235"/>
+<area shape="poly" id="edge43_Node000001_Node000063" title=" " alt="" coords="4837,64,4837,192,4833,189,4833,67"/>
+<area shape="rect" id="Node000085" href="$owners_8cpp.html" title=" " alt="" coords="5043,98,5209,143"/>
+<area shape="poly" id="edge42_Node000001_Node000085" title=" " alt="" coords="4920,52,5059,98,5054,97,4919,58"/>
+<area shape="rect" id="Node000070" href="$workspace_8hpp.html" title="Workspace: one open scene or prefab tab in the editor, as an engine node owner." alt="" coords="1411,106,1596,134"/>
+<area shape="poly" id="edge45_Node000001_Node000070" title=" " alt="" coords="4737,34,1596,119,1596,114,4737,29"/>
+<area shape="rect" id="Node000086" href="$discord__extension_8cpp.html" title=" " alt="" coords="5233,98,5414,143"/>
+<area shape="poly" id="edge47_Node000001_Node000086" title=" " alt="" coords="4934,43,5221,95,5235,101,5230,100,5220,101,4933,49"/>
+<area shape="rect" id="Node000004" href="$signal__bindings_8cpp.html" title=" " alt="" coords="3539,191,3713,235"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2673,122,3049,141,3287,160,3526,188,3542,193,3536,193,3526,193,3286,165,3048,146,2674,127"/>
+<area shape="rect" id="Node000005" href="$signals_8inl.html" title="Template bodies for signals::Signal." alt="" coords="3737,191,3910,235"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="2673,120,2865,125,3124,136,3417,156,3713,188,3739,195,3734,194,3712,193,3416,161,3123,141,2865,130,2673,125"/>
+<area shape="rect" id="Node000035" href="$asset__proxy_8cpp.html" title=" " alt="" coords="3935,191,4120,235"/>
+<area shape="poly" id="edge6_Node000003_Node000035" title=" " alt="" coords="2673,119,2897,122,3207,132,3562,153,3744,168,3922,188,3937,192,3932,192,3922,193,3744,174,3562,158,3207,138,2897,128,2673,124"/>
+<area shape="rect" id="Node000014" href="$lua_8cpp.html" title=" " alt="" coords="4144,191,4329,235"/>
+<area shape="poly" id="edge7_Node000003_Node000014" title=" " alt="" coords="2674,118,2928,119,3289,128,3707,149,3922,166,4132,188,4146,192,4141,192,4131,193,3921,171,3707,154,3289,133,2928,125,2674,124"/>
+<area shape="rect" id="Node000036" href="$lua__callback_8cpp.html" title=" " alt="" coords="4353,191,4539,235"/>
+<area shape="poly" id="edge8_Node000003_Node000036" title=" " alt="" coords="2674,121,3506,142,3989,162,4190,174,4342,188,4356,192,4350,192,4342,193,4189,179,3989,167,3506,147,2674,126"/>
+<area shape="rect" id="Node000015" href="$lua__event_8cpp.html" title=" " alt="" coords="608,191,793,235"/>
+<area shape="poly" id="edge9_Node000003_Node000015" title=" " alt="" coords="2475,124,1643,147,1159,167,958,179,805,193,794,195,793,190,804,188,957,174,1159,162,1643,142,2480,123"/>
+<area shape="rect" id="Node000037" href="$lua__value__codec_8cpp.html" title=" " alt="" coords="817,191,1003,235"/>
+<area shape="poly" id="edge10_Node000003_Node000037" title=" " alt="" coords="2474,121,2223,126,1862,135,1446,156,1232,172,1022,193,1003,196,1002,191,1022,188,1231,167,1445,151,1862,130,2223,121,2479,121"/>
+<area shape="rect" id="Node000016" href="$node__proxy_8cpp.html" title=" " alt="" coords="357,283,543,328"/>
+<area shape="poly" id="edge11_Node000003_Node000016" title=" " alt="" coords="2475,126,1263,156,635,176,435,185,357,193,350,203,349,214,353,226,360,238,384,261,414,283,408,283,381,265,356,241,348,228,344,215,345,201,354,188,434,180,635,171,1263,151,2479,122"/>
+<area shape="rect" id="Node000038" href="$script__context_8cpp.html" title=" " alt="" coords="1361,191,1547,235"/>
+<area shape="poly" id="edge12_Node000003_Node000038" title=" " alt="" coords="2475,124,2304,133,2075,145,1818,165,1558,193,1547,195,1546,190,1558,188,1817,159,2075,140,2304,128,2480,124"/>
+<area shape="rect" id="Node000010" href="$script__runtime_8cpp.html" title=" " alt="" coords="1571,191,1756,235"/>
+<area shape="poly" id="edge13_Node000003_Node000010" title=" " alt="" coords="2475,127,2161,151,1965,169,1768,193,1757,195,1756,190,1767,188,1964,164,2160,145,2480,126"/>
+<area shape="rect" id="Node000017" href="$script__vars_8cpp.html" title=" " alt="" coords="1780,191,1965,235"/>
+<area shape="poly" id="edge14_Node000003_Node000017" title=" " alt="" coords="2474,131,2248,157,1977,193,1966,195,1965,190,1976,188,2248,152,2480,130"/>
+<area shape="rect" id="Node000018" href="$signal__proxy_8cpp.html" title=" " alt="" coords="1989,191,2175,235"/>
+<area shape="poly" id="edge15_Node000003_Node000018" title=" " alt="" coords="2480,138,2186,193,2175,195,2175,190,2186,188,2475,139"/>
+<area shape="rect" id="Node000019" href="$node__command_8cpp.html" title=" " alt="" coords="2198,191,2408,235"/>
+<area shape="poly" id="edge16_Node000003_Node000019" title=" " alt="" coords="2498,147,2369,193,2368,188,2493,149"/>
+<area shape="rect" id="Node000039" href="$control__box_8cpp.html" title=" " alt="" coords="2433,191,2598,235"/>
+<area shape="poly" id="edge17_Node000003_Node000039" title=" " alt="" coords="2555,154,2531,193,2528,188,2550,157"/>
+<area shape="rect" id="Node000020" href="$node_8cpp.html" title=" " alt="" coords="3633,376,3798,421"/>
+<area shape="poly" id="edge18_Node000003_Node000020" title=" " alt="" coords="2596,154,2627,202,2656,233,2691,251,2735,268,2846,299,2978,324,3122,345,3410,375,3635,393,3630,393,3409,380,3122,350,2977,329,2844,304,2733,273,2688,256,2652,237,2623,205,2594,159"/>
+<area shape="rect" id="Node000040" href="$node__3d_8hpp.html" title="A node that exists in the world with a position, rotation and scale." alt="" coords="367,191,533,235"/>
+<area shape="poly" id="edge19_Node000003_Node000040" title=" " alt="" coords="2475,124,1546,150,998,170,769,181,596,193,534,201,533,195,595,188,769,176,997,165,1546,145,2480,123"/>
+<area shape="poly" id="edge23_Node000003_Node000021" title=" " alt="" coords="2475,126,1257,160,624,179,422,187,342,193,315,212,293,236,262,285,258,281,289,232,312,208,340,188,422,182,624,174,1257,154,2479,122"/>
+<area shape="rect" id="Node000044" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="704,292,887,320"/>
+<area shape="poly" id="edge31_Node000003_Node000044" title=" " alt="" coords="2475,125,1675,154,1269,173,1132,183,1067,193,1051,202,1041,213,1031,226,1015,238,977,256,936,272,860,294,859,289,935,267,975,251,1013,233,1028,222,1037,210,1048,198,1065,188,1132,178,1269,168,1675,149,2480,124"/>
+<area shape="rect" id="Node000058" href="$tick__scheduler_8hpp.html" title="TickScheduler, which turns node dependencies into waves of nodes that can tick in parallel." alt="" coords="4563,191,4729,235"/>
+<area shape="poly" id="edge24_Node000003_Node000058" title=" " alt="" coords="2673,120,3060,126,3603,138,4151,158,4379,172,4552,188,4566,192,4560,192,4551,193,4379,177,4150,163,3603,143,3060,131,2673,125"/>
+<area shape="poly" id="edge29_Node000003_Node000059" title=" " alt="" coords="2612,150,2713,233,2758,245,2827,255,3026,272,3282,284,3572,292,4152,301,4566,304,4560,305,4152,306,3572,298,3282,289,3025,277,2826,260,2757,250,2710,238,2610,155"/>
+<area shape="poly" id="edge28_Node000003_Node000063" title=" " alt="" coords="2674,120,3094,124,3692,136,4297,156,4550,170,4741,188,4755,192,4750,192,4740,193,4550,176,4297,161,3692,141,3094,130,2674,125"/>
+<area shape="rect" id="Node000062" href="$play__workspace_8cpp.html" title=" " alt="" coords="1025,292,1243,320"/>
+<area shape="poly" id="edge30_Node000003_Node000062" title=" " alt="" coords="2474,121,2220,125,1887,134,1718,143,1562,155,1428,172,1328,193,1157,294,1155,289,1326,188,1427,166,1561,150,1718,137,1887,129,2220,120,2480,121"/>
+<area shape="rect" id="Node000064" href="$workspace__events_8cpp.html" title="Each ProtoTraits&lt;T&gt; specialization maps one C++ event to its message in protos/workspace_events...." alt="" coords="1268,283,1424,328"/>
+<area shape="poly" id="edge32_Node000003_Node000064" title=" " alt="" coords="2474,124,2186,134,1821,147,1502,167,1397,179,1365,186,1350,193,1339,213,1335,236,1337,261,1341,285,1337,282,1332,262,1330,236,1334,211,1347,189,1364,181,1396,174,1501,161,1821,142,2186,128,2480,123"/>
+<area shape="rect" id="Node000065" href="$workspace__events_8hpp.html" title="The events the editor extension and the C# editor app talk through." alt="" coords="1078,191,1235,235"/>
+<area shape="poly" id="edge33_Node000003_Node000065" title=" " alt="" coords="2474,122,2257,127,1953,136,1606,157,1428,173,1254,193,1236,196,1235,191,1254,188,1428,168,1606,152,1953,131,2257,121,2480,121"/>
+<area shape="rect" id="Node000077" href="$audio__context_8hpp.html" title="AudioContext, the node that keeps banks loaded." alt="" coords="2724,191,2912,235"/>
+<area shape="poly" id="edge37_Node000003_Node000077" title=" " alt="" coords="2648,146,2763,190,2757,190,2647,151"/>
+<area shape="rect" id="Node000079" href="$audio__emitter_8hpp.html" title="AudioEmitter, the emitter without a position." alt="" coords="2937,191,3123,235"/>
+<area shape="poly" id="edge38_Node000003_Node000079" title=" " alt="" coords="2674,138,2925,188,2939,193,2934,193,2924,193,2673,144"/>
+<area shape="rect" id="Node000033" href="$music__player_8hpp.html" title="MusicPlayer, a list of tracks with fades and crossfades." alt="" coords="3147,191,3329,235"/>
+<area shape="poly" id="edge39_Node000003_Node000033" title=" " alt="" coords="2674,129,2886,153,3136,188,3149,193,3144,192,3135,193,2886,158,2674,134"/>
+<area shape="rect" id="Node000081" href="$icontroller_8hpp.html" title="Base of the nodes that feed input to other nodes." alt="" coords="3353,191,3515,235"/>
+<area shape="poly" id="edge40_Node000003_Node000081" title=" " alt="" coords="2673,124,2973,145,3157,163,3341,188,3355,193,3350,193,3340,193,3156,169,2972,150,2673,129"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="3719,189,3569,173,3414,159,3111,139,2848,129,2659,125,2658,120,2848,124,3112,134,3414,154,3569,168,3724,189"/>
+<area shape="poly" id="edge20_Node000040_Node000016" title=" " alt="" coords="452,249,452,285,448,282,448,253"/>
+<area shape="poly" id="edge21_Node000040_Node000021" title=" " alt="" coords="386,243,299,285,297,280,391,241"/>
+<area shape="poly" id="edge22_Node000040_Node000044" title=" " alt="" coords="548,237,747,291,742,292,547,242"/>
+<area shape="poly" id="edge25_Node000058_Node000059" title=" " alt="" coords="4648,249,4648,285,4644,281,4644,253"/>
+<area shape="poly" id="edge26_Node000059_Node000020" title=" " alt="" coords="4551,316,3799,392,3798,386,4545,317"/>
+<area shape="poly" id="edge27_Node000059_Node000060" title=" " alt="" coords="4703,333,4786,376,4781,375,4702,338"/>
+<area shape="poly" id="edge35_Node000065_Node000044" title=" " alt="" coords="1066,237,848,294,847,289,1061,238"/>
+<area shape="poly" id="edge34_Node000065_Node000062" title=" " alt="" coords="1150,249,1139,293,1135,289,1146,252"/>
+<area shape="poly" id="edge36_Node000065_Node000064" title=" " alt="" coords="1216,240,1304,283,1298,283,1215,245"/>
+<area shape="poly" id="edge46_Node000070_Node000044" title=" " alt="" coords="1393,122,1181,128,930,138,812,147,711,158,636,174,612,183,597,193,587,209,588,224,599,238,617,251,669,273,729,291,724,291,667,278,614,255,595,242,583,226,582,208,593,189,609,178,635,169,710,153,811,141,929,133,1181,122,1398,121"/>
 </map>

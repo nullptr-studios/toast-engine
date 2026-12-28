@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -181,7 +181,8 @@ toastlib</h2>
 <h3 class="doxsection"><a class="anchor" id="load"></a>
 .load()</h3>
 <div class="fragment"><div class="line">toastlib.load(uri)</div>
-</div><!-- fragment --><p>Loads an asset by URI, or returns the one already loaded. Check <span class="tt">hasValue()</span> on the result: a missing asset gives an empty handle, not an error.</p>
+</div><!-- fragment --><p>Loads an asset by URI, or returns the one already loaded.</p>
+<p>Check <span class="tt">hasValue()</span> on the result: a missing asset gives an empty handle, not an error.</p>
 <div class="fragment"><div class="line">local curve = toast.load(&quot;assets://curves/jump.tcurve&quot;)</div>
 </div><!-- fragment --><table class="markdownTable">
 <tr class="markdownTableHead">
@@ -346,7 +347,8 @@ TypeMarker&lt;T&gt;</h2>
 <p><a class="anchor" id="lua_toast_debug"></a></p>
 <h2 class="doxsection"><a class="anchor" id="debug"></a>
 Debug</h2>
-<p>Debug drawing. Shapes last one frame, so draw them every tick you want them visible. They only show up when the active renderer supports debug draw. Colors default to white (frustums to yellow). <span class="tt">segments</span> is a hint for round shapes; leave it out and the renderer picks.</p>
+<p>Debug drawing. Shapes last one frame, so draw them every tick you want them visible. They only show up when the active renderer supports debug draw.</p>
+<p>Colors default to white (frustums to yellow). <span class="tt">segments</span> is a hint for round shapes; leave it out and the renderer picks.</p>
 <p><a class="anchor" id="lua_toast_debug_drawline"></a></p>
 <h3 class="doxsection"><a class="anchor" id="drawline"></a>
 .drawLine()</h3>
@@ -494,8 +496,9 @@ Debug</h2>
 <h3 class="doxsection"><a class="anchor" id="drawfrustum"></a>
 .drawFrustum()</h3>
 <div class="fragment"><div class="line">Debug.drawFrustum(position, rotation, fov_degrees, aspect, near, far, color?)</div>
-</div><!-- fragment --><p>Draws what a perspective camera at <span class="tt">position</span>, facing <span class="tt">rotation</span>, sees. The camera looks along its local +Y with +Z up, like every node. local cam = self:find("Camera") Debug.drawFrustum(cam.world_position, cam.world_rotation, 70, 16 / 9, 0.1, 30)</p>
-<table class="markdownTable">
+</div><!-- fragment --><p>Draws what a perspective camera at <span class="tt">position</span>, facing <span class="tt">rotation</span>, sees. The camera looks along its local +Y with +Z up, like every node. </p><pre class="fragment">local cam = self:find("Camera")
+Debug.drawFrustum(cam.world_position, cam.world_rotation, 70, 16 / 9, 0.1, 30)
+</pre><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Parameter  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
@@ -569,7 +572,7 @@ Debug</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="scripting.html">Scripting</a></li><li class="navelem"><a href="lua_api.html">Lua API reference</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

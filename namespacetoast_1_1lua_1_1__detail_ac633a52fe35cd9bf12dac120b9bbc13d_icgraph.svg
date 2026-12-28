@@ -57,20 +57,20 @@
 </a>
 </g>
 </g>
-<!-- Node160 -->
-<g id="Node000160" class="node">
-<title>Node160</title>
-<g id="a_Node000160"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#aff93f46044f8538a1001114ae4cdc528" target="_top" xlink:title="Records a struct&#39;s fields so the generic Convert pushes and reads it as a table.">
+<!-- Node162 -->
+<g id="Node000162" class="node">
+<title>Node162</title>
+<g id="a_Node000162"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#aff93f46044f8538a1001114ae4cdc528" target="_top" xlink:title="Records a struct&#39;s fields so the generic Convert pushes and reads it as a table.">
 <polygon fill="white" stroke="#666666" points="253.25,-33.5 136.75,-33.5 136.75,0 253.25,0 253.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="144.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="195" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::registerStructFields</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node160 -->
-<g id="edge7_Node000001_Node000160" class="edge">
-<title>Node1&#45;&gt;Node160</title>
-<g id="a_edge7_Node000001_Node000160"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node162 -->
+<g id="edge7_Node000001_Node000162" class="edge">
+<title>Node1&#45;&gt;Node162</title>
+<g id="a_edge7_Node000001_Node000162"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M278.23,-36.93C270.11,-34.94 261.8,-32.9 253.72,-30.92"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="277.13,-40.26 287.67,-39.25 278.79,-33.46 277.13,-40.26"/>
 </a>
@@ -141,10 +141,10 @@
 </a>
 </g>
 </g>
-<!-- Node160&#45;&gt;Node160 -->
-<g id="edge10_Node000160_Node000160" class="edge">
-<title>Node160&#45;&gt;Node160</title>
-<g id="a_edge10_Node000160_Node000160"><a xlink:title=" ">
+<!-- Node162&#45;&gt;Node162 -->
+<g id="edge10_Node000162_Node000162" class="edge">
+<title>Node162&#45;&gt;Node162</title>
+<g id="a_edge10_Node000162_Node000162"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M218.94,-45.22C214.88,-48.99 206.89,-51.5 195,-51.5 173.25,-51.5 164.58,-43.12 169,-33.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="222.38,-45.87 220.73,-35.4 215.5,-44.62 222.38,-45.87"/>
 </a>
@@ -160,10 +160,10 @@
 </a>
 </g>
 </g>
-<!-- Node160&#45;&gt;Node19 -->
-<g id="edge8_Node000160_Node000019" class="edge">
-<title>Node160&#45;&gt;Node19</title>
-<g id="a_edge8_Node000160_Node000019"><a xlink:title=" ">
+<!-- Node162&#45;&gt;Node19 -->
+<g id="edge8_Node000162_Node000019" class="edge">
+<title>Node162&#45;&gt;Node19</title>
+<g id="a_edge8_Node000162_Node000019"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M124.99,-16.75C116.87,-16.75 108.72,-16.75 100.94,-16.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="124.89,-20.25 134.89,-16.75 124.89,-13.25 124.89,-20.25"/>
 </a>

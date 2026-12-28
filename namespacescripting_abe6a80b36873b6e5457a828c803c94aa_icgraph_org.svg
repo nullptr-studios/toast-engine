@@ -82,20 +82,20 @@
 </a>
 </g>
 </g>
-<!-- Node20 -->
-<g id="Node000020" class="node">
-<title>Node20</title>
-<g id="a_Node000020"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#a2d17b616cab4ad9f88276867afd9779f" target="_top" xlink:title="Enters one level if there&#39;s room, otherwise marks the guard as refused.">
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#a2d17b616cab4ad9f88276867afd9779f" target="_top" xlink:title="Enters one level if there&#39;s room, otherwise marks the guard as refused.">
 <polygon fill="white" stroke="#666666" points="336.5,-137.5 186.25,-137.5 186.25,-104 336.5,-104 336.5,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="194.25" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
 <text xml:space="preserve" text-anchor="middle" x="261.38" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">::ScriptDepthGuard</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node20 -->
-<g id="edge7_Node000001_Node000020" class="edge">
-<title>Node1&#45;&gt;Node20</title>
-<g id="a_edge7_Node000001_Node000020"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node21 -->
+<g id="edge7_Node000001_Node000021" class="edge">
+<title>Node1&#45;&gt;Node21</title>
+<g id="a_edge7_Node000001_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M416.89,-222.83C382.72,-200.25 322.55,-160.5 288.25,-137.84"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="414.66,-225.55 424.93,-228.15 418.52,-219.71 414.66,-225.55"/>
 </a>
@@ -110,114 +110,114 @@
 </a>
 </g>
 </g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" target="_top" xlink:title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave.">
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" target="_top" xlink:title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave.">
 <polygon fill="#fff0f0" stroke="red" points="132.62,-279.5 17.62,-279.5 17.62,-246 132.62,-246 132.62,-279.5"/>
 <text xml:space="preserve" text-anchor="start" x="25.62" y="-266" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="75.12" y="-253.25" font-family="Helvetica,sans-Serif" font-size="10.00">::runPhase</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node12 -->
-<g id="edge3_Node000002_Node000012" class="edge">
-<title>Node2&#45;&gt;Node12</title>
-<g id="a_edge3_Node000002_Node000012"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node13 -->
+<g id="edge3_Node000002_Node000013" class="edge">
+<title>Node2&#45;&gt;Node13</title>
+<g id="a_edge3_Node000002_Node000013"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M182.51,-262.75C165.94,-262.75 148.73,-262.75 133.11,-262.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="182.34,-266.25 192.34,-262.75 182.34,-259.25 182.34,-266.25"/>
 </a>
 </g>
 </g>
-<!-- Node19 -->
-<g id="Node000019" class="node">
-<title>Node19</title>
-<g id="a_Node000019"><a xlink:href="classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" target="_top" xlink:title="Runs one engine frame.">
+<!-- Node20 -->
+<g id="Node000020" class="node">
+<title>Node20</title>
+<g id="a_Node000020"><a xlink:href="classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" target="_top" xlink:title="Runs one engine frame.">
 <polygon fill="white" stroke="#666666" points="127,-228.12 23.25,-228.12 23.25,-207.38 127,-207.38 127,-228.12"/>
 <text xml:space="preserve" text-anchor="middle" x="75.12" y="-214.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Engine::tick</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node19 -->
-<g id="edge4_Node000002_Node000019" class="edge">
-<title>Node2&#45;&gt;Node19</title>
-<g id="a_edge4_Node000002_Node000019"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node20 -->
+<g id="edge4_Node000002_Node000020" class="edge">
+<title>Node2&#45;&gt;Node20</title>
+<g id="a_edge4_Node000002_Node000020"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M182.83,-243.81C161.51,-238.6 139.12,-233.14 120.39,-228.56"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="181.84,-247.17 192.39,-246.14 183.5,-240.37 181.84,-247.17"/>
-</a>
-</g>
-</g>
-<!-- Node21 -->
-<g id="Node000021" class="node">
-<title>Node21</title>
-<g id="a_Node000021"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#ab80090dcf3efd83f5e61d79fb0c36a6b" target="_top" xlink:title="Not copyable.">
-<polygon fill="white" stroke="#666666" points="150.25,-189.5 0,-189.5 0,-156 150.25,-156 150.25,-189.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
-<text xml:space="preserve" text-anchor="middle" x="75.12" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">::operator=</text>
-</a>
-</g>
-</g>
-<!-- Node20&#45;&gt;Node21 -->
-<g id="edge8_Node000020_Node000021" class="edge">
-<title>Node20&#45;&gt;Node21</title>
-<g id="a_edge8_Node000020_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M188.3,-141.09C171.36,-145.87 153.46,-150.92 137.06,-155.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="189.15,-144.49 197.82,-138.4 187.25,-137.75 189.15,-144.49"/>
 </a>
 </g>
 </g>
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#ac16abd9da848e8a83a63546cd4841c13" target="_top" xlink:title="Not movable.">
-<polygon fill="white" stroke="#666666" points="150.25,-137.5 0,-137.5 0,-104 150.25,-104 150.25,-137.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
-<text xml:space="preserve" text-anchor="middle" x="75.12" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">::operator=</text>
+<g id="a_Node000022"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#ab80090dcf3efd83f5e61d79fb0c36a6b" target="_top" xlink:title="Not copyable.">
+<polygon fill="white" stroke="#666666" points="150.25,-189.5 0,-189.5 0,-156 150.25,-156 150.25,-189.5"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">::operator=</text>
 </a>
 </g>
 </g>
-<!-- Node20&#45;&gt;Node22 -->
-<g id="edge9_Node000020_Node000022" class="edge">
-<title>Node20&#45;&gt;Node22</title>
-<g id="a_edge9_Node000020_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M174.64,-120.75C166.58,-120.75 158.46,-120.75 150.51,-120.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="174.45,-124.25 184.45,-120.75 174.45,-117.25 174.45,-124.25"/>
+<!-- Node21&#45;&gt;Node22 -->
+<g id="edge8_Node000021_Node000022" class="edge">
+<title>Node21&#45;&gt;Node22</title>
+<g id="a_edge8_Node000021_Node000022"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M188.3,-141.09C171.36,-145.87 153.46,-150.92 137.06,-155.55"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="189.15,-144.49 197.82,-138.4 187.25,-137.75 189.15,-144.49"/>
 </a>
 </g>
 </g>
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#a83abc1a271736bb4a7e4af96cc2a921f" target="_top" xlink:title="Not copyable.">
-<polygon fill="white" stroke="#666666" points="150.25,-85.5 0,-85.5 0,-52 150.25,-52 150.25,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
-<text xml:space="preserve" text-anchor="middle" x="75.12" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::ScriptDepthGuard</text>
+<g id="a_Node000023"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#ac16abd9da848e8a83a63546cd4841c13" target="_top" xlink:title="Not movable.">
+<polygon fill="white" stroke="#666666" points="150.25,-137.5 0,-137.5 0,-104 150.25,-104 150.25,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">::operator=</text>
 </a>
 </g>
 </g>
-<!-- Node20&#45;&gt;Node23 -->
-<g id="edge10_Node000020_Node000023" class="edge">
-<title>Node20&#45;&gt;Node23</title>
-<g id="a_edge10_Node000020_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M188.3,-100.41C171.36,-95.63 153.46,-90.58 137.06,-85.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="187.25,-103.75 197.82,-103.1 189.15,-97.01 187.25,-103.75"/>
+<!-- Node21&#45;&gt;Node23 -->
+<g id="edge9_Node000021_Node000023" class="edge">
+<title>Node21&#45;&gt;Node23</title>
+<g id="a_edge9_Node000021_Node000023"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M174.64,-120.75C166.58,-120.75 158.46,-120.75 150.51,-120.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="174.45,-124.25 184.45,-120.75 174.45,-117.25 174.45,-124.25"/>
 </a>
 </g>
 </g>
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#ad6e92f701c67767d08b8e35c7cf41b29" target="_top" xlink:title="Not movable.">
+<g id="a_Node000024"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#a83abc1a271736bb4a7e4af96cc2a921f" target="_top" xlink:title="Not copyable.">
+<polygon fill="white" stroke="#666666" points="150.25,-85.5 0,-85.5 0,-52 150.25,-52 150.25,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::ScriptDepthGuard</text>
+</a>
+</g>
+</g>
+<!-- Node21&#45;&gt;Node24 -->
+<g id="edge10_Node000021_Node000024" class="edge">
+<title>Node21&#45;&gt;Node24</title>
+<g id="a_edge10_Node000021_Node000024"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M188.3,-100.41C171.36,-95.63 153.46,-90.58 137.06,-85.95"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="187.25,-103.75 197.82,-103.1 189.15,-97.01 187.25,-103.75"/>
+</a>
+</g>
+</g>
+<!-- Node25 -->
+<g id="Node000025" class="node">
+<title>Node25</title>
+<g id="a_Node000025"><a xlink:href="classscripting_1_1ScriptDepthGuard.html#ad6e92f701c67767d08b8e35c7cf41b29" target="_top" xlink:title="Not movable.">
 <polygon fill="white" stroke="#666666" points="150.25,-33.5 0,-33.5 0,0 150.25,0 150.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptDepthGuard</text>
 <text xml:space="preserve" text-anchor="middle" x="75.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::ScriptDepthGuard</text>
 </a>
 </g>
 </g>
-<!-- Node20&#45;&gt;Node24 -->
-<g id="edge11_Node000020_Node000024" class="edge">
-<title>Node20&#45;&gt;Node24</title>
-<g id="a_edge11_Node000020_Node000024"><a xlink:title=" ">
+<!-- Node21&#45;&gt;Node25 -->
+<g id="edge11_Node000021_Node000025" class="edge">
+<title>Node21&#45;&gt;Node25</title>
+<g id="a_edge11_Node000021_Node000025"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M231.1,-96.58C209.7,-79.8 179.44,-57.83 150.25,-42.75 144.07,-39.56 137.41,-36.61 130.71,-33.92"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="228.79,-99.22 238.8,-102.71 233.15,-93.74 228.79,-99.22"/>
 </a>

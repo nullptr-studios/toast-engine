@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -150,7 +150,7 @@ Include dependency graph for window.hpp:</div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="window_8hpp__dep__incl.svg" width="211" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="window_8hpp__dep__incl.svg" width="618" height="242"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="window_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -161,6 +161,35 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drawable size in physical pixels.  <a href="structtoast_1_1window_1_1PixelSize.html#details">More...</a><br /></td></tr>
 <tr class="memitem:toast_3A_3Awindow_3A_3ADisplayHdr" id="r_toast_3A_3Awindow_3A_3ADisplayHdr"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtoast_1_1window_1_1DisplayHdr.html">toast::window::DisplayHdr</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HDR state of the display the window is on.  <a href="structtoast_1_1window_1_1DisplayHdr.html#details">More...</a><br /></td></tr>
+<tr class="memitem:toast_3A_3Awindow_3A_3AOpenGlConfig" id="r_toast_3A_3Awindow_3A_3AOpenGlConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtoast_1_1window_1_1OpenGlConfig.html">toast::window::OpenGlConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for <a class="el" href="#a4341e5da0f64338dcd33e5b413012e00" title="Asks for a window that OpenGL can draw into.">requestOpenGL()</a>.  <a href="structtoast_1_1window_1_1OpenGlConfig.html#details">More...</a><br /></td></tr>
+<tr class="memitem:toast_3A_3Awindow_3A_3ANativeHandle" id="r_toast_3A_3Awindow_3A_3ANativeHandle"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtoast_1_1window_1_1NativeHandle.html">toast::window::NativeHandle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The operating system's own handles for the window.  <a href="structtoast_1_1window_1_1NativeHandle.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a04ecfb34f6f6ff9b729a3bf9d03ec002" id="r_a04ecfb34f6f6ff9b729a3bf9d03ec002"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a04ecfb34f6f6ff9b729a3bf9d03ec002">toast::window::GraphicsApi</a> : u8 { <br />
+&#160;&#160;<a class="el" href="#a04ecfb34f6f6ff9b729a3bf9d03ec002a8473f19e6529e22157459e75b4cbf485">vulkan</a> = 0
+, <br />
+&#160;&#160;<a class="el" href="#a04ecfb34f6f6ff9b729a3bf9d03ec002a6785e6b975db5d7cf223101ef1bc2f6f">opengl</a> = 1
+, <br />
+&#160;&#160;<a class="el" href="#a04ecfb34f6f6ff9b729a3bf9d03ec002a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a> = 2
+<br />
+ }</td></tr>
+<tr class="memdesc:a04ecfb34f6f6ff9b729a3bf9d03ec002"><td class="mdescLeft">&#160;</td><td class="mdescRight">Graphics API a window is made for.  <a href="#a04ecfb34f6f6ff9b729a3bf9d03ec002">More...</a><br /></td></tr>
+<tr class="memitem:a30c44ac68a4980d7d5a4762230f121bf" id="r_a30c44ac68a4980d7d5a4762230f121bf"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a30c44ac68a4980d7d5a4762230f121bf">toast::window::WindowSystem</a> : u8 { <br />
+&#160;&#160;<a class="el" href="#a30c44ac68a4980d7d5a4762230f121bfa334c4a4c42fdb79d7ebc3e73b517e6f8">none</a> = 0
+, <br />
+&#160;&#160;<a class="el" href="#a30c44ac68a4980d7d5a4762230f121bfa9c4f88f706dedde3bc0ebb66e34963e5">win32</a> = 1
+, <br />
+&#160;&#160;<a class="el" href="#a30c44ac68a4980d7d5a4762230f121bfa6d865d85813b1261953b3e79cdb04716">x11</a> = 2
+, <br />
+&#160;&#160;<a class="el" href="#a30c44ac68a4980d7d5a4762230f121bfa98af75d93de9f6bace5ed47c2512d9c1">wayland</a> = 3
+, <br />
+&#160;&#160;<a class="el" href="#a30c44ac68a4980d7d5a4762230f121bfa1ed76d35f95379c2c1b160c2154c5c42">cocoa</a> = 4
+<br />
+ }</td></tr>
+<tr class="memdesc:a30c44ac68a4980d7d5a4762230f121bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which window system a <a class="el" href="structtoast_1_1window_1_1NativeHandle.html" title="The operating system&#39;s own handles for the window.">NativeHandle</a> belongs to.  <a href="#a30c44ac68a4980d7d5a4762230f121bf">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -190,6 +219,28 @@ Functions</h2></td></tr>
 <tr class="memdesc:ad502d5ee62184673a28c5fc4dc55d26d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hides the splash or overlay started by <a class="el" href="engine_8cpp.html#a898e453d48968d9dd71e83ef0773f147" title="Reports loading progress to the player&#39;s startup splash or overlay.">startupProgress()</a>.  <br /></td></tr>
 <tr class="memitem:aa864b4acb060c1e7cb1805511e548f0e" id="r_aa864b4acb060c1e7cb1805511e548f0e"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="engine_8cpp.html#aa864b4acb060c1e7cb1805511e548f0e">toast::window::displayHdr</a> () -&gt; <a class="el" href="structtoast_1_1window_1_1DisplayHdr.html">DisplayHdr</a></td></tr>
 <tr class="memdesc:aa864b4acb060c1e7cb1805511e548f0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the display's HDR state, changes also arrive as <span class="tt"><a class="el" href="structevent_1_1WindowHdr.html" title="The display&#39;s HDR state changed, same fields as toast::window::DisplayHdr.">event::WindowHdr</a></span>.  <br /></td></tr>
+<tr class="memitem:a4341e5da0f64338dcd33e5b413012e00" id="r_a4341e5da0f64338dcd33e5b413012e00"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a4341e5da0f64338dcd33e5b413012e00">toast::window::requestOpenGL</a> (const <a class="el" href="structtoast_1_1window_1_1OpenGlConfig.html">OpenGlConfig</a> &amp;config={}) -&gt; bool</td></tr>
+<tr class="memdesc:a4341e5da0f64338dcd33e5b413012e00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks for a window that OpenGL can draw into.  <br /></td></tr>
+<tr class="memitem:acf02670a7d04297cd985b22dff6b0f4d" id="r_acf02670a7d04297cd985b22dff6b0f4d"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#acf02670a7d04297cd985b22dff6b0f4d">toast::window::requestPlain</a> () -&gt; bool</td></tr>
+<tr class="memdesc:acf02670a7d04297cd985b22dff6b0f4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks for a window with no graphics API attached.  <br /></td></tr>
+<tr class="memitem:a310d8967c449821051df91856afa1d5b" id="r_a310d8967c449821051df91856afa1d5b"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a310d8967c449821051df91856afa1d5b">toast::window::graphicsApi</a> () -&gt; <a class="el" href="#a04ecfb34f6f6ff9b729a3bf9d03ec002">GraphicsApi</a></td></tr>
+<tr class="memdesc:a310d8967c449821051df91856afa1d5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the API the window was made for, or will be if it doesn't exist yet.  <br /></td></tr>
+<tr class="memitem:ac6e73a55818b13fee70b2c7e383a3c64" id="r_ac6e73a55818b13fee70b2c7e383a3c64"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a> () -&gt; void *</td></tr>
+<tr class="memdesc:ac6e73a55818b13fee70b2c7e383a3c64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an OpenGL context and makes it current on the calling thread.  <br /></td></tr>
+<tr class="memitem:a34b0a586d3ea9618921ce20f77a33d70" id="r_a34b0a586d3ea9618921ce20f77a33d70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a34b0a586d3ea9618921ce20f77a33d70">toast::window::destroyGlContext</a> (void *context)</td></tr>
+<tr class="memdesc:a34b0a586d3ea9618921ce20f77a33d70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a context from <a class="el" href="#ac6e73a55818b13fee70b2c7e383a3c64" title="Creates an OpenGL context and makes it current on the calling thread.">createGlContext()</a>.  <br /></td></tr>
+<tr class="memitem:a6162f651f0d93bf75eebe1678f710c4f" id="r_a6162f651f0d93bf75eebe1678f710c4f"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a6162f651f0d93bf75eebe1678f710c4f">toast::window::makeGlCurrent</a> (void *context) -&gt; bool</td></tr>
+<tr class="memdesc:a6162f651f0d93bf75eebe1678f710c4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes a context current on the calling thread.  <br /></td></tr>
+<tr class="memitem:a72a6792d3d921d33677d58f35acd2278" id="r_a72a6792d3d921d33677d58f35acd2278"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a72a6792d3d921d33677d58f35acd2278">toast::window::glProcAddress</a> (const char *name) -&gt; void *</td></tr>
+<tr class="memdesc:a72a6792d3d921d33677d58f35acd2278"><td class="mdescLeft">&#160;</td><td class="mdescRight">Looks up an OpenGL function by name, with the signature that loaders such as glad expect.  <br /></td></tr>
+<tr class="memitem:a1493eb182b37caf95168e51e82243322" id="r_a1493eb182b37caf95168e51e82243322"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1493eb182b37caf95168e51e82243322">toast::window::swapBuffers</a> ()</td></tr>
+<tr class="memdesc:a1493eb182b37caf95168e51e82243322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows what OpenGL drew in the window; does nothing when there's no window.  <br /></td></tr>
+<tr class="memitem:ad68f374f7ff8e3a4c8f7612d490dad4f" id="r_ad68f374f7ff8e3a4c8f7612d490dad4f"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ad68f374f7ff8e3a4c8f7612d490dad4f">toast::window::setSwapInterval</a> (<a class="el" href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a> interval) -&gt; bool</td></tr>
+<tr class="memdesc:ad68f374f7ff8e3a4c8f7612d490dad4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets how many screen refreshes <a class="el" href="#a1493eb182b37caf95168e51e82243322" title="Shows what OpenGL drew in the window; does nothing when there&#39;s no window.">swapBuffers()</a> waits for, on the current context.  <br /></td></tr>
+<tr class="memitem:a3b2d7826f393c2fe013e7a26dcfd7f25" id="r_a3b2d7826f393c2fe013e7a26dcfd7f25"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a3b2d7826f393c2fe013e7a26dcfd7f25">toast::window::nativeHandle</a> () -&gt; <a class="el" href="structtoast_1_1window_1_1NativeHandle.html">NativeHandle</a></td></tr>
+<tr class="memdesc:a3b2d7826f393c2fe013e7a26dcfd7f25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the window's native handles, for creating a swapchain.  <br /></td></tr>
+<tr class="memitem:ab10d030ae05d8376c7c5374146f92545" id="r_ab10d030ae05d8376c7c5374146f92545"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab10d030ae05d8376c7c5374146f92545">toast::window::presentPixels</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/container/span.html">std::span</a>&lt; const <a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> &gt; pixels, <a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> width, <a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> height) -&gt; bool</td></tr>
+<tr class="memdesc:ab10d030ae05d8376c7c5374146f92545"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies an image to the window and shows it, needs <a class="el" href="#acf02670a7d04297cd985b22dff6b0f4d" title="Asks for a window with no graphics API attached.">requestPlain()</a>.  <br /></td></tr>
 <tr class="memitem:ab4cbebd82c1494525d468b96277e3a8d" id="r_ab4cbebd82c1494525d468b96277e3a8d"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d">toast::window::vulkanInstanceExtensions</a> () -&gt; <a class="elRef" href="https://en.cppreference.com/w/cpp/container/vector.html">std::vector</a>&lt; const char * &gt;</td></tr>
 <tr class="memdesc:ab4cbebd82c1494525d468b96277e3a8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the Vulkan instance extensions the window needs for a surface.  <br /></td></tr>
 <tr class="memitem:a785466e72233edc62969200dc9e95a32" id="r_a785466e72233edc62969200dc9e95a32"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="engine_8cpp.html#a785466e72233edc62969200dc9e95a32">toast::window::createVulkanSurface</a> (void *instance) -&gt; <a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a></td></tr>
@@ -202,20 +253,96 @@ Functions</h2></td></tr>
 <dl class="section author"><dt>Author</dt><dd>Xein </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>29 Nov 2026 </dd></dl>
 <p>All of these work on the window the engine made with <a class="el" href="engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf" title="Opens the game window, the player skips this with --headless; the editor never calls it.">toast_create_window()</a> (the player). In the editor there's no engine window: native() is null, pixelSize() is 0x0, vulkanInstanceExtensions() is empty and createVulkanSurface() returns 0, so a renderer has to handle that case.</p>
-<div class="fragment"><div class="line"><span class="comment">// renderer startup</span></div>
-<div class="line"><span class="keyword">auto</span> extensions = <a class="code hl_function" href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d">toast::window::vulkanInstanceExtensions</a>();</div>
-<div class="line"><span class="comment">// ... create the VkInstance with them ...</span></div>
-<div class="line"><span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a> surface = <a class="code hl_function" href="engine_8cpp.html#a785466e72233edc62969200dc9e95a32">toast::window::createVulkanSurface</a>(instance);</div>
-<div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> [w, h] = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
-<div class="ttc" id="aengine_8cpp_html_a55d12e693ca02dbff318df4b868e63f5"><div class="ttname"><a href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a></div><div class="ttdeci">auto pixelSize() -&gt; PixelSize</div><div class="ttdoc">Returns the drawable size in pixels, which is what the swapchain should use.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01106">engine.cpp:1106</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_a785466e72233edc62969200dc9e95a32"><div class="ttname"><a href="engine_8cpp.html#a785466e72233edc62969200dc9e95a32">toast::window::createVulkanSurface</a></div><div class="ttdeci">auto createVulkanSurface(void *instance) -&gt; u64</div><div class="ttdoc">Creates a surface for the window.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01252">engine.cpp:1252</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_ab4cbebd82c1494525d468b96277e3a8d"><div class="ttname"><a href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d">toast::window::vulkanInstanceExtensions</a></div><div class="ttdeci">auto vulkanInstanceExtensions() -&gt; std::vector&lt; const char * &gt;</div><div class="ttdoc">Returns the Vulkan instance extensions the window needs for a surface.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01243">engine.cpp:1243</a></div></div>
-<div class="ttc" id="atypes_8hpp_html_a66e1d499241ccae9a18a20a1f4f0590d"><div class="ttname"><a href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a></div><div class="ttdeci">std::uint64_t u64</div><div class="ttdoc">Unsigned 64-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00023">types.hpp:23</a></div></div>
-</div><!-- fragment --><p>Input arrives as events (see <a class="el" href="window__events_8hpp.html" title="Window and raw input events.">window_events.hpp</a>), not through this API</p>
+<p>A window can only be used with the graphics API it was made for. The engine makes a Vulkan one unless an extension asks for something else in its init(), which runs before the window exists:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> init(<a class="code hl_class" href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a>&amp;)<span class="keyword"> override </span>{</div>
+<div class="line">    <a class="code hl_function" href="#a4341e5da0f64338dcd33e5b413012e00">toast::window::requestOpenGL</a>({.major = 4, .minor = 1});</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> windowCreated(<a class="code hl_class" href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a>&amp;)<span class="keyword"> override </span>{</div>
+<div class="line">    m_context = <a class="code hl_function" href="#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a>();</div>
+<div class="line">}</div>
+<div class="ttc" id="aclasstoast_1_1ExtensionContext_html"><div class="ttname"><a href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a></div><div class="ttdoc">What the engine hands your Extension in every hook: who you are and where your files are.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00122">extension.hpp:122</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_a4341e5da0f64338dcd33e5b413012e00"><div class="ttname"><a href="#a4341e5da0f64338dcd33e5b413012e00">toast::window::requestOpenGL</a></div><div class="ttdeci">auto requestOpenGL(const OpenGlConfig &amp;config={}) -&gt; bool</div><div class="ttdoc">Asks for a window that OpenGL can draw into.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00259">window_graphics.cpp:259</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_ac6e73a55818b13fee70b2c7e383a3c64"><div class="ttname"><a href="#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a></div><div class="ttdeci">auto createGlContext() -&gt; void *</div><div class="ttdoc">Creates an OpenGL context and makes it current on the calling thread.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00276">window_graphics.cpp:276</a></div></div>
+</div><!-- fragment --><p>With Direct3D, Metal or a software renderer, call requestPlain() and use nativeHandle() or presentPixels().</p>
+<p>Input arrives as events (see <a class="el" href="window__events_8hpp.html" title="Window and raw input events.">window_events.hpp</a>), not through this API</p>
 <p> <span class="toast-badge mainthread">main thread only</span> </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="manual_window.html" title="The window and window events">The window and window events</a> </dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="window_8hpp_source.html">window.hpp</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a04ecfb34f6f6ff9b729a3bf9d03ec002" name="a04ecfb34f6f6ff9b729a3bf9d03ec002"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04ecfb34f6f6ff9b729a3bf9d03ec002">&#9670;&#160;</a></span>GraphicsApi</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a04ecfb34f6f6ff9b729a3bf9d03ec002">toast::window::GraphicsApi</a> : <a class="el" href="types_8hpp.html#a254d32383658e016368673396e7afc1b">u8</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Graphics API a window is made for. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a04ecfb34f6f6ff9b729a3bf9d03ec002a8473f19e6529e22157459e75b4cbf485" name="a04ecfb34f6f6ff9b729a3bf9d03ec002a8473f19e6529e22157459e75b4cbf485"></a>vulkan&#160;</td><td class="fielddoc"><p><a class="el" href="engine_8cpp.html#a785466e72233edc62969200dc9e95a32" title="Creates a surface for the window.">createVulkanSurface()</a> works, the default </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a04ecfb34f6f6ff9b729a3bf9d03ec002a6785e6b975db5d7cf223101ef1bc2f6f" name="a04ecfb34f6f6ff9b729a3bf9d03ec002a6785e6b975db5d7cf223101ef1bc2f6f"></a>opengl&#160;</td><td class="fielddoc"><p><a class="el" href="#ac6e73a55818b13fee70b2c7e383a3c64" title="Creates an OpenGL context and makes it current on the calling thread.">createGlContext()</a> works, see <a class="el" href="#a4341e5da0f64338dcd33e5b413012e00" title="Asks for a window that OpenGL can draw into.">requestOpenGL()</a> </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a04ecfb34f6f6ff9b729a3bf9d03ec002a334c4a4c42fdb79d7ebc3e73b517e6f8" name="a04ecfb34f6f6ff9b729a3bf9d03ec002a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>Nothing set up, for <a class="el" href="#a3b2d7826f393c2fe013e7a26dcfd7f25" title="Returns the window&#39;s native handles, for creating a swapchain.">nativeHandle()</a> and <a class="el" href="#ab10d030ae05d8376c7c5374146f92545" title="Copies an image to the window and shows it, needs requestPlain().">presentPixels()</a>, see <a class="el" href="#acf02670a7d04297cd985b22dff6b0f4d" title="Asks for a window with no graphics API attached.">requestPlain()</a>. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="window_8hpp_source.html#l00144">144</a> of file <a class="el" href="window_8hpp_source.html">window.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a30c44ac68a4980d7d5a4762230f121bf" name="a30c44ac68a4980d7d5a4762230f121bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30c44ac68a4980d7d5a4762230f121bf">&#9670;&#160;</a></span>WindowSystem</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a30c44ac68a4980d7d5a4762230f121bf">toast::window::WindowSystem</a> : <a class="el" href="types_8hpp.html#a254d32383658e016368673396e7afc1b">u8</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which window system a NativeHandle belongs to. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a30c44ac68a4980d7d5a4762230f121bfa334c4a4c42fdb79d7ebc3e73b517e6f8" name="a30c44ac68a4980d7d5a4762230f121bfa334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>No window. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a30c44ac68a4980d7d5a4762230f121bfa9c4f88f706dedde3bc0ebb66e34963e5" name="a30c44ac68a4980d7d5a4762230f121bfa9c4f88f706dedde3bc0ebb66e34963e5"></a>win32&#160;</td><td class="fielddoc"><p>Windows. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a30c44ac68a4980d7d5a4762230f121bfa6d865d85813b1261953b3e79cdb04716" name="a30c44ac68a4980d7d5a4762230f121bfa6d865d85813b1261953b3e79cdb04716"></a>x11&#160;</td><td class="fielddoc"><p>X11. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a30c44ac68a4980d7d5a4762230f121bfa98af75d93de9f6bace5ed47c2512d9c1" name="a30c44ac68a4980d7d5a4762230f121bfa98af75d93de9f6bace5ed47c2512d9c1"></a>wayland&#160;</td><td class="fielddoc"><p>Wayland. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a30c44ac68a4980d7d5a4762230f121bfa1ed76d35f95379c2c1b160c2154c5c42" name="a30c44ac68a4980d7d5a4762230f121bfa1ed76d35f95379c2c1b160c2154c5c42"></a>cocoa&#160;</td><td class="fielddoc"><p>macOS </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="window_8hpp_source.html#l00242">242</a> of file <a class="el" href="window_8hpp_source.html">window.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="af33066d979089cfb90338f87d5bdd404" name="af33066d979089cfb90338f87d5bdd404"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af33066d979089cfb90338f87d5bdd404">&#9670;&#160;</a></span>native()</h2>
 
@@ -234,9 +361,9 @@ Functions</h2></td></tr>
 <p>Returns the native window. </p>
 <dl class="section return"><dt>Returns</dt><dd>The <span class="tt">SDL_Window*</span>, or null when there's no window </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01101">1101</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01140">1140</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -263,7 +390,7 @@ Here is the call graph for this function:</div>
 <p>Returns the drawable size in pixels, which is what the swapchain should use. </p>
 <dl class="section return"><dt>Returns</dt><dd>The size; 0x0 with no window </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01106">1106</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01145">1145</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -293,7 +420,7 @@ Here is the call graph for this function:</div>
 <p>Returns the display's content scale (1.0 at 96 DPI, 2.0 on most "retina" screens). </p>
 <dl class="section return"><dt>Returns</dt><dd>The scale; 1.0 with no window </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01154">1154</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01193">1193</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -320,7 +447,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01120">1120</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01159">1159</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="log_8hpp_source.html#l00231">TOAST_WARN</a>.</p>
 
@@ -352,7 +479,7 @@ Here is the call graph for this function:</div>
 <p>Returns the clipboard's text. </p>
 <dl class="section return"><dt>Returns</dt><dd>The text, or empty </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01160">1160</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01199">1199</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -379,7 +506,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01168">1168</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01207">1207</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -417,7 +544,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01174">1174</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01213">1213</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/max.html">std::max()</a>.</p>
 <div class="dynheader">
@@ -445,7 +572,7 @@ Here is the call graph for this function:</div>
 
 <p>Stops text input. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01184">1184</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01223">1223</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +594,7 @@ Here is the call graph for this function:</div>
 <p>Keeps the window hidden after creation until show() is called. </p>
 <p>Call it from an extension's windowCreated hook so the first visible frame is a real one instead of a blank window </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01190">1190</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01229">1229</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -488,7 +615,7 @@ Here is the call graph for this function:</div>
 
 <p>Shows the window, cancels holdReveal(). </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01194">1194</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01233">1233</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -538,7 +665,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01203">1203</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01242">1242</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, and <a class="el" href="event_8inl_source.html#l00074">event::send()</a>.</p>
 <div class="dynheader">
@@ -566,7 +693,7 @@ Here is the call graph for this function:</div>
 
 <p>Hides the splash or overlay started by startupProgress(). </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01226">1226</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01265">1265</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="event_8inl_source.html#l00074">event::send()</a>.</p>
 <div class="dynheader">
@@ -603,14 +730,347 @@ Here is the call graph for this function:</div>
 <p>Returns the display's HDR state, changes also arrive as <span class="tt"><a class="el" href="structevent_1_1WindowHdr.html" title="The display&#39;s HDR state changed, same fields as toast::window::DisplayHdr.">event::WindowHdr</a></span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>The state; SDR defaults with no window </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01234">1234</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01273">1273</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sdl__window_8cpp_source.html#l00075">toast::SDLWindow::queryDisplayHdr()</a>.</p>
+<p class="reference">References <a class="el" href="sdl__window_8cpp_source.html#l00078">toast::SDLWindow::queryDisplayHdr()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="engine_8cpp_aa864b4acb060c1e7cb1805511e548f0e_cgraph.svg" width="503" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="a4341e5da0f64338dcd33e5b413012e00" name="a4341e5da0f64338dcd33e5b413012e00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4341e5da0f64338dcd33e5b413012e00">&#9670;&#160;</a></span>requestOpenGL()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::requestOpenGL </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structtoast_1_1window_1_1OpenGlConfig.html">OpenGlConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Asks for a window that OpenGL can draw into. </p>
+<p>Call it from your extension's init(). The first extension to ask decides, and a different request from another one fails with an error in the log. Asking again after a hot reload is fine as long as it's the same API.</p>
+<p>If the computer has no OpenGL driver the engine makes a plain window instead, and createGlContext() returns null.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">config</td><td>Version, profile and buffer sizes </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False if the window is, or will be, for another API </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00259">259</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+</div>
+</div>
+<a id="acf02670a7d04297cd985b22dff6b0f4d" name="acf02670a7d04297cd985b22dff6b0f4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf02670a7d04297cd985b22dff6b0f4d">&#9670;&#160;</a></span>requestPlain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::requestPlain </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Asks for a window with no graphics API attached. </p>
+<p>That's the one for Direct3D and Metal, which take a native handle, and for renderers that make their pixels on the CPU. The rules are the same as for requestOpenGL().</p>
+<dl class="section return"><dt>Returns</dt><dd>False if the window is, or will be, for another API </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00263">263</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a310d8967c449821051df91856afa1d5b" name="a310d8967c449821051df91856afa1d5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a310d8967c449821051df91856afa1d5b">&#9670;&#160;</a></span>graphicsApi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::graphicsApi </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="#a04ecfb34f6f6ff9b729a3bf9d03ec002">GraphicsApi</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the API the window was made for, or will be if it doesn't exist yet. </p>
+<dl class="section return"><dt>Returns</dt><dd>The API </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00267">267</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac6e73a55818b13fee70b2c7e383a3c64" name="ac6e73a55818b13fee70b2c7e383a3c64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6e73a55818b13fee70b2c7e383a3c64">&#9670;&#160;</a></span>createGlContext()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::createGlContext </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; void *</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates an OpenGL context and makes it current on the calling thread. </p>
+<p>Call it from windowCreated(), after requestOpenGL() in init(). When there's no window, as in the editor, the context is made on a hidden one. Draw into a framebuffer object in that case.</p>
+<dl class="section return"><dt>Returns</dt><dd>The context, or null with an error in the log </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00276">276</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="window_8hpp_source.html#l00152">toast::window::OpenGlConfig::major</a>, <a class="el" href="window_8hpp_source.html#l00153">toast::window::OpenGlConfig::minor</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="window__graphics_8cpp_source.html#l00037">toast::window::_detail::Context::window</a>.</p>
+
+</div>
+</div>
+<a id="a34b0a586d3ea9618921ce20f77a33d70" name="a34b0a586d3ea9618921ce20f77a33d70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34b0a586d3ea9618921ce20f77a33d70">&#9670;&#160;</a></span>destroyGlContext()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void toast::window::destroyGlContext </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destroys a context from createGlContext(). </p>
+<p>Delete your OpenGL objects first, while the context is still current. It must not be current on any thread but this one.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">context</td><td>The context; null does nothing </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00313">313</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="window__graphics_8cpp_source.html#l00039">toast::window::_detail::Context::owner</a>.</p>
+
+</div>
+</div>
+<a id="a6162f651f0d93bf75eebe1678f710c4f" name="a6162f651f0d93bf75eebe1678f710c4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6162f651f0d93bf75eebe1678f710c4f">&#9670;&#160;</a></span>makeGlCurrent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::makeGlCurrent </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Makes a context current on the calling thread. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">context</td><td>The context, or null to release the current one so another thread can take it </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False if that failed </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00338">338</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a72a6792d3d921d33677d58f35acd2278" name="a72a6792d3d921d33677d58f35acd2278"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72a6792d3d921d33677d58f35acd2278">&#9670;&#160;</a></span>glProcAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::glProcAddress </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> -&gt; void *</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Looks up an OpenGL function by name, with the signature that loaders such as glad expect. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Name with its prefix, such as <span class="tt">glCreateShader</span> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The function, or null </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00356">356</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1493eb182b37caf95168e51e82243322" name="a1493eb182b37caf95168e51e82243322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1493eb182b37caf95168e51e82243322">&#9670;&#160;</a></span>swapBuffers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void toast::window::swapBuffers </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Shows what OpenGL drew in the window; does nothing when there's no window. </p>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00360">360</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad68f374f7ff8e3a4c8f7612d490dad4f" name="ad68f374f7ff8e3a4c8f7612d490dad4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad68f374f7ff8e3a4c8f7612d490dad4f">&#9670;&#160;</a></span>setSwapInterval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::setSwapInterval </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a></td>          <td class="paramname"><span class="paramname"><em>interval</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets how many screen refreshes swapBuffers() waits for, on the current context. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">interval</td><td>0 for no vsync, 1 for vsync, -1 for adaptive vsync </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False if the driver doesn't support it </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00367">367</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a3b2d7826f393c2fe013e7a26dcfd7f25" name="a3b2d7826f393c2fe013e7a26dcfd7f25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b2d7826f393c2fe013e7a26dcfd7f25">&#9670;&#160;</a></span>nativeHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::nativeHandle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; <a class="el" href="structtoast_1_1window_1_1NativeHandle.html">NativeHandle</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the window's native handles, for creating a swapchain. </p>
+<dl class="section return"><dt>Returns</dt><dd>The handles; WindowSystem::none with no window </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00371">371</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="window_8hpp_source.html#l00247">cocoa</a>.</p>
+
+</div>
+</div>
+<a id="ab10d030ae05d8376c7c5374146f92545" name="ab10d030ae05d8376c7c5374146f92545"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab10d030ae05d8376c7c5374146f92545">&#9670;&#160;</a></span>presentPixels()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::window::presentPixels </td>
+          <td>(</td>
+          <td class="paramtype"><a class="elRef" href="https://en.cppreference.com/w/cpp/container/span.html">std::span</a>&lt; const <a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>pixels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a></td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a></td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies an image to the window and shows it, needs requestPlain(). </p>
+<p>The image goes in the top left corner at its own size, so make it as big as pixelSize().</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pixels</td><td><span class="tt">width * height</span> pixels as <span class="tt">0xXXRRGGBB</span>, top row first </td></tr>
+    <tr><td class="paramname">width</td><td>Width in pixels </td></tr>
+    <tr><td class="paramname">height</td><td>Height in pixels </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if it was shown </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="window__graphics_8cpp_source.html#l00400">400</a> of file <a class="el" href="window__graphics_8cpp_source.html">window_graphics.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>.</p>
 
 </div>
 </div>
@@ -632,7 +1092,7 @@ Here is the call graph for this function:</div>
 <p>Returns the Vulkan instance extensions the window needs for a surface. </p>
 <dl class="section return"><dt>Returns</dt><dd>Extension names (static strings), or empty with no window </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01243">1243</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01282">1282</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 </div>
 </div>
@@ -660,7 +1120,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The <span class="tt">VkSurfaceKHR</span> as a number, or 0 on failure or with no window </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01252">1252</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01291">1291</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/numeric/bit_cast.html">std::bit_cast()</a>, and <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>.</p>
 <div class="dynheader">
@@ -699,7 +1159,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01265">1265</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01304">1304</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/numeric/bit_cast.html">std::bit_cast()</a>.</p>
 <div class="dynheader">
@@ -725,7 +1185,7 @@ Here is the call graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>window</b></li><li class="navelem"><a href="window_8hpp.html">window.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

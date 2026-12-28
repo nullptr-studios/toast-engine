@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -169,6 +169,7 @@ Step 2: the xmake rule runs the generator</h2>
 <div class="line">  --api-macro  &lt;NS&gt;_API</div>
 <div class="line">  --lua-stubs  .../types.d.lua</div>
 <div class="line">  --event-lua-stubs .../events.d.lua</div>
+<div class="line">  --lua-sources</div>
 <div class="line">  --input      src</div>
 </div><!-- fragment --><p>The generator comes from the <span class="tt">reflection_generator</span> target when it's in the same xmake project (engine builds), or from the SDK otherwise. <span class="tt">TOAST_SDK</span> wins over a cached <span class="tt">--toast_sdk</span>, because the editor sets the variable when it builds a project. Missing both stops the build with <span class="tt">&lt;target&gt;: set --toast_sdk=&lt;engine sdk&gt; (or TOAST_SDK) to find the reflection generator</span>.</p>
 <p>Every file the generator writes goes through <span class="tt">OutputFile.WriteIfChanged</span>: UTF-8 without BOM with LF line endings. The file isn't touched if the content is identical. That keeps an unrelated header edit from recompiling every generated file.</p>
@@ -236,7 +237,7 @@ Step 4: what the generated code looks like</h2>
 <div class="line">};</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasstoast_1_1Reflect_html"><div class="ttname"><a href="classtoast_1_1Reflect.html">toast::Reflect</a></div><div class="ttdoc">Generated per reflected type, declared here so generated code can befriend it.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00293">reflect.hpp:293</a></div></div>
-<div class="ttc" id="agroup__api__editor__sdk_html_gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297"><div class="ttname"><a href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297">event::HistoryConflictKind::name</a></div><div class="ttdeci">@ name</div><div class="ttdoc">The node name.</div><div class="ttdef"><b>Definition</b> <a href="workspace__events_8hpp_source.html#l01257">workspace_events.hpp:1257</a></div></div>
+<div class="ttc" id="agroup__api__editor__sdk_html_gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297"><div class="ttname"><a href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297">event::HistoryConflictKind::name</a></div><div class="ttdeci">@ name</div><div class="ttdoc">The node name.</div><div class="ttdef"><b>Definition</b> <a href="workspace__events_8hpp_source.html#l01258">workspace_events.hpp:1258</a></div></div>
 <div class="ttc" id="areflect_8hpp_html_a43200e7c9e0bc042a1158bc817810416a2b023fc3108c78fd392904efb387113f"><div class="ttname"><a href="reflect_8hpp.html#a43200e7c9e0bc042a1158bc817810416a2b023fc3108c78fd392904efb387113f">toast::FieldType::int_t</a></div><div class="ttdeci">@ int_t</div><div class="ttdoc">Any integer or enum.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00049">reflect.hpp:49</a></div></div>
 <div class="ttc" id="areflect__node_8hpp_html_a16c33527d41077b39fa5026cf712e97dae5e5c0754f1e26bf915455e21cf2eba5"><div class="ttname"><a href="reflect__node_8hpp.html#a16c33527d41077b39fa5026cf712e97dae5e5c0754f1e26bf915455e21cf2eba5">toast::TickFunctionList::tick</a></div><div class="ttdeci">@ tick</div><div class="ttdoc">Each frame.</div><div class="ttdef"><b>Definition</b> <a href="reflect__node_8hpp_source.html#l00084">reflect_node.hpp:84</a></div></div>
 <div class="ttc" id="astructtoast_1_1FieldAccess_html_a30d4db5fde101d41042a71f231ac3985"><div class="ttname"><a href="structtoast_1_1FieldAccess.html#a30d4db5fde101d41042a71f231ac3985">toast::FieldAccess::set</a></div><div class="ttdeci">static void set(void *obj, std::any value)</div><div class="ttdoc">Assigns the field from value.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00347">reflect.hpp:347</a></div></div>
@@ -280,7 +281,7 @@ The registration function</h3>
 <div class="ttc" id="aasset__type_8hpp_html_a295e084ee64a4e52fcc3643712774dfa"><div class="ttname"><a href="asset__type_8hpp.html#a295e084ee64a4e52fcc3643712774dfa">assets::setHandleType</a></div><div class="ttdeci">constexpr void setHandleType(AssetTypeInfo &amp;info)</div><div class="ttdoc">Fills AssetTypeInfo::handle_type and AssetTypeInfo::make_handle for asset class T.</div><div class="ttdef"><b>Definition</b> <a href="asset__type_8hpp_source.html#l00214">asset_type.hpp:214</a></div></div>
 <div class="ttc" id="alog_8hpp_html_af6029a75aaa234731c019449ec02063c"><div class="ttname"><a href="log_8hpp.html#af6029a75aaa234731c019449ec02063c">TOAST_TRACE</a></div><div class="ttdeci">#define TOAST_TRACE(sink,...)</div><div class="ttdoc">Logs at trace level: TOAST_TRACE(&quot;Sink&quot;, &quot;format {}&quot;, args...).</div><div class="ttdef"><b>Definition</b> <a href="log_8hpp_source.html#l00225">log.hpp:225</a></div></div>
 <div class="ttc" id="anamespacelogging_html_a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c"><div class="ttname"><a href="namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acaf9b6b99962bf5c2264824231d7a40c">logging::Severity::info</a></div><div class="ttdeci">@ info</div><div class="ttdoc">Normal progress messages.</div><div class="ttdef"><b>Definition</b> <a href="log_8hpp_source.html#l00098">log.hpp:98</a></div></div>
-<div class="ttc" id="anamespacetoast_1_1lua_1_1__detail_html_aadeacb94a61a43e92fd95579a53d717f"><div class="ttname"><a href="namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f">toast::lua::_detail::registerStruct</a></div><div class="ttdeci">void registerStruct(std::string_view cpp_type, const StructField(&amp;fields)[N])</div><div class="ttdoc">Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it).</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01140">lua.hpp:1140</a></div></div>
+<div class="ttc" id="anamespacetoast_1_1lua_1_1__detail_html_aadeacb94a61a43e92fd95579a53d717f"><div class="ttname"><a href="namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f">toast::lua::_detail::registerStruct</a></div><div class="ttdeci">void registerStruct(std::string_view cpp_type, const StructField(&amp;fields)[N])</div><div class="ttdoc">Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it).</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01141">lua.hpp:1141</a></div></div>
 <div class="ttc" id="astructassets_1_1AssetTypeInfo_html"><div class="ttname"><a href="structassets_1_1AssetTypeInfo.html">assets::AssetTypeInfo</a></div><div class="ttdoc">Everything the engine needs to know about one asset type.</div><div class="ttdef"><b>Definition</b> <a href="asset__type_8hpp_source.html#l00167">asset_type.hpp:167</a></div></div>
 <div class="ttc" id="aunique_ptr_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/memory/unique_ptr.html">std::unique_ptr</a></div></div>
 <div class="ttc" id="avector_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/container/vector.html">std::vector</a></div></div>
@@ -379,7 +380,7 @@ Rough edges</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="architecture.html">Architecture</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['raw_0',['raw',['../asset__type_8hpp.html#aebd33de8d2cd7baa2cb589b45ec2e8bfabdd166af3a63f7be696dd17a218a6ffb',1,'assets']]],
+  ['raw_0',['raw',['../asset__type_8hpp.html#aebd33de8d2cd7baa2cb589b45ec2e8bfabdd166af3a63f7be696dd17a218a6ffb',1,'rawassets'],['../debug__layout_8hpp.html#af7445fe6d0439a7ae15ac9bc96c567fdabdd166af3a63f7be696dd17a218a6ffb',1,'rawscripting::debug']]],
   ['ready_1',['ready',['../discord_8hpp.html#af776384a0541cbabb20eb88cf130e242ab2fdab230a2c39f3595a947861863cb7',1,'discord']]],
   ['release_2',['release',['../group__api__ext__input.html#gga84f74fc7346f3508399759d50a638cc8a123fead50246387983ee340507115ef4',1,'input']]],
   ['remove_3',['remove',['../group__api__editor__sdk.html#gga6c49bfc0ec6613184c97426e6aed6b20a0f6969d7052da9261e31ddb6e88c136e',1,'event::remove'],['../group__api__editor__sdk.html#gga554708cfb154d11f5f71de1c43e8ef92a0f6969d7052da9261e31ddb6e88c136e',1,'removeeditor']]],

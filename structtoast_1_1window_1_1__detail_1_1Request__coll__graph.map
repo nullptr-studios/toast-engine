@@ -1,0 +1,13 @@
+<map id="toast::window::_detail::Request" name="toast::window::_detail::Request">
+<area shape="rect" id="Node000001" title="What an extension asked for before the window was made." alt="" coords="108,224,271,268"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,105,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,158,165,222,160,224,82,163"/>
+<area shape="rect" id="Node000003" href="$structtoast_1_1ModuleId.html" title="Identifies the engine itself or one loaded extension." alt="" coords="128,123,251,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,165,192,224,187,222,188,168"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="134,14,237,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="188,55,192,123,187,122,185,59"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="278,123,365,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="299,161,254,202,222,226,219,221,251,198,294,163"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="260,5,399,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="329,63,325,124,320,121,325,68"/>
+</map>

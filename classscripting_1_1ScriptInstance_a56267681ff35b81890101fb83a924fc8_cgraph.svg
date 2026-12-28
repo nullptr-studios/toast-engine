@@ -191,57 +191,57 @@
 </a>
 </g>
 </g>
-<!-- Node108 -->
-<g id="Node000108" class="node">
-<title>Node108</title>
-<g id="a_Node000108"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/max.html#" xlink:title=" ">
+<!-- Node110 -->
+<g id="Node000110" class="node">
+<title>Node110</title>
+<g id="a_Node000110"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/max.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="274.25,-72.12 215.5,-72.12 215.5,-51.38 274.25,-51.38 274.25,-72.12"/>
 <text xml:space="preserve" text-anchor="middle" x="244.88" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::max</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node108 -->
-<g id="edge39_Node000001_Node000108" class="edge">
-<title>Node1&#45;&gt;Node108</title>
-<g id="a_edge39_Node000001_Node000108"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node110 -->
+<g id="edge39_Node000001_Node000110" class="edge">
+<title>Node1&#45;&gt;Node110</title>
+<g id="a_edge39_Node000001_Node000110"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M73.02,-231.58C84.87,-197.55 116.05,-121.41 169,-81.75 179.22,-74.09 192.16,-69.36 204.4,-66.45"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="204.74,-69.95 213.85,-64.54 203.36,-63.08 204.74,-69.95"/>
 </a>
 </g>
 </g>
-<!-- Node200 -->
-<g id="Node000200" class="node">
-<title>Node200</title>
-<g id="a_Node000200"><a xlink:href="classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" target="_top" xlink:title=" ">
+<!-- Node216 -->
+<g id="Node000216" class="node">
+<title>Node216</title>
+<g id="a_Node000216"><a xlink:href="classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="311.38,-33.5 178.38,-33.5 178.38,0 311.38,0 311.38,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="186.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptInstance</text>
 <text xml:space="preserve" text-anchor="middle" x="244.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::name</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node200 -->
-<g id="edge40_Node000001_Node000200" class="edge">
-<title>Node1&#45;&gt;Node200</title>
-<g id="a_edge40_Node000001_Node000200"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node216 -->
+<g id="edge40_Node000001_Node000216" class="edge">
+<title>Node1&#45;&gt;Node216</title>
+<g id="a_edge40_Node000001_Node000216"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M71.23,-231.66C80.62,-192.54 108.94,-95.81 169,-42.75 170.07,-41.8 171.18,-40.89 172.32,-40.01"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="173.93,-43.14 180.35,-34.71 170.08,-37.29 173.93,-43.14"/>
 </a>
 </g>
 </g>
-<!-- Node201 -->
-<g id="Node000201" class="node">
-<title>Node201</title>
-<g id="a_Node000201"><a xlink:href="namespacescripting_1_1__detail.html#acaf2f863040411b18ab9bc98d826cad7" target="_top" xlink:title="Sorts schema entries into source order (Lua table iteration order is random).">
+<!-- Node217 -->
+<g id="Node000217" class="node">
+<title>Node217</title>
+<g id="a_Node000217"><a xlink:href="namespacescripting_1_1__detail.html#acaf2f863040411b18ab9bc98d826cad7" target="_top" xlink:title="Sorts schema entries into source order (Lua table iteration order is random).">
 <polygon fill="white" stroke="#666666" points="299.75,-288.5 190,-288.5 190,-255 299.75,-255 299.75,-288.5"/>
 <text xml:space="preserve" text-anchor="start" x="198" y="-275" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="244.88" y="-262.25" font-family="Helvetica,sans-Serif" font-size="10.00">::sortByDeclaration</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node201 -->
-<g id="edge41_Node000001_Node000201" class="edge">
-<title>Node1&#45;&gt;Node201</title>
-<g id="a_edge41_Node000001_Node000201"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node217 -->
+<g id="edge41_Node000001_Node000217" class="edge">
+<title>Node1&#45;&gt;Node217</title>
+<g id="a_edge41_Node000001_Node000217"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M133.43,-257.35C148.16,-259.27 163.79,-261.31 178.5,-263.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="177.68,-266.65 188.04,-264.47 178.58,-259.71 177.68,-266.65"/>
 </a>
@@ -623,37 +623,37 @@
 </a>
 </g>
 </g>
-<!-- Node201&#45;&gt;Node17 -->
-<g id="edge42_Node000201_Node000017" class="edge">
-<title>Node201&#45;&gt;Node17</title>
-<g id="a_edge42_Node000201_Node000017"><a xlink:title=" ">
+<!-- Node217&#45;&gt;Node17 -->
+<g id="edge42_Node000217_Node000017" class="edge">
+<title>Node217&#45;&gt;Node17</title>
+<g id="a_edge42_Node000217_Node000017"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M299.92,-271.75C321,-271.75 345.23,-271.75 366.79,-271.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="366.6,-275.25 376.6,-271.75 366.6,-268.25 366.6,-275.25"/>
 </a>
 </g>
 </g>
-<!-- Node201&#45;&gt;Node201 -->
-<g id="edge43_Node000201_Node000201" class="edge">
-<title>Node201&#45;&gt;Node201</title>
-<g id="a_edge43_Node000201_Node000201"><a xlink:title=" ">
+<!-- Node217&#45;&gt;Node217 -->
+<g id="edge43_Node000217_Node000217" class="edge">
+<title>Node217&#45;&gt;Node217</title>
+<g id="a_edge43_Node000217_Node000217"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M212.81,-288.91C207.36,-298.12 218.05,-306.5 244.88,-306.5 259.96,-306.5 269.95,-303.85 274.83,-299.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="278.2,-300.88 276.65,-290.4 271.33,-299.56 278.2,-300.88"/>
 </a>
 </g>
 </g>
-<!-- Node202 -->
-<g id="Node000202" class="node">
-<title>Node202</title>
-<g id="a_Node000202"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/stable_sort.html#" xlink:title=" ">
+<!-- Node218 -->
+<g id="Node000218" class="node">
+<title>Node218</title>
+<g id="a_Node000218"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/stable_sort.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="492,-237.12 362,-237.12 362,-216.38 492,-216.38 492,-237.12"/>
 <text xml:space="preserve" text-anchor="middle" x="427" y="-223.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::ranges::stable_sort</text>
 </a>
 </g>
 </g>
-<!-- Node201&#45;&gt;Node202 -->
-<g id="edge44_Node000201_Node000202" class="edge">
-<title>Node201&#45;&gt;Node202</title>
-<g id="a_edge44_Node000201_Node000202"><a xlink:title=" ">
+<!-- Node217&#45;&gt;Node218 -->
+<g id="edge44_Node000217_Node000218" class="edge">
+<title>Node217&#45;&gt;Node218</title>
+<g id="a_edge44_Node000217_Node000218"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M299.92,-258.25C322.52,-252.6 348.75,-246.05 371.42,-240.39"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="372.24,-243.79 381.1,-237.97 370.55,-237 372.24,-243.79"/>
 </a>

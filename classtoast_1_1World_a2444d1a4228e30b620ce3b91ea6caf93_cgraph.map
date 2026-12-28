@@ -4,6 +4,6 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,60,206,62,200,63,171,65"/>
 <area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="420,5,573,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="372,47,408,43,402,44,373,52"/>
-<area shape="rect" id="Node000198" href="$classtoast_1_1TickScheduler.html#a5657cef238867dee9b7a96e7019b1ec2" title="Runs a phase on this thread, wave by wave, item by item; used for fixed_tick when time...." alt="" coords="420,75,573,119"/>
-<area shape="poly" id="edge3_Node000002_Node000198" title=" " alt="" coords="372,73,408,81,402,81,372,78"/>
+<area shape="rect" id="Node000214" href="$classtoast_1_1TickScheduler.html#a5657cef238867dee9b7a96e7019b1ec2" title="Runs a phase on this thread, wave by wave, item by item; used for fixed_tick when time...." alt="" coords="420,75,573,119"/>
+<area shape="poly" id="edge3_Node000002_Node000214" title=" " alt="" coords="372,73,408,81,402,81,372,78"/>
 </map>

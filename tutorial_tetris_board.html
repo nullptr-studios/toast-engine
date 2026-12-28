@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -606,7 +606,7 @@ The Board's cards in the Inspector, with Phase and Next Piece grayed out</div></
 <div class="line">m_local_enabled @bool = true</div>
 <div class="line">position @vec3 = -3 0 0</div>
 </div><!-- fragment --><p>We wrote the example's scene by hand, which is why its uids are readable. If you do the same, there's one catch. A uid is a 64-bit number written as 11 base64 characters, and 11 characters hold 66 bits, so the last one only keeps four of its six. It has to be one of <span class="tt">A E I M Q U Y c g k o s w 0 4 8</span>, or the uid reads back as a slightly different string: <span class="tt">TetrisBoard</span> comes back as <span class="tt">TetrisBoarc</span>. Everything still loads, but the editor saves the changed spelling, and a search for the one you wrote finds nothing. That's why the board's is <span class="tt">TetrisBrd00</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="try-it-6"></a>
+<h2 class="doxsection"><a class="anchor" id="try-it-7"></a>
 Try it</h2>
 <p>Press <b>F5</b>. The board fills itself with cubes, takes a piece from the bag, and drops it at one row a second. It lands in the middle, waits half a second, locks, and the next one appears. Nobody's steering, so they pile up in the middle until one can't spawn and the game is over: the stack turns gray.</p>
 <div class="image">
@@ -631,7 +631,7 @@ Game over. Board's Cell children in the Hierarchy, the ones that are empty marke
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li><li class="navelem"><a href="tutorial_tetris.html">Make a game: Tetris</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

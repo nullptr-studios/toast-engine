@@ -1,11 +1,13 @@
 <map id="toast::lua::_detail::Stub" name="toast::lua::_detail::Stub">
-<area shape="rect" id="Node000001" title="Parameter and result types of a bound function, for stubs()." alt="" coords="111,224,245,268"/>
+<area shape="rect" id="Node000001" title="Parameter and result types of a bound function, for stubs()." alt="" coords="191,224,325,268"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,123,191,151"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,161,164,223,159,223,116,166"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,157,228,222,223,224,129,162"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="34,14,162,42"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,55,101,123,95,122,97,60"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="215,123,301,151"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="242,162,196,225,192,221,237,164"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="260,165,260,224,256,222,256,168"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="189,5,327,50"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="260,63,260,124,256,122,256,68"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="326,123,428,151"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="354,160,310,202,284,226,281,221,307,198,349,162"/>
 </map>

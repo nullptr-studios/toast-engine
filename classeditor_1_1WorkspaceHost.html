@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -140,14 +140,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classeditor_1_
 <div class="dynheader">
 Inheritance diagram for editor::WorkspaceHost:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classeditor_1_1WorkspaceHost__inherit__graph.svg" width="183" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classeditor_1_1WorkspaceHost__inherit__graph.svg" width="371" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The <a class="el" href="classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks.">IWorkspaceHost</a> the editor extension creates in <span class="tt">init</span> and provides as a service. </p>
-<p>Registrations live in copy-on-write vectors: every register or unregister builds a new vector under <span class="tt"><a class="el" href="#aa63c4e8ca4df778a9a38e7d31271a0b5" title="Guards swapping the three lists and m_next_id.">m_mutex</a></span> and swaps the shared pointer, and readers grab the pointer under the same lock and then iterate without it. So a tool can unregister itself (or another) from inside a callback and the loop in progress keeps going over the old list.</p>
+<p>Registrations live in copy-on-write vectors: every register or unregister builds a new vector under <span class="tt"><a class="el" href="#aa63c4e8ca4df778a9a38e7d31271a0b5" title="Guards swapping the four lists and m_next_id.">m_mutex</a></span> and swaps the shared pointer, and readers grab the pointer under the same lock and then iterate without it. So a tool can unregister itself (or another) from inside a callback and the loop in progress keeps going over the old list.</p>
 <p>The editor's own code reaches the host through <a class="el" href="#a1c499f85e2a65277c086c1919eb5d976" title="Returns the host installed by the editor extension.">current()</a> rather than <span class="tt"><a class="el" href="namespacetoast_1_1services.html" title="Process-wide registry of named interfaces, see services.hpp.">toast::services</a></span>, which skips the service lookup on hot paths. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00040">40</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00041">41</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -169,7 +169,7 @@ Classes</h2></td></tr>
 
 <p>Looks up a workspace by handle; the extension passes its own <span class="tt"><a class="el" href="#a951a329873e70ade9c1cdb5b53ed6d22" title="Looks up an open workspace by handle.">find</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00043">43</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00044">44</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -205,11 +205,11 @@ Classes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00201">201</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00202">202</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00218">find()</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00124">m_find</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00125">m_instance</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/chrono/steady_clock/now.html">std::chrono::steady_clock::now()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00219">find()</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00135">m_find</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00136">m_instance</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/chrono/steady_clock/now.html">std::chrono::steady_clock::now()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00206">current()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00210">install()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00207">current()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00211">install()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -250,11 +250,11 @@ Here is the caller graph for this function:</div>
 <p>Returns the host installed by the editor extension. </p>
 <dl class="section return"><dt>Returns</dt><dd>The host, or null before init and after unload  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00206">206</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00207">207</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00201">WorkspaceHost()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00202">WorkspaceHost()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l02902">toast::Workspace::hoveringTool()</a>, <a class="el" href="workspace__ruler_8cpp_source.html#l00108">toast::Workspace::rulerTick()</a>, <a class="el" href="play__workspace_8cpp_source.html#l00133">toast::PlayWorkspace::tick()</a>, <a class="el" href="workspace_8cpp_source.html#l02989">toast::Workspace::tick()</a>, <a class="el" href="workspace_8cpp_source.html#l02915">toast::Workspace::toolBusy()</a>, <a class="el" href="workspace_8cpp_source.html#l02921">toast::Workspace::toolMouseButton()</a>, <a class="el" href="workspace_8cpp_source.html#l02934">toast::Workspace::toolsPickNodes()</a>, and <a class="el" href="workspace_8cpp_source.html#l00958">toast::Workspace::~Workspace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l02912">toast::Workspace::hoveringTool()</a>, <a class="el" href="workspace__ruler_8cpp_source.html#l00108">toast::Workspace::rulerTick()</a>, <a class="el" href="play__workspace_8cpp_source.html#l00133">toast::PlayWorkspace::tick()</a>, <a class="el" href="workspace_8cpp_source.html#l02999">toast::Workspace::tick()</a>, <a class="el" href="workspace_8cpp_source.html#l02925">toast::Workspace::toolBusy()</a>, <a class="el" href="workspace_8cpp_source.html#l02931">toast::Workspace::toolMouseButton()</a>, <a class="el" href="workspace_8cpp_source.html#l02944">toast::Workspace::toolsPickNodes()</a>, and <a class="el" href="workspace_8cpp_source.html#l00965">toast::Workspace::~Workspace()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -299,11 +299,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00210">210</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00211">211</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00201">WorkspaceHost()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00202">WorkspaceHost()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00278">editor::EditorExtension::destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00092">editor::EditorExtension::init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00270">editor::EditorExtension::unload()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00281">editor::EditorExtension::destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00093">editor::EditorExtension::init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00272">editor::EditorExtension::unload()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -345,11 +345,11 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#a0ed28206fa4cc70c43a7d594c4c02ab9">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00067">67</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00068">68</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00067">instance()</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00125">m_instance</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00068">instance()</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00136">m_instance</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00067">instance()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00068">instance()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -391,9 +391,9 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#a532a3072b7818209ecf8660cbce7583e">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00214">214</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00215">215</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00147">toast::Workspace::activeHandle()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00218">find()</a>.</p>
+<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00151">toast::Workspace::activeHandle()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00219">find()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -436,11 +436,11 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#adfb552b5b6eb1cb2363d3be40a78dd40">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00218">218</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00219">219</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00146">toast::Workspace::access()</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00124">m_find</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00147">toast::Workspace::access()</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00135">m_find</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00214">active()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00201">WorkspaceHost()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00215">active()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00202">WorkspaceHost()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -487,9 +487,9 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#a9a2ec71d2ce47163d9ccd672378ecccf">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00223">223</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00224">224</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find()</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00130">m_tools</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find()</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00141">m_tools</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -531,9 +531,9 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#af999011e0f424bf1a890574347e4980e">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00235">235</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00236">236</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00130">m_tools</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00141">m_tools</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -576,9 +576,9 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#ac963869493e4b3bbacd965e32bd18d52">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00242">242</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00243">243</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00128">m_next_id</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00132">m_tickers</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00139">m_next_id</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00143">m_tickers</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -622,9 +622,9 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#a05817f7c36f1525d0119cc4a26005b3d">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00251">251</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00252">252</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00128">m_next_id</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00134">m_play_hooks</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00139">m_next_id</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00145">m_play_hooks</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -666,9 +666,9 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#ab679ed88a778eaa5e279f974bd277a55">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00260">260</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00261">261</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00134">m_play_hooks</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00132">m_tickers</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00145">m_play_hooks</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00143">m_tickers</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -711,9 +711,98 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classeditor_1_1IWorkspaceHost.html#adaa45588e668de6b3cdfe9eb65be3a67">editor::IWorkspaceHost</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00270">270</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00287">287</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00126">m_ruler_snap_step</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00137">m_ruler_snap_step</a>.</p>
+
+</div>
+</div>
+<a id="a7f6be8ab9dd5ec53475c1562d6e69c75" name="a7f6be8ab9dd5ec53475c1562d6e69c75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f6be8ab9dd5ec53475c1562d6e69c75">&#9670;&#160;</a></span>registerCaptureHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto editor::WorkspaceHost::registerCaptureHook </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="capture__hooks_8hpp.html#a48159079333df0d7d5e420ab27750732">CaptureHook</a></td>          <td class="paramname"><span class="paramname"><em>hook</em></span></td><td>)</td>
+          <td> -&gt;  <a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a hook that runs right before and after the editor reads a workspace's tree. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hook</td><td>Called on the tick thread; see <a class="el" href="capture__hooks_8hpp.html#a48159079333df0d7d5e420ab27750732" title="Runs around everything that reads a workspace&#39;s live tree to keep it.">CaptureHook</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Id for <a class="el" href="#a3f42df4821c868094ac45cb467d093f2" title="Removes a hook.">unregisterCaptureHook()</a>  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
+
+<p>Implements <a class="el" href="classeditor_1_1ICaptureHooks.html#a87eb79ab28b618213249a105cf8707d1">editor::ICaptureHooks</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00278">278</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00147">m_capture_hooks</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00139">m_next_id</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classeditor_1_1WorkspaceHost_a7f6be8ab9dd5ec53475c1562d6e69c75_cgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a3f42df4821c868094ac45cb467d093f2" name="a3f42df4821c868094ac45cb467d093f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f42df4821c868094ac45cb467d093f2">&#9670;&#160;</a></span>unregisterCaptureHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editor::WorkspaceHost::unregisterCaptureHook </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes a hook. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Id from <a class="el" href="#a7f6be8ab9dd5ec53475c1562d6e69c75" title="Adds a hook that runs right before and after the editor reads a workspace&#39;s tree.">registerCaptureHook()</a>, unknown ids are ignored  <span class="toast-badge threadsafe">thread-safe</span> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implements <a class="el" href="classeditor_1_1ICaptureHooks.html#a6614db8e88b1019cbd7d2c09c028f0e4">editor::ICaptureHooks</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00271">271</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00147">m_capture_hooks</a>, <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classeditor_1_1WorkspaceHost_a3f42df4821c868094ac45cb467d093f2_cgraph.svg" width="376" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -743,9 +832,9 @@ Here is the call graph for this function:</div>
 <p>Returns the current tool list. </p>
 <dl class="section return"><dt>Returns</dt><dd>A snapshot that stays valid even if tools register or unregister while you iterate  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00274">274</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00291">291</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00130">m_tools</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00141">m_tools</a>.</p>
 
 </div>
 </div>
@@ -772,9 +861,9 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00279">279</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00296">296</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00132">m_tickers</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00143">m_tickers</a>.</p>
 
 </div>
 </div>
@@ -795,9 +884,43 @@ Here is the call graph for this function:</div>
 
 <p>Runs every play hook in registration order; called by <a class="el" href="classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active.">PlayWorkspace::tick()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00304">304</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00321">321</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">m_mutex</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00134">m_play_hooks</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00145">m_play_hooks</a>.</p>
+
+</div>
+</div>
+<a id="abf17efe7e5b912c97007a93638effe28" name="abf17efe7e5b912c97007a93638effe28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf17efe7e5b912c97007a93638effe28">&#9670;&#160;</a></span>runCaptureHooks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void editor::WorkspaceHost::runCaptureHooks </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeditor_1_1IWorkspace.html">IWorkspace</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>workspace</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1b">CapturePhase</a></td>          <td class="paramname"><span class="paramname"><em>phase</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs every capture hook, in reverse registration order for <a class="el" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba2f44417567bc123bd7c60de8c2a2b444" title="The tree is about to be read.">CapturePhase::before</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">workspace</td><td><a class="el" href="classtoast_1_1Workspace.html" title="One open tab: a node tree the editor edits, plus the viewport state that goes with it.">Workspace</a> being read </td></tr>
+    <tr><td class="paramname">phase</td><td>Before or after the read </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00332">332</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00147">m_capture_hooks</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">m_mutex</a>.</p>
 
 </div>
 </div>
@@ -827,11 +950,11 @@ Here is the call graph for this function:</div>
 <p>Returns the ruler tick spacing set by an extension. </p>
 <dl class="section return"><dt>Returns</dt><dd>Spacing in meters, 0.1 by default  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00109">109</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00120">120</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00126">m_ruler_snap_step</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00109">rulerSnapStep()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host__impl_8hpp_source.html#l00137">m_ruler_snap_step</a>, and <a class="el" href="workspace__host__impl_8hpp_source.html#l00120">rulerSnapStep()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00109">rulerSnapStep()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00120">rulerSnapStep()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -868,9 +991,9 @@ Here is the caller graph for this function:</div>
 
 <p>Handle lookup from the extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00124">124</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00135">135</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00218">find()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00201">WorkspaceHost()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00219">find()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00202">WorkspaceHost()</a>.</p>
 
 </div>
 </div>
@@ -896,9 +1019,9 @@ Here is the caller graph for this function:</div>
 
 <p>Value of <a class="el" href="#aa67d4f70b8d0375798058d6b70600017" title="Returns an id that changes each time the editor creates its host.">instance()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00125">125</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00136">136</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00067">instance()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00201">WorkspaceHost()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00068">instance()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00202">WorkspaceHost()</a>.</p>
 
 </div>
 </div>
@@ -924,9 +1047,9 @@ Here is the caller graph for this function:</div>
 
 <p>Value of <a class="el" href="#aad812e569c172fbe7396a58c965b2cc9" title="Returns the ruler tick spacing set by an extension.">rulerSnapStep()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00126">126</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00137">137</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00109">rulerSnapStep()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00270">setRulerSnapStep()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host__impl_8hpp_source.html#l00120">rulerSnapStep()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00287">setRulerSnapStep()</a>.</p>
 
 </div>
 </div>
@@ -950,11 +1073,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Guards swapping the three lists and <span class="tt"><a class="el" href="#ad0d0563b706e7ec79c4548415d6b729d" title="Next id for tickers and hooks; shared so ids never collide.">m_next_id</a></span>. </p>
+<p>Guards swapping the four lists and <span class="tt"><a class="el" href="#ad0d0563b706e7ec79c4548415d6b729d" title="Next id for tickers and hooks; shared so ids never collide.">m_next_id</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00127">127</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00138">138</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00251">registerPlayHook()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00242">registerPreviewTicker()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00223">registerTool()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00304">runPlayHooks()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00279">tickPreviews()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00274">tools()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00260">unregister()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00235">unregisterTool()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00278">registerCaptureHook()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00252">registerPlayHook()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00243">registerPreviewTicker()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00224">registerTool()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00332">runCaptureHooks()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00321">runPlayHooks()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00296">tickPreviews()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00291">tools()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00261">unregister()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00271">unregisterCaptureHook()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00236">unregisterTool()</a>.</p>
 
 </div>
 </div>
@@ -980,9 +1103,9 @@ Here is the caller graph for this function:</div>
 
 <p>Next id for tickers and hooks; shared so ids never collide. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00128">128</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00139">139</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00251">registerPlayHook()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00242">registerPreviewTicker()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00278">registerCaptureHook()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00252">registerPlayHook()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00243">registerPreviewTicker()</a>.</p>
 
 </div>
 </div>
@@ -1008,9 +1131,9 @@ Here is the caller graph for this function:</div>
 
 <p>Registered tools, copy-on-write. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00130">130</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00141">141</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00223">registerTool()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00274">tools()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00235">unregisterTool()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00224">registerTool()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00291">tools()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00236">unregisterTool()</a>.</p>
 
 </div>
 </div>
@@ -1036,9 +1159,9 @@ Here is the caller graph for this function:</div>
 
 <p>Registered preview tickers, copy-on-write. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00132">132</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00143">143</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00242">registerPreviewTicker()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00279">tickPreviews()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00260">unregister()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00243">registerPreviewTicker()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00296">tickPreviews()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00261">unregister()</a>.</p>
 
 </div>
 </div>
@@ -1064,9 +1187,37 @@ Here is the caller graph for this function:</div>
 
 <p>Registered play hooks, copy-on-write. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00134">134</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00145">145</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00251">registerPlayHook()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00304">runPlayHooks()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00260">unregister()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00252">registerPlayHook()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00321">runPlayHooks()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00261">unregister()</a>.</p>
+
+</div>
+</div>
+<a id="aa08ff2fc738eff68c2cf002049b796d3" name="aa08ff2fc738eff68c2cf002049b796d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa08ff2fc738eff68c2cf002049b796d3">&#9670;&#160;</a></span>m_capture_hooks</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr.html">std::shared_ptr</a>&lt;const <a class="elRef" href="https://en.cppreference.com/w/cpp/container/vector.html">std::vector</a>&lt;<a class="el" href="structeditor_1_1WorkspaceHost_1_1Entry.html">Entry</a>&lt;<a class="el" href="capture__hooks_8hpp.html#a48159079333df0d7d5e420ab27750732">CaptureHook</a>&gt; &gt; &gt; editor::WorkspaceHost::m_capture_hooks = <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html">std::make_shared</a>&lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/container/vector.html">std::vector</a>&lt;<a class="el" href="structeditor_1_1WorkspaceHost_1_1Entry.html">Entry</a>&lt;<a class="el" href="capture__hooks_8hpp.html#a48159079333df0d7d5e420ab27750732">CaptureHook</a>&gt;&gt;&gt;()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registered capture hooks. </p>
+
+<p class="definition">Definition at line <a class="el" href="workspace__host__impl_8hpp_source.html#l00147">147</a> of file <a class="el" href="workspace__host__impl_8hpp_source.html">workspace_host_impl.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="workspace__host_8cpp_source.html#l00278">registerCaptureHook()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00332">runCaptureHooks()</a>, and <a class="el" href="workspace__host_8cpp_source.html#l00271">unregisterCaptureHook()</a>.</p>
 
 </div>
 </div>
@@ -1090,7 +1241,7 @@ Collaboration diagram for editor::WorkspaceHost:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>editor</b></li><li class="navelem"><a href="classeditor_1_1WorkspaceHost.html">WorkspaceHost</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

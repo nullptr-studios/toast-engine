@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -195,12 +195,12 @@ Why the editor variant of the renderer</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Node types  </td><td class="markdownTableBodyNone"><span class="tt">glr::Camera</span>, <span class="tt">glr::Cube</span>  </td><td class="markdownTableBodyNone"><span class="tt">edr::Camera</span>, <span class="tt">edr::Cube</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Draws in the player and a shipped game  </td><td class="markdownTableBodyNone">Yes  </td><td class="markdownTableBodyNone">Yes  </td></tr>
+<td class="markdownTableBodyNone">Draws in the player (F6) and a shipped game  </td><td class="markdownTableBodyNone">Yes  </td><td class="markdownTableBodyNone">Yes  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Draws in the editor's viewport (edit mode and Play)  </td><td class="markdownTableBodyNone">No: the viewport says "This project does not have a renderer"  </td><td class="markdownTableBodyNone">Yes, when it was built with the editor SDK headers  </td></tr>
 </table>
 <p>We want to press F5 and play in the viewport, so <span class="tt">renderer_editor</span> it is. Pick before you build the scene: a <span class="tt">.tnode</span> stores the full type name of every node (<span class="tt">edr::Cube</span>), so a scene made with one renderer shows up as unknown node types with the other.</p>
-<dl class="section note"><dt>Note</dt><dd><span class="tt">renderer_editor</span> gets the editor SDK headers from <span class="tt">TOAST_EDITOR_SDK</span>, which the editor sets when it starts, so inside the editor there's nothing to do. Built from a terminal that never saw the editor, it still builds and still works in the player, but the viewport stays empty. <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> has the details. If you're stuck without the headers, every step in this tutorial also runs in the player (<a class="el" href="manual_player.html" title="The player">The player</a>), just not inside the editor.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd><span class="tt">renderer_editor</span> gets the editor SDK headers from <span class="tt">TOAST_EDITOR_SDK</span>, which the editor sets when it starts, so inside the editor there's nothing to do. Built from a terminal that never saw the editor, it still builds and still works in the player, but the viewport stays empty. <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> has the details. If you're stuck without the headers, press F6 wherever this tutorial says F5. The game then opens in the player (<a class="el" href="manual_player.html" title="The player">The player</a>) and works the same.</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="what-happens-when-the-project-opens-1"></a>
 What happens when the project opens</h2>
 <p>The engine resolves the dependencies, builds each one with xmake if it changed, and loads them in order, with the game itself last:</p>
@@ -234,7 +234,7 @@ When it doesn't load</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">No Camera or Cube in the Add menu  </td><td class="markdownTableBodyNone">The renderer isn't loaded  </td><td class="markdownTableBodyNone">The Extensions page shows whether it's there, and the log says why not  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">The viewport says "This project does not have a renderer"  </td><td class="markdownTableBodyNone">The renderer was built without the editor headers  </td><td class="markdownTableBodyNone">See the note above; or run the player  </td></tr>
+<td class="markdownTableBodyNone">The viewport says "This project does not have a renderer"  </td><td class="markdownTableBodyNone">The renderer was built without the editor headers  </td><td class="markdownTableBodyNone">See the note above, or play with F6  </td></tr>
 </table>
 <dl class="section warning"><dt>Warning</dt><dd>The dialog's <span class="tt">.gitignore</span> doesn't ignore <span class="tt">saveData/</span>, <span class="tt">lib/build/</span> or <span class="tt">lib/.xmake/</span>. Add them before your first commit. The example's <span class="tt">.gitignore</span> already has them.</dd></dl>
 <p>Next: <a class="el" href="tutorial_pong_court.html" title="2. The court">2. The court</a> </p>
@@ -254,7 +254,7 @@ When it doesn't load</h3>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li><li class="navelem"><a href="tutorial_pong.html">Make a game: Pong</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

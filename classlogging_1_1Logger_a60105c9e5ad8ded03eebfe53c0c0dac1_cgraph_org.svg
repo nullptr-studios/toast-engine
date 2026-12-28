@@ -6,7 +6,7 @@
 <!-- Title: logging::Logger::drain Pages: 1 -->
 <svg width="494pt" height="155pt"
  viewBox="0.00 0.00 494.00 155.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 151.12)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 151.12)">
 <title>logging::Logger::drain</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -45,19 +45,19 @@
 </a>
 </g>
 </g>
-<!-- Node16 -->
-<g id="Node000016" class="node">
-<title>Node16</title>
-<g id="a_Node000016"><a xlink:href="classlogging_1_1Logger.html#a4172626f9ec5a0aede198a771b1e2454" target="_top" xlink:title="Writes one length&#45;prefixed frame, caller holds send_mutex.">
+<!-- Node18 -->
+<g id="Node000018" class="node">
+<title>Node18</title>
+<g id="a_Node000018"><a xlink:href="classlogging_1_1Logger.html#a4172626f9ec5a0aede198a771b1e2454" target="_top" xlink:title="Writes one length&#45;prefixed frame, caller holds send_mutex.">
 <polygon fill="white" stroke="#666666" points="310.25,-45.12 157.75,-45.12 157.75,-24.38 310.25,-24.38 310.25,-45.12"/>
 <text xml:space="preserve" text-anchor="middle" x="234" y="-31.62" font-family="Helvetica,sans-Serif" font-size="10.00">logging::Logger::writeFrame</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node16 -->
-<g id="edge8_Node000001_Node000016" class="edge">
-<title>Node1&#45;&gt;Node16</title>
-<g id="a_edge8_Node000001_Node000016"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node18 -->
+<g id="edge8_Node000001_Node000018" class="edge">
+<title>Node1&#45;&gt;Node18</title>
+<g id="a_edge8_Node000001_Node000018"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M122.21,-48.99C129.92,-48 137.94,-46.97 145.98,-45.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="146.35,-49.42 155.82,-44.67 145.46,-42.48 146.35,-49.42"/>
 </a>
@@ -81,38 +81,38 @@
 </a>
 </g>
 </g>
-<!-- Node13 -->
-<g id="Node000013" class="node">
-<title>Node13</title>
-<g id="a_Node000013"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/iterator/make_move_iterator.html#" xlink:title=" ">
+<!-- Node15 -->
+<g id="Node000015" class="node">
+<title>Node15</title>
+<g id="a_Node000015"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/iterator/make_move_iterator.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="485.25,-90.12 347,-90.12 347,-69.38 485.25,-69.38 485.25,-90.12"/>
 <text xml:space="preserve" text-anchor="middle" x="416.12" y="-76.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::make_move_iterator</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node13 -->
-<g id="edge4_Node000002_Node000013" class="edge">
-<title>Node2&#45;&gt;Node13</title>
-<g id="a_edge4_Node000002_Node000013"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node15 -->
+<g id="edge4_Node000002_Node000015" class="edge">
+<title>Node2&#45;&gt;Node15</title>
+<g id="a_edge4_Node000002_Node000015"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M299.01,-79.75C310.86,-79.75 323.36,-79.75 335.6,-79.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="335.23,-83.25 345.23,-79.75 335.23,-76.25 335.23,-83.25"/>
 </a>
 </g>
 </g>
-<!-- Node14 -->
-<g id="Node000014" class="node">
-<title>Node14</title>
-<g id="a_Node000014"><a xlink:href="namespacelogging_1_1__detail.html#a75de03d1752bb2b5678fc3563465e569" target="_top" xlink:title="Makes text safe to put in a protobuf string field.">
+<!-- Node16 -->
+<g id="Node000016" class="node">
+<title>Node16</title>
+<g id="a_Node000016"><a xlink:href="namespacelogging_1_1__detail.html#a75de03d1752bb2b5678fc3563465e569" target="_top" xlink:title="Makes text safe to put in a protobuf string field.">
 <polygon fill="#fff0f0" stroke="red" points="483.75,-33.5 348.5,-33.5 348.5,0 483.75,0 483.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="356.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">logging::_detail::sanitize</text>
 <text xml:space="preserve" text-anchor="middle" x="416.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Field</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node14 -->
-<g id="edge5_Node000002_Node000014" class="edge">
-<title>Node2&#45;&gt;Node14</title>
-<g id="a_edge5_Node000002_Node000014"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node16 -->
+<g id="edge5_Node000002_Node000016" class="edge">
+<title>Node2&#45;&gt;Node16</title>
+<g id="a_edge5_Node000002_Node000016"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M284.8,-62.59C293.3,-59.65 302.03,-56.62 310.25,-53.75 325.06,-48.58 341.04,-42.96 355.95,-37.7"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="356.9,-41.08 365.16,-34.45 354.57,-34.48 356.9,-41.08"/>
 </a>
@@ -127,10 +127,10 @@
 </a>
 </g>
 </g>
-<!-- Node14&#45;&gt;Node14 -->
-<g id="edge6_Node000014_Node000014" class="edge">
-<title>Node14&#45;&gt;Node14</title>
-<g id="a_edge6_Node000014_Node000014"><a xlink:title=" ">
+<!-- Node16&#45;&gt;Node16 -->
+<g id="edge6_Node000016_Node000016" class="edge">
+<title>Node16&#45;&gt;Node16</title>
+<g id="a_edge6_Node000016_Node000016"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M383.39,-33.91C377.82,-43.12 388.74,-51.5 416.12,-51.5 431.53,-51.5 441.73,-48.85 446.71,-44.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="450.08,-45.89 448.57,-35.4 443.21,-44.54 450.08,-45.89"/>
 </a>

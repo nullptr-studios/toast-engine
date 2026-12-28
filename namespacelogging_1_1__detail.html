@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -147,12 +147,17 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:acba474513a64a74dda74b1cfcfc43e26" id="r_acba474513a64a74dda74b1cfcfc43e26"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:acba474513a64a74dda74b1cfcfc43e26 template"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#acba474513a64a74dda74b1cfcfc43e26">forEachDbghelpSession</a> (const F &amp;use)</td></tr>
+<tr class="memdesc:acba474513a64a74dda74b1cfcfc43e26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <code class="param">use</code> with every dbghelp session of this process.  <br /></td></tr>
 <tr class="memitem:a86842797df4691486455fdb14804db8d" id="r_a86842797df4691486455fdb14804db8d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a86842797df4691486455fdb14804db8d">unloadDbghelpSymbols</a> () noexcept</td></tr>
 <tr class="memdesc:a86842797df4691486455fdb14804db8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten.  <br /></td></tr>
 <tr class="memitem:ad98989f7f56b9ba0740623371f0ecada" id="r_ad98989f7f56b9ba0740623371f0ecada"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#ad98989f7f56b9ba0740623371f0ecada">moduleOf</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a> address) -&gt; <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a></td></tr>
 <tr class="memdesc:ad98989f7f56b9ba0740623371f0ecada"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the module containing <code class="param">address</code>.  <br /></td></tr>
-<tr class="memitem:a9e39adf37ef740ff66a0acf6ae60588c" id="r_a9e39adf37ef740ff66a0acf6ae60588c"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a9e39adf37ef740ff66a0acf6ae60588c">loadSymbolsOnce</a> (const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;module) -&gt; bool</td></tr>
-<tr class="memdesc:a9e39adf37ef740ff66a0acf6ae60588c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks cpptrace to load symbols for <code class="param">module</code>, once per module base.  <br /></td></tr>
+<tr class="memitem:ad620cd9c7fa0866bb7d69e481f03ee40" id="r_ad620cd9c7fa0866bb7d69e481f03ee40"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad620cd9c7fa0866bb7d69e481f03ee40">loadNearbyPdb</a> (const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;module)</td></tr>
+<tr class="memdesc:ad620cd9c7fa0866bb7d69e481f03ee40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the PDB of <code class="param">module</code> from its own folder or the <span class="tt">pdb/</span> in it, if dbghelp didn't find one.  <br /></td></tr>
+<tr class="memitem:a5fd64482af7cd61fa177fe05b1453141" id="r_a5fd64482af7cd61fa177fe05b1453141"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a5fd64482af7cd61fa177fe05b1453141">loadSymbolsOnce</a> (const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;module)</td></tr>
+<tr class="memdesc:a5fd64482af7cd61fa177fe05b1453141"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks cpptrace to load symbols for <code class="param">module</code>, once per module base.  <br /></td></tr>
 <tr class="memitem:af6e6c340010819d660325d506a859cf1" id="r_af6e6c340010819d660325d506a859cf1"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#af6e6c340010819d660325d506a859cf1">resolveFrame</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a> address) -&gt; cpptrace::stacktrace_frame</td></tr>
 <tr class="memdesc:af6e6c340010819d660325d506a859cf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves one address with cpptrace.  <br /></td></tr>
 <tr class="memitem:ac3ab52f4b9c2d571eccd1e943aea8a46" id="r_ac3ab52f4b9c2d571eccd1e943aea8a46"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#ac3ab52f4b9c2d571eccd1e943aea8a46">resolveLine</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a> address) -&gt; <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a></td></tr>
@@ -190,6 +195,7 @@ Functions</h2></td></tr>
 Variables</h2></td></tr>
 <tr class="memitem:ac8374418a4838b032ed1a3afc0192f76" id="r_ac8374418a4838b032ed1a3afc0192f76"><td class="memItemLeft">constexpr <a class="el" href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac8374418a4838b032ed1a3afc0192f76">k_kept_frames</a> = 16</td></tr>
 <tr class="memdesc:ac8374418a4838b032ed1a3afc0192f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most lines <a class="el" href="namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9" title="Symbolizes trace into at most 16 lines, skipping leading logger frames.">formatBacktrace()</a> keeps.  <br /></td></tr>
+<tr class="memitem:acf333b039b401250b2afcb82eb6b4665" id="r_acf333b039b401250b2afcb82eb6b4665"><td class="memItemLeft">static <a class="elRef" href="https://en.cppreference.com/w/cpp/thread/mutex.html">std::mutex</a>&#160;</td><td class="memItemRight"><a class="el" href="#acf333b039b401250b2afcb82eb6b4665">g_symbol_mutex</a></td></tr>
 <tr class="memitem:a89ac74ab9963195c9ce9ebe726e82672" id="r_a89ac74ab9963195c9ce9ebe726e82672"><td class="memItemLeft">static <a class="elRef" href="https://en.cppreference.com/w/cpp/thread/mutex.html">std::mutex</a>&#160;</td><td class="memItemRight"><a class="el" href="#a89ac74ab9963195c9ce9ebe726e82672">g_cache_mutex</a></td></tr>
 <tr class="memdesc:a89ac74ab9963195c9ce9ebe726e82672"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guards the cache, its generation and the loaded-module set.  <br /></td></tr>
 <tr class="memitem:a97763f5e2a3d6e83032c1ce66a39aa9b" id="r_a97763f5e2a3d6e83032c1ce66a39aa9b"><td class="memItemLeft">static <a class="elRef" href="https://en.cppreference.com/w/cpp/container/unordered_map.html">std::unordered_map</a>&lt; <a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a97763f5e2a3d6e83032c1ce66a39aa9b">g_cache</a></td></tr>
@@ -224,6 +230,52 @@ Variables</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Helpers the logging macros expand to, not for direct use. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="acba474513a64a74dda74b1cfcfc43e26" name="acba474513a64a74dda74b1cfcfc43e26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acba474513a64a74dda74b1cfcfc43e26">&#9670;&#160;</a></span>forEachDbghelpSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void logging::_detail::forEachDbghelpSession </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>use</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calls <code class="param">use</code> with every dbghelp session of this process. </p>
+<p>We don't know which handle dbghelp was initialized with (cpptrace and Tracy each pick their own), so after the current process handle we brute-force every small handle value from 4 to 0x10000. Calls on handles that aren't dbghelp sessions just fail. It's ugly, and it's the only way we found. </p>
+
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00060">60</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00060">forEachDbghelpSession()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00060">forEachDbghelpSession()</a>, <a class="el" href="backtrace_8cpp_source.html#l00138">loadNearbyPdb()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00074">unloadDbghelpSymbols()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_acba474513a64a74dda74b1cfcfc43e26_cgraph.svg" width="190" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_acba474513a64a74dda74b1cfcfc43e26_icgraph.svg" width="100%" height="416"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="a86842797df4691486455fdb14804db8d" name="a86842797df4691486455fdb14804db8d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a86842797df4691486455fdb14804db8d">&#9670;&#160;</a></span>unloadDbghelpSymbols()</h2>
 
@@ -248,17 +300,17 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten. </p>
-<p>Log backtraces load PDBs that need unloading. We don't know which handle dbghelp was initialized with (cpptrace and Tracy each pick their own), so after the current process handle we brute-force every small handle value from 4 to 0x10000. Calls on handles that aren't dbghelp sessions just fail. It's ugly, and it's the only way we found to get dbghelp to let go of a extension's PDB before the extension is rebuilt. </p>
+<p>Log backtraces load PDBs, and dbghelp has to let go of an extension's before the extension is rebuilt. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00047">47</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00074">74</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00047">unloadDbghelpSymbols()</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00060">forEachDbghelpSession()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00074">unloadDbghelpSymbols()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00308">logging::invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00047">unloadDbghelpSymbols()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00348">logging::invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00074">unloadDbghelpSymbols()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_a86842797df4691486455fdb14804db8d_cgraph.svg" width="184" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_a86842797df4691486455fdb14804db8d_cgraph.svg" width="411" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -300,11 +352,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The module, or an empty path if none contains it </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00096">96</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00103">103</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="log_8hpp_source.html#l00098">logging::info</a>, and <a class="el" href="backtrace_8cpp_source.html#l00096">moduleOf()</a>.</p>
+<p class="reference">References <a class="el" href="log_8hpp_source.html#l00098">logging::info</a>, and <a class="el" href="backtrace_8cpp_source.html#l00103">moduleOf()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00096">moduleOf()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00169">resolveLine()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00103">moduleOf()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00210">resolveLine()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -318,8 +370,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a9e39adf37ef740ff66a0acf6ae60588c" name="a9e39adf37ef740ff66a0acf6ae60588c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e39adf37ef740ff66a0acf6ae60588c">&#9670;&#160;</a></span>loadSymbolsOnce()</h2>
+<a id="ad620cd9c7fa0866bb7d69e481f03ee40" name="ad620cd9c7fa0866bb7d69e481f03ee40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad620cd9c7fa0866bb7d69e481f03ee40">&#9670;&#160;</a></span>loadNearbyPdb()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -328,10 +380,60 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto logging::_detail::loadSymbolsOnce </td>
+          <td class="memname">void logging::_detail::loadNearbyPdb </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>module</em></span></td><td>)</td>
-          <td> -&gt; bool</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loads the PDB of <code class="param">module</code> from its own folder or the <span class="tt">pdb/</span> in it, if dbghelp didn't find one. </p>
+<p>dbghelp tries the path in the DLL and its search path. An extension only holds the name of its PDB, and the path in a downloaded SDK's DLLs is from the machine that built them. For a DLL that's running it doesn't try the DLL's folder.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">module</td><td>A module dbghelp already knows </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00138">138</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00060">forEachDbghelpSession()</a>, <a class="el" href="log_8hpp_source.html#l00098">logging::info</a>, and <a class="el" href="backtrace_8cpp_source.html#l00138">loadNearbyPdb()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00138">loadNearbyPdb()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00164">loadSymbolsOnce()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_ad620cd9c7fa0866bb7d69e481f03ee40_cgraph.svg" width="466" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_ad620cd9c7fa0866bb7d69e481f03ee40_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a5fd64482af7cd61fa177fe05b1453141" name="a5fd64482af7cd61fa177fe05b1453141"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fd64482af7cd61fa177fe05b1453141">&#9670;&#160;</a></span>loadSymbolsOnce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void logging::_detail::loadSymbolsOnce </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>module</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -342,29 +444,28 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Asks cpptrace to load symbols for <code class="param">module</code>, once per module base. </p>
-<p>An extension DLL loaded after the symbolizer started isn't known to dbghelp until someone loads it explicitly.</p>
+<p>An extension DLL loaded after the symbolizer started isn't known to dbghelp until someone loads it explicitly, and <a class="el" href="namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces()  &lt;span class=&quot;toast-badge thr...">invalidateBacktraceCache()</a> makes it forget every module.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">module</td><td>The module </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>True if a load was attempted now and didn't throw; false if it was already tried </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00131">131</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00164">164</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00031">g_cache_mutex</a>, <a class="el" href="backtrace_8cpp_source.html#l00035">g_symbol_loaded_modules</a>, and <a class="el" href="backtrace_8cpp_source.html#l00131">loadSymbolsOnce()</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00045">g_cache_mutex</a>, <a class="el" href="backtrace_8cpp_source.html#l00049">g_symbol_loaded_modules</a>, <a class="el" href="backtrace_8cpp_source.html#l00138">loadNearbyPdb()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00164">loadSymbolsOnce()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00131">loadSymbolsOnce()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00169">resolveLine()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00164">loadSymbolsOnce()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00210">resolveLine()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_a9e39adf37ef740ff66a0acf6ae60588c_cgraph.svg" width="258" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_a5fd64482af7cd61fa177fe05b1453141_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_a9e39adf37ef740ff66a0acf6ae60588c_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_a5fd64482af7cd61fa177fe05b1453141_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -393,19 +494,20 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Resolves one address with cpptrace. </p>
+<p>cpptrace writes " ?? " for a name it can't find. That comes back empty here, so callers have one thing to look for.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">address</td><td>The address </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The frame; empty if nothing resolved </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The frame; its symbol is empty if nothing resolved </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00150">150</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00187">187</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00150">resolveFrame()</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00187">resolveFrame()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00150">resolveFrame()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00169">resolveLine()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00187">resolveFrame()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00210">resolveLine()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -452,15 +554,15 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The line </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00169">169</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00210">210</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="log_8hpp_source.html#l00051">getOnlyName()</a>, <a class="el" href="backtrace_8cpp_source.html#l00131">loadSymbolsOnce()</a>, <a class="el" href="backtrace_8cpp_source.html#l00096">moduleOf()</a>, <a class="el" href="backtrace_8cpp_source.html#l00150">resolveFrame()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00169">resolveLine()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="log_8hpp_source.html#l00051">getOnlyName()</a>, <a class="el" href="backtrace_8cpp_source.html#l00164">loadSymbolsOnce()</a>, <a class="el" href="backtrace_8cpp_source.html#l00103">moduleOf()</a>, <a class="el" href="backtrace_8cpp_source.html#l00187">resolveFrame()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00210">resolveLine()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00206">cachedLine()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00169">resolveLine()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00246">cachedLine()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00210">resolveLine()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_ac3ab52f4b9c2d571eccd1e943aea8a46_cgraph.svg" width="510" height="359"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_1_1__detail_ac3ab52f4b9c2d571eccd1e943aea8a46_cgraph.svg" width="100%" height="569"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -503,11 +605,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The line </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00206">206</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00246">246</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00206">cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00032">g_cache</a>, <a class="el" href="backtrace_8cpp_source.html#l00033">g_cache_generation</a>, <a class="el" href="backtrace_8cpp_source.html#l00031">g_cache_mutex</a>, and <a class="el" href="backtrace_8cpp_source.html#l00169">resolveLine()</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00246">cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00046">g_cache</a>, <a class="el" href="backtrace_8cpp_source.html#l00047">g_cache_generation</a>, <a class="el" href="backtrace_8cpp_source.html#l00045">g_cache_mutex</a>, and <a class="el" href="backtrace_8cpp_source.html#l00210">resolveLine()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00206">cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00274">logging::formatBacktrace()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00298">logging::warmUpBacktrace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00246">cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00314">logging::formatBacktrace()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00338">logging::warmUpBacktrace()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -554,11 +656,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if it should be skipped at the top of a trace </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00235">235</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00275">275</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00235">isLoggerFrame()</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00275">isLoggerFrame()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00274">logging::formatBacktrace()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00235">isLoggerFrame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00314">logging::formatBacktrace()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00275">isLoggerFrame()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -786,7 +888,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="log_8hpp_source.html#l00051">getOnlyName()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="log_8hpp_source.html#l00051">getOnlyName()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00169">resolveLine()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="log_8hpp_source.html#l00051">getOnlyName()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00210">resolveLine()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1177,9 +1279,33 @@ Here is the caller graph for this function:</div>
 
 <p>Most lines <a class="el" href="namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9" title="Symbolizes trace into at most 16 lines, skipping leading logger frames.">formatBacktrace()</a> keeps. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00024">24</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00037">37</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00274">logging::formatBacktrace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00314">logging::formatBacktrace()</a>.</p>
+
+</div>
+</div>
+<a id="acf333b039b401250b2afcb82eb6b4665" name="acf333b039b401250b2afcb82eb6b4665"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf333b039b401250b2afcb82eb6b4665">&#9670;&#160;</a></span>g_symbol_mutex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="elRef" href="https://en.cppreference.com/w/cpp/thread/mutex.html">std::mutex</a> logging::_detail::g_symbol_mutex</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00044">44</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1205,9 +1331,9 @@ Here is the caller graph for this function:</div>
 
 <p>Guards the cache, its generation and the loaded-module set. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00031">31</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00045">45</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00206">cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00308">logging::invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00131">loadSymbolsOnce()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00246">cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00348">logging::invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00164">loadSymbolsOnce()</a>.</p>
 
 </div>
 </div>
@@ -1233,9 +1359,9 @@ Here is the caller graph for this function:</div>
 
 <p>Formatted line per address. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00032">32</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00046">46</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00206">cachedLine()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00308">logging::invalidateBacktraceCache()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00246">cachedLine()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00348">logging::invalidateBacktraceCache()</a>.</p>
 
 </div>
 </div>
@@ -1261,9 +1387,9 @@ Here is the caller graph for this function:</div>
 
 <p>A resolve that started before doesn't store a stale line. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00033">33</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00047">47</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00206">cachedLine()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00308">logging::invalidateBacktraceCache()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00246">cachedLine()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00348">logging::invalidateBacktraceCache()</a>.</p>
 
 </div>
 </div>
@@ -1289,9 +1415,9 @@ Here is the caller graph for this function:</div>
 
 <p>Bases we asked cpptrace to load symbols for. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00035">35</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00049">49</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00308">logging::invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00131">loadSymbolsOnce()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00348">logging::invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00164">loadSymbolsOnce()</a>.</p>
 
 </div>
 </div>
@@ -1608,7 +1734,7 @@ Here is the caller graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="namespacelogging.html">logging</a></li><li class="navelem"><a href="namespacelogging_1_1__detail.html">_detail</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

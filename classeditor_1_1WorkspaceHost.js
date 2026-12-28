@@ -13,9 +13,12 @@ var classeditor_1_1WorkspaceHost =
     [ "registerPlayHook", "classeditor_1_1WorkspaceHost.html#a6223cae0ba80b934043fe0787d0957ff", null ],
     [ "unregister", "classeditor_1_1WorkspaceHost.html#aa70102bd4639c52108aaf6f76f1fa83b", null ],
     [ "setRulerSnapStep", "classeditor_1_1WorkspaceHost.html#a9a31255a7180efb84da488b195e7182c", null ],
+    [ "registerCaptureHook", "classeditor_1_1WorkspaceHost.html#a7f6be8ab9dd5ec53475c1562d6e69c75", null ],
+    [ "unregisterCaptureHook", "classeditor_1_1WorkspaceHost.html#a3f42df4821c868094ac45cb467d093f2", null ],
     [ "tools", "classeditor_1_1WorkspaceHost.html#ac8e5c7b00c1903d8b86f85ac1a1dbced", null ],
     [ "tickPreviews", "classeditor_1_1WorkspaceHost.html#aa20288d9523101fb9673956d339b9125", null ],
     [ "runPlayHooks", "classeditor_1_1WorkspaceHost.html#a40d32cf6fea026bb32e5d6a03704fe32", null ],
+    [ "runCaptureHooks", "classeditor_1_1WorkspaceHost.html#abf17efe7e5b912c97007a93638effe28", null ],
     [ "rulerSnapStep", "classeditor_1_1WorkspaceHost.html#aad812e569c172fbe7396a58c965b2cc9", null ],
     [ "m_find", "classeditor_1_1WorkspaceHost.html#a3a39cb91467322ad3f730b1f6037ab98", null ],
     [ "m_instance", "classeditor_1_1WorkspaceHost.html#a7a853793678ad815e14395336ce4b401", null ],
@@ -24,5 +27,6 @@ var classeditor_1_1WorkspaceHost =
     [ "m_next_id", "classeditor_1_1WorkspaceHost.html#ad0d0563b706e7ec79c4548415d6b729d", null ],
     [ "m_tools", "classeditor_1_1WorkspaceHost.html#a51b6034cb4d12b267c838f8a021e9b30", null ],
     [ "m_tickers", "classeditor_1_1WorkspaceHost.html#a01bc2576ae1d11eb9b062ffd20648aae", null ],
-    [ "m_play_hooks", "classeditor_1_1WorkspaceHost.html#aec8c723c48d3c2a2e2dc8b06a47474be", null ]
+    [ "m_play_hooks", "classeditor_1_1WorkspaceHost.html#aec8c723c48d3c2a2e2dc8b06a47474be", null ],
+    [ "m_capture_hooks", "classeditor_1_1WorkspaceHost.html#aa08ff2fc738eff68c2cf002049b796d3", null ]
 ];

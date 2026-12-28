@@ -11,8 +11,8 @@
 <area shape="poly" id="edge23_Node000001_Node000005" title=" " alt="" coords="676,207,438,205,437,199,681,205"/>
 <area shape="rect" id="Node000006" href="$namespacescripting_1_1bindings.html#a687916233d2c586fe8408c6a23ec03ec" title="Offers node.key = value to every toast::lua::nodeAssignFallback() in registration order." alt="" coords="506,294,646,339"/>
 <area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="711,237,617,296,615,291,706,239"/>
-<area shape="rect" id="Node000164" href="$namespacescripting_1_1bindings.html#a4787961d0be3c9bf45909d82067cbe4f" title="Resolves node.key through extension hooks (toast::lua::nodeProperty() first, then every nodeFallback(..." alt="" coords="506,388,646,432"/>
-<area shape="poly" id="edge19_Node000001_Node000164" title=" " alt="" coords="738,241,697,297,648,353,608,389,606,385,644,349,693,293,733,243"/>
+<area shape="rect" id="Node000166" href="$namespacescripting_1_1bindings.html#a4787961d0be3c9bf45909d82067cbe4f" title="Resolves node.key through extension hooks (toast::lua::nodeProperty() first, then every nodeFallback(..." alt="" coords="506,388,646,432"/>
+<area shape="poly" id="edge19_Node000001_Node000166" title=" " alt="" coords="738,241,697,297,648,353,608,389,606,385,644,349,693,293,733,243"/>
 <area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="604,84,594,80,576,78,559,80,549,85,544,91,545,100,540,98,539,89,545,81,558,75,576,73,596,75,610,84"/>
 <area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="506,94,457,76,406,60,405,55,459,71,511,93"/>
 <area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="491,123,437,125,436,120,496,121"/>
@@ -23,13 +23,13 @@
 <area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="604,278,594,275,576,273,559,275,549,279,544,285,545,295,541,292,539,284,545,275,558,270,576,268,596,270,610,279"/>
 <area shape="rect" id="Node000007" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="239,315,458,342"/>
 <area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="487,321,459,325,458,320,493,321"/>
-<area shape="rect" id="Node000163" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="5,269,191,314"/>
-<area shape="poly" id="edge15_Node000006_Node000163" title=" " alt="" coords="499,289,458,282,388,275,318,273,192,281,191,276,318,268,389,269,458,277,504,289"/>
+<area shape="rect" id="Node000165" href="$namespacescripting_1_1__detail.html#a6771eaf019edf70d5a5671a9ee191290" title="__newindex of a script&#39;s self: reflected fields go to the node, everything else into the table" alt="" coords="5,269,191,314"/>
+<area shape="poly" id="edge15_Node000006_Node000165" title=" " alt="" coords="499,289,458,282,388,275,318,273,192,281,191,276,318,268,389,269,458,277,504,289"/>
 <area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="386,299,374,296,348,293,325,295,312,300,308,305,314,315,309,313,303,306,308,296,323,290,348,288,375,291,391,299"/>
-<area shape="poly" id="edge13_Node000007_Node000163" title=" " alt="" coords="234,313,192,308,191,302,239,311"/>
-<area shape="poly" id="edge14_Node000163_Node000163" title=" " alt="" coords="138,255,124,250,98,247,75,249,60,254,54,260,56,268,50,268,49,259,57,250,73,244,98,242,125,245,143,253"/>
-<area shape="poly" id="edge20_Node000164_Node000164" title=" " alt="" coords="604,371,594,368,576,366,559,368,549,373,544,379,545,389,541,385,539,377,545,369,558,363,576,361,596,363,609,372"/>
-<area shape="rect" id="Node000113" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="253,396,444,424"/>
-<area shape="poly" id="edge21_Node000164_Node000113" title=" " alt="" coords="487,410,444,412,444,407,493,410"/>
-<area shape="poly" id="edge22_Node000113_Node000113" title=" " alt="" coords="386,380,374,377,348,375,325,377,312,381,308,387,314,396,309,394,303,387,308,377,323,371,348,369,375,372,391,381"/>
+<area shape="poly" id="edge13_Node000007_Node000165" title=" " alt="" coords="234,313,192,308,191,302,239,311"/>
+<area shape="poly" id="edge14_Node000165_Node000165" title=" " alt="" coords="138,255,124,250,98,247,75,249,60,254,54,260,56,268,50,268,49,259,57,250,73,244,98,242,125,245,143,253"/>
+<area shape="poly" id="edge20_Node000166_Node000166" title=" " alt="" coords="604,371,594,368,576,366,559,368,549,373,544,379,545,389,541,385,539,377,545,369,558,363,576,361,596,363,609,372"/>
+<area shape="rect" id="Node000115" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="253,396,444,424"/>
+<area shape="poly" id="edge21_Node000166_Node000115" title=" " alt="" coords="487,410,444,412,444,407,493,410"/>
+<area shape="poly" id="edge22_Node000115_Node000115" title=" " alt="" coords="386,380,374,377,348,375,325,377,312,381,308,387,314,396,309,394,303,387,308,377,323,371,348,369,375,372,391,381"/>
 </map>

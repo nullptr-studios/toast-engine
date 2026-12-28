@@ -1,0 +1,16 @@
+<map id="scripting::debug::CrossingScope::CrossingScope" name="scripting::debug::CrossingScope::CrossingScope">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,75,195,119"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a2130dd7f73b1d75dc4ec453f3c27f3c9" title="Counts the active calls on a state." alt="" coords="510,5,729,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,72,242,60,372,42,497,33,492,35,373,48,243,65,187,76"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#a244fe7d0cb51035d21b5615d34c6dd71" title="Lists the Lua frames that lead to the running C function, innermost first." alt="" coords="243,75,462,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,94,229,96,224,98,196,100"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1debug_1_1LuaDebugger.html#a58c65a125a7d092cf676815e228a0e6e" title=" " alt="" coords="243,144,462,189"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="184,117,257,139,252,140,184,123"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="441,71,519,54,514,55,442,77"/>
+<area shape="rect" id="Node000004" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Vm.html#aba412dccb6c45e72a206ba426221fe70" title=" " alt="" coords="510,75,729,119"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="462,94,497,97,492,97,463,100"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1LuaDebugger.html#aa1583dbe76c0061ad8cb5c17a95ba0b7" title="Names the function of a frame." alt="" coords="510,144,729,189"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="442,117,519,139,513,140,441,123"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="510,213,729,258"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="443,117,464,130,480,147,488,165,496,182,512,199,519,206,514,205,508,203,492,185,484,167,476,150,460,134,442,123"/>
+</map>

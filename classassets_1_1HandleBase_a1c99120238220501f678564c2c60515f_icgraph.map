@@ -10,8 +10,8 @@
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="709,237,630,255,628,250,714,235"/>
 <area shape="rect" id="Node000016" href="$classscripting_1_1AssetProxy.html#a5311ea65883e6accc9c5f589f3131b53" title=" " alt="" coords="484,312,642,357"/>
 <area shape="poly" id="edge12_Node000001_Node000016" title=" " alt="" coords="768,240,719,273,664,302,637,314,634,309,662,297,717,268,763,242"/>
-<area shape="rect" id="Node000178" href="$classscripting_1_1AssetProxy.html#a7d14b60f8ad35f26b6bdd4550052a753" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="470,468,656,496"/>
-<area shape="poly" id="edge16_Node000001_Node000178" title=" " alt="" coords="778,243,579,470,575,466,774,245"/>
+<area shape="rect" id="Node000180" href="$classscripting_1_1AssetProxy.html#a7d14b60f8ad35f26b6bdd4550052a753" title="Lua&#39;s asset:uid() returns this as a raw integer." alt="" coords="470,468,656,496"/>
+<area shape="poly" id="edge16_Node000001_Node000180" title=" " alt="" coords="778,243,579,470,575,466,774,245"/>
 <area shape="rect" id="Node000004" href="$classtoast_1_1Node.html#abbe9d81924bf1f37d572dc78b354383f" title="root() for callers that already hold the tree lock" alt="" coords="210,36,400,64"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="446,72,402,67,400,62,450,70"/>
 <area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="600,135,587,130,563,128,541,130,527,135,522,141,523,150,518,148,517,139,524,130,540,125,563,123,589,125,606,134"/>
@@ -28,15 +28,15 @@
 <area shape="rect" id="Node000026" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,401,148,446"/>
 <area shape="poly" id="edge15_Node000016_Node000026" title=" " alt="" coords="466,331,338,336,266,345,196,361,151,380,112,403,108,399,148,375,195,356,265,340,338,331,471,328"/>
 <area shape="poly" id="edge14_Node000017_Node000026" title=" " alt="" coords="209,407,149,416,147,412,213,404"/>
-<area shape="poly" id="edge17_Node000178_Node000017" title=" " alt="" coords="504,464,372,419,372,413,509,462"/>
-<area shape="poly" id="edge22_Node000178_Node000026" title=" " alt="" coords="454,472,148,435,148,430,457,467"/>
-<area shape="rect" id="Node000179" href="$classscripting_1_1AssetProxy.html#ac211618aa11a7e71e8a00a990c562600" title="Loads (or reuses) the asset with this UID." alt="" coords="226,491,384,535"/>
-<area shape="poly" id="edge18_Node000178_Node000179" title=" " alt="" coords="452,496,386,506,384,501,457,494"/>
-<area shape="rect" id="Node000169" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="196,583,415,611"/>
-<area shape="poly" id="edge19_Node000178_Node000169" title=" " alt="" coords="519,502,340,585,338,580,514,503"/>
-<area shape="rect" id="Node000180" href="$namespacescripting.html#a082c0227a662f38a95572f1239e00286" title="Writes a script var value as override text." alt="" coords="207,659,404,687"/>
-<area shape="poly" id="edge23_Node000178_Node000180" title=" " alt="" coords="542,507,488,566,453,597,416,625,381,645,346,661,344,656,379,640,414,620,450,592,484,562,537,509"/>
-<area shape="poly" id="edge21_Node000169_Node000026" title=" " alt="" coords="246,577,194,550,164,525,136,498,95,449,95,444,140,494,167,521,197,545,252,576"/>
-<area shape="poly" id="edge20_Node000169_Node000169" title=" " alt="" coords="343,568,331,564,305,562,281,564,268,569,265,574,271,583,266,582,260,574,265,565,280,559,305,557,332,559,348,568"/>
-<area shape="poly" id="edge24_Node000180_Node000180" title=" " alt="" coords="343,644,331,640,305,638,281,640,268,645,265,650,271,660,266,658,260,650,265,641,280,635,305,633,332,635,348,644"/>
+<area shape="poly" id="edge17_Node000180_Node000017" title=" " alt="" coords="504,464,372,419,372,413,509,462"/>
+<area shape="poly" id="edge22_Node000180_Node000026" title=" " alt="" coords="454,472,148,435,148,430,457,467"/>
+<area shape="rect" id="Node000181" href="$classscripting_1_1AssetProxy.html#ac211618aa11a7e71e8a00a990c562600" title="Loads (or reuses) the asset with this UID." alt="" coords="226,491,384,535"/>
+<area shape="poly" id="edge18_Node000180_Node000181" title=" " alt="" coords="452,496,386,506,384,501,457,494"/>
+<area shape="rect" id="Node000171" href="$namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937" title="__newindex for Node: writes a reflected field with type checking, or hands off to extension hooks" alt="" coords="196,583,415,611"/>
+<area shape="poly" id="edge19_Node000180_Node000171" title=" " alt="" coords="519,502,340,585,338,580,514,503"/>
+<area shape="rect" id="Node000182" href="$namespacescripting.html#a082c0227a662f38a95572f1239e00286" title="Writes a script var value as override text." alt="" coords="207,659,404,687"/>
+<area shape="poly" id="edge23_Node000180_Node000182" title=" " alt="" coords="542,507,488,566,453,597,416,625,381,645,346,661,344,656,379,640,414,620,450,592,484,562,537,509"/>
+<area shape="poly" id="edge21_Node000171_Node000026" title=" " alt="" coords="246,577,194,550,164,525,136,498,95,449,95,444,140,494,167,521,197,545,252,576"/>
+<area shape="poly" id="edge20_Node000171_Node000171" title=" " alt="" coords="343,568,331,564,305,562,281,564,268,569,265,574,271,583,266,582,260,574,265,565,280,559,305,557,332,559,348,568"/>
+<area shape="poly" id="edge24_Node000182_Node000182" title=" " alt="" coords="343,644,331,640,305,638,281,640,268,645,265,650,271,660,266,658,260,650,265,641,280,635,305,633,332,635,348,644"/>
 </map>

@@ -1,0 +1,10 @@
+<map id="toast::INodeOwner::describeNodes" name="toast::INodeOwner::describeNodes">
+<area shape="rect" id="Node000001" title="Lists every live node, for the debugger." alt="" coords="5,89,156,134"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="204,29,354,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,87,191,78,187,80,157,91"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="232,98,326,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="155,109,219,111,214,113,156,114"/>
+<area shape="rect" id="Node000004" href="$classtoast_1_1INodeOwner.html#a072187d69dc756e2a6ce2cc727d08028" title="Returns the prefab this owner is editing, so a workspace can&#39;t instance a prefab into itself." alt="" coords="204,149,354,194"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="156,132,192,144,186,145,156,137"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="241,28,239,19,246,10,259,5,279,3,300,5,314,14,309,14,299,10,279,8,260,10,249,15,245,21,246,30"/>
+</map>

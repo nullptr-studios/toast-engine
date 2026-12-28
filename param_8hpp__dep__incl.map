@@ -4,8 +4,8 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2613,37,1540,115,1539,110,2618,36"/>
 <area shape="rect" id="Node000019" href="$param_8cpp.html" title=" " alt="" coords="2631,283,2812,328"/>
 <area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="2752,60,2794,118,2813,153,2827,190,2833,214,2827,237,2804,265,2774,285,2772,280,2800,261,2822,234,2827,214,2822,191,2808,155,2789,121,2750,65"/>
-<area shape="rect" id="Node000022" href="$registry_8hpp.html" title="The settings Registry." alt="" coords="2631,191,2812,235"/>
-<area shape="poly" id="edge19_Node000001_Node000022" title=" " alt="" coords="2724,64,2724,192,2720,189,2720,67"/>
+<area shape="rect" id="Node000023" href="$registry_8hpp.html" title="The settings Registry." alt="" coords="2631,191,2812,235"/>
+<area shape="poly" id="edge19_Node000001_Node000023" title=" " alt="" coords="2724,64,2724,192,2720,189,2720,67"/>
 <area shape="rect" id="Node000003" href="$asset__params_8hpp.html" title="The assets settings group: hot reload, unloading, and a few import knobs." alt="" coords="5,191,177,235"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1340,122,1130,128,843,138,517,159,351,174,189,193,178,195,176,190,188,188,351,169,517,153,843,133,1130,123,1345,122"/>
 <area shape="rect" id="Node000006" href="$event__params_8hpp.html" title="Settings for event dispatch: the slow&#45;event warning and per&#45;event logging." alt="" coords="200,191,374,235"/>
@@ -17,22 +17,22 @@
 <area shape="rect" id="Node000018" href="$group_8cpp.html" title=" " alt="" coords="814,191,995,235"/>
 <area shape="poly" id="edge6_Node000002_Node000018" title=" " alt="" coords="1345,137,1014,193,996,197,995,191,1013,188,1340,138"/>
 <area shape="poly" id="edge7_Node000002_Node000019" title=" " alt="" coords="1339,122,1225,130,1166,137,1114,148,1072,162,1047,181,1042,192,1041,204,1047,218,1059,233,1081,243,1127,252,1279,267,1490,279,1738,288,2250,298,2634,304,2628,304,2249,303,1737,293,1490,284,1279,273,1127,257,1080,248,1056,237,1042,220,1036,205,1036,190,1043,178,1070,157,1112,143,1165,132,1224,125,1345,121"/>
-<area shape="rect" id="Node000020" href="$project_8hpp.html" title="The project file (&lt;name&gt;.toast) and the engine&#39;s project and gameplay param groups." alt="" coords="1070,191,1251,235"/>
+<area shape="rect" id="Node000020" href="$project_8hpp.html" title="The project file (&lt;name&gt;.toast) and the engine&#39;s project, gameplay and window param groups." alt="" coords="1070,191,1251,235"/>
 <area shape="poly" id="edge8_Node000002_Node000020" title=" " alt="" coords="1368,147,1230,193,1229,188,1362,148"/>
-<area shape="poly" id="edge9_Node000002_Node000022" title=" " alt="" coords="1554,120,1753,125,2018,136,2317,156,2619,188,2633,192,2628,192,2619,193,2317,162,2018,142,1753,130,1555,126"/>
-<area shape="rect" id="Node000028" href="$time__params_8hpp.html" title="The time settings grou." alt="" coords="1275,191,1435,235"/>
-<area shape="poly" id="edge11_Node000002_Node000028" title=" " alt="" coords="1418,152,1378,193,1376,188,1413,154"/>
-<area shape="rect" id="Node000031" href="$world__params_8hpp.html" title="Settings of the world group." alt="" coords="1459,191,1624,235"/>
-<area shape="poly" id="edge12_Node000002_Node000031" title=" " alt="" coords="1482,151,1522,191,1517,190,1480,156"/>
-<area shape="rect" id="Node000034" href="$editor__params_8hpp.html" title="The editor&#39;s user settings (the editor.* group in Preferences)." alt="" coords="1648,199,1856,227"/>
-<area shape="poly" id="edge13_Node000002_Node000034" title=" " alt="" coords="1536,145,1711,199,1705,198,1536,150"/>
-<area shape="rect" id="Node000047" href="$toast-discord_2src_2discord_2settings_8hpp.html" title="The discord settings group." alt="" coords="1881,191,2061,235"/>
-<area shape="poly" id="edge14_Node000002_Node000047" title=" " alt="" coords="1555,135,1869,188,1883,193,1878,193,1868,193,1554,141"/>
-<area shape="rect" id="Node000056" href="$audio__extension_8cpp.html" title=" " alt="" coords="2085,191,2244,235"/>
-<area shape="poly" id="edge15_Node000002_Node000056" title=" " alt="" coords="1555,127,1793,150,1934,167,2074,188,2087,193,2082,192,2073,193,1933,172,1793,155,1555,132"/>
-<area shape="rect" id="Node000057" href="$input__params_8hpp.html" title="The player settings of the input extension." alt="" coords="2268,191,2420,235"/>
-<area shape="poly" id="edge16_Node000002_Node000057" title=" " alt="" coords="1554,123,1870,143,2063,162,2257,188,2270,193,2265,193,2256,193,2063,167,1869,148,1554,128"/>
-<area shape="rect" id="Node000064" href="$toast-steamworks_2src_2steam_2settings_8hpp.html" title="The steam settings group." alt="" coords="2444,191,2607,235"/>
-<area shape="poly" id="edge17_Node000002_Node000064" title=" " alt="" coords="1555,121,1724,127,1943,139,2187,159,2433,188,2447,193,2441,192,2432,193,2187,164,1942,144,1724,132,1555,127"/>
-<area shape="poly" id="edge10_Node000022_Node000019" title=" " alt="" coords="2724,249,2724,285,2720,281,2720,253"/>
+<area shape="poly" id="edge9_Node000002_Node000023" title=" " alt="" coords="1554,120,1753,125,2018,136,2317,156,2619,188,2633,192,2628,192,2619,193,2317,162,2018,142,1753,130,1555,126"/>
+<area shape="rect" id="Node000029" href="$time__params_8hpp.html" title="The time settings grou." alt="" coords="1275,191,1435,235"/>
+<area shape="poly" id="edge11_Node000002_Node000029" title=" " alt="" coords="1418,152,1378,193,1376,188,1413,154"/>
+<area shape="rect" id="Node000032" href="$world__params_8hpp.html" title="Settings of the world group." alt="" coords="1459,191,1624,235"/>
+<area shape="poly" id="edge12_Node000002_Node000032" title=" " alt="" coords="1482,151,1522,191,1517,190,1480,156"/>
+<area shape="rect" id="Node000035" href="$editor__params_8hpp.html" title="The editor&#39;s user settings (the editor.* group in Preferences)." alt="" coords="1648,199,1856,227"/>
+<area shape="poly" id="edge13_Node000002_Node000035" title=" " alt="" coords="1536,145,1711,199,1705,198,1536,150"/>
+<area shape="rect" id="Node000048" href="$toast-discord_2src_2discord_2settings_8hpp.html" title="The discord settings group." alt="" coords="1881,191,2061,235"/>
+<area shape="poly" id="edge14_Node000002_Node000048" title=" " alt="" coords="1555,135,1869,188,1883,193,1878,193,1868,193,1554,141"/>
+<area shape="rect" id="Node000057" href="$audio__extension_8cpp.html" title=" " alt="" coords="2085,191,2244,235"/>
+<area shape="poly" id="edge15_Node000002_Node000057" title=" " alt="" coords="1555,127,1793,150,1934,167,2074,188,2087,193,2082,192,2073,193,1933,172,1793,155,1555,132"/>
+<area shape="rect" id="Node000058" href="$input__params_8hpp.html" title="The player settings of the input extension." alt="" coords="2268,191,2420,235"/>
+<area shape="poly" id="edge16_Node000002_Node000058" title=" " alt="" coords="1554,123,1870,143,2063,162,2257,188,2270,193,2265,193,2256,193,2063,167,1869,148,1554,128"/>
+<area shape="rect" id="Node000065" href="$toast-steamworks_2src_2steam_2settings_8hpp.html" title="The steam settings group." alt="" coords="2444,191,2607,235"/>
+<area shape="poly" id="edge17_Node000002_Node000065" title=" " alt="" coords="1555,121,1724,127,1943,139,2187,159,2433,188,2447,193,2441,192,2432,193,2187,164,1942,144,1724,132,1555,127"/>
+<area shape="poly" id="edge10_Node000023_Node000019" title=" " alt="" coords="2724,249,2724,285,2720,281,2720,253"/>
 </map>

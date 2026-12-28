@@ -15,9 +15,6 @@ var searchData=
   ['6_3a_20listening_20in_20c_12',['Step 6: listening in C++',['../tutorial_extension.html#step-6-listening-in-c',1,'']]],
   ['6_3a_20load_20it_20into_20a_20project_13',['Step 6: load it into a project',['../tutorial_engine_extension.html#step-6-load-it-into-a-project',1,'']]],
   ['6_3a_20look_20inside_20a_20pak_14',['Step 6: look inside a pak',['../tutorial_shipping.html#step-6-look-inside-a-pak',1,'']]],
-  ['6_3a_20one_20frame_15',['Step 6: one frame',['../tutorial_renderer_dx12.html#step-6-one-frame',1,'']]],
-  ['6_3a_20something_20to_20draw_16',['Step 6: something to draw',['../tutorial_renderer_opengl.html#step-6-something-to-draw',1,'']]],
-  ['6_3a_20the_20alarm_20connected_20in_20the_20editor_17',['Step 6: the alarm, connected in the editor',['../tutorial_lua_object.html#step-6-the-alarm-connected-in-the-editor',1,'']]],
-  ['6_3a_20the_20editor_20s_20copy_18',['Step 6: the editor&apos;s copy',['../arch_reflection.html#step-6-the-editors-copy',1,'']]],
-  ['6_3a_20the_20pipeline_19',['Step 6: the pipeline',['../tutorial_renderer_vulkan.html#step-6-the-pipeline',1,'']]]
+  ['6_3a_20the_20alarm_20connected_20in_20the_20editor_15',['Step 6: the alarm, connected in the editor',['../tutorial_lua_object.html#step-6-the-alarm-connected-in-the-editor',1,'']]],
+  ['6_3a_20the_20editor_20s_20copy_16',['Step 6: the editor&apos;s copy',['../arch_reflection.html#step-6-the-editors-copy',1,'']]]
 ];

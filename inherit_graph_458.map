@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structtoast_1_1uri_1_1__detail_1_1Mount.html" title="One core://name/ mount." alt="" coords="5,5,137,50"/>
+<area shape="rect" id="Node000000" href="$classtoast_1_1params_1_1ParamBase.html" title="The untyped face of a param: metadata, the three layer values and change callbacks." alt="" coords="5,5,198,33"/>
+<area shape="rect" id="Node000001" href="$classtoast_1_1params_1_1Param.html" title="A param that writes straight into a field of type T." alt="" coords="246,5,444,33"/>
+<area shape="poly" id="edge411_Node000000_Node000001" title=" " alt="" coords="213,17,248,19,243,19,213,22"/>
 </map>

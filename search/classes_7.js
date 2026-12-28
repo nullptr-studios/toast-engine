@@ -29,5 +29,6 @@ var searchData=
   ['historyrevision_26',['HistoryRevision',['../structevent_1_1HistoryRevision.html',1,'event']]],
   ['hit_27',['Hit',['../structtoast_1_1picking_1_1Hit.html',1,'toast::picking']]],
   ['holdtrigger_28',['HoldTrigger',['../classinput_1_1HoldTrigger.html',1,'input']]],
-  ['hours_29',['hours',['https://en.cppreference.com/w/cpp/chrono/duration.html',1,'std::chrono']]]
+  ['host_29',['Host',['../structscripting_1_1debug_1_1DebugServer_1_1Host.html',1,'scripting::debug::DebugServer']]],
+  ['hours_30',['hours',['https://en.cppreference.com/w/cpp/chrono/duration.html',1,'std::chrono']]]
 ];

@@ -11,9 +11,9 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structtoast_1_1gizmo_1_1IGizmos.html" target="_top" xlink:title="The gizmo service a viewport implements &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main thread only&lt;/span&gt;...">
-<polygon fill="white" stroke="#666666" points="122.5,-20.75 0,-20.75 0,0 122.5,0 122.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="61.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toast::gizmo::IGizmos</text>
+<g id="a_Node000000"><a xlink:href="structtoast_1_1console_1_1Scored.html" target="_top" xlink:title="A completion entry and its fuzzyScore().">
+<polygon fill="white" stroke="#666666" points="123.25,-20.75 0,-20.75 0,0 123.25,0 123.25,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="61.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toast::console::Scored</text>
 </a>
 </g>
 </g>

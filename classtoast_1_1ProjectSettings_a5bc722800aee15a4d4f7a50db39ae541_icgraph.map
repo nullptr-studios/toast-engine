@@ -1,6 +1,6 @@
 <map id="toast::ProjectSettings::ProjectSettings" name="toast::ProjectSettings::ProjectSettings">
 <area shape="rect" id="Node000001" title="Reads file; an empty path gives the defaults, &quot;Toast Engine&quot; v0.1.0." alt="" coords="491,105,651,150"/>
-<area shape="rect" id="Node000002" href="$classtoast_1_1ProjectSettings.html#a33c26eb47e8da3b93ba79c645fd7561f" title="Reads name and version from project.toast.bson in a baked configs.pak." alt="" coords="268,105,428,150"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1ProjectSettings.html#a33c26eb47e8da3b93ba79c645fd7561f" title="Reads the same keys from project.toast.bson in a baked configs.pak." alt="" coords="268,105,428,150"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="473,128,429,130,429,125,478,127"/>
 <area shape="rect" id="Node000004" href="$classtoast_1_1ProjectSettings.html#aca92ea818060541a231c964820c2ed49" title="Returns the project the engine has open." alt="" coords="254,29,443,57"/>
 <area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="509,98,442,71,409,60,409,55,444,66,515,98"/>

@@ -1,25 +1,25 @@
 var tutorial_renderer_vulkan =
 [
     [ "Frames in flight and synchronization", "tutorial_renderer_vulkan_frames.html", [
-      [ "What stays, what changes", "tutorial_renderer_vulkan.html#what-stays-what-changes", null ],
-      [ "The build", "tutorial_renderer_vulkan.html#the-build-2", null ],
-      [ "The extension", "tutorial_renderer_vulkan.html#the-extension-1", null ],
-      [ "Step 1: the instance and the surface", "tutorial_renderer_vulkan.html#step-1-the-instance-and-the-surface", null ],
-      [ "Step 2: picking a GPU and making a device", "tutorial_renderer_vulkan.html#step-2-picking-a-gpu-and-making-a-device", null ],
-      [ "Step 3: the swapchain", "tutorial_renderer_vulkan.html#step-3-the-swapchain", null ],
-      [ "Step 4: the render pass", "tutorial_renderer_vulkan.html#step-4-the-render-pass", null ],
-      [ "Step 5: buffers", "tutorial_renderer_vulkan.html#step-5-buffers", null ],
-      [ "Step 6: the pipeline", "tutorial_renderer_vulkan.html#step-6-the-pipeline", null ],
-      [ "Step 7: one frame", "tutorial_renderer_vulkan.html#step-7-one-frame", null ],
-      [ "Resizing and minimizing", "tutorial_renderer_vulkan.html#resizing-and-minimizing", null ],
-      [ "Teardown", "tutorial_renderer_vulkan.html#teardown", null ],
-      [ "Running it", "tutorial_renderer_vulkan.html#running-it-5", null ],
-      [ "Compared with the others", "tutorial_renderer_vulkan.html#compared-with-the-others-3", [
-        [ "The problem", "tutorial_renderer_vulkan_frames.html#the-problem", null ],
-        [ "Two frames in flight", "tutorial_renderer_vulkan_frames.html#two-frames-in-flight", null ],
-        [ "Why render_done is per image", "tutorial_renderer_vulkan_frames.html#why-render_done-is-per-image", null ],
-        [ "When the fence is reset", "tutorial_renderer_vulkan_frames.html#when-the-fence-is-reset", null ],
-        [ "Pipeline stages", "tutorial_renderer_vulkan_frames.html#pipeline-stages", null ],
+      [ "Setting up the extension", "tutorial_renderer_vulkan.html#setting-up-the-extension-4", null ],
+      [ "Connecting to the window", "tutorial_renderer_vulkan.html#connecting-to-the-window", null ],
+      [ "Choosing a graphics card", "tutorial_renderer_vulkan.html#choosing-a-graphics-card", null ],
+      [ "Creating the swapchain", "tutorial_renderer_vulkan.html#creating-the-swapchain-1", null ],
+      [ "Describing the render pass", "tutorial_renderer_vulkan.html#describing-the-render-pass", null ],
+      [ "Making buffers", "tutorial_renderer_vulkan.html#making-buffers-1", null ],
+      [ "Compiling the shaders", "tutorial_renderer_vulkan.html#compiling-the-shaders", null ],
+      [ "Building the pipeline", "tutorial_renderer_vulkan.html#building-the-pipeline-1", null ],
+      [ "Drawing a frame", "tutorial_renderer_vulkan.html#drawing-a-frame-1", null ],
+      [ "Running it", "tutorial_renderer_vulkan.html#running-it-4", null ],
+      [ "Cleaning up", "tutorial_renderer_vulkan.html#cleaning-up", null ],
+      [ "Where to go from here", "tutorial_renderer_vulkan.html#where-to-go-from-here-2", [
+        [ "Two of everything", "tutorial_renderer_vulkan_frames.html#two-of-everything", null ],
+        [ "Fences and semaphores", "tutorial_renderer_vulkan_frames.html#fences-and-semaphores", null ],
+        [ "Common mistakes", "tutorial_renderer_vulkan_frames.html#common-mistakes", [
+          [ "Resetting the fence too early", "tutorial_renderer_vulkan_frames.html#resetting-the-fence-too-early", null ],
+          [ "One render_done per frame", "tutorial_renderer_vulkan_frames.html#one-render_done-per-frame", null ],
+          [ "Waiting at the wrong stage", "tutorial_renderer_vulkan_frames.html#waiting-at-the-wrong-stage", null ]
+        ] ],
         [ "Resizing", "tutorial_renderer_vulkan_frames.html#resizing", null ],
         [ "Further reading", "tutorial_renderer_vulkan_frames.html#further-reading", null ]
       ] ]

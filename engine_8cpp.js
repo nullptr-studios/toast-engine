@@ -17,6 +17,7 @@ var engine_8cpp =
     [ "toast_shutdown", "engine_8cpp.html#af0aa9bb832055109f332eba9e92a6ad8", null ],
     [ "toast_create_window", "engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf", null ],
     [ "toast_start_game", "engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72", null ],
+    [ "toast_start_scene", "engine_8cpp.html#ab98b1341e74bf7722ca3eadcc9ce5c38", null ],
     [ "toast_max_tick_rate", "engine_8cpp.html#ae14be3f20060d18ef56663da722aaf38", null ],
     [ "toast_set_load_mode", "engine_8cpp.html#afd19149f8a0aff5d8e47c20b17c5dc18", null ],
     [ "toast_mount_pack", "engine_8cpp.html#a9132309bb40f3c360d18e43cac32f0a6", null ],

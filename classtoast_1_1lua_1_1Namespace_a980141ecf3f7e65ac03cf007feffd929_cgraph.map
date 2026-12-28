@@ -1,0 +1,14 @@
+<map id="toast::lua::Namespace::rawFunction" name="toast::lua::Namespace::rawFunction">
+<area shape="rect" id="Node000001" title="What raw() ends in." alt="" coords="5,116,173,160"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a7ba9a4c5b1b88d91ebf1cc1ab98ab146" title="Records a function entry." alt="" coords="221,81,388,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,122,208,118,203,120,174,127"/>
+<area shape="rect" id="Node000204" href="$classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd" title=" " alt="" coords="221,150,388,195"/>
+<area shape="poly" id="edge5_Node000001_Node000204" title=" " alt="" coords="173,149,208,156,202,157,173,154"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="452,5,588,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="352,78,435,42,451,39,456,37,437,47,354,83"/>
+<area shape="rect" id="Node000004" href="$namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" title="Stores an entry (replacing one with the same path and name) and applies it everywhere." alt="" coords="452,81,587,126"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="388,101,440,103,434,104,389,106"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="479,79,477,71,484,62,498,56,520,54,543,57,558,66,553,65,542,62,520,59,500,61,487,66,482,72,483,82"/>
+<area shape="rect" id="Node000205" href="$classtoast_1_1lua_1_1Namespace.html#aea1b828d90587fcceb00bbf5c5c7e6a9" title=" " alt="" coords="436,150,603,195"/>
+<area shape="poly" id="edge6_Node000204_Node000205" title=" " alt="" coords="388,170,423,172,417,173,389,175"/>
+</map>

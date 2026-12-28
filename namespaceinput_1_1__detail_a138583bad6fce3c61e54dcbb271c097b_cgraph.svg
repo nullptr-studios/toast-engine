@@ -159,75 +159,75 @@
 </a>
 </g>
 </g>
-<!-- Node199 -->
-<g id="Node000199" class="node">
-<title>Node199</title>
-<g id="a_Node000199"><a xlink:href="classscripting_1_1LuaEventRegistry.html#a213adb6efa0509793c32aa7e58e929be" target="_top" xlink:title="Adds or replaces an event binding, tagging it with the current module.">
+<!-- Node215 -->
+<g id="Node000215" class="node">
+<title>Node215</title>
+<g id="a_Node000215"><a xlink:href="classscripting_1_1LuaEventRegistry.html#a213adb6efa0509793c32aa7e58e929be" target="_top" xlink:title="Adds or replaces an event binding, tagging it with the current module.">
 <polygon fill="#fff0f0" stroke="red" points="509.62,-181.12 360.12,-181.12 360.12,-147.62 509.62,-147.62 509.62,-181.12"/>
 <text xml:space="preserve" text-anchor="start" x="368.12" y="-167.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaEventRegistry</text>
 <text xml:space="preserve" text-anchor="middle" x="434.88" y="-154.88" font-family="Helvetica,sans-Serif" font-size="10.00">::registerBinding</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node199 -->
-<g id="edge8_Node000003_Node000199" class="edge">
-<title>Node3&#45;&gt;Node199</title>
-<g id="a_edge8_Node000003_Node000199"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node215 -->
+<g id="edge8_Node000003_Node000215" class="edge">
+<title>Node3&#45;&gt;Node215</title>
+<g id="a_edge8_Node000003_Node000215"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M306.92,-140.21C320.07,-142.71 334.34,-145.43 348.41,-148.11"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="347.66,-151.53 358.14,-149.96 348.97,-144.65 347.66,-151.53"/>
 </a>
 </g>
 </g>
-<!-- Node200 -->
-<g id="Node000200" class="node">
-<title>Node200</title>
-<g id="a_Node000200"><a xlink:href="namespacescripting_1_1__detail.html#a227a9b75c4b2fadeb17dfa19d8164266" target="_top" xlink:title="Reads every field from a payload table and sends the event, the body of event.send.">
+<!-- Node216 -->
+<g id="Node000216" class="node">
+<title>Node216</title>
+<g id="a_Node000216"><a xlink:href="namespacescripting_1_1__detail.html#a227a9b75c4b2fadeb17dfa19d8164266" target="_top" xlink:title="Reads every field from a payload table and sends the event, the body of event.send.">
 <polygon fill="#fff0f0" stroke="red" points="483.38,-111.12 386.38,-111.12 386.38,-77.62 483.38,-77.62 483.38,-111.12"/>
 <text xml:space="preserve" text-anchor="start" x="394.38" y="-97.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="434.88" y="-84.88" font-family="Helvetica,sans-Serif" font-size="10.00">::sendEvent</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node200 -->
-<g id="edge10_Node000003_Node000200" class="edge">
-<title>Node3&#45;&gt;Node200</title>
-<g id="a_edge10_Node000003_Node000200"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node216 -->
+<g id="edge10_Node000003_Node000216" class="edge">
+<title>Node3&#45;&gt;Node216</title>
+<g id="a_edge10_Node000003_Node000216"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M306.92,-118.54C328.48,-114.44 353.05,-109.76 374.8,-105.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="375.23,-109.1 384.4,-103.79 373.92,-102.22 375.23,-109.1"/>
 </a>
 </g>
 </g>
-<!-- Node214 -->
-<g id="Node000214" class="node">
-<title>Node214</title>
-<g id="a_Node000214"><a xlink:href="classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" target="_top" xlink:title="Subscribes to TEvent with a label you can unsubscribe by later.">
+<!-- Node230 -->
+<g id="Node000230" class="node">
+<title>Node230</title>
+<g id="a_Node000230"><a xlink:href="classevent_1_1Listener.html#ab38fc2adc2c9fd993fa6645400a8f89f" target="_top" xlink:title="Subscribes to TEvent with a label you can unsubscribe by later.">
 <polygon fill="#fff0f0" stroke="red" points="505.5,-59.75 364.25,-59.75 364.25,-39 505.5,-39 505.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="434.88" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">event::Listener::subscribe</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node214 -->
-<g id="edge12_Node000003_Node000214" class="edge">
-<title>Node3&#45;&gt;Node214</title>
-<g id="a_edge12_Node000003_Node000214"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node230 -->
+<g id="edge12_Node000003_Node000230" class="edge">
+<title>Node3&#45;&gt;Node230</title>
+<g id="a_edge12_Node000003_Node000230"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M265.83,-118.66C286.34,-105.2 323.59,-82.21 358.25,-68.38 362.63,-66.63 367.23,-65 371.89,-63.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="372.82,-66.87 381.39,-60.65 370.81,-60.17 372.82,-66.87"/>
 </a>
 </g>
 </g>
-<!-- Node222 -->
-<g id="Node000222" class="node">
-<title>Node222</title>
-<g id="a_Node000222"><a xlink:href="classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" target="_top" xlink:title="Removes every subscription to TEvent made with this label.">
+<!-- Node238 -->
+<g id="Node000238" class="node">
+<title>Node238</title>
+<g id="a_Node000238"><a xlink:href="classevent_1_1Listener.html#a6bce804690ee8ddb6e0523049926be68" target="_top" xlink:title="Removes every subscription to TEvent made with this label.">
 <polygon fill="#fff0f0" stroke="red" points="511.5,-20.75 358.25,-20.75 358.25,0 511.5,0 511.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="434.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">event::Listener::unsubscribe</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node222 -->
-<g id="edge13_Node000003_Node000222" class="edge">
-<title>Node3&#45;&gt;Node222</title>
-<g id="a_edge13_Node000003_Node000222"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node238 -->
+<g id="edge13_Node000003_Node000238" class="edge">
+<title>Node3&#45;&gt;Node238</title>
+<g id="a_edge13_Node000003_Node000238"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M258.6,-118.62C275.49,-98.24 315.11,-53.93 358.25,-30.38 361.86,-28.4 365.67,-26.62 369.59,-25.01"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="370.55,-28.38 378.72,-21.64 368.13,-21.81 370.55,-28.38"/>
 </a>
@@ -242,10 +242,10 @@
 </a>
 </g>
 </g>
-<!-- Node200&#45;&gt;Node200 -->
-<g id="edge11_Node000200_Node000200" class="edge">
-<title>Node200&#45;&gt;Node200</title>
-<g id="a_edge11_Node000200_Node000200"><a xlink:title=" ">
+<!-- Node216&#45;&gt;Node216 -->
+<g id="edge11_Node000216_Node000216" class="edge">
+<title>Node216&#45;&gt;Node216</title>
+<g id="a_edge11_Node000216_Node000216"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M401.46,-111.54C395.78,-120.74 406.92,-129.12 434.88,-129.12 450.6,-129.12 461,-126.47 466.09,-122.51"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="469.45,-123.52 467.99,-113.02 462.59,-122.14 469.45,-123.52"/>
 </a>

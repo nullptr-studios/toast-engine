@@ -23,14 +23,14 @@
 <area shape="poly" id="edge13_Node000007_Node000008" title=" " alt="" coords="337,338,390,323,385,325,339,343"/>
 <area shape="rect" id="Node000013" href="$namespacetoast_1_1lua_1_1__detail.html#a6c44b9d029428a697df192696a6cd6f1" title="Runs fn on every interpreter this thread can lock right now." alt="" coords="584,347,732,391"/>
 <area shape="poly" id="edge15_Node000007_Node000013" title=" " alt="" coords="338,362,572,367,567,369,338,367"/>
-<area shape="rect" id="Node000184" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="402,417,536,462"/>
-<area shape="poly" id="edge17_Node000007_Node000184" title=" " alt="" coords="331,384,397,411,392,411,331,389"/>
+<area shape="rect" id="Node000200" href="$namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" title="Installs the module&#45;unload cleanup once, at priority 20 (right after services)." alt="" coords="402,417,536,462"/>
+<area shape="poly" id="edge17_Node000007_Node000200" title=" " alt="" coords="331,384,397,411,392,411,331,389"/>
 <area shape="rect" id="Node000025" href="$namespacetoast_1_1lua_1_1__detail.html#a8f175d46dfc545afa261db79f2660001" title=" " alt="" coords="591,452,725,497"/>
 <area shape="poly" id="edge23_Node000007_Node000025" title=" " alt="" coords="291,384,338,432,369,455,403,472,446,483,491,488,573,488,579,488,490,494,445,489,401,477,366,459,335,436,289,389"/>
 <area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="433,272,432,263,438,254,450,249,469,247,489,249,503,258,498,258,488,254,469,252,452,254,441,259,437,265,438,274"/>
 <area shape="poly" id="edge16_Node000013_Node000013" title=" " alt="" coords="622,345,620,337,627,328,639,322,658,320,678,322,692,331,687,331,677,328,658,325,641,327,630,332,626,338,626,348"/>
-<area shape="poly" id="edge18_Node000184_Node000013" title=" " alt="" coords="530,414,580,398,585,397,532,419"/>
-<area shape="poly" id="edge19_Node000184_Node000184" title=" " alt="" coords="433,415,432,407,438,398,450,393,469,391,489,393,503,402,498,401,488,398,469,396,452,398,441,403,437,409,437,418"/>
-<area shape="poly" id="edge20_Node000184_Node000025" title=" " alt="" coords="537,449,578,459,573,459,536,455"/>
+<area shape="poly" id="edge18_Node000200_Node000013" title=" " alt="" coords="530,414,580,398,585,397,532,419"/>
+<area shape="poly" id="edge19_Node000200_Node000200" title=" " alt="" coords="433,415,432,407,438,398,450,393,469,391,489,393,503,402,498,401,488,398,469,396,452,398,441,403,437,409,437,418"/>
+<area shape="poly" id="edge20_Node000200_Node000025" title=" " alt="" coords="537,449,578,459,573,459,536,455"/>
 <area shape="poly" id="edge21_Node000025_Node000025" title=" " alt="" coords="622,450,620,442,627,433,639,427,658,425,678,428,692,437,687,436,677,433,658,431,641,433,630,437,626,443,626,453"/>
 </map>

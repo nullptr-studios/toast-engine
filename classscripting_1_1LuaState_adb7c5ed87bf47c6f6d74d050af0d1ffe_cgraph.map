@@ -6,7 +6,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="321,86,385,60,399,57,404,55,387,65,323,91"/>
 <area shape="rect" id="Node000008" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="386,98,567,126"/>
 <area shape="poly" id="edge3_Node000002_Node000008" title=" " alt="" coords="338,109,373,111,368,112,339,114"/>
-<area shape="rect" id="Node000010" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="406,149,548,194"/>
-<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="339,129,393,147,388,147,338,135"/>
+<area shape="rect" id="Node000025" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="406,149,548,194"/>
+<area shape="poly" id="edge5_Node000002_Node000025" title=" " alt="" coords="339,129,393,147,388,147,338,135"/>
 <area shape="poly" id="edge4_Node000008_Node000008" title=" " alt="" coords="440,96,435,89,439,79,454,73,477,71,501,74,516,83,511,82,500,79,477,76,455,78,443,83,440,89,445,98"/>
 </map>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -143,7 +143,7 @@ Three modes</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone"><span class="tt">editor</span>  </td><td class="markdownTableBodyNone">Toast Editor; also <span class="tt">player --editor-mode</span>  </td><td class="markdownTableBodyNone">Editing a source project. The default if nobody sets it  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone"><span class="tt">dev</span>  </td><td class="markdownTableBodyNone">The player on a source project  </td><td class="markdownTableBodyNone">Playing a source project with the engine's own window  </td></tr>
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone"><span class="tt">dev</span>  </td><td class="markdownTableBodyNone">The player on a source project, which is also what F6 starts  </td><td class="markdownTableBodyNone">Playing a source project with the engine's own window  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone"><span class="tt">packed</span>  </td><td class="markdownTableBodyNone">The player when the folder it runs contains <span class="tt">game.db</span>  </td><td class="markdownTableBodyNone">A packaged, shipped game  </td></tr>
 </table>
@@ -158,8 +158,10 @@ Who reads it</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">Engine::init()</span> (<span class="tt"><a class="el" href="engine_8cpp.html">engine.cpp</a></span>)  </td><td class="markdownTableBodyNone">Settings writes go to the project layer (<span class="tt">config/</span>) in <span class="tt">editor</span>, to the saved layer otherwise  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">mafia-voxels' renderer extension  </td><td class="markdownTableBodyNone">Creates the renderer at load when there's a window or the mode is <span class="tt">editor</span>; otherwise waits for <span class="tt">windowCreated</span>  </td></tr>
+<td class="markdownTableBodyNone">Lua debug server  </td><td class="markdownTableBodyNone">Starts in <span class="tt">editor</span> and <span class="tt">dev</span>. In <span class="tt">packed</span> only if the game has a <span class="tt">development.json</span>, which release builds don't, so nobody can debug a shipped game through it (<a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a>)  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">mafia-voxels' renderer extension  </td><td class="markdownTableBodyNone">Creates the renderer at load when there's a window or the mode is <span class="tt">editor</span>; otherwise waits for <span class="tt">windowCreated</span>  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">mafia-voxels' debug pass  </td><td class="markdownTableBodyNone">In <span class="tt">packed</span>, ImGui doesn't write its <span class="tt">imgui.ini</span>  </td></tr>
 </table>
 <p>Shipped extensions aren't decided by the run mode. When the opened <span class="tt">game.db</span> lists extensions, the manager reads their manifests out of <span class="tt">configs.pak</span> and loads the prebuilt libraries from <span class="tt">&lt;project&gt;/extensions</span>, without git or xmake; a manifest missing from the pak logs "The manifest of ... is missing from configs.pak".</p>
@@ -239,20 +241,20 @@ flowchart LR
     ONE -->|no| WIN{{"--headless?"}}
     WIN -->|no| CW["toast_create_window()"]
     WIN -->|yes| SG
-    CW --> SG["toast_start_game()"]
+    CW --> SG["toast_start_game()<br/>or toast_start_scene() with --scene"]
     SG --> LOOP["tick loop until close<br/>or --frames reached"]
     LOOP --> SD["toast_shutdown(), toast_destroy()"]
   end
   one --> two
 </pre></p>
 <p>A few steps deserve more than a box.</p>
-<p><b>Which folder.</b> The project is the first argument that doesn't start with <span class="tt">--</span>, or the executable's own folder if there is none. That's why a packaged game, whose executable sits in the same folder as <span class="tt">game.db</span>, needs no arguments. Values of <span class="tt">--frames</span> and <span class="tt">--reload-at</span> are filtered out of the positional arguments by text, so a project folder literally named like one of those numbers is dropped too.</p>
+<p><b>Which folder.</b> The project is the first argument that doesn't start with <span class="tt">--</span>, or the executable's own folder if there is none. That's why a packaged game, whose executable sits in the same folder as <span class="tt">game.db</span>, needs no arguments. The values of <span class="tt">--frames</span>, <span class="tt">--reload-at</span>, <span class="tt">--scene</span> and <span class="tt">--title</span> don't count.</p>
 <p><b>Working directories.</b> The player passes five folders: the project, <span class="tt">artwork/</span> and <span class="tt">saveData/</span> under it, the cache and core (<span class="tt">&lt;exe&gt;/assets</span>, the SDK's built-in assets). It creates the cache and save folders if they're missing. A packaged game keeps its cache in <span class="tt">cache/</span>, where baking copied the baked shaders and probes, instead of <span class="tt">.toast/cache</span>.</p>
 <p><b>Opening a packaged game.</b> <span class="tt"><a class="el" href="engine_8cpp.html#a072d8db9e5227e745533b9f2831f5005" title="Opens a shipped game&#39;s asset database (game.db) and the paks it lists.">toast_open_asset_database()</a></span> reads <span class="tt">game.db</span>, then mounts every pak it lists. If the database or any pak is missing the player prints "Could not load the asset database of the game: ... (or a pak it
 lists) is missing" to stderr, shows the same text in an SDL message box (a Windows GUI executable has no console to print to), and exits with 1 before the engine has initialized anything.</p>
 <p><b>Initializing.</b> <span class="tt"><a class="el" href="engine_8cpp.html#a73f5e5ee4485856d35c9539e2e375443" title="Opens the project and starts every subsystem, see toast::Engine::init().">toast_init()</a></span> reads the project's settings (from <span class="tt">configs.pak</span> in a packed game), loads the extensions (shipped ones are already built and copied next to the executable), creates the World and calls every extension's <span class="tt">load()</span>.</p>
-<p><b>The window.</b> <span class="tt"><a class="el" href="engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf" title="Opens the game window, the player skips this with --headless; the editor never calls it.">toast_create_window()</a></span> opens a 1600 × 900 SDL window with Vulkan, resizable and high pixel density flags. It's created hidden (except on Wayland, which won't map a hidden window properly) and the engine sends <span class="tt">WindowCreated</span> so a renderer can set up its surface. A renderer that needs a frame or two before the first picture asks for the reveal to wait (<span class="tt">holdReveal()</span>), so the player doesn't flash a black or garbage window; otherwise it's shown at once.</p>
-<p><b>Starting the game.</b> <span class="tt"><a class="el" href="engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72" title="Loads the start scene from the gameplay.init_scene setting.">toast_start_game()</a></span> loads the scene named by <span class="tt">gameplay.init_scene</span> into the World. If that setting is empty you get "The project has no start scene (gameplay.init_scene)" and an empty world, not an error. You set it in the editor under <b>Project Settings &gt; Game &gt; Gameplay &gt; Start scene</b>.</p>
+<p><b>The window.</b> <span class="tt"><a class="el" href="engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf" title="Opens the game window, the player skips this with --headless; the editor never calls it.">toast_create_window()</a></span> opens an SDL window with the size, mode and title from the <span class="tt">window</span> settings. It's made for Vulkan, or for whatever a renderer requested in its <span class="tt">init()</span> (<a class="el" href="manual_window.html" title="The window and window events">The window and window events</a>). It's created hidden (except on Wayland, which won't map a hidden window properly) and the engine sends <span class="tt">WindowCreated</span> so a renderer can set up its surface. A renderer that needs a frame or two before the first picture asks for the reveal to wait (<span class="tt">holdReveal()</span>), so the player doesn't flash a black or garbage window; otherwise it's shown at once.</p>
+<p><b>Starting the game.</b> <span class="tt"><a class="el" href="engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72" title="Loads the start scene from the gameplay.init_scene setting.">toast_start_game()</a></span> loads the scene named by <span class="tt">gameplay.init_scene</span> into the World. If that setting is empty you get "The project has no start scene (gameplay.init_scene)" and an empty world, not an error. You set it in the editor under <b>Project Settings &gt; Game &gt; Gameplay &gt; Start scene</b>. With <span class="tt">--scene</span> the player calls <span class="tt"><a class="el" href="engine_8cpp.html#ab98b1341e74bf7722ca3eadcc9ce5c38" title="Loads another scene in place of the start scene, for the player&#39;s --scene.">toast_start_scene()</a></span> and loads that one instead. The editor's F6 does this.</p>
 <p><b>The loop.</b> Tick, check <span class="tt"><a class="el" href="engine_8cpp.html#a3d8ff7a7fa8e969b9e01b512eec9bb6b" title="Returns whether the host should stop ticking.">toast_should_close()</a></span>, sleep to respect <span class="tt"><a class="el" href="engine_8cpp.html#ae14be3f20060d18ef56663da722aaf38" title="Returns the frame cap the host loop should keep to.">toast_max_tick_rate()</a></span>. The pacing sleeps until about 1 ms before the next tick when more than 2 ms remain, spins the rest, and resets the schedule after a late frame instead of bursting to catch up. A max tick rate of 0 means unlimited. Closing the window or sending an <span class="tt">ExitApplication</span> event makes <span class="tt"><a class="el" href="engine_8cpp.html#a3d8ff7a7fa8e969b9e01b512eec9bb6b" title="Returns whether the host should stop ticking.">toast_should_close()</a></span> return true.</p>
 <h3 class="doxsection"><a class="anchor" id="flags"></a>
 Flags</h3>
@@ -330,7 +332,7 @@ Where to start reading the code</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="architecture.html">Architecture</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

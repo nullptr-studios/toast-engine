@@ -123,39 +123,39 @@
 </a>
 </g>
 </g>
-<!-- Node195 -->
-<g id="Node000195" class="node">
-<title>Node195</title>
-<g id="a_Node000195"><a xlink:href="classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" target="_top" xlink:title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it.">
+<!-- Node211 -->
+<g id="Node000211" class="node">
+<title>Node211</title>
+<g id="a_Node000211"><a xlink:href="classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" target="_top" xlink:title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it.">
 <polygon fill="#fff0f0" stroke="red" points="463.5,-85.5 348.5,-85.5 348.5,-52 463.5,-52 463.5,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="356.5" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="406" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::planFor</text>
 </a>
 </g>
 </g>
-<!-- Node5&#45;&gt;Node195 -->
-<g id="edge6_Node000005_Node000195" class="edge">
-<title>Node5&#45;&gt;Node195</title>
-<g id="a_edge6_Node000005_Node000195"><a xlink:title=" ">
+<!-- Node5&#45;&gt;Node211 -->
+<g id="edge6_Node000005_Node000211" class="edge">
+<title>Node5&#45;&gt;Node211</title>
+<g id="a_edge6_Node000005_Node000211"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M287.16,-84.28C303,-82.19 320.39,-79.9 336.83,-77.73"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="337.07,-81.23 346.53,-76.46 336.16,-74.29 337.07,-81.23"/>
 </a>
 </g>
 </g>
-<!-- Node197 -->
-<g id="Node000197" class="node">
-<title>Node197</title>
-<g id="a_Node000197"><a xlink:href="classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" target="_top" xlink:title="Runs one wave through runJobs() and waits for it.">
+<!-- Node213 -->
+<g id="Node000213" class="node">
+<title>Node213</title>
+<g id="a_Node000213"><a xlink:href="classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" target="_top" xlink:title="Runs one wave through runJobs() and waits for it.">
 <polygon fill="#fff0f0" stroke="red" points="463.5,-33.5 348.5,-33.5 348.5,0 463.5,0 463.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="356.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="406" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::runWave</text>
 </a>
 </g>
 </g>
-<!-- Node5&#45;&gt;Node197 -->
-<g id="edge7_Node000005_Node000197" class="edge">
-<title>Node5&#45;&gt;Node197</title>
-<g id="a_edge7_Node000005_Node000197"><a xlink:title=" ">
+<!-- Node5&#45;&gt;Node213 -->
+<g id="edge7_Node000005_Node000213" class="edge">
+<title>Node5&#45;&gt;Node213</title>
+<g id="a_edge7_Node000005_Node000213"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M266.6,-74.67C287.35,-65.01 314,-52.87 338,-42.75 341.62,-41.23 345.36,-39.68 349.13,-38.15"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="350.42,-41.41 358.4,-34.44 347.82,-34.91 350.42,-41.41"/>
 </a>

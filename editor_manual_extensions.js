@@ -28,6 +28,7 @@ var editor_manual_extensions =
         ] ],
         [ "Viewport tools: ViewportTool", "editor_manual_extensions_tools.html#viewport-tools-viewporttool", null ],
         [ "Toolbar items", "editor_manual_extensions_tools.html#toolbar-items", null ],
+        [ "Controls next to Inspector fields", "editor_manual_extensions_tools.html#controls-next-to-inspector-fields", null ],
         [ "Settings panels", "editor_manual_extensions_tools.html#settings-panels", null ],
         [ "Build steps", "editor_manual_extensions_tools.html#build-steps", null ],
         [ "Using the editor's controls", "editor_manual_extensions_tools.html#using-the-editors-controls", null ]

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -147,10 +147,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtoast_1_1
   <tr class="odd"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#ac77c99522e59b8d3d9371b534070545b">m_path</a></td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd">Namespace</a>(std::string path)</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#aea1b828d90587fcceb00bbf5c5c7e6a9">path</a>() const -&gt; const std::string &amp;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a87a5a13e1468d437b7c58b28c67a44e3">raw</a>(std::string_view name, std::function&lt; i32(lua_State *)&gt; fn) -&gt; Namespace &amp;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a40d27c47b58375b0ae808a91fe5c2c88">sub</a>(std::string_view name) const -&gt; Namespace</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a68c178cd92d2af64c8cc4e6a04bc15d6">type</a>(std::string_view name) -&gt; Class&lt; T &gt;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#aaf965017fde07b7ef45a241af40ec72d">value</a>(std::string_view name, T v) -&gt; Namespace &amp;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a5c08dc3e0920eaa83c4d09084ecdadf0">raw</a>(std::string_view name, F fn) -&gt; Namespace &amp;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a980141ecf3f7e65ac03cf007feffd929">rawFunction</a>(std::string_view name, std::function&lt; i32(lua_State *)&gt; fn, u64 target) -&gt; Namespace &amp;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a40d27c47b58375b0ae808a91fe5c2c88">sub</a>(std::string_view name) const -&gt; Namespace</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#a68c178cd92d2af64c8cc4e6a04bc15d6">type</a>(std::string_view name) -&gt; Class&lt; T &gt;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html#aaf965017fde07b7ef45a241af40ec72d">value</a>(std::string_view name, T v) -&gt; Namespace &amp;</td><td class="entry"><a class="el" href="classtoast_1_1lua_1_1Namespace.html">toast::lua::Namespace</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -158,7 +159,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtoast_1_1
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

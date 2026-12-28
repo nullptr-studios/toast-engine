@@ -1,0 +1,4 @@
+<map id="scripting::debug::CrossingScope::~CrossingScope" name="scripting::debug::CrossingScope::~CrossingScope">
+<area shape="rect" id="Node000001" title="Closes the crossing, unless it only refined an outer one, and does what toast&#45;dap asked for in DebugB..." alt="" coords="5,29,195,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="129,14,119,10,100,8,83,10,72,15,67,21,69,30,63,28,62,19,68,10,81,5,100,3,120,5,134,14"/>
+</map>

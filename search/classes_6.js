@@ -32,10 +32,11 @@ var searchData=
   ['group_3c_22scripting_22_3e_29',['Group&lt;&quot;scripting&quot;&gt;',['../classtoast_1_1params_1_1Group.html',1,'toast::params']]],
   ['group_3c_22steam_22_3e_30',['Group&lt;&quot;steam&quot;&gt;',['../classtoast_1_1params_1_1Group.html',1,'toast::params']]],
   ['group_3c_22time_22_3e_31',['Group&lt;&quot;time&quot;&gt;',['../classtoast_1_1params_1_1Group.html',1,'toast::params']]],
-  ['group_3c_22world_22_3e_32',['Group&lt;&quot;world&quot;&gt;',['../classtoast_1_1params_1_1Group.html',1,'toast::params']]],
-  ['groupbase_33',['GroupBase',['../classtoast_1_1params_1_1GroupBase.html',1,'toast::params']]],
-  ['groupinfo_34',['GroupInfo',['../structtoast_1_1GroupInfo.html',1,'toast']]],
-  ['groupplacement_35',['GroupPlacement',['../structscripting_1_1LuaState_1_1GroupPlacement.html',1,'scripting::LuaState']]],
-  ['gslice_36',['gslice',['https://en.cppreference.com/w/cpp/numeric/valarray/gslice.html',1,'std']]],
-  ['gslice_5farray_37',['gslice_array',['https://en.cppreference.com/w/cpp/numeric/valarray/gslice_array.html',1,'std']]]
+  ['group_3c_22window_22_3e_32',['Group&lt;&quot;window&quot;&gt;',['../classtoast_1_1params_1_1Group.html',1,'toast::params']]],
+  ['group_3c_22world_22_3e_33',['Group&lt;&quot;world&quot;&gt;',['../classtoast_1_1params_1_1Group.html',1,'toast::params']]],
+  ['groupbase_34',['GroupBase',['../classtoast_1_1params_1_1GroupBase.html',1,'toast::params']]],
+  ['groupinfo_35',['GroupInfo',['../structtoast_1_1GroupInfo.html',1,'toast']]],
+  ['groupplacement_36',['GroupPlacement',['../structscripting_1_1LuaState_1_1GroupPlacement.html',1,'scripting::LuaState']]],
+  ['gslice_37',['gslice',['https://en.cppreference.com/w/cpp/numeric/valarray/gslice.html',1,'std']]],
+  ['gslice_5farray_38',['gslice_array',['https://en.cppreference.com/w/cpp/numeric/valarray/gslice_array.html',1,'std']]]
 ];

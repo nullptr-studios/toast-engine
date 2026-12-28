@@ -93,20 +93,20 @@
 </a>
 </g>
 </g>
-<!-- Node157 -->
-<g id="Node000157" class="node">
-<title>Node157</title>
-<g id="a_Node000157"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" target="_top" xlink:title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one).">
+<!-- Node159 -->
+<g id="Node000159" class="node">
+<title>Node159</title>
+<g id="a_Node000159"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" target="_top" xlink:title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one).">
 <polygon fill="#fff0f0" stroke="red" points="113.12,-33.5 12.38,-33.5 12.38,0 113.12,0 113.12,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="20.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="62.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::pushObject</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node157 -->
-<g id="edge6_Node000002_Node000157" class="edge">
-<title>Node2&#45;&gt;Node157</title>
-<g id="a_edge6_Node000002_Node000157"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node159 -->
+<g id="edge6_Node000002_Node000159" class="edge">
+<title>Node2&#45;&gt;Node159</title>
+<g id="a_edge6_Node000002_Node000159"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M164.88,-64.75C143.93,-54.8 119.55,-43.23 99.97,-33.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="163.27,-67.85 173.8,-68.98 166.27,-61.53 163.27,-67.85"/>
 </a>
@@ -121,10 +121,10 @@
 </a>
 </g>
 </g>
-<!-- Node157&#45;&gt;Node157 -->
-<g id="edge7_Node000157_Node000157" class="edge">
-<title>Node157&#45;&gt;Node157</title>
-<g id="a_edge7_Node000157_Node000157"><a xlink:title=" ">
+<!-- Node159&#45;&gt;Node159 -->
+<g id="edge7_Node000159_Node000159" class="edge">
+<title>Node159&#45;&gt;Node159</title>
+<g id="a_edge7_Node000159_Node000159"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M87.5,-45.22C83.3,-48.99 75.05,-51.5 62.75,-51.5 40.27,-51.5 31.31,-43.12 35.88,-33.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="90.94,-45.88 89.35,-35.4 84.06,-44.58 90.94,-45.88"/>
 </a>

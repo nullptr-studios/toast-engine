@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -145,7 +145,7 @@ Inheritance diagram for editor::EditorExtension:</div>
 <p>Workspaces are registered with <span class="tt">toast::owners</span>, which owns them; this class keeps a map from workspace handle to owner id (<span class="tt"><a class="el" href="#a6e35a15cccf9c98051b1f703fd18efdc" title="Workspace handle to owner id.">m_workspaces</a></span>, guarded by <span class="tt"><a class="el" href="#a8f080b3c08fcbe18c95a26e14bd1f5e8" title="Guards m_workspaces.">m_mutex</a></span>) and always looks workspaces up through the owners registry, so a removed owner simply isn't found.</p>
 <p>On a hot reload of the editor library every editing workspace is saved to the reload stash and rebuilt afterwards; play sessions end. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00080">80</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00081">81</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aae7a7b75526202e88d9077ea1805eb51" name="aae7a7b75526202e88d9077ea1805eb51"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aae7a7b75526202e88d9077ea1805eb51">&#9670;&#160;</a></span>get()</h2>
@@ -173,11 +173,11 @@ Inheritance diagram for editor::EditorExtension:</div>
 <p>Returns the loaded extension, for the C exports. </p>
 <dl class="section return"><dt>Returns</dt><dd>The instance, or null before init and after destroy </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00086">86</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00087">87</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00489">s_instance</a>.</p>
+<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00493">s_instance</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00541">toast_create_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00558">toast_open_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00584">toast_open_workspace_from()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00610">toast_play_workspace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00545">toast_create_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00562">toast_open_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00588">toast_open_workspace_from()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00614">toast_play_workspace()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -219,9 +219,9 @@ Here is the caller graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1Extension.html#a14133ff6a822257e175c2fe493443bd1">toast::Extension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00092">92</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00093">93</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00332">destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00315">find()</a>, <a class="el" href="workspace_8cpp_source.html#l00483">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00358">forEachWorkspace()</a>, <a class="el" href="services_8hpp_source.html#l00141">toast::services::get()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00210">editor::WorkspaceHost::install()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00492">m_fly_camera</a>, <a class="el" href="editor__extension_8cpp_source.html#l00491">m_host</a>, <a class="el" href="editor__extension_8cpp_source.html#l00495">m_listener</a>, <a class="el" href="editor__extension_8cpp_source.html#l00498">m_module</a>, <a class="el" href="editor__extension_8cpp_source.html#l00496">m_show_others</a>, <a class="el" href="editor__extension_8cpp_source.html#l00497">m_show_others_warned</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="el" href="extension_8hpp_source.html#l00140">toast::ExtensionContext::module()</a>, <a class="el" href="workspace_8cpp_source.html#l00415">toast::Workspace::preparePrefabReload()</a>, <a class="el" href="services_8hpp_source.html#l00108">toast::services::provide()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00489">s_instance</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00387">sendDebugViews()</a>, <a class="el" href="workspace_8hpp_source.html#l00154">editor::_detail::Workspace::setActiveHandle()</a>, <a class="el" href="listener_8inl_source.html#l00026">event::Listener::subscribe()</a>, and <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>.</p>
+<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00336">destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00319">find()</a>, <a class="el" href="workspace_8cpp_source.html#l00486">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00362">forEachWorkspace()</a>, <a class="el" href="services_8hpp_source.html#l00141">toast::services::get()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00211">editor::WorkspaceHost::install()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00496">m_fly_camera</a>, <a class="el" href="editor__extension_8cpp_source.html#l00495">m_host</a>, <a class="el" href="editor__extension_8cpp_source.html#l00499">m_listener</a>, <a class="el" href="editor__extension_8cpp_source.html#l00502">m_module</a>, <a class="el" href="editor__extension_8cpp_source.html#l00500">m_show_others</a>, <a class="el" href="editor__extension_8cpp_source.html#l00501">m_show_others_warned</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="el" href="extension_8hpp_source.html#l00140">toast::ExtensionContext::module()</a>, <a class="el" href="workspace_8cpp_source.html#l00417">toast::Workspace::preparePrefabReload()</a>, <a class="el" href="services_8hpp_source.html#l00108">toast::services::provide()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00493">s_instance</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00391">sendDebugViews()</a>, <a class="el" href="workspace_8hpp_source.html#l00158">editor::_detail::Workspace::setActiveHandle()</a>, <a class="el" href="listener_8inl_source.html#l00026">event::Listener::subscribe()</a>, and <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -258,9 +258,9 @@ Here is the call graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1Extension.html#aaa49cde1fd545aa4b688ea62e57f83ab">toast::Extension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00156">156</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00158">158</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00147">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00315">find()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00492">m_fly_camera</a>, <a class="el" href="time_8cpp_source.html#l00073">Time::rawDelta()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00396">syncViewport()</a>.</p>
+<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00151">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00319">find()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00496">m_fly_camera</a>, <a class="el" href="time_8cpp_source.html#l00073">Time::rawDelta()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00400">syncViewport()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -302,9 +302,9 @@ Here is the call graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1Extension.html#a82be4cc4fb1141ada9394b59837c53a8">toast::Extension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00169">169</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00171">171</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00296">add()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/byte/memcpy.html">std::memcpy()</a>, <a class="el" href="workspace_8hpp_source.html#l00154">editor::_detail::Workspace::setActiveHandle()</a>, <a class="el" href="extension_8cpp_source.html#l00046">toast::ExtensionContext::takeStash()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>.</p>
+<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00300">add()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/byte/memcpy.html">std::memcpy()</a>, <a class="el" href="workspace_8hpp_source.html#l00158">editor::_detail::Workspace::setActiveHandle()</a>, <a class="el" href="extension_8cpp_source.html#l00046">toast::ExtensionContext::takeStash()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -346,9 +346,9 @@ Here is the call graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1Extension.html#a78b0bfab3a922f0c64f105c2704b5988">toast::Extension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00219">219</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00221">221</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00147">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00374">clearViewport()</a>, <a class="el" href="workspace_8hpp_source.html#l00741">toast::Workspace::isValid()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00499">m_mutex</a>, <a class="el" href="editor__extension_8cpp_source.html#l00500">m_workspaces</a>, and <a class="el" href="extension_8cpp_source.html#l00041">toast::ExtensionContext::stash()</a>.</p>
+<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00151">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00378">clearViewport()</a>, <a class="el" href="workspace_8hpp_source.html#l00747">toast::Workspace::isValid()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00503">m_mutex</a>, <a class="el" href="editor__extension_8cpp_source.html#l00504">m_workspaces</a>, and <a class="el" href="extension_8cpp_source.html#l00041">toast::ExtensionContext::stash()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -384,9 +384,9 @@ Here is the call graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1Extension.html#ab86cb0ee38c8b68ed7bd37d9c9760fe5">toast::Extension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00270">270</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00272">272</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00374">clearViewport()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00210">editor::WorkspaceHost::install()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00491">m_host</a>, and <a class="el" href="services_8hpp_source.html#l00123">toast::services::withdraw()</a>.</p>
+<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00378">clearViewport()</a>, <a class="el" href="workspace__host_8cpp_source.html#l00211">editor::WorkspaceHost::install()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00495">m_host</a>, and <a class="el" href="services_8hpp_source.html#l00123">toast::services::withdraw()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -422,9 +422,9 @@ Here is the call graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1Extension.html#a225f7ea76bd364f0c7f6734b0dbc3fde">toast::Extension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00278">278</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00281">281</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00210">editor::WorkspaceHost::install()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00492">m_fly_camera</a>, <a class="el" href="editor__extension_8cpp_source.html#l00491">m_host</a>, <a class="el" href="editor__extension_8cpp_source.html#l00500">m_workspaces</a>, <a class="el" href="editor__extension_8cpp_source.html#l00489">s_instance</a>, <a class="el" href="workspace_8hpp_source.html#l00154">editor::_detail::Workspace::setActiveHandle()</a>, <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>, and <a class="el" href="services_8hpp_source.html#l00123">toast::services::withdraw()</a>.</p>
+<p class="reference">References <a class="el" href="workspace__host_8cpp_source.html#l00211">editor::WorkspaceHost::install()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00496">m_fly_camera</a>, <a class="el" href="editor__extension_8cpp_source.html#l00495">m_host</a>, <a class="el" href="editor__extension_8cpp_source.html#l00504">m_workspaces</a>, <a class="el" href="editor__extension_8cpp_source.html#l00493">s_instance</a>, <a class="el" href="workspace_8hpp_source.html#l00158">editor::_detail::Workspace::setActiveHandle()</a>, <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>, and <a class="el" href="services_8hpp_source.html#l00123">toast::services::withdraw()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -473,11 +473,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its handle </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00296">296</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00300">300</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="uid_8cpp_source.html#l00151">toast::UID::data()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00498">m_module</a>, <a class="el" href="editor__extension_8cpp_source.html#l00499">m_mutex</a>, <a class="el" href="editor__extension_8cpp_source.html#l00500">m_workspaces</a>, and <a class="el" href="event_8inl_source.html#l00074">event::send()</a>.</p>
+<p class="reference">References <a class="el" href="uid_8cpp_source.html#l00151">toast::UID::data()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00502">m_module</a>, <a class="el" href="editor__extension_8cpp_source.html#l00503">m_mutex</a>, <a class="el" href="editor__extension_8cpp_source.html#l00504">m_workspaces</a>, and <a class="el" href="event_8inl_source.html#l00074">event::send()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00169">afterReload()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00171">afterReload()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -523,11 +523,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The workspace, or null  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00315">315</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00319">319</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00499">m_mutex</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00500">m_workspaces</a>.</p>
+<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00503">m_mutex</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00504">m_workspaces</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00396">syncViewport()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00156">tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00400">syncViewport()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00158">tick()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -567,11 +567,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00332">332</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00336">336</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00147">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="uid_8cpp_source.html#l00151">toast::UID::data()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00499">m_mutex</a>, <a class="el" href="editor__extension_8cpp_source.html#l00500">m_workspaces</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, <a class="el" href="workspace_8hpp_source.html#l00154">editor::_detail::Workspace::setActiveHandle()</a>, and <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>.</p>
+<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00151">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="uid_8cpp_source.html#l00151">toast::UID::data()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00503">m_mutex</a>, <a class="el" href="editor__extension_8cpp_source.html#l00504">m_workspaces</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, <a class="el" href="workspace_8hpp_source.html#l00158">editor::_detail::Workspace::setActiveHandle()</a>, and <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -624,11 +624,11 @@ template&lt;typename F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00358">358</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00362">362</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00499">m_mutex</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00500">m_workspaces</a>.</p>
+<p class="reference">References <a class="el" href="editor__extension_8cpp_source.html#l00503">m_mutex</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00504">m_workspaces</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -662,11 +662,11 @@ Here is the caller graph for this function:</div>
 
 <p>Detaches every workspace from the viewport: owner, secondary owner, camera override, outlines and gizmo. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00374">374</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00378">378</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="services_8hpp_source.html#l00141">toast::services::get()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00219">beforeReload()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00270">unload()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00221">beforeReload()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00272">unload()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -705,11 +705,11 @@ Here is the caller graph for this function:</div>
 
 <p>Sends the renderer's debug view names as <span class="tt">ViewportDebugViews</span>, empty with no viewport. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00387">387</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00391">391</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="services_8hpp_source.html#l00141">toast::services::get()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="workspace__events_8hpp_source.html#l00620">event::ViewportDebugViews::views</a>.</p>
+<p class="reference">References <a class="el" href="services_8hpp_source.html#l00141">toast::services::get()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="workspace__events_8hpp_source.html#l00621">event::ViewportDebugViews::views</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00396">syncViewport()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00400">syncViewport()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -748,11 +748,11 @@ Here is the caller graph for this function:</div>
 
 <p>Tells the renderer what to draw this frame. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00396">396</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00400">400</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00147">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="box_8inl_source.html#l00208">toast::Box&lt; T &gt;::as()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00315">find()</a>, <a class="el" href="workspace_8cpp_source.html#l03308">toast::Workspace::findPrefabInstance()</a>, <a class="el" href="services_8hpp_source.html#l00141">toast::services::get()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00493">m_last_viewport</a>, <a class="el" href="editor__extension_8cpp_source.html#l00496">m_show_others</a>, <a class="el" href="editor__extension_8cpp_source.html#l00497">m_show_others_warned</a>, <a class="el" href="node_8hpp_source.html#l01104">reflect_cast()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00387">sendDebugViews()</a>, <a class="el" href="workspace__events_8hpp_source.html#l00476">event::SetShowOthers::show</a>, <a class="el" href="workspace__events_8hpp_source.html#l00479">event::SetShowOthers::source_instance</a>, <a class="el" href="workspace__events_8hpp_source.html#l00478">event::SetShowOthers::source_workspace</a>, <a class="el" href="log_8hpp_source.html#l00231">TOAST_WARN</a>, <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>, and <a class="el" href="workspace__events_8hpp_source.html#l00477">event::SetShowOthers::workspace</a>.</p>
+<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00151">editor::_detail::Workspace::activeHandle()</a>, <a class="el" href="box_8inl_source.html#l00208">toast::Box&lt; T &gt;::as()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00319">find()</a>, <a class="el" href="workspace_8cpp_source.html#l03318">toast::Workspace::findPrefabInstance()</a>, <a class="el" href="services_8hpp_source.html#l00141">toast::services::get()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00497">m_last_viewport</a>, <a class="el" href="editor__extension_8cpp_source.html#l00500">m_show_others</a>, <a class="el" href="editor__extension_8cpp_source.html#l00501">m_show_others_warned</a>, <a class="el" href="node_8hpp_source.html#l01104">reflect_cast()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00391">sendDebugViews()</a>, <a class="el" href="workspace__events_8hpp_source.html#l00477">event::SetShowOthers::show</a>, <a class="el" href="workspace__events_8hpp_source.html#l00480">event::SetShowOthers::source_instance</a>, <a class="el" href="workspace__events_8hpp_source.html#l00479">event::SetShowOthers::source_workspace</a>, <a class="el" href="log_8hpp_source.html#l00231">TOAST_WARN</a>, <a class="el" href="uid_8cpp_source.html#l00131">editor::_detail::UID::UID()</a>, and <a class="el" href="workspace__events_8hpp_source.html#l00478">event::SetShowOthers::workspace</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00156">tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00158">tick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -789,9 +789,9 @@ Here is the caller graph for this function:</div>
 
 <p>Value of <a class="el" href="#aae7a7b75526202e88d9077ea1805eb51" title="Returns the loaded extension, for the C exports.">get()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00489">489</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00493">493</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00278">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00086">get()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00281">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00087">get()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>.</p>
 
 </div>
 </div>
@@ -817,9 +817,9 @@ Here is the caller graph for this function:</div>
 
 <p>The host provided to extensions. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00491">491</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00495">495</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00278">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00270">unload()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00281">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00272">unload()</a>.</p>
 
 </div>
 </div>
@@ -845,9 +845,9 @@ Here is the caller graph for this function:</div>
 
 <p><span class="tt">renderer.editor_camera</span> outside a workspace </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00492">492</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00496">496</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00278">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00156">tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00281">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00158">tick()</a>.</p>
 
 </div>
 </div>
@@ -873,9 +873,9 @@ Here is the caller graph for this function:</div>
 
 <p>Viewport seen last tick, to notice a renderer change. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00493">493</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00497">497</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00396">syncViewport()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00400">syncViewport()</a>.</p>
 
 </div>
 </div>
@@ -901,9 +901,9 @@ Here is the caller graph for this function:</div>
 
 <p>App-wide event subscriptions. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00495">495</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00499">499</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>.</p>
 
 </div>
 </div>
@@ -929,9 +929,9 @@ Here is the caller graph for this function:</div>
 
 <p>Last Show Others request. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00496">496</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00500">500</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00396">syncViewport()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00400">syncViewport()</a>.</p>
 
 </div>
 </div>
@@ -957,9 +957,9 @@ Here is the caller graph for this function:</div>
 
 <p>The Show Others warning was logged. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00497">497</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00501">501</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00396">syncViewport()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00400">syncViewport()</a>.</p>
 
 </div>
 </div>
@@ -985,9 +985,9 @@ Here is the caller graph for this function:</div>
 
 <p>This library's module, so owners are tied to it. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00498">498</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00502">502</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00296">add()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00092">init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00300">add()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00093">init()</a>.</p>
 
 </div>
 </div>
@@ -1013,9 +1013,9 @@ Here is the caller graph for this function:</div>
 
 <p>Guards <span class="tt"><a class="el" href="#a6e35a15cccf9c98051b1f703fd18efdc" title="Workspace handle to owner id.">m_workspaces</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00499">499</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00503">503</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00296">add()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00219">beforeReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00332">destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00315">find()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00358">forEachWorkspace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00300">add()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00221">beforeReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00336">destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00319">find()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00362">forEachWorkspace()</a>.</p>
 
 </div>
 </div>
@@ -1041,9 +1041,9 @@ Here is the caller graph for this function:</div>
 
 <p><a class="el" href="classtoast_1_1Workspace.html" title="One open tab: a node tree the editor edits, plus the viewport state that goes with it.">Workspace</a> handle to owner id. </p>
 
-<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00500">500</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="editor__extension_8cpp_source.html#l00504">504</a> of file <a class="el" href="editor__extension_8cpp_source.html">editor_extension.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00296">add()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00219">beforeReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00278">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00332">destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00315">find()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00358">forEachWorkspace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00300">add()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00221">beforeReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00281">destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00336">destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00319">find()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00362">forEachWorkspace()</a>.</p>
 
 </div>
 </div>
@@ -1067,7 +1067,7 @@ Collaboration diagram for editor::EditorExtension:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>editor</b></li><li class="navelem"><a href="classeditor_1_1EditorExtension.html">EditorExtension</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

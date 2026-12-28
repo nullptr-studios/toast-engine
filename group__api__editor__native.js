@@ -393,6 +393,7 @@ var group__api__editor__native =
       [ "m_editor_camera", "classtoast_1_1Workspace.html#ad1016388a17f4df996e70c74fcae8d05", null ],
       [ "m_editor_camera_controller", "classtoast_1_1Workspace.html#a002b651a6fee7dd613bbf4921ea72131", null ],
       [ "m_history", "classtoast_1_1Workspace.html#a1582d94e158466aec21cb34900287803", null ],
+      [ "m_capture_depth", "classtoast_1_1Workspace.html#ae27ca40f82d5517f807e6b627db19ff6", null ],
       [ "m_enabled_changes_mutex", "classtoast_1_1Workspace.html#a2d71b8868cc09d290a4dd6b165e93737", null ],
       [ "m_enabled_changes", "classtoast_1_1Workspace.html#a661570e2f34aed8a11e9ff6d3c8b4ee2", null ],
       [ "m_gizmo_mouse_pos", "classtoast_1_1Workspace.html#a051c241c7f9611b6e06756c2bb08cc26", null ],
@@ -564,9 +565,12 @@ var group__api__editor__native =
       [ "registerPlayHook", "classeditor_1_1WorkspaceHost.html#a6223cae0ba80b934043fe0787d0957ff", null ],
       [ "unregister", "classeditor_1_1WorkspaceHost.html#aa70102bd4639c52108aaf6f76f1fa83b", null ],
       [ "setRulerSnapStep", "classeditor_1_1WorkspaceHost.html#a9a31255a7180efb84da488b195e7182c", null ],
+      [ "registerCaptureHook", "classeditor_1_1WorkspaceHost.html#a7f6be8ab9dd5ec53475c1562d6e69c75", null ],
+      [ "unregisterCaptureHook", "classeditor_1_1WorkspaceHost.html#a3f42df4821c868094ac45cb467d093f2", null ],
       [ "tools", "classeditor_1_1WorkspaceHost.html#ac8e5c7b00c1903d8b86f85ac1a1dbced", null ],
       [ "tickPreviews", "classeditor_1_1WorkspaceHost.html#aa20288d9523101fb9673956d339b9125", null ],
       [ "runPlayHooks", "classeditor_1_1WorkspaceHost.html#a40d32cf6fea026bb32e5d6a03704fe32", null ],
+      [ "runCaptureHooks", "classeditor_1_1WorkspaceHost.html#abf17efe7e5b912c97007a93638effe28", null ],
       [ "rulerSnapStep", "classeditor_1_1WorkspaceHost.html#aad812e569c172fbe7396a58c965b2cc9", null ],
       [ "m_find", "classeditor_1_1WorkspaceHost.html#a3a39cb91467322ad3f730b1f6037ab98", null ],
       [ "m_instance", "classeditor_1_1WorkspaceHost.html#a7a853793678ad815e14395336ce4b401", null ],
@@ -575,11 +579,15 @@ var group__api__editor__native =
       [ "m_next_id", "classeditor_1_1WorkspaceHost.html#ad0d0563b706e7ec79c4548415d6b729d", null ],
       [ "m_tools", "classeditor_1_1WorkspaceHost.html#a51b6034cb4d12b267c838f8a021e9b30", null ],
       [ "m_tickers", "classeditor_1_1WorkspaceHost.html#a01bc2576ae1d11eb9b062ffd20648aae", null ],
-      [ "m_play_hooks", "classeditor_1_1WorkspaceHost.html#aec8c723c48d3c2a2e2dc8b06a47474be", null ]
+      [ "m_play_hooks", "classeditor_1_1WorkspaceHost.html#aec8c723c48d3c2a2e2dc8b06a47474be", null ],
+      [ "m_capture_hooks", "classeditor_1_1WorkspaceHost.html#aa08ff2fc738eff68c2cf002049b796d3", null ]
     ] ],
     [ "editor::WorkspaceHost::Entry&lt; F &gt;", "structeditor_1_1WorkspaceHost_1_1Entry.html", [
       [ "id", "structeditor_1_1WorkspaceHost_1_1Entry.html#a02689f230cf0c4fb7b28970f33eda629", null ],
       [ "fn", "structeditor_1_1WorkspaceHost_1_1Entry.html#a2b16a5b75fb410c033ed0f1bf2b1bc61", null ]
+    ] ],
+    [ "editor::CaptureScope", "classeditor_1_1CaptureScope.html", [
+      [ "CaptureScope", "classeditor_1_1CaptureScope.html#affc029264ab57d9075576e02dd1b82dc", null ]
     ] ],
     [ "toast::GizmoTool", "group__api__editor__native.html#ga26ba0ceff8dbf69c21a2df47c1941d16", [
       [ "toast::GizmoTool::select", "group__api__editor__native.html#gga26ba0ceff8dbf69c21a2df47c1941d16a99938282f04071859941e18f16efcf42", null ],

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -168,7 +168,7 @@ One fixed step</h2>
 <div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line">    <span class="comment">// fixedDelta, not Time::delta(): this runs 0, 1 or more times a frame, always one step long</span></div>
-<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> step = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="classtoast_1_1Accumulator.html#a9ea698f97c586a462a46d87bb5c23147">toast::Accumulator::fixedDelta</a>());</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="classtoast_1_1Accumulator.html#a9ea698f97c586a462a46d87bb5c23147">toast::Accumulator::fixedDelta</a>());</div>
 <div class="line"> </div>
 <div class="line">    runCommands();</div>
 <div class="line"> </div>
@@ -179,7 +179,7 @@ One fixed step</h2>
 <div class="line">            updateLock(step);</div>
 <div class="line">            <span class="keywordflow">break</span>;</div>
 <div class="line">        <span class="keywordflow">case</span> Phase::clearing:</div>
-<div class="line">            m_clear_timer += step;</div>
+<div class="line">            m_clear_timer += <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>;</div>
 <div class="line">            <span class="keywordflow">if</span> (m_clear_timer &gt;= clear_delay) {</div>
 <div class="line">                removeFullRows();</div>
 <div class="line">                spawn();</div>
@@ -201,7 +201,7 @@ Gravity, a fraction of a row at a time</h2>
 <div class="line">    <span class="comment">// Gravity is in rows per second, so most steps move the piece a fraction of a row. We bank the</span></div>
 <div class="line">    <span class="comment">// fractions and move a whole row each time the bank reaches one. Above 60 rows/s a step can move</span></div>
 <div class="line">    <span class="comment">// several rows, which is why it&#39;s a loop</span></div>
-<div class="line">    m_fall += gravity * step;</div>
+<div class="line">    m_fall += gravity * <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>;</div>
 <div class="line">    <span class="keywordflow">while</span> (m_fall &gt;= 1.0F) {</div>
 <div class="line">        m_fall -= 1.0F;</div>
 <div class="line">        <span class="keywordflow">if</span> (!tryMove(0, -1)) {</div>
@@ -217,7 +217,7 @@ Gravity, a fraction of a row at a time</h2>
 <div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line">    phase = Phase::locking;</div>
-<div class="line">    m_lock_timer += step;</div>
+<div class="line">    m_lock_timer += <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>;</div>
 <div class="line">    <span class="keywordflow">if</span> (m_lock_timer &gt;= lock_delay) {</div>
 <div class="line">        <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/thread/lock.html">lock</a>(0);</div>
 <div class="line">    }</div>
@@ -368,7 +368,7 @@ Clearing full rows</h2>
 </div><!-- fragment --><p>It's one pass over twenty rows, it needs no second buffer (a row is only ever copied downwards, onto a row that's already been read), and rows keep their order. When <span class="tt">read</span> runs off the top, everything from <span class="tt">write</span> up is new empty sky.</p>
 <p>Notice what it doesn't do. In the result, the cell in column 1 of row 2 sits right over the hole in row 1, and it stays there. Rows move down as whole rows, and anything hanging over a gap stays hanging. That's how the genre has always worked, and it's why the stack can have holes you need to dig out.</p>
 <p>Then <span class="tt">fixedTick</span> spawns the next piece and the cycle starts over.</p>
-<h2 class="doxsection"><a class="anchor" id="try-it-7"></a>
+<h2 class="doxsection"><a class="anchor" id="try-it-6"></a>
 Try it</h2>
 <p>Press <b>F5</b> and play. This is the whole game without the rules: pieces fall, lock, and clear, but nothing keeps score and the speed never changes. Complete a row and watch it flash before it goes.</p>
 <div class="image">
@@ -399,7 +399,7 @@ Four rows caught mid-clear, lit white (1), while Phase reads Clearing (2). The s
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li><li class="navelem"><a href="tutorial_tetris.html">Make a game: Tetris</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

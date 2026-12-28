@@ -7,5 +7,8 @@ var group__api__window =
     [ "startup_splash.hpp", "startup__splash_8hpp.html", null ],
     [ "window.hpp", "window_8hpp.html", null ],
     [ "window_events.cpp", "window__events_8cpp.html", null ],
-    [ "window_events.hpp", "window__events_8hpp.html", null ]
+    [ "window_events.hpp", "window__events_8hpp.html", null ],
+    [ "window_graphics.cpp", "window__graphics_8cpp.html", null ],
+    [ "window_graphics.hpp", "window__graphics_8hpp.html", null ],
+    [ "window_title.hpp", "window__title_8hpp.html", null ]
 ];

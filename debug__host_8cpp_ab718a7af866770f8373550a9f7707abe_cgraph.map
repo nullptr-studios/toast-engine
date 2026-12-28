@@ -1,0 +1,15 @@
+<map id="toast_debug_start" name="toast_debug_start">
+<area shape="rect" id="Node000001" title="Starts the debug server on localhost and writes its info file, call it after toast_init()." alt="" coords="5,113,144,141"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="38,113,33,104,37,95,52,89,75,87,99,89,114,97,109,99,98,94,74,92,53,94,41,99,38,104,44,112"/>
+<area shape="rect" id="Node000002" href="$debug__host_8cpp.html#ae63f2b5d3208df52a2e09227eaa749be" title="toast_debug_start() for a packaged game, which has no project folder to write in" alt="" coords="192,113,374,141"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="144,125,179,126,174,128,145,130"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="247,112,241,104,246,95,260,89,283,87,307,89,322,98,317,98,306,94,283,92,261,94,249,99,246,104,252,113"/>
+<area shape="rect" id="Node000003" href="$namespacetoast_1_1uri.html#ac3be46c6ac03a3c6126a8e1829a1ca06" title="Lists the current core:// mounts." alt="" coords="449,29,612,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="313,110,363,88,421,66,448,61,443,62,423,71,365,93,315,115"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a0c4eeafa98096994f00edc7333e064ef" title=" " alt="" coords="460,105,602,150"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="374,125,446,127,441,128,375,130"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1DebugServer.html#abf2b18949e7ece0a8960fad0d459ef78" title="Starts listening and writes the info file clients connect with." alt="" coords="422,174,639,219"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="335,139,436,169,431,170,335,144"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="488,28,482,20,487,11,504,5,531,3,560,5,577,14,572,14,558,10,531,8,505,10,490,15,487,20,493,29"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="484,103,482,95,490,86,506,80,531,78,557,81,575,90,570,89,556,86,531,83,507,85,493,90,487,96,488,106"/>
+</map>

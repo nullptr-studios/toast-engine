@@ -7,8 +7,8 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="332,31,384,20,473,14,561,19,555,19,474,19,384,25,333,37"/>
 <area shape="rect" id="Node000004" href="$classtoast_1_1extensions_1_1Library.html#ad932a97768dd53d2a2cefd5067a09699" title="Copies a library and its neighbors into shadow and loads the copy." alt="" coords="384,35,525,79"/>
 <area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="336,63,371,66,366,66,336,68"/>
-<area shape="rect" id="Node000010" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="384,104,525,149"/>
-<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="329,77,380,98,375,98,328,83"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="384,104,525,149"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="329,77,380,98,375,98,328,83"/>
 <area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="381,49,352,51,351,45,386,48"/>
 <area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="525,43,561,40,556,41,526,49"/>
 </map>

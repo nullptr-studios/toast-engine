@@ -37,57 +37,57 @@
 </a>
 </g>
 </g>
-<!-- Node29 -->
-<g id="Node000029" class="node">
-<title>Node29</title>
-<g id="a_Node000029"><a xlink:href="wave__executor_8cpp.html#a59490122e2433902b39d7bf28a2a59de" target="_top" xlink:title="Runs every job and returns when all items are done.">
+<!-- Node30 -->
+<g id="Node000030" class="node">
+<title>Node30</title>
+<g id="a_Node000030"><a xlink:href="wave__executor_8cpp.html#a59490122e2433902b39d7bf28a2a59de" target="_top" xlink:title="Runs every job and returns when all items are done.">
 <polygon fill="white" stroke="#666666" points="569.25,-139.12 447.5,-139.12 447.5,-118.38 569.25,-118.38 569.25,-139.12"/>
 <text xml:space="preserve" text-anchor="middle" x="508.38" y="-125.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::_detail::runJobs</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node29 -->
-<g id="edge14_Node000001_Node000029" class="edge">
-<title>Node1&#45;&gt;Node29</title>
-<g id="a_edge14_Node000001_Node000029"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node30 -->
+<g id="edge14_Node000001_Node000030" class="edge">
+<title>Node1&#45;&gt;Node30</title>
+<g id="a_edge14_Node000001_Node000030"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M593.61,-141.22C585.63,-140.04 577.48,-138.83 569.56,-137.66"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="592.86,-144.65 603.27,-142.65 593.89,-137.72 592.86,-144.65"/>
 </a>
 </g>
 </g>
-<!-- Node30 -->
-<g id="Node000030" class="node">
-<title>Node30</title>
-<g id="a_Node000030"><a xlink:href="classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" target="_top" xlink:title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children.">
+<!-- Node31 -->
+<g id="Node000031" class="node">
+<title>Node31</title>
+<g id="a_Node000031"><a xlink:href="classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" target="_top" xlink:title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children.">
 <polygon fill="white" stroke="#666666" points="565.88,-190.5 450.88,-190.5 450.88,-157 565.88,-157 565.88,-190.5"/>
 <text xml:space="preserve" text-anchor="start" x="458.88" y="-177" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="508.38" y="-164.25" font-family="Helvetica,sans-Serif" font-size="10.00">::runLifecycle</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node30 -->
-<g id="edge15_Node000001_Node000030" class="edge">
-<title>Node1&#45;&gt;Node30</title>
-<g id="a_edge15_Node000001_Node000030"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node31 -->
+<g id="edge15_Node000001_Node000031" class="edge">
+<title>Node1&#45;&gt;Node31</title>
+<g id="a_edge15_Node000001_Node000031"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M593.45,-160.74C584.4,-162.14 575.15,-163.57 566.26,-164.95"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="593.92,-164.21 603.27,-159.22 592.85,-157.29 593.92,-164.21"/>
 </a>
 </g>
 </g>
-<!-- Node32 -->
-<g id="Node000032" class="node">
-<title>Node32</title>
-<g id="a_Node000032"><a xlink:href="classtoast_1_1ThreadPool.html#a669212d700e0b596c6b23ce2f78dfea5" target="_top" xlink:title="Blocks until the low&#45;priority queue is empty and none of its jobs is running.">
+<!-- Node33 -->
+<g id="Node000033" class="node">
+<title>Node33</title>
+<g id="a_Node000033"><a xlink:href="classtoast_1_1ThreadPool.html#a669212d700e0b596c6b23ce2f78dfea5" target="_top" xlink:title="Blocks until the low&#45;priority queue is empty and none of its jobs is running.">
 <polygon fill="white" stroke="#666666" points="563.25,-78.5 453.5,-78.5 453.5,-45 563.25,-45 563.25,-78.5"/>
 <text xml:space="preserve" text-anchor="start" x="461.5" y="-65" font-family="Helvetica,sans-Serif" font-size="10.00">toast::ThreadPool::</text>
 <text xml:space="preserve" text-anchor="middle" x="508.38" y="-52.25" font-family="Helvetica,sans-Serif" font-size="10.00">waitLowPriorityIdle</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node32 -->
-<g id="edge20_Node000001_Node000032" class="edge">
-<title>Node1&#45;&gt;Node32</title>
-<g id="a_edge20_Node000001_Node000032"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node33 -->
+<g id="edge20_Node000001_Node000033" class="edge">
+<title>Node1&#45;&gt;Node33</title>
+<g id="a_edge20_Node000001_Node000033"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M619.62,-127.77C594.11,-112.49 561.15,-92.76 537.94,-78.86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="617.67,-130.68 628.05,-132.81 621.26,-124.67 617.67,-130.68"/>
 </a>
@@ -213,57 +213,57 @@
 </a>
 </g>
 </g>
-<!-- Node22 -->
-<g id="Node000022" class="node">
-<title>Node22</title>
-<g id="a_Node000022"><a xlink:href="classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" target="_top" xlink:title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread.">
+<!-- Node23 -->
+<g id="Node000023" class="node">
+<title>Node23</title>
+<g id="a_Node000023"><a xlink:href="classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" target="_top" xlink:title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread.">
 <polygon fill="#fff0f0" stroke="red" points="386.38,-459.5 260.12,-459.5 260.12,-426 386.38,-426 386.38,-459.5"/>
 <text xml:space="preserve" text-anchor="start" x="268.12" y="-446" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="323.25" y="-433.25" font-family="Helvetica,sans-Serif" font-size="10.00">requestRuntimeSpawn</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node22 -->
-<g id="edge10_Node000002_Node000022" class="edge">
-<title>Node2&#45;&gt;Node22</title>
-<g id="a_edge10_Node000002_Node000022"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node23 -->
+<g id="edge10_Node000002_Node000023" class="edge">
+<title>Node2&#45;&gt;Node23</title>
+<g id="a_edge10_Node000002_Node000023"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M489.65,-338.87C472.34,-362.48 443.91,-396.53 411.5,-416.75 403.86,-421.52 395.29,-425.45 386.59,-428.69"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="492.31,-341.18 495.27,-331.01 486.61,-337.11 492.31,-341.18"/>
-</a>
-</g>
-</g>
-<!-- Node27 -->
-<g id="Node000027" class="node">
-<title>Node27</title>
-<g id="a_Node000027"><a xlink:href="classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" target="_top" xlink:title="Replaces the whole tree with a snapshot (undo, redo, reload).">
-<polygon fill="#fff0f0" stroke="red" points="393.5,-303.5 253,-303.5 253,-270 393.5,-270 393.5,-303.5"/>
-<text xml:space="preserve" text-anchor="start" x="261" y="-290" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::restore</text>
-<text xml:space="preserve" text-anchor="middle" x="323.25" y="-277.25" font-family="Helvetica,sans-Serif" font-size="10.00">HistorySnapshot</text>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node27 -->
-<g id="edge12_Node000002_Node000027" class="edge">
-<title>Node2&#45;&gt;Node27</title>
-<g id="a_edge12_Node000002_Node000027"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M440.97,-303.32C425.62,-301.14 409.25,-298.82 393.77,-296.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="440.04,-306.73 450.44,-304.67 441.03,-299.79 440.04,-306.73"/>
 </a>
 </g>
 </g>
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" target="_top" xlink:title="Instantiates a prefab on a background thread and attaches it under parent on a later tick().">
+<g id="a_Node000028"><a xlink:href="classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" target="_top" xlink:title="Replaces the whole tree with a snapshot (undo, redo, reload).">
+<polygon fill="#fff0f0" stroke="red" points="393.5,-303.5 253,-303.5 253,-270 393.5,-270 393.5,-303.5"/>
+<text xml:space="preserve" text-anchor="start" x="261" y="-290" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::restore</text>
+<text xml:space="preserve" text-anchor="middle" x="323.25" y="-277.25" font-family="Helvetica,sans-Serif" font-size="10.00">HistorySnapshot</text>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node28 -->
+<g id="edge12_Node000002_Node000028" class="edge">
+<title>Node2&#45;&gt;Node28</title>
+<g id="a_edge12_Node000002_Node000028"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M440.97,-303.32C425.62,-301.14 409.25,-298.82 393.77,-296.62"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="440.04,-306.73 450.44,-304.67 441.03,-299.79 440.04,-306.73"/>
+</a>
+</g>
+</g>
+<!-- Node29 -->
+<g id="Node000029" class="node">
+<title>Node29</title>
+<g id="a_Node000029"><a xlink:href="classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" target="_top" xlink:title="Instantiates a prefab on a background thread and attaches it under parent on a later tick().">
 <polygon fill="white" stroke="#666666" points="379.25,-162.12 267.25,-162.12 267.25,-141.38 379.25,-141.38 379.25,-162.12"/>
 <text xml:space="preserve" text-anchor="middle" x="323.25" y="-148.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::World::spawn</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node28 -->
-<g id="edge13_Node000002_Node000028" class="edge">
-<title>Node2&#45;&gt;Node28</title>
-<g id="a_edge13_Node000002_Node000028"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node29 -->
+<g id="edge13_Node000002_Node000029" class="edge">
+<title>Node2&#45;&gt;Node29</title>
+<g id="a_edge13_Node000002_Node000029"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M496.54,-285.45C482.14,-252.87 453.53,-199.24 411.5,-170.75 402,-164.31 390.71,-160.01 379.44,-157.15"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="493.14,-286.41 500.28,-294.23 499.58,-283.66 493.14,-286.41"/>
 </a>
@@ -278,93 +278,93 @@
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node5 -->
-<g id="edge11_Node000022_Node000005" class="edge">
-<title>Node22&#45;&gt;Node5</title>
-<g id="a_edge11_Node000022_Node000005"><a xlink:title=" ">
+<!-- Node23&#45;&gt;Node5 -->
+<g id="edge11_Node000023_Node000005" class="edge">
+<title>Node23&#45;&gt;Node5</title>
+<g id="a_edge11_Node000023_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M248.68,-457.68C217.64,-463.98 182.2,-471.17 153.75,-476.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="249.3,-461.12 258.41,-455.71 247.91,-454.26 249.3,-461.12"/>
 </a>
 </g>
 </g>
-<!-- Node30&#45;&gt;Node17 -->
-<g id="edge16_Node000030_Node000017" class="edge">
-<title>Node30&#45;&gt;Node17</title>
-<g id="a_edge16_Node000030_Node000017"><a xlink:title=" ">
+<!-- Node31&#45;&gt;Node17 -->
+<g id="edge16_Node000031_Node000017" class="edge">
+<title>Node31&#45;&gt;Node17</title>
+<g id="a_edge16_Node000031_Node000017"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M469.22,-196.12C452.03,-205.44 431.22,-215.7 411.5,-222.75 402.74,-225.88 393.3,-228.59 383.97,-230.9"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="470.49,-199.42 477.55,-191.51 467.11,-193.29 470.49,-199.42"/>
 </a>
 </g>
 </g>
-<!-- Node30&#45;&gt;Node9 -->
-<g id="edge17_Node000030_Node000009" class="edge">
-<title>Node30&#45;&gt;Node9</title>
-<g id="a_edge17_Node000030_Node000009"><a xlink:title=" ">
+<!-- Node31&#45;&gt;Node9 -->
+<g id="edge17_Node000031_Node000009" class="edge">
+<title>Node31&#45;&gt;Node9</title>
+<g id="a_edge17_Node000031_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M439.07,-182.33C420.98,-184.6 401.6,-187.04 384,-189.25"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="439.45,-185.81 448.94,-181.09 438.58,-178.86 439.45,-185.81"/>
 </a>
 </g>
 </g>
-<!-- Node30&#45;&gt;Node28 -->
-<g id="edge18_Node000030_Node000028" class="edge">
-<title>Node30&#45;&gt;Node28</title>
-<g id="a_edge18_Node000030_Node000028"><a xlink:title=" ">
+<!-- Node31&#45;&gt;Node29 -->
+<g id="edge18_Node000031_Node000029" class="edge">
+<title>Node31&#45;&gt;Node29</title>
+<g id="a_edge18_Node000031_Node000029"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M439.09,-165.55C419.47,-163.19 398.32,-160.65 379.58,-158.4"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="438.59,-169.01 448.93,-166.73 439.42,-162.06 438.59,-169.01"/>
 </a>
 </g>
 </g>
-<!-- Node31 -->
-<g id="Node000031" class="node">
-<title>Node31</title>
-<g id="a_Node000031"><a xlink:href="classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" target="_top" xlink:title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active.">
+<!-- Node32 -->
+<g id="Node000032" class="node">
+<title>Node32</title>
+<g id="a_Node000032"><a xlink:href="classtoast_1_1PlayWorkspace.html#afc80e657d22ca5cf5940cf26720d0f34" target="_top" xlink:title="Runs early_tick, play hooks, transforms and tick, then the editor tick when active.">
 <polygon fill="white" stroke="#666666" points="383.75,-123.5 262.75,-123.5 262.75,-90 383.75,-90 383.75,-123.5"/>
 <text xml:space="preserve" text-anchor="start" x="270.75" y="-110" font-family="Helvetica,sans-Serif" font-size="10.00">toast::PlayWorkspace</text>
 <text xml:space="preserve" text-anchor="middle" x="323.25" y="-97.25" font-family="Helvetica,sans-Serif" font-size="10.00">::tick</text>
 </a>
 </g>
 </g>
-<!-- Node30&#45;&gt;Node31 -->
-<g id="edge19_Node000030_Node000031" class="edge">
-<title>Node30&#45;&gt;Node31</title>
-<g id="a_edge19_Node000030_Node000031"><a xlink:title=" ">
+<!-- Node31&#45;&gt;Node32 -->
+<g id="edge19_Node000031_Node000032" class="edge">
+<title>Node31&#45;&gt;Node32</title>
+<g id="a_edge19_Node000031_Node000032"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M457.33,-152.06C436.7,-143.17 416.45,-134.54 411.5,-132.75 402.73,-129.58 393.37,-126.49 384.15,-123.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="455.78,-155.2 466.35,-155.95 458.56,-148.77 455.78,-155.2"/>
 </a>
 </g>
 </g>
-<!-- Node33 -->
-<g id="Node000033" class="node">
-<title>Node33</title>
-<g id="a_Node000033"><a xlink:href="classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" target="_top" xlink:title="Closes the project, safe to call more than once.">
+<!-- Node34 -->
+<g id="Node000034" class="node">
+<title>Node34</title>
+<g id="a_Node000034"><a xlink:href="classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" target="_top" xlink:title="Closes the project, safe to call more than once.">
 <polygon fill="#fff0f0" stroke="red" points="389.75,-72.12 256.75,-72.12 256.75,-51.38 389.75,-51.38 389.75,-72.12"/>
 <text xml:space="preserve" text-anchor="middle" x="323.25" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Engine::shutdown</text>
 </a>
 </g>
 </g>
-<!-- Node32&#45;&gt;Node33 -->
-<g id="edge21_Node000032_Node000033" class="edge">
-<title>Node32&#45;&gt;Node33</title>
-<g id="a_edge21_Node000032_Node000033"><a xlink:title=" ">
+<!-- Node33&#45;&gt;Node34 -->
+<g id="edge21_Node000033_Node000034" class="edge">
+<title>Node33&#45;&gt;Node34</title>
+<g id="a_edge21_Node000033_Node000034"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M442,-61.75C425.15,-61.75 407.01,-61.75 390.14,-61.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="441.91,-65.25 451.91,-61.75 441.91,-58.25 441.91,-65.25"/>
 </a>
 </g>
 </g>
-<!-- Node35 -->
-<g id="Node000035" class="node">
-<title>Node35</title>
-<g id="a_Node000035"><a xlink:href="classtoast_1_1PlayWorkspace.html#aa0a37df10dbf7a5626a8871a35bc66c7" target="_top" xlink:title="Waits for low&#45;priority game jobs to finish, then tears the tree down and sends SceneChanged.">
+<!-- Node36 -->
+<g id="Node000036" class="node">
+<title>Node36</title>
+<g id="a_Node000036"><a xlink:href="classtoast_1_1PlayWorkspace.html#aa0a37df10dbf7a5626a8871a35bc66c7" target="_top" xlink:title="Waits for low&#45;priority game jobs to finish, then tears the tree down and sends SceneChanged.">
 <polygon fill="white" stroke="#666666" points="383.75,-33.5 262.75,-33.5 262.75,0 383.75,0 383.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="270.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::PlayWorkspace</text>
 <text xml:space="preserve" text-anchor="middle" x="323.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::~PlayWorkspace</text>
 </a>
 </g>
 </g>
-<!-- Node32&#45;&gt;Node35 -->
-<g id="edge22_Node000032_Node000035" class="edge">
-<title>Node32&#45;&gt;Node35</title>
-<g id="a_edge22_Node000032_Node000035"><a xlink:title=" ">
+<!-- Node33&#45;&gt;Node36 -->
+<g id="edge22_Node000033_Node000036" class="edge">
+<title>Node33&#45;&gt;Node36</title>
+<g id="a_edge22_Node000033_Node000036"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M442.48,-45.8C423.51,-41.14 402.87,-36.07 384.23,-31.49"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="441.41,-49.14 451.95,-48.13 443.08,-42.35 441.41,-49.14"/>
 </a>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('start_debuggin
   <div class="headertitle"><div class="title">Debugging </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>When something goes wrong in Toast Engine you have five tools, and it helps to know which one answers which question. The log tells you what happened. The console lets you change things while the game runs. Debug drawing shows you where things are (<a class="el" href="start_window_input.html" title="Window, input and debug drawing">Window, input and debug drawing</a>). Tracy tells you where the time went. A native debugger, Visual Studio or whatever you use, handles the rest in C++.</p>
+<div class="textblock"><p>When something goes wrong in Toast Engine you have five tools, and it helps to know which one answers which question. The log tells you what happened. The console lets you change things while the game runs. Debug drawing shows you where things are (<a class="el" href="start_window_input.html" title="Window, input and debug drawing">Window, input and debug drawing</a>). Tracy tells you where the time went. A debugger stops the game and lets you look around, in Lua and in C++ (<a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a>).</p>
 <p> 
 <pre class="mermaid">
 flowchart TD
@@ -144,7 +144,7 @@ flowchart TD
   D -- yes --> D1["Debug.draw* / toast::debug::*"]
   D -- no --> E{{"Is it slow?"}}
   E -- yes --> E1["Tracy"]
-  E -- no --> F["print() and work inward,<br/>or attach a debugger to the C++"]
+  E -- no --> F["print() and work inward,<br/>or put a breakpoint there"]
 </pre>
 </p>
 <h2 class="doxsection"><a class="anchor" id="the-log"></a>
@@ -203,7 +203,117 @@ Script errors</h2>
 <div class="line">    assets://enemies/grunt.lua:42: in ...</div>
 </div><!-- fragment --><p>The location is the script's asset path and line. The first words say how the script was entered: <span class="tt">Error in tick():</span> for a lifecycle callback, <span class="tt">Error in <a class="el" href="namespaceevent.html" title="Typed events, their listeners and the per-frame dispatch.">event</a> method 'onKey':</span> for an event handler, and so on. Three messages mean the script didn't load at all and does nothing on that node: <span class="tt">ScriptInstance: failed to load</span> (a syntax error), <span class="tt">ScriptInstance: error running</span> (the file raised while it ran), and <span class="tt">ScriptInstance: '...' did not return a table</span> (you forgot <span class="tt">return M</span>). Fix the file, save, and hot reload picks it up.</p>
 <p>The most common "no error, still nothing happens" causes, roughly in order of how often we hit them: <span class="tt">tick</span> doesn't run while editing (press Play), the node or one of its parents is disabled, or a callback name is misspelled. A script that should behave differently in the editor and in play can ask: <span class="tt">if self:playMode() == PlayMode.editor then return end</span>. <a class="el" href="scripting_debugging.html" title="Debugging scripts">Debugging scripts</a> has the full checklist and the binding errors you'll see.</p>
-<p>There's no Lua debugger: no breakpoints, no stepping. What you have instead is the log, the console and Tracy, and for gameplay scripts that's usually enough.</p>
+<p>When the log isn't enough, put a breakpoint in the script.</p>
+<h2 class="doxsection"><a class="anchor" id="start_debugging_breakpoints"></a>
+Breakpoints in Lua and C++</h2>
+<p>You can stop the game on any line of a script or a C++ file, look at the variables, and step from a Lua call into the C++ function behind it. You do it from the code editor you already use. The SDK comes with <span class="tt">toast-dap</span>, a program that connects your code editor to the running game.</p>
+<p>You need LLVM 23 or newer, which <span class="tt">toast-dap</span> uses for the C++ half. Get it from <a href="https://github.com/llvm/llvm-project/releases">LLVM's releases</a>. Then set up your code editor once: <a class="el" href="#start_debugging_clion" title="CLion">CLion</a>, <a class="el" href="#start_debugging_vscode" title="VS Code">VS Code</a> or <a class="el" href="#start_debugging_nvim" title="Neovim">Neovim</a>.</p>
+<p>After that it's the same everywhere:</p>
+<ol type="1">
+<li>Open the game in Toast Editor, run it with the player (<span class="tt">player C:/games/mygame</span>), or start a development build of it (F8).</li>
+<li>Click next to a line number to put a breakpoint there.</li>
+<li>Start "Toast: attach" in your code editor. Toast Editor shows a red <b>DAP Attached</b> at the top, and the log says <span class="tt">Debugger attached</span>.</li>
+<li>In Toast Editor, press Play (F5). In the player or a build the game is already running.</li>
+</ol>
+<p>You can stay attached while you play, stop and play again. When you disconnect, the game goes on without breakpoints and the log says <span class="tt">Debugger detached</span>.</p>
+<p>If the player or a development build is running while Toast Editor has the project open, the debugger takes that one. Close it to debug the editor. Release builds (Ctrl+F8) can't be debugged.</p>
+<h3 class="doxsection"><a class="anchor" id="start_debugging_clion"></a>
+CLion</h3>
+<p>The Toast Engine plugin does everything in this section for you: install it, open the <span class="tt">.toast</span> of your game and start "Toast Engine" with the bug button (<a class="el" href="tools_clion.html" title="CLion plugin">CLion plugin</a>). To do it without that plugin, follow the steps below.</p>
+<p>CLion needs another plugin for this. Install <b>LSP4IJ</b> from <b>Settings &gt; Plugins</b> and restart.</p>
+<p>First tell CLion where <span class="tt">toast-dap</span> is. Go to <b>Settings &gt; Build, Execution, Deployment &gt; Debugger &gt; Debug Adapter Protocol</b>, add a server and name it Toast Engine. The command is the full path of <span class="tt">toast-dap</span> in your SDK folder, the one the <span class="tt">TOAST_SDK</span> environment variable points at.</p>
+<div class="image">
+<object type="image/svg+xml" data="start_debugging_clion_server.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Add a server (1), give it a name (2), and put the full path of toast-dap in the command (3)</div></div>
+<p>In the <b>Mappings</b> tab, add the files it can debug: <span class="tt">*.lua</span>, <span class="tt">*.cpp</span>, <span class="tt">*.hpp</span> and <span class="tt">*.h</span>. Without them CLion doesn't let you put breakpoints there.</p>
+<div class="image">
+<object type="image/svg+xml" data="start_debugging_clion_mappings.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Mappings (1), File name patterns (2), and the four patterns (3)</div></div>
+<p>Now open the folder with the game's <span class="tt">.toast</span> file. Go to <b>Run &gt; Edit Configurations</b>, press <b>+</b>, pick <b>Debug Adapter Protocol</b> and name the configuration "Toast: attach".</p>
+<div class="image">
+<object type="image/svg+xml" data="start_debugging_clion_configuration.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Pick the server (1), choose Attach (2) and tick the box that starts the adapter (3). Address and port stay empty. The parameters are hidden in Modify options (4)</div></div>
+<div class="image">
+<object type="image/svg+xml" data="start_debugging_clion_parameters.svg" style="pointer-events: none;"></object>
+<div class="caption">
+In Modify options (1), tick DAP parameters (2)</div></div>
+<p>A <b>DAP parameters</b> box appears at the bottom. Click <b>Edit DAP parameters</b> under it and replace what's there with the folder of your game:</p>
+<div class="fragment"><div class="line">{ &quot;project&quot;: &quot;C:/games/mygame&quot; }</div>
+</div><!-- fragment --><p>Press OK, and start it with the bug button. The green Run button next to it doesn't debug, so <span class="tt">toast-dap</span> refuses it and says so.</p>
+<div class="image">
+<object type="image/svg+xml" data="start_debugging_clion_stopped.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Stopped in a script: the button that started it (1), the line that runs next (2), the call stack (3), and the variables (4), with everything the node has under self</div></div>
+<h3 class="doxsection"><a class="anchor" id="start_debugging_vscode"></a>
+VS Code</h3>
+<p>Copy the folder <a href="https://github.com/nullptr-studios/toast-engine/tree/dev/tools/toast_dap/clients/vscode"><span class="tt">tools/toast_dap/clients/vscode</span></a> from the engine's repository to <span class="tt">.vscode/extensions/toast-debug</span> in your home folder, and restart VS Code. It finds <span class="tt">toast-dap</span> through <span class="tt">TOAST_SDK</span>. If you want another SDK, set <span class="tt">toast.sdk</span> in VS Code's settings.</p>
+<p>Open the folder with the game's <span class="tt">.toast</span> file and create <span class="tt">.vscode/launch.json</span> in it:</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">    &quot;version&quot;: &quot;0.2.0&quot;,</div>
+<div class="line">    &quot;configurations&quot;: [</div>
+<div class="line">        {</div>
+<div class="line">            &quot;type&quot;: &quot;toast&quot;,</div>
+<div class="line">            &quot;request&quot;: &quot;attach&quot;,</div>
+<div class="line">            &quot;name&quot;: &quot;Toast: attach&quot;,</div>
+<div class="line">            &quot;project&quot;: &quot;${workspaceFolder}&quot;</div>
+<div class="line">        }</div>
+<div class="line">    ]</div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="image">
+<object type="image/svg+xml" data="start_debugging_vscode_launch.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Open Run and Debug (1). The configuration (3) shows up next to the green arrow (2), which starts it, and so does F5</div></div>
+<div class="image">
+<object type="image/svg+xml" data="start_debugging_vscode_stopped.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Stopped in a script: the line that runs next (1), the variables (2), the call stack (3), and the buttons to continue, step and disconnect (4)</div></div>
+<h3 class="doxsection"><a class="anchor" id="start_debugging_nvim"></a>
+Neovim</h3>
+<p>This uses <a href="https://github.com/mfussenegger/nvim-dap">nvim-dap</a>, so install that first. Then put this in your config:</p>
+<div class="fragment"><div class="line">local dap = require(&quot;dap&quot;)</div>
+<div class="line"> </div>
+<div class="line">local sdk = assert(os.getenv(&quot;TOAST_SDK&quot;), &quot;TOAST_SDK isn&#39;t set, pick an SDK in the editor&#39;s start window&quot;)</div>
+<div class="line">local windows = vim.fn.has(&quot;win32&quot;) == 1</div>
+<div class="line"> </div>
+<div class="line">dap.adapters.toast = {</div>
+<div class="line">    type = &quot;executable&quot;,</div>
+<div class="line">    command = vim.fs.joinpath(vim.fs.normalize(sdk), windows and &quot;toast-dap.exe&quot; or &quot;toast-dap&quot;),</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">for _, language in ipairs({ &quot;lua&quot;, &quot;c&quot;, &quot;cpp&quot; }) do</div>
+<div class="line">    dap.configurations[language] = dap.configurations[language] or {}</div>
+<div class="line">    table.insert(dap.configurations[language], {</div>
+<div class="line">        type = &quot;toast&quot;,</div>
+<div class="line">        request = &quot;attach&quot;,</div>
+<div class="line">        name = &quot;Toast: attach&quot;,</div>
+<div class="line">        project = &quot;${workspaceFolder}&quot;,</div>
+<div class="line">    })</div>
+<div class="line">end</div>
+</div><!-- fragment --><p>The same code is in the engine's repository as <span class="tt">tools/toast_dap/clients/nvim-dap.lua</span>, if you'd rather <span class="tt">dofile()</span> it.</p>
+<p>Start nvim in the folder with the game's <span class="tt">.toast</span> file, because that's what <span class="tt">${workspaceFolder}</span> means here. nvim-dap has no key bindings of its own. These are the commands you'll want keys for:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Command  </th><th class="markdownTableHeadNone">What it does  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">:DapToggleBreakpoint</span>  </td><td class="markdownTableBodyNone">Puts a breakpoint on this line, or removes it  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">:DapContinue</span>  </td><td class="markdownTableBodyNone">Attaches the first time, then continues after each stop  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">:DapStepOver</span>  </td><td class="markdownTableBodyNone">Runs this line  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">:DapStepInto</span>  </td><td class="markdownTableBodyNone">Goes into the function this line calls, also from Lua into C++  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">:DapStepOut</span>  </td><td class="markdownTableBodyNone">Runs until this function returns  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">:DapToggleRepl</span>  </td><td class="markdownTableBodyNone">Opens a prompt for expressions such as <span class="tt">self.speed</span>  </td></tr>
+</table>
+<p>To see all the variables, open them in a floating window:</p>
+<div class="fragment"><div class="line">local widgets = require(&quot;dap.ui.widgets&quot;)</div>
+<div class="line">widgets.centered_float(widgets.scopes)</div>
+</div><!-- fragment --><p><a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a> has the rest: what each kind of stop shows, stepping between Lua and C++, and what to check when a breakpoint doesn't hit.</p>
 <h2 class="doxsection"><a class="anchor" id="the-console"></a>
 The console</h2>
 <p>Press <b>F12</b> in a running game (in the player, or in the editor's viewport while playing) and a command line slides up. It reaches every setting and every node:</p>
@@ -239,7 +349,7 @@ Profiling with Tracy</h2>
 <h2 class="doxsection"><a class="anchor" id="crashes-and-backtraces"></a>
 Crashes and backtraces</h2>
 <p>Every log line carries a backtrace, up to 16 lines like <span class="tt">Spawner::spawnWave (spawner.cpp:88)</span>. You see it in the log detail window, and the <b>Copy backtrace</b> button is there for bug reports. Without symbols the lines read <span class="tt">module.dll+0x1234</span>, which is why development builds ship their <span class="tt">.pdb</span> files.</p>
-<p>For a native crash, use a native debugger. Attach Visual Studio (or any debugger) to the editor or the player process; your extension's PDB is loaded next to the copy of the DLL the engine runs. Build with <span class="tt">TOAST_BREAK_ON_ERROR</span> defined and every <span class="tt"><a class="el" href="log_8hpp.html#a293821ed69c038c635ffd476cf37b34e" title="Logs at error level and flushes to the log server before continuing.">TOAST_ERROR</a></span> breaks into the attached debugger right on the line that logged it. Set <span class="tt">TOAST_NO_BREAK=1</span> in the environment to switch that off without rebuilding. With no debugger attached it does nothing.</p>
+<p>For a native crash, attach a debugger before it happens. The one from <a class="el" href="#start_debugging_breakpoints" title="Breakpoints in Lua and C++">Breakpoints in Lua and C++</a> works, and so does a native one: attach Visual Studio (or any debugger) to the editor or the player process; your extension's PDB is loaded next to the copy of the DLL the engine runs. Build with <span class="tt">TOAST_BREAK_ON_ERROR</span> defined and every <span class="tt"><a class="el" href="log_8hpp.html#a293821ed69c038c635ffd476cf37b34e" title="Logs at error level and flushes to the log server before continuing.">TOAST_ERROR</a></span> breaks into the attached debugger right on the line that logged it. Set <span class="tt">TOAST_NO_BREAK=1</span> in the environment to switch that off without rebuilding. With no debugger attached it does nothing.</p>
 <p>The engine doesn't install a crash handler itself. The <b>toast-crash</b> extension (<a class="el" href="start_ext_crash.html" title="Toast Crash: getting started">Toast Crash: getting started</a>) does: on a crash it flushes the log with the crashing thread's backtrace, and on Windows it can open a small reporter window that saves a dump. Add it to any project you hand to someone else.</p>
 <p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> The "is a debugger attached" check behind the break-on-error macro lives in <span class="tt"><a class="el" href="debugger_8cpp.html">engine/src/toast/debugger.cpp</a></span>. It's cached for 250 ms, so logging many errors in a row doesn't query the OS each time. Backtraces are captured on the logging thread and symbolized later on a worker, so a log call stays cheap; the first symbolization on Windows is slow because PDBs load lazily.  </div></p>
 <h2 class="doxsection"><a class="anchor" id="where-to-go-next-1"></a>
@@ -249,6 +359,7 @@ Where to go next</h2>
 <li><a class="el" href="editor_manual_logs.html" title="Logs">Logs</a> covers the Logs panel in detail.</li>
 <li><a class="el" href="manual_console.html" title="The console">The console</a> covers every console command and adding your own.</li>
 <li><a class="el" href="scripting_debugging.html" title="Debugging scripts">Debugging scripts</a> covers script errors, the "does nothing" checklist, Lua profiling.</li>
+<li><a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a> covers the debugger in detail.</li>
 <li><a class="el" href="tools_log_server.html" title="The log server">The log server</a> covers running and configuring the log server.</li>
 </ul>
 <p>Next: <a class="el" href="start_shipping.html" title="Building and shipping">Building and shipping</a> </p>
@@ -268,7 +379,7 @@ Where to go next</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="getting_started.html">Getting started</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

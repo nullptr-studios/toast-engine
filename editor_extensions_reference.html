@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('editor_extensi
 <div class="textblock"><p>Every type an extension touches, member by member, on both sides of the editor. The other extension pages explain how to use them with real examples. This one is for when you know what you want and need the exact name, the default or the thread. The C# types live in <span class="tt">toast-editor/app/Extensions/EditorExtension.cs</span> (plus <span class="tt">BaseAsset</span> in <span class="tt">app/Assets/Types/</span> and <span class="tt">IAutosavable</span> in <span class="tt">app/Workspace/AutosaveService.cs</span>). The C++ ones are in <span class="tt">toast-editor/include/editor/</span>.</p>
 <p>Everything on the C# side runs on Avalonia's UI thread unless a row says otherwise. Everything on the C++ side runs on the engine tick thread, which in the editor is a separate thread from the UI.</p>
 <div class="dotgraph">
-<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_b602055db720eb31b5c3cb4b461f4bf5.svg" width="1439" height="886"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_6cd605ea91c97b159d50df31864aae72.svg" width="1439" height="958"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <h2 class="doxsection"><a class="anchor" id="ieditorextension"></a>
 IEditorExtension</h2>
 <p>The entry point. The editor creates one instance of the first public, non-abstract class in your assembly that implements it.</p>
@@ -174,19 +174,52 @@ IEditorHost</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">AddToolbarItem(string id, Func&lt;Control&gt; create, int order = 0)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">A control on every scene tab's toolbar. <span class="tt">create</span> runs once per toolbar. Lower <span class="tt">order</span> first, ties by id  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">AddFieldAccessory(string id, Func&lt;IInspectorField, Control?&gt; create, int order = 0)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">A small control to the right of Inspector fields and array elements. <span class="tt">create</span> runs per field and returns <span class="tt">null</span> for the ones it has nothing for. Lower <span class="tt">order</span> first, ties by id  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">AddFieldLock(Func&lt;IInspectorField, bool&gt; locked)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Inspector fields are read-only while <span class="tt">locked</span> returns true. A locked array can't be resized or reordered; its elements are asked about one by one  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">RefreshInspector()</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Asks every accessory factory and lock again. Any thread  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">AddAssetCompatibility(string slotType, string acceptedType)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Asset fields of <span class="tt">slotType</span> also accept <span class="tt">acceptedType</span>, in drag and drop and the picker  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">AddSettingsPanel(string pageKey, Func&lt;Control&gt; create)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">A panel at the top of a Project Settings page. <span class="tt">create</span> runs every time the page is shown  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">AddBuildStep(string name, Func&lt;GameBuild, Task&gt; run)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Runs after the last step of a game build. <span class="tt">GameBuild</span> has <span class="tt">OutputDir</span>, <span class="tt">Release</span> and <span class="tt">Log</span>. An exception fails the build  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">Export&lt;TDelegate&gt;(string function, string? extensionId = null)</span>  </td><td class="markdownTableBodyNone"><span class="tt">TDelegate?</span>  </td><td class="markdownTableBodyNone">Binds a C export of your native module, or another extension's. <span class="tt">null</span> when the module or export isn't there. Look it up per call: a native hot reload frees the old module  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">OnTickThread&lt;T&gt;(Func&lt;T&gt; work)</span>  </td><td class="markdownTableBodyNone"><span class="tt">T</span>  </td><td class="markdownTableBodyNone">Runs <span class="tt">work</span> on the engine tick thread and blocks until it's done  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">Export&lt;TDelegate&gt;(string function, string? extensionId = null)</span>  </td><td class="markdownTableBodyNone"><span class="tt">TDelegate?</span>  </td><td class="markdownTableBodyNone">Binds a C export of your native module, or another extension's. <span class="tt">null</span> when the module or export isn't there. Look it up per call: a native hot reload frees the old module  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">OnTickThread&lt;T&gt;(Func&lt;T&gt; work)</span>  </td><td class="markdownTableBodyNone"><span class="tt">T</span>  </td><td class="markdownTableBodyNone">Runs <span class="tt">work</span> on the engine tick thread and blocks until it's done  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">Log(string message)</span> / <span class="tt">LogWarning(string message)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Writes to the editor log, prefixed with <span class="tt">[&lt;extension id&gt;]</span>  </td></tr>
 </table>
 <dl class="section warning"><dt>Warning</dt><dd>Tools, toolbar items and settings panels are announced once, right after <span class="tt">Register</span> returns. Adding one later stores it, but nothing shows until the next load.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="iinspectorfield"></a>
+IInspectorField</h2>
+<p>What <span class="tt">AddFieldAccessory</span> and <span class="tt">AddFieldLock</span> get: a field of the inspected node, or one element of an array field. UI thread only. It works until the control leaves the Inspector.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Member  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">NodeUid</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">The inspected node, the primary one when several are selected  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">ParameterName</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Reflected field name, or <span class="tt">&lt;script index&gt;:&lt;path&gt;</span> for a script variable. An element has its array's  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Label</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">The name in the Inspector  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">IsLua</span>  </td><td class="markdownTableBodyNone"><span class="tt">bool</span>  </td><td class="markdownTableBodyNone">A script variable  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">ReadOnly</span>  </td><td class="markdownTableBodyNone"><span class="tt">bool</span>  </td><td class="markdownTableBodyNone">Declared read-only. Locks don't change it  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Kind</span>  </td><td class="markdownTableBodyNone"><span class="tt">WidgetKind</span>  </td><td class="markdownTableBodyNone">The widget; the element's own for an element, <span class="tt">Array</span> for a whole array  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">ElementIndex</span>  </td><td class="markdownTableBodyNone"><span class="tt">int?</span>  </td><td class="markdownTableBodyNone">Place in the array, <span class="tt">null</span> for a whole field  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Value</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Engine text, like <span class="tt">1 0.5 0</span>. Rotations are Euler degrees  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">HasAttribute(string name)</span>  </td><td class="markdownTableBodyNone"><span class="tt">bool</span>  </td><td class="markdownTableBodyNone">Whether the C++ field has a reflection attribute. Always false for script variables  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">ValueChanged</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="namespaceevent.html" title="Typed events, their listeners and the per-frame dispatch.">event</a> Action</span>  </td><td class="markdownTableBodyNone">The value changed, from either side. A whole array only raises it when items come or go  </td></tr>
+</table>
 <h2 class="doxsection"><a class="anchor" id="toasttool"></a>
 ToastTool</h2>
 <p>A panel. Subclass it and pass an instance to <span class="tt">AddToastTool</span>.</p>
@@ -461,6 +494,17 @@ C++: IWorkspaceHost</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">void setRulerSnapStep(float step)</span>  </td><td class="markdownTableBodyNone">Spacing of the ruler's tick marks (mafia-voxels sets it to its voxel size)  </td></tr>
 </table>
+<h2 class="doxsection"><a class="anchor" id="c-icapturehooks"></a>
+C++: ICaptureHooks</h2>
+<p>In <span class="tt"><a class="el" href="capture__hooks_8hpp.html" title="Keeps an extension&#39;s previewed values out of saves and undo.">editor/capture_hooks.hpp</a></span>, service name <span class="tt">editor.capture_hooks</span>. It comes and goes with <span class="tt">IWorkspaceHost</span>, and is <span class="tt">nullptr</span> in an editor from before it existed, so check it.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Member  </th><th class="markdownTableHeadNone">Notes  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d" title="Unsigned 64-bit integer.">u64</a> registerCaptureHook(CaptureHook)</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="elRef" href="https://en.cppreference.com/w/cpp/utility/functional/function.html">std::function</a>&lt;void(IWorkspace&amp;, CapturePhase)&gt;</span>, called with <span class="tt">before</span> and <span class="tt">after</span> around everything that reads a scene to keep it: save, autosave, undo steps, Play, copy, duplicate, promote, prefab reload. Pairs never nest for one workspace  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">void unregisterCaptureHook(u64 id)</span>  </td><td class="markdownTableBodyNone">Removes a hook  </td></tr>
+</table>
 <h2 class="doxsection"><a class="anchor" id="c-iworkspace"></a>
 C++: IWorkspace</h2>
 <p>One open tab as an extension sees it.</p>
@@ -612,7 +656,7 @@ C++: IViewport and CameraView</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="editor_manual.html">The editor</a></li><li class="navelem"><a href="editor_manual_extensions.html">Writing editor extensions in C#</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

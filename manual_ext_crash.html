@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -177,7 +177,7 @@ sequenceDiagram
 </p>
 <p>A few details explain the odd-looking steps. The reporter process is started <em>suspended</em> when the extension initializes, inside a job object that kills it if the game dies first. Creating a process from a crashed one can hang on the heap lock, while resuming a suspended one allocates nothing. The log flush runs on a fresh thread because the crashed thread may hold the logger's lock, or have no stack left after a stack overflow; the crashed thread waits at most a second and a half and then moves on regardless. Only one thread reports; a second thread crashing during the report just sleeps, and a crash inside the report itself terminates the process at once.</p>
 <p>The crashed process stays frozen while the window is open, which is what lets the reporter read its memory. The window resolves symbols for the crashed thread (that takes a few seconds with the engine's PDBs), then shows the reason, the faulting function and the whole stack. <b>Copy</b> puts that report on the clipboard, ready to paste into a bug. <b>Save full dump</b> writes the dump, plus the same report as a <span class="tt">.txt</span> next to it, and <b>Open folder</b> shows it in Explorer. Nothing is written until you click: a full dump of the editor takes a while and a lot of disk. Set <span class="tt">TOAST_CRASH_REPORTER_AUTODUMP=1</span> to save one every time without asking, for unattended runs. <b>Close</b> lets the process die.</p>
-<p>The dump is a full-memory minidump named <span class="tt">&lt;process&gt;_&lt;pid&gt;_&lt;yyyyMMdd_HHmmss&gt;.dmp</span>. Full memory makes it big (as big as the process's working set, often gigabytes for the editor), and it makes it useful: every heap object is in it. Open it in Visual Studio or WinDbg with the matching PDBs. Extensions run from shadow copies under <span class="tt">.toast/cache/extensions/&lt;id&gt;/.loaded/&lt;n&gt;</span>, and their PDBs are copied next to them, so the debugger finds them there as long as you haven't rebuilt since.</p>
+<p>The dump is a full-memory minidump named <span class="tt">&lt;process&gt;_&lt;pid&gt;_&lt;yyyyMMdd_HHmmss&gt;.dmp</span>. Full memory makes it big (as big as the process's working set, often gigabytes for the editor), and it makes it useful: every heap object is in it. Open it in Visual Studio or WinDbg with the matching PDBs. Extensions run from shadow copies under <span class="tt">.toast/cache/extensions/&lt;id&gt;/.loaded/&lt;pid&gt;-&lt;n&gt;</span>, and their PDBs are copied next to them, so the debugger finds them there as long as you haven't rebuilt since.</p>
 <p>With <span class="tt">crash.open_reporter</span> off, or with no reporter found, the vectored handler only flushes the log and lets the exception continue, and the process dies without a dump from us. A <span class="tt"><a class="elRef" href="https://en.cppreference.com/w/cpp/error/terminate.html">std::terminate</a></span> in that mode flushes and calls <span class="tt">abort()</span>.</p>
 <div class="image">
 <object type="image/svg+xml" data="memory_crash_reporter.svg" style="pointer-events: none;"></object>
@@ -221,7 +221,7 @@ Testing it</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li><li class="navelem"><a href="manual_official_extensions.html">Official extensions</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

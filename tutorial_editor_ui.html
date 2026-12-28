@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -316,7 +316,7 @@ Step 6: actions that can be undone</h2>
 <div class="fragment"><div class="line"><span class="comment">// Collects first, then changes: enabling a node walks its children, so we don&#39;t mutate the tree we iterate.</span></div>
 <div class="line"><span class="keywordtype">void</span> collectOfType(<span class="keyword">const</span> toast::Box&lt;toast::Node&gt;&amp; node, std::string_view type, std::vector&lt;toast::Box&lt;toast::Node&gt;&gt;&amp; out) {</div>
 <div class="line">    <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>-&gt;info() != <span class="keyword">nullptr</span> &amp;&amp; <a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>-&gt;info()-&gt;type == type) {</div>
-<div class="line">        out.push_back(node);</div>
+<div class="line">        <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.push_back(node);</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">const</span> toast::Box&lt;toast::Node&gt;&amp; child : <a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>-&gt;children()) {</div>
 <div class="line">        <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="node_8hpp.html#af7be828d88e296a19a779b9a4b9a42a2a1b7d5726533ab525a8760351e9b5e415">child</a>.exists()) {</div>
@@ -507,7 +507,7 @@ Going further</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

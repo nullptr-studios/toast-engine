@@ -1,0 +1,9 @@
+<map id="scripting::debug::LuaDebugger::onError" name="scripting::debug::LuaDebugger::onError">
+<area shape="rect" id="Node000001" title="Reports a script error, from a message handler, while the failed frames still exist." alt="" coords="427,29,646,74"/>
+<area shape="rect" id="Node000002" href="$namespacescripting_1_1__detail.html#a30cf05813db59b6cb006cd54dd780594" title="Message handler for pcallTraceback(): turns the error into &quot;message + stack traceback&quot;." alt="" coords="235,29,379,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="408,52,380,54,379,49,414,52"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="340,14,328,10,307,8,287,10,275,15,270,21,271,30,267,27,265,19,272,10,286,5,307,3,330,5,345,14"/>
+<area shape="rect" id="Node000003" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="5,38,187,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="217,52,187,54,187,49,222,51"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="130,23,119,19,96,16,74,18,62,23,59,29,65,37,59,37,54,29,59,19,73,13,96,11,121,14,136,22"/>
+</map>

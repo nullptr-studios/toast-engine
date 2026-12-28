@@ -153,20 +153,20 @@
 </a>
 </g>
 </g>
-<!-- Node228 -->
-<g id="Node000228" class="node">
-<title>Node228</title>
-<g id="a_Node000228"><a xlink:href="classtoast_1_1INodeOwner.html#a005907f8a1e71f5fd8aaaa618946e97e" target="_top" xlink:title="Recomputes the world transform of every Node3D under root, parents first.">
+<!-- Node243 -->
+<g id="Node000243" class="node">
+<title>Node243</title>
+<g id="a_Node000243"><a xlink:href="classtoast_1_1INodeOwner.html#a005907f8a1e71f5fd8aaaa618946e97e" target="_top" xlink:title="Recomputes the world transform of every Node3D under root, parents first.">
 <polygon fill="white" stroke="#666666" points="270.88,-84.12 158.12,-84.12 158.12,-50.62 270.88,-50.62 270.88,-84.12"/>
 <text xml:space="preserve" text-anchor="start" x="166.12" y="-70.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="214.5" y="-57.88" font-family="Helvetica,sans-Serif" font-size="10.00">updateTransforms</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node228 -->
-<g id="edge28_Node000001_Node000228" class="edge">
-<title>Node1&#45;&gt;Node228</title>
-<g id="a_edge28_Node000001_Node000228"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node243 -->
+<g id="edge28_Node000001_Node000243" class="edge">
+<title>Node1&#45;&gt;Node243</title>
+<g id="a_edge28_Node000001_Node000243"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M56.12,-291.68C69.22,-268.07 102.23,-209.97 134.5,-164.38 152.29,-139.24 174.61,-112.19 190.98,-93.05"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="193.63,-95.35 197.51,-85.49 188.33,-90.77 193.63,-95.35"/>
 </a>
@@ -475,39 +475,39 @@
 </a>
 </g>
 </g>
-<!-- Node223 -->
-<g id="Node000223" class="node">
-<title>Node223</title>
-<g id="a_Node000223"><a xlink:href="classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" target="_top" xlink:title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it.">
+<!-- Node238 -->
+<g id="Node000238" class="node">
+<title>Node238</title>
+<g id="a_Node000238"><a xlink:href="classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" target="_top" xlink:title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it.">
 <polygon fill="#fff0f0" stroke="red" points="469.5,-181.12 354.5,-181.12 354.5,-147.62 469.5,-147.62 469.5,-181.12"/>
 <text xml:space="preserve" text-anchor="start" x="362.5" y="-167.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="412" y="-154.88" font-family="Helvetica,sans-Serif" font-size="10.00">::planFor</text>
 </a>
 </g>
 </g>
-<!-- Node37&#45;&gt;Node223 -->
-<g id="edge26_Node000037_Node000223" class="edge">
-<title>Node37&#45;&gt;Node223</title>
-<g id="a_edge26_Node000037_Node000223"><a xlink:title=" ">
+<!-- Node37&#45;&gt;Node238 -->
+<g id="edge26_Node000037_Node000238" class="edge">
+<title>Node37&#45;&gt;Node238</title>
+<g id="a_edge26_Node000037_Node000238"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M272.31,-182.82C294.3,-179.9 319.66,-176.52 342.64,-173.47"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="343.1,-176.94 352.55,-172.15 342.17,-170 343.1,-176.94"/>
 </a>
 </g>
 </g>
-<!-- Node225 -->
-<g id="Node000225" class="node">
-<title>Node225</title>
-<g id="a_Node000225"><a xlink:href="classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" target="_top" xlink:title="Runs one wave through runJobs() and waits for it.">
+<!-- Node240 -->
+<g id="Node000240" class="node">
+<title>Node240</title>
+<g id="a_Node000240"><a xlink:href="classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" target="_top" xlink:title="Runs one wave through runJobs() and waits for it.">
 <polygon fill="#fff0f0" stroke="red" points="469.5,-129.12 354.5,-129.12 354.5,-95.62 469.5,-95.62 469.5,-129.12"/>
 <text xml:space="preserve" text-anchor="start" x="362.5" y="-115.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="412" y="-102.88" font-family="Helvetica,sans-Serif" font-size="10.00">::runWave</text>
 </a>
 </g>
 </g>
-<!-- Node37&#45;&gt;Node225 -->
-<g id="edge27_Node000037_Node000225" class="edge">
-<title>Node37&#45;&gt;Node225</title>
-<g id="a_edge27_Node000037_Node000225"><a xlink:title=" ">
+<!-- Node37&#45;&gt;Node240 -->
+<g id="edge27_Node000037_Node000240" class="edge">
+<title>Node37&#45;&gt;Node240</title>
+<g id="a_edge27_Node000037_Node000240"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M250.81,-173.17C273.34,-162.5 303.31,-148.87 330.5,-138.38 334.89,-136.68 339.45,-135 344.06,-133.36"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="345.12,-136.69 353.42,-130.11 342.83,-130.08 345.12,-136.69"/>
 </a>
@@ -522,28 +522,28 @@
 </a>
 </g>
 </g>
-<!-- Node228&#45;&gt;Node36 -->
-<g id="edge29_Node000228_Node000036" class="edge">
-<title>Node228&#45;&gt;Node36</title>
-<g id="a_edge29_Node000228_Node000036"><a xlink:title=" ">
+<!-- Node243&#45;&gt;Node36 -->
+<g id="edge29_Node000243_Node000036" class="edge">
+<title>Node243&#45;&gt;Node36</title>
+<g id="a_edge29_Node000243_Node000036"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M271.26,-51.12C300.85,-42.49 336.78,-32.01 364.8,-23.85"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="365.43,-27.31 374.05,-21.15 363.47,-20.59 365.43,-27.31"/>
 </a>
 </g>
 </g>
-<!-- Node229 -->
-<g id="Node000229" class="node">
-<title>Node229</title>
-<g id="a_Node000229"><a xlink:href="classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" target="_top" xlink:title="Reconciles local and world values with the matrices.">
+<!-- Node244 -->
+<g id="Node000244" class="node">
+<title>Node244</title>
+<g id="a_Node000244"><a xlink:href="classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" target="_top" xlink:title="Reconciles local and world values with the matrices.">
 <polygon fill="#fff0f0" stroke="red" points="493.5,-77.75 330.5,-77.75 330.5,-57 493.5,-57 493.5,-77.75"/>
 <text xml:space="preserve" text-anchor="middle" x="412" y="-64.25" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Node3D::syncTransform</text>
 </a>
 </g>
 </g>
-<!-- Node228&#45;&gt;Node229 -->
-<g id="edge31_Node000228_Node000229" class="edge">
-<title>Node228&#45;&gt;Node229</title>
-<g id="a_edge31_Node000228_Node000229"><a xlink:title=" ">
+<!-- Node243&#45;&gt;Node244 -->
+<g id="edge31_Node000243_Node000244" class="edge">
+<title>Node243&#45;&gt;Node244</title>
+<g id="a_edge31_Node000243_Node000244"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M271.26,-67.38C286.12,-67.38 302.57,-67.38 318.82,-67.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="318.5,-70.88 328.49,-67.38 318.49,-63.88 318.5,-70.88"/>
 </a>

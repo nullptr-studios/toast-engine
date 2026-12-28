@@ -1,0 +1,15 @@
+<map id="engine/src/toast/scripting/debug/lua_debugger.hpp" name="engine/src/toast/scripting/debug/lua_debugger.hpp">
+<area shape="rect" id="Node000001" title="Stops, steps and inspects scripts on every interpreter." alt="" coords="319,5,504,50"/>
+<area shape="rect" id="Node000002" href="$debug__block_8cpp.html" title=" " alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="320,57,174,100,172,95,324,53"/>
+<area shape="rect" id="Node000003" href="$debug__server_8hpp.html" title="Serves the Lua debugger over the Debug Adapter Protocol, on localhost only." alt="" coords="215,98,400,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="378,59,334,100,331,95,373,62"/>
+<area shape="rect" id="Node000006" href="$lua__debugger_8cpp.html" title=" " alt="" coords="424,98,609,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="449,58,494,98,489,97,447,63"/>
+<area shape="rect" id="Node000007" href="$lua__util_8cpp.html" title=" " alt="" coords="633,98,819,143"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="501,52,653,97,648,98,501,57"/>
+<area shape="rect" id="Node000004" href="$debug__host_8cpp.html" title=" " alt="" coords="109,191,295,235"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="273,152,229,192,226,188,268,154"/>
+<area shape="rect" id="Node000005" href="$debug__server_8cpp.html" title=" " alt="" coords="319,191,504,235"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="344,150,389,191,384,190,342,155"/>
+</map>

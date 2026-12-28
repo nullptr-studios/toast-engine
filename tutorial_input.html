@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -324,16 +324,16 @@ Step 5: names for controls</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">auto</span> parseControl(std::string_view name, Control&amp; out) -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297">name</a>.size() == 6 &amp;&amp; <a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297">name</a>.starts_with(<span class="stringliteral">&quot;mouse&quot;</span>) &amp;&amp; name[5] &gt;= <span class="charliteral">&#39;1&#39;</span> &amp;&amp; name[5] &lt;= <span class="charliteral">&#39;5&#39;</span>) {</div>
-<div class="line">        out = {Control::Device::mouse, <a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297">name</a>[5] - <span class="charliteral">&#39;0&#39;</span>};</div>
+<div class="line">        <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a> = {Control::Device::mouse, <a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297">name</a>[5] - <span class="charliteral">&#39;0&#39;</span>};</div>
 <div class="line">        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982ab068931cc450442b63f5b3d276ea4297">name</a>.size() == 1 &amp;&amp; std::isprint(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(name[0]))) {</div>
-<div class="line">        out = {Control::Device::key, std::tolower(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(name[0]))};</div>
+<div class="line">        <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a> = {Control::Device::key, std::tolower(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(name[0]))};</div>
 <div class="line">        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">auto</span> [n, code] : k_named) {</div>
 <div class="line">        <span class="keywordflow">if</span> (n == name) {</div>
-<div class="line">            out = {Control::Device::key, code};</div>
+<div class="line">            <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a> = {Control::Device::key, code};</div>
 <div class="line">            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">        }</div>
 <div class="line">    }</div>
@@ -549,7 +549,7 @@ Going further</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

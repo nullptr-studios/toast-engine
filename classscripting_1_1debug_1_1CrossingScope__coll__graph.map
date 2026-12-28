@@ -1,0 +1,7 @@
+<map id="scripting::debug::CrossingScope" name="scripting::debug::CrossingScope">
+<area shape="rect" id="Node000001" title="Records a call from Lua into C++ for as long as it lives." alt="" coords="17,106,207,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,99,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,44,85,81,100,106,95,106,81,83,64,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="122,5,224,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,46,146,83,130,107,127,104,142,81,160,49"/>
+</map>

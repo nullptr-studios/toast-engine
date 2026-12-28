@@ -1,0 +1,5 @@
+<map id="scripting::debug::LuaDebugger::waitForOthers" name="scripting::debug::LuaDebugger::waitForOthers">
+<area shape="rect" id="Node000001" title="Keeps the thread here, unreported, while another one is stopped." alt="" coords="5,5,225,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#aebf137ed27bc9ae46aeb6d4885660bd8" title="Answers questions on a parked thread until it&#39;s released." alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,25,260,28,254,28,225,30"/>
+</map>

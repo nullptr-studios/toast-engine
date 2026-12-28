@@ -14,8 +14,8 @@
 <area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="228,196,171,215,168,210,232,192"/>
 <area shape="rect" id="Node000010" href="$classscripting_1_1LuaCallback.html#a82ce12945d3382b63615de5d45000ae6" title="Calls the function with no arguments, ignoring its result." alt="" coords="12,283,176,327"/>
 <area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="220,326,177,320,176,315,225,324"/>
-<area shape="rect" id="Node000157" href="$classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" title="Calls the function and reads a boolean result, never queues." alt="" coords="12,352,176,397"/>
-<area shape="poly" id="edge8_Node000009_Node000157" title=" " alt="" coords="220,356,177,364,176,359,224,354"/>
-<area shape="rect" id="Node000158" href="$classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="11,421,177,466"/>
-<area shape="poly" id="edge9_Node000009_Node000158" title=" " alt="" coords="265,369,184,411,156,423,154,418,182,407,260,370"/>
+<area shape="rect" id="Node000159" href="$classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" title="Calls the function and reads a boolean result, never queues." alt="" coords="12,352,176,397"/>
+<area shape="poly" id="edge8_Node000009_Node000159" title=" " alt="" coords="220,356,177,364,176,359,224,354"/>
+<area shape="rect" id="Node000160" href="$classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" title="Calls the function with one argument and reads a boolean result, never queues." alt="" coords="11,421,177,466"/>
+<area shape="poly" id="edge9_Node000009_Node000160" title=" " alt="" coords="265,369,184,411,156,423,154,418,182,407,260,370"/>
 </map>

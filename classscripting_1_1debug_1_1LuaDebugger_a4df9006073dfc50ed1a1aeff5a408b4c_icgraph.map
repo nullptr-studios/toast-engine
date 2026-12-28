@@ -1,0 +1,6 @@
+<map id="scripting::debug::LuaDebugger::armStepIn" name="scripting::debug::LuaDebugger::armStepIn">
+<area shape="rect" id="Node000001" title="Makes the interpreter stop at its next line." alt="" coords="243,29,462,74"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1CrossingScope.html#aa3100bc4730ccc0d9074fb6b7fd6b1d9" title="Closes the crossing, unless it only refined an outer one, and does what toast&#45;dap asked for in DebugB..." alt="" coords="5,29,195,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,52,195,54,195,49,230,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="140,14,126,10,100,8,76,10,62,15,56,21,57,29,52,28,51,19,59,10,75,5,100,3,127,5,145,14"/>
+</map>

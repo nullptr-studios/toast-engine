@@ -1,0 +1,26 @@
+var window__graphics_8cpp =
+[
+    [ "toast::window::_detail::Request", "structtoast_1_1window_1_1__detail_1_1Request.html", "structtoast_1_1window_1_1__detail_1_1Request" ],
+    [ "toast::window::_detail::Context", "structtoast_1_1window_1_1__detail_1_1Context.html", "structtoast_1_1window_1_1__detail_1_1Context" ],
+    [ "toast::window::_detail::State", "structtoast_1_1window_1_1__detail_1_1State.html", "structtoast_1_1window_1_1__detail_1_1State" ],
+    [ "toast::window::_detail::state", "window__graphics_8cpp.html#ac3956ee7e3938bfdc39d609799e41086", null ],
+    [ "toast::window::_detail::apiName", "window__graphics_8cpp.html#a66271038798e4950c8510d6741ae945c", null ],
+    [ "toast::window::_detail::applyAttributes", "window__graphics_8cpp.html#ae2699a0fd1b9caaecb44be453019033e", null ],
+    [ "toast::window::_detail::request", "window__graphics_8cpp.html#ae1aa6bcbf06bfa1d75167fe320051191", null ],
+    [ "toast::window::_detail::createHidden", "window__graphics_8cpp.html#a6268b8ce9605931804f28802078101cf", null ],
+    [ "toast::window::graphics::initVideo", "window__graphics_8cpp.html#a2f36c79d91d56f650915c1e6586da4d7", null ],
+    [ "toast::window::graphics::prepareWindow", "window__graphics_8cpp.html#acf457d61428a520a5da4f3253ea43602", null ],
+    [ "toast::window::graphics::windowOpened", "window__graphics_8cpp.html#a8f1df7018ba87d9d3097132a2ae4b91a", null ],
+    [ "toast::window::graphics::windowClosed", "window__graphics_8cpp.html#a03d08b222deb33052519c51e6aa53e93", null ],
+    [ "toast::window::requestOpenGL", "window_8hpp.html#a4341e5da0f64338dcd33e5b413012e00", null ],
+    [ "toast::window::requestPlain", "window_8hpp.html#acf02670a7d04297cd985b22dff6b0f4d", null ],
+    [ "toast::window::graphicsApi", "window_8hpp.html#a310d8967c449821051df91856afa1d5b", null ],
+    [ "toast::window::createGlContext", "window_8hpp.html#ac6e73a55818b13fee70b2c7e383a3c64", null ],
+    [ "toast::window::destroyGlContext", "window_8hpp.html#a34b0a586d3ea9618921ce20f77a33d70", null ],
+    [ "toast::window::makeGlCurrent", "window_8hpp.html#a6162f651f0d93bf75eebe1678f710c4f", null ],
+    [ "toast::window::glProcAddress", "window_8hpp.html#a72a6792d3d921d33677d58f35acd2278", null ],
+    [ "toast::window::swapBuffers", "window_8hpp.html#a1493eb182b37caf95168e51e82243322", null ],
+    [ "toast::window::setSwapInterval", "window_8hpp.html#ad68f374f7ff8e3a4c8f7612d490dad4f", null ],
+    [ "toast::window::nativeHandle", "window_8hpp.html#a3b2d7826f393c2fe013e7a26dcfd7f25", null ],
+    [ "toast::window::presentPixels", "window_8hpp.html#ab10d030ae05d8376c7c5374146f92545", null ]
+];

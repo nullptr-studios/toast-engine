@@ -2,8 +2,8 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,89,183,134"/>
 <area shape="rect" id="Node000002" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="231,67,433,95"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,98,218,95,212,97,184,103"/>
-<area shape="rect" id="Node000187" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="243,119,420,163"/>
-<area shape="poly" id="edge8_Node000001_Node000187" title=" " alt="" coords="183,120,230,128,225,128,183,125"/>
+<area shape="rect" id="Node000203" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="243,119,420,163"/>
+<area shape="poly" id="edge8_Node000001_Node000203" title=" " alt="" coords="183,120,230,128,225,128,183,125"/>
 <area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="293,66,286,58,292,49,307,43,332,41,359,43,375,52,369,52,357,48,332,46,308,48,295,53,292,58,298,67"/>
 <area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#a363d60b51d83ef14173e4d83089e08a7" title="Reads a Lua array table into a typed std::vector, inferring the element type from element 1." alt="" coords="481,29,638,74"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="433,65,468,63,463,64,434,71"/>

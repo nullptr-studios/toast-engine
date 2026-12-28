@@ -122,20 +122,20 @@
 </a>
 </g>
 </g>
-<!-- Node157 -->
-<g id="Node000157" class="node">
-<title>Node157</title>
-<g id="a_Node000157"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#ac458e6f19fc26a37ef4a9429e0ed56ad" target="_top" xlink:title="Records an AnyConverter under a C++ type spelling (also without an MSVC class /struct /enum &#160;prefix).">
+<!-- Node159 -->
+<g id="Node000159" class="node">
+<title>Node159</title>
+<g id="a_Node000159"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#ac458e6f19fc26a37ef4a9429e0ed56ad" target="_top" xlink:title="Records an AnyConverter under a C++ type spelling (also without an MSVC class /struct /enum &#160;prefix).">
 <polygon fill="#fff0f0" stroke="red" points="126.25,-103.5 0,-103.5 0,-70 126.25,-70 126.25,-103.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-90" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="63.12" y="-77.25" font-family="Helvetica,sans-Serif" font-size="10.00">::registerAnyConverter</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node157 -->
-<g id="edge8_Node000003_Node000157" class="edge">
-<title>Node3&#45;&gt;Node157</title>
-<g id="a_edge8_Node000003_Node000157"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node159 -->
+<g id="edge8_Node000003_Node000159" class="edge">
+<title>Node3&#45;&gt;Node159</title>
+<g id="a_edge8_Node000003_Node000159"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M150.66,-86.75C142.72,-86.75 134.58,-86.75 126.62,-86.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="150.59,-90.25 160.59,-86.75 150.59,-83.25 150.59,-90.25"/>
 </a>
@@ -150,10 +150,10 @@
 </a>
 </g>
 </g>
-<!-- Node157&#45;&gt;Node157 -->
-<g id="edge9_Node000157_Node000157" class="edge">
-<title>Node157&#45;&gt;Node157</title>
-<g id="a_edge9_Node000157_Node000157"><a xlink:title=" ">
+<!-- Node159&#45;&gt;Node159 -->
+<g id="edge9_Node000159_Node000159" class="edge">
+<title>Node159&#45;&gt;Node159</title>
+<g id="a_edge9_Node000159_Node000159"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M87.88,-115.22C83.67,-118.99 75.42,-121.5 63.12,-121.5 40.64,-121.5 31.68,-113.12 36.25,-103.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="91.31,-115.88 89.72,-105.4 84.43,-114.58 91.31,-115.88"/>
 </a>

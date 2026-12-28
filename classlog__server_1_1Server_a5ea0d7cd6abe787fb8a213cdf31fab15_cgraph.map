@@ -1,0 +1,9 @@
+<map id="log_server::Server::serveEngine" name="log_server::Server::serveEngine">
+<area shape="rect" id="Node000001" title="Reads one engine until it leaves, and ends the session if it was the last." alt="" coords="5,28,145,72"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/program/_Exit.html#" title=" " alt="" coords="222,5,303,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,36,209,27,204,29,146,41"/>
+<area shape="rect" id="Node000003" href="$classlog__server_1_1Server.html#ad108972a594ec015f25ae1b5273b99af" title="Waits until every viewer&#39;s queue is empty, or 500 ms, whichever comes first." alt="" coords="193,57,332,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,58,180,66,175,66,145,63"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="380,57,525,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="332,77,367,79,362,79,333,82"/>
+</map>

@@ -59,7 +59,7 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" target="_top" xlink:title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten.">
-<polygon fill="white" stroke="#666666" points="472.5,-33.5 342.5,-33.5 342.5,0 472.5,0 472.5,-33.5"/>
+<polygon fill="#fff0f0" stroke="red" points="472.5,-33.5 342.5,-33.5 342.5,0 472.5,0 472.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="350.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">logging::_detail::unload</text>
 <text xml:space="preserve" text-anchor="middle" x="407.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">DbghelpSymbols</text>
 </a>

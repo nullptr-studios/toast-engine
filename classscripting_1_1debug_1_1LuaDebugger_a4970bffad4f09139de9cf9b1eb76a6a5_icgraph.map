@@ -1,0 +1,10 @@
+<map id="scripting::debug::LuaDebugger::resumeCoroutine" name="scripting::debug::LuaDebugger::resumeCoroutine">
+<area shape="rect" id="Node000001" title="Replaces coroutine.resume, to know which coroutines are running and hook them." alt="" coords="540,40,759,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a084bf1df0a2d2e69d29e90a56784a098" title="Starts debugging an interpreter." alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,46,492,45,492,39,527,46"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#a0f48c448cb3140912c2f9e47bde59e99" title="Stops debugging an interpreter and puts its coroutine library back." alt="" coords="273,75,492,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="527,78,493,85,492,80,522,79"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1721f91deb16ab5a4831b9286c489bbc" title="Every interpreter must be detached before." alt="" coords="5,40,225,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,45,226,51,225,45,260,43"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="254,81,225,79,225,74,260,81"/>
+</map>

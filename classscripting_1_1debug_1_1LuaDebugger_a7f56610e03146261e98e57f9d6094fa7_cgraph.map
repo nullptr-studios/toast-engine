@@ -1,0 +1,18 @@
+<map id="scripting::debug::LuaDebugger::hook" name="scripting::debug::LuaDebugger::hook">
+<area shape="rect" id="Node000001" title="The line hook installed on every armed state." alt="" coords="5,279,225,323"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a41e2642ae71b3caaf8924e18ec087da1" title="Decides whether a line stops." alt="" coords="273,179,492,223"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,276,309,228,304,230,178,281"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="807,244,1027,289"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="217,321,329,340,465,354,538,357,613,356,687,349,759,337,814,319,863,297,868,296,816,324,760,342,687,355,613,361,538,363,465,360,328,346,216,327"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#abe211338165ea1549a3b8c393c333d74" title="Checks the breakpoints on a line and writes the messages of those that only log." alt="" coords="540,5,759,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,176,460,119,498,87,539,60,553,55,548,58,541,65,501,92,463,123,405,180"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1LuaDebugger.html#a2130dd7f73b1d75dc4ec453f3c27f3c9" title="Counts the active calls on a state." alt="" coords="540,75,759,119"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="431,176,539,129,562,124,557,126,541,134,433,181"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1debug_1_1LuaDebugger.html#ae9598422917660d40cca12fce81864d8" title="Forgets the step running on the interpreter." alt="" coords="540,144,759,189"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="492,184,527,182,522,183,493,189"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1027c83ed8c08481e8c9dd1912eb3937" title="Reports a stop and keeps the thread here until it&#39;s resumed." alt="" coords="540,213,759,258"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="492,213,527,219,522,220,493,218"/>
+<area shape="rect" id="Node000014" href="$classscripting_1_1debug_1_1LuaDebugger.html#aa1d9cb4c5d868e00dd40139cfb1174bf" title="Keeps the thread here, unreported, while another one is stopped." alt="" coords="540,283,759,327"/>
+<area shape="poly" id="edge7_Node000002_Node000014" title=" " alt="" coords="432,221,541,268,562,278,556,277,539,273,431,227"/>
+<area shape="poly" id="edge5_Node000006_Node000011" title=" " alt="" coords="725,187,760,199,853,238,847,237,758,203,725,192"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="scripting::debug::BreakpointTable::setFunctions" name="scripting::debug::BreakpointTable::setFunctions">
+<area shape="rect" id="Node000001" title="Replaces every function breakpoint." alt="" coords="5,36,210,81"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1BreakpointTable.html#a4e236bf6773d8ab3e3e4c4c7065dae62" title="Finds the line a line breakpoint stops on." alt="" coords="510,5,714,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,50,495,32,494,37,210,55"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1BreakpointTable.html#adbe3811c471c94b9ccfee0d1cae7b2c8" title="Builds a new Snapshot from the requests and hands it to the hooks, keeping hit counts." alt="" coords="258,65,462,110"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="210,68,245,74,239,74,210,73"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1BreakpointTable.html#a91faf122d73790eff6c69d21e05d5078" title="Compiles a source, or returns it from the cache." alt="" coords="762,5,967,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="715,25,749,28,744,28,715,30"/>
+<area shape="poly" id="edge4_Node000005_Node000002" title=" " alt="" coords="456,62,498,55,503,54,457,67"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="544,74,680,102"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="462,85,531,88,526,88,462,90"/>
+</map>

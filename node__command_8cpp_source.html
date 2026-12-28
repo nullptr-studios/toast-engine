@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -1332,7 +1332,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('node__command_
 <div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>    }</div>
 <div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_classRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a> name : names) {</div>
 <div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>        <span class="keyword">const</span> <a class="code hl_struct" href="structtoast_1_1FunctionInfo.html">FunctionInfo</a>* method = <a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>.info()-&gt;getMethod(name);</div>
-<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>        <span class="keywordflow">if</span> (method == <span class="keyword">nullptr</span> || method-&gt;<a class="code hl_variable" href="structtoast_1_1FunctionInfo.html#a65eb4b8bfc24b8ec06d532ef88575ff1">parameters</a>.size() != 1) {</div>
+<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>        <span class="keywordflow">if</span> (method == <span class="keyword">nullptr</span> || method-&gt;parameters.size() != 1) {</div>
 <div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span>        }</div>
 <div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>        <a class="code hl_classRef" href="https://en.cppreference.com/w/cpp/utility/any.html">std::any</a> value;</div>
@@ -2106,7 +2106,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('node__command_
 <div class="ttc" id="afuzzy_8hpp_html"><div class="ttname"><a href="fuzzy_8hpp.html">fuzzy.hpp</a></div><div class="ttdoc">The subsequence matcher behind every console completion.</div></div>
 <div class="ttc" id="afuzzy_8hpp_html_acdcda52a4dcecc933930237abf96ab5c"><div class="ttname"><a href="fuzzy_8hpp.html#acdcda52a4dcecc933930237abf96ab5c">toast::console::fuzzyScore</a></div><div class="ttdeci">auto fuzzyScore(std::string_view pattern, std::string_view text) -&gt; std::optional&lt; int &gt;</div><div class="ttdoc">Scores how well pattern matches text as a case-insensitive subsequence.</div><div class="ttdef"><b>Definition</b> <a href="fuzzy_8hpp_source.html#l00033">fuzzy.hpp:33</a></div></div>
 <div class="ttc" id="aget_if_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/utility/variant/get_if.html">std::get_if</a></div><div class="ttdeci">T get_if(T... args)</div></div>
-<div class="ttc" id="agroup__api__editor__sdk_html_gga8660e6103de91c82973e6171b160e982a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982a599dcce2998a6b40b1e38e8c6006cb0a">event::HistoryConflictKind::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">The node type.</div><div class="ttdef"><b>Definition</b> <a href="workspace__events_8hpp_source.html#l01258">workspace_events.hpp:1258</a></div></div>
+<div class="ttc" id="agroup__api__editor__sdk_html_gga8660e6103de91c82973e6171b160e982a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982a599dcce2998a6b40b1e38e8c6006cb0a">event::HistoryConflictKind::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">The node type.</div><div class="ttdef"><b>Definition</b> <a href="workspace__events_8hpp_source.html#l01259">workspace_events.hpp:1259</a></div></div>
 <div class="ttc" id="agroup__api__ext__input_html_ga7296b9a94e0c1d165507d08d82d7c641"><div class="ttname"><a href="group__api__ext__input.html#ga7296b9a94e0c1d165507d08d82d7c641">input::value</a></div><div class="ttdeci">auto value(std::string_view action) -&gt; f32</div><div class="ttdoc">Returns an action&#39;s value as one number.</div><div class="ttdef"><b>Definition</b> <a href="input__api_8cpp_source.html#l00073">input_api.cpp:73</a></div></div>
 <div class="ttc" id="alimits_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/limits.html">limits</a></div></div>
 <div class="ttc" id="alock_guard_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/thread/lock_guard.html">std::lock_guard</a></div></div>
@@ -2220,7 +2220,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('node__command_
 <div class="ttc" id="astructscripting_1_1LuaVarDesc_html"><div class="ttname"><a href="structscripting_1_1LuaVarDesc.html">scripting::LuaVarDesc</a></div><div class="ttdoc">One script var as the inspector and the prefab serializer see it.</div><div class="ttdef"><b>Definition</b> <a href="script__schema_8hpp_source.html#l00072">script_schema.hpp:72</a></div></div>
 <div class="ttc" id="astructtoast_1_1FieldInfo_html"><div class="ttname"><a href="structtoast_1_1FieldInfo.html">toast::FieldInfo</a></div><div class="ttdoc">A reflected field ([[Reflect]] on a member), with a type-erased getter and setter.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00083">reflect.hpp:83</a></div></div>
 <div class="ttc" id="astructtoast_1_1FunctionInfo_html"><div class="ttname"><a href="structtoast_1_1FunctionInfo.html">toast::FunctionInfo</a></div><div class="ttdoc">A reflected method, callable with static or dynamic arguments.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00174">reflect.hpp:174</a></div></div>
-<div class="ttc" id="astructtoast_1_1FunctionInfo_html_a65eb4b8bfc24b8ec06d532ef88575ff1"><div class="ttname"><a href="structtoast_1_1FunctionInfo.html#a65eb4b8bfc24b8ec06d532ef88575ff1">toast::FunctionInfo::parameters</a></div><div class="ttdeci">std::span&lt; const ParameterInfo &gt; parameters</div><div class="ttdoc">Parameters in order.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00185">reflect.hpp:185</a></div></div>
 <div class="ttc" id="astructtoast_1_1NodeInfo_html"><div class="ttname"><a href="structtoast_1_1NodeInfo.html">toast::NodeInfo</a></div><div class="ttdoc">Everything reflection knows about one node type.</div><div class="ttdef"><b>Definition</b> <a href="reflect__node_8hpp_source.html#l00259">reflect_node.hpp:259</a></div></div>
 <div class="ttc" id="astructtoast_1_1ParameterInfo_html"><div class="ttname"><a href="structtoast_1_1ParameterInfo.html">toast::ParameterInfo</a></div><div class="ttdoc">One parameter of a reflected function.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00165">reflect.hpp:165</a></div></div>
 <div class="ttc" id="astructtoast_1_1UID_html"><div class="ttname"><a href="structtoast_1_1UID.html">toast::UID</a></div><div class="ttdoc">A 64-bit id, 0 means &quot;none&quot;.</div><div class="ttdef"><b>Definition</b> <a href="uid_8hpp_source.html#l00038">uid.hpp:38</a></div></div>
@@ -2271,7 +2270,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('node__command_
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>settings</b></li><li class="navelem"><b>console</b></li><li class="navelem"><a href="node__command_8cpp.html">node_command.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,7 @@
+<map id="toast_debug_start_game" name="toast_debug_start_game">
+<area shape="rect" id="Node000001" title="toast_debug_start() for a packaged game, which has no project folder to write in" alt="" coords="192,29,374,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="317,14,306,10,283,8,261,10,249,15,246,20,252,30,247,28,241,20,246,11,260,5,283,3,307,5,322,14"/>
+<area shape="rect" id="Node000002" href="$debug__host_8cpp.html#ab718a7af866770f8373550a9f7707abe" title="Starts the debug server on localhost and writes its info file, call it after toast_init()." alt="" coords="5,29,144,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,43,144,46,144,41,179,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="108,14,98,10,74,8,53,10,41,15,38,20,44,29,38,29,33,20,37,11,52,5,75,3,99,5,114,14"/>
+</map>

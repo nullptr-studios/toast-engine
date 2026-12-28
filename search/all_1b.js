@@ -11,7 +11,7 @@ var searchData=
   ['querydebugger_8',['queryDebugger',['../namespacelogging_1_1__detail.html#a3c81bc521e693b2e917f80e66361e9d4',1,'logging::_detail']]],
   ['querydisplayhdr_9',['queryDisplayHdr',['../classtoast_1_1SDLWindow.html#ac115845bf80d9cb5edea0890f4bb36ae',1,'toast::SDLWindow']]],
   ['queryinterface_10',['QueryInterface',['../classinput_1_1trackpad_1_1__detail_1_1ViewportHandler.html#a54caba8330d18f9e4341ceac87d26ec5',1,'input::trackpad::_detail::ViewportHandler']]],
-  ['queue_11',['queue',['https://en.cppreference.com/w/cpp/container/queue.html',1,'std::queue&lt; T &gt;'],['https://en.cppreference.com/w/cpp/header/queue.html',1,'(Global Namespace)'],['../structevent_1_1__detail_1_1Pool.html#a99532d015e132410e7f4d29a915c1680',1,'event::_detail::Pool::queue'],['https://en.cppreference.com/w/cpp/container/queue/queue.html',1,'std::queue::queue()'],['../tutorial_renderer_dx12.html#step-1-device-and-queue',1,'Step 1: device and queue']]],
+  ['queue_11',['queue',['https://en.cppreference.com/w/cpp/container/queue.html',1,'std::queue&lt; T &gt;'],['https://en.cppreference.com/w/cpp/header/queue.html',1,'(Global Namespace)'],['../structevent_1_1__detail_1_1Pool.html#a99532d015e132410e7f4d29a915c1680',1,'event::_detail::Pool::queue'],['https://en.cppreference.com/w/cpp/container/queue/queue.html',1,'std::queue::queue()']]],
   ['queue_3c_20std_3a_3amove_5fonly_5ffunction_3c_20void_28_29_3e_20_3e_12',['queue&lt; std::move_only_function&lt; void()&gt; &gt;',['https://en.cppreference.com/w/cpp/container/queue.html',1,'std']]],
   ['queue_5fmutex_13',['queue_mutex',['../namespaceevent_1_1__detail.html#ac7582a7a3a0da9348efd1f83a1792a62',1,'event::_detail']]],
   ['queuecallback_14',['queueCallback',['../classaudio_1_1MusicPlayer.html#a11811ac082c3f26e6168d2a9c472a090',1,'audio::MusicPlayer']]],
@@ -29,5 +29,6 @@ var searchData=
   ['quota_26',['quota',['../namespacesteam_1_1cloud.html#a592a7a8d9bc1a7946077bb0f00ec1113',1,'steam::cloud']]],
   ['quote_27',['quote',['../process_8cpp.html#aab2381b9abf566fe5016bc6134f1f03f',1,'toast::process::_detail::quote()'],['../text_8cpp.html#a7d17f21592520b4256d5e47734dc519f',1,'toast::params::_detail::quote()']]],
   ['quotearg_28',['quoteArg',['../upload_8cpp.html#af4102fb9a0b8b919894872f833b62985',1,'log_server::_detail']]],
-  ['quoted_29',['quoted',['https://en.cppreference.com/w/cpp/io/manip/quoted.html',1,'std']]]
+  ['quoted_29',['quoted',['https://en.cppreference.com/w/cpp/io/manip/quoted.html',1,'std']]],
+  ['quotetext_30',['quoteText',['../lua__debugger_8cpp.html#a8911b45d912a68f966bc6d0cfa1398dd',1,'scripting::debug::_detail']]]
 ];

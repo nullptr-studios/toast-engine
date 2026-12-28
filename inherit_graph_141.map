@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structinput_1_1__detail_1_1PadCode.html" title="A gamepad keycode." alt="" coords="5,5,176,33"/>
+<area shape="rect" id="Node000000" href="$classIDirectManipulationViewportEventHandler.html" title=" " alt="" coords="5,5,213,50"/>
+<area shape="rect" id="Node000001" href="$classinput_1_1trackpad_1_1__detail_1_1ViewportHandler.html" title="Receives DirectManipulation&#39;s callbacks for a tracker and passes them to its ViewportState." alt="" coords="261,5,432,50"/>
+<area shape="poly" id="edge342_Node000000_Node000001" title=" " alt="" coords="228,25,263,28,257,28,228,30"/>
 </map>

@@ -1,0 +1,7 @@
+<map id="scripting::debug::DebugFrame" name="scripting::debug::DebugFrame">
+<area shape="rect" id="Node000001" title="One Lua frame under a crossing." alt="" coords="5,128,222,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="40,5,89,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,46,68,76,76,103,97,128,91,128,72,106,62,77,62,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="113,5,215,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,46,137,105,124,130,120,126,132,103,154,49"/>
+</map>

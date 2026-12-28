@@ -57,20 +57,20 @@
 </a>
 </g>
 </g>
-<!-- Node65 -->
-<g id="Node000065" class="node">
-<title>Node65</title>
-<g id="a_Node000065"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" target="_top" xlink:title="Stores an entry (replacing one with the same path and name) and applies it everywhere.">
+<!-- Node66 -->
+<g id="Node000066" class="node">
+<title>Node66</title>
+<g id="a_Node000066"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#abe3105b3f37b8183c35b8ae683699ee0" target="_top" xlink:title="Stores an entry (replacing one with the same path and name) and applies it everywhere.">
 <polygon fill="#fff0f0" stroke="red" points="245.75,-33.5 145,-33.5 145,0 245.75,0 245.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="153" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="195.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::record</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node65 -->
-<g id="edge5_Node000001_Node000065" class="edge">
-<title>Node1&#45;&gt;Node65</title>
-<g id="a_edge5_Node000001_Node000065"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node66 -->
+<g id="edge5_Node000001_Node000066" class="edge">
+<title>Node1&#45;&gt;Node66</title>
+<g id="a_edge5_Node000001_Node000066"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M272.44,-36.18C263.58,-33.92 254.55,-31.61 245.96,-29.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="271.51,-39.56 282.06,-38.64 273.24,-32.77 271.51,-39.56"/>
 </a>
@@ -104,10 +104,10 @@
 </a>
 </g>
 </g>
-<!-- Node65&#45;&gt;Node65 -->
-<g id="edge6_Node000065_Node000065" class="edge">
-<title>Node65&#45;&gt;Node65</title>
-<g id="a_edge6_Node000065_Node000065"><a xlink:title=" ">
+<!-- Node66&#45;&gt;Node66 -->
+<g id="edge6_Node000066_Node000066" class="edge">
+<title>Node66&#45;&gt;Node66</title>
+<g id="a_edge6_Node000066_Node000066"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M218.39,-45.22C214.48,-48.99 206.81,-51.5 195.38,-51.5 174.47,-51.5 166.14,-43.12 170.39,-33.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="221.83,-45.86 220.1,-35.41 214.93,-44.65 221.83,-45.86"/>
 </a>

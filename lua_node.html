@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -137,7 +137,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('lua_node.html'
 <p><a class="anchor" id="lua_node_node"></a></p>
 <h2 class="doxsection"><a class="anchor" id="node"></a>
 Node</h2>
-<p>A handle to a node. It doesn't keep the node alive: when the node is destroyed the handle goes dead, exists() returns false, and most methods raise "node reference is dead". Hold on to handles across frames, but check exists() first. Reflected fields and methods of the node's C++ type are reachable as <span class="tt">node.field</span> (an <span class="tt">m_</span> prefix is optional) and <span class="tt">node:method()</span>. The built-in methods below always win over a field with the same name. A script's <span class="tt">self</span> is accepted anywhere a Node is: signal arguments, node fields (<span class="tt">door.opener = self</span>), method arguments, node lists. The one place it isn't is <span class="tt">==</span>: Lua never compares a table with a handle, and two handles to the same node aren't <span class="tt">==</span> either. Compare <span class="tt">a:uid() == b:uid()</span>.</p>
+<p>A handle to a node. It doesn't keep the node alive: when the node is destroyed the handle goes dead, exists() returns false, and most methods raise "node reference is dead". Hold on to handles across frames, but check exists() first.</p>
+<p>Reflected fields and methods of the node's C++ type are reachable as <span class="tt">node.field</span> (an <span class="tt">m_</span> prefix is optional) and <span class="tt">node:method()</span>. The built-in methods below always win over a field with the same name.</p>
+<p>A script's <span class="tt">self</span> is accepted anywhere a Node is: signal arguments, node fields (<span class="tt">door.opener = self</span>), method arguments, node lists. The one place it isn't is <span class="tt">==</span>: Lua never compares a table with a handle, and two handles to the same node aren't <span class="tt">==</span> either. Compare <span class="tt">a:uid() == b:uid()</span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
@@ -386,7 +388,7 @@ Curve</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="scripting.html">Scripting</a></li><li class="navelem"><a href="lua_api.html">Lua API reference</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

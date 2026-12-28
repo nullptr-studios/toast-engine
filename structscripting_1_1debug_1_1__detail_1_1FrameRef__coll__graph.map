@@ -1,0 +1,7 @@
+<map id="scripting::debug::_detail::FrameRef" name="scripting::debug::_detail::FrameRef">
+<area shape="rect" id="Node000001" title="A Lua frame that stays valid while its thread is parked." alt="" coords="41,106,178,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,99,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,44,100,105,95,106,65,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="123,5,213,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,45,123,107,119,104,151,48"/>
+</map>

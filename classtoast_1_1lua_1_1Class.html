@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -148,8 +148,8 @@ class toast::lua::Class&lt; T &gt;</div><p>Builder returned by <a class="el" hre
 <div class="line">        writeBind(l, self, key, value);       <span class="comment">// value is a stack slot</span></div>
 <div class="line">    });</div>
 <div class="ttc" id="abasic_string_view_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a></div></div>
-<div class="ttc" id="aclasstoast_1_1lua_1_1Class_html_a6d61784469f9d293ff963354ecb6403c"><div class="ttname"><a href="#a6d61784469f9d293ff963354ecb6403c">toast::lua::Class::index</a></div><div class="ttdeci">auto index(std::function&lt; i32(lua_State *, T &amp;, std::string_view)&gt; fn) -&gt; Class &amp;</div><div class="ttdoc">Handles reads of keys that aren&#39;t methods or properties.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01625">lua.hpp:1625</a></div></div>
-<div class="ttc" id="aclasstoast_1_1lua_1_1Class_html_a80cb8e501a7aad42df5cbfde9f86a225"><div class="ttname"><a href="#a80cb8e501a7aad42df5cbfde9f86a225">toast::lua::Class::newIndex</a></div><div class="ttdeci">auto newIndex(std::function&lt; void(lua_State *, T &amp;, std::string_view, i32)&gt; fn) -&gt; Class &amp;</div><div class="ttdoc">Handles assignments to keys without a property setter.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01642">lua.hpp:1642</a></div></div>
+<div class="ttc" id="aclasstoast_1_1lua_1_1Class_html_a6d61784469f9d293ff963354ecb6403c"><div class="ttname"><a href="#a6d61784469f9d293ff963354ecb6403c">toast::lua::Class::index</a></div><div class="ttdeci">auto index(std::function&lt; i32(lua_State *, T &amp;, std::string_view)&gt; fn) -&gt; Class &amp;</div><div class="ttdoc">Handles reads of keys that aren&#39;t methods or properties.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01654">lua.hpp:1654</a></div></div>
+<div class="ttc" id="aclasstoast_1_1lua_1_1Class_html_a80cb8e501a7aad42df5cbfde9f86a225"><div class="ttname"><a href="#a80cb8e501a7aad42df5cbfde9f86a225">toast::lua::Class::newIndex</a></div><div class="ttdeci">auto newIndex(std::function&lt; void(lua_State *, T &amp;, std::string_view, i32)&gt; fn) -&gt; Class &amp;</div><div class="ttdoc">Handles assignments to keys without a property setter.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01671">lua.hpp:1671</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_aec4a1429cc91fb7ff41599b263c348cc"><div class="ttname"><a href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a></div><div class="ttdeci">std::int32_t i32</div><div class="ttdoc">Signed 32-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00017">types.hpp:17</a></div></div>
 </div><!-- fragment --> <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -158,7 +158,7 @@ class toast::lua::Class&lt; T &gt;</div><p>Builder returned by <a class="el" hre
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01544">1544</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01572">1572</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a47caa599771ca99813876e2c7e31a0d0" name="a47caa599771ca99813876e2c7e31a0d0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a47caa599771ca99813876e2c7e31a0d0">&#9670;&#160;</a></span>Class()</h2>
@@ -198,11 +198,11 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01551">1551</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01579">1579</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01652">m_ns</a>, <a class="el" href="lua_8hpp_source.html#l01322">toast::lua::_detail::registerAny()</a>, and <a class="el" href="lua_8hpp_source.html#l00456">toast::lua::_detail::typeKey()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01681">m_ns</a>, <a class="el" href="lua_8hpp_source.html#l01332">toast::lua::_detail::registerAny()</a>, and <a class="el" href="lua_8hpp_source.html#l00457">toast::lua::_detail::typeKey()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8hpp_source.html#l01625">index()</a>, <a class="el" href="lua_8hpp_source.html#l01568">method()</a>, <a class="el" href="lua_8hpp_source.html#l01642">newIndex()</a>, and <a class="el" href="lua_8hpp_source.html#l01602">property()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8hpp_source.html#l01654">index()</a>, <a class="el" href="lua_8hpp_source.html#l01596">method()</a>, <a class="el" href="lua_8hpp_source.html#l01671">newIndex()</a>, and <a class="el" href="lua_8hpp_source.html#l01631">property()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -264,9 +264,9 @@ template&lt;typename F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01568">1568</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01596">1596</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01551">Class()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/forward.html">std::forward()</a>, <a class="el" href="lua_8hpp_source.html#l01243">toast::lua::_detail::invoke()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/types/is_member_function_pointer.html">std::is_member_function_pointer_v</a>, <a class="el" href="lua_8hpp_source.html#l01652">m_ns</a>, <a class="el" href="lua_8cpp_source.html#l00852">toast::lua::_detail::toObject()</a>, and <a class="el" href="lua_8hpp_source.html#l00456">toast::lua::_detail::typeKey()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01579">Class()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/forward.html">std::forward()</a>, <a class="el" href="lua_8hpp_source.html#l01245">toast::lua::_detail::invoke()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/types/is_member_function_pointer.html">std::is_member_function_pointer_v</a>, <a class="el" href="lua_8hpp_source.html#l01681">m_ns</a>, <a class="el" href="lua_8cpp_source.html#l00859">toast::lua::_detail::toObject()</a>, and <a class="el" href="lua_8hpp_source.html#l00457">toast::lua::_detail::typeKey()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -322,9 +322,9 @@ template&lt;typename M&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01602">1602</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01631">1631</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01551">Class()</a>, <a class="el" href="lua_8hpp_source.html#l00498">toast::lua::Convert&lt; T, Enable &gt;::get()</a>, <a class="el" href="lua_8hpp_source.html#l01652">m_ns</a>, <a class="el" href="lua_8hpp_source.html#l00513">toast::lua::Convert&lt; T, Enable &gt;::push()</a>, <a class="el" href="lua_8cpp_source.html#l00852">toast::lua::_detail::toObject()</a>, and <a class="el" href="lua_8hpp_source.html#l00456">toast::lua::_detail::typeKey()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01579">Class()</a>, <a class="el" href="lua_8hpp_source.html#l00499">toast::lua::Convert&lt; T, Enable &gt;::get()</a>, <a class="el" href="lua_8hpp_source.html#l01681">m_ns</a>, <a class="el" href="lua_8hpp_source.html#l00514">toast::lua::Convert&lt; T, Enable &gt;::push()</a>, <a class="el" href="lua_8cpp_source.html#l00859">toast::lua::_detail::toObject()</a>, and <a class="el" href="lua_8hpp_source.html#l00457">toast::lua::_detail::typeKey()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -367,9 +367,9 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01625">1625</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01654">1654</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01551">Class()</a>, <a class="el" href="lua_8hpp_source.html#l01652">m_ns</a>, <a class="el" href="lua_8cpp_source.html#l00852">toast::lua::_detail::toObject()</a>, <a class="el" href="lua_8cpp_source.html#l00641">toast::lua::_detail::toString()</a>, and <a class="el" href="lua_8hpp_source.html#l00456">toast::lua::_detail::typeKey()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01579">Class()</a>, <a class="el" href="lua_8hpp_source.html#l01681">m_ns</a>, <a class="el" href="lua_8cpp_source.html#l00859">toast::lua::_detail::toObject()</a>, <a class="el" href="lua_8cpp_source.html#l00648">toast::lua::_detail::toString()</a>, and <a class="el" href="lua_8hpp_source.html#l00457">toast::lua::_detail::typeKey()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -412,9 +412,9 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01642">1642</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01671">1671</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01551">Class()</a>, <a class="el" href="lua_8hpp_source.html#l01652">m_ns</a>, <a class="el" href="lua_8cpp_source.html#l00852">toast::lua::_detail::toObject()</a>, <a class="el" href="lua_8cpp_source.html#l00641">toast::lua::_detail::toString()</a>, and <a class="el" href="lua_8hpp_source.html#l00456">toast::lua::_detail::typeKey()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8hpp_source.html#l01579">Class()</a>, <a class="el" href="lua_8hpp_source.html#l01681">m_ns</a>, <a class="el" href="lua_8cpp_source.html#l00859">toast::lua::_detail::toObject()</a>, <a class="el" href="lua_8cpp_source.html#l00648">toast::lua::_detail::toString()</a>, and <a class="el" href="lua_8hpp_source.html#l00457">toast::lua::_detail::typeKey()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -448,9 +448,9 @@ template&lt;typename T&gt; </div>
 
 <p><a class="el" href="classtoast_1_1lua_1_1Namespace.html" title="A global Lua table path that bindings go into, e.g.">Namespace</a> the class was registered in. </p>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01652">1652</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l01681">1681</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8hpp_source.html#l01551">Class()</a>, <a class="el" href="lua_8hpp_source.html#l01625">index()</a>, <a class="el" href="lua_8hpp_source.html#l01568">method()</a>, <a class="el" href="lua_8hpp_source.html#l01642">newIndex()</a>, and <a class="el" href="lua_8hpp_source.html#l01602">property()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8hpp_source.html#l01579">Class()</a>, <a class="el" href="lua_8hpp_source.html#l01654">index()</a>, <a class="el" href="lua_8hpp_source.html#l01596">method()</a>, <a class="el" href="lua_8hpp_source.html#l01671">newIndex()</a>, and <a class="el" href="lua_8hpp_source.html#l01631">property()</a>.</p>
 
 </div>
 </div>
@@ -474,7 +474,7 @@ Collaboration diagram for toast::lua::Class&lt; T &gt;:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>toast</b></li><li class="navelem"><a href="namespacetoast_1_1lua.html">lua</a></li><li class="navelem"><a href="classtoast_1_1lua_1_1Class.html">Class</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

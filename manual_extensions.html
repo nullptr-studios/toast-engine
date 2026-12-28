@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -167,7 +167,7 @@ The smallest one</h2>
 <div class="ttc" id="aclasstoast_1_1ExtensionContext_html_aa483c65992fa3283af9dd0b8a5822521"><div class="ttname"><a href="classtoast_1_1ExtensionContext.html#aa483c65992fa3283af9dd0b8a5822521">toast::ExtensionContext::manifest</a></div><div class="ttdeci">auto manifest() const -&gt; const ExtensionManifest &amp;</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00134">extension.hpp:134</a></div></div>
 <div class="ttc" id="aclasstoast_1_1Extension_html"><div class="ttname"><a href="classtoast_1_1Extension.html">toast::Extension</a></div><div class="ttdoc">Base class of the one object every extension library exports.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00245">extension.hpp:245</a></div></div>
 <div class="ttc" id="aextension_8hpp_html"><div class="ttname"><a href="extension_8hpp.html">extension.hpp</a></div><div class="ttdoc">What an extension is from the inside: the manifest, the context, the Extension class and TOAST_EXTENS...</div></div>
-<div class="ttc" id="aextension_8hpp_html_ad1b9d880606fdb35a6a123b668753762"><div class="ttname"><a href="extension_8hpp.html#ad1b9d880606fdb35a6a123b668753762">TOAST_EXTENSION</a></div><div class="ttdeci">#define TOAST_EXTENSION(Type)</div><div class="ttdoc">Declares Type as the extension class of this library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00391">extension.hpp:391</a></div></div>
+<div class="ttc" id="aextension_8hpp_html_ad1b9d880606fdb35a6a123b668753762"><div class="ttname"><a href="extension_8hpp.html#ad1b9d880606fdb35a6a123b668753762">TOAST_EXTENSION</a></div><div class="ttdeci">#define TOAST_EXTENSION(Type)</div><div class="ttdoc">Declares Type as the extension class of this library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00393">extension.hpp:393</a></div></div>
 <div class="ttc" id="alog_8hpp_html"><div class="ttname"><a href="log_8hpp.html">log.hpp</a></div><div class="ttdoc">Logging macros, asserts and the debugger break hook.</div></div>
 <div class="ttc" id="alog_8hpp_html_a81f3c60aa916507adc3fe5b33dbad9a6"><div class="ttname"><a href="log_8hpp.html#a81f3c60aa916507adc3fe5b33dbad9a6">TOAST_INFO</a></div><div class="ttdeci">#define TOAST_INFO(sink,...)</div><div class="ttdoc">Logs at info level.</div><div class="ttdef"><b>Definition</b> <a href="log_8hpp_source.html#l00228">log.hpp:228</a></div></div>
 </div><!-- fragment --><p>That builds <span class="tt">me_hello.dll</span> (the id with <span class="tt">.</span> and <span class="tt">-</span> turned into <span class="tt">_</span>), defines a <span class="tt">HELLO_API</span> export macro for your headers, and gives Lua scripts a <span class="tt">hello</span> table to bind things into. <a class="el" href="tutorial_engine_extension.html" title="2. Write an engine extension from scratch">2. Write an engine extension from scratch</a> walks through it from an empty folder, and toast-extension-template is a copy you can start from.</p>
@@ -319,7 +319,7 @@ stateDiagram-v2
 <li>Skip it if it's disabled, in a dependency cycle, or links against an inactive dependency.</li>
 <li>Editor-only extensions stop here. They get a module id plus a do-nothing <span class="tt">Extension</span> with their namespace set, and only in the editor run mode.</li>
 <li>Check the library exists in <span class="tt">bin/</span>. If not: "&lt;file&gt; was not built, see the log", with the full path in the log.</li>
-<li>Allocate a fresh module id and copy the whole <span class="tt">bin/</span> folder to <span class="tt">extensions/&lt;id&gt;/.loaded/&lt;n&gt;</span>, then load the copy under that module, so static constructors are attributed to the extension.</li>
+<li>Allocate a fresh module id and copy the whole <span class="tt">bin/</span> folder to <span class="tt">extensions/&lt;id&gt;/.loaded/&lt;pid&gt;-&lt;n&gt;</span>, then load the copy under that module, so static constructors are attributed to the extension.</li>
 <li>Look up <span class="tt">toast_extension_entry</span> and compare the ABI version and tag with the engine's.</li>
 <li>Register the reflected node and struct types.</li>
 <li>Mount <span class="tt">assets/</span> as <span class="tt">core://&lt;name&gt;/</span> if it exists, and rebuild the asset manifest so those assets resolve.</li>
@@ -431,7 +431,7 @@ Where builds go</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">engine_stamp.txt</span>  </td><td class="markdownTableBodyNone">Which engine it was built against; a mismatch forces a full rebuild  </td></tr>
 </table>
-<p>The engine never loads <span class="tt">bin/</span> directly. It copies the DLL to <span class="tt">extensions/&lt;id&gt;/.loaded/&lt;n&gt;</span> and loads the copy, so a rebuild can overwrite the original while the old one is still running. Everything else the manager keeps sits next to it in the project cache (<span class="tt">.toast/cache</span> for a source project): <span class="tt">extensions_lock.json</span>, <span class="tt">extensions_overrides.json</span> for per-machine local folders, and <span class="tt">extensions_disabled.json</span>.</p>
+<p>The engine never loads <span class="tt">bin/</span> directly. It copies the DLL to <span class="tt">extensions/&lt;id&gt;/.loaded/&lt;pid&gt;-&lt;n&gt;</span> and loads the copy, so a rebuild can overwrite the original while the old one is still running. The process id is in the name because the editor and a game started with F6 use the same cache. Copies left by a process that's gone are deleted at the next start. Everything else the manager keeps sits next to it in the project cache (<span class="tt">.toast/cache</span> for a source project): <span class="tt">extensions_lock.json</span>, <span class="tt">extensions_overrides.json</span> for per-machine local folders, and <span class="tt">extensions_disabled.json</span>.</p>
 <p>A shipped game does none of this; see the last section of this page.</p>
 <h2 class="doxsection"><a class="anchor" id="hot-reload-5"></a>
 Hot reload</h2>
@@ -579,7 +579,7 @@ In a shipped game</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

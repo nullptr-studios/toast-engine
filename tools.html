@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -149,9 +149,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tools.html',''
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="tools_log_server.html" title="The log server">The log server</a>  </td><td class="markdownTableBodyNone">The process that collects logs, writes the session CSV and feeds the editor's Logs panel  </td><td class="markdownTableBodyNone">Logs that never show up, or reading them outside the editor  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a>  </td><td class="markdownTableBodyNone">The debugger for C++ and Lua, and how to set your editor up for it  </td><td class="markdownTableBodyNone">You want a breakpoint  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="tools_clion.html" title="CLion plugin">CLion plugin</a>  </td><td class="markdownTableBodyNone">The plugin that debugs, and shows nodes and logs, inside CLion  </td><td class="markdownTableBodyNone">You write your game in CLion  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="tools_imhex.html" title="ImHex patterns">ImHex patterns</a>  </td><td class="markdownTableBodyNone">ImHex patterns for <span class="tt">.pak</span>, baked <span class="tt">.tnode</span>, <span class="tt">.tmesh</span> and <span class="tt">.tvox</span>  </td><td class="markdownTableBodyNone">Looking at a binary file byte by byte  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="tools_dummy_game.html" title="The dummy game">The dummy game</a>  </td><td class="markdownTableBodyNone">The tiny extension the engine build ships to test itself  </td><td class="markdownTableBodyNone">Checking whether a problem is in your extension or in the engine  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="tools_dummy_game.html" title="The dummy game">The dummy game</a>  </td><td class="markdownTableBodyNone">The tiny extension the engine repo has to test itself  </td><td class="markdownTableBodyNone">Checking whether a problem is in your extension or in the engine  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="xmake_reference.html" title="xmake rules and helpers">xmake rules and helpers</a>  </td><td class="markdownTableBodyNone">Every rule, option and helper, generated from the build scripts  </td><td class="markdownTableBodyNone">Looking up one <span class="tt">set_values</span> key  </td></tr>
 </table>
@@ -161,6 +165,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tools.html',''
 <li><a class="el" href="tools_reflection.html" title="The reflection generator">The reflection generator</a></li>
 <li><a class="el" href="tools_packer.html" title="The asset packer">The asset packer</a></li>
 <li><a class="el" href="tools_log_server.html" title="The log server">The log server</a></li>
+<li><a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a></li>
+<li><a class="el" href="tools_clion.html" title="CLion plugin">CLion plugin</a></li>
+<li><a class="el" href="tools_clion_install.html" title="Installing the CLion plugin">Installing the CLion plugin</a></li>
 <li><a class="el" href="tools_imhex.html" title="ImHex patterns">ImHex patterns</a></li>
 <li><a class="el" href="tools_dummy_game.html" title="The dummy game">The dummy game</a></li>
 <li><a class="el" href="xmake_reference.html" title="xmake rules and helpers">xmake rules and helpers</a> </li>
@@ -173,7 +180,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tools.html',''
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

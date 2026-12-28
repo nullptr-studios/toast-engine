@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -163,7 +163,7 @@ The main window: menu bar (1), Hierarchy (2), scene tabs and viewport toolbar (3
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Edit</b>  </td><td class="markdownTableBodyNone">Undo (Ctrl+Z), Redo (Ctrl+Shift+Z or Ctrl+Y), clipboard, Duplicate (Ctrl+D), New child node... (Ctrl+A), Spawn prefab... (Ctrl+Shift+A), Rename (F2), Change type..., Change parent..., Promote to prefab..., and the history graph operations  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>Build</b>  </td><td class="markdownTableBodyNone">Play (F5), Simulate (Shift+F5), Play in window (F6), Recompile extensions (F7), Build project for development (F8) or release (Ctrl+F8), Clean baked lighting cache  </td></tr>
+<td class="markdownTableBodyNone"><b>Build</b>  </td><td class="markdownTableBodyNone">Play (F5), Simulate (Shift+F5), Play in player (F6), Recompile extensions (F7), Build project for development (F8) or release (Ctrl+F8), Clean baked lighting cache  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Git</b>  </td><td class="markdownTableBodyNone">Commit..., Pull (Ctrl+P), Push (Ctrl+Shift+P), Lock Artwork...  </td></tr>
 <tr class="markdownTableRowEven">
@@ -189,7 +189,7 @@ The main window: menu bar (1), Hierarchy (2), scene tabs and viewport toolbar (3
 <div class="image">
 <object type="image/svg+xml" data="start_tour_toolbar.svg" style="pointer-events: none;"></object>
 <div class="caption">
-The viewport toolbar: tools (1), World/Local (2), snap toggles and steps (3), camera (4), view mode (5), and Play, Simulate, Pause and Play in window (6)</div></div>
+The viewport toolbar: tools (1), World/Local (2), snap toggles and steps (3), camera (4), view mode (5), and Play, Simulate, Pause and Play in player (6)</div></div>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Control  </th><th class="markdownTableHeadNone">Keys  </th><th class="markdownTableHeadNone">What it does  </th></tr>
@@ -206,7 +206,7 @@ The viewport toolbar: tools (1), World/Local (2), snap toggles and steps (3), ca
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">View  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Debug views the renderer offers. The list comes from the renderer, so it's empty without one  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Play, Simulate, Play in window, Pause  </td><td class="markdownTableBodyNone">F5, Shift+F5, F6  </td><td class="markdownTableBodyNone">Run the scene. See below  </td></tr>
+<td class="markdownTableBodyNone">Play, Simulate, Play in player, Pause  </td><td class="markdownTableBodyNone">F5, Shift+F5, F6  </td><td class="markdownTableBodyNone">Run the scene. See below  </td></tr>
 </table>
 <p>W isn't a tool key on purpose: it's the forward key while flying.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md4-the-viewport"></a>
@@ -259,10 +259,11 @@ Playing</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Simulate  </td><td class="markdownTableBodyNone">Shift+F5  </td><td class="markdownTableBodyNone">The scene, in this tab, but you keep the editor camera  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Play in window  </td><td class="markdownTableBodyNone">F6  </td><td class="markdownTableBodyNone">The scene, in a separate 1280x720 window  </td></tr>
+<td class="markdownTableBodyNone">Play in player  </td><td class="markdownTableBodyNone">F6  </td><td class="markdownTableBodyNone">The scene, as a separate game with its own window  </td></tr>
 </table>
-<p>Pressing play clones the open scene and runs the clone. Anything you change while it runs, in the Hierarchy or the Inspector, happens to the clone and is thrown away when you stop. The file on disk and the tab you were editing are untouched. That's deliberate: tweak values live to find what feels right, then write the numbers down and set them after stopping.</p>
-<p>While the game runs, click the viewport to give it the keyboard and mouse. If the game locks the cursor, press the backtick key (the one left of 1) to get it back. Press F5 again, or the stop button, to stop.</p>
+<p>Pressing F5 or Shift+F5 clones the open scene and runs the clone. Anything you change while it runs, in the Hierarchy or the Inspector, happens to the clone and is thrown away when you stop. The file on disk and the tab you were editing are untouched. That's deliberate: tweak values live to find what feels right, then write the numbers down and set them after stopping.</p>
+<p>Click the viewport to give the running game your keyboard and mouse. If the game locks the cursor, press the backtick key (the one left of 1) to get it back. Press F5 again, or the stop button, to stop.</p>
+<p>F6 is different. It starts the player, the same program that runs your finished game, and you can keep editing while it runs. Press F6 again or close the window when you're done.</p>
 <p> 
 <pre class="mermaid">
 stateDiagram-v2
@@ -272,8 +273,7 @@ stateDiagram-v2
   Playing --> Editing: F5 or Stop
   Editing --> Simulating: Shift+F5
   Simulating --> Editing: Shift+F5 or Stop
-  Editing --> PlayingInWindow: F6
-  PlayingInWindow --> Editing: F6 or close it
+
   Playing --> Paused: Pause
   Paused --> Playing: Pause again
 </pre>
@@ -307,7 +307,7 @@ The shortcuts worth learning first</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">F2  </td><td class="markdownTableBodyNone">Rename  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">F5, Shift+F5, F6  </td><td class="markdownTableBodyNone">Play, simulate, play in a window  </td></tr>
+<td class="markdownTableBodyNone">F5, Shift+F5, F6  </td><td class="markdownTableBodyNone">Play, simulate, play in the player  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">F7  </td><td class="markdownTableBodyNone">Recompile and hot reload every extension  </td></tr>
 <tr class="markdownTableRowEven">
@@ -333,7 +333,7 @@ The shortcuts worth learning first</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="getting_started.html">Getting started</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

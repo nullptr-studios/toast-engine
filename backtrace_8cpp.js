@@ -1,9 +1,11 @@
 var backtrace_8cpp =
 [
     [ "logging::_detail::Module", "structlogging_1_1__detail_1_1Module.html", "structlogging_1_1__detail_1_1Module" ],
+    [ "logging::_detail::forEachDbghelpSession", "namespacelogging_1_1__detail.html#acba474513a64a74dda74b1cfcfc43e26", null ],
     [ "logging::_detail::unloadDbghelpSymbols", "namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d", null ],
     [ "logging::_detail::moduleOf", "namespacelogging_1_1__detail.html#ad98989f7f56b9ba0740623371f0ecada", null ],
-    [ "logging::_detail::loadSymbolsOnce", "namespacelogging_1_1__detail.html#a9e39adf37ef740ff66a0acf6ae60588c", null ],
+    [ "logging::_detail::loadNearbyPdb", "namespacelogging_1_1__detail.html#ad620cd9c7fa0866bb7d69e481f03ee40", null ],
+    [ "logging::_detail::loadSymbolsOnce", "namespacelogging_1_1__detail.html#a5fd64482af7cd61fa177fe05b1453141", null ],
     [ "logging::_detail::resolveFrame", "namespacelogging_1_1__detail.html#af6e6c340010819d660325d506a859cf1", null ],
     [ "logging::_detail::resolveLine", "namespacelogging_1_1__detail.html#ac3ab52f4b9c2d571eccd1e943aea8a46", null ],
     [ "logging::_detail::cachedLine", "namespacelogging_1_1__detail.html#a50bb4ad0b8e0adc8476a0240ebd10ec2", null ],

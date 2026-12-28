@@ -1,0 +1,8 @@
+<map id="toast_start_scene" name="toast_start_scene">
+<area shape="rect" id="Node000001" title="Loads another scene in place of the start scene, for the player&#39;s &#45;&#45;scene." alt="" coords="5,29,142,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="41,29,36,20,40,11,53,5,74,3,95,5,109,14,103,14,94,10,73,8,55,10,44,15,42,20,47,29"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1Engine.html#ac2106ab0f209d8b7c780ca522dd16179" title="Returns the live engine." alt="" coords="190,29,325,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,41,176,43,171,43,142,46"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1Engine.html#a9a857311e4cf0e98602101c0bdcb5131" title="Creates the thread pool, logger and Time, registers the core asset types and becomes the instance." alt="" coords="373,29,531,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="325,41,360,43,355,43,325,46"/>
+</map>

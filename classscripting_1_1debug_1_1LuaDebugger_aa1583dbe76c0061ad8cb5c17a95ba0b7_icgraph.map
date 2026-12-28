@@ -1,0 +1,9 @@
+<map id="scripting::debug::LuaDebugger::nameOf" name="scripting::debug::LuaDebugger::nameOf">
+<area shape="rect" id="Node000001" title="Names the function of a frame." alt="" coords="510,40,729,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a244fe7d0cb51035d21b5615d34c6dd71" title="Lists the Lua frames that lead to the running C function, innermost first." alt="" coords="243,5,462,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="492,46,462,45,462,39,497,46"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#ab006ebd4c02f224ddf9b759dcdbfbe07" title="Lists the Lua frames of a thread." alt="" coords="243,75,462,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="497,78,463,85,462,80,492,79"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1CrossingScope.html#a4230b7b832b4c1dd09e96da390d89e0f" title=" " alt="" coords="5,5,195,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="225,28,196,30,195,25,230,27"/>
+</map>

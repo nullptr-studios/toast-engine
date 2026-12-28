@@ -1,0 +1,14 @@
+<map id="scripting::debug::LuaDebugger::assign" name="scripting::debug::LuaDebugger::assign">
+<area shape="rect" id="Node000001" title="Changes a variable or field." alt="" coords="5,49,225,94"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#aae98a6f5838b28541c8f381fff80b073" title="Runs a question on a parked thread and waits for the answer." alt="" coords="273,7,523,34"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,49,304,37,299,39,226,54"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="634,57,727,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="225,69,619,69,618,74,225,74"/>
+<area shape="rect" id="Node000005" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a3e4d681da2e2b3ad77230e40d6d6ac3e" title="Pops a value and describes it." alt="" coords="288,109,508,154"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="224,91,277,105,272,105,223,97"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="612,5,749,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="523,17,600,19,595,20,524,23"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="506,106,616,85,621,84,507,111"/>
+<area shape="rect" id="Node000006" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#ad984e83e5a542dcf76acd204ba96673c" title=" " alt="" coords="571,109,790,154"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="508,129,558,131,553,131,508,134"/>
+</map>

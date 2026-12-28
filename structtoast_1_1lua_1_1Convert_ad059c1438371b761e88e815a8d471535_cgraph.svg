@@ -79,39 +79,39 @@
 </a>
 </g>
 </g>
-<!-- Node188 -->
-<g id="Node000188" class="node">
-<title>Node188</title>
-<g id="a_Node000188"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a6df2555196cf6f42a61fcd978b922f43" target="_top" xlink:title="Pushes a registered struct as a table.">
+<!-- Node204 -->
+<g id="Node000204" class="node">
+<title>Node204</title>
+<g id="a_Node000204"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a6df2555196cf6f42a61fcd978b922f43" target="_top" xlink:title="Pushes a registered struct as a table.">
 <polygon fill="white" stroke="#666666" points="242.75,-103.5 142,-103.5 142,-70 242.75,-70 242.75,-103.5"/>
 <text xml:space="preserve" text-anchor="start" x="150" y="-90" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="192.38" y="-77.25" font-family="Helvetica,sans-Serif" font-size="10.00">::pushStruct</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node188 -->
-<g id="edge10_Node000001_Node000188" class="edge">
-<title>Node1&#45;&gt;Node188</title>
-<g id="a_edge10_Node000001_Node000188"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node204 -->
+<g id="edge10_Node000001_Node000204" class="edge">
+<title>Node1&#45;&gt;Node204</title>
+<g id="a_edge10_Node000001_Node000204"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M106.33,-86.75C114.26,-86.75 122.51,-86.75 130.61,-86.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="130.39,-90.25 140.39,-86.75 130.39,-83.25 130.39,-90.25"/>
 </a>
 </g>
 </g>
-<!-- Node75 -->
-<g id="Node000075" class="node">
-<title>Node75</title>
-<g id="a_Node000075"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" target="_top" xlink:title="Identity key for a C++ type (its typeid name).">
+<!-- Node77 -->
+<g id="Node000077" class="node">
+<title>Node77</title>
+<g id="a_Node000077"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#aa70570d0bde2a5659e5d9c7de2c906c1" target="_top" xlink:title="Identity key for a C++ type (its typeid name).">
 <polygon fill="white" stroke="#666666" points="242.75,-33.5 142,-33.5 142,0 242.75,0 242.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="150" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="192.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::typeKey</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node75 -->
-<g id="edge17_Node000001_Node000075" class="edge">
-<title>Node1&#45;&gt;Node75</title>
-<g id="a_edge17_Node000001_Node000075"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node77 -->
+<g id="edge17_Node000001_Node000077" class="edge">
+<title>Node1&#45;&gt;Node77</title>
+<g id="a_edge17_Node000001_Node000077"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M87.61,-69.63C105.65,-60.43 128.11,-48.99 147.52,-39.1"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="148.97,-42.29 156.29,-34.63 145.79,-36.05 148.97,-42.29"/>
 </a>
@@ -219,29 +219,29 @@
 </a>
 </g>
 </g>
-<!-- Node188&#45;&gt;Node188 -->
-<g id="edge13_Node000188_Node000188" class="edge">
-<title>Node188&#45;&gt;Node188</title>
-<g id="a_edge13_Node000188_Node000188"><a xlink:title=" ">
+<!-- Node204&#45;&gt;Node204 -->
+<g id="edge13_Node000204_Node000204" class="edge">
+<title>Node204&#45;&gt;Node204</title>
+<g id="a_edge13_Node000204_Node000204"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M167.72,-103.91C163.54,-113.12 171.75,-121.5 192.38,-121.5 203.65,-121.5 211.22,-118.99 215.08,-115.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="218.52,-115.85 216.77,-105.41 211.62,-114.67 218.52,-115.85"/>
 </a>
 </g>
 </g>
-<!-- Node71 -->
-<g id="Node000071" class="node">
-<title>Node71</title>
-<g id="a_Node000071"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a2d236352fc1d2af9dbbc5df258380995" target="_top" xlink:title=" ">
+<!-- Node73 -->
+<g id="Node000073" class="node">
+<title>Node73</title>
+<g id="a_Node000073"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a2d236352fc1d2af9dbbc5df258380995" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="379.88,-103.5 279.12,-103.5 279.12,-70 379.88,-70 379.88,-103.5"/>
 <text xml:space="preserve" text-anchor="start" x="287.12" y="-90" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="329.5" y="-77.25" font-family="Helvetica,sans-Serif" font-size="10.00">::findStruct</text>
 </a>
 </g>
 </g>
-<!-- Node188&#45;&gt;Node71 -->
-<g id="edge11_Node000188_Node000071" class="edge">
-<title>Node188&#45;&gt;Node71</title>
-<g id="a_edge11_Node000188_Node000071"><a xlink:title=" ">
+<!-- Node204&#45;&gt;Node73 -->
+<g id="edge11_Node000204_Node000073" class="edge">
+<title>Node204&#45;&gt;Node73</title>
+<g id="a_edge11_Node000204_Node000073"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M242.92,-86.75C250.91,-86.75 259.26,-86.75 267.48,-86.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="267.44,-90.25 277.44,-86.75 267.44,-83.25 267.44,-90.25"/>
 </a>
@@ -257,19 +257,19 @@
 </a>
 </g>
 </g>
-<!-- Node188&#45;&gt;Node10 -->
-<g id="edge14_Node000188_Node000010" class="edge">
-<title>Node188&#45;&gt;Node10</title>
-<g id="a_edge14_Node000188_Node000010"><a xlink:title=" ">
+<!-- Node204&#45;&gt;Node10 -->
+<g id="edge14_Node000204_Node000010" class="edge">
+<title>Node204&#45;&gt;Node10</title>
+<g id="a_edge14_Node000204_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M226.43,-69.63C244.1,-60.47 266.07,-49.09 285.1,-39.23"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="286.7,-42.34 293.97,-34.64 283.48,-36.13 286.7,-42.34"/>
 </a>
 </g>
 </g>
-<!-- Node71&#45;&gt;Node71 -->
-<g id="edge12_Node000071_Node000071" class="edge">
-<title>Node71&#45;&gt;Node71</title>
-<g id="a_edge12_Node000071_Node000071"><a xlink:title=" ">
+<!-- Node73&#45;&gt;Node73 -->
+<g id="edge12_Node000073_Node000073" class="edge">
+<title>Node73&#45;&gt;Node73</title>
+<g id="a_edge12_Node000073_Node000073"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M304.85,-103.91C300.66,-113.12 308.88,-121.5 329.5,-121.5 340.78,-121.5 348.35,-118.99 352.2,-115.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="355.64,-115.85 353.89,-105.41 348.75,-114.67 355.64,-115.85"/>
 </a>
@@ -293,10 +293,10 @@
 </a>
 </g>
 </g>
-<!-- Node75&#45;&gt;Node75 -->
-<g id="edge18_Node000075_Node000075" class="edge">
-<title>Node75&#45;&gt;Node75</title>
-<g id="a_edge18_Node000075_Node000075"><a xlink:title=" ">
+<!-- Node77&#45;&gt;Node77 -->
+<g id="edge18_Node000077_Node000077" class="edge">
+<title>Node77&#45;&gt;Node77</title>
+<g id="a_edge18_Node000077_Node000077"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M167.72,-33.91C163.54,-43.12 171.75,-51.5 192.38,-51.5 203.65,-51.5 211.22,-48.99 215.08,-45.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="218.52,-45.85 216.77,-35.41 211.62,-44.67 218.52,-45.85"/>
 </a>

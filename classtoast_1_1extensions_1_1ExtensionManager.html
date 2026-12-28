@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -183,7 +183,7 @@ Classes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00152">152</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00226">226</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00041">toast::extensions::Paths::cache</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/exists.html">std::filesystem::exists()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="manifest_8cpp_source.html#l00525">toast::extensions::readDisabled()</a>, <a class="el" href="manifest_8cpp_source.html#l00463">toast::extensions::readLock()</a>, <a class="el" href="manifest_8cpp_source.html#l00500">toast::extensions::readOverrides()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/rename.html">std::filesystem::rename()</a>, and <a class="el" href="log_8hpp_source.html#l00231">TOAST_WARN</a>.</p>
 <div class="dynheader">
@@ -211,9 +211,9 @@ Here is the call graph for this function:</div>
 
 <p>Deactivates everything, in reverse order. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00174">174</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00249">249</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01056">deactivateAll()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01132">deactivateAll()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -253,11 +253,11 @@ Here is the call graph for this function:</div>
 <p>&lt; Came from the project or a host folder, not from another manifest</p>
 <p>&lt; Folder, when it's not a url</p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00263">263</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00338">338</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::any_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00209">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00183">fetch()</a>, <a class="el" href="manifest_8cpp_source.html#l00204">toast::extensions::findManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00140">toast::extensions::hostFolders()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00385">m_requirements</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00471">order()</a>, <a class="el" href="manifest_8cpp_source.html#l00179">toast::extensions::parseDependency()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00734">assets::AssetManager::projectRoot()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="manifest_8cpp_source.html#l00252">toast::extensions::readManifestText()</a>, <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01250">saveLock()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00596">assets::AssetManager::shippedExtensions()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::any_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00284">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00258">fetch()</a>, <a class="el" href="manifest_8cpp_source.html#l00204">toast::extensions::findManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00214">toast::extensions::hostFolders()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00385">m_requirements</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00546">order()</a>, <a class="el" href="manifest_8cpp_source.html#l00179">toast::extensions::parseDependency()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00734">assets::AssetManager::projectRoot()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="manifest_8cpp_source.html#l00252">toast::extensions::readManifestText()</a>, <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01326">saveLock()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00596">assets::AssetManager::shippedExtensions()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -289,11 +289,11 @@ Here is the caller graph for this function:</div>
 <p>Fetches every git dependency that isn't pinned to a tag and sends ExtensionUpdateAvailable for newer commits. </p>
 <p>Local folders, overrides, installed extensions and tags are skipped. A commit the user skipped isn't reported again. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01263">1263</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01339">1339</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01263">checkUpdates()</a>, <a class="el" href="sources_8cpp_source.html#l00075">toast::extensions::git::fetch()</a>, <a class="el" href="sources_8cpp_source.html#l00101">toast::extensions::git::isTag()</a>, <a class="el" href="sources_8cpp_source.html#l00079">toast::extensions::git::latestTag()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="sources_8cpp_source.html#l00097">toast::extensions::git::resolve()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01339">checkUpdates()</a>, <a class="el" href="sources_8cpp_source.html#l00075">toast::extensions::git::fetch()</a>, <a class="el" href="sources_8cpp_source.html#l00101">toast::extensions::git::isTag()</a>, <a class="el" href="sources_8cpp_source.html#l00079">toast::extensions::git::latestTag()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="sources_8cpp_source.html#l00097">toast::extensions::git::resolve()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01263">checkUpdates()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01339">checkUpdates()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -326,11 +326,11 @@ Here is the caller graph for this function:</div>
 <p>An extension needs a build when its library is missing, when it comes from a local folder (always, xmake decides what's actually stale), or when the locked commit differs from the one last built.</p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> if any build failed </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00695">695</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00770">770</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00695">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8cpp_source.html#l00570">needsBuild()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00770">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8cpp_source.html#l00645">needsBuild()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00695">buildAll()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00770">buildAll()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -362,11 +362,11 @@ Here is the caller graph for this function:</div>
 <p>Loads and initializes every inactive, enabled extension, in order, then sends ExtensionsChanged. </p>
 <p>An extension that links against a dependency which isn't active is skipped with an error rather than failing inside the loader. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00981">981</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01057">1057</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8cpp_source.html#l00597">missingDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01219">pruneReflection()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8cpp_source.html#l00672">missingDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01295">pruneReflection()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -397,11 +397,11 @@ Here is the caller graph for this function:</div>
 
 <p>Calls load() on every active extension that hasn't had it yet, called once the project's world exists. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01000">1000</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01076">1076</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01000">loadProject()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01076">loadProject()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01000">loadProject()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01076">loadProject()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -430,13 +430,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Calls <a class="el" href="classtoast_1_1Extension.html#a15e684a9b715b6369d9a6df894b3b5e5" title="Called after the engine creates its window (SDL, Vulkan-capable).">Extension::windowCreated()</a> on every active extension. </p>
+<p>Calls <a class="el" href="classtoast_1_1Extension.html#a15e684a9b715b6369d9a6df894b3b5e5" title="Called after the engine creates its window.">Extension::windowCreated()</a> on every active extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01010">1010</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01086">1086</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01010">windowCreated()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01086">windowCreated()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01010">windowCreated()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01086">windowCreated()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -467,11 +467,11 @@ Here is the caller graph for this function:</div>
 
 <p>Calls <a class="el" href="classtoast_1_1Extension.html#a1f6efc590cc1a152a0797c7324ae272a" title="Called every frame after events are dispatched and before nodes tick.">Extension::earlyTick()</a> on every active extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01018">1018</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01094">1094</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01018">earlyTick()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01094">earlyTick()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01018">earlyTick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01094">earlyTick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -502,11 +502,11 @@ Here is the caller graph for this function:</div>
 
 <p>Calls <a class="el" href="classtoast_1_1Extension.html#aaa49cde1fd545aa4b688ea62e57f83ab" title="Called every frame after all node ticks, before the layer stack ticks.">Extension::tick()</a> on every active extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01027">1027</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01103">1103</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01027">tick()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01103">tick()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01027">tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01103">tick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -537,11 +537,11 @@ Here is the caller graph for this function:</div>
 
 <p>Calls <a class="el" href="classtoast_1_1Extension.html#a8e1995b46a1c776622c0ab51b3a004f0" title="Called once per fixed step of the accumulator, after the nodes&#39; fixedTick().">Extension::fixedTick()</a> on every active extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01036">1036</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01112">1112</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01036">fixedTick()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01112">fixedTick()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01036">fixedTick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01112">fixedTick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -572,11 +572,11 @@ Here is the caller graph for this function:</div>
 
 <p>Calls unload() on every loaded extension, in reverse order, the libraries stay loaded. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01045">1045</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01121">1121</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01045">unloadProject()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01121">unloadProject()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01045">unloadProject()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01121">unloadProject()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -607,11 +607,11 @@ Here is the caller graph for this function:</div>
 
 <p>Deactivates every extension in reverse order: unload(), destroy(), module cleanup, library freed. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01056">1056</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01132">1132</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00936">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01056">deactivateAll()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01012">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01132">deactivateAll()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01056">deactivateAll()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00174">~ExtensionManager()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01132">deactivateAll()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00249">~ExtensionManager()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -650,11 +650,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> if a build or a load failed </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01088">1088</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01164">1164</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00925">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00914">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00936">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01062">dependentsOf()</a>, <a class="el" href="extension_8hpp_source.html#l00107">toast::ExtensionManifest::editor_only</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension_8hpp_source.html#l00096">toast::ExtensionManifest::id</a>, <a class="el" href="extension__manager_8cpp_source.html#l00059">toast::extensions::ExtensionManager::Entry::loaded</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="extension__manager_8cpp_source.html#l00042">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00052">toast::extensions::ExtensionManager::Entry::module</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01219">pruneReflection()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00048">toast::extensions::ExtensionManager::Entry::source</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01001">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00990">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01012">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01138">dependentsOf()</a>, <a class="el" href="extension_8hpp_source.html#l00107">toast::ExtensionManifest::editor_only</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension_8hpp_source.html#l00096">toast::ExtensionManifest::id</a>, <a class="el" href="extension__manager_8cpp_source.html#l00133">toast::extensions::ExtensionManager::Entry::loaded</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="extension__manager_8cpp_source.html#l00116">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00126">toast::extensions::ExtensionManager::Entry::module</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01295">pruneReflection()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00122">toast::extensions::ExtensionManager::Entry::source</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01404">setOverride()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01289">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01480">setOverride()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01365">update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -695,11 +695,11 @@ Here is the caller graph for this function:</div>
 <p>The editor shows this before opening a project, so you know a long build is coming. Walks the same graph as <a class="el" href="#abf82f2e94965ebf47bae63d6baf76560" title="Works out the full set of extensions: the project&#39;s dependencies, the host folders and all their depe...">resolve()</a> using only what's on disk.</p>
 <dl class="section return"><dt>Returns</dt><dd>Extensions that need a build, including ones not cloned yet </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00722">722</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00797">797</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find()</a>, <a class="el" href="manifest_8cpp_source.html#l00204">toast::extensions::findManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00140">toast::extensions::hostFolders()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00049">toast::extensions::ExtensionManager::Entry::install</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l00042">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00570">needsBuild()</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00046">toast::extensions::ExtensionManager::Entry::overridden</a>, <a class="el" href="manifest_8cpp_source.html#l00179">toast::extensions::parseDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00722">plan()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, and <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find()</a>, <a class="el" href="manifest_8cpp_source.html#l00204">toast::extensions::findManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00214">toast::extensions::hostFolders()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00123">toast::extensions::ExtensionManager::Entry::install</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l00116">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00645">needsBuild()</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00120">toast::extensions::ExtensionManager::Entry::overridden</a>, <a class="el" href="manifest_8cpp_source.html#l00179">toast::extensions::parseDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00797">plan()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, and <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00722">plan()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00797">plan()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -737,11 +737,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>A snapshot of every known extension, in load order </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01318">1318</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01394">1394</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01318">list()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01394">list()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01318">list()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01394">list()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -784,11 +784,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> if writing the project file, resolving or building failed; an url already listed returns <span class="tt">true</span> with a warning </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01341">1341</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01417">1417</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::any_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00695">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01000">loadProject()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00270">on_added</a>, <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, <a class="el" href="log_8hpp_source.html#l00231">TOAST_WARN</a>, <a class="el" href="manifest_8hpp_source.html#l00045">toast::extensions::Requirement::url</a>, and <a class="el" href="manifest_8cpp_source.html#l00361">toast::extensions::writeRequirements()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::any_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00770">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01076">loadProject()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00270">on_added</a>, <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, <a class="el" href="log_8hpp_source.html#l00231">TOAST_WARN</a>, <a class="el" href="manifest_8hpp_source.html#l00045">toast::extensions::Requirement::url</a>, and <a class="el" href="manifest_8cpp_source.html#l00361">toast::extensions::writeRequirements()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -827,11 +827,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> if it isn't a direct dependency of the project or the file can't be written </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01364">1364</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01440">1440</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00925">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00914">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00936">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01062">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01000">loadProject()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>, <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, <a class="el" href="manifest_8hpp_source.html#l00045">toast::extensions::Requirement::url</a>, and <a class="el" href="manifest_8cpp_source.html#l00361">toast::extensions::writeRequirements()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01001">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00990">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01012">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01138">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01076">loadProject()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>, <a class="el" href="manifest_8cpp_source.html#l00311">toast::extensions::readRequirements()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, <a class="el" href="manifest_8hpp_source.html#l00045">toast::extensions::Requirement::url</a>, and <a class="el" href="manifest_8cpp_source.html#l00361">toast::extensions::writeRequirements()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -875,11 +875,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> if the folder's manifest id doesn't match, or the recompile fails </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01404">1404</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01480">1480</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01404">setOverride()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="manifest_8cpp_source.html#l00516">toast::extensions::writeOverrides()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01480">setOverride()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="manifest_8cpp_source.html#l00516">toast::extensions::writeOverrides()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01404">setOverride()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01480">setOverride()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -917,11 +917,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> if there was no override or the checkout or recompile fails </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01482">1482</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01558">1558</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00209">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00183">fetch()</a>, <a class="el" href="manifest_8cpp_source.html#l00204">toast::extensions::findManifest()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, and <a class="el" href="manifest_8cpp_source.html#l00516">toast::extensions::writeOverrides()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00284">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00258">fetch()</a>, <a class="el" href="manifest_8cpp_source.html#l00204">toast::extensions::findManifest()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00383">m_overrides</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, and <a class="el" href="manifest_8cpp_source.html#l00516">toast::extensions::writeOverrides()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -965,11 +965,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> if the id is unknown or something failed to build or load; no change returns <span class="tt">true</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01420">1420</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01496">1496</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00925">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00914">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00936">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01062">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00060">toast::extensions::ExtensionManager::Entry::error</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00059">toast::extensions::ExtensionManager::Entry::loaded</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="extension__manager_8cpp_source.html#l00042">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00597">missingDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00052">toast::extensions::ExtensionManager::Entry::module</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, <a class="el" href="extension__manager_8cpp_source.html#l00570">needsBuild()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01219">pruneReflection()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00048">toast::extensions::ExtensionManager::Entry::source</a>, and <a class="el" href="manifest_8cpp_source.html#l00541">toast::extensions::writeDisabled()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01001">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00990">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01012">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01138">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00134">toast::extensions::ExtensionManager::Entry::error</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00133">toast::extensions::ExtensionManager::Entry::loaded</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8hpp_source.html#l00387">m_project_loaded</a>, <a class="el" href="extension__manager_8cpp_source.html#l00116">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00672">missingDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00126">toast::extensions::ExtensionManager::Entry::module</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, <a class="el" href="extension__manager_8cpp_source.html#l00645">needsBuild()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01295">pruneReflection()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00122">toast::extensions::ExtensionManager::Entry::source</a>, and <a class="el" href="manifest_8cpp_source.html#l00541">toast::extensions::writeDisabled()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1007,11 +1007,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> for unknown or overridden extensions, or if checkout or recompile fails </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01289">1289</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01365">1365</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00209">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8cpp_source.html#l00046">toast::extensions::ExtensionManager::Entry::overridden</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01250">saveLock()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01289">update()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00284">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8cpp_source.html#l00120">toast::extensions::ExtensionManager::Entry::overridden</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01326">saveLock()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01365">update()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01289">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01365">update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1048,11 +1048,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01304">1304</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01380">1380</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="el" href="sources_8cpp_source.html#l00079">toast::extensions::git::latestTag()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="sources_8cpp_source.html#l00097">toast::extensions::git::resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01250">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01304">skipUpdate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00048">toast::extensions::ExtensionManager::Entry::source</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00044">toast::extensions::ExtensionManager::Entry::version</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="el" href="sources_8cpp_source.html#l00079">toast::extensions::git::latestTag()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="sources_8cpp_source.html#l00097">toast::extensions::git::resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01326">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01380">skipUpdate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00122">toast::extensions::ExtensionManager::Entry::source</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00118">toast::extensions::ExtensionManager::Entry::version</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01304">skipUpdate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01380">skipUpdate()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1099,11 +1099,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classtoast_1_1Extension.html" title="Base class of the one object every extension library exports.">Extension</a> display name, or empty </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01241">1241</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01317">1317</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01241">extensionOfType()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01317">extensionOfType()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01241">extensionOfType()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01317">extensionOfType()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1149,11 +1149,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The entry, or null </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00178">178</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00253">253</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find_if()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00471">order()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01404">setOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01304">skipUpdate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01289">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00546">order()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01480">setOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01380">skipUpdate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01365">update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1199,11 +1199,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The source folder, or nothing if cloning or the manifest failed </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00183">183</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00258">258</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="sources_8cpp_source.html#l00068">toast::extensions::git::clone()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/create_directory.html">std::filesystem::create_directories()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="manifest_8cpp_source.html#l00549">toast::extensions::normalizeUrl()</a>, <a class="el" href="manifest_8cpp_source.html#l00235">toast::extensions::readManifest()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/remove.html">std::filesystem::remove_all()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/rename.html">std::filesystem::rename()</a>, and <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1250,11 +1250,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> with <span class="tt">entry.error</span> set if the version doesn't exist or checkout fails </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00209">209</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00284">284</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="sources_8cpp_source.html#l00105">toast::extensions::git::checkout()</a>, <a class="el" href="sources_8cpp_source.html#l00075">toast::extensions::git::fetch()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="sources_8cpp_source.html#l00109">toast::extensions::git::head()</a>, <a class="el" href="sources_8cpp_source.html#l00101">toast::extensions::git::isTag()</a>, <a class="el" href="sources_8cpp_source.html#l00079">toast::extensions::git::latestTag()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, and <a class="el" href="sources_8cpp_source.html#l00097">toast::extensions::git::resolve()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01289">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01365">update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1300,11 +1300,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if its library is missing, it's a local folder, the engine changed since it was built (<a class="el" href="#a1fe5b88cfa95281ca7a1ad14a122e75d" title="Whether the entry&#39;s install was built against a different engine than the SDK holds now.">engineChanged()</a>), or the locked commit wasn't the one built; never for installed or editor-only ones </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00570">570</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00645">645</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00588">engineChanged()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/exists.html">std::filesystem::exists()</a>, <a class="el" href="sources_8cpp_source.html#l00193">toast::extensions::libraryFileName()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00663">engineChanged()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/exists.html">std::filesystem::exists()</a>, <a class="el" href="sources_8cpp_source.html#l00193">toast::extensions::libraryFileName()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00695">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00722">plan()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00770">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00797">plan()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1350,11 +1350,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if <span class="tt">engine_stamp.txt</span> in its install is missing or differs from <a class="el" href="namespacetoast_1_1extensions.html#aa1a03fa9c062286a020db8b33b5e82da" title="A string that changes whenever the SDK&#39;s engine does.">engineStamp()</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00588">588</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00663">663</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="sources_8cpp_source.html#l00125">toast::extensions::engineStamp()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00570">needsBuild()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l00645">needsBuild()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1401,11 +1401,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The blocking dependency, or null </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00597">597</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00672">672</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find_if()</a>, <a class="el" href="sources_8cpp_source.html#l00193">toast::extensions::libraryFileName()</a>, <a class="el" href="sources_8cpp_source.html#l00203">toast::extensions::linkedLibraries()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/transform.html">std::ranges::transform()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1462,11 +1462,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> (and a <span class="tt">failed</span> progress event) if the build failed </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00625">625</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00700">700</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/string/byte/atoi.html">std::atoi()</a>, <a class="el" href="sources_8cpp_source.html#l00142">toast::extensions::build()</a>, <a class="el" href="sources_8cpp_source.html#l00115">toast::extensions::engineBuildMode()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00588">engineChanged()</a>, <a class="el" href="sources_8cpp_source.html#l00125">toast::extensions::engineStamp()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/string/byte/atoi.html">std::atoi()</a>, <a class="el" href="sources_8cpp_source.html#l00142">toast::extensions::build()</a>, <a class="el" href="sources_8cpp_source.html#l00115">toast::extensions::engineBuildMode()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00663">engineChanged()</a>, <a class="el" href="sources_8cpp_source.html#l00125">toast::extensions::engineStamp()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00695">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00770">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1512,11 +1512,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">false</span> with <span class="tt">entry.error</span> set if it's disabled, not built, won't load, has no entry point or the wrong ABI </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00818">818</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00893">893</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension_8hpp_source.html#l00353">toast::ExtensionEntry::abi_tag</a>, <a class="el" href="extension_8hpp_source.html#l00352">toast::ExtensionEntry::abi_version</a>, <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, <a class="el" href="module_8cpp_source.html#l00153">toast::modules::allocate()</a>, <a class="el" href="extension_8hpp_source.html#l00354">toast::ExtensionEntry::create</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/exists.html">std::filesystem::exists()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00145">assets::AssetManager::get()</a>, <a class="el" href="registry_8cpp_source.html#l00013">toast::params::Registry::get()</a>, <a class="el" href="asset__manager_8hpp_source.html#l00098">assets::AssetManager::isInitialized()</a>, <a class="el" href="sources_8cpp_source.html#l00193">toast::extensions::libraryFileName()</a>, <a class="el" href="sources_8cpp_source.html#l00295">toast::extensions::Library::load()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00388">m_load_counter</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="el" href="uri__handler_8cpp_source.html#l00195">toast::uri::mountCore()</a>, <a class="el" href="extension_8hpp_source.html#l00356">toast::ExtensionEntry::register_types</a>, <a class="el" href="module_8cpp_source.html#l00139">toast::modules::setNamespace()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string/to_string.html">std::to_string()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01183">writeReflection()</a>.</p>
+<p class="reference">References <a class="el" href="extension_8hpp_source.html#l00355">toast::ExtensionEntry::abi_tag</a>, <a class="el" href="extension_8hpp_source.html#l00354">toast::ExtensionEntry::abi_version</a>, <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, <a class="el" href="module_8cpp_source.html#l00153">toast::modules::allocate()</a>, <a class="el" href="extension_8hpp_source.html#l00356">toast::ExtensionEntry::create</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/exists.html">std::filesystem::exists()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00145">assets::AssetManager::get()</a>, <a class="el" href="registry_8cpp_source.html#l00013">toast::params::Registry::get()</a>, <a class="el" href="asset__manager_8hpp_source.html#l00098">assets::AssetManager::isInitialized()</a>, <a class="el" href="sources_8cpp_source.html#l00193">toast::extensions::libraryFileName()</a>, <a class="el" href="sources_8cpp_source.html#l00295">toast::extensions::Library::load()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00384">m_disabled</a>, <a class="el" href="extension__manager_8hpp_source.html#l00388">m_load_counter</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique()</a>, <a class="el" href="uri__handler_8cpp_source.html#l00195">toast::uri::mountCore()</a>, <a class="el" href="extension_8hpp_source.html#l00358">toast::ExtensionEntry::register_types</a>, <a class="el" href="module_8cpp_source.html#l00139">toast::modules::setNamespace()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01259">writeReflection()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1561,11 +1561,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00936">936</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01012">1012</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00058">toast::extensions::ExtensionManager::Entry::active</a>, <a class="el" href="extension__manager_8cpp_source.html#l00057">toast::extensions::ExtensionManager::Entry::context</a>, <a class="el" href="extension__manager_8cpp_source.html#l00936">deactivate()</a>, <a class="el" href="extension_8hpp_source.html#l00355">toast::ExtensionEntry::destroy</a>, <a class="el" href="event_8cpp_source.html#l00151">event::_detail::dispatchPending()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00056">toast::extensions::ExtensionManager::Entry::editor_only_instance</a>, <a class="el" href="extension__manager_8cpp_source.html#l00054">toast::extensions::ExtensionManager::Entry::entry</a>, <a class="el" href="event_8cpp_source.html#l00140">event::_detail::flushDeferred()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00145">assets::AssetManager::get()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00055">toast::extensions::ExtensionManager::Entry::instance</a>, <a class="el" href="asset__manager_8hpp_source.html#l00098">assets::AssetManager::isInitialized()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00053">toast::extensions::ExtensionManager::Entry::library</a>, <a class="el" href="extension__manager_8cpp_source.html#l00059">toast::extensions::ExtensionManager::Entry::loaded</a>, <a class="el" href="extension__manager_8cpp_source.html#l00042">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00052">toast::extensions::ExtensionManager::Entry::module</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>, <a class="el" href="sources_8cpp_source.html#l00348">toast::extensions::Library::unload()</a>, and <a class="el" href="module_8cpp_source.html#l00094">toast::modules::unload()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00132">toast::extensions::ExtensionManager::Entry::active</a>, <a class="el" href="extension__manager_8cpp_source.html#l00131">toast::extensions::ExtensionManager::Entry::context</a>, <a class="el" href="extension__manager_8cpp_source.html#l01012">deactivate()</a>, <a class="el" href="extension_8hpp_source.html#l00357">toast::ExtensionEntry::destroy</a>, <a class="el" href="event_8cpp_source.html#l00151">event::_detail::dispatchPending()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00130">toast::extensions::ExtensionManager::Entry::editor_only_instance</a>, <a class="el" href="extension__manager_8cpp_source.html#l00128">toast::extensions::ExtensionManager::Entry::entry</a>, <a class="el" href="event_8cpp_source.html#l00140">event::_detail::flushDeferred()</a>, <a class="el" href="asset__manager_8cpp_source.html#l00145">assets::AssetManager::get()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00129">toast::extensions::ExtensionManager::Entry::instance</a>, <a class="el" href="asset__manager_8hpp_source.html#l00098">assets::AssetManager::isInitialized()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00127">toast::extensions::ExtensionManager::Entry::library</a>, <a class="el" href="extension__manager_8cpp_source.html#l00133">toast::extensions::ExtensionManager::Entry::loaded</a>, <a class="el" href="extension__manager_8cpp_source.html#l00116">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension__manager_8cpp_source.html#l00126">toast::extensions::ExtensionManager::Entry::module</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, <a class="el" href="log_8hpp_source.html#l00228">TOAST_INFO</a>, <a class="el" href="sources_8cpp_source.html#l00348">toast::extensions::Library::unload()</a>, and <a class="el" href="module_8cpp_source.html#l00094">toast::modules::unload()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00936">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01056">deactivateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01012">deactivate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01132">deactivateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1610,11 +1610,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00914">914</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00990">990</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00914">beforeReload()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00263">on_before_reload</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00990">beforeReload()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00263">on_before_reload</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00914">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00990">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1659,11 +1659,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00925">925</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01001">1001</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00925">afterReload()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00266">on_after_reload</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l01001">afterReload()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00266">on_after_reload</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00925">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01001">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1702,11 +1702,11 @@ Here is the caller graph for this function:</div>
 
 <p>Sorts <span class="tt"><a class="el" href="#a7f0eb22f100873d771b4d632b70df124" title="Every extension, in load order.">m_entries</a></span> into load order: dependencies first, <span class="tt">after_dependencies</span> ones as late as they can go; extensions in a dependency cycle are marked and never activated. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00471">471</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l00546">546</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find_if()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension_8hpp_source.html#l00096">toast::ExtensionManifest::id</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8cpp_source.html#l00042">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension_8hpp_source.html#l00105">toast::ExtensionManifest::order</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/stable_sort.html">std::ranges::stable_sort()</a>, and <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/find.html">std::ranges::find_if()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="extension_8hpp_source.html#l00096">toast::ExtensionManifest::id</a>, <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8cpp_source.html#l00116">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension_8hpp_source.html#l00105">toast::ExtensionManifest::order</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/stable_sort.html">std::ranges::stable_sort()</a>, and <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1751,11 +1751,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01183">1183</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01259">1259</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/copy_file.html">std::filesystem::copy_file()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/create_directory.html">std::filesystem::create_directories()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/exists.html">std::filesystem::exists()</a>, <a class="el" href="extension_8hpp_source.html#l00096">toast::ExtensionManifest::id</a>, <a class="el" href="extension__manager_8cpp_source.html#l00049">toast::extensions::ExtensionManager::Entry::install</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l00042">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01183">writeReflection()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/copy_file.html">std::filesystem::copy_file()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/create_directory.html">std::filesystem::create_directories()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/exists.html">std::filesystem::exists()</a>, <a class="el" href="extension_8hpp_source.html#l00096">toast::ExtensionManifest::id</a>, <a class="el" href="extension__manager_8cpp_source.html#l00123">toast::extensions::ExtensionManager::Entry::install</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l00116">toast::extensions::ExtensionManager::Entry::manifest</a>, <a class="el" href="extension_8hpp_source.html#l00094">toast::ExtensionManifest::name</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01259">writeReflection()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01183">writeReflection()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01259">writeReflection()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1794,11 +1794,11 @@ Here is the caller graph for this function:</div>
 
 <p>Deletes the cached reflection of extensions that aren't active, so the editor stops offering their types; editor only. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01219">1219</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01295">1295</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::none_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01219">pruneReflection()</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/remove.html">std::filesystem::remove()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::none_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01295">pruneReflection()</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/remove.html">std::filesystem::remove()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01219">pruneReflection()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01295">pruneReflection()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1837,11 +1837,11 @@ Here is the caller graph for this function:</div>
 
 <p>Writes <span class="tt">extensions_lock.json</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01250">1250</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01326">1326</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l01250">saveLock()</a>, and <a class="el" href="manifest_8cpp_source.html#l00486">toast::extensions::writeLock()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8hpp_source.html#l00382">m_lock</a>, <a class="el" href="extension__manager_8hpp_source.html#l00381">m_paths</a>, <a class="el" href="extension__manager_8cpp_source.html#l01326">saveLock()</a>, and <a class="el" href="manifest_8cpp_source.html#l00486">toast::extensions::writeLock()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01250">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01304">skipUpdate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01289">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01326">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01380">skipUpdate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01365">update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1903,11 +1903,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01254">1254</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01330">1330</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/clamp.html">std::clamp()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00273">on_progress</a>, <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>, and <a class="el" href="event_8inl_source.html#l00074">event::send()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/clamp.html">std::clamp()</a>, <a class="el" href="extension__manager_8hpp_source.html#l00273">on_progress</a>, <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>, and <a class="el" href="event_8inl_source.html#l00074">event::send()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00695">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00770">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1953,11 +1953,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The closure, in load order </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01062">1062</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension__manager_8cpp_source.html#l01138">1138</a> of file <a class="el" href="extension__manager_8cpp_source.html">extension_manager.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::any_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01062">dependentsOf()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::any_of()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01138">dependentsOf()</a>, and <a class="el" href="extension__manager_8hpp_source.html#l00386">m_entries</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01062">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01138">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1988,7 +1988,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00263">263</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00914">beforeReload()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00990">beforeReload()</a>.</p>
 
 </div>
 </div>
@@ -2008,7 +2008,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00266">266</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00925">afterReload()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01001">afterReload()</a>.</p>
 
 </div>
 </div>
@@ -2028,7 +2028,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00270">270</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>.</p>
 
 </div>
 </div>
@@ -2048,7 +2048,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00273">273</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01254">progress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01330">progress()</a>.</p>
 
 </div>
 </div>
@@ -2076,7 +2076,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00381">381</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00588">engineChanged()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00152">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01241">extensionOfType()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00183">fetch()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00722">plan()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01219">pruneReflection()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01250">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01404">setOverride()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01183">writeReflection()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00663">engineChanged()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00226">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01317">extensionOfType()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00258">fetch()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00797">plan()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01295">pruneReflection()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01326">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01480">setOverride()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01259">writeReflection()</a>.</p>
 
 </div>
 </div>
@@ -2104,7 +2104,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00382">382</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00625">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00209">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01263">checkUpdates()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00152">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00183">fetch()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01318">list()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00570">needsBuild()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00722">plan()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01250">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01304">skipUpdate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01289">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00700">buildOne()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00284">checkoutVersion()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01339">checkUpdates()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00226">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00258">fetch()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01394">list()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00645">needsBuild()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00797">plan()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01326">saveLock()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01380">skipUpdate()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01365">update()</a>.</p>
 
 </div>
 </div>
@@ -2132,7 +2132,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00383">383</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01482">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00152">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00722">plan()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01404">setOverride()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01558">clearOverride()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00226">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00797">plan()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01480">setOverride()</a>.</p>
 
 </div>
 </div>
@@ -2160,7 +2160,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00384">384</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00152">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01318">list()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00226">ExtensionManager()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01394">list()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>.</p>
 
 </div>
 </div>
@@ -2188,7 +2188,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00385">385</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>.</p>
 
 </div>
 </div>
@@ -2216,7 +2216,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00386">386</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00981">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00925">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00914">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00695">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01263">checkUpdates()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01056">deactivateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01062">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01018">earlyTick()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00178">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01036">fixedTick()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01318">list()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01000">loadProject()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00597">missingDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00471">order()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01219">pruneReflection()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00263">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01027">tick()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01045">unloadProject()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01010">windowCreated()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01057">activateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01001">afterReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00990">beforeReload()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00770">buildAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01339">checkUpdates()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01132">deactivateAll()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01138">dependentsOf()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01094">earlyTick()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00253">entryFor()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01112">fixedTick()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01394">list()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01076">loadProject()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00672">missingDependency()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00546">order()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01295">pruneReflection()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l00338">resolve()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01103">tick()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01121">unloadProject()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01086">windowCreated()</a>.</p>
 
 </div>
 </div>
@@ -2244,7 +2244,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00387">387</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01341">add()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01000">loadProject()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01088">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01364">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01420">setEnabled()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01045">unloadProject()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l01417">add()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01076">loadProject()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01164">recompile()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01440">remove()</a>, <a class="el" href="extension__manager_8cpp_source.html#l01496">setEnabled()</a>, and <a class="el" href="extension__manager_8cpp_source.html#l01121">unloadProject()</a>.</p>
 
 </div>
 </div>
@@ -2272,7 +2272,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="extension__manager_8hpp_source.html#l00388">388</a> of file <a class="el" href="extension__manager_8hpp_source.html">extension_manager.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00818">activate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="extension__manager_8cpp_source.html#l00893">activate()</a>.</p>
 
 </div>
 </div>
@@ -2296,7 +2296,7 @@ Collaboration diagram for toast::extensions::ExtensionManager:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>toast</b></li><li class="navelem"><a href="namespacetoast_1_1extensions.html">extensions</a></li><li class="navelem"><a href="classtoast_1_1extensions_1_1ExtensionManager.html">ExtensionManager</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

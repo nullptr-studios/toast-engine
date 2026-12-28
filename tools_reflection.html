@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -288,7 +288,7 @@ Structs: <span class="tt">[[ToastStruct]]</span></h2>
 <div class="fragment"><div class="line">---@class Score</div>
 <div class="line">---@field points integer</div>
 <div class="line">---@field multiplier number</div>
-</div><!-- fragment --><p>and anything that takes or returns a <span class="tt">Score</span> is typed with it, instead of <span class="tt">any</span>.</p>
+</div><!-- fragment --><p>and anything that takes or returns a <span class="tt">Score</span> is typed with it, instead of <span class="tt">any</span>. Comments on the struct and its members end up above those lines, see <a class="el" href="#tools_reflection_comments" title="tools_reflection_comments">Comments</a>.</p>
 <p>Keep these to plain values. Only the first declarator is read, so <span class="tt">int a, b;</span> gives you <span class="tt">a</span> alone, and the <span class="tt">*</span> of a pointer member is lost from the recorded type.</p>
 <h2 class="doxsection"><a class="anchor" id="assets-toastasset"></a>
 Assets: <span class="tt">[[ToastAsset(...)]]</span></h2>
@@ -336,6 +336,55 @@ Events</h2>
 <div class="ttc" id="aclasstoast_1_1Box_html"><div class="ttname"><a href="classtoast_1_1Box.html">toast::Box</a></div><div class="ttdoc">Handle to a node that knows when the node is gone.</div><div class="ttdef"><b>Definition</b> <a href="box_8hpp_source.html#l00064">box.hpp:64</a></div></div>
 <div class="ttc" id="astructevent_1_1Event_html"><div class="ttname"><a href="structevent_1_1Event.html">event::Event</a></div><div class="ttdoc">Base class for an event type, using CRTP.</div><div class="ttdef"><b>Definition</b> <a href="event_8hpp_source.html#l00239">event.hpp:239</a></div></div>
 </div><!-- fragment --><p>An event is <b>supported</b> in Lua when every field has a Lua type: numbers, <span class="tt">bool</span>, <span class="tt"><a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a></span>, vectors and quaternions, <span class="tt">UID</span>, <span class="tt">Handle&lt;T&gt;</span>, <span class="tt">Box&lt;Node&gt;</span> or <span class="tt">Node*</span>, enums declared in the same header, and <span class="tt"><a class="elRef" href="https://en.cppreference.com/w/cpp/container/vector.html">std::vector</a></span>s of those. It's <b>sendable</b> from Lua when it's supported, every field is public, and it can be built from its fields: no constructor, a default constructor, or one that takes the fields in declaration order. One unsupported field makes the whole event unsupported. It stays in <span class="tt">reflect.json</span> with a <span class="tt">skip_reason</span>, but Lua never sees it. An enum from another header counts as unsupported, so declare the enum next to the event if that bites.</p>
+<p><a class="anchor" id="tools_reflection_comments"></a></p>
+<h2 class="doxsection"><a class="anchor" id="comments"></a>
+Comments</h2>
+<p>The Doxygen comments of your node classes, reflected fields, methods, signals, structs and events go into the Lua stubs, so a script shows them on hover. From the Pong example:</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Puts the ball back where it started and sends it off at the next fixed step.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> * Safe to call from any node&#39;s tick: it only stores the request, and fixedTick()</span></div>
+<div class="line"><span class="comment"> * (main thread, after every tick) acts on it.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> * @param direction Negative serves to the left, positive to the right.</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">[[Reflect]]</div>
+<div class="line"><span class="keywordtype">void</span> serve(<a class="code hl_typedef" href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a> direction);</div>
+</div><!-- fragment --><p>becomes this in <span class="tt">types.d.lua</span>:</p>
+<div class="fragment"><div class="line">--- Puts the ball back where it started and sends it off at the next fixed step.</div>
+<div class="line">---</div>
+<div class="line">--- Safe to call from any node&#39;s tick: it only stores the request, and fixedTick()</div>
+<div class="line">--- (main thread, after every tick) acts on it.</div>
+<div class="line">---@source file:///C:/games/pong/lib/src/pong/ball.hpp:79:6</div>
+<div class="line">---@param direction integer Negative serves to the left, positive to the right.</div>
+<div class="line">function Ball:serve(direction) end</div>
+</div><!-- fragment --><p>A comment above the declaration counts (<span class="tt">/** */</span>, <span class="tt">/*! */</span>, <span class="tt">///</span>, <span class="tt">//!</span>), and so does a <span class="tt">///&lt;</span> after it. For the <span class="tt">y</span> of <span class="tt"><a class="el" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527" title="32-bit float">f32</a> x, y;</span>, write an <span class="tt">@var y</span> block in the same class. Plain <span class="tt">//</span> comments are never copied.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">In the comment  </th><th class="markdownTableHeadNone">In the stub  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">@brief</span>, then the rest  </td><td class="markdownTableBodyNone">The brief first, the details after a blank line  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">@param</span>, <span class="tt">@return</span> on a method  </td><td class="markdownTableBodyNone">The text of its <span class="tt">---@param</span> and <span class="tt">---@return</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">@param</span> anywhere else  </td><td class="markdownTableBodyNone">A list item  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">@c x</span>, <span class="tt">@p x</span>, <span class="tt">@ref x</span>  </td><td class="markdownTableBodyNone"><span class="tt">x</span> as code; <span class="tt">@ref x "text"</span> gives the text  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">@note</span>, <span class="tt">@warning</span>, <span class="tt">@deprecated</span>, <span class="tt">@throws</span>...  </td><td class="markdownTableBodyNone">A paragraph with a bold label  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">@code</span>  </td><td class="markdownTableBodyNone">A fenced block, C++ unless it says otherwise (<span class="tt">@code{.lua}</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">@see</span>  </td><td class="markdownTableBodyNone">Kept when it's a web address, dropped otherwise  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">@ingroup</span>, <span class="tt">@author</span>, <span class="tt">@tparam</span>, <span class="tt">@dot</span>...  </td><td class="markdownTableBodyNone">Dropped  </td></tr>
+</table>
+<p>A method is a function in the stub, because LuaLS only shows a description per parameter on those. Two C++ names don't work there: a parameter called like a Lua keyword gets an underscore (<span class="tt">end_</span>), and a method called like one (<span class="tt">repeat</span>) stays a <span class="tt">---@field</span> with a <span class="tt">fun(...)</span> type.</p>
+<h3 class="doxsection"><a class="anchor" id="go-to-definition"></a>
+Go to Definition</h3>
+<p>The <span class="tt">---@source</span> lines send Go to Definition to the header. They only appear with <span class="tt">--lua-sources</span>, which <span class="tt">toast.reflect</span> passes when <span class="tt">toast.lua_sources</span> is set. <span class="tt">toast.extension</span> sets it, since an extension or a game is built on the machine that uses it.</p>
+<p>They hold an absolute <span class="tt"><a href="file:///">file:///</a></span> address with a line and a column. LuaLS also takes a relative path, but reads it from the folder the stub is in, and the editor copies the stubs to <span class="tt">.toast/lua</span>. The engine's own stubs are committed and ship with the SDK, so they have no <span class="tt">---@source</span> lines: each class ends with <span class="tt">Declared in</span> and the path to <span class="tt">#include</span> instead, and Go to Definition stops at the stub.</p>
+<dl class="section warning"><dt>Warning</dt><dd>Don't publish the <span class="tt">out/lua</span> folder of an extension you built. It has the paths of your machine in it.</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="what-each-attribute-turns-into"></a>
 What each attribute turns into</h2>
 <p>You never have to read the generated code, but when something doesn't behave the way you expect, the generated header is the fastest place to look. It's in <span class="tt">build/&lt;plat&gt;/&lt;arch&gt;/&lt;mode&gt;/include/generated/&lt;target&gt;/</span>. The snippets below are real output from the dummy game and the engine, trimmed where marked, except the <span class="tt">Enum</span> one, which is what the template writes for a made-up <span class="tt">game::Door</span>.</p>
@@ -454,9 +503,9 @@ ToastStruct</h3>
 <div class="line">};</div>
 <div class="line"><span class="comment">// inside registerModuleTypes():</span></div>
 <div class="line"><a class="code hl_function" href="namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f">toast::lua::_detail::registerStruct&lt;dummy::Score&gt;</a>(<span class="stringliteral">&quot;dummy::Score&quot;</span>, k_struct_0_fields);</div>
-<div class="ttc" id="anamespacetoast_1_1lua_1_1__detail_html_aadeacb94a61a43e92fd95579a53d717f"><div class="ttname"><a href="namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f">toast::lua::_detail::registerStruct</a></div><div class="ttdeci">void registerStruct(std::string_view cpp_type, const StructField(&amp;fields)[N])</div><div class="ttdoc">Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it).</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01140">lua.hpp:1140</a></div></div>
-<div class="ttc" id="anamespacetoast_1_1lua_1_1__detail_html_accd9c4931c7aab2f45cc44ece911d647"><div class="ttname"><a href="namespacetoast_1_1lua_1_1__detail.html#accd9c4931c7aab2f45cc44ece911d647">toast::lua::_detail::structField</a></div><div class="ttdeci">constexpr auto structField(std::string_view name) -&gt; StructField</div><div class="ttdoc">Builds the StructField for one member; used by generated registerStruct() calls.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01112">lua.hpp:1112</a></div></div>
-<div class="ttc" id="astructtoast_1_1lua_1_1__detail_1_1StructField_html"><div class="ttname"><a href="structtoast_1_1lua_1_1__detail_1_1StructField.html">toast::lua::_detail::StructField</a></div><div class="ttdoc">Type-erased accessors for one field of a generated [[ToastStruct]] registration.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00403">lua.hpp:403</a></div></div>
+<div class="ttc" id="anamespacetoast_1_1lua_1_1__detail_html_aadeacb94a61a43e92fd95579a53d717f"><div class="ttname"><a href="namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f">toast::lua::_detail::registerStruct</a></div><div class="ttdeci">void registerStruct(std::string_view cpp_type, const StructField(&amp;fields)[N])</div><div class="ttdoc">Registers a [[ToastStruct]] for table conversion and std::any marshalling (generated code calls it).</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01141">lua.hpp:1141</a></div></div>
+<div class="ttc" id="anamespacetoast_1_1lua_1_1__detail_html_accd9c4931c7aab2f45cc44ece911d647"><div class="ttname"><a href="namespacetoast_1_1lua_1_1__detail.html#accd9c4931c7aab2f45cc44ece911d647">toast::lua::_detail::structField</a></div><div class="ttdeci">constexpr auto structField(std::string_view name) -&gt; StructField</div><div class="ttdoc">Builds the StructField for one member; used by generated registerStruct() calls.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l01113">lua.hpp:1113</a></div></div>
+<div class="ttc" id="astructtoast_1_1lua_1_1__detail_1_1StructField_html"><div class="ttname"><a href="structtoast_1_1lua_1_1__detail_1_1StructField.html">toast::lua::_detail::StructField</a></div><div class="ttdoc">Type-erased accessors for one field of a generated [[ToastStruct]] registration.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00404">lua.hpp:404</a></div></div>
 </div><!-- fragment --><p>Unlike node fields, these take the member pointer directly, so a private member in a <span class="tt">ToastStruct</span> won't compile. Keep them public.</p>
 <h3 class="doxsection"><a class="anchor" id="toastasset"></a>
 ToastAsset</h3>
@@ -519,7 +568,7 @@ The command line</h2>
 <div class="line">    --output build/.../include/generated/game --include-root &lt;extension&gt;/src</div>
 <div class="line">    --register-fn registerModuleTypes --module com.me.game --namespace game</div>
 <div class="line">    --api-macro GAME_API --lua-stubs .../types.d.lua --event-lua-stubs .../events.d.lua</div>
-<div class="line">    --input &lt;extension&gt;/src</div>
+<div class="line">    --lua-sources --input &lt;extension&gt;/src</div>
 </div><!-- fragment --><p>Every flag takes <span class="tt">--flag value</span> or <span class="tt">--flag=value</span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -545,10 +594,12 @@ The command line</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--event-lua-stubs &lt;file&gt;</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">Write event stubs (<span class="tt">events.d.lua</span>).  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--attribute &lt;name&gt;</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">Marker attribute added to every node of the module. Repeatable.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--lua-sources</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">Link both stubs to the headers with <span class="tt">---@source</span> lines. They're absolute paths, so leave it off for stubs that ship. Needs <span class="tt">--include-root</span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--split-typeinfo</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">One <span class="tt">.type_info.cpp</span> per node. Nothing in the build uses it.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--attribute &lt;name&gt;</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">Marker attribute added to every node of the module. Repeatable.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--split-typeinfo</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">One <span class="tt">.type_info.cpp</span> per node. Nothing in the build uses it.  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">-h</span>, <span class="tt">--help</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Print the usage.  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="what-it-writes"></a>
@@ -563,13 +614,14 @@ What it writes</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">reflect.json</span>  </td><td class="markdownTableBodyNone">The module's type database: <span class="tt">module</span>, <span class="tt">nodes</span>, <span class="tt">events</span>, <span class="tt">structs</span>, <span class="tt">assets</span>. The editor reads it, so its keys are a contract.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">types.d.lua</span>  </td><td class="markdownTableBodyNone">A LuaLS <span class="tt">---@class</span> per node, with fields, methods and signals.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">types.d.lua</span>  </td><td class="markdownTableBodyNone">A LuaLS <span class="tt">---@class</span> per node, with fields, methods, signals and their comments.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">events.d.lua</span>  </td><td class="markdownTableBodyNone">A LuaLS class per supported event.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">events.d.lua</span>  </td><td class="markdownTableBodyNone">A LuaLS class per supported event, with its comments.  </td></tr>
 </table>
 <p>Inspector order is loose fields first, then groups sorted by name, then subgroups sorted by name inside each group. Sorting is ordinal, so capitals come first: <span class="tt">"Physics"</span> sorts before <span class="tt">"armor"</span>. Declaration order only survives inside a group.</p>
-<p>Every file is written only when its bytes change (UTF-8 without a BOM, LF line endings), so a build where you didn't touch a reflected header recompiles nothing. On success, the last line in the build log reads <span class="tt">refgen: generated N type(s) -&gt; '&lt;output&gt;' (fn: registerModuleTypes)</span>. It's only printed when stdout is a terminal.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> The templates are embedded in the executable, but a <span class="tt">Templates/&lt;name&gt;.scriban</span> file next to the exe overrides the embedded one. That's handy for trying a change to the generated code without rebuilding the tool. Template variables use snake_case (<span class="tt">node.qualified_name</span>), and strict mode is on, so a typo in a template is an error instead of an empty string. Don't run <span class="tt">dotnet build</span> inside <span class="tt">tools/reflection_generator</span> itself: the <span class="tt">obj/</span> and <span class="tt">bin/</span> folders it leaves behind break the xmake build with duplicate assembly attributes. Use <span class="tt">xmake build reflection_generator</span> from the repo root.  </div></p>
+<p>Every file is written only when its bytes change (UTF-8 without a BOM, LF line endings), so a build where you didn't touch a reflected header recompiles nothing. Comments and line numbers only go into the two stubs: moving a comment rewrites those, and none of the generated C++ or <span class="tt">reflect.json</span>. (The sources that include the header still recompile, as after any edit.) On success, the last line in the build log reads <span class="tt">refgen: generated N type(s) -&gt; '&lt;output&gt;' (fn: registerModuleTypes)</span>. It's only printed when stdout is a terminal.</p>
+<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> The templates are embedded in the executable, but a <span class="tt">Templates/&lt;name&gt;.scriban</span> file next to the exe overrides the embedded one. That's handy for trying a change to the generated code without rebuilding the tool. Template variables use snake_case (<span class="tt">node.qualified_name</span>), and strict mode is on, so a typo in a template is an error instead of an empty string. Don't run <span class="tt">dotnet build</span> inside <span class="tt">tools/reflection_generator</span> itself: the <span class="tt">obj/</span> and <span class="tt">bin/</span> folders it leaves behind break the xmake build with duplicate assembly attributes. Use <span class="tt">xmake build reflection_generator</span> from the repo root. <span class="tt">xmake test
+reflection_checks/default</span> compares the stubs of a sample header with the ones in <span class="tt">tools/reflection_generator/checks/expected</span>.  </div></p>
 <h2 class="doxsection"><a class="anchor" id="errors-and-warnings"></a>
 Errors and warnings</h2>
 <p>An error prints <span class="tt">error: &lt;message&gt;</span> on stderr and exits with 1, which fails the build before the compiler runs. A .NET stack trace instead means a bug in the generator, not in your header.</p>
@@ -633,7 +685,7 @@ Rough edges</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="tools.html">Tools</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

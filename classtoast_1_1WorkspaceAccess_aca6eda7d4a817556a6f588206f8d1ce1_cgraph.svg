@@ -152,57 +152,57 @@
 </a>
 </g>
 </g>
-<!-- Node217 -->
-<g id="Node000217" class="node">
-<title>Node217</title>
-<g id="a_Node000217"><a xlink:href="classtoast_1_1INodeOwner.html#a822e1c4eaebe8bd8f270066b2f05fae0" target="_top" xlink:title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent.">
+<!-- Node233 -->
+<g id="Node000233" class="node">
+<title>Node233</title>
+<g id="a_Node000233"><a xlink:href="classtoast_1_1INodeOwner.html#a822e1c4eaebe8bd8f270066b2f05fae0" target="_top" xlink:title="Fills the cycle&#45;detection chain with the owner&#39;s prefab and every instance root above parent.">
 <polygon fill="#fff0f0" stroke="red" points="508.12,-123.5 395.38,-123.5 395.38,-90 508.12,-90 508.12,-123.5"/>
 <text xml:space="preserve" text-anchor="start" x="403.38" y="-110" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="451.75" y="-97.25" font-family="Helvetica,sans-Serif" font-size="10.00">seedPrefabContext</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node217 -->
-<g id="edge8_Node000002_Node000217" class="edge">
-<title>Node2&#45;&gt;Node217</title>
-<g id="a_edge8_Node000002_Node000217"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node233 -->
+<g id="edge8_Node000002_Node000233" class="edge">
+<title>Node2&#45;&gt;Node233</title>
+<g id="a_edge8_Node000002_Node000233"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M298.73,-147.98C323.33,-141.3 355.54,-132.57 383.98,-124.86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="384.88,-128.24 393.61,-122.24 383.05,-121.48 384.88,-128.24"/>
 </a>
 </g>
 </g>
-<!-- Node219 -->
-<g id="Node000219" class="node">
-<title>Node219</title>
-<g id="a_Node000219"><a xlink:href="structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" target="_top" xlink:title="Makes the zero id, which means &quot;none&quot;.">
+<!-- Node235 -->
+<g id="Node000235" class="node">
+<title>Node235</title>
+<g id="a_Node000235"><a xlink:href="structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" target="_top" xlink:title="Makes the zero id, which means &quot;none&quot;.">
 <polygon fill="white" stroke="#666666" points="496.12,-72.12 407.38,-72.12 407.38,-51.38 496.12,-51.38 496.12,-72.12"/>
 <text xml:space="preserve" text-anchor="middle" x="451.75" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::UID::UID</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node219 -->
-<g id="edge9_Node000002_Node000219" class="edge">
-<title>Node2&#45;&gt;Node219</title>
-<g id="a_edge9_Node000002_Node000219"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node235 -->
+<g id="edge9_Node000002_Node000235" class="edge">
+<title>Node2&#45;&gt;Node235</title>
+<g id="a_edge9_Node000002_Node000235"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M273.02,-147.92C295.11,-131.32 339.89,-99.54 382.25,-80.75 386.75,-78.75 391.51,-76.92 396.34,-75.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="397.07,-78.69 405.52,-72.29 394.93,-72.02 397.07,-78.69"/>
 </a>
 </g>
 </g>
-<!-- Node220 -->
-<g id="Node000220" class="node">
-<title>Node220</title>
-<g id="a_Node000220"><a xlink:href="classtoast_1_1INodeOwner.html#a40dddacaed8a358688f80c3eebdace0f" target="_top" xlink:title="Returns base, or base 2, base 3, ... if a child of parent already has the name.">
+<!-- Node236 -->
+<g id="Node000236" class="node">
+<title>Node236</title>
+<g id="a_Node000236"><a xlink:href="classtoast_1_1INodeOwner.html#a40dddacaed8a358688f80c3eebdace0f" target="_top" xlink:title="Returns base, or base 2, base 3, ... if a child of parent already has the name.">
 <polygon fill="#fff0f0" stroke="red" points="508.12,-33.5 395.38,-33.5 395.38,0 508.12,0 508.12,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="403.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="451.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">uniqueChildName</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node220 -->
-<g id="edge10_Node000002_Node000220" class="edge">
-<title>Node2&#45;&gt;Node220</title>
-<g id="a_edge10_Node000002_Node000220"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node236 -->
+<g id="edge10_Node000002_Node000236" class="edge">
+<title>Node2&#45;&gt;Node236</title>
+<g id="a_edge10_Node000002_Node000236"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M267.8,-148C286.64,-125.59 333.17,-73.45 382.25,-42.75 384.35,-41.43 386.53,-40.17 388.77,-38.95"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="390.08,-42.21 397.47,-34.61 386.96,-35.94 390.08,-42.21"/>
 </a>

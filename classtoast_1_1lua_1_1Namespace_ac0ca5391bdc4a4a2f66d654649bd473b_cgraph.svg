@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="554" data-view-height="194" data-section-id="dynsection-13">
+<svg id="graph" class="graph" data-view-width="554" data-view-height="194" data-section-id="dynsection-15">
 <g id="viewport">
 <title>toast::lua::Namespace::addValue</title>
 <!-- Node1 -->
@@ -126,20 +126,20 @@
 </a>
 </g>
 </g>
-<!-- Node185 -->
-<g id="Node000185" class="node">
-<title>Node185</title>
-<g id="a_Node000185"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" target="_top" xlink:title="Installs the module&#45;unload cleanup once, at priority 20 (right after services).">
+<!-- Node201 -->
+<g id="Node000201" class="node">
+<title>Node201</title>
+<g id="a_Node000201"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" target="_top" xlink:title="Installs the module&#45;unload cleanup once, at priority 20 (right after services).">
 <polygon fill="#fff0f0" stroke="red" points="399,-59.5 298.25,-59.5 298.25,-26 399,-26 399,-59.5"/>
 <text xml:space="preserve" text-anchor="start" x="306.25" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="348.62" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">::hook</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node185 -->
-<g id="edge6_Node000002_Node000185" class="edge">
-<title>Node2&#45;&gt;Node185</title>
-<g id="a_edge6_Node000002_Node000185"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node201 -->
+<g id="edge6_Node000002_Node000201" class="edge">
+<title>Node2&#45;&gt;Node201</title>
+<g id="a_edge6_Node000002_Node000201"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M262.67,-62.29C270.61,-60.47 278.89,-58.56 287.05,-56.69"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="287.6,-60.15 296.56,-54.5 286.03,-53.33 287.6,-60.15"/>
 </a>
@@ -182,28 +182,28 @@
 </a>
 </g>
 </g>
-<!-- Node185&#45;&gt;Node8 -->
-<g id="edge7_Node000185_Node000008" class="edge">
-<title>Node185&#45;&gt;Node8</title>
-<g id="a_edge7_Node000185_Node000008"><a xlink:title=" ">
+<!-- Node201&#45;&gt;Node8 -->
+<g id="edge7_Node000201_Node000008" class="edge">
+<title>Node201&#45;&gt;Node8</title>
+<g id="a_edge7_Node000201_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M394.96,-59.96C407.27,-64.63 420.76,-69.75 433.57,-74.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="432.14,-77.81 442.73,-78.09 434.62,-71.27 432.14,-77.81"/>
 </a>
 </g>
 </g>
-<!-- Node185&#45;&gt;Node185 -->
-<g id="edge8_Node000185_Node000185" class="edge">
-<title>Node185&#45;&gt;Node185</title>
-<g id="a_edge8_Node000185_Node000185"><a xlink:title=" ">
+<!-- Node201&#45;&gt;Node201 -->
+<g id="edge8_Node000201_Node000201" class="edge">
+<title>Node201&#45;&gt;Node201</title>
+<g id="a_edge8_Node000201_Node000201"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M324.04,-59.91C319.86,-69.12 328.06,-77.5 348.62,-77.5 359.87,-77.5 367.42,-74.99 371.27,-71.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="374.71,-71.85 372.95,-61.41 367.81,-70.67 374.71,-71.85"/>
 </a>
 </g>
 </g>
-<!-- Node185&#45;&gt;Node21 -->
-<g id="edge9_Node000185_Node000021" class="edge">
-<title>Node185&#45;&gt;Node21</title>
-<g id="a_edge9_Node000185_Node000021"><a xlink:title=" ">
+<!-- Node201&#45;&gt;Node21 -->
+<g id="edge9_Node000201_Node000021" class="edge">
+<title>Node201&#45;&gt;Node21</title>
+<g id="a_edge9_Node000201_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M399.24,-33.51C408.71,-31.75 418.72,-29.88 428.48,-28.07"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="429.11,-31.51 438.3,-26.24 427.83,-24.63 429.11,-31.51"/>
 </a>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -133,11 +133,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('backtrace_8cpp
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="backtrace_8hpp_source.html">backtrace.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="log_8hpp_source.html">log.hpp</a>&quot;</code><br />
+<code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/algorithm.html">algorithm</a>&gt;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/cctype.html">cctype</a>&gt;</code><br />
 <code>#include &lt;cpptrace/basic.hpp&gt;</code><br />
 <code>#include &lt;cpptrace/utils.hpp&gt;</code><br />
+<code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/filesystem.html">filesystem</a>&gt;</code><br />
+<code>#include &lt;format&gt;</code><br />
+<code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/mutex.html">mutex</a>&gt;</code><br />
+<code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/string_view.html">string_view</a>&gt;</code><br />
+<code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/unordered_map.html">unordered_map</a>&gt;</code><br />
+<code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/vector.html">vector</a>&gt;</code><br />
+<code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/array.html">array</a>&gt;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/unordered_set.html">unordered_set</a>&gt;</code><br />
 <code>#include &lt;windows.h&gt;</code><br />
+<code>#include &lt;dbghelp.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for backtrace.cpp:</div>
 <div class="dyncontent">
@@ -160,12 +170,17 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:acba474513a64a74dda74b1cfcfc43e26" id="r_acba474513a64a74dda74b1cfcfc43e26"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:acba474513a64a74dda74b1cfcfc43e26 template"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#acba474513a64a74dda74b1cfcfc43e26">logging::_detail::forEachDbghelpSession</a> (const F &amp;use)</td></tr>
+<tr class="memdesc:acba474513a64a74dda74b1cfcfc43e26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <code class="param">use</code> with every dbghelp session of this process.  <br /></td></tr>
 <tr class="memitem:a86842797df4691486455fdb14804db8d" id="r_a86842797df4691486455fdb14804db8d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d">logging::_detail::unloadDbghelpSymbols</a> () noexcept</td></tr>
 <tr class="memdesc:a86842797df4691486455fdb14804db8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten.  <br /></td></tr>
 <tr class="memitem:ad98989f7f56b9ba0740623371f0ecada" id="r_ad98989f7f56b9ba0740623371f0ecada"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#ad98989f7f56b9ba0740623371f0ecada">logging::_detail::moduleOf</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a> address) -&gt; <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a></td></tr>
 <tr class="memdesc:ad98989f7f56b9ba0740623371f0ecada"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the module containing <code class="param">address</code>.  <br /></td></tr>
-<tr class="memitem:a9e39adf37ef740ff66a0acf6ae60588c" id="r_a9e39adf37ef740ff66a0acf6ae60588c"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#a9e39adf37ef740ff66a0acf6ae60588c">logging::_detail::loadSymbolsOnce</a> (const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;module) -&gt; bool</td></tr>
-<tr class="memdesc:a9e39adf37ef740ff66a0acf6ae60588c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks cpptrace to load symbols for <code class="param">module</code>, once per module base.  <br /></td></tr>
+<tr class="memitem:ad620cd9c7fa0866bb7d69e481f03ee40" id="r_ad620cd9c7fa0866bb7d69e481f03ee40"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#ad620cd9c7fa0866bb7d69e481f03ee40">logging::_detail::loadNearbyPdb</a> (const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;module)</td></tr>
+<tr class="memdesc:ad620cd9c7fa0866bb7d69e481f03ee40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the PDB of <code class="param">module</code> from its own folder or the <span class="tt">pdb/</span> in it, if dbghelp didn't find one.  <br /></td></tr>
+<tr class="memitem:a5fd64482af7cd61fa177fe05b1453141" id="r_a5fd64482af7cd61fa177fe05b1453141"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#a5fd64482af7cd61fa177fe05b1453141">logging::_detail::loadSymbolsOnce</a> (const <a class="el" href="structlogging_1_1__detail_1_1Module.html">Module</a> &amp;module)</td></tr>
+<tr class="memdesc:a5fd64482af7cd61fa177fe05b1453141"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks cpptrace to load symbols for <code class="param">module</code>, once per module base.  <br /></td></tr>
 <tr class="memitem:af6e6c340010819d660325d506a859cf1" id="r_af6e6c340010819d660325d506a859cf1"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#af6e6c340010819d660325d506a859cf1">logging::_detail::resolveFrame</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a> address) -&gt; cpptrace::stacktrace_frame</td></tr>
 <tr class="memdesc:af6e6c340010819d660325d506a859cf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves one address with cpptrace.  <br /></td></tr>
 <tr class="memitem:ac3ab52f4b9c2d571eccd1e943aea8a46" id="r_ac3ab52f4b9c2d571eccd1e943aea8a46"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#ac3ab52f4b9c2d571eccd1e943aea8a46">logging::_detail::resolveLine</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a> address) -&gt; <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a></td></tr>
@@ -187,6 +202,7 @@ Functions</h2></td></tr>
 Variables</h2></td></tr>
 <tr class="memitem:ac8374418a4838b032ed1a3afc0192f76" id="r_ac8374418a4838b032ed1a3afc0192f76"><td class="memItemLeft">constexpr <a class="el" href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#ac8374418a4838b032ed1a3afc0192f76">logging::_detail::k_kept_frames</a> = 16</td></tr>
 <tr class="memdesc:ac8374418a4838b032ed1a3afc0192f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most lines <a class="el" href="namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9" title="Symbolizes trace into at most 16 lines, skipping leading logger frames.">formatBacktrace()</a> keeps.  <br /></td></tr>
+<tr class="memitem:acf333b039b401250b2afcb82eb6b4665" id="r_acf333b039b401250b2afcb82eb6b4665"><td class="memItemLeft">static <a class="elRef" href="https://en.cppreference.com/w/cpp/thread/mutex.html">std::mutex</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#acf333b039b401250b2afcb82eb6b4665">logging::_detail::g_symbol_mutex</a></td></tr>
 <tr class="memitem:a89ac74ab9963195c9ce9ebe726e82672" id="r_a89ac74ab9963195c9ce9ebe726e82672"><td class="memItemLeft">static <a class="elRef" href="https://en.cppreference.com/w/cpp/thread/mutex.html">std::mutex</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#a89ac74ab9963195c9ce9ebe726e82672">logging::_detail::g_cache_mutex</a></td></tr>
 <tr class="memdesc:a89ac74ab9963195c9ce9ebe726e82672"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guards the cache, its generation and the loaded-module set.  <br /></td></tr>
 <tr class="memitem:a97763f5e2a3d6e83032c1ce66a39aa9b" id="r_a97763f5e2a3d6e83032c1ce66a39aa9b"><td class="memItemLeft">static <a class="elRef" href="https://en.cppreference.com/w/cpp/container/unordered_map.html">std::unordered_map</a>&lt; <a class="elRef" href="https://en.cppreference.com/w/cpp/types/integer.html">std::uintptr_t</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacelogging_1_1__detail.html#a97763f5e2a3d6e83032c1ce66a39aa9b">logging::_detail::g_cache</a></td></tr>
@@ -211,7 +227,7 @@ Variables</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><a href="backtrace_8cpp.html">backtrace.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,11 @@
+<map id="scripting::debug::LuaDebugger::Parked::askHost" name="scripting::debug::LuaDebugger::Parked::askHost">
+<area shape="rect" id="Node000001" title=" " alt="" coords="807,5,1027,50"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a748b1c721d74832e14681757bcebb37c" title="Adds what the host knows a value to have to its own fields." alt="" coords="5,25,225,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="789,23,759,25,516,24,273,36,226,39,225,34,272,30,516,18,759,20,794,23"/>
+<area shape="rect" id="Node000003" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#ad984e83e5a542dcf76acd204ba96673c" title=" " alt="" coords="540,35,759,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="789,42,760,48,760,42,794,41"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="523,57,225,52,225,47,526,52"/>
+<area shape="rect" id="Node000004" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a3e4d681da2e2b3ad77230e40d6d6ac3e" title="Pops a value and describes it." alt="" coords="273,85,492,130"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="527,80,493,89,492,84,522,81"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="263,82,217,73,218,68,268,81"/>
+</map>

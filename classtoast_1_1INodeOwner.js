@@ -26,6 +26,7 @@ var classtoast_1_1INodeOwner =
     [ "requestRuntimeSpawn", "classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52", null ],
     [ "requestRuntimeSpawn", "classtoast_1_1INodeOwner.html#aa216847d20eeb462e8da4f3ea53dee0f", null ],
     [ "reloadScriptsUsing", "classtoast_1_1INodeOwner.html#aca04da31435994da0447b93edf2079ec", null ],
+    [ "describeNodes", "classtoast_1_1INodeOwner.html#a9ff7b0f2da990741feacd07b1537c685", null ],
     [ "refreshNodeInfos", "classtoast_1_1INodeOwner.html#aebd69c82c017e098c059ace8e6113fe0", null ],
     [ "rebindAssetHandles", "classtoast_1_1INodeOwner.html#ae9d1204844481bda3f86ff2fbec58444", null ],
     [ "reapOrphanedControlBoxes", "classtoast_1_1INodeOwner.html#ae22cef7cf8a15275bb41a26c670b6e4e", null ],

@@ -1,0 +1,10 @@
+<map id="logging::_detail::loadSymbolsOnce" name="logging::_detail::loadSymbolsOnce">
+<area shape="rect" id="Node000001" title="Asks cpptrace to load symbols for module, once per module base." alt="" coords="5,38,252,66"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="80,37,72,29,79,19,98,13,129,11,162,14,182,23,177,23,161,19,128,16,99,19,82,23,78,29,85,37"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#ad620cd9c7fa0866bb7d69e481f03ee40" title="Loads the PDB of module from its own folder or the pdb/ in it, if dbghelp didn&#39;t find one." alt="" coords="300,38,528,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,49,287,52,282,52,252,54"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="371,36,364,29,370,19,386,13,414,11,443,14,461,23,455,22,442,19,414,16,388,18,373,23,369,29,376,38"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#acba474513a64a74dda74b1cfcfc43e26" title="Calls use with every dbghelp session of this process." alt="" coords="576,29,754,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="529,49,563,52,558,52,529,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="618,27,616,19,624,10,641,5,665,3,692,5,710,15,705,14,691,10,665,8,642,10,627,15,621,21,622,30"/>
+</map>

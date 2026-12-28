@@ -1,0 +1,9 @@
+<map id="scripting::debug::BreakpointTable::clear" name="scripting::debug::BreakpointTable::clear">
+<area shape="rect" id="Node000001" title="Drops everything." alt="" coords="5,36,210,81"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1BreakpointTable.html#adbe3811c471c94b9ccfee0d1cae7b2c8" title="Builds a new Snapshot from the requests and hands it to the hooks, keeping hit counts." alt="" coords="258,36,462,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,56,245,58,239,59,210,61"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1BreakpointTable.html#a4e236bf6773d8ab3e3e4c4c7065dae62" title="Finds the line a line breakpoint stops on." alt="" coords="510,5,714,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,43,492,42,497,42,463,49"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="544,74,680,102"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="462,68,531,78,526,78,462,73"/>
+</map>

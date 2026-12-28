@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -501,45 +501,56 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('server_8cpp_so
 <div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    tcp::acceptor listener = <a class="code hl_function" href="server_8cpp.html#a484bdfc04f3d51ce7dc919fd3eef5072">listen</a>(context, port);</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Engine Listener running on 0.0.0.0:&quot;</span> + <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/string/basic_string/to_string.html">std::to_string</a>(port));</div>
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span> </div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="comment">// a second engine waits in the backlog</span></div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">for</span> (;;) {</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        tcp::socket socket = <span class="keyword">co_await</span> listener.async_accept(asio::use_awaitable);</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        asio::error_code ignored;</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        <span class="keyword">const</span> <a class="code hl_classRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> peer_text = <a class="code hl_function" href="server_8cpp.html#a45b33d89fde44ddede8b00f965f1b58c">endpointText</a>(socket.remote_endpoint(ignored));</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Engine connected: &quot;</span> + peer_text);</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> session = storage.beginSession(); !session) {</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Failed to open session log: &quot;</span> + session.error());</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        }</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        <span class="keyword">const</span> SessionEnd end = <span class="keyword">co_await</span> <a class="code hl_function" href="server_8cpp.html#ab683120f0b380851738d210399f17e88">handleEngineConnection</a>(socket, storage);</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span> </div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        <span class="comment">// Wrap up: record how it ended, let viewers catch up, then close the</span></div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="comment">// CSV and hand it to a detached uploader before maybe exiting.</span></div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        storage.addLog(<a class="code hl_function" href="server_8cpp.html#a445ee2a5af1b6f8d4f3b3a88919026c2">buildEndLog</a>(end));</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="keyword">co_await</span> <a class="code hl_function" href="classlog__server_1_1Server.html#ad108972a594ec015f25ae1b5273b99af">flushTuiSessions</a>();</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Engine disconnected: &quot;</span> + peer_text);</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        <a class="code hl_function" href="upload_8cpp.html#ab2eecc2898ec5acd98066277086ea08b">finishAndUpload</a>(storage);</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span> </div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="keywordflow">if</span> (!infinite) {</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>            <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Shutting down server (no --infinite).&quot;</span>);</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>            closeTuiSessions();</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>            <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/utility/program/_Exit.html">std::_Exit</a>(0);</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        }</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    }</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>}</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="keywordflow">for</span> (;;) {</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        tcp::socket socket = <span class="keyword">co_await</span> listener.async_accept(asio::use_awaitable);</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        asio::co_spawn(executor, <a class="code hl_function" href="classlog__server_1_1Server.html#a5ea0d7cd6abe787fb8a213cdf31fab15">serveEngine</a>(std::move(socket), infinite), asio::detached);</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    }</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>}</div>
 </div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>}    <span class="comment">// namespace log_server</span></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
+<div class="foldopen" id="foldopen00345" data-start="{" data-end="}">
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno"><a class="line" href="classlog__server_1_1Server.html#a5ea0d7cd6abe787fb8a213cdf31fab15">  345</a></span><span class="keyword">auto</span> <a class="code hl_function" href="classlog__server_1_1Server.html#a5ea0d7cd6abe787fb8a213cdf31fab15">Server::serveEngine</a>(tcp::socket socket, <span class="keywordtype">bool</span> infinite) -&gt; asio::awaitable&lt;void&gt; {</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    asio::error_code ignored;</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keyword">const</span> <a class="code hl_classRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> peer_text = <a class="code hl_function" href="server_8cpp.html#a45b33d89fde44ddede8b00f965f1b58c">endpointText</a>(socket.remote_endpoint(ignored));</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Engine connected: &quot;</span> + peer_text);</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keywordflow">if</span> (engines++ == 0) {</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> session = storage.beginSession(); !session) {</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>            <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Failed to open session log: &quot;</span> + session.error());</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        }</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    }</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keyword">const</span> SessionEnd end = <span class="keyword">co_await</span> <a class="code hl_function" href="server_8cpp.html#ab683120f0b380851738d210399f17e88">handleEngineConnection</a>(socket, storage);</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span> </div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="comment">// record how it ended and let viewers catch up</span></div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <span class="comment">// it still counts as connected until then, so an engine that arrives in the meantime joins this session</span></div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    storage.addLog(<a class="code hl_function" href="server_8cpp.html#a445ee2a5af1b6f8d4f3b3a88919026c2">buildEndLog</a>(end));</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">co_await</span> <a class="code hl_function" href="classlog__server_1_1Server.html#ad108972a594ec015f25ae1b5273b99af">flushTuiSessions</a>();</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Engine disconnected: &quot;</span> + peer_text);</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="keywordflow">if</span> (--engines &gt; 0) {</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="keyword">co_return</span>;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    }</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span> </div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    <span class="comment">// close the CSV and hand it to a detached uploader before maybe exiting</span></div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    <a class="code hl_function" href="upload_8cpp.html#ab2eecc2898ec5acd98066277086ea08b">finishAndUpload</a>(storage);</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span> </div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    <span class="keywordflow">if</span> (!infinite) {</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <a class="code hl_function" href="server_8cpp.html#aca21be1ef053c8407567f4bd6af1b126">note</a>(<span class="stringliteral">&quot;Shutting down server (no --infinite).&quot;</span>);</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        closeTuiSessions();</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/utility/program/_Exit.html">std::_Exit</a>(0);</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    }</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>}</div>
+</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>}    <span class="comment">// namespace log_server</span></div>
 <div class="ttc" id="a_Exit_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/utility/program/_Exit.html">std::_Exit</a></div><div class="ttdeci">T _Exit(T... args)</div></div>
 <div class="ttc" id="aarray_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/array.html">array</a></div></div>
 <div class="ttc" id="abasic_string_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a></div></div>
 <div class="ttc" id="abasic_string_view_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a></div></div>
 <div class="ttc" id="achrono_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/chrono.html">chrono</a></div></div>
 <div class="ttc" id="aclasslog__server_1_1LogStorage_html"><div class="ttname"><a href="classlog__server_1_1LogStorage.html">log_server::LogStorage</a></div><div class="ttdoc">Every log row of this server run, the viewers that want new rows, and the open session file.</div><div class="ttdef"><b>Definition</b> <a href="storage_8hpp_source.html#l00089">storage.hpp:89</a></div></div>
-<div class="ttc" id="aclasslog__server_1_1Server_html_a3e6a705be2f932ea1e7690d6301b4c91"><div class="ttname"><a href="classlog__server_1_1Server.html#a3e6a705be2f932ea1e7690d6301b4c91">log_server::Server::runEngineListener</a></div><div class="ttdeci">auto runEngineListener(u16 port, bool infinite) -&gt; asio::awaitable&lt; void &gt;</div><div class="ttdoc">Accepts engine connections one at a time and records each as a session.</div><div class="ttdef"><b>Definition</b> <a href="#l00333">server.cpp:333</a></div></div>
+<div class="ttc" id="aclasslog__server_1_1Server_html_a3e6a705be2f932ea1e7690d6301b4c91"><div class="ttname"><a href="classlog__server_1_1Server.html#a3e6a705be2f932ea1e7690d6301b4c91">log_server::Server::runEngineListener</a></div><div class="ttdeci">auto runEngineListener(u16 port, bool infinite) -&gt; asio::awaitable&lt; void &gt;</div><div class="ttdoc">Accepts engine connections and records them as sessions.</div><div class="ttdef"><b>Definition</b> <a href="#l00333">server.cpp:333</a></div></div>
+<div class="ttc" id="aclasslog__server_1_1Server_html_a5ea0d7cd6abe787fb8a213cdf31fab15"><div class="ttname"><a href="classlog__server_1_1Server.html#a5ea0d7cd6abe787fb8a213cdf31fab15">log_server::Server::serveEngine</a></div><div class="ttdeci">auto serveEngine(asio::ip::tcp::socket socket, bool infinite) -&gt; asio::awaitable&lt; void &gt;</div><div class="ttdoc">Reads one engine until it leaves, and ends the session if it was the last.</div><div class="ttdef"><b>Definition</b> <a href="#l00345">server.cpp:345</a></div></div>
 <div class="ttc" id="aclasslog__server_1_1Server_html_a8c168813089d846a7146b406a445e043"><div class="ttname"><a href="classlog__server_1_1Server.html#a8c168813089d846a7146b406a445e043">log_server::Server::runTuiListener</a></div><div class="ttdeci">auto runTuiListener(u16 port) -&gt; asio::awaitable&lt; void &gt;</div><div class="ttdoc">Accepts log viewers (the editor&#39;s Logs panel) on a TCP port, forever.</div><div class="ttdef"><b>Definition</b> <a href="#l00230">server.cpp:230</a></div></div>
 <div class="ttc" id="aclasslog__server_1_1Server_html_ab2f5ace447dfdecf72267d773505eba7"><div class="ttname"><a href="classlog__server_1_1Server.html#ab2f5ace447dfdecf72267d773505eba7">log_server::Server::runDiscovery</a></div><div class="ttdeci">auto runDiscovery(u16 tui_port) -&gt; asio::awaitable&lt; void &gt;</div><div class="ttdoc">Answers LAN discovery probes on UDP 12802.</div><div class="ttdef"><b>Definition</b> <a href="#l00209">server.cpp:209</a></div></div>
 <div class="ttc" id="aclasslog__server_1_1Server_html_abab275a1fc31eaf98a8e37ebddaf2204"><div class="ttname"><a href="classlog__server_1_1Server.html#abab275a1fc31eaf98a8e37ebddaf2204">log_server::Server::handleTuiConnection</a></div><div class="ttdeci">auto handleTuiConnection(asio::ip::tcp::socket socket) -&gt; asio::awaitable&lt; void &gt;</div><div class="ttdoc">Serves one viewer until it disconnects or a write fails.</div><div class="ttdef"><b>Definition</b> <a href="#l00242">server.cpp:242</a></div></div>
@@ -586,7 +597,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('server_8cpp_so
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>tools</b></li><li class="navelem"><b>log_server</b></li><li class="navelem"><b>src</b></li><li class="navelem"><a href="server_8cpp.html">server.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

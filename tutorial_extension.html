@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -407,20 +407,20 @@ Step 5: init</h2>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">static</span> <span class="keyword">auto</span> completeCommand(std::string_view typed) -&gt; std::vector&lt;toast::console::Entry&gt; {</div>
-<div class="line">    std::vector&lt;toast::console::Entry&gt; out;</div>
+<div class="line">    std::vector&lt;toast::console::Entry&gt; <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;</div>
 <div class="line">    <span class="keywordflow">if</span> (typed.find(<span class="charliteral">&#39; &#39;</span>) != std::string_view::npos) {</div>
-<div class="line">        <span class="keywordflow">return</span> out;    <span class="comment">// past the first word: nothing to suggest for a number</span></div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;    <span class="comment">// past the first word: nothing to suggest for a number</span></div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">const</span> std::string_view word : {<span class="stringliteral">&quot;add&quot;</span>, <span class="stringliteral">&quot;reset&quot;</span>}) {</div>
 <div class="line">        <span class="keywordflow">if</span> (word.starts_with(typed)) {</div>
-<div class="line">            out.push_back(</div>
+<div class="line">            <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.push_back(</div>
 <div class="line">                {.label = std::string(word),</div>
 <div class="line">                     .insert = std::string(word) + (word == <span class="stringliteral">&quot;add&quot;</span> ? <span class="stringliteral">&quot; &quot;</span> : <span class="stringliteral">&quot;&quot;</span>),</div>
 <div class="line">                     .kind = toast::console::EntryKind::value}</div>
 <div class="line">            );</div>
 <div class="line">        }</div>
 <div class="line">    }</div>
-<div class="line">    <span class="keywordflow">return</span> out;</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 </div><!-- fragment --><p><span class="tt">run</span> returns a <span class="tt">Result</span>: <span class="tt">{true, "message"}</span> prints the message, <span class="tt">{false,
@@ -446,7 +446,7 @@ Step 7: try it</h2>
 <p>Build the extension and add it to a project (the Sentries one, say) through <b>Toast Engine &gt; Extensions</b>. Then:</p>
 <ol type="1">
 <li>Open <b>Project Settings</b>. There's a new <b>Score</b> page with the three settings. Set <b>Goal</b> to 50 and press <b>Save</b>; <span class="tt">config/score.toml</span> now holds <span class="tt">goal = 50</span>.</li>
-<li>Press <b>F6</b> (<b>Build &gt; Play in window</b>) to run the game in its own window, and press <b>F12</b> there to open the console.</li>
+<li>Press <b>F6</b> (<b>Build &gt; Play in player</b>) to run the game in its own window, and press <b>F12</b> there to open the console.</li>
 <li>Type <span class="tt">score</span> and press Enter: <span class="tt">score = 0</span>. Type <span class="tt">sc</span>, and the completion shows the command with its description. <span class="tt">score add 30</span> prints <span class="tt">score = 30</span>. <span class="tt">score add lots</span> prints <span class="tt">'lots' is not a whole number</span> in red.</li>
 <li><span class="tt">set score.multiplier 2</span>, then <span class="tt">score add 10</span>: <span class="tt">score = 50</span>. (A <span class="tt">set</span> applies at the start of the next frame, so type them as separate lines.) The log says "goal of 50 reached with 50", from the C++ listener.</li>
 <li><span class="tt">set score.log_changes true</span> and every change is logged as <span class="tt">+20 (<a class="el" href="namespaceconsole.html" title="Console output for the pack tools.">console</a>) =
@@ -568,7 +568,7 @@ Going further</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

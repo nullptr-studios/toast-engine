@@ -19,10 +19,10 @@
 <area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="378,183,478,226,473,227,378,188"/>
 <area shape="rect" id="Node000009" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="449,326,639,354"/>
 <area shape="poly" id="edge12_Node000004_Node000009" title=" " alt="" coords="343,183,390,234,451,288,499,319,493,318,447,292,387,238,342,188"/>
-<area shape="rect" id="Node000185" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="464,401,624,446"/>
-<area shape="poly" id="edge15_Node000004_Node000185" title=" " alt="" coords="335,183,380,268,413,318,451,363,487,393,482,392,447,367,408,321,375,271,333,188"/>
+<area shape="rect" id="Node000201" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="464,401,624,446"/>
+<area shape="poly" id="edge15_Node000004_Node000201" title=" " alt="" coords="335,183,380,268,413,318,451,363,487,393,482,392,447,367,408,321,375,271,333,188"/>
 <area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="504,232,503,223,510,214,524,209,544,207,567,209,582,218,576,218,565,214,544,212,525,214,513,219,508,225,509,234"/>
 <area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="508,324,503,317,507,307,521,301,544,299,569,302,583,311,578,310,567,307,544,304,523,306,511,311,508,317,513,326"/>
-<area shape="poly" id="edge16_Node000185_Node000002" title=" " alt="" coords="595,398,617,383,637,363,661,330,681,294,711,219,731,147,744,92,747,88,737,148,716,220,685,297,665,333,641,367,621,387,597,403"/>
-<area shape="poly" id="edge17_Node000185_Node000185" title=" " alt="" coords="505,399,503,391,510,382,524,377,544,375,567,377,582,387,576,386,565,382,544,380,525,382,513,387,508,393,509,402"/>
+<area shape="poly" id="edge16_Node000201_Node000002" title=" " alt="" coords="595,398,617,383,637,363,661,330,681,294,711,219,731,147,744,92,747,88,737,148,716,220,685,297,665,333,641,367,621,387,597,403"/>
+<area shape="poly" id="edge17_Node000201_Node000201" title=" " alt="" coords="505,399,503,391,510,382,524,377,544,375,567,377,582,387,576,386,565,382,544,380,525,382,513,387,508,393,509,402"/>
 </map>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('start_window_i
 <div class="textblock"><p>Three small systems share this page because you'll meet them together the first time you try to move something with the keyboard and see where it went: the window, the input events it produces, then debug drawing.</p>
 <h2 class="doxsection"><a class="anchor" id="theres-one-window-and-sometimes-none"></a>
 There's one window, and sometimes none</h2>
-<p>The engine owns at most one window, and only when whoever started it asks for one. The player does: it opens a 1600x900 SDL3 window right after the engine starts, lets every extension's <span class="tt">windowCreated()</span> hook build its surface, and only then shows it, so the first frame you see is a real one.</p>
+<p>The engine owns at most one window, and only when whoever started it asks for one. The player does: it opens a window right after the engine starts, lets every extension's <span class="tt">windowCreated()</span> hook get ready to draw, and only then shows it, so the first frame you see is a real one. Its size and title are in <b>Project Settings &gt; Game &gt; Window</b>.</p>
 <p>The editor never asks. It draws its viewports inside its own UI and forwards the keys and mouse of whichever viewport has focus into the engine. That one fact explains most of what follows: code that reads input or asks about the window has to work when there's no window at all. Every <span class="tt">toast::window::</span> function has a "no window" answer for exactly that case (<span class="tt">native()</span> is null, <span class="tt">pixelSize()</span> is 0x0, and so on). <a class="el" href="manual_window.html" title="The window and window events">The window and window events</a> lists them.</p>
 <h2 class="doxsection"><a class="anchor" id="input-arrives-as-events"></a>
 Input arrives as events</h2>
@@ -228,7 +228,7 @@ In the editor</h3>
 <li>The viewport only maps the keys a game normally uses: letters, digits, arrows, modifiers, F1 to F12, Space, Enter, Escape, plus a few editing keys. Anything else arrives as 0 and is ignored.</li>
 <li>When the viewport loses focus, or play stops, it sends a release for every key and button it saw go down, so nothing stays stuck. Losing focus also sends <span class="tt">WindowFocus</span> with <span class="tt">focused = false</span>, like a real window would.</li>
 </ul>
-<p>A few keys are taken before your code sees them. <b>F12</b> opens the console. <b>F11</b> toggles fullscreen in the player. In the editor, the backtick key (left of 1) gets the mouse back from a game that locked it.</p>
+<p>A few keys are taken before your code sees them. <b>F12</b> opens the console. <b>F11</b> toggles fullscreen in the player and <b>Alt+F4</b> closes it. In the editor, the backtick key (left of 1) gets the mouse back from a game that locked it.</p>
 <h3 class="doxsection"><a class="anchor" id="locking-the-mouse"></a>
 Locking the mouse</h3>
 <p>Mouse-look wants the cursor hidden and confined. Send <span class="tt">WindowMouseLock</span>:</p>
@@ -331,7 +331,7 @@ Where to go next</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="getting_started.html">Getting started</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

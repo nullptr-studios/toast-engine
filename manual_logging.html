@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('manual_logging
   <div class="headertitle"><div class="title">Logging, diagnostics and profiling </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Toast Engine doesn't print logs to a console window. Every log line goes over TCP to a separate program, the log server, and the editor's Logs panel reads from there. That sounds like a lot of machinery for <span class="tt">printf</span>, but it means a crash never takes its last lines with it. A game running in its own window logs to the same place as the editor. You can filter by sink and severity after the fact. <a class="el" href="tools_log_server.html" title="The log server">The log server</a> covers the server itself; this page is about writing logs and finding out where your frame went.</p>
+<div class="textblock"><p>Toast Engine doesn't print logs to a console window. Every log line goes over TCP to a separate program, the log server, and the editor's Logs panel reads from there. That sounds like a lot of machinery for <span class="tt">printf</span>, but it means a crash never takes its last lines with it. A game you start with F6 logs to the same place as the editor. You can filter by sink and severity after the fact. <a class="el" href="tools_log_server.html" title="The log server">The log server</a> covers the server itself; this page is about writing logs and finding out where your frame went.</p>
 <p>Here's where one line goes after you write it:</p>
 <p> <pre class="mermaid">
 flowchart LR
@@ -310,7 +310,7 @@ Heap tracking and the cheap fallback</h3>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

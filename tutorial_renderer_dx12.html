@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -132,21 +132,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tutorial_rende
   <div class="headertitle"><div class="title">9b. The same renderer in DirectX 12 </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Same extension, same cubes, Direct3D 12 underneath. If you've just read <a class="el" href="tutorial_renderer_vulkan.html" title="9a. The same renderer in Vulkan">9a. The same renderer in Vulkan</a>, most of this will feel familiar: D3D12 and Vulkan were designed around the same ideas (explicit command lists, explicit synchronization, pipeline state objects), and the code lines up almost function for function. Where they differ, this page says so.</p>
-<p>Direct3D 12 exists only on Windows (and Xbox), so this extension builds only on Windows. Its <span class="tt">docs-example.lua</span> tells the docs build to skip it elsewhere:</p>
-<div class="fragment"><div class="line">-- Direct3D 12 only exists on Windows</div>
-<div class="line">{ platforms = { &quot;windows&quot; } }</div>
-</div><!-- fragment --><p>The finished project is <span class="tt">docs/examples/renderer_dx12/</span>. You need Windows 10 or later, a GPU with a D3D12 driver (anything from about 2015), and the Windows SDK, which Visual Studio installs with the C++ workload. Nothing to download beyond that: <span class="tt">d3d12.lib</span>, <span class="tt">dxgi.lib</span> and <span class="tt">d3dcompiler.lib</span> come with the SDK.</p>
-<h2 class="doxsection"><a class="anchor" id="the-window-1"></a>
-The window</h2>
-<p>The engine's window is a Vulkan window owned by the engine's private SDL (see <a class="el" href="tutorial_renderer_opengl_window.html" title="The renderer&#39;s own window">The renderer's own window</a>). D3D12 doesn't need anything from a window except its <span class="tt">HWND</span>, and the engine doesn't hand that out either, so this renderer opens its own window exactly like the OpenGL one did, minus the GL context. It's the same <span class="tt">window.cpp</span> with <span class="tt">SDL_WINDOW_OPENGL</span> gone and one new function:</p>
-<div class="fragment"><div class="line"><span class="keyword">auto</span> NativeWindow::hwnd() const -&gt; <span class="keywordtype">void</span>* {</div>
-<div class="line">    <span class="comment">// every SDL window publishes its native handles as properties</span></div>
-<div class="line">    <span class="keywordflow">return</span> SDL_GetPointerProperty(SDL_GetWindowProperties(m_window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, <span class="keyword">nullptr</span>);</div>
-<div class="line">}</div>
-</div><!-- fragment --><p>Input forwarding, the hidden engine window, the window class name (<span class="tt">ToastDx12Renderer</span>) and the one frame of input latency are all as described for OpenGL.</p>
-<h2 class="doxsection"><a class="anchor" id="the-build-1"></a>
-The build</h2>
+<div class="textblock"><p>In this tutorial we'll draw the cubes from <a class="el" href="tutorial_renderer_opengl.html" title="9. A renderer from scratch (OpenGL)">9. A renderer from scratch (OpenGL)</a> with DirectX 12, Microsoft's own graphics API. It only works on Windows, and if that's where your players are it's a very good choice.</p>
+<div class="image">
+<object type="image/svg+xml" data="renderer_dx12_result.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Our scene again, this time drawn with DirectX 12</div></div>
+<p>DirectX 12 was designed at about the same time as Vulkan and for the same reasons. If you've done <a class="el" href="tutorial_renderer_vulkan.html" title="9a. The same renderer in Vulkan">9a. The same renderer in Vulkan</a>, most of this will feel familiar, and we'll mention what each part is called over there. You don't need to have read it.</p>
+<p>You'll need Windows 10 or later and the Windows SDK, which Visual Studio installs along with its C++ tools. Everything we link against comes with it.</p>
+<dl class="section note"><dt>Note</dt><dd>The finished extension is in <span class="tt">docs/examples/renderer_dx12/</span>. The snippets come from <span class="tt">dx12_renderer.cpp</span>. Microsoft's <a href="https://learn.microsoft.com/en-us/windows/win32/direct3d12/directx-12-programming-guide">Direct3D 12 programming guide</a> explains every call in more depth than we can here.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="setting-up-the-extension-1"></a>
+Setting up the extension</h2>
+<p>Start from a copy of the OpenGL extension. Rename the namespace to <span class="tt">dxr</span>, remove the <span class="tt">gl</span>, <span class="tt">debug_draw</span> and <span class="tt">settings</span> files, and replace <span class="tt">renderer</span> with <span class="tt">dx12_renderer.hpp</span> and <span class="tt">.cpp</span>.</p>
 <div class="fragment"><div class="line">--[[</div>
 <div class="line"> * @file xmake.lua</div>
 <div class="line"> * @brief Tutorial 9b: the Direct3D 12 renderer extension (Windows only).</div>
@@ -158,32 +154,44 @@ The build</h2>
 <div class="line"> </div>
 <div class="line">includes(path.join(os.getenv(&quot;TOAST_SDK&quot;), &quot;xmake&quot;))</div>
 <div class="line"> </div>
-<div class="line">-- our own SDL, for a window whose HWND we can hand to DXGI</div>
-<div class="line">add_requires(&quot;libsdl3&quot;)</div>
-<div class="line"> </div>
 <div class="line">target(&quot;renderer_dx12&quot;, function()</div>
 <div class="line">    set_enabled(is_plat(&quot;windows&quot;))</div>
 <div class="line">    add_rules(&quot;toast.extension&quot;)</div>
 <div class="line">    add_files(&quot;src/**.cpp&quot;)</div>
-<div class="line">    add_packages(&quot;libsdl3&quot;)</div>
 <div class="line">    -- Direct3D 12, DXGI, and the HLSL compiler all ship with the Windows SDK</div>
 <div class="line">    add_syslinks(&quot;d3d12&quot;, &quot;dxgi&quot;, &quot;d3dcompiler&quot;)</div>
 <div class="line">end)</div>
-</div><!-- fragment --><p><span class="tt">set_enabled(is_plat("windows"))</span> makes the target vanish on other platforms instead of failing to compile. <span class="tt">add_syslinks</span> links the three system libraries.</p>
-<h2 class="doxsection"><a class="anchor" id="the-extension"></a>
-The extension</h2>
-<div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>() {</div>
-<div class="line">        <a class="code hl_function" href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688">toast::window::holdReveal</a>();</div>
-<div class="line">        <span class="keyword">const</span> toast::window::PixelSize <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a> = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
-<div class="line">        <span class="keywordflow">if</span> (!m_window.open(<span class="stringliteral">&quot;Toast Engine (Direct3D 12)&quot;</span>, <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.width, <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.height)) {</div>
-<div class="line">            <a class="code hl_function" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c">toast::window::show</a>();</div>
-<div class="line">            <span class="keywordflow">return</span>;</div>
+</div><!-- fragment --><p>DirectX measures depth from 0 to 1, so change one line in <span class="tt">scene.cpp</span>:</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> viewMatrix(<span class="keyword">const</span> View&amp; view) -&gt; glm::mat4 {</div>
+<div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/utility/forward.html">forward</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#af526fe992b806cac3e0e10eccdf8f97d">toast::Node3D::world_forward</a>;    <span class="comment">// +Y</span></div>
+<div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_function" href="camera__view_8hpp.html#ac9bfcf67564463a665bd342662f96124">up</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#aaa5413dea5ff37b7034cb121a76df74f">toast::Node3D::world_up</a>;              <span class="comment">// +Z</span></div>
+<div class="line">    <span class="keywordflow">return</span> glm::lookAt(<a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.position, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.position + forward, up);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">auto</span> projectionMatrix(<span class="keyword">const</span> View&amp; view, <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> aspect) -&gt; glm::mat4 {</div>
+<div class="line">    <span class="comment">// Direct3D clip space keeps depth in 0..1 (OpenGL uses -1..1); y points up in both</span></div>
+<div class="line">    <span class="keywordflow">return</span> glm::perspectiveRH_ZO(glm::radians(<a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.fov), aspect, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.near_plane, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.far_plane);</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="getting-the-window"></a>
+Getting the window</h2>
+<p>DirectX creates everything it needs by itself, as long as it knows which window to draw in. So this time we ask the engine for a plain window, one that isn't prepared for any graphics API:</p>
+<div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_enumvalue" href="reflect__node_8hpp.html#a16c33527d41077b39fa5026cf712e97dae37f0136aa3ffaf149b351f6a4c948e9">init</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
+<div class="line">        <span class="comment">// DXGI makes the swapchain itself, so the window doesn&#39;t need any graphics API</span></div>
+<div class="line">        <a class="code hl_function" href="window_8hpp.html#acf02670a7d04297cd985b22dff6b0f4d">toast::window::requestPlain</a>();</div>
+<div class="line">        <span class="keywordflow">if</span> (toast::window::native() != <span class="keyword">nullptr</span>) {</div>
+<div class="line">            <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>();</div>
 <div class="line">        }</div>
-<div class="line">        <span class="keyword">const</span> glm::uvec2 pixels = m_window.pixelSize();</div>
-<div class="line">        <span class="keywordflow">if</span> (!m_renderer.create(m_window.hwnd(), pixels.x, pixels.y)) {</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> windowCreated(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{ <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>(); }</div>
+<div class="line"><span class="comment"></span> </div>
+</div><!-- fragment --><p>Once it's there, we pass it to our renderer:</p>
+<div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>() {</div>
+<div class="line">        <span class="keyword">const</span> toast::window::PixelSize <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a> = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
+<div class="line">        <span class="comment">// on Windows the native window is its HWND</span></div>
+<div class="line">        <span class="keywordflow">if</span> (!m_renderer.create(toast::window::nativeHandle().window, <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.width, <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.height)) {</div>
 <div class="line">            m_renderer.destroy();</div>
-<div class="line">            m_window.close();</div>
-<div class="line">            <a class="code hl_function" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c">toast::window::show</a>();    <span class="comment">// fall back to the engine&#39;s (empty) window rather than none at all</span></div>
 <div class="line">            <span class="keywordflow">return</span>;</div>
 <div class="line">        }</div>
 <div class="line">        m_listener = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique&lt;event::Listener&gt;</a>();</div>
@@ -194,9 +202,9 @@ The extension</h2>
 <div class="line">        m_running = <span class="keyword">true</span>;</div>
 <div class="line">    }</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Same shape as OpenGL's <span class="tt">start()</span>: hold the engine's reveal, open our window, create the renderer on its <span class="tt">HWND</span>, subscribe to <span class="tt">WindowResize</span>. Note the order in <span class="tt">destroy()</span>: renderer first, window second, because the swapchain refers to the window.</p>
-<h2 class="doxsection"><a class="anchor" id="step-1-device-and-queue"></a>
-Step 1: device and queue</h2>
+</div><!-- fragment --><p>Windows identifies a window by its <span class="tt">HWND</span>, and that's what <span class="tt">nativeHandle().window</span> contains. If you ever port this to another system you'll find an X11, Wayland or macOS window in the same place.</p>
+<h2 class="doxsection"><a class="anchor" id="creating-the-device"></a>
+Creating the device</h2>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> Dx12Renderer::createDevice() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line"><span class="preprocessor">#if defined(_DEBUG)</span></div>
 <div class="line">    <span class="comment">// the debug layer explains every misuse in the debugger&#39;s output window; it needs the Graphics Tools feature</span></div>
@@ -246,28 +254,12 @@ Step 1: device and queue</h2>
 <div class="line">    <span class="keywordflow">return</span> m_fence_event != <span class="keyword">nullptr</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">D3D12  </th><th class="markdownTableHeadNone">Vulkan equivalent  </th><th class="markdownTableHeadNone">Notes  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">IDXGIFactory6</span>  </td><td class="markdownTableBodyNone"><span class="tt">VkInstance</span>  </td><td class="markdownTableBodyNone">DXGI is the layer that knows about GPUs and windows.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">EnumAdapterByGpuPreference(HIGH_PERFORMANCE)</span>  </td><td class="markdownTableBodyNone">enumerate physical devices, prefer discrete  </td><td class="markdownTableBodyNone">DXGI sorts them for us. We skip the software adapter (WARP).  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">D3D12CreateDevice(adapter, 11_0)</span>  </td><td class="markdownTableBodyNone"><span class="tt">vkCreateDevice</span>  </td><td class="markdownTableBodyNone">Feature level 11.0 is the minimum D3D12 accepts.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">ID3D12CommandQueue</span> (DIRECT)  </td><td class="markdownTableBodyNone"><span class="tt">VkQueue</span>  </td><td class="markdownTableBodyNone">DIRECT does graphics, compute and copies.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ID3D12CommandAllocator</span>  </td><td class="markdownTableBodyNone"><span class="tt">VkCommandPool</span>  </td><td class="markdownTableBodyNone">One per frame in flight: an allocator can only be reset when the GPU is done with everything recorded from it.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">ID3D12GraphicsCommandList</span>  </td><td class="markdownTableBodyNone"><span class="tt">VkCommandBuffer</span>  </td><td class="markdownTableBodyNone">One list, reset onto a different allocator each frame.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ID3D12Fence</span> + Win32 event  </td><td class="markdownTableBodyNone"><span class="tt">VkFence</span>  </td><td class="markdownTableBodyNone">A D3D12 fence is a counter, more like a Vulkan timeline semaphore.  </td></tr>
-</table>
-<p>In debug builds we turn on the debug layer before creating the device. It explains misuse in the debugger's output window, much like Vulkan's validation layer. It needs the "Graphics Tools" optional Windows feature.</p>
-<p>Objects are held in <span class="tt">Microsoft::WRL::ComPtr</span>, which releases them when it goes out of scope or is <span class="tt">Reset()</span>. That's why <span class="tt">destroy()</span> is a list of <span class="tt">Reset()</span> calls.</p>
-<h2 class="doxsection"><a class="anchor" id="step-2-the-swapchain"></a>
-Step 2: the swapchain</h2>
+</div><!-- fragment --><p>We ask Windows for the fastest graphics card and create a <em>device</em> for it. We also create a <em>command queue</em>, which is where we'll send our work. <span class="tt">D3D_FEATURE_LEVEL_11_0</span> is the lowest level that DirectX 12 accepts, and practically every card in use has it.</p>
+<p>A <em>command list</em> is where we write down what to draw, and a <em>command allocator</em> is the memory behind it. There's one allocator per frame, since we can't wipe one while the card is still reading from it.</p>
+<p>In a debug build we also turn on the debug layer. It checks everything we do and explains our mistakes in the debugger's output window. If it doesn't turn on, install <b>Graphics Tools</b> from the optional features in Windows Settings.</p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt">ComPtr</span> is a smart pointer for DirectX objects. It releases them for us, and that's why there's so little cleanup code in this renderer.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="creating-the-swapchain"></a>
+Creating the swapchain</h2>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> Dx12Renderer::createSwapchain(<span class="keywordtype">void</span>* hwnd) -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    DXGI_SWAP_CHAIN_DESC1 desc {};</div>
 <div class="line">    desc.Width = m_width;</div>
@@ -282,7 +274,7 @@ Step 2: the swapchain</h2>
 <div class="line">        m_factory-&gt;CreateSwapChainForHwnd(m_queue.Get(), <span class="keyword">static_cast&lt;</span>HWND<span class="keyword">&gt;</span>(hwnd), &amp;desc, <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>, &amp;swapchain),</div>
 <div class="line">        <span class="stringliteral">&quot;CreateSwapChainForHwnd&quot;</span></div>
 <div class="line">    );</div>
-<div class="line">    <span class="comment">// SDL already handles Alt+Enter-style fullscreen (F11 here); stop DXGI from doing its own</span></div>
+<div class="line">    <span class="comment">// the engine already has fullscreen on F11, so stop DXGI from doing its own on Alt+Enter</span></div>
 <div class="line">    m_factory-&gt;MakeWindowAssociation(<span class="keyword">static_cast&lt;</span>HWND<span class="keyword">&gt;</span>(hwnd), DXGI_MWA_NO_ALT_ENTER);</div>
 <div class="line">    DXR_CHECK(swapchain.As(&amp;m_swapchain), <span class="stringliteral">&quot;IDXGISwapChain3&quot;</span>);</div>
 <div class="line"> </div>
@@ -331,12 +323,12 @@ Step 2: the swapchain</h2>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">CreateSwapChainForHwnd</span> takes the <em>queue</em> (not the device), because present is a queue operation. <span class="tt">FLIP_DISCARD</span> is the only swap effect D3D12 allows. Two buffers, <span class="tt">R8G8B8A8_UNORM</span>.</p>
-<p><span class="tt">MakeWindowAssociation(..., DXGI_MWA_NO_ALT_ENTER)</span> stops DXGI from handling Alt+Enter itself; SDL already does fullscreen (F11 in our window), and two things fighting over fullscreen is a classic source of black screens.</p>
-<p>Then the views. D3D12 doesn't bind images directly; it binds <b>descriptors</b>, small records that describe a resource, stored in descriptor heaps. Render target views (RTVs) go in an RTV heap, one per back buffer. The depth view (DSV) goes in a DSV heap. The depth buffer itself is a committed resource (its own allocation) in the default heap, which is GPU memory.</p>
-<h2 class="doxsection"><a class="anchor" id="step-3-shaders-and-the-pipeline-state"></a>
-Step 3: shaders and the pipeline state</h2>
-<p>The shaders are HLSL, compiled when the extension starts with <span class="tt">D3DCompile</span>:</p>
+</div><!-- fragment --><p>The swapchain has two images. While one is on the screen, we draw into the other.</p>
+<p>DirectX would normally react to Alt+Enter by going fullscreen on its own. The engine already handles fullscreen with F11, and the two would fight over the window, so we turn it off with <span class="tt">MakeWindowAssociation()</span>.</p>
+<p>To draw into an image you need a <em>descriptor</em>, a small note that tells the card what the image is and where to find it. They're kept in <em>descriptor heaps</em>. We make one for the two color images and another one for the depth buffer.</p>
+<h2 class="doxsection"><a class="anchor" id="writing-the-shaders"></a>
+Writing the shaders</h2>
+<p>DirectX shaders are written in HLSL. It isn't very different from GLSL, and you should be able to recognize ours:</p>
 <div class="fragment"><div class="line"><span class="comment">// HLSL, compiled when the extension starts. The world matrix arrives as four float4 columns (glm&#39;s layout),</span></div>
 <div class="line"><span class="comment">// so we multiply by hand instead of building a float4x4 and arguing about row or column order.</span></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* box_hlsl = R<span class="stringliteral">&quot;(</span></div>
@@ -375,8 +367,11 @@ Step 3: shaders and the pipeline state</h2>
 <div class="line"><span class="stringliteral">    return float4(i.color * lit, 1.0);</span></div>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;;</span><span class="comment"></span></div>
-</div><!-- fragment --><p>The world matrix arrives as four <span class="tt">float4</span> columns, exactly as <span class="tt">BoxInstance</span> stores it, and the shader multiplies by hand. That avoids the classic HLSL headache of row-major versus column-major matrices for the instance data. For <span class="tt">view_projection</span> we rely on HLSL's default, <span class="tt">column_major</span>, which reads a glm matrix's memory correctly, so <span class="tt">mul(view_projection, world)</span> matches <span class="tt">u_view_projection * world</span> in GLSL.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> <span class="tt">D3DCompile</span> (FXC) is old and only goes up to shader model 5.1. The modern compiler is DXC, which ships with the Windows SDK and the Vulkan SDK and produces shader model 6.x. For shaders this small FXC is fine and needs no extra DLL next to the extension. A real renderer compiles offline with DXC and embeds the bytecode, like the Vulkan extension does with SPIR-V.  </div></p>
+</div><!-- fragment --><p>The driver doesn't compile these. <span class="tt">D3DCompile()</span> does, when the extension starts.</p>
+<p>The world matrix comes in as four separate columns that we multiply by hand. HLSL and glm don't agree on how a matrix is stored, and this way we don't have to think about it.</p>
+<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> <span class="tt">D3DCompile()</span> is the old compiler and it stops at shader model 5.1. That's plenty for us. For newer features such as ray tracing you need <a href="https://github.com/microsoft/DirectXShaderCompiler">DXC</a>, which you'd run while building rather than when the game starts.  </div></p>
+<h2 class="doxsection"><a class="anchor" id="building-the-pipeline"></a>
+Building the pipeline</h2>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> Dx12Renderer::createPipeline() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    <span class="comment">// one root parameter: 16 floats of root constants, the view-projection matrix, at register b0</span></div>
 <div class="line">    D3D12_ROOT_PARAMETER param {};</div>
@@ -441,15 +436,16 @@ Step 3: shaders and the pipeline state</h2>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>The <b>root signature</b> is D3D12's pipeline layout: it says what the shaders can read. Ours has one parameter, 16 32-bit <b>root constants</b> at register <span class="tt">b0</span>, the D3D12 cousin of a Vulkan push constant. The <b>pipeline state object</b> bakes in everything else: shaders, input layout, rasterizer, depth test, render target formats.</p>
-<p>The input layout is the instancing setup again. Slot 0 is per vertex (<span class="tt">POSITION</span>, <span class="tt">NORMAL</span>), slot 1 per instance (<span class="tt">WORLD0</span> to <span class="tt">WORLD3</span>, <span class="tt">COLOR</span>), with <span class="tt">PER_INSTANCE_DATA</span> and a step rate of 1.</p>
-<p>Culling is off for the same reason as in Vulkan: D3D12's default front face is clockwise while our cube winds counter-clockwise, and the cubes are closed and depth-tested anyway. Set <span class="tt">FrontCounterClockwise = TRUE</span> and <span class="tt">CullMode = BACK</span> to skip back faces once you've seen it work.</p>
-<h2 class="doxsection"><a class="anchor" id="step-4-buffers"></a>
-Step 4: buffers</h2>
-<p>All buffers live in the <b>upload heap</b>: memory the CPU writes and the GPU reads across the bus. That's the D3D12 equivalent of the host-visible memory the Vulkan renderer uses, with the same trade-off (simple, a bit slower for the GPU, irrelevant at this size). Upload-heap resources can stay mapped for their whole life, so each frame's instance buffer is mapped once and <span class="tt">memcpy</span>'d into every frame.</p>
-<p>Vertex and index buffers are bound through <em>views</em> (<span class="tt">D3D12_VERTEX_BUFFER_VIEW</span>, <span class="tt">D3D12_INDEX_BUFFER_VIEW</span>): a GPU address, a size and a stride. No descriptors needed for those.</p>
-<h2 class="doxsection"><a class="anchor" id="step-5-fences-and-frame-pacing"></a>
-Step 5: fences and frame pacing</h2>
+</div><!-- fragment --><p>The <em>root signature</em> lists what we pass to our shaders. For us that's 16 numbers, the camera's matrix. Vulkan calls these push constants.</p>
+<p>The <em>pipeline state</em> holds everything else: the shaders, the layout of our corners and cubes, the depth test. It's created once, and after that we can switch to it with a single call.</p>
+<dl class="section warning"><dt>Warning</dt><dd>DirectX considers clockwise triangles to be the front, and ours are counter-clockwise. If you turn on culling, set <span class="tt">FrontCounterClockwise</span> to <span class="tt">TRUE</span> as well, or you'll only see the inside of the cubes.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="making-buffers"></a>
+Making buffers</h2>
+<p>The buffers all live in the <em>upload heap</em>, which is memory that both the processor and the graphics card can reach. We can leave them open and copy new cubes in with <span class="tt">memcpy()</span> every frame.</p>
+<p>It isn't the fastest memory for the card to read. For big meshes that never change you'd copy them over to the <em>default heap</em> once.</p>
+<h2 class="doxsection"><a class="anchor" id="waiting-for-the-graphics-card"></a>
+Waiting for the graphics card</h2>
+<p>The card works through our commands in the background. Before we reuse anything from an earlier frame we have to know that it's finished.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> Dx12Renderer::waitForFrame(<span class="keyword">const</span> Frame&amp; frame) {</div>
 <div class="line">    <span class="comment">// the queue writes fence_value into m_fence when it finishes that frame&#39;s commands</span></div>
 <div class="line">    <span class="keywordflow">if</span> (m_fence-&gt;GetCompletedValue() &lt; frame.fence_value) {</div>
@@ -468,29 +464,10 @@ Step 5: fences and frame pacing</h2>
 <div class="line">    WaitForSingleObject(m_fence_event, INFINITE);</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>A D3D12 fence holds a 64-bit value. You ask the queue to <span class="tt">Signal(fence, n)</span> after some work; when the GPU gets there, the fence's value becomes <span class="tt">n</span>. The CPU reads it with <span class="tt">GetCompletedValue()</span>, or sleeps on a Win32 event with <span class="tt">SetEventOnCompletion(n, event)</span>.</p>
-<p>We keep one counter, <span class="tt">m_next_fence_value</span>, and give each frame the next number. Each back buffer remembers the value of the last frame that used it. Before reusing a back buffer's allocator and instance buffer, we wait for its value.</p>
-<p> 
-<pre class="mermaid">
-sequenceDiagram
-  participant C as CPU
-  participant Q as GPU queue
-  Note over C: back buffer 0
-  C->>Q: execute list, Present
-  C->>Q: Signal(fence, 1), frames[0].fence_value = 1
-  Note over C: back buffer 1
-  C->>Q: execute list, Present
-  C->>Q: Signal(fence, 2), frames[1].fence_value = 2
-  Note over C: back buffer 0 again
-  C->>C: GetCompletedValue() >= 1? else wait on event
-  Q-->>C: fence reaches 1
-  C->>C: reset allocator[0], rewrite instances[0]
-</pre>
-</p>
-<p><span class="tt">waitIdle()</span> signals a fresh value and waits for it: everything submitted so far is done. Resize and teardown use it.</p>
-<dl class="section note"><dt>Note</dt><dd>Unlike Vulkan, there's no semaphore between "image available" and "draw" here. DXGI's flip model handles that inside <span class="tt">Present</span> and <span class="tt">GetCurrentBackBufferIndex</span>: the queue won't run our commands on a back buffer that's still being shown.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="step-6-one-frame"></a>
-Step 6: one frame</h2>
+</div><!-- fragment --><p>A <em>fence</em> in DirectX is a number that goes up. After every frame we ask the queue to set it to the next number, and we remember which number that was. When we come back to that frame's buffers two frames later, we look at the fence. If it has reached our number, the card is done. If it hasn't, we sleep until it does.</p>
+<p><span class="tt">waitIdle()</span> waits for all the work we've sent. We use it before resizing and before shutting down.</p>
+<h2 class="doxsection"><a class="anchor" id="drawing-a-frame"></a>
+Drawing a frame</h2>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> Dx12Renderer::drawFrame(glm::vec4 clear, <span class="keyword">const</span> glm::mat4&amp; view_projection, std::span&lt;const BoxInstance&gt; boxes) {</div>
 <div class="line">    <span class="keywordflow">if</span> (!m_swapchain) {</div>
 <div class="line">        <span class="keywordflow">return</span>;</div>
@@ -564,41 +541,16 @@ Step 6: one frame</h2>
 <div class="line">    m_queue-&gt;Signal(m_fence.Get(), frame.fence_value);</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Line by line, the frame is:</p>
-<ol type="1">
-<li>Resize if asked: wait idle, drop every reference to the back buffers and the depth buffer, <span class="tt">ResizeBuffers</span>, recreate the views. <span class="tt">ResizeBuffers</span> fails if anything still holds a back buffer.</li>
-<li><span class="tt">GetCurrentBackBufferIndex()</span> says which back buffer is ours this frame; wait for its fence value.</li>
-<li>Copy the instances in, reset the allocator and the list.</li>
-<li><b>Resource barrier</b>: the back buffer goes from <span class="tt">PRESENT</span> to <span class="tt">RENDER_TARGET</span>. D3D12 tracks a <em>state</em> per resource and you declare every change. Vulkan does the same with image layouts, but our render pass did it for us there.</li>
-<li>Clear color and depth, bind the targets, set viewport and scissor, root signature, root constants, vertex and index buffers, and draw.</li>
-<li>Barrier back to <span class="tt">PRESENT</span>, close the list, execute it, present with sync interval 1 (vsync), signal the fence.</li>
-</ol>
+</div><!-- fragment --><p>The two <em>resource barriers</em> are the part that surprises people. An image can be used for showing or for drawing, and the card has to be told when that changes. We switch it to drawing before we clear it, and back before <span class="tt">Present()</span>. The debug layer complains loudly if you leave one out.</p>
+<p>Resizing is at the top of the function. <span class="tt">ResizeBuffers()</span> fails if anything is still holding on to the old images, so we wait for the card and release them all first.</p>
 <h2 class="doxsection"><a class="anchor" id="running-it-1"></a>
 Running it</h2>
-<p>Build on Windows, add to a project, play. A window titled "Toast Engine (Direct3D
-12)" opens with the same scene. Run a debug build (<span class="tt">xmake f -m debug</span>) with the debugger attached to see the debug layer's messages.</p>
-<div class="image">
-<object type="image/svg+xml" data="renderer_dx12_result.svg" style="pointer-events: none;"></object>
-<div class="caption">
-The cube scene drawn by the Direct3D 12 renderer in the player. (1) Its own window, like the OpenGL one: the engine window stays hidden</div></div>
-<h2 class="doxsection"><a class="anchor" id="compared-with-the-others-1"></a>
-Compared with the others</h2>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_opengl.html" title="9. A renderer from scratch (OpenGL)">OpenGL</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_vulkan.html" title="9a. The same renderer in Vulkan">Vulkan</a>  </th><th class="markdownTableHeadNone">DirectX 12 (this page)  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">Software</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_cuda.html" title="9d. The software renderer on CUDA">CUDA</a>  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Drawing code  </td><td class="markdownTableBodyNone">~680 lines  </td><td class="markdownTableBodyNone">~750  </td><td class="markdownTableBodyNone">~730  </td><td class="markdownTableBodyNone">~450  </td><td class="markdownTableBodyNone">~650  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Window  </td><td class="markdownTableBodyNone">its own  </td><td class="markdownTableBodyNone">the engine's  </td><td class="markdownTableBodyNone">its own (HWND)  </td><td class="markdownTableBodyNone">its own  </td><td class="markdownTableBodyNone">its own  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Shaders  </td><td class="markdownTableBodyNone">GLSL at runtime  </td><td class="markdownTableBodyNone">SPIR-V, compiled ahead  </td><td class="markdownTableBodyNone">HLSL at runtime (FXC)  </td><td class="markdownTableBodyNone">C++  </td><td class="markdownTableBodyNone">CUDA C++  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Sync you write  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">fences + semaphores  </td><td class="markdownTableBodyNone">one fence counter  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">none (blocking copies)  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Platforms  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">anywhere SDL runs  </td><td class="markdownTableBodyNone">NVIDIA GPUs  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Pick it when  </td><td class="markdownTableBodyNone">fast results  </td><td class="markdownTableBodyNone">the engine's window, full GPU control  </td><td class="markdownTableBodyNone">you ship on Windows or Xbox and know D3D  </td><td class="markdownTableBodyNone">learning rasterization  </td><td class="markdownTableBodyNone">parallel per-pixel work  </td></tr>
-</table>
+<p>Build the extension, add it to a project and make a scene with a camera and a few cubes. Press <b>F6</b> to open it in the player. F5 won't show anything, because this renderer can't draw in the editor's viewport.</p>
+<p>If you only see the background, check that there's a camera in the scene. If the window doesn't get even that far, build with <span class="tt">xmake f -m debug</span>, attach your debugger to <span class="tt">player.exe</span> and read what the debug layer has to say.</p>
+<h2 class="doxsection"><a class="anchor" id="where-to-go-from-here"></a>
+Where to go from here</h2>
+<p>Try bringing back debug drawing from the OpenGL extension. <span class="tt">debug_draw.cpp</span> doesn't contain any OpenGL, so you only have to write <span class="tt">drawLines()</span>.</p>
+<p>For the viewport, see <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> and its section on other graphics APIs. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
@@ -615,7 +567,7 @@ Compared with the others</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

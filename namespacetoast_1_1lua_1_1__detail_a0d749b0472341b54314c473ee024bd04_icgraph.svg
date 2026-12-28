@@ -76,20 +76,20 @@
 </a>
 </g>
 </g>
-<!-- Node157 -->
-<g id="Node000157" class="node">
-<title>Node157</title>
-<g id="a_Node000157"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" target="_top" xlink:title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one).">
+<!-- Node159 -->
+<g id="Node000159" class="node">
+<title>Node159</title>
+<g id="a_Node000159"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#ad5c80f922cfbdf030ab71514fdd0a243" target="_top" xlink:title="Pushes a heap object as userdata with the metatable of its registered class (or a bare one).">
 <polygon fill="white" stroke="#666666" points="255.88,-33.5 155.12,-33.5 155.12,0 255.88,0 255.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="163.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="205.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::pushObject</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node157 -->
-<g id="edge6_Node000001_Node000157" class="edge">
-<title>Node1&#45;&gt;Node157</title>
-<g id="a_edge6_Node000001_Node000157"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node159 -->
+<g id="edge6_Node000001_Node000159" class="edge">
+<title>Node1&#45;&gt;Node159</title>
+<g id="a_edge6_Node000001_Node000159"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M307.63,-64.75C286.68,-54.8 262.3,-43.23 242.72,-33.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="306.02,-67.85 316.55,-68.98 309.02,-61.53 306.02,-67.85"/>
 </a>
@@ -123,29 +123,29 @@
 </a>
 </g>
 </g>
-<!-- Node157&#45;&gt;Node157 -->
-<g id="edge8_Node000157_Node000157" class="edge">
-<title>Node157&#45;&gt;Node157</title>
-<g id="a_edge8_Node000157_Node000157"><a xlink:title=" ">
+<!-- Node159&#45;&gt;Node159 -->
+<g id="edge8_Node000159_Node000159" class="edge">
+<title>Node159&#45;&gt;Node159</title>
+<g id="a_edge8_Node000159_Node000159"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M230.25,-45.22C226.05,-48.99 217.8,-51.5 205.5,-51.5 183.02,-51.5 174.06,-43.12 178.63,-33.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="233.69,-45.88 232.1,-35.4 226.81,-44.58 233.69,-45.88"/>
 </a>
 </g>
 </g>
-<!-- Node80 -->
-<g id="Node000080" class="node">
-<title>Node80</title>
-<g id="a_Node000080"><a xlink:href="structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" target="_top" xlink:title="Pushes a struct table, or a heap copy as userdata.">
+<!-- Node82 -->
+<g id="Node000082" class="node">
+<title>Node82</title>
+<g id="a_Node000082"><a xlink:href="structtoast_1_1lua_1_1Convert.html#ad059c1438371b761e88e815a8d471535" target="_top" xlink:title="Pushes a struct table, or a heap copy as userdata.">
 <polygon fill="#fff0f0" stroke="red" points="106.38,-33.5 0.38,-33.5 0.38,0 106.38,0 106.38,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::Convert</text>
 <text xml:space="preserve" text-anchor="middle" x="53.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::push</text>
 </a>
 </g>
 </g>
-<!-- Node157&#45;&gt;Node80 -->
-<g id="edge7_Node000157_Node000080" class="edge">
-<title>Node157&#45;&gt;Node80</title>
-<g id="a_edge7_Node000157_Node000080"><a xlink:title=" ">
+<!-- Node159&#45;&gt;Node82 -->
+<g id="edge7_Node000159_Node000082" class="edge">
+<title>Node159&#45;&gt;Node82</title>
+<g id="a_edge7_Node000159_Node000082"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M143.45,-16.75C131.27,-16.75 118.59,-16.75 106.73,-16.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="143.41,-20.25 153.41,-16.75 143.41,-13.25 143.41,-20.25"/>
 </a>

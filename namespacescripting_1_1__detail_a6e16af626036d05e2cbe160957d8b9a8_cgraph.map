@@ -19,16 +19,16 @@
 <area shape="poly" id="edge9_Node000004_Node000049" title=" " alt="" coords="315,286,365,279,360,282,318,291"/>
 <area shape="rect" id="Node000051" href="$classassets_1_1HandleBase.html#a47dfdd2d38b58fde4da733d2ae25356e" title="Returns the virtual path the handle was created with." alt="" coords="378,312,527,357"/>
 <area shape="poly" id="edge10_Node000004_Node000051" title=" " alt="" coords="316,308,365,318,360,320,317,313"/>
-<area shape="rect" id="Node000191" href="$namespacescripting_1_1__detail.html#a11f824b1f5076ef436ff4dad1a515e0e" title="Pushes table[i] (raw)." alt="" coords="377,405,528,450"/>
-<area shape="poly" id="edge12_Node000004_Node000191" title=" " alt="" coords="288,320,406,396,401,398,287,325"/>
-<area shape="rect" id="Node000192" href="$namespacescripting_1_1__detail.html#a9cc6be7d552db98b693876dde88fd0b3" title="Reads an Asset (or nil for none) and checks it against the field&#39;s handle type." alt="" coords="382,499,523,543"/>
-<area shape="poly" id="edge14_Node000004_Node000192" title=" " alt="" coords="264,320,306,387,334,425,366,460,401,490,395,490,362,464,330,428,302,390,263,325"/>
-<area shape="rect" id="Node000193" href="$namespacescripting_1_1__detail.html#a1a5529f7620d671ba73ba81fed9c85fe" title="Reads a boolean (no truthiness)." alt="" coords="376,592,530,637"/>
-<area shape="poly" id="edge17_Node000004_Node000193" title=" " alt="" coords="258,320,273,368,295,428,325,494,366,554,397,583,392,583,362,557,321,496,290,431,268,370,256,325"/>
+<area shape="rect" id="Node000207" href="$namespacescripting_1_1__detail.html#a11f824b1f5076ef436ff4dad1a515e0e" title="Pushes table[i] (raw)." alt="" coords="377,405,528,450"/>
+<area shape="poly" id="edge12_Node000004_Node000207" title=" " alt="" coords="288,320,406,396,401,398,287,325"/>
+<area shape="rect" id="Node000208" href="$namespacescripting_1_1__detail.html#a9cc6be7d552db98b693876dde88fd0b3" title="Reads an Asset (or nil for none) and checks it against the field&#39;s handle type." alt="" coords="382,499,523,543"/>
+<area shape="poly" id="edge14_Node000004_Node000208" title=" " alt="" coords="264,320,306,387,334,425,366,460,401,490,395,490,362,464,330,428,302,390,263,325"/>
+<area shape="rect" id="Node000209" href="$namespacescripting_1_1__detail.html#a1a5529f7620d671ba73ba81fed9c85fe" title="Reads a boolean (no truthiness)." alt="" coords="376,592,530,637"/>
+<area shape="poly" id="edge17_Node000004_Node000209" title=" " alt="" coords="258,320,273,368,295,428,325,494,366,554,397,583,392,583,362,557,321,496,290,431,268,370,256,325"/>
 <area shape="rect" id="Node000053" href="$classassets_1_1HandleBase.html#a1c99120238220501f678564c2c60515f" title="Returns the asset&#39;s UID, which may be set even when hasValue() is false." alt="" coords="364,660,541,688"/>
 <area shape="poly" id="edge19_Node000004_Node000053" title=" " alt="" coords="253,320,260,386,276,474,290,521,309,567,334,610,366,647,370,653,365,651,362,651,330,613,304,569,285,522,271,475,254,387,251,325"/>
 <area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="414,121,413,113,419,104,433,98,453,96,474,98,489,106,484,108,473,104,453,101,434,103,422,108,418,114,419,123"/>
-<area shape="poly" id="edge13_Node000191_Node000191" title=" " alt="" coords="414,404,413,395,419,386,433,381,453,379,474,381,489,390,484,390,473,386,453,384,434,386,422,391,418,397,419,406"/>
-<area shape="poly" id="edge15_Node000192_Node000192" title=" " alt="" coords="414,497,413,489,419,480,433,474,453,472,474,474,489,483,483,483,473,480,453,477,434,479,422,484,418,490,419,499"/>
-<area shape="poly" id="edge18_Node000193_Node000193" title=" " alt="" coords="414,590,413,582,419,573,433,567,453,565,474,568,489,577,484,576,473,573,453,571,434,573,422,577,418,583,419,593"/>
+<area shape="poly" id="edge13_Node000207_Node000207" title=" " alt="" coords="414,404,413,395,419,386,433,381,453,379,474,381,489,390,484,390,473,386,453,384,434,386,422,391,418,397,419,406"/>
+<area shape="poly" id="edge15_Node000208_Node000208" title=" " alt="" coords="414,497,413,489,419,480,433,474,453,472,474,474,489,483,483,483,473,480,453,477,434,479,422,484,418,490,419,499"/>
+<area shape="poly" id="edge18_Node000209_Node000209" title=" " alt="" coords="414,590,413,582,419,573,433,567,453,565,474,568,489,577,484,576,473,573,453,571,434,573,422,577,418,583,419,593"/>
 </map>

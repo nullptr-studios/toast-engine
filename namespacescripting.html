@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -270,6 +270,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a0d37124aae3a1c285d6b332a95c3b859"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a Lua value to the <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/any.html">std::any</a> shapes the rest of the engine uses for script values.  <br /></td></tr>
 <tr class="memitem:aabea8441cd1fcfba30e918ccbf2cf8bf" id="r_aabea8441cd1fcfba30e918ccbf2cf8bf"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#aabea8441cd1fcfba30e918ccbf2cf8bf">nodeProxyIndex</a> (<a class="el" href="classscripting_1_1NodeProxy.html">NodeProxy</a> &amp;proxy, const luabridge::LuaRef &amp;key, lua_State *l) -&gt; luabridge::LuaRef</td></tr>
 <tr class="memdesc:aabea8441cd1fcfba30e918ccbf2cf8bf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">__index</span> for Node: everything after LuaBridge's own methods (see <a class="el" href="classscripting_1_1NodeProxy.html" title="What Lua holds for a node that isn&#39;t the script&#39;s own self: self:find(&quot;Door&quot;), self:parent().">NodeProxy</a> for the order)  <br /></td></tr>
+<tr class="memitem:a4a6f06facc58394f0f92ea4d769150f9" id="r_a4a6f06facc58394f0f92ea4d769150f9"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a4a6f06facc58394f0f92ea4d769150f9">firstDeclaration</a> (const <a class="el" href="structtoast_1_1NodeInfo.html">toast::NodeInfo</a> &amp;info, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a> name) -&gt; <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a></td></tr>
+<tr class="memdesc:a4a6f06facc58394f0f92ea4d769150f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Names the first C++ function a reflected call runs, for the debugger to step into.  <br /></td></tr>
 <tr class="memitem:ad0a2232bffd122190f36c1a2f58ff520" id="r_ad0a2232bffd122190f36c1a2f58ff520"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ad0a2232bffd122190f36c1a2f58ff520">nodeProxyDispatchMethod</a> (<a class="el" href="classscripting_1_1NodeProxy.html">NodeProxy</a> &amp;np, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a> name, lua_State *l, int args_base, int n_args) -&gt; int</td></tr>
 <tr class="memdesc:ad0a2232bffd122190f36c1a2f58ff520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a method call on a node: built-ins, <span class="tt">enabled</span>, <span class="tt">call</span>, reflected methods and script functions.  <br /></td></tr>
 <tr class="memitem:a72f5f488b8524bcf0bdbf95c0b0ca937" id="r_a72f5f488b8524bcf0bdbf95c0b0ca937"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a72f5f488b8524bcf0bdbf95c0b0ca937">nodeProxyNewindex</a> (<a class="el" href="classscripting_1_1NodeProxy.html">NodeProxy</a> &amp;proxy, const luabridge::LuaRef &amp;key, const luabridge::LuaRef &amp;value, lua_State *l) -&gt; luabridge::LuaRef</td></tr>
@@ -467,7 +469,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="asset__proxy_8cpp_source.html#l00197">197</a> of file <a class="el" href="asset__proxy_8cpp_source.html">asset_proxy.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01357">scripting::bindings::assetIndex()</a>, <a class="el" href="asset__proxy_8cpp_source.html#l00197">assetProxyIndex()</a>, and <a class="el" href="asset__proxy_8cpp_source.html#l00180">scripting::_detail::dataFieldOrNil()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l01364">scripting::bindings::assetIndex()</a>, <a class="el" href="asset__proxy_8cpp_source.html#l00197">assetProxyIndex()</a>, and <a class="el" href="asset__proxy_8cpp_source.html#l00180">scripting::_detail::dataFieldOrNil()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="asset__proxy_8cpp_source.html#l00197">assetProxyIndex()</a>, and <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>.</p>
 <div class="dynheader">
@@ -872,15 +874,15 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The <span class="tt">lua_pcall</span> status, <span class="tt">LUA_OK</span> on success </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lua__util_8cpp_source.html#l00034">34</a> of file <a class="el" href="lua__util_8cpp_source.html">lua_util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua__util_8cpp_source.html#l00037">37</a> of file <a class="el" href="lua__util_8cpp_source.html">lua_util.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua__util_8cpp_source.html#l00034">pcallTraceback()</a>, and <a class="el" href="lua__util_8cpp_source.html#l00024">scripting::_detail::tracebackHandler()</a>.</p>
+<p class="reference">References <a class="el" href="lua__util_8cpp_source.html#l00037">pcallTraceback()</a>, and <a class="el" href="lua__util_8cpp_source.html#l00026">scripting::_detail::tracebackHandler()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__runtime_8cpp_source.html#l00881">scripting::ScriptInstance::call()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00949">scripting::ScriptInstance::callEventMethod()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00980">scripting::ScriptInstance::callWithAnyArgs()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00915">scripting::ScriptInstance::callWithLuaStack()</a>, <a class="el" href="lua__callback_8cpp_source.html#l00110">scripting::LuaCallback::execute()</a>, <a class="el" href="lua__util_8cpp_source.html#l00034">pcallTraceback()</a>, <a class="el" href="lua__state_8cpp_source.html#l00432">scripting::LuaState::runStringOn()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00579">scripting::ScriptInstance::ScriptInstance()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__runtime_8cpp_source.html#l00881">scripting::ScriptInstance::call()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00949">scripting::ScriptInstance::callEventMethod()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00980">scripting::ScriptInstance::callWithAnyArgs()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00915">scripting::ScriptInstance::callWithLuaStack()</a>, <a class="el" href="lua__callback_8cpp_source.html#l00110">scripting::LuaCallback::execute()</a>, <a class="el" href="lua__util_8cpp_source.html#l00037">pcallTraceback()</a>, <a class="el" href="lua__state_8cpp_source.html#l00432">scripting::LuaState::runStringOn()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00579">scripting::ScriptInstance::ScriptInstance()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacescripting_a24443d3ebf0c6d3dd5c055feea423279_cgraph.svg" width="384" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacescripting_a24443d3ebf0c6d3dd5c055feea423279_cgraph.svg" width="652" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1019,11 +1021,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The Lua value </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01042">1042</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01043">1043</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="node__proxy_8cpp_source.html#l00348">scripting::_detail::anyReturnToLuaRef()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l01042">anyValueToLuaRef()</a>.</p>
+<p class="reference">References <a class="el" href="node__proxy_8cpp_source.html#l00349">scripting::_detail::anyReturnToLuaRef()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l01043">anyValueToLuaRef()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01042">anyValueToLuaRef()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00980">scripting::ScriptInstance::callWithAnyArgs()</a>, <a class="el" href="script__runtime_8cpp_source.html#l01019">scripting::ScriptInstance::setVar()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l01081">scripting::ScriptInstance::setVarByPath()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01043">anyValueToLuaRef()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00980">scripting::ScriptInstance::callWithAnyArgs()</a>, <a class="el" href="script__runtime_8cpp_source.html#l01019">scripting::ScriptInstance::setVar()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l01081">scripting::ScriptInstance::setVarByPath()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1066,11 +1068,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The value, or empty for nil, functions, script <span class="tt">self</span> tables and anything unsupported </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01047">1047</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01048">1048</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="node__proxy_8cpp_source.html#l00930">scripting::_detail::luaArrayTableToAny()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01047">luaRefValueToAny()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
+<p class="reference">References <a class="el" href="node__proxy_8cpp_source.html#l00931">scripting::_detail::luaArrayTableToAny()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01048">luaRefValueToAny()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__runtime_8cpp_source.html#l01482">scripting::ScriptRuntime::callWithLuaStack()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00700">scripting::ScriptInstance::extractSchema()</a>, <a class="el" href="script__runtime_8cpp_source.html#l01120">scripting::ScriptInstance::getVar()</a>, <a class="el" href="script__runtime_8cpp_source.html#l01070">scripting::ScriptInstance::getVarByPath()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01047">luaRefValueToAny()</a>, and <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__runtime_8cpp_source.html#l01482">scripting::ScriptRuntime::callWithLuaStack()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00700">scripting::ScriptInstance::extractSchema()</a>, <a class="el" href="script__runtime_8cpp_source.html#l01120">scripting::ScriptInstance::getVar()</a>, <a class="el" href="script__runtime_8cpp_source.html#l01070">scripting::ScriptInstance::getVarByPath()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01048">luaRefValueToAny()</a>, and <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1119,11 +1121,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The value, or nil if nothing matched </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01343">1343</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01344">1344</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/any/any_cast.html">std::any_cast()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00781">scripting::_detail::anyToLuaRef()</a>, <a class="el" href="node_8cpp_source.html#l00092">toast::Node::box()</a>, <a class="el" href="reflect_8hpp_source.html#l00094">toast::FieldInfo::get</a>, <a class="el" href="reflect_8hpp_source.html#l00140">toast::FieldInfo::hasAttribute()</a>, <a class="el" href="node_8cpp_source.html#l00113">toast::Node::info()</a>, <a class="el" href="reflect_8hpp_source.html#l00092">toast::FieldInfo::is_array</a>, <a class="el" href="classscripting_1_1ListenerProxy.html#a6457b06ae64e215b0ce9030addfeabfe">scripting::ListenerProxy::ListenerProxy()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00477">scripting::_detail::lookupField()</a>, <a class="el" href="lua_8cpp_source.html#l01313">scripting::bindings::nodeIndex()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01343">nodeProxyIndex()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01630">scripting::_detail::proxyMethodDispatch()</a>, <a class="el" href="node_8hpp_source.html#l00613">toast::Node::scriptRuntime()</a>, <a class="el" href="signal__proxy_8hpp_source.html#l00037">scripting::SignalProxy::SignalProxy()</a>, <a class="el" href="lua__state_8hpp_source.html#l00388">TOAST_LUA_ASSERT_OWNED</a>, <a class="el" href="reflect_8hpp_source.html#l00090">toast::FieldInfo::value_type</a>, and <a class="el" href="node__proxy_8cpp_source.html#l00028">scripting::Vec3FieldProxy::Vec3FieldProxy()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/any/any_cast.html">std::any_cast()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00782">scripting::_detail::anyToLuaRef()</a>, <a class="el" href="node_8cpp_source.html#l00092">toast::Node::box()</a>, <a class="el" href="reflect_8hpp_source.html#l00094">toast::FieldInfo::get</a>, <a class="el" href="reflect_8hpp_source.html#l00140">toast::FieldInfo::hasAttribute()</a>, <a class="el" href="node_8cpp_source.html#l00113">toast::Node::info()</a>, <a class="el" href="reflect_8hpp_source.html#l00092">toast::FieldInfo::is_array</a>, <a class="el" href="classscripting_1_1ListenerProxy.html#a6457b06ae64e215b0ce9030addfeabfe">scripting::ListenerProxy::ListenerProxy()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00478">scripting::_detail::lookupField()</a>, <a class="el" href="lua_8cpp_source.html#l01320">scripting::bindings::nodeIndex()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01344">nodeProxyIndex()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01657">scripting::_detail::proxyMethodDispatch()</a>, <a class="el" href="node_8hpp_source.html#l00613">toast::Node::scriptRuntime()</a>, <a class="el" href="signal__proxy_8hpp_source.html#l00037">scripting::SignalProxy::SignalProxy()</a>, <a class="el" href="lua__state_8hpp_source.html#l00388">TOAST_LUA_ASSERT_OWNED</a>, <a class="el" href="reflect_8hpp_source.html#l00090">toast::FieldInfo::value_type</a>, and <a class="el" href="node__proxy_8cpp_source.html#l00029">scripting::Vec3FieldProxy::Vec3FieldProxy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01343">nodeProxyIndex()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00511">scripting::_detail::scriptInstanceIndex()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01344">nodeProxyIndex()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00511">scripting::_detail::scriptInstanceIndex()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1133,6 +1135,61 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacescripting_aabea8441cd1fcfba30e918ccbf2cf8bf_icgraph.svg" width="596" height="150"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4a6f06facc58394f0f92ea4d769150f9" name="a4a6f06facc58394f0f92ea4d769150f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a6f06facc58394f0f92ea4d769150f9">&#9670;&#160;</a></span>firstDeclaration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto scripting::firstDeclaration </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structtoast_1_1NodeInfo.html">toast::NodeInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>info</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a></td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;) -&gt; <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Names the first C++ function a reflected call runs, for the debugger to step into. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">info</td><td>Type of the node </td></tr>
+    <tr><td class="paramname">name</td><td>Method name </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">Type::method</span> of the most basic type that declares it </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01431">1431</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
+
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/all_any_none_of.html">std::ranges::any_of()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01431">firstDeclaration()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, and <a class="el" href="reflect__node_8hpp_source.html#l00263">toast::NodeInfo::type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01431">firstDeclaration()</a>, and <a class="el" href="node__proxy_8cpp_source.html#l01441">nodeProxyDispatchMethod()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacescripting_a4a6f06facc58394f0f92ea4d769150f9_cgraph.svg" width="390" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacescripting_a4a6f06facc58394f0f92ea4d769150f9_icgraph.svg" width="100%" height="552"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1184,11 +1241,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of values pushed (always 1 except for void built-ins) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01424">1424</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01441">1441</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="node__proxy_8cpp_source.html#l00348">scripting::_detail::anyReturnToLuaRef()</a>, <a class="el" href="node_8cpp_source.html#l00092">toast::Node::box()</a>, <a class="el" href="node_8cpp_source.html#l00058">toast::Node::enabled()</a>, <a class="el" href="node_8cpp_source.html#l00113">toast::Node::info()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00118">scripting::_detail::luaArgToAny()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/min.html">std::min()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01424">nodeProxyDispatchMethod()</a>, <a class="el" href="node_8hpp_source.html#l00613">toast::Node::scriptRuntime()</a>, <a class="el" href="lua__state_8hpp_source.html#l00388">TOAST_LUA_ASSERT_OWNED</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
+<p class="reference">References <a class="el" href="node__proxy_8cpp_source.html#l00349">scripting::_detail::anyReturnToLuaRef()</a>, <a class="el" href="node_8cpp_source.html#l00092">toast::Node::box()</a>, <a class="el" href="node_8cpp_source.html#l00058">toast::Node::enabled()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01431">firstDeclaration()</a>, <a class="el" href="node_8cpp_source.html#l00113">toast::Node::info()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00119">scripting::_detail::luaArgToAny()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/min.html">std::min()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01441">nodeProxyDispatchMethod()</a>, <a class="el" href="node_8hpp_source.html#l00613">toast::Node::scriptRuntime()</a>, <a class="el" href="lua__state_8hpp_source.html#l00388">TOAST_LUA_ASSERT_OWNED</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01330">scripting::NodeProxy::call()</a>, <a class="el" href="lua__state_8cpp_source.html#l00050">scripting::_detail::dispatchNodeBuiltin()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01424">nodeProxyDispatchMethod()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01630">scripting::_detail::proxyMethodDispatch()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00098">scripting::_detail::selfMethodDispatch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01331">scripting::NodeProxy::call()</a>, <a class="el" href="lua__state_8cpp_source.html#l00050">scripting::_detail::dispatchNodeBuiltin()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01441">nodeProxyDispatchMethod()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01657">scripting::_detail::proxyMethodDispatch()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00098">scripting::_detail::selfMethodDispatch()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1243,11 +1300,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Always nil </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01644">1644</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="node__proxy_8cpp_source.html#l01671">1671</a> of file <a class="el" href="node__proxy_8cpp_source.html">node_proxy.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="node_8cpp_source.html#l00092">toast::Node::box()</a>, <a class="el" href="asset__proxy_8cpp_source.html#l00096">scripting::AssetProxy::checkType()</a>, <a class="el" href="reflect_8hpp_source.html#l00140">toast::FieldInfo::hasAttribute()</a>, <a class="el" href="node_8cpp_source.html#l00113">toast::Node::info()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00454">scripting::_detail::innerBoxType()</a>, <a class="el" href="reflect_8hpp_source.html#l00092">toast::FieldInfo::is_array</a>, <a class="el" href="reflect_8hpp_source.html#l00102">toast::FieldInfo::isNodeReference()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00477">scripting::_detail::lookupField()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00493">scripting::_detail::lookupNodeInfo()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00670">scripting::_detail::luaTableToAny()</a>, <a class="el" href="lua_8cpp_source.html#l01339">scripting::bindings::nodeAssign()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01644">nodeProxyNewindex()</a>, <a class="el" href="reflect_8hpp_source.html#l00095">toast::FieldInfo::set</a>, <a class="el" href="lua__state_8hpp_source.html#l00388">TOAST_LUA_ASSERT_OWNED</a>, <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>, <a class="el" href="reflect_8hpp_source.html#l00088">toast::FieldInfo::type</a>, <a class="el" href="asset__proxy_8cpp_source.html#l00028">scripting::AssetProxy::uid()</a>, and <a class="el" href="reflect_8hpp_source.html#l00090">toast::FieldInfo::value_type</a>.</p>
+<p class="reference">References <a class="el" href="node_8cpp_source.html#l00092">toast::Node::box()</a>, <a class="el" href="asset__proxy_8cpp_source.html#l00096">scripting::AssetProxy::checkType()</a>, <a class="el" href="reflect_8hpp_source.html#l00140">toast::FieldInfo::hasAttribute()</a>, <a class="el" href="node_8cpp_source.html#l00113">toast::Node::info()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00455">scripting::_detail::innerBoxType()</a>, <a class="el" href="reflect_8hpp_source.html#l00092">toast::FieldInfo::is_array</a>, <a class="el" href="reflect_8hpp_source.html#l00102">toast::FieldInfo::isNodeReference()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00478">scripting::_detail::lookupField()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00494">scripting::_detail::lookupNodeInfo()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00671">scripting::_detail::luaTableToAny()</a>, <a class="el" href="lua_8cpp_source.html#l01346">scripting::bindings::nodeAssign()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01671">nodeProxyNewindex()</a>, <a class="el" href="reflect_8hpp_source.html#l00095">toast::FieldInfo::set</a>, <a class="el" href="lua__state_8hpp_source.html#l00388">TOAST_LUA_ASSERT_OWNED</a>, <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>, <a class="el" href="reflect_8hpp_source.html#l00088">toast::FieldInfo::type</a>, <a class="el" href="asset__proxy_8cpp_source.html#l00028">scripting::AssetProxy::uid()</a>, and <a class="el" href="reflect_8hpp_source.html#l00090">toast::FieldInfo::value_type</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01644">nodeProxyNewindex()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00545">scripting::_detail::scriptInstanceNewindex()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l01671">nodeProxyNewindex()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00545">scripting::_detail::scriptInstanceNewindex()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1385,7 +1442,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__runtime_8cpp_source.html#l00088">scripting::_detail::liveBinding()</a>, <a class="el" href="script__runtime_8cpp_source.html#l00634">nodeOfSelfTable()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00511">scripting::_detail::scriptInstanceIndex()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__runtime_8cpp_source.html#l00634">nodeOfSelfTable()</a>, <a class="el" href="lua__event_8cpp_source.html#l00125">scripting::_detail::readEventPrimitive()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, <a class="el" href="lua_8cpp_source.html#l00708">toast::lua::_detail::toNode()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__runtime_8cpp_source.html#l00634">nodeOfSelfTable()</a>, <a class="el" href="lua__event_8cpp_source.html#l00125">scripting::_detail::readEventPrimitive()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, <a class="el" href="lua_8cpp_source.html#l00715">toast::lua::_detail::toNode()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1436,7 +1493,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__runtime_8cpp_source.html#l00634">nodeOfSelfTable()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l00118">scripting::_detail::luaArgToAny()</a>, <a class="el" href="signal__proxy_8cpp_source.html#l00031">scripting::_detail::luaArgument()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00930">scripting::_detail::luaArrayTableToAny()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01047">luaRefValueToAny()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01424">nodeProxyDispatchMethod()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01644">nodeProxyNewindex()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="node__proxy_8cpp_source.html#l00119">scripting::_detail::luaArgToAny()</a>, <a class="el" href="signal__proxy_8cpp_source.html#l00031">scripting::_detail::luaArgument()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00931">scripting::_detail::luaArrayTableToAny()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01048">luaRefValueToAny()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01441">nodeProxyDispatchMethod()</a>, <a class="el" href="node__proxy_8cpp_source.html#l01671">nodeProxyNewindex()</a>, <a class="el" href="lua__state_8cpp_source.html#l00515">scripting::LuaState::registerApi()</a>, and <a class="el" href="script__runtime_8cpp_source.html#l00654">toNodeProxy()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1486,7 +1543,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00014">scriptInstanceCount()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00483">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="script__vars_8cpp_source.html#l00014">scriptInstanceCount()</a>, and <a class="el" href="workspace_8cpp_source.html#l02989">toast::Workspace::tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00486">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="script__vars_8cpp_source.html#l00014">scriptInstanceCount()</a>, and <a class="el" href="workspace_8cpp_source.html#l02999">toast::Workspace::tick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1536,7 +1593,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00019">scriptSchemaVersion()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00019">scriptSchemaVersion()</a>, and <a class="el" href="workspace_8cpp_source.html#l02989">toast::Workspace::tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00019">scriptSchemaVersion()</a>, and <a class="el" href="workspace_8cpp_source.html#l02999">toast::Workspace::tick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1591,7 +1648,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00024">scriptInstanceSchema()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00483">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="script__vars_8cpp_source.html#l00024">scriptInstanceSchema()</a>, and <a class="el" href="workspace_8cpp_source.html#l02989">toast::Workspace::tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00486">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="script__vars_8cpp_source.html#l00024">scriptInstanceSchema()</a>, and <a class="el" href="workspace_8cpp_source.html#l02999">toast::Workspace::tick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1652,7 +1709,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00029">getScriptVar()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00483">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="script__vars_8cpp_source.html#l00029">getScriptVar()</a>, and <a class="el" href="workspace_8cpp_source.html#l02989">toast::Workspace::tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00486">toast::Workspace::finishPrefabReload()</a>, <a class="el" href="script__vars_8cpp_source.html#l00029">getScriptVar()</a>, and <a class="el" href="workspace_8cpp_source.html#l02999">toast::Workspace::tick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1711,7 +1768,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00034">setScriptVar()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00483">toast::Workspace::finishPrefabReload()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00034">setScriptVar()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, <a class="el" href="workspace_8cpp_source.html#l00486">toast::Workspace::finishPrefabReload()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00034">setScriptVar()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1761,7 +1818,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00039">scriptFunctions()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00039">scriptFunctions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00039">scriptFunctions()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1811,7 +1868,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00044">scriptSignals()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00044">scriptSignals()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00044">scriptSignals()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1866,7 +1923,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00049">scriptSignalArgTypes()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00049">scriptSignalArgTypes()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00049">scriptSignalArgTypes()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1921,7 +1978,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00054">scriptSignalConnections()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00054">scriptSignalConnections()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>, and <a class="el" href="script__vars_8cpp_source.html#l00054">scriptSignalConnections()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1992,7 +2049,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00059">connectScriptSignal()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00059">connectScriptSignal()</a>, and <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00059">connectScriptSignal()</a>, and <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2051,7 +2108,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00067">disconnectScriptSignal()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00067">disconnectScriptSignal()</a>, and <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00067">disconnectScriptSignal()</a>, and <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2097,7 +2154,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="script__vars_8cpp_source.html#l00072">clearScriptSignal()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00072">clearScriptSignal()</a>, and <a class="el" href="workspace_8cpp_source.html#l01740">toast::Workspace::eventSubscriptions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__vars_8cpp_source.html#l00072">clearScriptSignal()</a>, and <a class="el" href="workspace_8cpp_source.html#l01747">toast::Workspace::eventSubscriptions()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2133,7 +2190,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="scripting__params_8cpp_source.html#l00010">scriptingParams()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="script__dispatch_8cpp_source.html#l00101">scripting::ScriptDispatch::deliver()</a>, <a class="el" href="engine_8cpp_source.html#l00206">toast::Engine::init()</a>, <a class="el" href="tick__scheduler_8cpp_source.html#l00492">toast::TickScheduler::runLifecycle()</a>, <a class="el" href="lua__util_8cpp_source.html#l00043">scripting::ScriptDepthGuard::ScriptDepthGuard()</a>, and <a class="el" href="scripting__params_8cpp_source.html#l00010">scriptingParams()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="script__dispatch_8cpp_source.html#l00101">scripting::ScriptDispatch::deliver()</a>, <a class="el" href="engine_8cpp_source.html#l00210">toast::Engine::init()</a>, <a class="el" href="tick__scheduler_8cpp_source.html#l00492">toast::TickScheduler::runLifecycle()</a>, <a class="el" href="lua__util_8cpp_source.html#l00048">scripting::ScriptDepthGuard::ScriptDepthGuard()</a>, and <a class="el" href="scripting__params_8cpp_source.html#l00010">scriptingParams()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2162,7 +2219,7 @@ Here is the caller graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="namespacescripting.html">scripting</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

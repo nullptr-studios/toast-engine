@@ -1,0 +1,11 @@
+<map id="scripting::debug::_detail::Open" name="scripting::debug::_detail::Open">
+<area shape="rect" id="Node000001" title="A crossing this thread has open." alt="" coords="152,106,286,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,40,149,80,187,105,182,106,146,84,87,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="131,5,224,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,46,194,81,206,106,201,105,189,83,181,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="248,5,286,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="257,46,231,107,227,104,253,48"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="315,5,414,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="355,46,344,67,329,84,287,109,285,104,325,80,340,64,351,49"/>
+</map>

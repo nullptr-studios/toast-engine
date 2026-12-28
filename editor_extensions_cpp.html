@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -241,7 +241,23 @@ The host can come and go</h3>
 <h3 class="doxsection"><a class="anchor" id="preview-tickers"></a>
 Preview tickers</h3>
 <p>Editing workspaces don't run gameplay ticks, which is why nothing moves in a scene until you press Play. A preview ticker is the exception you opt into: it's called for each node of the active workspace (and of the level drawn behind it by Show Others) every frame. Return true if you ticked the node; the remaining tickers skip it. Children are visited either way. Use it for things that should look alive while editing: particle previews, animated materials, a spinning pickup.</p>
-<dl class="section warning"><dt>Warning</dt><dd>A preview ticker runs while the user edits. Don't change saved fields from it, or every frame marks the scene modified and floods the undo history.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>A preview ticker runs while the user edits. Don't change saved fields from it, or every frame marks the scene modified and floods the undo history. If showing saved fields with other values is the point, use a capture hook too.</dd></dl>
+<h3 class="doxsection"><a class="anchor" id="capture-hooks"></a>
+Capture hooks</h3>
+<p>Saving, autosaving, undo steps, Play, copy, duplicate, promote and prefab reloads all read the scene's fields as they are at that moment. If you preview something by writing into those fields, a capture hook keeps the preview out of all of them. The hooks are a service of their own, <span class="tt"><a class="el" href="classeditor_1_1ICaptureHooks.html" title="The editor&#39;s service for capture hooks.">editor::ICaptureHooks</a></span>, so an older editor just returns null. Don't preview that way without it:</p>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<span class="keyword">auto</span>* hooks = <a class="code hl_function" href="namespacetoast_1_1services.html#ade5d214054e01f54ed9c40bcf5865ce6">toast::services::get&lt;editor::ICaptureHooks&gt;</a>()) {</div>
+<div class="line">    m_capture_id = hooks-&gt;registerCaptureHook([<span class="keyword">this</span>](<a class="code hl_class" href="classeditor_1_1IWorkspace.html">editor::IWorkspace</a>&amp; ws, <a class="code hl_enumeration" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1b">editor::CapturePhase</a> phase) {</div>
+<div class="line">        <span class="keywordflow">if</span> (phase == <a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba2f44417567bc123bd7c60de8c2a2b444">editor::CapturePhase::before</a>) {</div>
+<div class="line">            putRealValuesBack(ws);</div>
+<div class="line">        } <span class="keywordflow">else</span> {</div>
+<div class="line">            showPreviewAgain(ws);</div>
+<div class="line">        }</div>
+<div class="line">    });</div>
+<div class="line">}</div>
+<div class="ttc" id="acapture__hooks_8hpp_html_a0b7e18cf905ae7358e7016066dc6cb1b"><div class="ttname"><a href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1b">editor::CapturePhase</a></div><div class="ttdeci">CapturePhase</div><div class="ttdoc">Which side of a scene capture a CaptureHook is called on.</div><div class="ttdef"><b>Definition</b> <a href="capture__hooks_8hpp_source.html#l00029">capture_hooks.hpp:29</a></div></div>
+<div class="ttc" id="acapture__hooks_8hpp_html_a0b7e18cf905ae7358e7016066dc6cb1ba2f44417567bc123bd7c60de8c2a2b444"><div class="ttname"><a href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba2f44417567bc123bd7c60de8c2a2b444">editor::CapturePhase::before</a></div><div class="ttdeci">@ before</div><div class="ttdoc">The tree is about to be read.</div><div class="ttdef"><b>Definition</b> <a href="capture__hooks_8hpp_source.html#l00030">capture_hooks.hpp:30</a></div></div>
+<div class="ttc" id="aclasseditor_1_1IWorkspace_html"><div class="ttname"><a href="classeditor_1_1IWorkspace.html">editor::IWorkspace</a></div><div class="ttdoc">One open workspace (a scene or prefab tab) as an extension sees it.</div><div class="ttdef"><b>Definition</b> <a href="workspace__host_8hpp_source.html#l00115">workspace_host.hpp:115</a></div></div>
+</div><!-- fragment --><p>The calls come in pairs and never nest for one workspace. Only set fields in the hook: don't add or remove nodes, record history or throw. Undo makes every node anew, so remember the real values by node uid. The reference user is <span class="tt">toast-animative/src/anim/editor/anim_editor.cpp</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="iworkspace-one-open-scene"></a>
 IWorkspace: one open scene</h2>
 <p>You get an <span class="tt"><a class="el" href="classeditor_1_1IWorkspace.html" title="One open workspace (a scene or prefab tab) as an extension sees it.">editor::IWorkspace</a>&amp;</span> from <span class="tt">active()</span>, <span class="tt">find(handle)</span>, or as the first argument of every tool callback. It's valid until the workspace closes (<span class="tt">IWorkspaceTool::closing</span> tells you when); don't keep it across frames otherwise, keep <span class="tt">handle()</span> and look it up. Everything runs on the tick thread.</p>
@@ -275,7 +291,6 @@ Undo: record()</h3>
 <div class="line">    ws.refreshHierarchy();</div>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;    <span class="comment">// the gizmo and picking don&#39;t see this click</span></div>
 <div class="line">}</div>
-<div class="ttc" id="aclasseditor_1_1IWorkspace_html"><div class="ttname"><a href="classeditor_1_1IWorkspace.html">editor::IWorkspace</a></div><div class="ttdoc">One open workspace (a scene or prefab tab) as an extension sees it.</div><div class="ttdef"><b>Definition</b> <a href="workspace__host_8hpp_source.html#l00115">workspace_host.hpp:115</a></div></div>
 <div class="ttc" id="aclasstoast_1_1Box_html"><div class="ttname"><a href="classtoast_1_1Box.html">toast::Box</a></div><div class="ttdoc">Handle to a node that knows when the node is gone.</div><div class="ttdef"><b>Definition</b> <a href="box_8hpp_source.html#l00064">box.hpp:64</a></div></div>
 <div class="ttc" id="agroup__api__editor__sdk_html_gga554708cfb154d11f5f71de1c43e8ef92a76ea0bebb3c22822b4f0dd9c9fd021c5"><div class="ttname"><a href="group__api__editor__sdk.html#gga554708cfb154d11f5f71de1c43e8ef92a76ea0bebb3c22822b4f0dd9c9fd021c5">editor::HistoryOperation::create</a></div><div class="ttdeci">@ create</div><div class="ttdoc">A node was added.</div><div class="ttdef"><b>Definition</b> <a href="workspace__host_8hpp_source.html#l00051">workspace_host.hpp:51</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_a65cf28726f89e62ccf2f1354bc2716df"><div class="ttname"><a href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a></div><div class="ttdeci">std::uint32_t u32</div><div class="ttdoc">Unsigned 32-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00022">types.hpp:22</a></div></div>
@@ -346,7 +361,7 @@ IViewport: providing the picture</h2>
 <div class="line"><span class="keywordflow">if</span> (<a class="code hl_function" href="engine_8cpp.html#af33066d979089cfb90338f87d5bdd404">toast::window::native</a>() == <span class="keyword">nullptr</span>) {</div>
 <div class="line">    <a class="code hl_function" href="namespacetoast_1_1services.html#a15abc33a6d7b63abc47497c59ae2658c">toast::services::provide&lt;editor::IViewport&gt;</a>(&amp;m_editor_viewport);</div>
 <div class="line">}</div>
-<div class="ttc" id="aengine_8cpp_html_af33066d979089cfb90338f87d5bdd404"><div class="ttname"><a href="engine_8cpp.html#af33066d979089cfb90338f87d5bdd404">toast::window::native</a></div><div class="ttdeci">auto native() -&gt; void *</div><div class="ttdoc">Returns the native window.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01101">engine.cpp:1101</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_af33066d979089cfb90338f87d5bdd404"><div class="ttname"><a href="engine_8cpp.html#af33066d979089cfb90338f87d5bdd404">toast::window::native</a></div><div class="ttdeci">auto native() -&gt; void *</div><div class="ttdoc">Returns the native window.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01140">engine.cpp:1140</a></div></div>
 <div class="ttc" id="anamespacetoast_1_1services_html_a15abc33a6d7b63abc47497c59ae2658c"><div class="ttname"><a href="namespacetoast_1_1services.html#a15abc33a6d7b63abc47497c59ae2658c">toast::services::provide</a></div><div class="ttdeci">void provide(I *impl) noexcept</div><div class="ttdoc">Publishes impl as the implementation of I.</div><div class="ttdef"><b>Definition</b> <a href="services_8hpp_source.html#l00108">services.hpp:108</a></div></div>
 </div><!-- fragment --><p>mafia-voxels' renderer is the implementation (<span class="tt">src/renderer/editor_viewport.cpp</span>). You only need this if you're writing a renderer.</p>
 <table class="markdownTable">
@@ -464,7 +479,7 @@ Threads, in one table</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="editor_manual.html">The editor</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

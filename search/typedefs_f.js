@@ -10,7 +10,8 @@ var searchData=
   ['signalgetterptr_7',['SignalGetterPtr',['../structtoast_1_1SignalInfo.html#abfb45f3cdf8891820ca06e4dc87bc2f5',1,'toast::SignalInfo']]],
   ['sizehandlepoint_8',['SizeHandlePoint',['../classtoast_1_1Workspace.html#a9bd755e643823976c3b82e9883f0a8de',1,'toast::Workspace::SizeHandlePoint'],['../classeditor_1_1__detail_1_1Workspace.html#a9bd755e643823976c3b82e9883f0a8de',1,'editor::_detail::Workspace::SizeHandlePoint']]],
   ['snapshot_9',['Snapshot',['../classtoast_1_1WorkspaceHistory.html#a160f823a1f0300828ee5042e97844ed4',1,'toast::WorkspaceHistory']]],
-  ['sqlitedb_10',['SqliteDb',['../asset__manager_8cpp.html#aa346d5be04658da7d59fbcb23db38dc9',1,'assets::_detail']]],
-  ['sqlitestmt_11',['SqliteStmt',['../asset__manager_8cpp.html#aaf96a6375b600396c6ce2a128215333e',1,'assets::_detail']]],
-  ['stage_12',['Stage',['../extension__manager_8cpp.html#a261e320fc48190662db4ee43ae037218',1,'toast::extensions::_detail']]]
+  ['sourcereader_10',['SourceReader',['../breakpoints_8hpp.html#a76d1dc9bcf612af7a18aad1d85394eae',1,'scripting::debug']]],
+  ['sqlitedb_11',['SqliteDb',['../asset__manager_8cpp.html#aa346d5be04658da7d59fbcb23db38dc9',1,'assets::_detail']]],
+  ['sqlitestmt_12',['SqliteStmt',['../asset__manager_8cpp.html#aaf96a6375b600396c6ce2a128215333e',1,'assets::_detail']]],
+  ['stage_13',['Stage',['../extension__manager_8cpp.html#a261e320fc48190662db4ee43ae037218',1,'toast::extensions::_detail']]]
 ];

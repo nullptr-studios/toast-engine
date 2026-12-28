@@ -23,10 +23,12 @@ var searchData=
   ['board_20',['board',['../structsteam_1_1SteamLeaderboardLoaded.html#aee81e0fab9ce5c54c4c3492bb81d2bb3',1,'steam::SteamLeaderboardLoaded::board'],['../structsteam_1_1SteamScoreSubmitted.html#a8383cdf81bfa167c38feab1b680607f9',1,'steam::SteamScoreSubmitted::board']]],
   ['bool_5fstr_21',['bool_str',['../prefab_8hpp.html#a7887b5522eba3c08aec1c2040d818aad',1,'assets::_detail']]],
   ['boost_22',['boost',['../structevent_1_1EditorCameraMoveState.html#a93cad4055d2cd57a4caa3ac879774cd5',1,'event::EditorCameraMoveState']]],
-  ['buffer_23',['buffer',['../structevent_1_1__detail_1_1Pool.html#a4856e96117f8fed13bf4f0368369c697',1,'event::_detail::Pool']]],
-  ['built_24',['built',['../structcurves_1_1__detail_1_1SplineImpl.html#a05f39ace94a1658adcd671c6beb2fb27',1,'curves::_detail::SplineImpl']]],
-  ['built_5fcommit_25',['built_commit',['../structtoast_1_1extensions_1_1LockEntry.html#adaedd5c9b4cc19a28ca34d7074f42142',1,'toast::extensions::LockEntry']]],
-  ['buses_26',['buses',['../structaudio_1_1StringsTable.html#ad6701a89f99dbca4cf4acc9762499adb',1,'audio::StringsTable::buses'],['../structaudio_1_1StringsWriteOptions.html#ab9f56e0100e290b60039fd574e7fd3e5',1,'audio::StringsWriteOptions::buses']]],
-  ['button_27',['button',['../structevent_1_1WindowMouseButton.html#ab56e97b4604a4710e7072e3ebe97f775',1,'event::WindowMouseButton']]],
-  ['by_5fkey_28',['by_key',['../structtoast_1_1lua_1_1__detail_1_1Structs.html#a1f433eaa26b65d03e4b0d0c0067c77da',1,'toast::lua::_detail::Structs']]]
+  ['borderless_23',['borderless',['../structtoast_1_1params_1_1WindowParams.html#ad0ef8dd4e77149564d6d771920a6e4a2',1,'toast::params::WindowParams']]],
+  ['breakpoint_5fids_24',['breakpoint_ids',['../structscripting_1_1debug_1_1Stop.html#a5ffa290968ef61b7ff8ad569c93963cf',1,'scripting::debug::Stop']]],
+  ['buffer_25',['buffer',['../structevent_1_1__detail_1_1Pool.html#a4856e96117f8fed13bf4f0368369c697',1,'event::_detail::Pool']]],
+  ['built_26',['built',['../structcurves_1_1__detail_1_1SplineImpl.html#a05f39ace94a1658adcd671c6beb2fb27',1,'curves::_detail::SplineImpl']]],
+  ['built_5fcommit_27',['built_commit',['../structtoast_1_1extensions_1_1LockEntry.html#adaedd5c9b4cc19a28ca34d7074f42142',1,'toast::extensions::LockEntry']]],
+  ['buses_28',['buses',['../structaudio_1_1StringsTable.html#ad6701a89f99dbca4cf4acc9762499adb',1,'audio::StringsTable::buses'],['../structaudio_1_1StringsWriteOptions.html#ab9f56e0100e290b60039fd574e7fd3e5',1,'audio::StringsWriteOptions::buses']]],
+  ['button_29',['button',['../structevent_1_1WindowMouseButton.html#ab56e97b4604a4710e7072e3ebe97f775',1,'event::WindowMouseButton']]],
+  ['by_5fkey_30',['by_key',['../structtoast_1_1lua_1_1__detail_1_1Structs.html#a1f433eaa26b65d03e4b0d0c0067c77da',1,'toast::lua::_detail::Structs']]]
 ];

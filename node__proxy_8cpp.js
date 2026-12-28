@@ -20,6 +20,7 @@ var node__proxy_8cpp =
     [ "scripting::_detail::toProxies", "namespacescripting_1_1__detail.html#ab1943a2a339e5aa0faddeed61ca0075e", null ],
     [ "scripting::_detail::resolveMarker", "namespacescripting_1_1__detail.html#a9790ab40fefbe0398e731f2042d84f10", null ],
     [ "scripting::nodeProxyIndex", "namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf", null ],
+    [ "scripting::firstDeclaration", "namespacescripting.html#a4a6f06facc58394f0f92ea4d769150f9", null ],
     [ "scripting::nodeProxyDispatchMethod", "namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520", null ],
     [ "scripting::nodeProxyNewindex", "namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937", null ]
 ];

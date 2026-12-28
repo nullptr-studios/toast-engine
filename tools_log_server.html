@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tools_log_serv
 <h2 class="doxsection"><a class="anchor" id="how-it-gets-started"></a>
 How it gets started</h2>
 <p>You don't start it. When the engine's logger starts, it looks for <span class="tt">log_server.exe</span> (<span class="tt">log_server</span> on Linux) next to <span class="tt">toast_engine.dll</span>, then next to the running executable. It starts the server detached, with no window. The editor copies (or symlinks) the SDK's <span class="tt">log_server</span> next to itself at startup for the same reason.</p>
-<p>The engine spawns a server even if one is already running. On Windows the new one fails to bind and exits, and the engine talks to whichever process owns the port. It tries to connect 10 times, one second apart. If that never works, the logger gives up for the rest of the run and every record is dropped. So if logs never appear anywhere, check that <span class="tt">log_server</span> is actually in the SDK: a build without <span class="tt">xmake build -a</span> doesn't have it.</p>
+<p>The engine spawns a server even if one is already running. On Windows the new one fails to bind and exits, and the engine talks to whichever process owns the port. It tries to connect 10 times, one second apart. If that never works, the logger gives up for the rest of the run and every record is dropped. So if logs never appear anywhere, check that <span class="tt">log_server</span> is actually in the SDK.</p>
 <p>Here's everything that talks to the server, and on which port:</p>
 <div class="dotgraph">
 <iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_551883d8f92b833fa78a175302b61eab.svg" width="1268" height="178"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
@@ -191,16 +191,16 @@ sequenceDiagram
   S->>S: spawn "log_server --upload ..." unless KENZO_NO_UPLOAD=1
   Note over S: exits now, unless --infinite
 </pre></p>
-<h2 class="doxsection"><a class="anchor" id="one-session-per-engine-run"></a>
-One session per engine run</h2>
-<p>The server handles one engine connection at a time and calls each one a session. For every session it:</p>
+<h2 class="doxsection"><a class="anchor" id="sessions"></a>
+Sessions</h2>
+<p>A session starts when an engine connects and ends when the last one leaves. Usually there's only one. When you press F6 in the editor there are two, the editor and the game, and both write to the same session. That's why you see the game's messages in the Logs panel. For every session the server:</p>
 <ol type="1">
 <li>creates a new CSV file and logs <span class="tt">Saving logs to &lt;path&gt;</span> as its first row</li>
 <li>appends every batch to the file as it arrives, so a crash of the <em>server</em> still leaves everything written so far</li>
-<li>when the engine leaves, adds a final row: INFO <span class="tt">Toast Engine exited cleanly</span> after a goodbye frame, or CRITICAL <span class="tt">Toast Engine connection lost (probable crash or kill)</span> after a plain disconnect</li>
-<li>gives viewers up to 500 ms to receive the tail, then closes the file</li>
+<li>when an engine leaves, adds a row for it: INFO <span class="tt">Toast Engine exited cleanly</span> after a goodbye frame, or CRITICAL <span class="tt">Toast Engine connection lost (probable crash or kill)</span> after a plain disconnect</li>
+<li>after the last engine, gives viewers up to 500 ms to receive the tail, then closes the file</li>
 </ol>
-<p>Without <span class="tt">--infinite</span>, the process exits right after the first session. A frame longer than 64 MiB is treated as a corrupt stream and ends the session. A frame that doesn't decode as a <span class="tt">LogBatch</span> adds a warning row and the session carries on.</p>
+<p>Without <span class="tt">--infinite</span>, the process exits right after the first session. A frame longer than 64 MiB is treated as a corrupt stream and drops that engine. A frame that doesn't decode as a <span class="tt">LogBatch</span> adds a warning row and the session carries on.</p>
 <p>The CSV columns are <span class="tt">Timestamp,Severity,Filepath,Line,Sink,Message,Details,Backtrace</span>, and the file is named after the session start, <span class="tt">YYYY-MM-DD_HH-MM-SS.csv</span> (with <span class="tt">-1</span>, <span class="tt">-2</span>... if that name is taken). It goes into the first of these folders that works:</p>
 <ol type="1">
 <li><span class="tt">APPDATA%/nullptr-studios/toast-engine/logs</span> on Windows, <span class="tt">$XDG_DATA_HOME/nullptr-studios/toast-engine/logs</span> (or <span class="tt">~/.local/share/...</span>) elsewhere</li>
@@ -296,7 +296,7 @@ Testing the server</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="tools.html">Tools</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

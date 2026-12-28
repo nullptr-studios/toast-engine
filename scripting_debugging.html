@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -132,7 +132,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('scripting_debu
   <div class="headertitle"><div class="title">Debugging scripts </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>There's no Lua debugger in Toast Engine: no breakpoints, no stepping, no watch window. What you have is a log that carries full tracebacks, plus debug drawing. There's also a console that reads and sets any script variable while the game runs, and there's Tracy. That covers most of what goes wrong in gameplay scripts, and this page is about using them well.</p>
+<div class="textblock"><p>You can put breakpoints in scripts and step through them, also into the C++ functions they call. <a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a> shows how to set that up in your editor.</p>
+<p>For many problems you won't need it. The log carries full tracebacks, the console reads and sets any script variable while the game runs, and there's debug drawing and Tracy. This page is about using those well.</p>
 <h2 class="doxsection"><a class="anchor" id="reading-an-error"></a>
 Reading an error</h2>
 <p>A Lua error never takes the game down. Every call into a script runs in a protected call with a traceback handler, so an error in <span class="tt">tick</span> logs one message on the <span class="tt">Lua</span> channel and the script carries on next frame (and errors again, probably, so look for the first occurrence).</p>
@@ -524,7 +525,7 @@ The NodeOwners tick() wave of a Coin Rush frame, 1.9 ms wide, showing two of the
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="scripting.html">Scripting</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

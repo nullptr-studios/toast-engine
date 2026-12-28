@@ -8,25 +8,27 @@
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="542,207,502,161,477,137,449,116,428,105,427,99,451,112,480,133,506,158,547,207"/>
 <area shape="rect" id="Node000007" href="$classtoast_1_1World.html#aba8d742e0f61296dce7bf84dc9de0120" title="Implements Node::find(const UID&amp;): searches the origin&#39;s prefab instance, not entering nested ones." alt="" coords="261,195,426,222"/>
 <area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="480,225,426,221,426,215,485,224"/>
-<area shape="rect" id="Node000008" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="29,244,165,272"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="482,240,166,257,165,252,484,236"/>
+<area shape="rect" id="Node000008" href="$classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up." alt="" coords="29,217,165,245"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="481,236,237,236,166,235,164,230,237,231,484,232"/>
 <area shape="rect" id="Node000009" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="259,296,428,324"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="517,253,451,280,396,298,394,293,449,275,512,255"/>
-<area shape="rect" id="Node000013" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="269,348,418,376"/>
-<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="544,258,503,301,451,338,419,351,418,346,449,333,500,297,539,261"/>
-<area shape="rect" id="Node000014" href="$classtoast_1_1World.html#a9cc950695a3abf20e289407a61b6b32d" title="Builds the UID path of a node: the UIDs of every instance root from the scene root down to it." alt="" coords="266,400,421,428"/>
-<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="552,261,513,327,485,361,451,389,422,404,421,398,449,385,481,357,509,324,548,263"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="512,255,451,280,396,298,394,293,449,275,517,253"/>
+<area shape="rect" id="Node000014" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="269,348,418,376"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="544,258,503,301,451,338,419,351,417,346,449,333,500,297,539,261"/>
+<area shape="rect" id="Node000015" href="$classtoast_1_1World.html#a9cc950695a3abf20e289407a61b6b32d" title="Builds the UID path of a node: the UIDs of every instance root from the scene root down to it." alt="" coords="266,400,421,428"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="552,261,513,327,485,361,451,389,422,404,421,398,449,385,481,357,509,324,548,263"/>
 <area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a9074b8a9270d391e119f469653794c0c" title="Runs the frame start: frees destroyed nodes, adopts finished loads and spawns, runs early_tick,..." alt="" coords="31,65,163,93"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,123,150,96,149,91,249,120"/>
 <area shape="rect" id="Node000004" href="$classtoast_1_1World.html#a992d98105709ad722f0f30bf1a879a42" title="Waits for running loads, then destroys the root and global trees." alt="" coords="19,135,175,162"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="230,150,176,151,174,146,234,147"/>
 <area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="265,39,237,47,157,67,154,62,236,42,269,35"/>
 <area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="234,81,164,82,162,77,238,78"/>
-<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="257,293,165,275,165,269,262,291"/>
-<area shape="rect" id="Node000010" href="$classtoast_1_1World.html#ac27d4d5140a79069209fe3fb86fe0fac" title="Loads a prefab by URI, logs a warning and does nothing when the URI doesn&#39;t resolve." alt="" coords="12,296,182,324"/>
-<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="240,311,182,312,181,307,245,309"/>
-<area shape="rect" id="Node000011" href="$classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57" title="Loads the project&#39;s start scene, the gameplay.init_scene setting." alt="" coords="5,348,189,376"/>
-<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="257,329,167,350,166,345,262,326"/>
-<area shape="rect" id="Node000012" href="$classtoast_1_1World.html#a2dc00aff3cd712501e57c940a3b4f0fa" title="Becomes the global instance and subscribes to the world events." alt="" coords="25,400,169,428"/>
-<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="252,329,238,339,224,351,215,363,206,376,190,389,164,402,162,397,187,385,202,373,210,360,220,347,235,334,248,331"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="274,292,236,280,188,260,151,248,150,243,190,255,238,275,279,290"/>
+<area shape="rect" id="Node000010" href="$classtoast_1_1World.html#ac27d4d5140a79069209fe3fb86fe0fac" title="Loads a prefab by URI, logs a warning and does nothing when the URI doesn&#39;t resolve." alt="" coords="12,269,182,297"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="241,300,182,295,181,290,246,298"/>
+<area shape="rect" id="Node000011" href="$classtoast_1_1Engine.html#a6422840e9cb030d171f3126b67c50b57" title="Loads the project&#39;s start scene, the gameplay.init_scene setting." alt="" coords="5,321,189,349"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="241,321,190,328,188,323,246,319"/>
+<area shape="rect" id="Node000012" href="$classtoast_1_1Engine.html#a3c4737a95045ef1a54e53c814c7d1014" title="Loads a scene in place of the start scene." alt="" coords="5,373,189,401"/>
+<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="259,329,238,339,190,363,154,375,152,370,188,358,236,334,264,327"/>
+<area shape="rect" id="Node000013" href="$classtoast_1_1World.html#a2dc00aff3cd712501e57c940a3b4f0fa" title="Becomes the global instance and subscribes to the world events." alt="" coords="25,425,169,453"/>
+<area shape="poly" id="edge15_Node000009_Node000013" title=" " alt="" coords="248,329,238,339,222,356,215,375,207,395,190,415,168,427,166,422,187,410,203,392,210,373,218,353,235,334,243,332"/>
 </map>

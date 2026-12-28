@@ -1,0 +1,5 @@
+<map id="editor::ICaptureHooks" name="editor::ICaptureHooks">
+<area shape="rect" id="Node000001" title="The editor&#39;s service for capture hooks." alt="" coords="8,5,171,33"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1WorkspaceHost.html" title="The IWorkspaceHost the editor extension creates in init and provides as a service." alt="" coords="5,81,174,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,47,92,82,87,80,88,51"/>
+</map>

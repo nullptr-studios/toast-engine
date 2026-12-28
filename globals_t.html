@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -154,7 +154,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_t.html
 <li>toast_create_workspace()&#160;:&#160;<a class="el" href="editor__extension_8cpp.html#a44c009021076e9508a6448113cb94f4d">editor_extension.cpp</a></li>
 <li>TOAST_CRITICAL&#160;:&#160;<a class="el" href="log_8hpp.html#a2e36d1aeba4992f54d434dc3b7e6238d">log.hpp</a></li>
 <li>toast_critical()&#160;:&#160;<a class="el" href="log_8h.html#a985fab3199aad2d13ba5c220162b536e">log.h</a>, <a class="el" href="logger_8cpp.html#aabc0ed774acf46ccb4a29f0dc5d42218">logger.cpp</a></li>
+<li>toast_debug_block&#160;:&#160;<a class="el" href="debug__block_8cpp.html#ada2aeddbf58d7dda2b2d48bcfd34c07e">debug_block.cpp</a>, <a class="el" href="debug__block_8hpp.html#aa508f618d4401b0aa06cd2d8d2ad812e">debug_block.hpp</a></li>
 <li>TOAST_DEBUG_BREAK&#160;:&#160;<a class="el" href="log_8hpp.html#a79588d27b9fb17523141db849298ce79">log.hpp</a></li>
+<li>toast_debug_client_state()&#160;:&#160;<a class="el" href="debug_8h.html#a49bdd3021d2d9caa49b115016dac03f3">debug.h</a>, <a class="el" href="debug__host_8cpp.html#ab93945319ce47d7106a8c50dc25d3a51">debug_host.cpp</a></li>
+<li>toast_debug_is_stopped()&#160;:&#160;<a class="el" href="debug_8h.html#af6a4d0a82379606d8ddb3ba12e443220">debug.h</a>, <a class="el" href="debug__host_8cpp.html#ac48d69080c3fbe5fe4dbba7426570dde">debug_host.cpp</a></li>
+<li>toast_debug_native_stop()&#160;:&#160;<a class="el" href="debug__block_8hpp.html#a8d691203131533c001e8dc8dc454639c">debug_block.hpp</a></li>
+<li>toast_debug_resume_all()&#160;:&#160;<a class="el" href="debug_8h.html#ac29daf1cded2dd287cae8e505164de18">debug.h</a>, <a class="el" href="debug__host_8cpp.html#a0e285c9ed4e4813b4625f7de05ac0ed4">debug_host.cpp</a></li>
+<li>toast_debug_set_playing()&#160;:&#160;<a class="el" href="debug_8h.html#a925e3cc7ce575434113b139f6aff4a9b">debug.h</a>, <a class="el" href="debug__host_8cpp.html#a2036c0b22fe7cbda5a9d5d7ccd79dd51">debug_host.cpp</a></li>
+<li>toast_debug_start()&#160;:&#160;<a class="el" href="debug_8h.html#acc55ae192eb491e26ae98cf82bbbf230">debug.h</a>, <a class="el" href="debug__host_8cpp.html#ab718a7af866770f8373550a9f7707abe">debug_host.cpp</a></li>
+<li>toast_debug_start_game()&#160;:&#160;<a class="el" href="debug_8h.html#ab0ac22df65e3a30b13c153a35e81ba4d">debug.h</a>, <a class="el" href="debug__host_8cpp.html#ae63f2b5d3208df52a2e09227eaa749be">debug_host.cpp</a></li>
+<li>toast_debug_stop()&#160;:&#160;<a class="el" href="debug_8h.html#ae58e92d37e0951ef992b017f96ac8469">debug.h</a>, <a class="el" href="debug__host_8cpp.html#a908d49e4ea26685cf0b6a723185dec6c">debug_host.cpp</a></li>
 <li>toast_destroy()&#160;:&#160;<a class="el" href="engine_8cpp.html#a2bef7eb738804f92fb8523eeec9b9426">engine.cpp</a>, <a class="el" href="engine_8h.html#ab6bf39861ecd1d14104c4b697ee48498">engine.h</a></li>
 <li>toast_discord_hold()&#160;:&#160;<a class="el" href="toast-discord_2src_2discord_2ffi_8cpp.html#a594fcb5cf2f5fd5d842696eed73efd6f">ffi.cpp</a></li>
 <li>toast_discord_presence()&#160;:&#160;<a class="el" href="toast-discord_2src_2discord_2ffi_8cpp.html#a91336036af0359f50725af4b1f5d28f9">ffi.cpp</a></li>
@@ -254,6 +263,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_t.html
 <li>toast_should_close()&#160;:&#160;<a class="el" href="engine_8cpp.html#a3d8ff7a7fa8e969b9e01b512eec9bb6b">engine.cpp</a>, <a class="el" href="engine_8h.html#ada37b7f7ef05cfa16daa76a9a5deaa90">engine.h</a></li>
 <li>toast_shutdown()&#160;:&#160;<a class="el" href="engine_8cpp.html#af0aa9bb832055109f332eba9e92a6ad8">engine.cpp</a>, <a class="el" href="engine_8h.html#a45e4ded662e6ab6b7b687e57d8592f38">engine.h</a></li>
 <li>toast_start_game()&#160;:&#160;<a class="el" href="engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72">engine.cpp</a>, <a class="el" href="engine_8h.html#a0db6931c3a2b91b840d933042f7d2fb5">engine.h</a></li>
+<li>toast_start_scene()&#160;:&#160;<a class="el" href="engine_8cpp.html#ab98b1341e74bf7722ca3eadcc9ce5c38">engine.cpp</a>, <a class="el" href="engine_8h.html#aff0a0a4de759f2dfd9af1cd24a2e92f9">engine.h</a></li>
 <li>toast_steam_achievement()&#160;:&#160;<a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp.html#a108294cccf1be8f29884fa59f87c0d04">ffi.cpp</a></li>
 <li>toast_steam_hold()&#160;:&#160;<a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp.html#a872c444b4a6d96c22a50e676faabb7ab">ffi.cpp</a></li>
 <li>toast_steam_image()&#160;:&#160;<a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp.html#a8c8b817e433c80f15178757837df2598">ffi.cpp</a></li>
@@ -293,7 +303,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_t.html
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,5 @@
+<map id="toast::lua::Namespace::rawFunction" name="toast::lua::Namespace::rawFunction">
+<area shape="rect" id="Node000001" title="What raw() ends in." alt="" coords="253,5,420,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1lua_1_1Namespace.html#a5c08dc3e0920eaa83c4d09084ecdadf0" title="Binds a function that reads its own arguments from the stack, for variadic or overloaded APIs." alt="" coords="5,14,205,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,28,205,30,205,25,240,27"/>
+</map>

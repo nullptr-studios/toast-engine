@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -151,7 +151,7 @@ Inheritance diagram for editor::_detail::Workspace:</div>
 <p>Everything runs on the engine tick thread except <a class="el" href="classtoast_1_1Workspace.html#a727d0ca4ad3f4285fe2819d7369268a2" title="Queues a node whose enabled state changed; sent to the Hierarchy on the next tick.">nodeEnabledChanged()</a> and <a class="el" href="classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery()).">findFrom()</a>, which scripts may call from other threads.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="editor_manual_workspace.html" title="The workspace: docking, hierarchy and inspector">The workspace: docking, hierarchy and inspector</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00068">68</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00072">72</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -179,7 +179,7 @@ Classes</h2></td></tr>
 
 <p>A size handle dot, ready to draw and pick; see <a class="el" href="structtoast_1_1GizmoSizeHandlePoint.html" title="A size handle dot, ready to draw and pick.">GizmoSizeHandlePoint</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00071">71</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00075">75</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -197,7 +197,7 @@ Classes</h2></td></tr>
 
 <p>Everything <a class="el" href="classtoast_1_1Workspace.html#a9b22dbe6816de181f30d35d489606361" title="Draws the gizmo; the extension calls it each tick when not playing.">drawGizmo()</a> needs, computed once; see <a class="el" href="structtoast_1_1GizmoRenderState.html" title="Everything the gizmo builder needs, computed once per frame by Workspace::gizmoRenderState().">toast::GizmoRenderState</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00755">755</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00761">761</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -401,7 +401,7 @@ Classes</h2></td></tr>
 
 <p>Lets extension tools cancel and let go, clears the camera override, then runs end/destroy and frees the tree. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00958">958</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00965">965</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -432,7 +432,7 @@ Classes</h2></td></tr>
 <p>Returns the editor camera state, saved across a hot reload. </p>
 <dl class="section return"><dt>Returns</dt><dd>The state </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00110">110</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00114">114</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +467,7 @@ Classes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00118">118</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00122">122</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -527,7 +527,7 @@ Classes</h2></td></tr>
 <p>Returns the root's asset path. </p>
 <dl class="section return"><dt>Returns</dt><dd>Path, or empty for an unsaved scene </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00135">135</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00139">139</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -557,9 +557,9 @@ Classes</h2></td></tr>
 <p>Returns the workspace the user is looking at. </p>
 <dl class="section return"><dt>Returns</dt><dd>Its handle, or 0 if none  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00147">147</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00151">151</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00219">editor::EditorExtension::beforeReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00332">editor::EditorExtension::destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00396">editor::EditorExtension::syncViewport()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00156">editor::EditorExtension::tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00221">editor::EditorExtension::beforeReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00336">editor::EditorExtension::destroyWorkspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00400">editor::EditorExtension::syncViewport()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00158">editor::EditorExtension::tick()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -599,9 +599,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00154">154</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00158">158</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00169">editor::EditorExtension::afterReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00278">editor::EditorExtension::destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00332">editor::EditorExtension::destroyWorkspace()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00092">editor::EditorExtension::init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00171">editor::EditorExtension::afterReload()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00281">editor::EditorExtension::destroy()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00336">editor::EditorExtension::destroyWorkspace()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00093">editor::EditorExtension::init()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -638,7 +638,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#ae2e7444c35a4d002d324903d23cb32d4">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01009">1009</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01016">1016</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -668,7 +668,7 @@ Here is the caller graph for this function:</div>
 <p>Returns this as a <a class="el" href="classeditor_1_1__detail_1_1Workspace.html" title="One open tab: a node tree the editor edits, plus the viewport state that goes with it.">Workspace</a>, for code holding an <a class="el" href="classtoast_1_1INodeOwner.html" title="Base class for anything that allocates nodes and owns their memory.">INodeOwner</a>. </p>
 <dl class="section return"><dt>Returns</dt><dd>This </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00166">166</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00170">170</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -698,7 +698,7 @@ Here is the caller graph for this function:</div>
 <p>Returns the extension-facing view of this workspace, created on first use. </p>
 <dl class="section return"><dt>Returns</dt><dd>The <a class="el" href="classeditor_1_1IWorkspace.html" title="One open workspace (a scene or prefab tab) as an extension sees it.">IWorkspace</a>; lives as long as the workspace </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00146">146</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00147">147</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
 </div>
 </div>
@@ -740,7 +740,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#aacdb77b9edd3de819c61c2502c088ff3">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01016">1016</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01023">1023</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -782,7 +782,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#aa00ec1b9d313a259eee52f3117914ad0">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01021">1021</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01028">1028</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -819,7 +819,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1INodeOwner.html#abf99ab70efa157bea9c6e770bc38c2f3">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02940">2940</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02950">2950</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -857,7 +857,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#a58b28b0f5f24f971e81234d2d845068a">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01027">1027</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01034">1034</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -889,7 +889,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1INodeOwner.html#a3a4daa20a490917a424910e3b9d1b297">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01031">1031</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01038">1038</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -933,7 +933,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#a16d4ddaccd3bfe01d59baff85474ffbb">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01038">1038</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01045">1045</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -976,7 +976,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#accfe836c937f3ff7a494fb4c1676f6ab">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01073">1073</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01080">1080</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1019,7 +1019,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01090">1090</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01097">1097</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1049,7 +1049,7 @@ Here is the caller graph for this function:</div>
 <p>Returns whether this is a play-in-editor workspace. </p>
 <dl class="section return"><dt>Returns</dt><dd>False here, true in <a class="el" href="classeditor_1_1__detail_1_1PlayWorkspace.html" title="A workspace that runs gameplay on a clone of an editing workspace&#39;s tree.">PlayWorkspace</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00248">248</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00252">252</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -1081,7 +1081,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1INodeOwner.html#a9ee73fcf3ab97fc88c736a564ea2138d">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00256">256</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00260">260</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -1113,7 +1113,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1INodeOwner.html#a662c1d29776d0492aff70c1114271ee8">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00263">263</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00267">267</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -1143,7 +1143,7 @@ Here is the caller graph for this function:</div>
 <p>Returns whether the viewport shows the game camera instead of the editor camera. </p>
 <dl class="section return"><dt>Returns</dt><dd>True after <span class="tt">SetCameraMode</span> with <span class="tt">game</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00272">272</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00276">276</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -1173,7 +1173,7 @@ Here is the caller graph for this function:</div>
 <p>Returns the handle the app knows this workspace by. </p>
 <dl class="section return"><dt>Returns</dt><dd>The handle; for an opened asset it's the asset <a class="el" href="structeditor_1_1__detail_1_1UID.html" title="A 64-bit id, 0 means &quot;none&quot;.">UID</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00281">281</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00285">285</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -1200,7 +1200,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00934">934</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00941">941</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1227,7 +1227,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00415">415</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00417">417</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1248,7 +1248,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rebuilds the recorded instances from the reloaded prefab, keeping overrides and live node objects where it can. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00483">483</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00486">486</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1280,7 +1280,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classtoast_1_1INodeOwner.html#a072187d69dc756e2a6ce2cc727d08028">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00306">306</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00310">310</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -1309,7 +1309,7 @@ Here is the caller graph for this function:</div>
 
 <p>Sends queued enabled changes as <span class="tt">HierarchyNodesEnabled</span>, active workspace only. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02945">2945</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02955">2955</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1339,7 +1339,7 @@ Here is the caller graph for this function:</div>
 <p>Returns whether this is the active workspace. </p>
 <dl class="section return"><dt>Returns</dt><dd>True when the handle matches <a class="el" href="classtoast_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at.">activeHandle()</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01023">1023</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01030">1030</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1375,7 +1375,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The toggle, flipped while Ctrl is held during a drag </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01195">1195</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01202">1202</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1415,7 +1415,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01199">1199</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01206">1206</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1445,7 +1445,7 @@ Here is the caller graph for this function:</div>
 <p>Returns where the gizmo sits. </p>
 <dl class="section return"><dt>Returns</dt><dd>The focused node's world position, or its handle pivot with the volume faces tool </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01123">1123</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01130">1130</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1475,7 +1475,7 @@ Here is the caller graph for this function:</div>
 <p>Returns the gizmo's axes as a rotation. </p>
 <dl class="section return"><dt>Returns</dt><dd>Identity in world space, else the node's world rotation </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01139">1139</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01146">1146</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1505,7 +1505,7 @@ Here is the caller graph for this function:</div>
 <p>Returns the size of one gizmo unit in meters, so the gizmo keeps its on-screen size. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">gizmo.size_px</span> pixels measured at the gizmo; 0.15 times the camera distance (or the ortho height) while the viewport size is unknown; 1 with no camera </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01151">1151</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01158">1158</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1535,7 +1535,7 @@ Here is the caller graph for this function:</div>
 <p>Asks the focused node's type for its size handle dots. </p>
 <dl class="section return"><dt>Returns</dt><dd>Dots in world space and how many there are </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01170">1170</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01177">1177</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1570,7 +1570,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01214">1214</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01221">1221</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1599,7 +1599,7 @@ Here is the caller graph for this function:</div>
 
 <p>Updates <span class="tt"><a class="el" href="classtoast_1_1Workspace.html#a24369c3316488c62d8dc442baf1ac385" title="Handle under the cursor.">m_gizmo_hover</a></span> from the mouse; does nothing mid-drag. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01239">1239</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01246">1246</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1634,7 +1634,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01292">1292</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01299">1299</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1663,7 +1663,7 @@ Here is the caller graph for this function:</div>
 
 <p>Applies the drag to the focused node, then the same delta to the rest of the selection. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01412">1412</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01419">1419</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1693,7 +1693,7 @@ Here is the caller graph for this function:</div>
 <p>Returns whether the active tool takes arrow-key nudges. </p>
 <dl class="section return"><dt>Returns</dt><dd>True for move, rotate and scale </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01457">1457</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01464">1464</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1733,7 +1733,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01425">1425</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01432">1432</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1774,7 +1774,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01461">1461</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01468">1468</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1803,7 +1803,7 @@ Here is the caller graph for this function:</div>
 
 <p>Applies the drag to the focused node only. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01563">1563</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01570">1570</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1832,7 +1832,7 @@ Here is the caller graph for this function:</div>
 
 <p>Ends a drag and closes its history step with the final value. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01717">1717</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01724">1724</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1861,7 +1861,7 @@ Here is the caller graph for this function:</div>
 
 <p>Subscribes to every app event the workspace handles, called by each constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01740">1740</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l01747">1747</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1901,7 +1901,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00402">402</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00403">403</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1937,7 +1937,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>False if it couldn't be instantiated; the old tree stays then </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00885">885</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00892">892</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -1972,7 +1972,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00674">674</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00677">677</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2019,7 +2019,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The copy, or empty if instantiation failed </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00715">715</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00718">718</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2054,7 +2054,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00153">153</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00154">154</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
 </div>
 </div>
@@ -2100,7 +2100,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00163">163</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__host_8cpp_source.html#l00164">164</a> of file <a class="el" href="workspace__host_8cpp_source.html">workspace_host.cpp</a>.</p>
 
 </div>
 </div>
@@ -2130,7 +2130,7 @@ Here is the caller graph for this function:</div>
 <p>Returns the first extension tool that wants mouse moves. </p>
 <dl class="section return"><dt>Returns</dt><dd>The tool, or null </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02902">2902</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02912">2912</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2160,7 +2160,7 @@ Here is the caller graph for this function:</div>
 <p>Returns whether any extension tool is mid-gesture. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if one says it's busy </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02915">2915</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02925">2925</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2207,7 +2207,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True once a tool takes it </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02921">2921</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02931">2931</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2237,7 +2237,7 @@ Here is the caller graph for this function:</div>
 <p>Returns whether clicking may select nodes. </p>
 <dl class="section return"><dt>Returns</dt><dd>False if any extension tool says no </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02934">2934</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02944">2944</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2267,7 +2267,7 @@ Here is the caller graph for this function:</div>
 <p>Picks the node under the mouse, climbing out of prefab internals to the instance. </p>
 <dl class="section return"><dt>Returns</dt><dd>The node, or empty </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03296">3296</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03306">3306</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2297,7 +2297,7 @@ Here is the caller graph for this function:</div>
 <p>Casts the mouse ray into the scene with <span class="tt">toast::picking</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>The nearest hit, or empty </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03283">3283</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03293">3293</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2333,7 +2333,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The ray, or empty with no camera or a zero-size viewport </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03274">3274</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03284">3284</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2363,7 +2363,7 @@ Here is the caller graph for this function:</div>
 <p>Asks the renderer's viewport which camera it drew with. </p>
 <dl class="section return"><dt>Returns</dt><dd>The camera, or empty with no viewport </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00948">948</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00955">955</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2393,7 +2393,7 @@ Here is the caller graph for this function:</div>
 <p>Asks the renderer's viewport for its size. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pixels, or zero with no viewport </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00953">953</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00960">960</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2586,7 +2586,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The new node </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00761">761</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00766">766</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2627,7 +2627,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The new instance, or empty if the path didn't resolve </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00839">839</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00844">844</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2676,10 +2676,10 @@ template&lt;typename F&gt; </div>
 </dl>
 <div class="fragment"><div class="line"><a class="code hl_function" href="#ac2cc797dece10562b440834a15677e85">recordHistory</a>(historyContext(<a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga6c49bfc0ec6613184c97426e6aed6b20ad7fba04fc8e17bcfc603b318a85b762c">event::HistoryOperation::rename</a>, node, <span class="stringliteral">&quot;Renamed&quot;</span>, old_name, new_name),</div>
 <div class="line">              [&amp;] { node-&gt;m_name = new_name; });</div>
-<div class="ttc" id="aclasseditor_1_1__detail_1_1Workspace_html_ac2cc797dece10562b440834a15677e85"><div class="ttname"><a href="#ac2cc797dece10562b440834a15677e85">editor::_detail::Workspace::recordHistory</a></div><div class="ttdeci">void recordHistory(WorkspaceHistory::Context context, F &amp;&amp;mutation)</div><div class="ttdoc">Runs a change as one undo step, or as part of the step already open.</div><div class="ttdef"><b>Definition</b> <a href="workspace_8hpp_source.html#l00676">workspace.hpp:676</a></div></div>
-<div class="ttc" id="agroup__api__editor__sdk_html_gga6c49bfc0ec6613184c97426e6aed6b20ad7fba04fc8e17bcfc603b318a85b762c"><div class="ttname"><a href="group__api__editor__sdk.html#gga6c49bfc0ec6613184c97426e6aed6b20ad7fba04fc8e17bcfc603b318a85b762c">event::HistoryOperation::rename</a></div><div class="ttdeci">@ rename</div><div class="ttdoc">Node renamed.</div><div class="ttdef"><b>Definition</b> <a href="workspace__events_8hpp_source.html#l01047">workspace_events.hpp:1047</a></div></div>
+<div class="ttc" id="aclasseditor_1_1__detail_1_1Workspace_html_ac2cc797dece10562b440834a15677e85"><div class="ttname"><a href="#ac2cc797dece10562b440834a15677e85">editor::_detail::Workspace::recordHistory</a></div><div class="ttdeci">void recordHistory(WorkspaceHistory::Context context, F &amp;&amp;mutation)</div><div class="ttdoc">Runs a change as one undo step, or as part of the step already open.</div><div class="ttdef"><b>Definition</b> <a href="workspace_8hpp_source.html#l00682">workspace.hpp:682</a></div></div>
+<div class="ttc" id="agroup__api__editor__sdk_html_gga6c49bfc0ec6613184c97426e6aed6b20ad7fba04fc8e17bcfc603b318a85b762c"><div class="ttname"><a href="group__api__editor__sdk.html#gga6c49bfc0ec6613184c97426e6aed6b20ad7fba04fc8e17bcfc603b318a85b762c">event::HistoryOperation::rename</a></div><div class="ttdeci">@ rename</div><div class="ttdoc">Node renamed.</div><div class="ttdef"><b>Definition</b> <a href="workspace__events_8hpp_source.html#l01048">workspace_events.hpp:1048</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00676">676</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00682">682</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -2714,7 +2714,7 @@ template&lt;typename F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00371">371</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00372">372</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2743,7 +2743,7 @@ template&lt;typename F&gt; </div>
 
 <p>Points the viewport at the editor camera, or the game camera, if this is the active workspace. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00939">939</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l00946">946</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2774,7 +2774,7 @@ template&lt;typename F&gt; </div>
 
 <p>Implements <a class="el" href="classtoast_1_1INodeOwner.html#a0a8dfe8c4fedb066a44448714ca7963d">toast::INodeOwner</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02989">2989</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l02999">2999</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2804,7 +2804,7 @@ template&lt;typename F&gt; </div>
 <p>Returns the root. </p>
 <dl class="section return"><dt>Returns</dt><dd>The root; check <a class="el" href="classtoast_1_1Workspace.html#a4e6db38230f33b657e53ffe272c47c1b" title="Returns whether the workspace has a tree.">isValid()</a> first </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00717">717</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00723">723</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -2839,7 +2839,7 @@ template&lt;typename F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00725">725</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00731">731</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -2869,7 +2869,7 @@ template&lt;typename F&gt; </div>
 <p>Returns the root as a box. </p>
 <dl class="section return"><dt>Returns</dt><dd>The root, or empty </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00732">732</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00738">738</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -2899,7 +2899,7 @@ template&lt;typename F&gt; </div>
 <p>Returns whether the workspace has a tree. </p>
 <dl class="section return"><dt>Returns</dt><dd>False if opening or restoring failed </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00741">741</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00747">747</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -2940,7 +2940,7 @@ template&lt;typename F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The instance root, or empty </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03308">3308</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03318">3318</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -2970,7 +2970,7 @@ template&lt;typename F&gt; </div>
 <p>Computes the gizmo state for drawing. </p>
 <dl class="section return"><dt>Returns</dt><dd>Empty (nothing visible) while using the game camera </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03208">3208</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03218">3218</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -3046,7 +3046,7 @@ template&lt;typename F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03168">3168</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03178">3178</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -3076,7 +3076,7 @@ template&lt;typename F&gt; </div>
 <p>Returns the mouse state for extension gizmos (<a class="el" href="namespacetoast_1_1gizmo.html" title="Gizmo front end.">toast::gizmo</a>). </p>
 <dl class="section return"><dt>Returns</dt><dd>Invalid while using the game camera or playing </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03187">3187</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03197">3197</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -3112,7 +3112,7 @@ template&lt;typename F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The id, or 0 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03195">3195</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03205">3205</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -3142,7 +3142,7 @@ template&lt;typename F&gt; </div>
 <p>Returns whether an extension gizmo is under the pointer and wants the press. </p>
 <dl class="section return"><dt>Returns</dt><dd>The IGizmos service's answer; false without it </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03203">3203</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8cpp_source.html#l03213">3213</a> of file <a class="el" href="workspace_8cpp_source.html">workspace.cpp</a>.</p>
 
 </div>
 </div>
@@ -3167,7 +3167,31 @@ template&lt;typename F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00517">517</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00522">522</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa358b37ffe07cf56a3a91a8a7d4e3979" name="aa358b37ffe07cf56a3a91a8a7d4e3979"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa358b37ffe07cf56a3a91a8a7d4e3979">&#9670;&#160;</a></span>editor::CaptureScope</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classfriend.html">friend</a> class <a class="el" href="classeditor_1_1CaptureScope.html">editor::CaptureScope</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00523">523</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3194,7 +3218,7 @@ template&lt;typename F&gt; </div>
 
 <p>At most two dots per axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00074">74</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00078">78</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3220,7 +3244,7 @@ template&lt;typename F&gt; </div>
 
 <p>Handle the app knows this workspace by. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00319">319</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00323">323</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3246,7 +3270,7 @@ template&lt;typename F&gt; </div>
 
 <p>Prefab kept alive for trees built from memory (autosave, snapshot, play). </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00322">322</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00326">326</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3272,7 +3296,7 @@ template&lt;typename F&gt; </div>
 
 <p><a class="el" href="classtoast_1_1World.html" title="The runtime node owner, there&#39;s exactly one, and the engine creates it at startup.">World</a> root. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00323">323</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00327">327</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3298,7 +3322,7 @@ template&lt;typename F&gt; </div>
 
 <p>Shown as the root's Prefab when set: a play copy's root comes from its own handle, not an asset. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00324">324</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00328">328</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3324,7 +3348,7 @@ template&lt;typename F&gt; </div>
 
 <p>Selected node: Inspector target and gizmo target. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00325">325</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00329">329</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3350,7 +3374,7 @@ template&lt;typename F&gt; </div>
 
 <p>Rest of a multi-selection; follows gizmo drags and Inspector edits. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00326">326</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00330">330</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3376,7 +3400,7 @@ template&lt;typename F&gt; </div>
 
 <p>All event subscriptions. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00327">327</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00331">331</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3402,7 +3426,7 @@ template&lt;typename F&gt; </div>
 
 <p>Toolbar tool. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00339">339</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00343">343</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3428,7 +3452,7 @@ template&lt;typename F&gt; </div>
 
 <p>Gizmo in world axes instead of the node's. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00340">340</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00344">344</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3454,7 +3478,7 @@ template&lt;typename F&gt; </div>
 
 <p>Move snap, 0.1 m. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00341">341</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00345">345</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3480,7 +3504,7 @@ template&lt;typename F&gt; </div>
 
 <p>Rotate snap, 30 degrees. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00342">342</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00346">346</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3506,7 +3530,7 @@ template&lt;typename F&gt; </div>
 
 <p>Scale snap, 0.1. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00343">343</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00347">347</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3532,7 +3556,7 @@ template&lt;typename F&gt; </div>
 
 <p>Viewport looks through the game camera. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00344">344</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00348">348</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3558,7 +3582,7 @@ template&lt;typename F&gt; </div>
 
 <p>The pose pushed to IViewport::setCameraOverride(). </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00345">345</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00349">349</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3584,7 +3608,7 @@ template&lt;typename F&gt; </div>
 
 <p>Moves <span class="tt"><a class="el" href="classtoast_1_1Workspace.html#ad1016388a17f4df996e70c74fcae8d05" title="The pose pushed to IViewport::setCameraOverride().">m_editor_camera</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00346">346</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00350">350</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3610,7 +3634,33 @@ template&lt;typename F&gt; </div>
 
 <p>Undo support; null until <a class="el" href="classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" title="Creates the history.">initializeHistory()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00347">347</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00351">351</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae27ca40f82d5517f807e6b627db19ff6" name="ae27ca40f82d5517f807e6b627db19ff6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae27ca40f82d5517f807e6b627db19ff6">&#9670;&#160;</a></span>m_capture_depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classtoast_1_1Workspace.html#ae27ca40f82d5517f807e6b627db19ff6">toast::Workspace::m_capture_depth</a> = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Open <a class="el" href="classeditor_1_1CaptureScope.html" title="Runs the capture hooks around a read of a workspace&#39;s live tree.">editor::CaptureScope</a> count. </p>
+
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00352">352</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3636,7 +3686,7 @@ template&lt;typename F&gt; </div>
 
 <p>Guards <span class="tt"><a class="el" href="classtoast_1_1Workspace.html#a661570e2f34aed8a11e9ff6d3c8b4ee2" title="Nodes queued by nodeEnabledChanged().">m_enabled_changes</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00348">348</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00353">353</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3662,7 +3712,7 @@ template&lt;typename F&gt; </div>
 
 <p>Nodes queued by <a class="el" href="classtoast_1_1Workspace.html#a727d0ca4ad3f4285fe2819d7369268a2" title="Queues a node whose enabled state changed; sent to the Hierarchy on the next tick.">nodeEnabledChanged()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00349">349</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00354">354</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3688,7 +3738,7 @@ template&lt;typename F&gt; </div>
 
 <p>Last mouse position in viewport pixels. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00361">361</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00366">366</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3714,7 +3764,7 @@ template&lt;typename F&gt; </div>
 
 <p>Left button held. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00362">362</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00367">367</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3740,7 +3790,7 @@ template&lt;typename F&gt; </div>
 
 <p>A <a class="el" href="namespacetoast_1_1gizmo.html" title="Gizmo front end.">toast::gizmo</a> handle took the current press. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00363">363</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00368">368</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3766,7 +3816,7 @@ template&lt;typename F&gt; </div>
 
 <p>Handle under the cursor. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00364">364</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00369">369</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3792,7 +3842,7 @@ template&lt;typename F&gt; </div>
 
 <p>Handle being dragged. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00365">365</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00370">370</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3818,7 +3868,7 @@ template&lt;typename F&gt; </div>
 
 <p><a class="el" href="classtoast_1_1World.html" title="The runtime node owner, there&#39;s exactly one, and the engine creates it at startup.">World</a> position when the drag began. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00366">366</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00371">371</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3844,7 +3894,7 @@ template&lt;typename F&gt; </div>
 
 <p><a class="el" href="classtoast_1_1World.html" title="The runtime node owner, there&#39;s exactly one, and the engine creates it at startup.">World</a> rotation when the drag began. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00367">367</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00372">372</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3870,7 +3920,7 @@ template&lt;typename F&gt; </div>
 
 <p><a class="el" href="classtoast_1_1World.html" title="The runtime node owner, there&#39;s exactly one, and the engine creates it at startup.">World</a> scale when the drag began. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00368">368</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00373">373</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3896,7 +3946,7 @@ template&lt;typename F&gt; </div>
 
 <p>Where the cursor first met the drag constraint. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00369">369</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00374">374</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3922,7 +3972,7 @@ template&lt;typename F&gt; </div>
 
 <p>Constraint axis for axis, ring and size drags. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00370">370</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00375">375</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3948,7 +3998,7 @@ template&lt;typename F&gt; </div>
 
 <p>Constraint plane for plane, center and ring drags. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00371">371</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00376">376</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -3974,7 +4024,7 @@ template&lt;typename F&gt; </div>
 
 <p>Start angle for rotate and hinge drags. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00372">372</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00377">377</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4000,7 +4050,7 @@ template&lt;typename F&gt; </div>
 
 <p>Live scale factor; the drawn scale line stretches by it. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00373">373</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00378">378</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4026,7 +4076,7 @@ template&lt;typename F&gt; </div>
 
 <p>Snapped angle a rotate drag has swept, radians; fills the wedge. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00374">374</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00379">379</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4052,7 +4102,7 @@ template&lt;typename F&gt; </div>
 
 <p>Rotate drag's unsnapped angle so far, radians, unwrapped frame to frame. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00375">375</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00380">380</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4078,7 +4128,7 @@ template&lt;typename F&gt; </div>
 
 <p>Cursor's raw ring angle last frame, radians. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00376">376</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00381">381</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4104,7 +4154,7 @@ template&lt;typename F&gt; </div>
 
 <p>What INodeHandles::begin returned. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00378">378</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00383">383</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4130,7 +4180,7 @@ template&lt;typename F&gt; </div>
 
 <p>Local position when a size drag began. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00379">379</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00384">384</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4156,7 +4206,7 @@ template&lt;typename F&gt; </div>
 
 <p>Local rotation when a size drag began. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00380">380</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00385">385</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4182,7 +4232,7 @@ template&lt;typename F&gt; </div>
 
 <p>Field value before the drag, set if the drag opened the history step. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00381">381</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00386">386</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4208,7 +4258,7 @@ template&lt;typename F&gt; </div>
 
 <p>The cursor a drag follows; slower while Shift is held. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00382">382</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00387">387</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4234,7 +4284,7 @@ template&lt;typename F&gt; </div>
 
 <p>Where the drag cursor was when the drag began, in viewport pixels. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00383">383</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00388">388</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4260,7 +4310,7 @@ template&lt;typename F&gt; </div>
 
 <p>Last transform handle grabbed; arrow keys nudge along it. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00384">384</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00389">389</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4286,7 +4336,7 @@ template&lt;typename F&gt; </div>
 
 <p>The gizmo's draw list, rebuilt by <a class="el" href="classtoast_1_1Workspace.html#a9b22dbe6816de181f30d35d489606361" title="Draws the gizmo; the extension calls it each tick when not playing.">drawGizmo()</a> every frame; kept so its vectors keep their capacity. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00386">386</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00391">391</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4312,7 +4362,7 @@ template&lt;typename F&gt; </div>
 
 <p>A Shift key is down, from WindowKey and WindowMouseButton. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00387">387</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00392">392</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4338,7 +4388,7 @@ template&lt;typename F&gt; </div>
 
 <p>A Ctrl key is down, from WindowKey and WindowMouseButton. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00388">388</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00393">393</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4364,7 +4414,7 @@ template&lt;typename F&gt; </div>
 
 <p>Created by <a class="el" href="classtoast_1_1Workspace.html#a1cee0f1b2a6da3cc157afb8e2b57d980" title="Returns the extension-facing view of this workspace, created on first use.">access()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00519">519</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00525">525</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4390,7 +4440,7 @@ template&lt;typename F&gt; </div>
 
 <p>Where a possible click-to-select began. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00571">571</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00577">577</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4416,7 +4466,7 @@ template&lt;typename F&gt; </div>
 
 <p>This workspace's measurements. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00612">612</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00618">618</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4442,7 +4492,7 @@ template&lt;typename F&gt; </div>
 
 <p>Shift held. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00613">613</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00619">619</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4468,7 +4518,7 @@ template&lt;typename F&gt; </div>
 
 <p>Recompute the preview point next tick. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00614">614</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00620">620</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4494,7 +4544,7 @@ template&lt;typename F&gt; </div>
 
 <p>Where a ruler click began. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00615">615</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00621">621</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4520,7 +4570,7 @@ template&lt;typename F&gt; </div>
 
 <p>Mouse when the preview was computed. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00616">616</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00622">622</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4546,7 +4596,7 @@ template&lt;typename F&gt; </div>
 
 <p>Camera position then. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00617">617</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00623">623</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4572,7 +4622,7 @@ template&lt;typename F&gt; </div>
 
 <p>Camera forward then. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00618">618</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00624">624</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4598,7 +4648,7 @@ template&lt;typename F&gt; </div>
 
 <p>Last <span class="tt">RulerChanged</span> sent. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00619">619</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00625">625</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4624,7 +4674,7 @@ template&lt;typename F&gt; </div>
 
 <p>Value of <a class="el" href="classtoast_1_1Workspace.html#af5c80e5243a2c0b5a934b40adb076123" title="Returns the workspace the user is looking at.">activeHandle()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00694">694</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00700">700</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4650,7 +4700,7 @@ template&lt;typename F&gt; </div>
 
 <p>Filled by <a class="el" href="classtoast_1_1Workspace.html#af9336f5add53d3a42e135802ddde5660" title="Records every prefab instance that depends on a prefab about to be reloaded.">preparePrefabReload()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00705">705</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00711">711</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4676,7 +4726,7 @@ template&lt;typename F&gt; </div>
 
 <p>Seconds since the Inspector was last sent. </p>
 
-<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00706">706</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace_8hpp_source.html#l00712">712</a> of file <a class="el" href="workspace_8hpp_source.html">workspace.hpp</a>.</p>
 
 </div>
 </div>
@@ -4700,7 +4750,7 @@ Collaboration diagram for editor::_detail::Workspace:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>editor</b></li><li class="navelem"><b>_detail</b></li><li class="navelem"><a href="classeditor_1_1__detail_1_1Workspace.html">Workspace</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -121,39 +121,39 @@
 </a>
 </g>
 </g>
-<!-- Node163 -->
-<g id="Node000163" class="node">
-<title>Node163</title>
-<g id="a_Node000163"><a xlink:href="classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" target="_top" xlink:title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,...">
+<!-- Node165 -->
+<g id="Node000165" class="node">
+<title>Node165</title>
+<g id="a_Node000165"><a xlink:href="classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" target="_top" xlink:title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,...">
 <polygon fill="white" stroke="#666666" points="288.88,-59.5 182.12,-59.5 182.12,-26 288.88,-26 288.88,-59.5"/>
 <text xml:space="preserve" text-anchor="start" x="190.12" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="235.5" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">::runStringOn</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node163 -->
-<g id="edge14_Node000001_Node000163" class="edge">
-<title>Node1&#45;&gt;Node163</title>
-<g id="a_edge14_Node000001_Node000163"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node165 -->
+<g id="edge14_Node000001_Node000165" class="edge">
+<title>Node1&#45;&gt;Node165</title>
+<g id="a_edge14_Node000001_Node000165"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M393.44,-178.15C376.65,-149.92 343,-99.24 302,-68.75 297.58,-65.47 292.69,-62.53 287.64,-59.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="390.41,-179.9 398.45,-186.8 396.47,-176.39 390.41,-179.9"/>
 </a>
 </g>
 </g>
-<!-- Node113 -->
-<g id="Node000113" class="node">
-<title>Node113</title>
-<g id="a_Node000113"><a xlink:href="classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" target="_top" xlink:title="Runs the script chunk and wraps the table it returns.">
+<!-- Node115 -->
+<g id="Node000115" class="node">
+<title>Node115</title>
+<g id="a_Node000115"><a xlink:href="classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" target="_top" xlink:title="Runs the script chunk and wraps the table it returns.">
 <polygon fill="#fff0f0" stroke="red" points="302,-163.5 169,-163.5 169,-130 302,-130 302,-163.5"/>
 <text xml:space="preserve" text-anchor="start" x="177" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptInstance</text>
 <text xml:space="preserve" text-anchor="middle" x="235.5" y="-137.25" font-family="Helvetica,sans-Serif" font-size="10.00">::ScriptInstance</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node113 -->
-<g id="edge16_Node000001_Node000113" class="edge">
-<title>Node1&#45;&gt;Node113</title>
-<g id="a_edge16_Node000001_Node000113"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node115 -->
+<g id="edge16_Node000001_Node000115" class="edge">
+<title>Node1&#45;&gt;Node115</title>
+<g id="a_edge16_Node000001_Node000115"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M359.36,-184.66C338.68,-178.28 314.03,-170.68 292.26,-163.96"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="358.05,-187.92 368.64,-187.53 360.12,-181.24 358.05,-187.92"/>
 </a>
@@ -224,67 +224,67 @@
 </a>
 </g>
 </g>
-<!-- Node161 -->
-<g id="Node000161" class="node">
-<title>Node161</title>
-<g id="a_Node000161"><a xlink:href="classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" target="_top" xlink:title="Calls the function and reads a boolean result, never queues.">
+<!-- Node163 -->
+<g id="Node000163" class="node">
+<title>Node163</title>
+<g id="a_Node000163"><a xlink:href="classscripting_1_1LuaCallback.html#a981cb8257ce2558400813e3c9218a3e4" target="_top" xlink:title="Calls the function and reads a boolean result, never queues.">
 <polygon fill="white" stroke="#666666" points="128.12,-137.5 4.88,-137.5 4.88,-104 128.12,-104 128.12,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="12.88" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaCallback</text>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">::invokeBool</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node161 -->
-<g id="edge11_Node000007_Node000161" class="edge">
-<title>Node7&#45;&gt;Node161</title>
-<g id="a_edge11_Node000007_Node000161"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node163 -->
+<g id="edge11_Node000007_Node000163" class="edge">
+<title>Node7&#45;&gt;Node163</title>
+<g id="a_edge11_Node000007_Node000163"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M162.53,-105.96C151.19,-107.72 139.56,-109.53 128.5,-111.25"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="162.9,-109.44 172.24,-104.44 161.82,-102.52 162.9,-109.44"/>
-</a>
-</g>
-</g>
-<!-- Node162 -->
-<g id="Node000162" class="node">
-<title>Node162</title>
-<g id="a_Node000162"><a xlink:href="classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" target="_top" xlink:title="Calls the function with one argument and reads a boolean result, never queues.">
-<polygon fill="white" stroke="#666666" points="128.88,-85.5 4.13,-85.5 4.13,-52 128.88,-52 128.88,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="12.12" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaCallback</text>
-<text xml:space="preserve" text-anchor="middle" x="66.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::invokeWithArgument</text>
-</a>
-</g>
-</g>
-<!-- Node7&#45;&gt;Node162 -->
-<g id="edge12_Node000007_Node000162" class="edge">
-<title>Node7&#45;&gt;Node162</title>
-<g id="a_edge12_Node000007_Node000162"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M162.39,-83.52C151.38,-81.81 140.1,-80.05 129.34,-78.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="161.82,-86.98 172.24,-85.06 162.9,-80.06 161.82,-86.98"/>
 </a>
 </g>
 </g>
 <!-- Node164 -->
 <g id="Node000164" class="node">
 <title>Node164</title>
-<g id="a_Node000164"><a xlink:href="classscripting_1_1LuaState.html#adb7c5ed87bf47c6f6d74d050af0d1ffe" target="_top" xlink:title="runStringOn() interpreter 0">
+<g id="a_Node000164"><a xlink:href="classscripting_1_1LuaCallback.html#a36c4fcb4d0fec0cf20e6fe7f1b70f79c" target="_top" xlink:title="Calls the function with one argument and reads a boolean result, never queues.">
+<polygon fill="white" stroke="#666666" points="128.88,-85.5 4.13,-85.5 4.13,-52 128.88,-52 128.88,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="12.12" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaCallback</text>
+<text xml:space="preserve" text-anchor="middle" x="66.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::invokeWithArgument</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node164 -->
+<g id="edge12_Node000007_Node000164" class="edge">
+<title>Node7&#45;&gt;Node164</title>
+<g id="a_edge12_Node000007_Node000164"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M162.39,-83.52C151.38,-81.81 140.1,-80.05 129.34,-78.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="161.82,-86.98 172.24,-85.06 162.9,-80.06 161.82,-86.98"/>
+</a>
+</g>
+</g>
+<!-- Node166 -->
+<g id="Node000166" class="node">
+<title>Node166</title>
+<g id="a_Node000166"><a xlink:href="classscripting_1_1LuaState.html#adb7c5ed87bf47c6f6d74d050af0d1ffe" target="_top" xlink:title="runStringOn() interpreter 0">
 <polygon fill="white" stroke="#666666" points="119.88,-33.5 13.12,-33.5 13.12,0 119.88,0 119.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="21.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::runString</text>
 </a>
 </g>
 </g>
-<!-- Node163&#45;&gt;Node164 -->
-<g id="edge15_Node000163_Node000164" class="edge">
-<title>Node163&#45;&gt;Node164</title>
-<g id="a_edge15_Node000163_Node000164"><a xlink:title=" ">
+<!-- Node165&#45;&gt;Node166 -->
+<g id="edge15_Node000165_Node000166" class="edge">
+<title>Node165&#45;&gt;Node166</title>
+<g id="a_edge15_Node000165_Node000166"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M170.4,-32.77C153.84,-30.19 136.19,-27.44 120.28,-24.97"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="169.75,-36.21 180.16,-34.29 170.82,-29.29 169.75,-36.21"/>
 </a>
 </g>
 </g>
-<!-- Node113&#45;&gt;Node3 -->
-<g id="edge17_Node000113_Node000003" class="edge">
-<title>Node113&#45;&gt;Node3</title>
-<g id="a_edge17_Node000113_Node000003"><a xlink:title=" ">
+<!-- Node115&#45;&gt;Node3 -->
+<g id="edge17_Node000115_Node000003" class="edge">
+<title>Node115&#45;&gt;Node3</title>
+<g id="a_edge17_Node000115_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M176.21,-168.89C173.75,-170.14 171.33,-171.42 169,-172.75 160.55,-177.55 116.22,-212.24 89.01,-233.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="177.65,-172.08 185.18,-164.63 174.65,-165.76 177.65,-172.08"/>
 </a>

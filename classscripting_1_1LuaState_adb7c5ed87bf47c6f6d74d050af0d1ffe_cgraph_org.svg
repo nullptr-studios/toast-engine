@@ -74,20 +74,20 @@
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" target="_top" xlink:title=" ">
+<!-- Node25 -->
+<g id="Node000025" class="node">
+<title>Node25</title>
+<g id="a_Node000025"><a xlink:href="classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="406.88,-33.5 300.12,-33.5 300.12,0 406.88,0 406.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="308.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="353.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::Lock::state</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node10 -->
-<g id="edge5_Node000002_Node000010" class="edge">
-<title>Node2&#45;&gt;Node10</title>
-<g id="a_edge5_Node000002_Node000010"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node25 -->
+<g id="edge5_Node000002_Node000025" class="edge">
+<title>Node2&#45;&gt;Node25</title>
+<g id="a_edge5_Node000002_Node000025"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M249.73,-46.52C262.31,-42.87 275.89,-38.94 288.91,-35.17"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="289.6,-38.61 298.23,-32.47 287.65,-31.89 289.6,-38.61"/>
 </a>

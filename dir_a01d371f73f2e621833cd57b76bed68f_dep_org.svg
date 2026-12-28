@@ -36,7 +36,7 @@
 <g id="node2" class="node">
 <title>dir_659cd8cc942ea13f42942a5af3df800f</title>
 <g id="a_node2"><a xlink:href="dir_659cd8cc942ea13f42942a5af3df800f.html" target="_top" xlink:title="scripting">
-<polygon fill="#e9ae81" stroke="#404040" points="451,-36.75 393,-36.75 393,-16 451,-16 451,-36.75"/>
+<polygon fill="#e9ae81" stroke="red" points="451,-36.75 393,-36.75 393,-16 451,-16 451,-36.75"/>
 <text xml:space="preserve" text-anchor="middle" x="422" y="-23.25" font-family="Helvetica,sans-Serif" font-size="10.00">scripting</text>
 </a>
 </g>

@@ -1,0 +1,17 @@
+<map id="scripting::debug::LuaDebugger::scopes" name="scripting::debug::LuaDebugger::scopes">
+<area shape="rect" id="Node000001" title="Lists the groups of variables of a frame." alt="" coords="5,57,225,102"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#aae98a6f5838b28541c8f381fff80b073" title="Runs a question on a parked thread and waits for the answer." alt="" coords="273,5,523,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,54,272,42,313,36,308,38,273,47,220,59"/>
+<area shape="rect" id="Node000004" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#abff6f634c238b150eab3c3bbe835a588" title=" " alt="" coords="288,57,508,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="225,77,275,78,270,80,226,82"/>
+<area shape="rect" id="Node000006" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a3e4d681da2e2b3ad77230e40d6d6ac3e" title="Pops a value and describes it." alt="" coords="288,126,508,171"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="209,99,292,121,286,123,209,105"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="612,5,749,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="523,17,600,19,595,20,524,22"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/string/byte/strcmp.html#" title=" " alt="" coords="634,65,728,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="508,77,620,79,615,80,508,82"/>
+<area shape="rect" id="Node000007" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#ad984e83e5a542dcf76acd204ba96673c" title=" " alt="" coords="571,121,790,166"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="508,144,558,145,553,146,508,149"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="634,189,727,217"/>
+<area shape="poly" id="edge7_Node000006_Node000009" title=" " alt="" coords="508,167,622,191,616,191,508,172"/>
+</map>

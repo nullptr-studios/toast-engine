@@ -1,0 +1,21 @@
+<map id="scripting::debug::DebugBlock" name="scripting::debug::DebugBlock">
+<area shape="rect" id="Node000001" title="The block toast&#45;dap reads." alt="" coords="934,480,1146,508"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,239,108,267"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,229,149,200,216,177,277,165,325,161,373,164,434,177,528,205,622,242,711,285,795,331,935,417,1022,480,1017,480,932,421,792,335,709,290,620,247,527,210,432,182,373,170,325,166,277,170,217,182,151,205,95,233"/>
+<area shape="rect" id="Node000006" href="$structscripting_1_1debug_1_1DebugCrossing.html" title="One call from Lua into C++ that hasn&#39;t returned." alt="" coords="586,424,817,452"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="122,258,193,269,381,309,461,332,563,368,625,395,678,424,672,424,622,400,561,373,460,337,379,314,192,274,124,263"/>
+<area shape="rect" id="Node000007" href="$structscripting_1_1debug_1_1DebugFrame.html" title="One Lua frame under a crossing." alt="" coords="217,367,433,395"/>
+<area shape="poly" id="edge12_Node000007_Node000002" title=" " alt="" coords="80,275,106,297,133,317,195,345,259,365,254,368,193,350,130,321,102,301,81,280"/>
+<area shape="rect" id="Node000003" href="$structscripting_1_1debug_1_1DebugUid.html" title="One live node." alt="" coords="603,604,800,632"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="816,613,863,606,909,591,944,573,976,550,1023,509,1028,507,980,554,947,578,911,596,865,611,816,619"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="274,536,376,564"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="391,542,935,500,934,505,392,548"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="361,570,406,595,458,614,531,624,605,627,600,628,530,629,456,619,404,600,360,575"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="391,539,473,525,561,502,623,477,673,454,678,452,625,481,563,507,474,530,392,545"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="32,430,81,457"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="76,468,103,500,135,536,174,570,218,598,270,619,325,633,381,641,437,645,543,641,628,633,633,633,543,647,437,650,380,647,324,638,268,624,215,603,171,575,131,540,98,503,76,473"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="96,441,586,437,585,442,97,446"/>
+<area shape="poly" id="edge11_Node000007_Node000005" title=" " alt="" coords="95,432,264,393,261,398,97,437"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="805,453,955,480,949,480,805,458"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="435,395,608,423,603,425,436,400"/>
+</map>

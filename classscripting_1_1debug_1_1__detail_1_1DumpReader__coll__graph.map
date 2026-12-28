@@ -1,0 +1,11 @@
+<map id="scripting::debug::_detail::DumpReader" name="scripting::debug::_detail::DumpReader">
+<area shape="rect" id="Node000001" title=" " alt="" coords="97,263,255,308"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,154,150,182"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,192,162,262,157,263,106,196"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,171,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,63,91,154,85,153,87,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="175,145,356,190"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="242,202,194,264,191,260,237,204"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="201,14,330,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="267,55,268,146,263,144,264,59"/>
+</map>

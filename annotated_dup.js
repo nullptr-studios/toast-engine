@@ -129,6 +129,7 @@ var annotated_dup =
         [ "Workspace", "classeditor_1_1__detail_1_1Workspace.html", "classeditor_1_1__detail_1_1Workspace" ]
       ] ],
       [ "CameraView", "structeditor_1_1CameraView.html", "structeditor_1_1CameraView" ],
+      [ "CaptureScope", "classeditor_1_1CaptureScope.html", "classeditor_1_1CaptureScope" ],
       [ "DebugView", "structeditor_1_1DebugView.html", "structeditor_1_1DebugView" ],
       [ "EditorExtension", "classeditor_1_1EditorExtension.html", "classeditor_1_1EditorExtension" ],
       [ "GizmoDrawList", "structeditor_1_1GizmoDrawList.html", "structeditor_1_1GizmoDrawList" ],
@@ -136,6 +137,7 @@ var annotated_dup =
       [ "GizmoLine", "structeditor_1_1GizmoLine.html", "structeditor_1_1GizmoLine" ],
       [ "GizmoTriangle", "structeditor_1_1GizmoTriangle.html", "structeditor_1_1GizmoTriangle" ],
       [ "HistoryEntry", "structeditor_1_1HistoryEntry.html", "structeditor_1_1HistoryEntry" ],
+      [ "ICaptureHooks", "classeditor_1_1ICaptureHooks.html", "classeditor_1_1ICaptureHooks" ],
       [ "IViewport", "classeditor_1_1IViewport.html", "classeditor_1_1IViewport" ],
       [ "IWorkspace", "classeditor_1_1IWorkspace.html", "classeditor_1_1IWorkspace" ],
       [ "IWorkspaceHost", "classeditor_1_1IWorkspaceHost.html", "classeditor_1_1IWorkspaceHost" ],
@@ -403,6 +405,34 @@ var annotated_dup =
         [ "FinishedJob", "classscripting_1_1__detail_1_1FinishedJob.html", "classscripting_1_1__detail_1_1FinishedJob" ],
         [ "Subscription", "structscripting_1_1__detail_1_1Subscription.html", "structscripting_1_1__detail_1_1Subscription" ]
       ] ],
+      [ "debug", null, [
+        [ "_detail", null, [
+          [ "DumpReader", "classscripting_1_1debug_1_1__detail_1_1DumpReader.html", null ],
+          [ "Flag", "classscripting_1_1debug_1_1__detail_1_1Flag.html", null ],
+          [ "FrameRef", "structscripting_1_1debug_1_1__detail_1_1FrameRef.html", "structscripting_1_1debug_1_1__detail_1_1FrameRef" ],
+          [ "Open", "structscripting_1_1debug_1_1__detail_1_1Open.html", "structscripting_1_1debug_1_1__detail_1_1Open" ],
+          [ "Reference", "structscripting_1_1debug_1_1__detail_1_1Reference.html", "structscripting_1_1debug_1_1__detail_1_1Reference" ],
+          [ "ThreadCrossings", "structscripting_1_1debug_1_1__detail_1_1ThreadCrossings.html", null ]
+        ] ],
+        [ "Bound", "structscripting_1_1debug_1_1Bound.html", "structscripting_1_1debug_1_1Bound" ],
+        [ "Breakpoint", "structscripting_1_1debug_1_1Breakpoint.html", "structscripting_1_1debug_1_1Breakpoint" ],
+        [ "BreakpointTable", "classscripting_1_1debug_1_1BreakpointTable.html", "classscripting_1_1debug_1_1BreakpointTable" ],
+        [ "CrossingScope", "classscripting_1_1debug_1_1CrossingScope.html", "classscripting_1_1debug_1_1CrossingScope" ],
+        [ "DebugBlock", "structscripting_1_1debug_1_1DebugBlock.html", "structscripting_1_1debug_1_1DebugBlock" ],
+        [ "DebugCrossing", "structscripting_1_1debug_1_1DebugCrossing.html", "structscripting_1_1debug_1_1DebugCrossing" ],
+        [ "DebugFrame", "structscripting_1_1debug_1_1DebugFrame.html", "structscripting_1_1debug_1_1DebugFrame" ],
+        [ "DebugServer", "classscripting_1_1debug_1_1DebugServer.html", "classscripting_1_1debug_1_1DebugServer" ],
+        [ "DebugUid", "structscripting_1_1debug_1_1DebugUid.html", "structscripting_1_1debug_1_1DebugUid" ],
+        [ "Description", "structscripting_1_1debug_1_1Description.html", "structscripting_1_1debug_1_1Description" ],
+        [ "Frame", "structscripting_1_1debug_1_1Frame.html", "structscripting_1_1debug_1_1Frame" ],
+        [ "FunctionBreakpoint", "structscripting_1_1debug_1_1FunctionBreakpoint.html", "structscripting_1_1debug_1_1FunctionBreakpoint" ],
+        [ "FunctionLines", "structscripting_1_1debug_1_1FunctionLines.html", "structscripting_1_1debug_1_1FunctionLines" ],
+        [ "LuaDebugger", "classscripting_1_1debug_1_1LuaDebugger.html", "classscripting_1_1debug_1_1LuaDebugger" ],
+        [ "Member", "structscripting_1_1debug_1_1Member.html", "structscripting_1_1debug_1_1Member" ],
+        [ "NodeName", "structscripting_1_1debug_1_1NodeName.html", "structscripting_1_1debug_1_1NodeName" ],
+        [ "Stop", "structscripting_1_1debug_1_1Stop.html", "structscripting_1_1debug_1_1Stop" ],
+        [ "Variable", "structscripting_1_1debug_1_1Variable.html", "structscripting_1_1debug_1_1Variable" ]
+      ] ],
       [ "AssetProxy", "classscripting_1_1AssetProxy.html", "classscripting_1_1AssetProxy" ],
       [ "Color3", "structscripting_1_1Color3.html", "structscripting_1_1Color3" ],
       [ "Color4", "structscripting_1_1Color4.html", "structscripting_1_1Color4" ],
@@ -666,7 +696,8 @@ var annotated_dup =
         [ "Traits&lt; glm::vec2 &gt;", "structtoast_1_1params_1_1Traits_3_01glm_1_1vec2_01_4.html", null ],
         [ "Traits&lt; glm::vec3 &gt;", "structtoast_1_1params_1_1Traits_3_01glm_1_1vec3_01_4.html", null ],
         [ "Traits&lt; glm::vec4 &gt;", "structtoast_1_1params_1_1Traits_3_01glm_1_1vec4_01_4.html", null ],
-        [ "Traits&lt; T &gt;", "structtoast_1_1params_1_1Traits_3_01T_01_4.html", "structtoast_1_1params_1_1Traits_3_01T_01_4" ]
+        [ "Traits&lt; T &gt;", "structtoast_1_1params_1_1Traits_3_01T_01_4.html", "structtoast_1_1params_1_1Traits_3_01T_01_4" ],
+        [ "WindowParams", "structtoast_1_1params_1_1WindowParams.html", "structtoast_1_1params_1_1WindowParams" ]
       ] ],
       [ "picking", null, [
         [ "_detail", null, [
@@ -693,8 +724,17 @@ var annotated_dup =
         [ "Parts", "structtoast_1_1uri_1_1Parts.html", "structtoast_1_1uri_1_1Parts" ]
       ] ],
       [ "window", null, [
+        [ "_detail", null, [
+          [ "Request", "structtoast_1_1window_1_1__detail_1_1Request.html", "structtoast_1_1window_1_1__detail_1_1Request" ],
+          [ "Context", "structtoast_1_1window_1_1__detail_1_1Context.html", "structtoast_1_1window_1_1__detail_1_1Context" ],
+          [ "State", "structtoast_1_1window_1_1__detail_1_1State.html", "structtoast_1_1window_1_1__detail_1_1State" ]
+        ] ],
+        [ "DisplayHdr", "structtoast_1_1window_1_1DisplayHdr.html", "structtoast_1_1window_1_1DisplayHdr" ],
+        [ "NativeHandle", "structtoast_1_1window_1_1NativeHandle.html", "structtoast_1_1window_1_1NativeHandle" ],
+        [ "OpenGlConfig", "structtoast_1_1window_1_1OpenGlConfig.html", "structtoast_1_1window_1_1OpenGlConfig" ],
         [ "PixelSize", "structtoast_1_1window_1_1PixelSize.html", "structtoast_1_1window_1_1PixelSize" ],
-        [ "DisplayHdr", "structtoast_1_1window_1_1DisplayHdr.html", "structtoast_1_1window_1_1DisplayHdr" ]
+        [ "TitleVariables", "structtoast_1_1window_1_1TitleVariables.html", "structtoast_1_1window_1_1TitleVariables" ],
+        [ "WindowTitle", "classtoast_1_1window_1_1WindowTitle.html", "classtoast_1_1window_1_1WindowTitle" ]
       ] ],
       [ "Accumulator", "classtoast_1_1Accumulator.html", "classtoast_1_1Accumulator" ],
       [ "ApplicationLayer", "classtoast_1_1ApplicationLayer.html", "classtoast_1_1ApplicationLayer" ],
@@ -758,6 +798,7 @@ var annotated_dup =
       [ "World", "classtoast_1_1World.html", "classtoast_1_1World" ],
       [ "WorldParams", "structtoast_1_1WorldParams.html", "structtoast_1_1WorldParams" ]
     ] ],
+    [ "DebugBlock", "structDebugBlock.html", "structDebugBlock" ],
     [ "IDirectManipulationViewportEventHandler", "classIDirectManipulationViewportEventHandler.html", null ],
     [ "Time", "classTime.html", "classTime" ],
     [ "TimeSnapshot", "structTimeSnapshot.html", "structTimeSnapshot" ],

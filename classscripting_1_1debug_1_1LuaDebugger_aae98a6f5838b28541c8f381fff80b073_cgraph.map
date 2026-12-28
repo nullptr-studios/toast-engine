@@ -1,0 +1,5 @@
+<map id="scripting::debug::LuaDebugger::ask" name="scripting::debug::LuaDebugger::ask">
+<area shape="rect" id="Node000001" title="Runs a question on a parked thread and waits for the answer." alt="" coords="5,5,256,33"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="304,5,440,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,17,291,19,286,19,256,22"/>
+</map>

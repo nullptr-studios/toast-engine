@@ -1,7 +1,24 @@
 <map id="console::initUtf8" name="console::initUtf8">
-<area shape="rect" id="Node000001" title="Switches the Windows console to UTF&#45;8 and turns on ANSI escape codes." alt="" coords="108,29,236,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="193,13,186,10,172,8,158,10,150,14,148,20,152,30,147,28,143,20,146,11,156,5,172,3,188,5,199,14"/>
-<area shape="rect" id="Node000002" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="5,29,60,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="90,44,60,46,60,41,95,42"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="54,14,47,10,32,8,19,10,11,14,9,20,13,28,7,29,4,20,7,11,17,5,33,3,49,5,59,13"/>
+<area shape="rect" id="Node000001" title="Switches the Windows console to UTF&#45;8 and turns on ANSI escape codes." alt="" coords="944,150,1072,178"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="1029,134,1022,131,1008,128,994,130,986,135,984,141,988,151,983,148,979,141,982,132,992,125,1008,123,1024,126,1035,135"/>
+<area shape="rect" id="Node000002" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="841,150,896,178"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="925,164,896,166,896,161,931,163"/>
+<area shape="poly" id="edge11_Node000002_Node000002" title=" " alt="" coords="890,134,883,131,868,128,855,130,847,135,845,141,848,151,844,148,840,141,843,132,853,125,869,123,885,126,895,135"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="540,175,793,203"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="823,169,782,177,781,172,828,169"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1debug_1_1LuaDebugger.html#a084bf1df0a2d2e69d29e90a56784a098" title="Starts debugging an interpreter." alt="" coords="273,125,492,170"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="823,163,492,154,492,149,828,161"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1721f91deb16ab5a4831b9286c489bbc" title="Every interpreter must be detached before." alt="" coords="5,65,225,110"/>
+<area shape="poly" id="edge14_Node000002_Node000007" title=" " alt="" coords="824,148,793,141,640,116,485,100,343,92,225,90,224,84,343,87,486,95,640,110,794,136,829,148"/>
+<area shape="rect" id="Node000014" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1027c83ed8c08481e8c9dd1912eb3937" title="Reports a stop and keeps the thread here until it&#39;s resumed." alt="" coords="273,196,492,241"/>
+<area shape="poly" id="edge12_Node000002_Node000014" title=" " alt="" coords="843,187,820,205,794,217,717,234,638,242,561,242,493,237,492,232,561,236,637,236,716,229,792,212,817,200,838,188"/>
+<area shape="rect" id="Node000186" href="$classscripting_1_1debug_1_1LuaDebugger.html#a44aefbfb010ab7b2f495871c4873ce1c" title="Ends the current stop and drops steps, a pending pause() and stops that wait to be reported." alt="" coords="273,267,492,311"/>
+<area shape="poly" id="edge13_Node000002_Node000186" title=" " alt="" coords="853,189,828,222,795,247,758,264,720,276,640,293,563,300,492,300,492,295,562,295,640,287,718,271,756,259,792,243,824,218,848,192"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1debug_1_1LuaDebugger.html#a0f48c448cb3140912c2f9e47bde59e99" title="Stops debugging an interpreter and puts its coroutine library back." alt="" coords="557,5,776,50"/>
+<area shape="poly" id="edge9_Node000002_Node000012" title=" " alt="" coords="850,136,825,103,792,71,758,53,759,48,795,67,829,100,855,138"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="549,173,492,166,492,161,555,172"/>
+<area shape="poly" id="edge6_Node000003_Node000014" title=" " alt="" coords="522,204,493,210,492,204,527,203"/>
+<area shape="poly" id="edge7_Node000003_Node000186" title=" " alt="" coords="616,208,493,256,454,269,453,264,491,250,611,209"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="263,122,218,113,217,108,268,121"/>
+<area shape="poly" id="edge10_Node000012_Node000007" title=" " alt="" coords="540,42,273,72,226,77,224,72,272,66,543,38"/>
 </map>

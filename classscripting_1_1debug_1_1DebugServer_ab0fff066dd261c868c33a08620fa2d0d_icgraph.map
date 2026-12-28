@@ -1,0 +1,6 @@
+<map id="scripting::debug::DebugServer::setPlaying" name="scripting::debug::DebugServer::setPlaying">
+<area shape="rect" id="Node000001" title="Tells the client a level started or stopped playing." alt="" coords="237,21,454,66"/>
+<area shape="rect" id="Node000002" href="$debug__host_8cpp.html#a2036c0b22fe7cbda5a9d5d7ccd79dd51" title="Tells the debugger that a level started or stopped playing." alt="" coords="5,29,189,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,43,189,46,189,41,224,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="138,14,125,10,97,8,71,10,57,15,53,20,60,29,54,29,48,20,53,11,70,5,97,3,126,5,143,14"/>
+</map>

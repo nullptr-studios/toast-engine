@@ -1,0 +1,11 @@
+<map id="scripting::debug::BreakpointTable::Snapshot" name="scripting::debug::BreakpointTable::Snapshot">
+<area shape="rect" id="Node000001" title="Immutable view the hooks read." alt="" coords="694,114,898,158"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="370,58,588,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="604,110,696,124,691,124,603,115"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,84,139,111"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="154,95,370,95,368,100,155,100"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="405,161,553,188"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="568,161,691,149,697,148,569,166"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="8,161,136,188"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="151,172,404,172,404,177,152,177"/>
+</map>

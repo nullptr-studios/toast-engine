@@ -1,0 +1,15 @@
+<map id="scripting::debug::LuaDebugger::park" name="scripting::debug::LuaDebugger::park">
+<area shape="rect" id="Node000001" title="Reports a stop and keeps the thread here until it&#39;s resumed." alt="" coords="5,132,225,176"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="273,73,526,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,128,325,104,320,106,214,133"/>
+<area shape="rect" id="Node000013" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="656,149,711,177"/>
+<area shape="poly" id="edge6_Node000001_Node000013" title=" " alt="" coords="225,153,641,160,640,165,225,158"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1debug_1_1LuaDebugger.html#aebf137ed27bc9ae46aeb6d4885660bd8" title="Answers questions on a parked thread until it&#39;s released." alt="" coords="290,192,509,236"/>
+<area shape="poly" id="edge7_Node000001_Node000012" title=" " alt="" coords="224,174,278,187,273,188,224,179"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/for_each.html#" title=" " alt="" coords="605,5,762,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="458,70,573,42,608,36,603,38,575,47,460,75"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#a7f56610e03146261e98e57f9d6094fa7" title="The line hook installed on every armed state." alt="" coords="574,57,793,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="526,81,561,82,556,83,527,86"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="455,99,644,152,639,153,454,104"/>
+<area shape="poly" id="edge5_Node000013_Node000013" title=" " alt="" coords="653,156,633,148,628,141,630,134,647,126,684,123,716,125,735,132,739,143,726,154,724,149,734,141,731,136,715,130,684,128,649,131,634,138,633,140,636,144,659,157"/>
+</map>

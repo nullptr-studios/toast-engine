@@ -46,19 +46,19 @@
 </a>
 </g>
 </g>
-<!-- Node19 -->
-<g id="Node000019" class="node">
-<title>Node19</title>
-<g id="a_Node000019"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/thread/yield.html#" xlink:title=" ">
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/thread/yield.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="286.62,-26.75 164.88,-26.75 164.88,-6 286.62,-6 286.62,-26.75"/>
 <text xml:space="preserve" text-anchor="middle" x="225.75" y="-13.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::this_thread::yield</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node19 -->
-<g id="edge5_Node000001_Node000019" class="edge">
-<title>Node1&#45;&gt;Node19</title>
-<g id="a_edge5_Node000001_Node000019"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node21 -->
+<g id="edge5_Node000001_Node000021" class="edge">
+<title>Node1&#45;&gt;Node21</title>
+<g id="a_edge5_Node000001_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M118.08,-28.68C129.46,-27.36 141.51,-25.97 153.26,-24.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="153.37,-28.13 162.9,-23.51 152.56,-21.18 153.37,-28.13"/>
 </a>
@@ -83,38 +83,38 @@
 </a>
 </g>
 </g>
-<!-- Node17 -->
-<g id="Node000017" class="node">
-<title>Node17</title>
-<g id="a_Node000017"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/chrono/steady_clock/now.html#" xlink:title=" ">
+<!-- Node19 -->
+<g id="Node000019" class="node">
+<title>Node19</title>
+<g id="a_Node000019"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/chrono/steady_clock/now.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="464.25,-72.12 355.25,-72.12 355.25,-38.62 464.25,-38.62 464.25,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="363.25" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::chrono::steady</text>
 <text xml:space="preserve" text-anchor="middle" x="409.75" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">_clock::now</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node17 -->
-<g id="edge3_Node000002_Node000017" class="edge">
-<title>Node2&#45;&gt;Node17</title>
-<g id="a_edge3_Node000002_Node000017"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node19 -->
+<g id="edge3_Node000002_Node000019" class="edge">
+<title>Node2&#45;&gt;Node19</title>
+<g id="a_edge3_Node000002_Node000019"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M297.9,-55.38C312.99,-55.38 328.85,-55.38 343.71,-55.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="343.33,-58.88 353.33,-55.38 343.33,-51.88 343.33,-58.88"/>
 </a>
 </g>
 </g>
-<!-- Node18 -->
-<g id="Node000018" class="node">
-<title>Node18</title>
-<g id="a_Node000018"><a xlink:href="classlogging_1_1Logger.html#a4172626f9ec5a0aede198a771b1e2454" target="_top" xlink:title="Writes one length&#45;prefixed frame, caller holds send_mutex.">
+<!-- Node20 -->
+<g id="Node000020" class="node">
+<title>Node20</title>
+<g id="a_Node000020"><a xlink:href="classlogging_1_1Logger.html#a4172626f9ec5a0aede198a771b1e2454" target="_top" xlink:title="Writes one length&#45;prefixed frame, caller holds send_mutex.">
 <polygon fill="white" stroke="#666666" points="486,-20.75 333.5,-20.75 333.5,0 486,0 486,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="409.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">logging::Logger::writeFrame</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node18 -->
-<g id="edge4_Node000002_Node000018" class="edge">
-<title>Node2&#45;&gt;Node18</title>
-<g id="a_edge4_Node000002_Node000018"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node20 -->
+<g id="edge4_Node000002_Node000020" class="edge">
+<title>Node2&#45;&gt;Node20</title>
+<g id="a_edge4_Node000002_Node000020"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M270.34,-44.6C295.37,-38.41 327.04,-30.58 353.76,-23.97"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="354.54,-27.38 363.41,-21.58 352.86,-20.59 354.54,-27.38"/>
 </a>

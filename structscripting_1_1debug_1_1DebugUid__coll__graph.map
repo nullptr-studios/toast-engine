@@ -1,0 +1,7 @@
+<map id="scripting::debug::DebugUid" name="scripting::debug::DebugUid">
+<area shape="rect" id="Node000001" title="One live node." alt="" coords="7,128,204,156"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,46,69,75,80,103,96,128,91,128,75,106,64,77,59,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,5,181,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,46,130,105,116,130,112,126,125,103,146,49"/>
+</map>

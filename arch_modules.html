@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -232,9 +232,9 @@ What activate() does</h2>
 <li>An <span class="tt">editor_only</span> extension outside the editor run mode stops here. Inside the editor it gets a module and a do-nothing <span class="tt"><a class="el" href="classtoast_1_1Extension.html" title="Base class of the one object every extension library exports.">toast::Extension</a></span>, but no library.</li>
 <li>Check the library file exists, or fail with "`&lt;file&gt;` was not built, see the log" (the full path goes to the log).</li>
 <li><span class="tt">modules::allocate()</span> and <span class="tt">setNamespace()</span>.</li>
-<li>Copy the library to <span class="tt">&lt;cache&gt;/extensions/&lt;id&gt;/.loaded/&lt;n&gt;</span> and load the copy inside a <span class="tt">ModuleScope</span>. The copy is what lets xmake overwrite the real DLL while the old one is still running.</li>
+<li>Copy the library to <span class="tt">&lt;cache&gt;/extensions/&lt;id&gt;/.loaded/&lt;pid&gt;-&lt;n&gt;</span> and load the copy inside a <span class="tt">ModuleScope</span>. The copy is what lets xmake overwrite the real DLL while the old one is still running. The process id keeps the editor and a game started with F6 out of each other's copies.</li>
 <li>Look up <span class="tt">toast_extension_entry</span>. Missing means "the library has no toast_extension_entry (TOAST_EXTENSION
-   missing)". A different <span class="tt">extension_abi_version</span> (currently 2) or <span class="tt"><a class="el" href="extension_8hpp.html#a68ad7afdd9c6057cbc2d0ba7d186ae67" title="Full ABI tag, e.g. &quot;msvc-release&quot;; engine and extension must match exactly.">TOAST_ABI_TAG</a></span> (compiler plus debug or release) means "built for abi ... rebuild it". Returning here unloads the library again.</li>
+   missing)". A different <span class="tt">extension_abi_version</span> (currently 3) or <span class="tt"><a class="el" href="extension_8hpp.html#a68ad7afdd9c6057cbc2d0ba7d186ae67" title="Full ABI tag, e.g. &quot;msvc-release&quot;; engine and extension must match exactly.">TOAST_ABI_TAG</a></span> (compiler plus debug or release) means "built for abi ... rebuild it". Returning here unloads the library again.</li>
 <li><span class="tt">register_types()</span>, the reflection generator's <span class="tt">registerModuleTypes()</span>, so node types exist before <span class="tt">init()</span> can create nodes.</li>
 <li>Mount the extension's <span class="tt">assets/</span> folder as <span class="tt">core://&lt;name&gt;/</span> and reload the asset manifest, so <span class="tt">init()</span> can load its own assets.</li>
 <li><span class="tt">create()</span>, then <span class="tt">init()</span>.</li>
@@ -252,7 +252,7 @@ sequenceDiagram
   EM->>EM: disabled? in_cycle? editor_only outside the editor?
   EM->>EM: library file exists? else "FILE was not built"
   EM->>M: allocate(), setNamespace(id, ns)
-  EM->>L: load(copy to .loaded/N) inside ModuleScope(id)
+  EM->>L: load(copy to .loaded/PID-N) inside ModuleScope(id)
   L->>X: static constructors (settings groups, TOAST_PROTO_EVENT)
   EM->>X: toast_extension_entry
   alt missing, or abi/tag differ
@@ -383,7 +383,7 @@ Where to start reading the code</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="architecture.html">Architecture</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

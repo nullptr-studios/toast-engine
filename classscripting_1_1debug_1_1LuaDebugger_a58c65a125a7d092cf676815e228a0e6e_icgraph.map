@@ -1,0 +1,7 @@
+<map id="scripting::debug::LuaDebugger::currentThread" name="scripting::debug::LuaDebugger::currentThread">
+<area shape="rect" id="Node000001" title=" " alt="" coords="243,40,462,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1CrossingScope.html#a4230b7b832b4c1dd09e96da390d89e0f" title=" " alt="" coords="5,5,195,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,46,195,43,195,38,230,45"/>
+<area shape="rect" id="Node000003" href="$debug__block_8cpp.html#a4478d3a7cded869edcb593feaeb55858" title=" " alt="" coords="11,75,189,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,80,190,87,189,82,230,79"/>
+</map>

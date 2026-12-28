@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -138,69 +138,144 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('lua_types.html
 <h2 class="doxsection"><a class="anchor" id="node-1"></a>
 Node</h2>
 <p><span class="tt">Node</span> is also a global type marker, so you can pass it to <span class="tt">searchType</span>, <span class="tt">getChildren</span> and <span class="tt">create</span>.</p>
+<p>Base class of every object in a world: a named, reflected, scriptable entry in a tree</p>
+<p>A node is a heap object owned by an INodeOwner (the World at runtime, a Workspace in the editor). You refer to it through a <span class="tt">Box&lt;Node&gt;</span>, a counted handle that stays safe to test after the node is destroyed. Behavior comes from three places, and they stack: the C++ functions of the node's own type and every reflected base type, then the Lua scripts attached to it, then whatever its children do.</p>
+<p><b>Lifecycle</b></p>
+<p>The engine calls these by name. Declare any of them as a plain member function (they don't need to be <span class="tt">virtual</span>, and they can be private); the reflection generator finds them and records them in the type's NodeInfo:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">When it runs  </th><th class="markdownTableHeadNone">Thread  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">load()</span>  </td><td class="markdownTableBodyNone">After the node is read from a prefab, before the tree is linked  </td><td class="markdownTableBodyNone">loader thread or pool  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">init()</span>  </td><td class="markdownTableBodyNone">Once the whole prefab tree is built, parents before children  </td><td class="markdownTableBodyNone">loader thread  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">begin()</span>  </td><td class="markdownTableBodyNone">When the tree enters the scene or the global list  </td><td class="markdownTableBodyNone">main thread  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">onEnable()</span>  </td><td class="markdownTableBodyNone">After <span class="tt">begin()</span>, and every time the node becomes enabled again  </td><td class="markdownTableBodyNone">caller of enabled()  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">earlyTick()</span>  </td><td class="markdownTableBodyNone">Every frame, before transforms are synced  </td><td class="markdownTableBodyNone">wave worker  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">tick()</span>  </td><td class="markdownTableBodyNone">Every frame  </td><td class="markdownTableBodyNone">wave worker  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">fixedTick()</span>  </td><td class="markdownTableBodyNone">Every fixed step (main thread if <span class="tt">time.fixed.parallel</span> is off)  </td><td class="markdownTableBodyNone">wave worker  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">lateFixedTick()</span>  </td><td class="markdownTableBodyNone">Once per frame after the fixed steps, not once per step  </td><td class="markdownTableBodyNone">wave worker  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">lateTick()</span>  </td><td class="markdownTableBodyNone">Every frame, last  </td><td class="markdownTableBodyNone">wave worker  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">onDisable()</span>  </td><td class="markdownTableBodyNone">When the node or an ancestor gets disabled  </td><td class="markdownTableBodyNone">caller of enabled()  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">end()</span>  </td><td class="markdownTableBodyNone">When the tree leaves the scene (moved to cache or swapped out)  </td><td class="markdownTableBodyNone">main thread  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">destroy()</span>  </td><td class="markdownTableBodyNone">From World::destroyNode(), a frame before the memory is freed  </td><td class="markdownTableBodyNone">main thread  </td></tr>
+</table>
+<p>Every level of the inheritance chain runs its own copy, base first. If <span class="tt">Node3D</span> and your <span class="tt">Player : Node3D</span> both declare <span class="tt">init()</span>, both run, <span class="tt">Node3D::init()</span> first. You don't call the base version yourself, and you can't skip it. Tick-phase functions (<span class="tt">earlyTick</span> to <span class="tt">lateTick</span>, plus <span class="tt">editorTick</span>) only run while enabled() is true; the lifecycle ones always run.</p>
+<p><b>Tree and identity</b></p>
+<p>A node's UID is stable and serialized; it's unique within one prefab, not across the world, so two instances of the same prefab hold the same child UIDs. Names are for people and for find(); siblings created at runtime get unique names ("Node", "Node 2", ...), but nothing stops two loaded siblings from sharing one.</p>
+<p><b>Threads</b></p>
+<p>Ticks run on the wave executor's worker threads. A node can read and write its own state freely during its tick. Reading other nodes is only safe if the scheduler knows about it: see addDependsOn() and interactsWith(). Any function here that walks the tree takes the owner's TreeReadLock, so don't call them while you hold a tree lock.</p>
+<div class="fragment"><div class="line"><span class="comment">// spinner.hpp, inside an extension</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="node__3d_8hpp.html">toast/world/node_3d.hpp</a>&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">class </span>[[ToastNode, Icon(<span class="stringliteral">&quot;Trackball&quot;</span>)]] GAME_API Spinner : <span class="keyword">public</span> <a class="code hl_class" href="classtoast_1_1Node3D.html">toast::Node3D</a> {</div>
+<div class="line"><span class="keyword">public</span>:</div>
+<div class="line">    [[Reflect, Unit(<span class="stringliteral">&quot;°/s&quot;</span>), Range(-720, 720)]]</div>
+<div class="line">    <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> speed = 90.0F;</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> tick();    <span class="comment">// found by name, no virtual needed</span></div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// spinner.cpp</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="time_8hpp.html">toast/time.hpp</a>&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> Spinner::tick() {</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> angle = glm::radians(speed * <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a><span class="keyword">&gt;</span>(toast::Time::delta()));</div>
+<div class="line">    rotation = glm::angleAxis(angle, glm::vec3(0.0F, 0.0F, 1.0F)) * rotation;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclasstoast_1_1Node3D_html"><div class="ttname"><a href="classtoast_1_1Node3D.html">toast::Node3D</a></div><div class="ttdoc">A node that exists in the world with a position, rotation and scale.</div><div class="ttdef"><b>Definition</b> <a href="node__3d_8hpp_source.html#l00051">node_3d.hpp:51</a></div></div>
+<div class="ttc" id="anode__3d_8hpp_html"><div class="ttname"><a href="node__3d_8hpp.html">node_3d.hpp</a></div><div class="ttdoc">A node that exists in the world with a position, rotation and scale.</div></div>
+<div class="ttc" id="atime_8hpp_html"><div class="ttname"><a href="time_8hpp.html">time.hpp</a></div><div class="ttdoc">Frame time for the simulation and the renderer.</div></div>
+<div class="ttc" id="atypes_8hpp_html_ad34d88453d37b65a09797bad37f2f527"><div class="ttname"><a href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a></div><div class="ttdeci">float f32</div><div class="ttdoc">32-bit float</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00028">types.hpp:28</a></div></div>
+</div><!-- fragment --><p>Declared in <span class="tt"><a class="el" href="node_8hpp.html" title="The base class of everything that lives in a world.">toast/world/node.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">parent</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">parent</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone">Parent link, saved as the parent's UID; prefab loading rebuilds the tree from it  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">source_prefab</span>  </td><td class="markdownTableBodyNone"><span class="tt">Prefab</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">source_prefab</span>  </td><td class="markdownTableBodyNone"><span class="tt">Prefab</span>  </td><td class="markdownTableBodyNone">The prefab this node instances, non-empty only on instance roots  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">scripts</span>  </td><td class="markdownTableBodyNone"><span class="tt">Script</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">scripts</span>  </td><td class="markdownTableBodyNone"><span class="tt">Script</span>  </td><td class="markdownTableBodyNone">Attached Lua scripts, in run order  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">on_enable</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">on_enable</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone">Fires when the node becomes enabled, after the <span class="tt">onEnable()</span> of every level of its type has run Carries this node's Box. Listeners run on the thread that changed the flag. Fires once, however deep the type's inheritance chain is, and before the node's Lua scripts get their <span class="tt">onEnable</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">on_disable</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">on_disable</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone">Fires once when the node becomes disabled, after its <span class="tt">onDisable()</span> functions  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">on_begin</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">on_begin</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone">Fires after the node's <span class="tt">begin()</span> functions, when its tree enters the scene  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">on_end</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">on_end</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone">Fires after the node's <span class="tt">end()</span> functions, when its tree leaves the scene  </td></tr>
 </table>
 <p><a class="anchor" id="lua_types_node3d"></a></p>
 <h2 class="doxsection"><a class="anchor" id="node3d"></a>
 Node3D</h2>
 <p>Inherits from <b>Node</b>.</p>
 <p><span class="tt">Node3D</span> is also a global type marker, so you can pass it to <span class="tt">searchType</span>, <span class="tt">getChildren</span> and <span class="tt">create</span>.</p>
+<p>A node that exists in the world with a position, rotation and scale</p>
+<p>Toast Engine is Z-up and Y-forward: world_up is +Z, world_forward is +Y, world_right is +X.</p>
+<p>You can write either the local fields (<span class="tt">position</span>, <span class="tt">rotation</span>, <span class="tt">scale</span>) or the world ones (<span class="tt">world_position</span>, ...). Neither applies immediately. syncTransform() compares both against what it saw last time and works out which side you changed: a local edit recomposes the matrices, a world edit is converted back into local values. The World syncs every Node3D once per frame, between early_tick and tick, parents first. Between syncs the other side and the matrices are stale; call syncWorldTransform() if you need fresh values right away.</p>
+<p>The transform parent is the nearest Node3D ancestor, skipping plain Nodes in between. It's looked up in <span class="tt">init()</span>, which also registers a tick dependency on it, so a Node3D ticks after its transform parent. A chain of N nested Node3Ds that all tick is therefore N waves deep. If the parent doesn't tick at all, the scheduler drops it and the ordering with it.</p>
+<p>Every Node3D is 1120 bytes (MSVC x64): the 776-byte Node plus six 16-byte-aligned transform values, their six "previous" copies and two 4x4 matrices.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> Mover::tick() {</div>
+<div class="line">    position += forward() * speed * <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="classTime.html#a5d8b05a35a919de63363f69777337cba">Time::delta</a>());   <span class="comment">// local space; synced next frame</span></div>
+<div class="line">}</div>
+<div class="ttc" id="aclassTime_html_a5d8b05a35a919de63363f69777337cba"><div class="ttname"><a href="classTime.html#a5d8b05a35a919de63363f69777337cba">Time::delta</a></div><div class="ttdeci">static auto delta() noexcept -&gt; f64</div><div class="ttdoc">Returns the simulation delta of the current frame.</div><div class="ttdef"><b>Definition</b> <a href="time_8cpp_source.html#l00069">time.cpp:69</a></div></div>
+</div><!-- fragment --><p>Declared in <span class="tt"><a class="el" href="node__3d_8hpp.html" title="A node that exists in the world with a position, rotation and scale.">toast/world/node_3d.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">position</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">position</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone">Position relative to the transform parent, in meters  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">rotation</span>  </td><td class="markdownTableBodyNone"><span class="tt">quat</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">rotation</span>  </td><td class="markdownTableBodyNone"><span class="tt">quat</span>  </td><td class="markdownTableBodyNone">Rotation relative to the transform parent  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">scale</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">scale</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone">Scale relative to the transform parent, values within 0.001 of a whole number are snapped on load  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">world_position</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">world_position</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone">World-space position, not saved, writing it moves the node at the next sync  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">world_rotation</span>  </td><td class="markdownTableBodyNone"><span class="tt">quat</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">world_rotation</span>  </td><td class="markdownTableBodyNone"><span class="tt">quat</span>  </td><td class="markdownTableBodyNone">World-space rotation, not saved, writing it rotates the node at the next sync  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">world_scale</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">world_scale</span>  </td><td class="markdownTableBodyNone"><span class="tt">vec3</span>  </td><td class="markdownTableBodyNone">World-space scale, decomposed from the world matrix, so it's only exact without skew, not saved  </td></tr>
 </table>
 <p><a class="anchor" id="lua_types_volume"></a></p>
 <h2 class="doxsection"><a class="anchor" id="volume"></a>
 Volume</h2>
 <p>Inherits from <b>Node3D</b>.</p>
 <p><span class="tt">Volume</span> is also a global type marker, so you can pass it to <span class="tt">searchType</span>, <span class="tt">getChildren</span> and <span class="tt">create</span>.</p>
+<p>Abstract base for a region of space that contributes settings to whatever is inside or near it</p>
+<p>The volume is the unit cube (-0.5 to 0.5 on each axis) transformed by the node's world matrix, so you size it with <span class="tt">scale</span>. A target inside gets the full weight; outside, the weight falls off linearly to 0 over <span class="tt">blend_distance</span> meters. A global volume ignores position and always applies at its weight.</p>
+<p>The engine doesn't drive volumes itself. A system that owns a kind of volume (a post-process stack, an audio mixer) calls evaluateTargets() on each one with this round's targets, and blends the results by priority. That runs resetAccumulators() and evaluateTarget() (which subclasses implement) and fires node_entered and node_exited. Calling the two virtuals directly still works, but then nothing tracks who is inside and the signals stay quiet. The editor draws the box in debug_color while the volume is enabled.</p>
+<p><span class="tt">Hidden</span> and <span class="tt">Interface</span>: it doesn't appear in the editor's add-node menu; only subclasses do.</p>
+<p>Declared in <span class="tt"><a class="el" href="volume_8hpp.html" title="Volume, the abstract base for box-shaped regions that blend settings (post-processing,...">toast/world/volume.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">debug_color</span>  </td><td class="markdownTableBodyNone"><span class="tt">color4</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">debug_color</span>  </td><td class="markdownTableBodyNone"><span class="tt">color4</span>  </td><td class="markdownTableBodyNone">Color of the debug box  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">debug_fill</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">debug_fill</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">Draw the debug box filled rather than as wireframe edges  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">is_global</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">is_global</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">See isGlobal()  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">priority</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">priority</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">See priority()  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">weight</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">weight</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">See weight()  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">blend_distance</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">blend_distance</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">See blendDistance()  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">node_exited</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node_exited</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone">Fires when a tracked target stops being affected by the volume (see evaluateTargets())  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">node_entered</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node_entered</span>  </td><td class="markdownTableBodyNone"><span class="tt">Signal1&amp;lt;Node&amp;gt;</span>  </td><td class="markdownTableBodyNone">Fires when a tracked target starts being affected by the volume (see evaluateTargets())  </td></tr>
 </table>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
@@ -218,7 +293,7 @@ Volume</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="scripting.html">Scripting</a></li><li class="navelem"><a href="lua_api.html">Lua API reference</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

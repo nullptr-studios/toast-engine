@@ -8,5 +8,6 @@ var searchData=
   ['enabled_5',['enabled',['../node__command_8cpp.html#a6b87413906741a1d3cf26810ff1261a8aa10311459433adf322f2590a4987c423',1,'enabledtoast::console::_detail'],['../group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982aa10311459433adf322f2590a4987c423',1,'event::enabled']]],
   ['end_6',['end',['../reflect__node_8hpp.html#a16c33527d41077b39fa5026cf712e97da7f021a1415b86f2d013b2618fb31ae53',1,'toast']]],
   ['error_7',['error',['../structtoast_1_1NodeMessage.html#ab051c12878b74173e95261d7cac6d14da85fa8066e8285ba65687f3cf0b3a5908',1,'toast::NodeMessage::error'],['../namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acb5e100e5a9a3e7f6d1fd97512215282',1,'logging::error']]],
-  ['existence_8',['existence',['../structtoast_1_1WorkspaceHistory_1_1PendingMerge_1_1Action.html#aef96aea61acb12f39d9e88ba68266107a240caee810f95f20331ed8f09fd22d98',1,'toast::WorkspaceHistory::PendingMerge::Action::existence'],['../group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982a240caee810f95f20331ed8f09fd22d98',1,'event::existence']]]
+  ['exception_8',['exception',['../lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a42552b1f133f9f8eb406d4f306ea9fd1',1,'scripting::debug']]],
+  ['existence_9',['existence',['../structtoast_1_1WorkspaceHistory_1_1PendingMerge_1_1Action.html#aef96aea61acb12f39d9e88ba68266107a240caee810f95f20331ed8f09fd22d98',1,'toast::WorkspaceHistory::PendingMerge::Action::existence'],['../group__api__editor__sdk.html#gga8660e6103de91c82973e6171b160e982a240caee810f95f20331ed8f09fd22d98',1,'event::existence']]]
 ];

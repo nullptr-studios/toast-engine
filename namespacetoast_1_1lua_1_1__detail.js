@@ -92,6 +92,6 @@ var namespacetoast_1_1lua_1_1__detail =
     [ "structField", "namespacetoast_1_1lua_1_1__detail.html#accd9c4931c7aab2f45cc44ece911d647", null ],
     [ "registerAny", "namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506", null ],
     [ "registerStruct", "namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f", null ],
-    [ "invoke", "namespacetoast_1_1lua_1_1__detail.html#a6b8eb071e22eb103dd37f5cf6377c905", null ],
+    [ "invoke", "namespacetoast_1_1lua_1_1__detail.html#a9d524910c51bd2c08bfab688fb8db85c", null ],
     [ "stubParams", "namespacetoast_1_1lua_1_1__detail.html#a6f163ffec807fb0bf20fc5262b66a187", null ]
 ];

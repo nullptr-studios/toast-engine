@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('launch_8cpp_so
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#if defined(_WIN32)</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">return</span> GetCommandLineA();</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    std::ifstream in(<span class="stringliteral">&quot;/proc/self/cmdline&quot;</span>, std::ios::binary);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    std::ifstream <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0a13b5bfe96f3e2fe411c9f66f4a582adf">in</a>(<span class="stringliteral">&quot;/proc/self/cmdline&quot;</span>, std::ios::binary);</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    std::string <a class="code hl_function" href="namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca">text</a> {std::istreambuf_iterator&lt;char&gt;(in), std::istreambuf_iterator&lt;char&gt;()};</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/ranges/replace.html">std::ranges::replace</a>(text, <span class="charliteral">&#39;\0&#39;</span>, <span class="charliteral">&#39; &#39;</span>);</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca">text</a>;</div>
@@ -195,6 +195,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('launch_8cpp_so
 <div class="ttc" id="afstream_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/fstream.html">fstream</a></div></div>
 <div class="ttc" id="aiterator_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/iterator.html">iterator</a></div></div>
 <div class="ttc" id="alaunch_8hpp_html"><div class="ttname"><a href="launch_8hpp.html">launch.hpp</a></div><div class="ttdoc">What Steam puts on the command line when an invite starts the game.</div></div>
+<div class="ttc" id="alua__debugger_8hpp_html_afcae8510d1de09c8626553bae93d3bd0a13b5bfe96f3e2fe411c9f66f4a582adf"><div class="ttname"><a href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0a13b5bfe96f3e2fe411c9f66f4a582adf">scripting::debug::Step::in</a></div><div class="ttdeci">@ in</div><div class="ttdoc">Next line, entering calls.</div><div class="ttdef"><b>Definition</b> <a href="lua__debugger_8hpp_source.html#l00075">lua_debugger.hpp:75</a></div></div>
 <div class="ttc" id="anamespacelogging_html_a878804f64dd71e1afcb68daa3c4fcae3acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="namespacelogging.html#a878804f64dd71e1afcb68daa3c4fcae3acb5e100e5a9a3e7f6d1fd97512215282">logging::Severity::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">Something failed, flushed before the macro returns.</div><div class="ttdef"><b>Definition</b> <a href="log_8hpp_source.html#l00100">log.hpp:100</a></div></div>
 <div class="ttc" id="anamespacesteam_1_1lobby_html"><div class="ttname"><a href="namespacesteam_1_1lobby.html">steam::lobby</a></div><div class="ttdoc">Lobbies, a game is in one at a time.</div><div class="ttdef"><b>Definition</b> <a href="toast-steamworks_2src_2steam_2sdk_2lobby_8cpp_source.html#l00122">lobby.cpp:122</a></div></div>
 <div class="ttc" id="anamespacetoast_1_1debug_html_ab18f3cf047db66b827435451890183ca"><div class="ttname"><a href="namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca">toast::debug::text</a></div><div class="ttdeci">void text(glm::vec3 position, std::string_view str, glm::vec4 color=white, const Style &amp;style={})</div><div class="ttdoc">Draws text at a world position.</div><div class="ttdef"><b>Definition</b> <a href="draw_8hpp_source.html#l00377">draw.hpp:377</a></div></div>
@@ -208,7 +209,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('launch_8cpp_so
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>toast-steamworks</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>steam</b></li><li class="navelem"><a href="launch_8cpp.html">launch.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

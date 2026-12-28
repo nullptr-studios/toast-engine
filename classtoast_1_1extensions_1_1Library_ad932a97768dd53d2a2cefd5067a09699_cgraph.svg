@@ -153,20 +153,20 @@
 </a>
 </g>
 </g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a50f8dc74dcca8f6f49d63dbe8ed1cb17" target="_top" xlink:title="An empty handle.">
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a50f8dc74dcca8f6f49d63dbe8ed1cb17" target="_top" xlink:title="An empty handle.">
 <polygon fill="white" stroke="#666666" points="263.75,-72.14 157.75,-72.14 157.75,-38.64 263.75,-38.64 263.75,-72.14"/>
 <text xml:space="preserve" text-anchor="start" x="165.75" y="-58.64" font-family="Helvetica,sans-Serif" font-size="10.00">toast::extensions::</text>
 <text xml:space="preserve" text-anchor="middle" x="210.75" y="-45.89" font-family="Helvetica,sans-Serif" font-size="10.00">Library::Library</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node8 -->
-<g id="edge9_Node000001_Node000008" class="edge">
-<title>Node1&#45;&gt;Node8</title>
-<g id="a_edge9_Node000001_Node000008"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node9 -->
+<g id="edge9_Node000001_Node000009" class="edge">
+<title>Node1&#45;&gt;Node9</title>
+<g id="a_edge9_Node000001_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M82.93,-101.3C100.85,-92.88 124.58,-82.87 146.66,-74.26"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="147.84,-77.56 155.93,-70.71 145.33,-71.02 147.84,-77.56"/>
 </a>
@@ -185,7 +185,7 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" target="_top" xlink:title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten.">
-<polygon fill="white" stroke="#666666" points="779,-49.14 649,-49.14 649,-15.64 779,-15.64 779,-49.14"/>
+<polygon fill="#fff0f0" stroke="red" points="779,-49.14 649,-49.14 649,-15.64 779,-15.64 779,-49.14"/>
 <text xml:space="preserve" text-anchor="start" x="657" y="-35.64" font-family="Helvetica,sans-Serif" font-size="10.00">logging::_detail::unload</text>
 <text xml:space="preserve" text-anchor="middle" x="714" y="-22.89" font-family="Helvetica,sans-Serif" font-size="10.00">DbghelpSymbols</text>
 </a>
@@ -209,56 +209,56 @@
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node1 -->
-<g id="edge12_Node000008_Node000001" class="edge">
-<title>Node8&#45;&gt;Node1</title>
-<g id="a_edge12_Node000008_Node000001"><a xlink:title=" ">
+<!-- Node9&#45;&gt;Node1 -->
+<g id="edge12_Node000009_Node000001" class="edge">
+<title>Node9&#45;&gt;Node1</title>
+<g id="a_edge12_Node000009_Node000001"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M180.52,-72.62C162.59,-81.02 138.94,-91 116.93,-99.57"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="115.79,-96.26 107.71,-103.11 118.3,-102.79 115.79,-96.26"/>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node4 -->
-<g id="edge10_Node000008_Node000004" class="edge">
-<title>Node8&#45;&gt;Node4</title>
-<g id="a_edge10_Node000008_Node000004"><a xlink:title=" ">
+<!-- Node9&#45;&gt;Node4 -->
+<g id="edge10_Node000009_Node000004" class="edge">
+<title>Node9&#45;&gt;Node4</title>
+<g id="a_edge10_Node000009_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M247.09,-72.63C269.3,-83.47 298.15,-97.55 322.05,-109.21"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="320.42,-112.31 330.94,-113.55 323.49,-106.01 320.42,-112.31"/>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node8 -->
-<g id="edge11_Node000008_Node000008" class="edge">
-<title>Node8&#45;&gt;Node8</title>
-<g id="a_edge11_Node000008_Node000008"><a xlink:title=" ">
+<!-- Node9&#45;&gt;Node9 -->
+<g id="edge11_Node000009_Node000009" class="edge">
+<title>Node9&#45;&gt;Node9</title>
+<g id="a_edge11_Node000009_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M182.39,-72.55C177.57,-81.75 187.03,-90.14 210.75,-90.14 224.09,-90.14 232.92,-87.48 237.24,-83.52"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="240.62,-84.49 238.85,-74.04 233.72,-83.31 240.62,-84.49"/>
 </a>
 </g>
 </g>
-<!-- Node9 -->
-<g id="Node000009" class="node">
-<title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" target="_top" xlink:title="Frees the library if one is loaded, anything still pointing into it is now dangling.">
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" target="_top" xlink:title="Frees the library if one is loaded, anything still pointing into it is now dangling.">
 <polygon fill="white" stroke="#666666" points="421.5,-72.14 315.5,-72.14 315.5,-38.64 421.5,-38.64 421.5,-72.14"/>
 <text xml:space="preserve" text-anchor="start" x="323.5" y="-58.64" font-family="Helvetica,sans-Serif" font-size="10.00">toast::extensions::</text>
 <text xml:space="preserve" text-anchor="middle" x="368.5" y="-45.89" font-family="Helvetica,sans-Serif" font-size="10.00">Library::unload</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node9 -->
-<g id="edge13_Node000008_Node000009" class="edge">
-<title>Node8&#45;&gt;Node9</title>
-<g id="a_edge13_Node000008_Node000009"><a xlink:title=" ">
+<!-- Node9&#45;&gt;Node10 -->
+<g id="edge13_Node000009_Node000010" class="edge">
+<title>Node9&#45;&gt;Node10</title>
+<g id="a_edge13_Node000009_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M264.05,-55.39C276.76,-55.39 290.5,-55.39 303.68,-55.39"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="303.56,-58.89 313.56,-55.39 303.56,-51.89 303.56,-58.89"/>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node6 -->
-<g id="edge14_Node000009_Node000006" class="edge">
-<title>Node9&#45;&gt;Node6</title>
-<g id="a_edge14_Node000009_Node000006"><a xlink:title=" ">
+<!-- Node10&#45;&gt;Node6 -->
+<g id="edge14_Node000010_Node000006" class="edge">
+<title>Node10&#45;&gt;Node6</title>
+<g id="a_edge14_Node000010_Node000006"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M421.63,-48.11C429.41,-47.02 437.6,-45.88 445.88,-44.72"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="446.26,-48.2 455.68,-43.35 445.29,-41.27 446.26,-48.2"/>
 </a>

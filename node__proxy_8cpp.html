@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -134,6 +134,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('node__proxy_8c
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="node__proxy_8hpp_source.html">node_proxy.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="asset__proxy_8hpp_source.html">asset_proxy.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="debug__block_8hpp_source.html">debug/debug_block.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="engine_2src_2toast_2scripting_2lua__bindings_8hpp_source.html">lua_bindings.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="lua__event__proxy_8hpp_source.html">lua_event_proxy.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="lua__state_8hpp_source.html">lua_state.hpp</a>&quot;</code><br />
@@ -207,6 +208,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a9790ab40fefbe0398e731f2042d84f10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflection entry for a node type marker, the bare <span class="tt">Node</span> marker means <a class="el" href="classtoast_1_1Node.html" title="Base class of every object in a world: a named, reflected, scriptable entry in a tree.">toast::Node</a>; raises for asset markers.  <br /></td></tr>
 <tr class="memitem:aabea8441cd1fcfba30e918ccbf2cf8bf" id="r_aabea8441cd1fcfba30e918ccbf2cf8bf"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf">scripting::nodeProxyIndex</a> (<a class="el" href="classscripting_1_1NodeProxy.html">NodeProxy</a> &amp;proxy, const luabridge::LuaRef &amp;key, lua_State *l) -&gt; luabridge::LuaRef</td></tr>
 <tr class="memdesc:aabea8441cd1fcfba30e918ccbf2cf8bf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">__index</span> for Node: everything after LuaBridge's own methods (see <a class="el" href="classscripting_1_1NodeProxy.html" title="What Lua holds for a node that isn&#39;t the script&#39;s own self: self:find(&quot;Door&quot;), self:parent().">NodeProxy</a> for the order)  <br /></td></tr>
+<tr class="memitem:a4a6f06facc58394f0f92ea4d769150f9" id="r_a4a6f06facc58394f0f92ea4d769150f9"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="namespacescripting.html#a4a6f06facc58394f0f92ea4d769150f9">scripting::firstDeclaration</a> (const <a class="el" href="structtoast_1_1NodeInfo.html">toast::NodeInfo</a> &amp;info, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a> name) -&gt; <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a></td></tr>
+<tr class="memdesc:a4a6f06facc58394f0f92ea4d769150f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Names the first C++ function a reflected call runs, for the debugger to step into.  <br /></td></tr>
 <tr class="memitem:ad0a2232bffd122190f36c1a2f58ff520" id="r_ad0a2232bffd122190f36c1a2f58ff520"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacescripting.html#ad0a2232bffd122190f36c1a2f58ff520">scripting::nodeProxyDispatchMethod</a> (<a class="el" href="classscripting_1_1NodeProxy.html">NodeProxy</a> &amp;np, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a> name, lua_State *l, int args_base, int n_args) -&gt; int</td></tr>
 <tr class="memdesc:ad0a2232bffd122190f36c1a2f58ff520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a method call on a node: built-ins, <span class="tt">enabled</span>, <span class="tt">call</span>, reflected methods and script functions.  <br /></td></tr>
 <tr class="memitem:a72f5f488b8524bcf0bdbf95c0b0ca937" id="r_a72f5f488b8524bcf0bdbf95c0b0ca937"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacescripting.html#a72f5f488b8524bcf0bdbf95c0b0ca937">scripting::nodeProxyNewindex</a> (<a class="el" href="classscripting_1_1NodeProxy.html">NodeProxy</a> &amp;proxy, const luabridge::LuaRef &amp;key, const luabridge::LuaRef &amp;value, lua_State *l) -&gt; luabridge::LuaRef</td></tr>
@@ -227,7 +230,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>scripting</b></li><li class="navelem"><a href="node__proxy_8cpp.html">node_proxy.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

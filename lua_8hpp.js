@@ -80,7 +80,7 @@ var lua_8hpp =
     [ "toast::lua::_detail::structField", "namespacetoast_1_1lua_1_1__detail.html#accd9c4931c7aab2f45cc44ece911d647", null ],
     [ "toast::lua::_detail::registerAny", "namespacetoast_1_1lua_1_1__detail.html#acc046d4ced8c8a3d0a8cc60c49038506", null ],
     [ "toast::lua::_detail::registerStruct", "namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f", null ],
-    [ "toast::lua::_detail::invoke", "namespacetoast_1_1lua_1_1__detail.html#a6b8eb071e22eb103dd37f5cf6377c905", null ],
+    [ "toast::lua::_detail::invoke", "namespacetoast_1_1lua_1_1__detail.html#a9d524910c51bd2c08bfab688fb8db85c", null ],
     [ "toast::lua::_detail::stubParams", "namespacetoast_1_1lua_1_1__detail.html#a6f163ffec807fb0bf20fc5262b66a187", null ],
     [ "toast::lua::_detail::registerAnyConverter", "namespacetoast_1_1lua_1_1__detail.html#ac458e6f19fc26a37ef4a9429e0ed56ad", null ],
     [ "toast::lua::nodeProperty", "namespacetoast_1_1lua.html#a784f37e9f9585123b72d2cad4cefd7bb", null ],

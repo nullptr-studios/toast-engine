@@ -1,29 +1,35 @@
 <map id="editor::WorkspaceHost" name="editor::WorkspaceHost">
-<area shape="rect" id="Node000001" title="The IWorkspaceHost the editor extension creates in init and provides as a service." alt="" coords="813,243,981,270"/>
-<area shape="rect" id="Node000002" href="$classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks." alt="" coords="445,23,618,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="632,24,672,26,713,32,753,43,790,62,814,81,834,104,864,155,884,204,895,243,890,241,879,206,860,157,829,107,810,85,788,67,751,48,712,37,672,31,633,29"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="21,15,146,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="161,27,447,33,443,37,162,32"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="453,75,610,120"/>
-<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="624,90,708,98,750,109,790,126,825,152,854,183,891,243,886,242,850,187,822,156,788,131,749,114,707,103,625,95"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="32,93,135,121"/>
-<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="150,103,454,97,451,102,151,108"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="480,159,582,186"/>
-<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="597,173,690,182,790,203,834,220,874,242,869,242,832,225,788,208,689,187,598,178"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="455,212,608,240"/>
-<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="623,231,815,249,810,250,624,236"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="17,212,150,240"/>
-<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="165,223,456,224,453,228,166,228"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="486,264,577,292"/>
-<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="592,281,685,285,789,280,850,270,845,272,789,285,685,290,593,286"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="447,316,616,378"/>
-<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="630,343,709,335,788,316,836,294,875,272,879,270,839,298,790,321,710,340,631,348"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="5,436,162,464"/>
-<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="102,422,137,385,160,367,185,354,251,335,320,326,387,326,449,333,444,334,387,331,321,332,252,340,187,359,163,372,141,389,106,425"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="429,402,634,498"/>
-<area shape="poly" id="edge12_Node000013_Node000012" title=" " alt="" coords="177,447,429,447,427,452,177,452"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="432,526,631,605"/>
-<area shape="poly" id="edge14_Node000014_Node000012" title=" " alt="" coords="104,473,140,513,162,531,187,545,247,564,311,574,374,577,434,578,429,578,374,583,311,580,246,569,185,550,159,535,136,516,102,478"/>
-<area shape="poly" id="edge11_Node000001_Node000013" title=" " alt="" coords="648,427,719,404,788,371,819,347,846,319,885,272,889,269,850,323,822,351,790,376,721,409,650,432"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="645,533,719,501,755,479,787,454,826,408,856,355,877,306,890,272,894,269,882,308,861,357,831,411,791,458,758,484,722,506,646,538"/>
+<area shape="rect" id="Node000001" title="The IWorkspaceHost the editor extension creates in init and provides as a service." alt="" coords="850,272,1018,300"/>
+<area shape="rect" id="Node000002" href="$classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks." alt="" coords="482,9,654,37"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="669,15,710,18,751,26,791,40,828,61,853,84,874,111,905,171,924,229,933,273,928,270,919,230,900,173,869,114,849,88,824,65,789,45,750,31,709,24,670,20"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="21,36,146,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="160,43,483,26,480,30,162,48"/>
+<area shape="rect" id="Node000005" href="$classeditor_1_1ICaptureHooks.html" title="The editor&#39;s service for capture hooks." alt="" coords="487,64,650,92"/>
+<area shape="poly" id="edge4_Node000005_Node000003" title=" " alt="" coords="147,66,186,72,265,79,346,82,488,81,484,84,346,88,265,85,185,77,149,70"/>
+<area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="664,63,706,63,748,68,789,78,827,97,850,115,870,137,901,186,921,234,932,272,927,271,916,236,896,188,866,140,847,119,825,101,787,83,747,73,705,68,666,68"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="490,117,646,162"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="661,126,702,126,744,130,787,140,827,156,862,181,891,212,928,272,923,271,887,216,859,185,825,160,786,145,744,136,702,132,662,131"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="32,143,135,170"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="149,156,285,157,442,152,492,149,487,151,442,157,285,162,151,161"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="517,188,620,216"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="634,202,727,212,827,233,871,250,911,271,906,272,869,255,825,238,726,217,636,207"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="492,240,645,268"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="660,259,852,278,847,280,661,264"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="17,240,150,268"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="164,251,493,252,490,256,166,256"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="523,292,614,320"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="629,310,722,314,826,310,887,299,882,301,826,315,722,320,630,315"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="484,344,652,406"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="667,371,746,363,825,344,873,323,911,301,916,299,876,327,827,349,746,368,668,376"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="5,521,162,549"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="92,505,105,474,125,439,151,406,184,380,221,363,259,352,339,341,416,344,486,354,481,356,415,349,339,347,260,357,223,368,187,384,155,409,129,442,110,477,97,507"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="466,430,671,526"/>
+<area shape="poly" id="edge14_Node000014_Node000013" title=" " alt="" coords="135,514,185,501,258,489,331,482,468,477,463,479,332,487,258,495,186,506,138,518"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="469,555,668,633"/>
+<area shape="poly" id="edge16_Node000015_Node000013" title=" " alt="" coords="112,556,147,580,186,598,258,613,332,618,404,615,471,611,465,612,404,621,332,623,258,618,185,603,144,585,112,562"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="466,674,671,770"/>
+<area shape="poly" id="edge18_Node000016_Node000013" title=" " alt="" coords="90,562,102,606,120,654,148,701,166,721,187,738,219,754,254,765,289,771,326,773,398,768,462,757,468,756,399,773,326,778,289,776,252,770,217,759,184,742,162,725,143,705,115,657,97,607,89,567"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="685,455,757,432,825,399,856,376,883,348,921,302,926,299,887,352,859,380,827,404,759,437,687,460"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="682,561,756,529,792,508,824,482,863,436,893,384,914,335,927,302,931,298,919,337,898,386,868,439,828,486,795,512,759,534,684,566"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="684,682,759,643,793,617,824,588,851,552,873,511,890,469,904,427,921,351,930,302,933,298,927,352,909,429,895,471,877,514,855,554,828,591,797,621,761,647,686,687"/>
 </map>

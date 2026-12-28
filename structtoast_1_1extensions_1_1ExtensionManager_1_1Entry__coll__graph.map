@@ -30,8 +30,8 @@
 <area shape="rect" id="Node000015" title=" " alt="" coords="68,728,128,756"/>
 <area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="143,741,264,743,408,738,455,734,451,737,409,743,264,748,145,746"/>
 <area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="573,910,671,865,782,806,828,775,868,748,872,745,831,779,784,811,674,870,576,915"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="48,975,148,1002"/>
-<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="162,984,278,977,408,960,479,946,474,948,409,966,278,982,164,989"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="73,975,123,1002"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="137,985,259,978,408,960,479,946,474,948,409,966,260,983,139,990"/>
 <area shape="rect" id="Node000018" href="$classtoast_1_1Extension.html" title="Base class of the one object every extension library exports." alt="" coords="35,1052,161,1080"/>
 <area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="176,1070,287,1072,348,1069,408,1061,524,1036,570,1022,612,1006,651,985,691,959,781,884,814,849,843,811,884,748,888,744,847,814,818,853,785,888,694,963,654,990,614,1011,572,1027,525,1041,409,1066,349,1074,287,1078,177,1076"/>
 <area shape="poly" id="edge20_Node000016_Node000018" title=" " alt="" coords="176,1060,288,1045,349,1031,408,1011,436,997,464,979,506,948,510,945,467,983,439,1001,410,1016,351,1036,289,1050,178,1065"/>

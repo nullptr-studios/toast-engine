@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="533" data-view-height="104" data-section-id="dynsection-9">
+<svg id="graph" class="graph" data-view-width="533" data-view-height="104" data-section-id="dynsection-13">
 <g id="viewport">
 <title>logging::_detail::resolveLine</title>
 <!-- Node1 -->
@@ -113,19 +113,19 @@
 </a>
 </g>
 </g>
-<!-- Node37 -->
-<g id="Node000037" class="node">
-<title>Node37</title>
-<g id="a_Node000037"><a xlink:href="namespacelogging.html#ad056346234b0083926239a49efd834a3" target="_top" xlink:title="Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them.">
+<!-- Node38 -->
+<g id="Node000038" class="node">
+<title>Node38</title>
+<g id="a_Node000038"><a xlink:href="namespacelogging.html#ad056346234b0083926239a49efd834a3" target="_top" xlink:title="Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them.">
 <polygon fill="#fff0f0" stroke="red" points="148,-20.75 0,-20.75 0,0 148,0 148,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="74" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">logging::warmUpBacktrace</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node37 -->
-<g id="edge5_Node000002_Node000037" class="edge">
-<title>Node2&#45;&gt;Node37</title>
-<g id="a_edge5_Node000002_Node000037"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node38 -->
+<g id="edge5_Node000002_Node000038" class="edge">
+<title>Node2&#45;&gt;Node38</title>
+<g id="a_edge5_Node000002_Node000038"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M176.31,-25.8C166.3,-24.28 156.14,-22.73 146.31,-21.23"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="175.61,-29.24 186.02,-27.28 176.67,-22.32 175.61,-29.24"/>
 </a>
@@ -140,10 +140,10 @@
 </a>
 </g>
 </g>
-<!-- Node37&#45;&gt;Node37 -->
-<g id="edge6_Node000037_Node000037" class="edge">
-<title>Node37&#45;&gt;Node37</title>
-<g id="a_edge6_Node000037_Node000037"><a xlink:title=" ">
+<!-- Node38&#45;&gt;Node38 -->
+<g id="edge6_Node000038_Node000038" class="edge">
+<title>Node38&#45;&gt;Node38</title>
+<g id="a_edge6_Node000038_Node000038"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M106.71,-32.24C102.37,-36.08 91.47,-38.75 74,-38.75 42.05,-38.75 32.07,-29.81 44.05,-21.15"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="110.12,-31.48 104.32,-22.62 103.33,-33.17 110.12,-31.48"/>
 </a>

@@ -10,8 +10,8 @@
 <area shape="poly" id="edge17_Node000001_Node000029" title=" " alt="" coords="108,566,219,523,216,528,111,570"/>
 <area shape="rect" id="Node000037" href="$classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave." alt="" coords="215,709,368,754"/>
 <area shape="poly" id="edge24_Node000001_Node000037" title=" " alt="" coords="93,594,246,699,242,702,93,599"/>
-<area shape="rect" id="Node000228" href="$classtoast_1_1INodeOwner.html#a005907f8a1e71f5fd8aaaa618946e97e" title="Recomputes the world transform of every Node3D under root, parents first." alt="" coords="216,873,366,918"/>
-<area shape="poly" id="edge28_Node000001_Node000228" title=" " alt="" coords="80,594,125,669,187,765,263,861,257,862,182,768,121,672,80,599"/>
+<area shape="rect" id="Node000243" href="$classtoast_1_1INodeOwner.html#a005907f8a1e71f5fd8aaaa618946e97e" title="Recomputes the world transform of every Node3D under root, parents first." alt="" coords="216,873,366,918"/>
+<area shape="poly" id="edge28_Node000001_Node000243" title=" " alt="" coords="80,594,125,669,187,765,263,861,257,862,182,768,121,672,80,599"/>
 <area shape="rect" id="Node000003" href="$classtoast_1_1TickScheduler.html#ad1b4ad1c9667bcd0c4a6e82b6b455e47" title="Rebuilds the schedule from scratch, see the class description for the steps." alt="" coords="1005,397,1158,442"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="955,441,992,436,987,438,957,446"/>
 <area shape="rect" id="Node000018" href="$classtoast_1_1INodeOwner.html#a4d87e23e4ba5f95aea9dad565bb7f415" title="Calls fn with every control block, live or dead; hold nodes_mutex while calling it." alt="" coords="1006,491,1156,535"/>
@@ -45,13 +45,13 @@
 <area shape="poly" id="edge21_Node000032_Node000002" title=" " alt="" coords="650,464,698,465,693,467,652,469"/>
 <area shape="rect" id="Node000038" href="$classscripting_1_1ScriptDispatch.html#ac9d818c9acc76d9a0a9b047873f18b20" title="Runs queued jobs until the queue is empty or max_rounds batches have run." alt="" coords="465,675,644,719"/>
 <area shape="poly" id="edge25_Node000037_Node000038" title=" " alt="" coords="368,719,452,710,447,712,369,724"/>
-<area shape="rect" id="Node000223" href="$classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it." alt="" coords="478,744,631,789"/>
-<area shape="poly" id="edge26_Node000037_Node000223" title=" " alt="" coords="368,739,465,753,460,755,369,744"/>
-<area shape="rect" id="Node000225" href="$classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" title="Runs one wave through runJobs() and waits for it." alt="" coords="478,813,631,858"/>
-<area shape="poly" id="edge27_Node000037_Node000225" title=" " alt="" coords="340,752,447,799,467,808,461,808,445,803,340,757"/>
+<area shape="rect" id="Node000238" href="$classtoast_1_1TickScheduler.html#ae570b1459a298535486ceaec9e2da163" title="Returns the plan for a wave, replanning only when script placement changed in a way that breaks it." alt="" coords="478,744,631,789"/>
+<area shape="poly" id="edge26_Node000037_Node000238" title=" " alt="" coords="368,739,465,753,460,755,369,744"/>
+<area shape="rect" id="Node000240" href="$classtoast_1_1TickScheduler.html#ad7708834a5c4f0d466813ffb401ff9b1" title="Runs one wave through runJobs() and waits for it." alt="" coords="478,813,631,858"/>
+<area shape="poly" id="edge27_Node000037_Node000240" title=" " alt="" coords="340,752,447,799,467,808,461,808,445,803,340,757"/>
 <area shape="rect" id="Node000036" href="$node_8hpp.html#a762f455ff9d0f194c202c5a00bc9f616" title="Casts a node to a reflected type, checking with the type&#39;s NodeInfo instead of RTTI." alt="" coords="506,958,603,986"/>
-<area shape="poly" id="edge29_Node000228_Node000036" title=" " alt="" coords="367,915,494,954,489,954,367,920"/>
-<area shape="rect" id="Node000229" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="446,882,663,910"/>
-<area shape="poly" id="edge31_Node000228_Node000229" title=" " alt="" coords="367,893,433,895,428,896,367,898"/>
+<area shape="poly" id="edge29_Node000243_Node000036" title=" " alt="" coords="367,915,494,954,489,954,367,920"/>
+<area shape="rect" id="Node000244" href="$classtoast_1_1Node3D.html#a53b4d9c262b2653fb6a1ff1157ab2e92" title="Reconciles local and world values with the matrices." alt="" coords="446,882,663,910"/>
+<area shape="poly" id="edge31_Node000243_Node000244" title=" " alt="" coords="367,893,433,895,428,896,367,898"/>
 <area shape="poly" id="edge30_Node000036_Node000036" title=" " alt="" coords="510,956,503,949,508,939,526,933,555,931,585,934,604,943,598,942,584,939,555,936,527,938,512,943,508,949,515,958"/>
 </map>

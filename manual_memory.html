@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -326,7 +326,7 @@ Backtraces</h2>
 <div class="line">game.dll+0x1a2b3                               module and offset</div>
 <div class="line">0x7ff6a1b2c3d4                                 no module contains the address</div>
 </div><!-- fragment --><p>Leading frames inside the logger itself (<span class="tt"><a class="el" href="namespacelogging.html" title="The engine&#39;s logging front end, the macros below are the usual way in.">logging</a>::...</span>, <span class="tt">Logger::...</span>, the <span class="tt">toast_*</span> C entry points) are dropped, so a trace starts at the code that logged. Logger frames deeper in the stack are kept.</p>
-<p>The first error of a session can take noticeably long on Windows, because dbghelp loads PDBs lazily. The logger warms up by resolving one frame when it starts, but each new module still pays once. After an extension hot reload the engine clears the cache and makes dbghelp release every PDB it holds, so the rebuilt PDB can be written. The release is a brute-force walk over possible dbghelp session handles; it's ugly, and it's the only way we found to free the file.</p>
+<p>The first error of a session can take noticeably long on Windows, because dbghelp loads PDBs lazily. The logger warms up by resolving one frame when it starts, but each new module still pays once. After an extension hot reload the engine clears the cache and makes dbghelp release every PDB it holds, so the rebuilt PDB can be written. The release is a brute-force walk over possible dbghelp session handles; it's ugly, and it's the only way we found to free the file. The next line that needs a module loads its PDB again: from the path in the DLL, or from the DLL's folder or the <span class="tt">pdb/</span> in it.</p>
 <h2 class="doxsection"><a class="anchor" id="breaking-into-the-debugger-1"></a>
 Breaking into the debugger</h2>
 <p>Build with <span class="tt">TOAST_BREAK_ON_ERROR</span> defined and every <span class="tt"><a class="el" href="log_8hpp.html#a293821ed69c038c635ffd476cf37b34e" title="Logs at error level and flushes to the log server before continuing.">TOAST_ERROR</a></span> and <span class="tt"><a class="el" href="log_8hpp.html#a2e36d1aeba4992f54d434dc3b7e6238d" title="Logs at critical level, flushes, then calls std::abort().">TOAST_CRITICAL</a></span> breaks into an attached debugger on the line that logged. With no debugger attached, nothing happens. The check is <span class="tt">IsDebuggerPresent</span> on Windows, a non-zero <span class="tt">TracerPid</span> in <span class="tt">/proc/self/status</span> on Linux, and the <span class="tt">P_TRACED</span> flag on macOS, cached for 250 ms so a burst of errors doesn't query the OS each time. <span class="tt">TOAST_NO_BREAK=1</span> turns breaking off without a rebuild; it's read once, when the engine library loads.</p>
@@ -356,7 +356,7 @@ Running external tools</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

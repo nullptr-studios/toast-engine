@@ -1,0 +1,16 @@
+<map id="scripting::debug::BreakpointTable::bind" name="scripting::debug::BreakpointTable::bind">
+<area shape="rect" id="Node000001" title="Finds the line a line breakpoint stops on." alt="" coords="510,115,714,159"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1BreakpointTable.html#adbe3811c471c94b9ccfee0d1cae7b2c8" title="Builds a new Snapshot from the requests and hands it to the hooks, keeping hit counts." alt="" coords="258,84,462,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="492,123,463,121,462,116,497,122"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1BreakpointTable.html#a060b3c5f9c57df76713f4e5a0a11bc4a" title="Reads a source again and binds its breakpoints to the new text." alt="" coords="5,5,210,50"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="551,107,509,90,461,74,397,59,331,48,210,35,210,30,332,43,398,54,463,69,511,85,557,108"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1BreakpointTable.html#a69ce9ce11a3b28dc8e73d08533c8583c" title="Replaces every function breakpoint." alt="" coords="5,144,210,189"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="494,146,210,163,210,158,496,141"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1debug_1_1BreakpointTable.html#a0e156d67301c50d363a5d13f06ba958a" title="Replaces the line breakpoints of one source." alt="" coords="5,213,210,258"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="496,162,211,218,210,213,495,157"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1BreakpointTable.html#a06d115bfd3bcffbf86be183431955650" title="Drops everything." alt="" coords="5,75,210,119"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,103,211,103,210,98,245,101"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="269,80,182,53,182,48,274,78"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="246,134,205,146,203,141,251,132"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="317,137,267,173,211,203,183,215,181,210,208,199,264,168,312,139"/>
+</map>

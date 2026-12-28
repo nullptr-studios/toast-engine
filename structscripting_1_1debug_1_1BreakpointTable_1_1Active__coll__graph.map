@@ -1,0 +1,13 @@
+<map id="scripting::debug::BreakpointTable::Active" name="scripting::debug::BreakpointTable::Active">
+<area shape="rect" id="Node000001" title="A bound breakpoint." alt="" coords="107,268,311,313"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1debug_1_1Breakpoint.html" title="A line breakpoint as the client asked for it." alt="" coords="5,159,210,187"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,196,193,267,187,268,128,201"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="31,5,69,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="56,46,68,85,82,126,101,158,95,159,77,128,63,87,55,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="94,5,180,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="133,46,113,160,107,158,130,50"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="234,151,387,195"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="284,206,229,270,226,266,279,208"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="232,5,388,33"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="312,47,313,151,308,149,308,51"/>
+</map>

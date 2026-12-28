@@ -72,38 +72,38 @@
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="namespacelogging_1_1__detail.html#a0b912d3076511e1aa5dd7a9c401c8505" target="_top" xlink:title="Returns true for frames inside the logging machinery itself.">
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="namespacelogging_1_1__detail.html#a0b912d3076511e1aa5dd7a9c401c8505" target="_top" xlink:title="Returns true for frames inside the logging machinery itself.">
 <polygon fill="white" stroke="#666666" points="460.5,-72.12 322.25,-72.12 322.25,-38.62 460.5,-38.62 460.5,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="330.25" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">logging::_detail::isLogger</text>
 <text xml:space="preserve" text-anchor="middle" x="391.38" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">Frame</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node10 -->
-<g id="edge5_Node000002_Node000010" class="edge">
-<title>Node2&#45;&gt;Node10</title>
-<g id="a_edge5_Node000002_Node000010"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node12 -->
+<g id="edge5_Node000002_Node000012" class="edge">
+<title>Node2&#45;&gt;Node12</title>
+<g id="a_edge5_Node000002_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M279.86,-55.38C289.85,-55.38 300.2,-55.38 310.38,-55.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="310.25,-58.88 320.25,-55.38 310.25,-51.88 310.25,-58.88"/>
 </a>
 </g>
 </g>
-<!-- Node11 -->
-<g id="Node000011" class="node">
-<title>Node11</title>
-<g id="a_Node000011"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/min.html#" xlink:title=" ">
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/min.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="419.25,-20.75 363.5,-20.75 363.5,0 419.25,0 419.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="391.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::min</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node11 -->
-<g id="edge7_Node000002_Node000011" class="edge">
-<title>Node2&#45;&gt;Node11</title>
-<g id="a_edge7_Node000002_Node000011"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node13 -->
+<g id="edge7_Node000002_Node000013" class="edge">
+<title>Node2&#45;&gt;Node13</title>
+<g id="a_edge7_Node000002_Node000013"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M253.68,-44.6C283.66,-37.09 323.29,-27.17 352.16,-19.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="352.72,-23.41 361.57,-17.59 351.02,-16.62 352.72,-23.41"/>
 </a>
@@ -118,10 +118,10 @@
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node10 -->
-<g id="edge6_Node000010_Node000010" class="edge">
-<title>Node10&#45;&gt;Node10</title>
-<g id="a_edge6_Node000010_Node000010"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node12 -->
+<g id="edge6_Node000012_Node000012" class="edge">
+<title>Node12&#45;&gt;Node12</title>
+<g id="a_edge6_Node000012_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M358.7,-72.54C353.15,-81.74 364.04,-90.12 391.38,-90.12 406.75,-90.12 416.92,-87.47 421.89,-83.51"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="425.26,-84.51 423.76,-74.02 418.39,-83.16 425.26,-84.51"/>
 </a>

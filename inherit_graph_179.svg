@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structlog__server_1_1__detail_1_1SlistGuard.html" target="_top" xlink:title=" ">
+<g id="a_Node000000"><a xlink:href="structlog__server_1_1__detail_1_1FileSource.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="106,-33.5 0,-33.5 0,0 106,0 106,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">log_server::_detail</text>
-<text xml:space="preserve" text-anchor="middle" x="53" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::SlistGuard</text>
+<text xml:space="preserve" text-anchor="middle" x="53" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::FileSource</text>
 </a>
 </g>
 </g>

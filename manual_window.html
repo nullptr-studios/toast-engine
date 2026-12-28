@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -135,7 +135,94 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('manual_window.
 <div class="textblock"><p>The engine owns at most one window, and only when the host asks for it. The player calls <span class="tt"><a class="el" href="engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf" title="Opens the game window, the player skips this with --headless; the editor never calls it.">toast_create_window()</a></span> right after <span class="tt"><a class="el" href="engine_8cpp.html#a73f5e5ee4485856d35c9539e2e375443" title="Opens the project and starts every subsystem, see toast::Engine::init().">toast_init()</a></span>. The editor never does: it draws its viewports in its own UI and forwards their input to the engine as events. That single fact explains most of this page, so keep it in mind. Code that talks to the window has to work when there isn't one.</p>
 <h2 class="doxsection"><a class="anchor" id="the-window-the-player-makes"></a>
 The window the player makes</h2>
-<p><span class="tt">toast_create_window(title)</span> makes an SDL3 window of 1600x900 with the <span class="tt">VULKAN</span>, <span class="tt">RESIZABLE</span> and <span class="tt">HIGH_PIXEL_DENSITY</span> flags. An empty title means "use the project's name". The window starts hidden. Every extension's <span class="tt">windowCreated()</span> hook runs next, which is where a renderer builds its surface and swapchain, and only then does the window appear. That way the first frame anyone sees is a real one and not a blank white rectangle.</p>
+<p><span class="tt">toast_create_window(title)</span> makes an SDL3 window. It starts hidden. Every extension's <span class="tt">windowCreated()</span> hook runs next, which is where a renderer builds its swapchain or context, and only then does the window appear. That way the first frame anyone sees is a real one and not a blank white rectangle.</p>
+<p>An empty title means "use the one in the settings". A title you do pass is shown exactly as it is, and stays.</p>
+<h3 class="doxsection"><a class="anchor" id="how-it-opens"></a>
+How it opens</h3>
+<p>You choose the size and the title in <b>Project Settings &gt; Game &gt; Window</b>. They're saved in <span class="tt">config/window.toml</span> and ship with the game:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Setting  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone"></th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">window.title</span>  </td><td class="markdownTableBodyNone"><span class="tt">$project v$version ($fpsfps)</span>  </td><td class="markdownTableBodyNone">Text for the title bar, see below  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">window.width</span>, <span class="tt">window.height</span>  </td><td class="markdownTableBodyNone">1600, 900  </td><td class="markdownTableBodyNone">Size of the window when it isn't maximized or fullscreen  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">window.mode</span>  </td><td class="markdownTableBodyNone"><span class="tt">windowed</span>  </td><td class="markdownTableBodyNone"><span class="tt">windowed</span>, <span class="tt">maximized</span> or <span class="tt">fullscreen</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">window.resizable</span>  </td><td class="markdownTableBodyNone">true  </td><td class="markdownTableBodyNone">Whether the player can drag the edges  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">window.borderless</span>  </td><td class="markdownTableBodyNone">false  </td><td class="markdownTableBodyNone">Leaves out the title bar and the frame  </td></tr>
+</table>
+<p>All of them except the title are read once, when the window is made, so a change needs a restart. The editor doesn't use any of them. For a game started with F6 it only replaces the title, with "Play" and the name of the scene.</p>
+<p>The title can have variables in it:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Variable  </th><th class="markdownTableHeadNone">Becomes  </th><th class="markdownTableHeadNone">For example  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">$project</span>  </td><td class="markdownTableBodyNone">The project's name  </td><td class="markdownTableBodyNone"><span class="tt">Pong</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">$version</span>  </td><td class="markdownTableBodyNone">The project's version  </td><td class="markdownTableBodyNone"><span class="tt">1.0.0</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">$author</span>  </td><td class="markdownTableBodyNone">The project's author  </td><td class="markdownTableBodyNone"><span class="tt">Ana</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">$id</span>  </td><td class="markdownTableBodyNone">The project's id  </td><td class="markdownTableBodyNone"><span class="tt">com.game.pong</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">$engine_version</span>  </td><td class="markdownTableBodyNone">The version of Toast Engine  </td><td class="markdownTableBodyNone"><span class="tt">3.0.0</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">$fps</span>  </td><td class="markdownTableBodyNone">Ticks per second, averaged over the last half second  </td><td class="markdownTableBodyNone"><span class="tt">143.8</span>  </td></tr>
+</table>
+<p>They're replaced wherever they appear, even in the middle of a word, so <span class="tt">$fpsfps</span> gives <span class="tt">143.8fps</span>. Anything else that starts with a <span class="tt">$</span> is left alone. If the setting is empty, the title is the project's name.</p>
+<dl class="section note"><dt>Note</dt><dd>The frame rate in the title is there to help you during development. Before you ship, set the title to <span class="tt">$project</span>.</dd></dl>
+<h3 class="doxsection"><a class="anchor" id="choosing-what-draws-into-it"></a>
+Choosing what draws into it</h3>
+<p>A window can only be used with the graphics API it was made for. The engine makes one for Vulkan unless your renderer asks for something else. Do that in <span class="tt">init()</span>, because the window is made right after it.</p>
+<p>For OpenGL, say which version you want, and create the context when the window is there:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> Renderer::init(<a class="code hl_class" href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a>&amp;) {</div>
+<div class="line">    <a class="code hl_function" href="window_8hpp.html#a4341e5da0f64338dcd33e5b413012e00">toast::window::requestOpenGL</a>({.major = 4, .minor = 1});</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> Renderer::windowCreated(<a class="code hl_class" href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a>&amp;) {</div>
+<div class="line">    m_context = <a class="code hl_function" href="window_8hpp.html#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a>();</div>
+<div class="line">    <span class="keyword">auto</span>* get_string = <span class="keyword">reinterpret_cast&lt;</span>PFNGLGETSTRINGPROC<span class="keyword">&gt;</span>(<a class="code hl_function" href="window_8hpp.html#a72a6792d3d921d33677d58f35acd2278">toast::window::glProcAddress</a>(<span class="stringliteral">&quot;glGetString&quot;</span>));</div>
+<div class="line">    <a class="code hl_function" href="window_8hpp.html#ad68f374f7ff8e3a4c8f7612d490dad4f">toast::window::setSwapInterval</a>(1);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> Renderer::tick(<a class="code hl_class" href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a>&amp;) {</div>
+<div class="line">    <span class="comment">// ... draw ...</span></div>
+<div class="line">    <a class="code hl_function" href="window_8hpp.html#a1493eb182b37caf95168e51e82243322">toast::window::swapBuffers</a>();</div>
+<div class="line">}</div>
+<div class="ttc" id="aclasstoast_1_1ExtensionContext_html"><div class="ttname"><a href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a></div><div class="ttdoc">What the engine hands your Extension in every hook: who you are and where your files are.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00122">extension.hpp:122</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_a1493eb182b37caf95168e51e82243322"><div class="ttname"><a href="window_8hpp.html#a1493eb182b37caf95168e51e82243322">toast::window::swapBuffers</a></div><div class="ttdeci">void swapBuffers()</div><div class="ttdoc">Shows what OpenGL drew in the window; does nothing when there&#39;s no window.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00360">window_graphics.cpp:360</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_a4341e5da0f64338dcd33e5b413012e00"><div class="ttname"><a href="window_8hpp.html#a4341e5da0f64338dcd33e5b413012e00">toast::window::requestOpenGL</a></div><div class="ttdeci">auto requestOpenGL(const OpenGlConfig &amp;config={}) -&gt; bool</div><div class="ttdoc">Asks for a window that OpenGL can draw into.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00259">window_graphics.cpp:259</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_a72a6792d3d921d33677d58f35acd2278"><div class="ttname"><a href="window_8hpp.html#a72a6792d3d921d33677d58f35acd2278">toast::window::glProcAddress</a></div><div class="ttdeci">auto glProcAddress(const char *name) -&gt; void *</div><div class="ttdoc">Looks up an OpenGL function by name, with the signature that loaders such as glad expect.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00356">window_graphics.cpp:356</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_ac6e73a55818b13fee70b2c7e383a3c64"><div class="ttname"><a href="window_8hpp.html#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a></div><div class="ttdeci">auto createGlContext() -&gt; void *</div><div class="ttdoc">Creates an OpenGL context and makes it current on the calling thread.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00276">window_graphics.cpp:276</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_ad68f374f7ff8e3a4c8f7612d490dad4f"><div class="ttname"><a href="window_8hpp.html#ad68f374f7ff8e3a4c8f7612d490dad4f">toast::window::setSwapInterval</a></div><div class="ttdeci">auto setSwapInterval(i32 interval) -&gt; bool</div><div class="ttdoc">Sets how many screen refreshes swapBuffers() waits for, on the current context.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00367">window_graphics.cpp:367</a></div></div>
+</div><!-- fragment --><p>Direct3D and Metal make their own swapchain and only want the system's window. Ask for a plain one:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> Renderer::init(<a class="code hl_class" href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a>&amp;) {</div>
+<div class="line">    <a class="code hl_function" href="window_8hpp.html#acf02670a7d04297cd985b22dff6b0f4d">toast::window::requestPlain</a>();</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> Renderer::windowCreated(<a class="code hl_class" href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a>&amp;) {</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_struct" href="structtoast_1_1window_1_1NativeHandle.html">toast::window::NativeHandle</a> handle = <a class="code hl_function" href="window_8hpp.html#a3b2d7826f393c2fe013e7a26dcfd7f25">toast::window::nativeHandle</a>();</div>
+<div class="line">    createSwapchain(<span class="keyword">static_cast&lt;</span>HWND<span class="keyword">&gt;</span>(handle.<a class="code hl_variable" href="structtoast_1_1window_1_1NativeHandle.html#a33d582a2387d7c1e4ba478abd5947939">window</a>));</div>
+<div class="line">}</div>
+<div class="ttc" id="astructtoast_1_1window_1_1NativeHandle_html"><div class="ttname"><a href="structtoast_1_1window_1_1NativeHandle.html">toast::window::NativeHandle</a></div><div class="ttdoc">The operating system&#39;s own handles for the window.</div><div class="ttdef"><b>Definition</b> <a href="window_8hpp_source.html#l00251">window.hpp:251</a></div></div>
+<div class="ttc" id="astructtoast_1_1window_1_1NativeHandle_html_a33d582a2387d7c1e4ba478abd5947939"><div class="ttname"><a href="structtoast_1_1window_1_1NativeHandle.html#a33d582a2387d7c1e4ba478abd5947939">toast::window::NativeHandle::window</a></div><div class="ttdeci">void * window</div><div class="ttdoc">HWND, X11 Window, wl_surface* or NSWindow*</div><div class="ttdef"><b>Definition</b> <a href="window_8hpp_source.html#l00253">window.hpp:253</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_a3b2d7826f393c2fe013e7a26dcfd7f25"><div class="ttname"><a href="window_8hpp.html#a3b2d7826f393c2fe013e7a26dcfd7f25">toast::window::nativeHandle</a></div><div class="ttdeci">auto nativeHandle() -&gt; NativeHandle</div><div class="ttdoc">Returns the window&#39;s native handles, for creating a swapchain.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00371">window_graphics.cpp:371</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_acf02670a7d04297cd985b22dff6b0f4d"><div class="ttname"><a href="window_8hpp.html#acf02670a7d04297cd985b22dff6b0f4d">toast::window::requestPlain</a></div><div class="ttdeci">auto requestPlain() -&gt; bool</div><div class="ttdoc">Asks for a window with no graphics API attached.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00263">window_graphics.cpp:263</a></div></div>
+</div><!-- fragment --><p>If you compute the picture yourself, a plain window is also what you need. Fill a buffer with <span class="tt">0xXXRRGGBB</span> pixels, top row first, and show it:</p>
+<div class="fragment"><div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> [width, height] = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
+<div class="line">m_pixels.resize(width * height);</div>
+<div class="line"><span class="comment">// ... fill them in ...</span></div>
+<div class="line"><a class="code hl_function" href="window_8hpp.html#ab10d030ae05d8376c7c5374146f92545">toast::window::presentPixels</a>(m_pixels, width, height);</div>
+<div class="ttc" id="aengine_8cpp_html_a55d12e693ca02dbff318df4b868e63f5"><div class="ttname"><a href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a></div><div class="ttdeci">auto pixelSize() -&gt; PixelSize</div><div class="ttdoc">Returns the drawable size in pixels, which is what the swapchain should use.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01145">engine.cpp:1145</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_ab10d030ae05d8376c7c5374146f92545"><div class="ttname"><a href="window_8hpp.html#ab10d030ae05d8376c7c5374146f92545">toast::window::presentPixels</a></div><div class="ttdeci">auto presentPixels(std::span&lt; const u32 &gt; pixels, u32 width, u32 height) -&gt; bool</div><div class="ttdoc">Copies an image to the window and shows it, needs requestPlain().</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00400">window_graphics.cpp:400</a></div></div>
+</div><!-- fragment --><p>There's only one window, so all your extensions have to agree on it. The first one to ask decides. A later request for another API returns false and logs an error, and so does changing your mind in a hot reload, since the window already exists by then. Restart the game in that case.</p>
+<p>On a computer without a driver for the API you asked for, the engine logs the problem and makes a plain window. Check what <span class="tt">createGlContext()</span> or <span class="tt">createVulkanSurface()</span> returns before you use it.</p>
+<p><a class="el" href="tutorial_renderer_opengl.html" title="9. A renderer from scratch (OpenGL)">9. A renderer from scratch (OpenGL)</a>, <a class="el" href="tutorial_renderer_dx12.html" title="9b. The same renderer in DirectX 12">9b. The same renderer in DirectX 12</a> and <a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">9c. A software renderer</a> build a whole renderer on top of each of these.</p>
+<h3 class="doxsection"><a class="anchor" id="taking-longer-to-start"></a>
+Taking longer to start</h3>
 <p>If your extension needs longer than one hook call before it can draw (compiling a few hundred shaders, say), call <span class="tt"><a class="el" href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688" title="Keeps the window hidden after creation until show() is called.">toast::window::holdReveal()</a></span> from <span class="tt">windowCreated()</span> and <span class="tt"><a class="el" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c" title="Shows the window, cancels holdReveal().">toast::window::show()</a></span> once you're ready. While you work, <span class="tt"><a class="el" href="engine_8cpp.html#a898e453d48968d9dd71e83ef0773f147" title="Reports loading progress to the player&#39;s startup splash or overlay.">toast::window::startupProgress()</a></span> puts up a small splash with a progress bar:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="window_8hpp.html">toast/window/window.hpp</a>&gt;</span></div>
 <div class="line"> </div>
@@ -152,11 +239,10 @@ The window the player makes</h2>
 <div class="line">    <a class="code hl_function" href="engine_8cpp.html#ad502d5ee62184673a28c5fc4dc55d26d">toast::window::endStartupProgress</a>();</div>
 <div class="line">    <a class="code hl_function" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c">toast::window::show</a>();</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasstoast_1_1ExtensionContext_html"><div class="ttname"><a href="classtoast_1_1ExtensionContext.html">toast::ExtensionContext</a></div><div class="ttdoc">What the engine hands your Extension in every hook: who you are and where your files are.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00122">extension.hpp:122</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_a749271a101b981be8a2a75f1cd801688"><div class="ttname"><a href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688">toast::window::holdReveal</a></div><div class="ttdeci">void holdReveal()</div><div class="ttdoc">Keeps the window hidden after creation until show() is called.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01190">engine.cpp:1190</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_a80c25e7c0df4cdfcc0b501f6082d842c"><div class="ttname"><a href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c">toast::window::show</a></div><div class="ttdeci">void show()</div><div class="ttdoc">Shows the window, cancels holdReveal().</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01194">engine.cpp:1194</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_a898e453d48968d9dd71e83ef0773f147"><div class="ttname"><a href="engine_8cpp.html#a898e453d48968d9dd71e83ef0773f147">toast::window::startupProgress</a></div><div class="ttdeci">void startupProgress(std::string_view title, usize finished, usize total, std::span&lt; const std::string &gt; active, bool overlay)</div><div class="ttdoc">Reports loading progress to the player&#39;s startup splash or overlay.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01203">engine.cpp:1203</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_ad502d5ee62184673a28c5fc4dc55d26d"><div class="ttname"><a href="engine_8cpp.html#ad502d5ee62184673a28c5fc4dc55d26d">toast::window::endStartupProgress</a></div><div class="ttdeci">void endStartupProgress()</div><div class="ttdoc">Hides the splash or overlay started by startupProgress().</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01226">engine.cpp:1226</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_a749271a101b981be8a2a75f1cd801688"><div class="ttname"><a href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688">toast::window::holdReveal</a></div><div class="ttdeci">void holdReveal()</div><div class="ttdoc">Keeps the window hidden after creation until show() is called.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01229">engine.cpp:1229</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_a80c25e7c0df4cdfcc0b501f6082d842c"><div class="ttname"><a href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c">toast::window::show</a></div><div class="ttdeci">void show()</div><div class="ttdoc">Shows the window, cancels holdReveal().</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01233">engine.cpp:1233</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_a898e453d48968d9dd71e83ef0773f147"><div class="ttname"><a href="engine_8cpp.html#a898e453d48968d9dd71e83ef0773f147">toast::window::startupProgress</a></div><div class="ttdeci">void startupProgress(std::string_view title, usize finished, usize total, std::span&lt; const std::string &gt; active, bool overlay)</div><div class="ttdoc">Reports loading progress to the player&#39;s startup splash or overlay.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01242">engine.cpp:1242</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_ad502d5ee62184673a28c5fc4dc55d26d"><div class="ttname"><a href="engine_8cpp.html#ad502d5ee62184673a28c5fc4dc55d26d">toast::window::endStartupProgress</a></div><div class="ttdeci">void endStartupProgress()</div><div class="ttdoc">Hides the splash or overlay started by startupProgress().</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01265">engine.cpp:1265</a></div></div>
 <div class="ttc" id="awindow_8hpp_html"><div class="ttname"><a href="window_8hpp.html">window.hpp</a></div><div class="ttdoc">Window access for extensions.</div></div>
 </div><!-- fragment --><p>The splash is a separate 640x220 window. It only opens once work has been going for 250 ms, so a quick load never flashes it. Closing it quits the engine. Pass <span class="tt">overlay = true</span> and instead of a splash, the engine sends a <span class="tt">StartupProgress</span> event for the editor to draw.</p>
 <p>On Wayland the window can't be hidden and shown again, so it's created visible and <span class="tt">holdReveal()</span> has no effect there.</p>
@@ -173,29 +259,47 @@ stateDiagram-v2
 </pre></p>
 <h2 class="doxsection"><a class="anchor" id="the-window-api"></a>
 The window API</h2>
-<p>Everything is a free function in <span class="tt">toast::window</span>, declared in <span class="tt"><a class="el" href="window_8hpp.html" title="Window access for extensions.">toast/window/window.hpp</a></span>. They're all main thread only. Each one has a "no window" answer, which is what you get in the editor and in a headless player:</p>
+<p>Everything is a free function in <span class="tt">toast::window</span>, declared in <span class="tt"><a class="el" href="window_8hpp.html" title="Window access for extensions.">toast/window/window.hpp</a></span>. They're main thread only, except for <span class="tt">makeGlCurrent()</span>, which is how another thread gets to use a context. Each one has a "no window" answer, which is what you get in the editor and in a headless player:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">What it gives you  </th><th class="markdownTableHeadNone">With no window  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">native()</span>  </td><td class="markdownTableBodyNone">The <span class="tt">SDL_Window*</span>  </td><td class="markdownTableBodyNone">null  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">requestOpenGL(config)</span>, <span class="tt">requestPlain()</span>  </td><td class="markdownTableBodyNone">Choose the kind of window. Call them in <span class="tt">init()</span>  </td><td class="markdownTableBodyNone">true, and nothing else happens  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">graphicsApi()</span>  </td><td class="markdownTableBodyNone">What the window is for: <span class="tt">vulkan</span>, <span class="tt">opengl</span> or <span class="tt">none</span>  </td><td class="markdownTableBodyNone">what was asked for  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">nativeHandle()</span>  </td><td class="markdownTableBodyNone"><span class="tt">{system, window, display}</span>: an <span class="tt">HWND</span>, X11 window, <span class="tt">wl_surface*</span> or <span class="tt">NSWindow*</span>  </td><td class="markdownTableBodyNone"><span class="tt">WindowSystem::none</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">createGlContext()</span>  </td><td class="markdownTableBodyNone">An OpenGL context, already current on this thread  </td><td class="markdownTableBodyNone">a context on a hidden window, for drawing offscreen  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">makeGlCurrent(context)</span>  </td><td class="markdownTableBodyNone">Moves the context to this thread. Null lets go of it  </td><td class="markdownTableBodyNone">the same  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">destroyGlContext(context)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">the same  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">glProcAddress(name)</span>  </td><td class="markdownTableBodyNone">The address of an OpenGL function  </td><td class="markdownTableBodyNone">the same, once there's a context  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">swapBuffers()</span>, <span class="tt">setSwapInterval(interval)</span>  </td><td class="markdownTableBodyNone">Show the frame, and turn vsync on (1) or off (0)  </td><td class="markdownTableBodyNone">does nothing  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">presentPixels(pixels, width, height)</span>  </td><td class="markdownTableBodyNone">Copies an image to the window  </td><td class="markdownTableBodyNone">false  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">pixelSize()</span>  </td><td class="markdownTableBodyNone">Drawable size in physical pixels, for the swapchain  </td><td class="markdownTableBodyNone">0x0  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">displayScale()</span>  </td><td class="markdownTableBodyNone">Content scale: 1.0 at 96 DPI, 2.0 on most high-DPI laptops  </td><td class="markdownTableBodyNone">1.0  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">displayHdr()</span>  </td><td class="markdownTableBodyNone"><span class="tt">{enabled, sdr_white, headroom}</span> for the display the window is on  </td><td class="markdownTableBodyNone">SDR defaults  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">vulkanInstanceExtensions()</span>  </td><td class="markdownTableBodyNone">The instance extensions a surface needs  </td><td class="markdownTableBodyNone">empty  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">createVulkanSurface(instance)</span>  </td><td class="markdownTableBodyNone">A <span class="tt">VkSurfaceKHR</span>, as a <span class="tt"><a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d" title="Unsigned 64-bit integer.">u64</a></span>  </td><td class="markdownTableBodyNone">0  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">destroyVulkanSurface(instance, surface)</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">does nothing  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">setCursor(name)</span>  </td><td class="markdownTableBodyNone"><span class="tt">move</span>, <span class="tt">pointer</span>, <span class="tt">resize</span>, <span class="tt">cross</span>, <span class="tt">text</span>, <span class="tt">wait</span>, <span class="tt">progress</span>, <span class="tt">unavailable</span>; anything else is the arrow  </td><td class="markdownTableBodyNone">does nothing  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">clipboardText()</span>, <span class="tt">setClipboardText(text)</span>  </td><td class="markdownTableBodyNone">The clipboard  </td><td class="markdownTableBodyNone">empty, does nothing  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">setCursor(name)</span>  </td><td class="markdownTableBodyNone"><span class="tt">move</span>, <span class="tt">pointer</span>, <span class="tt">resize</span>, <span class="tt">cross</span>, <span class="tt">text</span>, <span class="tt">wait</span>, <span class="tt">progress</span>, <span class="tt">unavailable</span>; anything else is the arrow  </td><td class="markdownTableBodyNone">does nothing  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">clipboardText()</span>, <span class="tt">setClipboardText(text)</span>  </td><td class="markdownTableBodyNone">The clipboard  </td><td class="markdownTableBodyNone">empty, does nothing  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">startTextInput(x, y, line_height)</span>, <span class="tt">stopTextInput()</span>  </td><td class="markdownTableBodyNone">IME composition with the candidate box near your caret  </td><td class="markdownTableBodyNone">does nothing  </td></tr>
 </table>
 <p>A Vulkan renderer's startup looks like this. The surface comes back as a number so the engine headers don't have to include Vulkan:</p>
@@ -204,9 +308,8 @@ The window API</h2>
 <div class="line"><span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a> raw = <a class="code hl_function" href="engine_8cpp.html#a785466e72233edc62969200dc9e95a32">toast::window::createVulkanSurface</a>(instance);</div>
 <div class="line">VkSurfaceKHR surface = <span class="keyword">reinterpret_cast&lt;</span>VkSurfaceKHR<span class="keyword">&gt;</span>(raw);</div>
 <div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> [width, height] = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
-<div class="ttc" id="aengine_8cpp_html_a55d12e693ca02dbff318df4b868e63f5"><div class="ttname"><a href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a></div><div class="ttdeci">auto pixelSize() -&gt; PixelSize</div><div class="ttdoc">Returns the drawable size in pixels, which is what the swapchain should use.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01106">engine.cpp:1106</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_a785466e72233edc62969200dc9e95a32"><div class="ttname"><a href="engine_8cpp.html#a785466e72233edc62969200dc9e95a32">toast::window::createVulkanSurface</a></div><div class="ttdeci">auto createVulkanSurface(void *instance) -&gt; u64</div><div class="ttdoc">Creates a surface for the window.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01252">engine.cpp:1252</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_ab4cbebd82c1494525d468b96277e3a8d"><div class="ttname"><a href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d">toast::window::vulkanInstanceExtensions</a></div><div class="ttdeci">auto vulkanInstanceExtensions() -&gt; std::vector&lt; const char * &gt;</div><div class="ttdoc">Returns the Vulkan instance extensions the window needs for a surface.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01243">engine.cpp:1243</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_a785466e72233edc62969200dc9e95a32"><div class="ttname"><a href="engine_8cpp.html#a785466e72233edc62969200dc9e95a32">toast::window::createVulkanSurface</a></div><div class="ttdeci">auto createVulkanSurface(void *instance) -&gt; u64</div><div class="ttdoc">Creates a surface for the window.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01291">engine.cpp:1291</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_ab4cbebd82c1494525d468b96277e3a8d"><div class="ttname"><a href="engine_8cpp.html#ab4cbebd82c1494525d468b96277e3a8d">toast::window::vulkanInstanceExtensions</a></div><div class="ttdeci">auto vulkanInstanceExtensions() -&gt; std::vector&lt; const char * &gt;</div><div class="ttdoc">Returns the Vulkan instance extensions the window needs for a surface.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01282">engine.cpp:1282</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_a66e1d499241ccae9a18a20a1f4f0590d"><div class="ttname"><a href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a></div><div class="ttdeci">std::uint64_t u64</div><div class="ttdoc">Unsigned 64-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00023">types.hpp:23</a></div></div>
 </div><!-- fragment --><p>If <span class="tt">raw</span> is 0, you're in the editor or headless. Render offscreen instead; the editor hands you a target through <a class="el" href="editor_extensions_cpp.html" title="The editor&#39;s C++ SDK">its viewport interface</a>. The <a href="https://docs.vulkan.org/guide/latest/wsi.html">Vulkan guide on surfaces</a> covers what to do with the surface once you have it.</p>
 <p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> <span class="tt">displayHdr()</span> has a detail worth knowing. SDL reports HDR as off for a hidden window, which would make a renderer pick an SDR swapchain in <span class="tt">windowCreated()</span> and then never change its mind. So for a hidden window we ask the display instead, and the renderer can pick an HDR swapchain before the window is shown. <span class="tt">sdr_white</span> is in multiples of 80 nits and <span class="tt">headroom</span> is relative to SDR white, the same units SDL uses.  </div></p>
@@ -237,7 +340,7 @@ Input arrives as events</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="structevent_1_1WindowDrop.html" title="Files were dragged onto the window.">event::WindowDrop</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">files</span>  </td><td class="markdownTableBodyNone">One event per dropped item  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="structevent_1_1WindowClose.html" title="The user clicked a window&#39;s close button.">event::WindowClose</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">window_id</span>  </td><td class="markdownTableBodyNone">The close button was clicked  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="structevent_1_1WindowClose.html" title="The user clicked a window&#39;s close button.">event::WindowClose</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">window_id</span>  </td><td class="markdownTableBodyNone">The close button was clicked, or Alt+F4 pressed  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="structevent_1_1ExitApplication.html" title="Asks the whole application to quit.">event::ExitApplication</a></span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Quit. The engine sets its close flag when it sees this  </td></tr>
 </table>
@@ -255,7 +358,7 @@ Input arrives as events</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">SDL event  </th><th class="markdownTableHeadNone">Engine event  </th><th class="markdownTableHeadNone">Conversion  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">SDL_EVENT_KEY_DOWN</span>, <span class="tt">_KEY_UP</span>  </td><td class="markdownTableBodyNone"><span class="tt">WindowKey</span>  </td><td class="markdownTableBodyNone"><span class="tt">action</span> 1, or 2 for OS repeat, or 0 on release. F11 is swallowed and toggles fullscreen.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">SDL_EVENT_KEY_DOWN</span>, <span class="tt">_KEY_UP</span>  </td><td class="markdownTableBodyNone"><span class="tt">WindowKey</span>  </td><td class="markdownTableBodyNone"><span class="tt">action</span> 1, or 2 for OS repeat, or 0 on release. F11 and Alt+F4 are swallowed, see below.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">SDL_EVENT_TEXT_INPUT</span>  </td><td class="markdownTableBodyNone"><span class="tt">WindowChar</span>  </td><td class="markdownTableBodyNone">One event per code point of the UTF-8 text.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -284,7 +387,7 @@ Input arrives as events</h2>
 <ul>
 <li>Every position and size is in <b>pixels</b>, not SDL's window coordinates. On a 2x display, moving the mouse across the whole 1600-wide window reports x from 0 to 3200. Renderers and UI both want pixels, so we convert once.</li>
 <li>Mouse motion is coalesced. The latest position is held back and sent when any other event arrives, or at the end of the pump. So a 1000 Hz mouse costs one event per frame, and a click always lands after the position it happened at. With a click in the middle of a fast move you get two positions that frame, one before the click and one after.</li>
-<li>F11 toggles fullscreen and never reaches you as a <span class="tt">WindowKey</span>.</li>
+<li>F11 toggles fullscreen and Alt+F4 closes the window. Neither reaches you as a <span class="tt">WindowKey</span>.</li>
 <li>Text input switches on by itself while the console is open, so typing into the console produces <span class="tt">WindowChar</span>.</li>
 <li>Closing the window sends <span class="tt">WindowClose</span>, and SDL follows up with its quit event when the last window closes, which becomes <span class="tt">ExitApplication</span>. To quit from code, call <span class="tt"><a class="el" href="run__mode_8cpp.html#ae7765abf10a1b45a45c12da653d64115" title="Asks the engine to close at the end of this frame.">toast::requestQuit()</a></span> or send <span class="tt"><a class="el" href="structevent_1_1ExitApplication.html" title="Asks the whole application to quit.">event::ExitApplication</a></span>.</li>
 </ul>
@@ -338,7 +441,7 @@ The shipped Coin Rush player in its own SDL window, titled from the project (1).
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

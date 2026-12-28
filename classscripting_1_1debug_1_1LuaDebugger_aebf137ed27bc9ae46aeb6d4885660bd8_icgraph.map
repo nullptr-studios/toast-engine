@@ -1,0 +1,12 @@
+<map id="scripting::debug::LuaDebugger::serve" name="scripting::debug::LuaDebugger::serve">
+<area shape="rect" id="Node000001" title="Answers questions on a parked thread until it&#39;s released." alt="" coords="540,40,759,85"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1027c83ed8c08481e8c9dd1912eb3937" title="Reports a stop and keeps the thread here until it&#39;s resumed." alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,46,492,45,492,39,527,46"/>
+<area shape="rect" id="Node000188" href="$classscripting_1_1debug_1_1LuaDebugger.html#aa1d9cb4c5d868e00dd40139cfb1174bf" title="Keeps the thread here, unreported, while another one is stopped." alt="" coords="273,75,492,119"/>
+<area shape="poly" id="edge4_Node000001_Node000188" title=" " alt="" coords="527,78,493,85,492,80,522,79"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#a64ab35b1f70e87fe36a42aed5f54d860" title="Reports a script error, from a message handler, while the failed frames still exist." alt="" coords="5,5,225,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,28,226,30,225,25,260,27"/>
+<area shape="rect" id="Node000171" href="$classscripting_1_1debug_1_1LuaDebugger.html#a41e2642ae71b3caaf8924e18ec087da1" title="Decides whether a line stops." alt="" coords="5,75,225,119"/>
+<area shape="poly" id="edge3_Node000002_Node000171" title=" " alt="" coords="281,54,205,77,203,71,276,55"/>
+<area shape="poly" id="edge5_Node000188_Node000171" title=" " alt="" coords="255,97,225,100,225,94,260,97"/>
+</map>

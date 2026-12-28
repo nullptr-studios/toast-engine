@@ -1,0 +1,13 @@
+<map id="scripting::debug::DebugCrossing" name="scripting::debug::DebugCrossing">
+<area shape="rect" id="Node000001" title="One call from Lua into C++ that hasn&#39;t returned." alt="" coords="106,316,338,343"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,160,108,188"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,201,66,248,75,270,88,290,105,303,126,315,121,315,102,308,85,294,70,273,61,249,55,206"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="243,5,345,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,43,209,79,187,103,170,129,163,155,161,181,165,207,173,233,194,280,215,316,210,314,189,283,168,235,160,209,156,181,157,154,165,127,183,99,205,75,257,39"/>
+<area shape="rect" id="Node000005" href="$structscripting_1_1debug_1_1DebugFrame.html" title="One Lua frame under a crossing." alt="" coords="270,160,486,188"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="310,45,373,160,368,160,307,49"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="430,5,480,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="493,40,506,56,514,88,518,134,514,183,500,222,469,258,429,285,384,305,339,318,338,312,382,300,426,281,465,254,496,219,508,181,512,134,509,89,501,58,491,45"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="444,45,386,162,382,158,440,49"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="357,199,237,317,234,313,351,199"/>
+</map>

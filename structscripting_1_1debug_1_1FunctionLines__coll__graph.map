@@ -1,0 +1,13 @@
+<map id="scripting::debug::FunctionLines" name="scripting::debug::FunctionLines">
+<area shape="rect" id="Node000001" title="One function of a script." alt="" coords="67,224,255,268"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,123,118,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,162,113,198,137,223,131,223,109,201,87,167"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,123,72,122,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="142,123,180,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="163,165,164,224,159,222,159,168"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="204,123,342,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="251,161,186,225,182,221,246,162"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="209,14,337,42"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="275,55,276,123,271,121,272,59"/>
+</map>

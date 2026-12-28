@@ -67,19 +67,19 @@
 </a>
 </g>
 </g>
-<!-- Node20 -->
-<g id="Node000020" class="node">
-<title>Node20</title>
-<g id="a_Node000020"><a xlink:href="wave__executor_8cpp.html#a59490122e2433902b39d7bf28a2a59de" target="_top" xlink:title="Runs every job and returns when all items are done.">
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="wave__executor_8cpp.html#a59490122e2433902b39d7bf28a2a59de" target="_top" xlink:title="Runs every job and returns when all items are done.">
 <polygon fill="white" stroke="#666666" points="279.12,-22.75 157.38,-22.75 157.38,-2 279.12,-2 279.12,-22.75"/>
 <text xml:space="preserve" text-anchor="middle" x="218.25" y="-9.25" font-family="Helvetica,sans-Serif" font-size="10.00">toast::_detail::runJobs</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node20 -->
-<g id="edge5_Node000001_Node000020" class="edge">
-<title>Node1&#45;&gt;Node20</title>
-<g id="a_edge5_Node000001_Node000020"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node21 -->
+<g id="edge5_Node000001_Node000021" class="edge">
+<title>Node1&#45;&gt;Node21</title>
+<g id="a_edge5_Node000001_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M310.35,-38.61C301.99,-36.17 293.54,-33.71 285.5,-31.38 276.31,-28.71 266.39,-25.86 257.1,-23.19"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="309.2,-41.92 319.78,-41.37 311.17,-35.2 309.2,-41.92"/>
 </a>
@@ -94,38 +94,38 @@
 </a>
 </g>
 </g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" target="_top" xlink:title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave.">
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="classtoast_1_1TickScheduler.html#a30cb7092b454ff283d6cd1568dac301c" target="_top" xlink:title="Runs a phase wave by wave on the thread pool, delivering queued script dispatches after each wave.">
 <polygon fill="#fff0f0" stroke="red" points="115,-72.12 0,-72.12 0,-38.62 115,-38.62 115,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::TickScheduler</text>
 <text xml:space="preserve" text-anchor="middle" x="57.5" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">::runPhase</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node12 -->
-<g id="edge3_Node000002_Node000012" class="edge">
-<title>Node2&#45;&gt;Node12</title>
-<g id="a_edge3_Node000002_Node000012"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node13 -->
+<g id="edge3_Node000002_Node000013" class="edge">
+<title>Node2&#45;&gt;Node13</title>
+<g id="a_edge3_Node000002_Node000013"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M139.61,-56.4C131.34,-56.29 123.04,-56.19 115.07,-56.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="139.29,-59.89 149.33,-56.52 139.38,-52.89 139.29,-59.89"/>
 </a>
 </g>
 </g>
-<!-- Node19 -->
-<g id="Node000019" class="node">
-<title>Node19</title>
-<g id="a_Node000019"><a xlink:href="classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" target="_top" xlink:title="Runs one engine frame.">
+<!-- Node20 -->
+<g id="Node000020" class="node">
+<title>Node20</title>
+<g id="a_Node000020"><a xlink:href="classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" target="_top" xlink:title="Runs one engine frame.">
 <polygon fill="white" stroke="#666666" points="109.38,-20.75 5.62,-20.75 5.62,0 109.38,0 109.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="57.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Engine::tick</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node19 -->
-<g id="edge4_Node000002_Node000019" class="edge">
-<title>Node2&#45;&gt;Node19</title>
-<g id="a_edge4_Node000002_Node000019"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node20 -->
+<g id="edge4_Node000002_Node000020" class="edge">
+<title>Node2&#45;&gt;Node20</title>
+<g id="a_edge4_Node000002_Node000020"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M148.09,-36.9C129.82,-31.49 110.81,-25.86 95.02,-21.19"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="147.01,-40.23 157.59,-39.71 148.99,-33.52 147.01,-40.23"/>
 </a>

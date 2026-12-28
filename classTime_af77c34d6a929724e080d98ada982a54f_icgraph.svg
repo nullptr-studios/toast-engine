@@ -47,19 +47,19 @@
 </a>
 </g>
 </g>
-<!-- Node159 -->
-<g id="Node000159" class="node">
-<title>Node159</title>
-<g id="a_Node000159"><a xlink:href="classTime.html#a9a801bc665aeab568605bbaadfdb9bed" target="_top" xlink:title="Reads every value at once, retrying until both clocks give a consistent set.">
+<!-- Node161 -->
+<g id="Node000161" class="node">
+<title>Node161</title>
+<g id="a_Node000161"><a xlink:href="classTime.html#a9a801bc665aeab568605bbaadfdb9bed" target="_top" xlink:title="Reads every value at once, retrying until both clocks give a consistent set.">
 <polygon fill="white" stroke="#666666" points="241.62,-20.75 150.62,-20.75 150.62,0 241.62,0 241.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="196.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Time::snapshot</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node159 -->
-<g id="edge3_Node000001_Node000159" class="edge">
-<title>Node1&#45;&gt;Node159</title>
-<g id="a_edge3_Node000001_Node000159"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node161 -->
+<g id="edge3_Node000001_Node000161" class="edge">
+<title>Node1&#45;&gt;Node161</title>
+<g id="a_edge3_Node000001_Node000161"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M274.02,-23.59C263.36,-21.76 252.21,-19.84 241.81,-18.06"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="273.39,-27.03 283.83,-25.28 274.57,-20.13 273.39,-27.03"/>
 </a>

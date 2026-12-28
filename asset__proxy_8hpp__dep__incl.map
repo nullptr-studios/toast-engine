@@ -1,19 +1,21 @@
 <map id="engine/src/toast/scripting/asset_proxy.hpp" name="engine/src/toast/scripting/asset_proxy.hpp">
-<area shape="rect" id="Node000001" title="The Lua Asset userdata: a handle to a loaded asset, with data&#45;asset field access and extension method..." alt="" coords="737,5,923,50"/>
+<area shape="rect" id="Node000001" title="The Lua Asset userdata: a handle to a loaded asset, with data&#45;asset field access and extension method..." alt="" coords="843,5,1028,50"/>
 <area shape="rect" id="Node000002" href="$asset__proxy_8cpp.html" title=" " alt="" coords="5,98,191,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="719,38,483,64,202,101,191,102,190,97,202,95,483,59,724,37"/>
-<area shape="rect" id="Node000003" href="$lua_8cpp.html" title=" " alt="" coords="215,98,400,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="725,46,412,101,401,103,400,97,411,95,719,46"/>
-<area shape="rect" id="Node000004" href="$lua__event_8cpp.html" title=" " alt="" coords="424,98,609,143"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="743,54,592,100,591,95,738,55"/>
-<area shape="rect" id="Node000005" href="$lua__state_8cpp.html" title=" " alt="" coords="633,98,819,143"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="796,59,752,100,750,95,791,61"/>
-<area shape="rect" id="Node000006" href="$lua__value__codec_8cpp.html" title=" " alt="" coords="843,98,1028,143"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="867,58,913,98,908,97,866,63"/>
-<area shape="rect" id="Node000007" href="$node__proxy_8cpp.html" title=" " alt="" coords="1052,98,1237,143"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="920,52,1072,98,1067,97,919,57"/>
-<area shape="rect" id="Node000008" href="$script__runtime_8cpp.html" title=" " alt="" coords="1261,98,1447,143"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="938,43,1250,95,1264,100,1258,100,1250,101,938,48"/>
-<area shape="rect" id="Node000009" href="$signal__proxy_8cpp.html" title=" " alt="" coords="1471,98,1656,143"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="938,35,1178,59,1460,95,1473,100,1468,100,1459,101,1177,64,938,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="825,36,544,61,373,78,202,101,191,102,190,97,202,95,372,73,543,56,830,35"/>
+<area shape="rect" id="Node000003" href="$debug__host_8cpp.html" title=" " alt="" coords="215,98,400,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="830,41,633,68,412,101,401,103,400,97,411,95,633,63,824,41"/>
+<area shape="rect" id="Node000004" href="$lua_8cpp.html" title=" " alt="" coords="424,98,609,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="830,52,610,102,609,96,825,52"/>
+<area shape="rect" id="Node000005" href="$lua__event_8cpp.html" title=" " alt="" coords="633,98,819,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="874,56,777,100,775,95,869,57"/>
+<area shape="rect" id="Node000006" href="$lua__state_8cpp.html" title=" " alt="" coords="843,98,1028,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="937,64,937,100,933,96,933,67"/>
+<area shape="rect" id="Node000007" href="$lua__value__codec_8cpp.html" title=" " alt="" coords="1052,98,1237,143"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1000,54,1097,98,1092,97,999,59"/>
+<area shape="rect" id="Node000008" href="$node__proxy_8cpp.html" title=" " alt="" coords="1261,98,1447,143"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1043,50,1264,99,1258,99,1043,55"/>
+<area shape="rect" id="Node000009" href="$script__runtime_8cpp.html" title=" " alt="" coords="1471,98,1656,143"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1044,38,1238,63,1460,95,1473,100,1468,100,1459,101,1237,68,1043,44"/>
+<area shape="rect" id="Node000010" href="$signal__proxy_8cpp.html" title=" " alt="" coords="1680,98,1865,143"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1044,33,1327,56,1498,73,1669,95,1682,100,1677,100,1668,101,1498,78,1327,61,1043,38"/>
 </map>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('project_8hpp.h
 </div><!--header-->
 <div class="contents">
 
-<p>The project file (<span class="tt">&lt;name&gt;.toast</span>) and the engine's <span class="tt">project</span> and <span class="tt">gameplay</span> param groups.  
+<p>The project file (<span class="tt">&lt;name&gt;.toast</span>) and the engine's <span class="tt">project</span>, <span class="tt">gameplay</span> and <span class="tt">window</span> param groups.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/array.html">array</a>&gt;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/filesystem.html">filesystem</a>&gt;</code><br />
@@ -151,7 +151,7 @@ Include dependency graph for project.hpp:</div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="project_8hpp__dep__incl.svg" width="416" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="project_8hpp__dep__incl.svg" width="619" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="project_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -162,8 +162,10 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Project-wide engine settings, stored in <span class="tt">config://project.toml</span>.  <a href="structtoast_1_1params_1_1ProjectParams.html#details">More...</a><br /></td></tr>
 <tr class="memitem:toast_3A_3Aparams_3A_3AGameplayParams" id="r_toast_3A_3Aparams_3A_3AGameplayParams"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtoast_1_1params_1_1GameplayParams.html">toast::params::GameplayParams</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the game starts with, stored in <span class="tt">config://gameplay.toml</span>.  <a href="structtoast_1_1params_1_1GameplayParams.html#details">More...</a><br /></td></tr>
+<tr class="memitem:toast_3A_3Aparams_3A_3AWindowParams" id="r_toast_3A_3Aparams_3A_3AWindowParams"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtoast_1_1params_1_1WindowParams.html">toast::params::WindowParams</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the game's window opens, stored in <span class="tt">config://window.toml</span>.  <a href="structtoast_1_1params_1_1WindowParams.html#details">More...</a><br /></td></tr>
 <tr class="memitem:toast_3A_3AProjectSettings" id="r_toast_3A_3AProjectSettings"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtoast_1_1ProjectSettings.html">toast::ProjectSettings</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name and version of the open project, read from its <span class="tt">.toast</span> file.  <a href="classtoast_1_1ProjectSettings.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name, version, author and id of the open project, read from its <span class="tt">.toast</span> file.  <a href="classtoast_1_1ProjectSettings.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -171,9 +173,16 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7a3c0cce80c837ba586ce00bc4dd80b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <span class="tt">project</span> settings group.  <br /></td></tr>
 <tr class="memitem:a94eafcecce467ceae165dfbfc2359367" id="r_a94eafcecce467ceae165dfbfc2359367"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="project_8cpp.html#a94eafcecce467ceae165dfbfc2359367">toast::params::gameplayParams</a> () -&gt; <a class="el" href="structtoast_1_1params_1_1GameplayParams.html">GameplayParams</a> &amp;</td></tr>
 <tr class="memdesc:a94eafcecce467ceae165dfbfc2359367"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <span class="tt">gameplay</span> settings group.  <br /></td></tr>
+<tr class="memitem:a1e60e9d052736f96ee6cf95903753045" id="r_a1e60e9d052736f96ee6cf95903753045"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="project_8cpp.html#a1e60e9d052736f96ee6cf95903753045">toast::params::windowParams</a> () -&gt; <a class="el" href="structtoast_1_1params_1_1WindowParams.html">WindowParams</a> &amp;</td></tr>
+<tr class="memdesc:a1e60e9d052736f96ee6cf95903753045"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <span class="tt">window</span> settings group.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a1e92400a6f608db500a28371c3bf1b0d" id="r_a1e92400a6f608db500a28371c3bf1b0d"><td class="memItemLeft">constexpr <a class="elRef" href="https://en.cppreference.com/w/cpp/container/array.html">std::array</a>&lt; <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a>, 3 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1e92400a6f608db500a28371c3bf1b0d">toast::params::window_modes</a> {&quot;windowed&quot;, &quot;maximized&quot;, &quot;fullscreen&quot;}</td></tr>
+<tr class="memdesc:a1e92400a6f608db500a28371c3bf1b0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Names of <a class="el" href="structtoast_1_1params_1_1WindowParams.html#af7f5cc651472e400b8bf24c5f6277cb6" title="Index into window_modes.">WindowParams::mode</a>, in order.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The project file (<span class="tt">&lt;name&gt;.toast</span>) and the engine's <span class="tt">project</span> and <span class="tt">gameplay</span> param groups. </p>
+<div class="textblock"><p>The project file (<span class="tt">&lt;name&gt;.toast</span>) and the engine's <span class="tt">project</span>, <span class="tt">gameplay</span> and <span class="tt">window</span> param groups. </p>
 <dl class="section author"><dt>Author</dt><dd>Xein </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>07 Jul 2026 </dd></dl>
 
@@ -223,6 +232,55 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a1e60e9d052736f96ee6cf95903753045" name="a1e60e9d052736f96ee6cf95903753045"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e60e9d052736f96ee6cf95903753045">&#9670;&#160;</a></span>windowParams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto toast::params::windowParams </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt;  <a class="el" href="structtoast_1_1params_1_1WindowParams.html">WindowParams</a> &amp;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the <span class="tt">window</span> settings group. </p>
+<dl class="section return"><dt>Returns</dt><dd>The one WindowParams, created on first use </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="project_8cpp_source.html#l00029">29</a> of file <a class="el" href="project_8cpp_source.html">project.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a1e92400a6f608db500a28371c3bf1b0d" name="a1e92400a6f608db500a28371c3bf1b0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e92400a6f608db500a28371c3bf1b0d">&#9670;&#160;</a></span>window_modes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="elRef" href="https://en.cppreference.com/w/cpp/container/array.html">std::array</a>&lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a>, 3&gt; toast::params::window_modes {&quot;windowed&quot;, &quot;maximized&quot;, &quot;fullscreen&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Names of WindowParams::mode, in order. </p>
+
+<p class="definition">Definition at line <a class="el" href="project_8hpp_source.html#l00067">67</a> of file <a class="el" href="project_8hpp_source.html">project.hpp</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
@@ -238,7 +296,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>settings</b></li><li class="navelem"><a href="project_8hpp.html">project.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

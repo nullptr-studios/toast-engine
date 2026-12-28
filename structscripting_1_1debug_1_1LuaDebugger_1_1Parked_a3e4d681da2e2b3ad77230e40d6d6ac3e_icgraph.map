@@ -1,0 +1,11 @@
+<map id="scripting::debug::LuaDebugger::Parked::pop" name="scripting::debug::LuaDebugger::Parked::pop">
+<area shape="rect" id="Node000001" title="Pops a value and describes it." alt="" coords="273,109,492,154"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a748b1c721d74832e14681757bcebb37c" title="Adds what the host knows a value to have to its own fields." alt="" coords="5,5,225,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="317,103,224,65,192,53,191,48,226,60,322,101"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#a8fcf79cd3b6fb4a3632f2ecd1b5ad84c" title="Changes a variable or field." alt="" coords="5,75,225,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="255,116,226,114,225,109,260,115"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#ab0603d8001574f22904753b58f2afc0a" title="Runs an expression or statement inside a frame." alt="" coords="5,144,225,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="255,149,226,155,224,150,260,147"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1LuaDebugger.html#afc7fb560b9db3b021a257ab94a95b133" title="Lists the groups of variables of a frame." alt="" coords="5,213,225,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="322,160,226,203,192,215,190,210,224,199,317,162"/>
+</map>

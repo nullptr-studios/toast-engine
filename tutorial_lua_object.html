@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -476,7 +476,7 @@ Step 7: play it, and tune it while it runs</h2>
 <p>Press <b>F5</b>. The sentry walks A, B, C, A..., pausing a second at each. Bring the player into its cone: the cone turns red, <b>mode</b> flips to <span class="tt">chase</span>, and the log shows "Player was spotted". Get out of sight for three seconds and it walks back.</p>
 <p>Now tune it live. While playing, change <b>run_speed</b> in the inspector: the sentry speeds up immediately, because the inspector writes straight into the running script's variables. Values changed during play are thrown away when you stop, so write down the ones you like and set them again in edit mode.</p>
 <p>Then edit the script itself. Stop playing, change <span class="tt">cone = 60.0</span> to <span class="tt">cone = 90.0</span> in the file and save. In edit mode, saving reloads the script on every node that uses it: old instances get <span class="tt">_end</span> and <span class="tt">destroy</span>, new ones are loaded, and <b>variables you changed in the inspector keep their values</b>. The new default only applies to sentries whose <span class="tt">cone</span> was never changed. Scripts don't reload while a tab is playing; the change applies the next time you press Play. <a class="el" href="scripting_overview_hot_reload.html" title="Hot reload">Hot reload</a> has the details.</p>
-<h2 class="doxsection"><a class="anchor" id="debugging"></a>
+<h2 class="doxsection"><a class="anchor" id="debugging-1"></a>
 Debugging</h2>
 <p>Errors in a script never crash the game. They're logged with the script, the function and a traceback, and that one call is skipped:</p>
 <table class="markdownTable">
@@ -493,7 +493,7 @@ Debugging</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">invalid @range on 'speed'; expected two numbers with min &lt;= max</span>  </td><td class="markdownTableBodyNone">A bad annotation, ignored  </td></tr>
 </table>
-<p><span class="tt">print()</span> goes to the log at info level, <span class="tt">warn()</span> at warning level, and <span class="tt">toast.info</span>/<span class="tt">toast.warn</span> do the same with one string. There's no Lua debugger (no breakpoints or stepping), so the log, the inspector's live values and <span class="tt">Debug</span> drawing are the tools; <a class="el" href="scripting_debugging.html" title="Debugging scripts">Debugging scripts</a> shows how to get the most out of them.</p>
+<p><span class="tt">print()</span> goes to the log at info level, <span class="tt">warn()</span> at warning level, and <span class="tt">toast.info</span>/<span class="tt">toast.warn</span> do the same with one string. <a class="el" href="scripting_debugging.html" title="Debugging scripts">Debugging scripts</a> shows how to get the most out of the log, the inspector's live values and <span class="tt">Debug</span> drawing, and <a class="el" href="tools_toast_dap.html" title="toast-dap, the debugger">toast-dap, the debugger</a> how to use breakpoints.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Symptom  </th><th class="markdownTableHeadNone">Cause  </th></tr>
@@ -510,7 +510,7 @@ Debugging</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">The chase is jerky now and then  </td><td class="markdownTableBodyNone">Reading a node you don't depend on; <span class="tt">addDependsOn</span> in <span class="tt">init</span>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="going-further-6"></a>
+<h2 class="doxsection"><a class="anchor" id="going-further-7"></a>
 Going further</h2>
 <ul>
 <li><b>A state machine as a node.</b> John Mafia moved the same idea into C++: a <span class="tt">game::StateMachine</span> node in the game's <span class="tt">lib/</span> that scripts hand their states to, as tables of <span class="tt">entry</span>, <span class="tt">exit</span> and <span class="tt">tick</span> functions plus a list of transitions with <span class="tt">condition</span> functions, through <span class="tt">machine:addState(name, table)</span>. The machine then checks the transitions and switches states itself, and its current state shows read-only in the inspector. Worth doing once several enemy types share the pattern; it's a node type like <a class="el" href="tutorial_node_type.html" title="4. A new node type">4. A new node type</a>, with reflected methods taking <span class="tt"><a class="el" href="classtoast_1_1lua_1_1Table.html" title="Read-only view of a Lua table argument, valid only during the call that received it.">toast::lua::Table</a></span>.</li>
@@ -537,7 +537,7 @@ Going further</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

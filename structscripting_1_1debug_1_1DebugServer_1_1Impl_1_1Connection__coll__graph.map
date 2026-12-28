@@ -1,0 +1,23 @@
+<map id="scripting::debug::DebugServer::Impl::Connection" name="scripting::debug::DebugServer::Impl::Connection">
+<area shape="rect" id="Node000001" title="One socket and what&#39;s queued for it." alt="" coords="617,180,834,225"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="309,8,502,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,50,557,64,594,81,628,103,659,129,708,180,703,179,656,133,625,108,592,86,555,69,517,56"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,8,150,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="164,28,310,28,306,32,166,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="374,76,437,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="452,95,520,110,594,132,644,154,689,180,684,179,641,158,592,137,519,115,452,100"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="355,132,456,160"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="471,153,593,173,619,180,614,180,593,178,471,158"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="315,188,496,216"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="511,200,619,202,614,203,512,205"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="17,188,138,216"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="153,200,316,200,312,204,154,205"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="313,244,498,272"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="513,243,593,230,632,225,627,226,593,235,514,248"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="14,244,141,272"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="156,256,314,256,311,260,157,261"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="386,300,425,328"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="440,307,511,295,592,271,643,248,686,226,691,224,645,253,594,277,512,300,441,313"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="381,356,430,384"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="445,364,515,350,555,338,592,321,625,299,656,273,704,226,708,224,660,277,629,303,594,326,556,343,517,355,446,369"/>
+</map>

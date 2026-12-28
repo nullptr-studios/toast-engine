@@ -2,7 +2,7 @@ var searchData=
 [
   ['jmp_5fbuf_0',['jmp_buf',['https://en.cppreference.com/w/cpp/utility/program/jmp_buf.html',1,'std']]],
   ['job_1',['The C API, by job',['../manual_application.html#the-c-api-by-job',1,'']]],
-  ['jobs_2',['jobs',['../arch_threading.html#cutting-a-wave-into-jobs',1,'Cutting a wave into jobs'],['../structtoast_1_1TickScheduler_1_1CachedPlan.html#aaf0c9001b9427720f7ec4181759b604c',1,'toast::TickScheduler::CachedPlan::jobs']]],
+  ['jobs_2',['jobs',['../arch_threading.html#cutting-a-wave-into-jobs',1,'Cutting a wave into jobs'],['../structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a190d7bbaf5c11c372307424bd8b8aca6',1,'scripting::debug::LuaDebugger::Parked::jobs'],['../structtoast_1_1TickScheduler_1_1CachedPlan.html#aaf0c9001b9427720f7ec4181759b604c',1,'toast::TickScheduler::CachedPlan::jobs']]],
   ['jobs_20and_20hot_20reload_3',['Jobs and hot reload',['../manual_time.html#jobs-and-hot-reload',1,'']]],
   ['jobs_3a_20the_20thread_20pool_4',['Your own jobs: the thread pool',['../manual_threading.html#your-own-jobs-the-thread-pool',1,'']]],
   ['join_5',['join',['https://en.cppreference.com/w/cpp/thread/thread/join.html',1,'std::thread::join()'],['https://en.cppreference.com/w/cpp/thread/jthread/join.html',1,'std::jthread::join()'],['../namespacediscord_1_1lobby.html#aca5b9eab2975d04f34d7f32a94ea06bf',1,'discord::lobby::join()'],['../namespacesteam_1_1lobby.html#a5546da4c9756cc46ee45c367f2757725',1,'steam::lobby::join()'],['../start_ext_discord.html#let-friends-join',1,'Let friends join']]],

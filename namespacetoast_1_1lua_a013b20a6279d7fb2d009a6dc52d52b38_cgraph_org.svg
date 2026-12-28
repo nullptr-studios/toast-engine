@@ -212,20 +212,20 @@
 </a>
 </g>
 </g>
-<!-- Node186 -->
-<g id="Node000186" class="node">
-<title>Node186</title>
-<g id="a_Node000186"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" target="_top" xlink:title="Installs the module&#45;unload cleanup once, at priority 20 (right after services).">
+<!-- Node202 -->
+<g id="Node000202" class="node">
+<title>Node202</title>
+<g id="a_Node000202"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#a1635092b09727ad27ef50a25611cf3d1" target="_top" xlink:title="Installs the module&#45;unload cleanup once, at priority 20 (right after services).">
 <polygon fill="#fff0f0" stroke="red" points="422.25,-186.5 321.5,-186.5 321.5,-153 422.25,-153 422.25,-186.5"/>
 <text xml:space="preserve" text-anchor="start" x="329.5" y="-173" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="371.88" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">::hook</text>
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node186 -->
-<g id="edge14_Node000006_Node000186" class="edge">
-<title>Node6&#45;&gt;Node186</title>
-<g id="a_edge14_Node000006_Node000186"><a xlink:title=" ">
+<!-- Node6&#45;&gt;Node202 -->
+<g id="edge14_Node000006_Node000202" class="edge">
+<title>Node6&#45;&gt;Node202</title>
+<g id="a_edge14_Node000006_Node000202"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M277,-140.36C287.7,-143.71 299.13,-147.29 310.19,-150.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="309.06,-154.07 319.65,-153.71 311.15,-147.39 309.06,-154.07"/>
 </a>
@@ -258,37 +258,37 @@
 </a>
 </g>
 </g>
-<!-- Node186&#45;&gt;Node5 -->
-<g id="edge17_Node000186_Node000005" class="edge">
-<title>Node186&#45;&gt;Node5</title>
-<g id="a_edge17_Node000186_Node000005"><a xlink:title=" ">
+<!-- Node202&#45;&gt;Node5 -->
+<g id="edge17_Node000202_Node000005" class="edge">
+<title>Node202&#45;&gt;Node5</title>
+<g id="a_edge17_Node000202_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M422.34,-186.03C442.19,-192.56 464.88,-200.02 484.11,-206.35"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="482.96,-209.66 493.56,-209.46 485.15,-203.01 482.96,-209.66"/>
 </a>
 </g>
 </g>
-<!-- Node186&#45;&gt;Node12 -->
-<g id="edge15_Node000186_Node000012" class="edge">
-<title>Node186&#45;&gt;Node12</title>
-<g id="a_edge15_Node000186_Node000012"><a xlink:title=" ">
+<!-- Node202&#45;&gt;Node12 -->
+<g id="edge15_Node000202_Node000012" class="edge">
+<title>Node202&#45;&gt;Node12</title>
+<g id="a_edge15_Node000202_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M422.34,-158.9C435.01,-156.12 448.83,-153.09 462.18,-150.16"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="462.74,-153.62 471.76,-148.06 461.24,-146.78 462.74,-153.62"/>
 </a>
 </g>
 </g>
-<!-- Node186&#45;&gt;Node186 -->
-<g id="edge16_Node000186_Node000186" class="edge">
-<title>Node186&#45;&gt;Node186</title>
-<g id="a_edge16_Node000186_Node000186"><a xlink:title=" ">
+<!-- Node202&#45;&gt;Node202 -->
+<g id="edge16_Node000202_Node000202" class="edge">
+<title>Node202&#45;&gt;Node202</title>
+<g id="a_edge16_Node000202_Node000202"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M345.67,-186.91C341.22,-196.12 349.96,-204.5 371.88,-204.5 383.86,-204.5 391.91,-201.99 396.01,-198.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="399.44,-198.87 397.8,-188.4 392.56,-197.61 399.44,-198.87"/>
 </a>
 </g>
 </g>
-<!-- Node186&#45;&gt;Node25 -->
-<g id="edge18_Node000186_Node000025" class="edge">
-<title>Node186&#45;&gt;Node25</title>
-<g id="a_edge18_Node000186_Node000025"><a xlink:title=" ">
+<!-- Node202&#45;&gt;Node25 -->
+<g id="edge18_Node000202_Node000025" class="edge">
+<title>Node202&#45;&gt;Node25</title>
+<g id="a_edge18_Node000202_Node000025"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M390.05,-152.79C417.41,-125.79 470.98,-72.91 502.68,-41.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="504.88,-44.36 509.54,-34.85 499.97,-39.38 504.88,-44.36"/>
 </a>

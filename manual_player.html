@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -172,6 +172,9 @@ flowchart TD
 <p>The player creates <span class="tt">cache</span> (or <span class="tt">.toast/cache</span>) and <span class="tt">saveData</span> if they don't exist, so the first run of a fresh project folder or a freshly unzipped game leaves those two folders behind. Nothing else is written next to the executable.</p>
 <p>Once the engine is up, the player opens the window and calls <span class="tt"><a class="el" href="engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72" title="Loads the start scene from the gameplay.init_scene setting.">toast_start_game()</a></span>, which loads the scene named by the <span class="tt">gameplay.init_scene</span> setting. A project without one logs <span class="tt">The project has no start scene
 (gameplay.init_scene)</span> and sits there with an empty window. Pick the scene under <b>Project Settings &gt; Game &gt; Start scene</b> in the editor.</p>
+<p>While you work on one level, you don't want to change that setting all the time. <span class="tt">--scene</span> starts the project somewhere else:</p>
+<div class="fragment"><div class="line">player C:/games/mygame --scene assets://levels/yard.tnode</div>
+</div><!-- fragment --><p>That's also how the editor's <b>F6</b> works. It runs the player on your project with the scene in the front tab, and <span class="tt">--title</span> to put its name on the window (<a class="el" href="editor_manual_play.html" title="Playing in the editor">Playing in the editor</a>).</p>
 <p>Your code can ask which case it's in with <span class="tt"><a class="el" href="run__mode_8cpp.html#afbb6d147ddd34d2c7b480e66811dc2dd" title="Returns the current run mode.">toast::runMode()</a></span>, or <span class="tt"><a class="el" href="run__mode_8cpp.html#a294a0b26e6ceec2f2356ef72e4be755c" title="Shorthand for runMode() == RunMode::packed.">toast::isPackedGame()</a></span> for the common question. Hide cheats and debug menus behind the latter.</p>
 <h3 class="doxsection"><a class="anchor" id="what-has-to-sit-next-to-the-player"></a>
 What has to sit next to the player</h3>
@@ -201,13 +204,20 @@ What has to sit next to the player</h3>
 <div class="line">  configs.pak</div>
 <div class="line">  extensions/         the game&#39;s own code and its renderer, prebuilt</div>
 <div class="line">  saveData/           created by the player on the first run</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="command-line"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="debugging-it"></a>
+Debugging it</h3>
+<p>A player from a <span class="tt">debug</span> or <span class="tt">releasedbg</span> SDK lets a debugger attach while it runs a project folder or a development build (F8), for Lua and C++. In a release build it doesn't, see <a class="el" href="tools_toast_dap.html#tools_toast_dap_packaged" title="Debugging a packaged game">Debugging a packaged game</a>. <a class="el" href="start_debugging.html#start_debugging_breakpoints" title="Breakpoints in Lua and C++">Breakpoints in Lua and C++</a> shows how to set one up. It costs the game nothing until one attaches.</p>
+<h2 class="doxsection"><a class="anchor" id="command-line"></a>
 Command line</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Flag  </th><th class="markdownTableHeadNone">What it does  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--editor-mode</span>  </td><td class="markdownTableBodyNone">Use the <span class="tt">editor</span> run mode instead of <span class="tt">dev</span>. Only matters for code that checks <span class="tt">runMode()</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--scene &lt;uid or uri&gt;</span>  </td><td class="markdownTableBodyNone">Start in this scene instead of the project's start scene. A packaged game ignores it  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--title &lt;text&gt;</span>  </td><td class="markdownTableBodyNone">Show this text in the title bar instead of the <span class="tt">window.title</span> setting. A packaged game ignores it  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--headless</span>  </td><td class="markdownTableBodyNone">Don't create a window. Combine with <span class="tt">--frames</span> for automated runs  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -230,8 +240,7 @@ Command line</h2>
 <p>An <span class="tt">--import</span> always exits 0; whether it worked is in the JSON it prints. A crash inside the engine ends the process the way crashes do, with whatever the OS reports.</p>
 <p>The last two are what the editor calls behind the scenes. Each prints one line of JSON on stdout and exits without a window. You won't normally type them.</p>
 <div class="fragment"><div class="line">player C:/games/mygame --headless --frames 600     # a smoke test for CI</div>
-</div><!-- fragment --><p>The project path has to come first when you use <span class="tt">--thumbnail</span>. Its values aren't removed from the list of positional arguments, so <span class="tt">player --thumbnail texture a.png out.png C:/games/mygame</span> would treat <span class="tt">texture</span> as the project. The parser is simple in another way too: <span class="tt">--frames 600</span> drops any positional argument that's literally <span class="tt">600</span>, so a project folder named <span class="tt">600</span> won't work with it. Neither has bothered anyone yet.</p>
-<p>Two more quirks from the same parser. Without <span class="tt">--frames</span> or <span class="tt">--reload-at</span> their value is 0, and the same rule removes a positional argument that's literally <span class="tt">0</span>. And <span class="tt">--thumbnail</span> or <span class="tt">--import</span> with too few values after them aren't errors: the flag is ignored and the player does a normal run.</p>
+</div><!-- fragment --><p>The project path has to come first when you use <span class="tt">--thumbnail</span> or <span class="tt">--import</span>. In <span class="tt">player --thumbnail texture a.png out.png C:/games/mygame</span> the player would take <span class="tt">texture</span> for the project. If you leave out some of their values it isn't an error either: the flag is ignored and the player does a normal run.</p>
 <p><span class="tt">--frames N</span> counts ticks, so with the default 500 Hz cap, <span class="tt">--frames 600</span> is a bit over a second of game time. <span class="tt">--reload-at N</span> recompiles right after the tick numbered N (counting from 0), on the main thread, so that frame takes as long as the build does. A CI job that wants to know the game still boots runs something like this:</p>
 <div class="fragment"><div class="line">player path/to/project --headless --frames 300 &amp;&amp; echo &quot;boots&quot;</div>
 </div><!-- fragment --><p>The exit code only tells you the run got to the end. To fail on errors too, set <span class="tt">TOAST_LOG_STDOUT=1</span>, which prints every record to stdout as well, and grep the output for <span class="tt">[error]</span> (see <a class="el" href="manual_logging.html" title="Logging, diagnostics and profiling">Logging, diagnostics and profiling</a>). On Windows the player is a GUI executable and a console won't show its output, so redirect stdout to a file and grep that.</p>
@@ -245,7 +254,7 @@ A free camera in a running game</h2>
 <p>This only works when the editor extension is loaded into the player, and the setting itself comes from mafia-voxels, so a different renderer needs its own. Inside the editor it does nothing, since each workspace already has its own camera.</p>
 <h2 class="doxsection"><a class="anchor" id="building-the-player"></a>
 Building the player</h2>
-<p>The player is an xmake target that isn't built by default:</p>
+<p><span class="tt">xmake</span> in the engine repo builds the player with everything else. To build only the player:</p>
 <div class="fragment"><div class="line">xmake build player</div>
 </div><!-- fragment --><p>There's no checked-in <span class="tt">.csproj</span>. The target uses xmake's own <span class="tt">csharp</span> rule, which needs xmake 3.0.8 or newer, and publishes a single self-contained executable, .NET runtime included, for the current platform (<span class="tt">win-x64</span>, <span class="tt">linux-x64</span> or <span class="tt">osx-arm64</span>). You need the .NET SDK, 8 or newer, for that. On Windows it's a GUI executable, so it has no console; that's why boot errors come up as an SDL message box instead of a line on stderr. <span class="tt">xmake install</span> puts it in the SDK's <span class="tt">bin</span> folder.</p>
 <p>Baking a project into <span class="tt">game.db</span> and paks is the packer's job, covered in <a class="el" href="tools_packer.html" title="The asset packer">The asset packer</a>, and <a class="el" href="tutorial_shipping.html" title="13. Package and ship a game">13. Package and ship a game</a> walks through a full release.</p>
@@ -255,7 +264,7 @@ Building the player</h2>
 <li><span class="tt">toast_set_working_directory(project, artwork, cache, saved, core)</span>, <span class="tt"><a class="el" href="engine_8cpp.html#a79c2320e3c3993df3b8dd744b5a1c88e" title="Allows (1) or forbids (0) network access while resolving extensions, call before toast_init().">toast_set_network()</a></span>, <span class="tt"><a class="el" href="engine_8h.html#a2d86bc52b2a5f5e30d1ae1cf28b726c4" title="Sets toast::RunMode: 0 editor, 1 dev, 2 packed; anything else means editor.">toast_set_run_mode()</a></span>.</li>
 <li>For a packaged game: <span class="tt">toast_set_load_mode(1)</span> and <span class="tt"><a class="el" href="engine_8cpp.html#a072d8db9e5227e745533b9f2831f5005" title="Opens a shipped game&#39;s asset database (game.db) and the paks it lists.">toast_open_asset_database</a>(game.db)</span>.</li>
 <li><span class="tt"><a class="el" href="engine_8cpp.html#a73f5e5ee4485856d35c9539e2e375443" title="Opens the project and starts every subsystem, see toast::Engine::init().">toast_init()</a></span>. The thumbnail and import tools run here and exit.</li>
-<li><span class="tt"><a class="el" href="engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf" title="Opens the game window, the player skips this with --headless; the editor never calls it.">toast_create_window</a>("")</span> unless headless, then <span class="tt"><a class="el" href="engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72" title="Loads the start scene from the gameplay.init_scene setting.">toast_start_game()</a></span>.</li>
+<li><span class="tt"><a class="el" href="engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf" title="Opens the game window, the player skips this with --headless; the editor never calls it.">toast_create_window()</a></span> unless headless, then <span class="tt"><a class="el" href="engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72" title="Loads the start scene from the gameplay.init_scene setting.">toast_start_game()</a></span>, or <span class="tt"><a class="el" href="engine_8cpp.html#ab98b1341e74bf7722ca3eadcc9ce5c38" title="Loads another scene in place of the start scene, for the player&#39;s --scene.">toast_start_scene()</a></span> with <span class="tt">--scene</span>.</li>
 <li><span class="tt"><a class="el" href="engine_8cpp.html#a2aab8ce4025e03873d533926a8536d93" title="Runs one frame, always from the same thread, see toast::Engine::tick() for the order.">toast_tick()</a></span> until <span class="tt"><a class="el" href="engine_8cpp.html#a3d8ff7a7fa8e969b9e01b512eec9bb6b" title="Returns whether the host should stop ticking.">toast_should_close()</a></span>, paced by <span class="tt"><a class="el" href="engine_8cpp.html#ae14be3f20060d18ef56663da722aaf38" title="Returns the frame cap the host loop should keep to.">toast_max_tick_rate()</a></span>.</li>
 <li><span class="tt"><a class="el" href="engine_8cpp.html#af0aa9bb832055109f332eba9e92a6ad8" title="Closes the project and unloads extensions, see toast::Engine::shutdown(), safe to call twice.">toast_shutdown()</a></span>, then <span class="tt"><a class="el" href="engine_8cpp.html#a2bef7eb738804f92fb8523eeec9b9426" title="Shuts down if needed and destroys the engine.">toast_destroy()</a></span> when the wrapper is disposed.</li>
 </ol>
@@ -277,7 +286,7 @@ Building the player</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

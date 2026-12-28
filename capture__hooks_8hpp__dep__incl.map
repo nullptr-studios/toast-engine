@@ -1,0 +1,15 @@
+<map id="src/editor/capture_hooks.hpp" name="src/editor/capture_hooks.hpp">
+<area shape="rect" id="Node000001" title="Keeps an extension&#39;s previewed values out of saves and undo." alt="" coords="518,5,654,50"/>
+<area shape="rect" id="Node000002" href="$workspace__host__impl_8hpp.html" title="The editor&#39;s own implementation of editor::IWorkspaceHost." alt="" coords="508,98,664,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="588,64,588,99,584,96,584,68"/>
+<area shape="rect" id="Node000003" href="$editor__extension_8cpp.html" title="The editor library is loaded by the engine like any other extension (TOAST_EXTENSION at the bottom of..." alt="" coords="5,199,228,227"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="493,142,186,201,184,196,492,137"/>
+<area shape="rect" id="Node000004" href="$play__workspace_8cpp.html" title=" " alt="" coords="251,199,470,227"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="520,148,394,201,392,196,515,149"/>
+<area shape="rect" id="Node000005" href="$workspace_8cpp.html" title="Most of the file is eventSubscriptions(), which wires the app&#39;s editing events (create,..." alt="" coords="494,199,678,227"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="588,156,588,200,584,197,584,160"/>
+<area shape="rect" id="Node000006" href="$workspace__host_8cpp.html" title=" " alt="" coords="701,191,857,235"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="646,147,736,190,730,190,645,152"/>
+<area shape="rect" id="Node000007" href="$workspace__ruler_8cpp.html" title=" " alt="" coords="881,191,1037,235"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="679,142,883,193,878,193,679,147"/>
+</map>

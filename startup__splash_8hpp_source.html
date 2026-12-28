@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -227,8 +227,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('startup__splas
 <div class="ttc" id="aclasstoast_1_1StartupSplash_html_a84c5353595034fe113f3f9fcf8b34f4b"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#a84c5353595034fe113f3f9fcf8b34f4b">toast::StartupSplash::m_video_ref</a></div><div class="ttdeci">bool m_video_ref</div><div class="ttdoc">We hold a reference on SDL&#39;s video subsystem.</div><div class="ttdef"><b>Definition</b> <a href="#l00079">startup_splash.hpp:79</a></div></div>
 <div class="ttc" id="aclasstoast_1_1StartupSplash_html_a9096d46e7a2ba980c46bb82008dac419"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#a9096d46e7a2ba980c46bb82008dac419">toast::StartupSplash::m_window</a></div><div class="ttdeci">SDL_Window * m_window</div><div class="ttdoc">The splash window, once open.</div><div class="ttdef"><b>Definition</b> <a href="#l00075">startup_splash.hpp:75</a></div></div>
 <div class="ttc" id="aclasstoast_1_1StartupSplash_html_aa338e2972f0318b9837c3b5d72a0c323"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#aa338e2972f0318b9837c3b5d72a0c323">toast::StartupSplash::m_renderer</a></div><div class="ttdeci">SDL_Renderer * m_renderer</div><div class="ttdoc">Software renderer; may be null if creation failed.</div><div class="ttdef"><b>Definition</b> <a href="#l00076">startup_splash.hpp:76</a></div></div>
-<div class="ttc" id="aclasstoast_1_1StartupSplash_html_ac1416839178482be0e797bc1878de142"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#ac1416839178482be0e797bc1878de142">toast::StartupSplash::update</a></div><div class="ttdeci">void update(std::string_view title, size_t finished, size_t total, std::span&lt; const std::string &gt; active)</div><div class="ttdoc">Opens the window if it&#39;s time, pumps its events and redraws, call it often while loading.</div><div class="ttdef"><b>Definition</b> <a href="startup__splash_8cpp_source.html#l00037">startup_splash.cpp:37</a></div></div>
-<div class="ttc" id="aclasstoast_1_1StartupSplash_html_ad14847f3a34c3df416198ce69344ea55"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#ad14847f3a34c3df416198ce69344ea55">toast::StartupSplash::draw</a></div><div class="ttdeci">void draw(std::string_view title, size_t finished, size_t total, std::span&lt; const std::string &gt; active) const</div><div class="ttdoc">Renders one frame, does nothing without a renderer.</div><div class="ttdef"><b>Definition</b> <a href="startup__splash_8cpp_source.html#l00080">startup_splash.cpp:80</a></div></div>
+<div class="ttc" id="aclasstoast_1_1StartupSplash_html_ac1416839178482be0e797bc1878de142"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#ac1416839178482be0e797bc1878de142">toast::StartupSplash::update</a></div><div class="ttdeci">void update(std::string_view title, size_t finished, size_t total, std::span&lt; const std::string &gt; active)</div><div class="ttdoc">Opens the window if it&#39;s time, pumps its events and redraws, call it often while loading.</div><div class="ttdef"><b>Definition</b> <a href="startup__splash_8cpp_source.html#l00039">startup_splash.cpp:39</a></div></div>
+<div class="ttc" id="aclasstoast_1_1StartupSplash_html_ad14847f3a34c3df416198ce69344ea55"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#ad14847f3a34c3df416198ce69344ea55">toast::StartupSplash::draw</a></div><div class="ttdeci">void draw(std::string_view title, size_t finished, size_t total, std::span&lt; const std::string &gt; active) const</div><div class="ttdoc">Renders one frame, does nothing without a renderer.</div><div class="ttdef"><b>Definition</b> <a href="startup__splash_8cpp_source.html#l00083">startup_splash.cpp:83</a></div></div>
 <div class="ttc" id="aclasstoast_1_1StartupSplash_html_ad959f208c64784d54a55b4ecaaf59f5c"><div class="ttname"><a href="classtoast_1_1StartupSplash.html#ad959f208c64784d54a55b4ecaaf59f5c">toast::StartupSplash::m_flags</a></div><div class="ttdeci">SDL_WindowFlags m_flags</div><div class="ttdoc">Extra window flags.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">startup_splash.hpp:74</a></div></div>
 <div class="ttc" id="acstddef_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/cstddef.html">cstddef</a></div></div>
 <div class="ttc" id="acstdint_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/cstdint.html">cstdint</a></div></div>
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('startup__splas
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>window</b></li><li class="navelem"><a href="startup__splash_8hpp.html">startup_splash.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

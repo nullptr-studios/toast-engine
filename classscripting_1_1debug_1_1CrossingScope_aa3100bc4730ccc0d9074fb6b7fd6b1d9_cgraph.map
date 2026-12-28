@@ -1,0 +1,14 @@
+<map id="scripting::debug::CrossingScope::~CrossingScope" name="scripting::debug::CrossingScope::~CrossingScope">
+<area shape="rect" id="Node000001" title="Closes the crossing, unless it only refined an outer one, and does what toast&#45;dap asked for in DebugB..." alt="" coords="5,40,195,85"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="52,39,51,30,59,21,75,15,100,13,127,16,145,24,140,25,126,21,100,19,76,21,62,25,56,31,57,40"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a4df9006073dfc50ed1a1aeff5a408b4c" title="Makes the interpreter stop at its next line." alt="" coords="243,5,462,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,47,230,44,224,46,196,52"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1debug_1_1LuaDebugger.html#ae9598422917660d40cca12fce81864d8" title="Forgets the step running on the interpreter." alt="" coords="243,75,462,119"/>
+<area shape="poly" id="edge4_Node000001_Node000010" title=" " alt="" coords="195,73,230,80,224,80,195,78"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="510,16,763,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,26,497,29,492,29,463,31"/>
+<area shape="rect" id="Node000011" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="527,71,746,115"/>
+<area shape="poly" id="edge3_Node000002_Node000011" title=" " alt="" coords="453,48,524,67,519,67,452,53"/>
+<area shape="poly" id="edge5_Node000010_Node000003" title=" " alt="" coords="444,71,509,56,552,48,557,48,511,61,445,77"/>
+<area shape="poly" id="edge6_Node000010_Node000011" title=" " alt="" coords="462,93,514,95,509,95,463,98"/>
+</map>

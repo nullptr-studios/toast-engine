@@ -48,19 +48,19 @@
 </a>
 </g>
 </g>
-<!-- Node160 -->
-<g id="Node000160" class="node">
-<title>Node160</title>
-<g id="a_Node000160"><a xlink:href="namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" target="_top" xlink:title="Converts a data asset value into a Lua value.">
+<!-- Node162 -->
+<g id="Node000162" class="node">
+<title>Node162</title>
+<g id="a_Node000162"><a xlink:href="namespacescripting.html#abfd7b287f312cef5b4ca40aa92fd9c2c" target="_top" xlink:title="Converts a data asset value into a Lua value.">
 <polygon fill="white" stroke="#666666" points="335.75,-27.12 178.75,-27.12 178.75,-6.38 335.75,-6.38 335.75,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="257.25" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::dataValueToLuaRef</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node160 -->
-<g id="edge5_Node000001_Node000160" class="edge">
-<title>Node1&#45;&gt;Node160</title>
-<g id="a_edge5_Node000001_Node000160"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node162 -->
+<g id="edge5_Node000001_Node000162" class="edge">
+<title>Node1&#45;&gt;Node162</title>
+<g id="a_edge5_Node000001_Node000162"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M360.52,-36.17C345.68,-33.35 329.88,-30.35 315.24,-27.57"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="359.67,-39.57 370.15,-38 360.97,-32.69 359.67,-39.57"/>
 </a>
@@ -102,38 +102,38 @@
 </a>
 </g>
 </g>
-<!-- Node160&#45;&gt;Node160 -->
-<g id="edge8_Node000160_Node000160" class="edge">
-<title>Node160&#45;&gt;Node160</title>
-<g id="a_edge8_Node000160_Node000160"><a xlink:title=" ">
+<!-- Node162&#45;&gt;Node162 -->
+<g id="edge8_Node000162_Node000162" class="edge">
+<title>Node162&#45;&gt;Node162</title>
+<g id="a_edge8_Node000162_Node000162"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M286.33,-38.61C282.48,-42.45 272.78,-45.12 257.25,-45.12 228.85,-45.12 219.97,-36.18 230.62,-27.52"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="289.78,-38.01 284.2,-29 282.94,-39.52 289.78,-38.01"/>
 </a>
 </g>
 </g>
-<!-- Node161 -->
-<g id="Node000161" class="node">
-<title>Node161</title>
-<g id="a_Node000161"><a xlink:href="namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" target="_top" xlink:title="Top&#45;level field name of a loaded data asset.">
+<!-- Node163 -->
+<g id="Node000163" class="node">
+<title>Node163</title>
+<g id="a_Node000163"><a xlink:href="namespacescripting_1_1__detail.html#a0e9a1e91a3c8ec173575da7a1363c3ff" target="_top" xlink:title="Top&#45;level field name of a loaded data asset.">
 <polygon fill="#fff0f0" stroke="red" points="119.88,-33.5 22.88,-33.5 22.88,0 119.88,0 119.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="30.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="71.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::dataFieldOrNil</text>
 </a>
 </g>
 </g>
-<!-- Node160&#45;&gt;Node161 -->
-<g id="edge6_Node000160_Node000161" class="edge">
-<title>Node160&#45;&gt;Node161</title>
-<g id="a_edge6_Node000160_Node000161"><a xlink:title=" ">
+<!-- Node162&#45;&gt;Node163 -->
+<g id="edge6_Node000162_Node000163" class="edge">
+<title>Node162&#45;&gt;Node163</title>
+<g id="a_edge6_Node000162_Node000163"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M167.14,-16.75C150.99,-16.75 134.73,-16.75 120.35,-16.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="166.76,-20.25 176.76,-16.75 166.76,-13.25 166.76,-20.25"/>
 </a>
 </g>
 </g>
-<!-- Node161&#45;&gt;Node161 -->
-<g id="edge7_Node000161_Node000161" class="edge">
-<title>Node161&#45;&gt;Node161</title>
-<g id="a_edge7_Node000161_Node000161"><a xlink:title=" ">
+<!-- Node163&#45;&gt;Node163 -->
+<g id="edge7_Node000163_Node000163" class="edge">
+<title>Node163&#45;&gt;Node163</title>
+<g id="a_edge7_Node000163_Node000163"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M102.59,-44.89C97.5,-48.85 87.1,-51.5 71.38,-51.5 43.42,-51.5 32.28,-43.12 37.96,-33.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="105.95,-45.89 104.49,-35.4 99.09,-44.51 105.95,-45.89"/>
 </a>

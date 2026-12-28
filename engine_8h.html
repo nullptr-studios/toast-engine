@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -181,6 +181,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a8ec47d6016dd743fe1fd81789f55154e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the game window, the player skips this with <span class="tt">--headless</span>; the editor never calls it.  <br /></td></tr>
 <tr class="memitem:a0db6931c3a2b91b840d933042f7d2fb5" id="r_a0db6931c3a2b91b840d933042f7d2fb5"><td class="memItemLeft"><a class="el" href="export_8h.html#a65b9e1df3a65e3d130cd1b2c3aec4fce">TOAST_C_API</a> void&#160;</td><td class="memItemRight"><a class="el" href="#a0db6931c3a2b91b840d933042f7d2fb5">toast_start_game</a> (void) <a class="el" href="export_8h.html#a10a59554805ac7ce3905fd3540f98137">NOEXCEPT</a></td></tr>
 <tr class="memdesc:a0db6931c3a2b91b840d933042f7d2fb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the start scene from the <span class="tt">gameplay.init_scene</span> setting.  <br /></td></tr>
+<tr class="memitem:aff0a0a4de759f2dfd9af1cd24a2e92f9" id="r_aff0a0a4de759f2dfd9af1cd24a2e92f9"><td class="memItemLeft"><a class="el" href="export_8h.html#a65b9e1df3a65e3d130cd1b2c3aec4fce">TOAST_C_API</a> void&#160;</td><td class="memItemRight"><a class="el" href="#aff0a0a4de759f2dfd9af1cd24a2e92f9">toast_start_scene</a> (const char *scene) <a class="el" href="export_8h.html#a10a59554805ac7ce3905fd3540f98137">NOEXCEPT</a></td></tr>
+<tr class="memdesc:aff0a0a4de759f2dfd9af1cd24a2e92f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads another scene in place of the start scene, for the player's <span class="tt">--scene</span>.  <br /></td></tr>
 <tr class="memitem:ab4eb30caa3083ad099ab77877155c2df" id="r_ab4eb30caa3083ad099ab77877155c2df"><td class="memItemLeft"><a class="el" href="export_8h.html#a65b9e1df3a65e3d130cd1b2c3aec4fce">TOAST_C_API</a> uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ab4eb30caa3083ad099ab77877155c2df">toast_max_tick_rate</a> (void) <a class="el" href="export_8h.html#a10a59554805ac7ce3905fd3540f98137">NOEXCEPT</a></td></tr>
 <tr class="memdesc:ab4eb30caa3083ad099ab77877155c2df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame cap the host loop should keep to.  <br /></td></tr>
 <tr class="memitem:abcec3fdc987ec3be2dff42f50b1d9962" id="r_abcec3fdc987ec3be2dff42f50b1d9962"><td class="memItemLeft"><a class="el" href="export_8h.html#a65b9e1df3a65e3d130cd1b2c3aec4fce">TOAST_C_API</a> void&#160;</td><td class="memItemRight"><a class="el" href="#abcec3fdc987ec3be2dff42f50b1d9962">toast_set_load_mode</a> (int mode) <a class="el" href="export_8h.html#a10a59554805ac7ce3905fd3540f98137">NOEXCEPT</a></td></tr>
@@ -249,17 +251,17 @@ Functions</h2></td></tr>
 <div class="line">}</div>
 <div class="line"><a class="code hl_function" href="engine_8cpp.html#af0aa9bb832055109f332eba9e92a6ad8">toast_shutdown</a>();</div>
 <div class="line"><a class="code hl_function" href="engine_8cpp.html#a2bef7eb738804f92fb8523eeec9b9426">toast_destroy</a>(engine);</div>
-<div class="ttc" id="aengine_8cpp_html_a2bef7eb738804f92fb8523eeec9b9426"><div class="ttname"><a href="engine_8cpp.html#a2bef7eb738804f92fb8523eeec9b9426">toast_destroy</a></div><div class="ttdeci">void toast_destroy(engine_t *engine) noexcept</div><div class="ttdoc">Shuts down if needed and destroys the engine.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00765">engine.cpp:765</a></div></div>
-<div class="ttc" id="aengine_8cpp_html_af0aa9bb832055109f332eba9e92a6ad8"><div class="ttname"><a href="engine_8cpp.html#af0aa9bb832055109f332eba9e92a6ad8">toast_shutdown</a></div><div class="ttdeci">void toast_shutdown(void) noexcept</div><div class="ttdoc">Closes the project and unloads extensions, see toast::Engine::shutdown(), safe to call twice.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00812">engine.cpp:812</a></div></div>
-<div class="ttc" id="aengine_8h_html_a0db6931c3a2b91b840d933042f7d2fb5"><div class="ttname"><a href="#a0db6931c3a2b91b840d933042f7d2fb5">toast_start_game</a></div><div class="ttdeci">TOAST_C_API void toast_start_game(void) NOEXCEPT</div><div class="ttdoc">Loads the start scene from the gameplay.init_scene setting.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00824">engine.cpp:824</a></div></div>
-<div class="ttc" id="aengine_8h_html_a2cfd6253a0bb7d0aa69b009188fd22a3"><div class="ttname"><a href="#a2cfd6253a0bb7d0aa69b009188fd22a3">toast_init</a></div><div class="ttdeci">TOAST_C_API void toast_init(void) NOEXCEPT</div><div class="ttdoc">Opens the project and starts every subsystem, see toast::Engine::init().</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00789">engine.cpp:789</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_a2bef7eb738804f92fb8523eeec9b9426"><div class="ttname"><a href="engine_8cpp.html#a2bef7eb738804f92fb8523eeec9b9426">toast_destroy</a></div><div class="ttdeci">void toast_destroy(engine_t *engine) noexcept</div><div class="ttdoc">Shuts down if needed and destroys the engine.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00797">engine.cpp:797</a></div></div>
+<div class="ttc" id="aengine_8cpp_html_af0aa9bb832055109f332eba9e92a6ad8"><div class="ttname"><a href="engine_8cpp.html#af0aa9bb832055109f332eba9e92a6ad8">toast_shutdown</a></div><div class="ttdeci">void toast_shutdown(void) noexcept</div><div class="ttdoc">Closes the project and unloads extensions, see toast::Engine::shutdown(), safe to call twice.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00844">engine.cpp:844</a></div></div>
+<div class="ttc" id="aengine_8h_html_a0db6931c3a2b91b840d933042f7d2fb5"><div class="ttname"><a href="#a0db6931c3a2b91b840d933042f7d2fb5">toast_start_game</a></div><div class="ttdeci">TOAST_C_API void toast_start_game(void) NOEXCEPT</div><div class="ttdoc">Loads the start scene from the gameplay.init_scene setting.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00856">engine.cpp:856</a></div></div>
+<div class="ttc" id="aengine_8h_html_a2cfd6253a0bb7d0aa69b009188fd22a3"><div class="ttname"><a href="#a2cfd6253a0bb7d0aa69b009188fd22a3">toast_init</a></div><div class="ttdeci">TOAST_C_API void toast_init(void) NOEXCEPT</div><div class="ttdoc">Opens the project and starts every subsystem, see toast::Engine::init().</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00821">engine.cpp:821</a></div></div>
 <div class="ttc" id="aengine_8h_html_a2d86bc52b2a5f5e30d1ae1cf28b726c4"><div class="ttname"><a href="#a2d86bc52b2a5f5e30d1ae1cf28b726c4">toast_set_run_mode</a></div><div class="ttdeci">TOAST_C_API void toast_set_run_mode(int mode) NOEXCEPT</div><div class="ttdoc">Sets toast::RunMode: 0 editor, 1 dev, 2 packed; anything else means editor.</div><div class="ttdef"><b>Definition</b> <a href="run__mode_8cpp_source.html#l00038">run_mode.cpp:38</a></div></div>
-<div class="ttc" id="aengine_8h_html_a4d487ffbdf59b5d2ef2610b23c728405"><div class="ttname"><a href="#a4d487ffbdf59b5d2ef2610b23c728405">toast_create</a></div><div class="ttdeci">TOAST_C_API engine_t * toast_create(void) NOEXCEPT</div><div class="ttdoc">Creates the engine: thread pool, logger (which spawns or connects to the log server),...</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00761">engine.cpp:761</a></div></div>
-<div class="ttc" id="aengine_8h_html_a6c854a392f9fcb2d18698ea866a64973"><div class="ttname"><a href="#a6c854a392f9fcb2d18698ea866a64973">toast_tick</a></div><div class="ttdeci">TOAST_C_API void toast_tick(void) NOEXCEPT</div><div class="ttdoc">Runs one frame, always from the same thread, see toast::Engine::tick() for the order.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00795">engine.cpp:795</a></div></div>
-<div class="ttc" id="aengine_8h_html_a8ec47d6016dd743fe1fd81789f55154e"><div class="ttname"><a href="#a8ec47d6016dd743fe1fd81789f55154e">toast_create_window</a></div><div class="ttdeci">TOAST_C_API void toast_create_window(const char *title) NOEXCEPT</div><div class="ttdoc">Opens the game window, the player skips this with --headless; the editor never calls it.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00818">engine.cpp:818</a></div></div>
-<div class="ttc" id="aengine_8h_html_ada37b7f7ef05cfa16daa76a9a5deaa90"><div class="ttname"><a href="#ada37b7f7ef05cfa16daa76a9a5deaa90">toast_should_close</a></div><div class="ttdeci">TOAST_C_API int toast_should_close(void) NOEXCEPT</div><div class="ttdoc">Returns whether the host should stop ticking.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00801">engine.cpp:801</a></div></div>
+<div class="ttc" id="aengine_8h_html_a4d487ffbdf59b5d2ef2610b23c728405"><div class="ttname"><a href="#a4d487ffbdf59b5d2ef2610b23c728405">toast_create</a></div><div class="ttdeci">TOAST_C_API engine_t * toast_create(void) NOEXCEPT</div><div class="ttdoc">Creates the engine: thread pool, logger (which spawns or connects to the log server),...</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00793">engine.cpp:793</a></div></div>
+<div class="ttc" id="aengine_8h_html_a6c854a392f9fcb2d18698ea866a64973"><div class="ttname"><a href="#a6c854a392f9fcb2d18698ea866a64973">toast_tick</a></div><div class="ttdeci">TOAST_C_API void toast_tick(void) NOEXCEPT</div><div class="ttdoc">Runs one frame, always from the same thread, see toast::Engine::tick() for the order.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00827">engine.cpp:827</a></div></div>
+<div class="ttc" id="aengine_8h_html_a8ec47d6016dd743fe1fd81789f55154e"><div class="ttname"><a href="#a8ec47d6016dd743fe1fd81789f55154e">toast_create_window</a></div><div class="ttdeci">TOAST_C_API void toast_create_window(const char *title) NOEXCEPT</div><div class="ttdoc">Opens the game window, the player skips this with --headless; the editor never calls it.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00850">engine.cpp:850</a></div></div>
+<div class="ttc" id="aengine_8h_html_ada37b7f7ef05cfa16daa76a9a5deaa90"><div class="ttname"><a href="#ada37b7f7ef05cfa16daa76a9a5deaa90">toast_should_close</a></div><div class="ttdeci">TOAST_C_API int toast_should_close(void) NOEXCEPT</div><div class="ttdoc">Returns whether the host should stop ticking.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00833">engine.cpp:833</a></div></div>
 <div class="ttc" id="aengine_8h_html_add1d155a36b1d5c14c769e80c7364a20"><div class="ttname"><a href="#add1d155a36b1d5c14c769e80c7364a20">engine_t</a></div><div class="ttdeci">struct engine_t engine_t</div><div class="ttdoc">Opaque handle to the engine, only toast_destroy() takes it; everything else uses the single instance.</div><div class="ttdef"><b>Definition</b> <a href="engine_8h_source.html#l00049">engine.h:49</a></div></div>
-<div class="ttc" id="aengine_8h_html_af8cd97d5f0dca0b1350ba148a8d2fecf"><div class="ttname"><a href="#af8cd97d5f0dca0b1350ba148a8d2fecf">toast_set_working_directory</a></div><div class="ttdeci">TOAST_C_API void toast_set_working_directory(const char *project, const char *artwork, const char *cache, const char *saved, const char *core) NOEXCEPT</div><div class="ttdoc">Sets the project folders, call before toast_init(), see toast::EnginePaths.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00769">engine.cpp:769</a></div></div>
+<div class="ttc" id="aengine_8h_html_af8cd97d5f0dca0b1350ba148a8d2fecf"><div class="ttname"><a href="#af8cd97d5f0dca0b1350ba148a8d2fecf">toast_set_working_directory</a></div><div class="ttdeci">TOAST_C_API void toast_set_working_directory(const char *project, const char *artwork, const char *cache, const char *saved, const char *core) NOEXCEPT</div><div class="ttdoc">Sets the project folders, call before toast_init(), see toast::EnginePaths.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l00801">engine.cpp:801</a></div></div>
 </div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="arch_ffi.html" title="The C API and how the editor talks to the engine">The C API and how the editor talks to the engine</a> </dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="engine_8h_source.html">engine.h</a>.</p>
@@ -309,11 +311,11 @@ Functions</h2></td></tr>
 <p>Creates the engine: thread pool, logger (which spawns or connects to the log server), <a class="el" href="classTime.html" title="The engine clock: simulation delta, render delta, pause and time scale.">Time</a> and core asset types. </p>
 <dl class="section return"><dt>Returns</dt><dd>The handle, there must only ever be one at a time </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00761">761</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00793">793</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00761">toast_create()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00793">toast_create()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00761">toast_create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00793">toast_create()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -358,11 +360,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00765">765</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00797">797</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00765">toast_destroy()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00797">toast_destroy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00765">toast_destroy()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00797">toast_destroy()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -430,11 +432,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00769">769</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00801">801</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00769">toast_set_working_directory()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00801">toast_set_working_directory()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00769">toast_set_working_directory()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00801">toast_set_working_directory()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -479,11 +481,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00783">783</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00815">815</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00783">toast_set_network()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00815">toast_set_network()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00783">toast_set_network()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00815">toast_set_network()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -571,11 +573,11 @@ Here is the caller graph for this function:</div>
 
 <p>Opens the project and starts every subsystem, see <a class="el" href="classtoast_1_1Engine.html#a212f861ad62dfe2ff415724daedf2d5f" title="Opens the project and brings every subsystem up.">toast::Engine::init()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00789">789</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00821">821</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00789">toast_init()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00821">toast_init()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00789">toast_init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00821">toast_init()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -614,11 +616,11 @@ Here is the caller graph for this function:</div>
 
 <p>Runs one frame, always from the same thread, see <a class="el" href="classtoast_1_1Engine.html#a1500dc285d00f9d6811fce9c68cf0a1b" title="Runs one engine frame.">toast::Engine::tick()</a> for the order. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00795">795</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00827">827</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00795">toast_tick()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00827">toast_tick()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00795">toast_tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00827">toast_tick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -658,11 +660,11 @@ Here is the caller graph for this function:</div>
 <p>Returns whether the host should stop ticking. </p>
 <dl class="section return"><dt>Returns</dt><dd>1 once close was requested or there is no engine, else 0 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00801">801</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00833">833</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00801">toast_should_close()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00833">toast_should_close()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00801">toast_should_close()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00833">toast_should_close()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -701,11 +703,11 @@ Here is the caller graph for this function:</div>
 
 <p>Makes <a class="el" href="#ada37b7f7ef05cfa16daa76a9a5deaa90" title="Returns whether the host should stop ticking.">toast_should_close()</a> return 1. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00806">806</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00838">838</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00806">toast_request_close()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00838">toast_request_close()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00806">toast_request_close()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00838">toast_request_close()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -744,11 +746,11 @@ Here is the caller graph for this function:</div>
 
 <p>Closes the project and unloads extensions, see <a class="el" href="classtoast_1_1Engine.html#a3064d6269aa07267f0483e302defaa8e" title="Closes the project, safe to call more than once.">toast::Engine::shutdown()</a>, safe to call twice. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00812">812</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00844">844</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00812">toast_shutdown()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00844">toast_shutdown()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00812">toast_shutdown()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00844">toast_shutdown()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -788,16 +790,16 @@ Here is the caller graph for this function:</div>
 <p>Opens the game window, the player skips this with <span class="tt">--headless</span>; the editor never calls it. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">title</td><td>Window title; null or empty uses the project name </td></tr>
+    <tr><td class="paramname">title</td><td>Window title, shown as it is; null or empty uses the <span class="tt">window.title</span> setting </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00818">818</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00850">850</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00818">toast_create_window()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00850">toast_create_window()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00818">toast_create_window()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00850">toast_create_window()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -836,11 +838,11 @@ Here is the caller graph for this function:</div>
 
 <p>Loads the start scene from the <span class="tt">gameplay.init_scene</span> setting. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00824">824</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00856">856</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00824">toast_start_game()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00856">toast_start_game()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00824">toast_start_game()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00856">toast_start_game()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -850,6 +852,55 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="engine_8h_a0db6931c3a2b91b840d933042f7d2fb5_icgraph.svg" width="147" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aff0a0a4de759f2dfd9af1cd24a2e92f9" name="aff0a0a4de759f2dfd9af1cd24a2e92f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff0a0a4de759f2dfd9af1cd24a2e92f9">&#9670;&#160;</a></span>toast_start_scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="export_8h.html#a65b9e1df3a65e3d130cd1b2c3aec4fce">TOAST_C_API</a> void toast_start_scene </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>scene</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loads another scene in place of the start scene, for the player's <span class="tt">--scene</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">scene</td><td>Uid or URI of a <span class="tt">node</span> asset </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00862">862</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00862">toast_start_scene()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00862">toast_start_scene()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="engine_8h_aff0a0a4de759f2dfd9af1cd24a2e92f9_cgraph.svg" width="538" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="engine_8h_aff0a0a4de759f2dfd9af1cd24a2e92f9_icgraph.svg" width="147" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -881,11 +932,11 @@ Here is the caller graph for this function:</div>
 <p>The engine doesn't sleep; the host does. Both the player and the editor sleep until the next slot and resync instead of bursting when they fall behind.</p>
 <dl class="section return"><dt>Returns</dt><dd>The <span class="tt">project.max_tick_rate</span> setting (500 by default), 0 for uncapped or when no project is open </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00830">830</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00869">869</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="project_8cpp_source.html#l00075">toast::ProjectSettings::get()</a>, <a class="el" href="project_8cpp_source.html#l00091">toast::ProjectSettings::maxTickRate()</a>, and <a class="el" href="engine_8cpp_source.html#l00830">toast_max_tick_rate()</a>.</p>
+<p class="reference">References <a class="el" href="project_8cpp_source.html#l00084">toast::ProjectSettings::get()</a>, <a class="el" href="project_8cpp_source.html#l00100">toast::ProjectSettings::maxTickRate()</a>, and <a class="el" href="engine_8cpp_source.html#l00869">toast_max_tick_rate()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00830">toast_max_tick_rate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00869">toast_max_tick_rate()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -930,11 +981,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00834">834</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00873">873</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="asset__manager_8cpp_source.html#l00047">assets::AssetManager::setLoadMode()</a>, and <a class="el" href="engine_8cpp_source.html#l00834">toast_set_load_mode()</a>.</p>
+<p class="reference">References <a class="el" href="asset__manager_8cpp_source.html#l00047">assets::AssetManager::setLoadMode()</a>, and <a class="el" href="engine_8cpp_source.html#l00873">toast_set_load_mode()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00834">toast_set_load_mode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00873">toast_set_load_mode()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -984,11 +1035,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00838">838</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00877">877</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="asset__manager_8cpp_source.html#l00056">assets::AssetManager::mountPack()</a>, and <a class="el" href="engine_8cpp_source.html#l00838">toast_mount_pack()</a>.</p>
+<p class="reference">References <a class="el" href="asset__manager_8cpp_source.html#l00056">assets::AssetManager::mountPack()</a>, and <a class="el" href="engine_8cpp_source.html#l00877">toast_mount_pack()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00838">toast_mount_pack()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00877">toast_mount_pack()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1034,11 +1085,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 on success, 0 if it or a pak it needs is missing </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00844">844</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00883">883</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="asset__manager_8cpp_source.html#l00627">assets::AssetManager::openDatabase()</a>, and <a class="el" href="engine_8cpp_source.html#l00844">toast_open_asset_database()</a>.</p>
+<p class="reference">References <a class="el" href="asset__manager_8cpp_source.html#l00627">assets::AssetManager::openDatabase()</a>, and <a class="el" href="engine_8cpp_source.html#l00883">toast_open_asset_database()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00844">toast_open_asset_database()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00883">toast_open_asset_database()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1077,11 +1128,11 @@ Here is the caller graph for this function:</div>
 
 <p>Queues a <span class="tt">ReloadAssetsManifest</span> event so the asset index is rebuilt on the next tick. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00848">848</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00887">887</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="engine_8cpp_source.html#l00848">toast_reload_manifest()</a>.</p>
+<p class="reference">References <a class="el" href="event_8inl_source.html#l00074">event::send()</a>, and <a class="el" href="engine_8cpp_source.html#l00887">toast_reload_manifest()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00848">toast_reload_manifest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00887">toast_reload_manifest()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1120,11 +1171,11 @@ Here is the caller graph for this function:</div>
 
 <p>Re-reads the project file, see <a class="el" href="classtoast_1_1Engine.html#a172f7a2ac76708196ccfcc4de99d6e60" title="Re-reads the project file and re-registers its asset databases.">toast::Engine::reloadProjectSettings()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00856">856</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00895">895</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00856">toast_reload_project_settings()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00895">toast_reload_project_settings()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00856">toast_reload_project_settings()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00895">toast_reload_project_settings()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1164,11 +1215,11 @@ Here is the caller graph for this function:</div>
 <p>Returns whether the in-game console is open, so the host can stop forwarding hotkeys. </p>
 <dl class="section return"><dt>Returns</dt><dd>1 when open </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00852">852</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00891">891</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="console_8cpp_source.html#l00037">toast::console::Console::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00852">toast_console_is_open()</a>.</p>
+<p class="reference">References <a class="el" href="console_8cpp_source.html#l00037">toast::console::Console::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00891">toast_console_is_open()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00852">toast_console_is_open()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00891">toast_console_is_open()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1209,11 +1260,11 @@ Here is the caller graph for this function:</div>
 <p>Each object has <span class="tt">id</span>, <span class="tt">name</span>, <span class="tt">author</span>, <span class="tt">namespace</span>, <span class="tt">version</span>, <span class="tt">description</span>, <span class="tt">color</span>, <span class="tt">icon</span>, <span class="tt">editor_only</span>, <span class="tt">url</span>, <span class="tt">requested_version</span>, <span class="tt">commit</span>, <span class="tt">override</span>, <span class="tt">source</span>, <span class="tt">install</span>, <span class="tt">required</span>, <span class="tt">loaded</span>, <span class="tt">enabled</span> and <span class="tt">error</span>.</p>
 <dl class="section return"><dt>Returns</dt><dd>JSON text in the thread-local buffer; <span class="tt">[]</span> before init </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00866">866</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00905">905</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00866">toast_extensions_json()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00905">toast_extensions_json()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00866">toast_extensions_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00905">toast_extensions_json()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1265,11 +1316,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>JSON array of <span class="tt">{id, name}</span> in the thread-local buffer </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00899">899</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00938">938</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="project_8cpp_source.html#l00095">toast::ProjectSettings::find()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="engine_8cpp_source.html#l00899">toast_extensions_plan()</a>.</p>
+<p class="reference">References <a class="el" href="project_8cpp_source.html#l00104">toast::ProjectSettings::find()</a>, <a class="el" href="log_8hpp_source.html#l00234">TOAST_ERROR</a>, and <a class="el" href="engine_8cpp_source.html#l00938">toast_extensions_plan()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00899">toast_extensions_plan()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00938">toast_extensions_plan()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1315,11 +1366,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00926">926</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00965">965</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00145">toast::extensions::addHostFolder()</a>, and <a class="el" href="engine_8cpp_source.html#l00926">toast_extensions_add_host()</a>.</p>
+<p class="reference">References <a class="el" href="extension__manager_8cpp_source.html#l00219">toast::extensions::addHostFolder()</a>, and <a class="el" href="engine_8cpp_source.html#l00965">toast_extensions_add_host()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00926">toast_extensions_add_host()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00965">toast_extensions_add_host()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1370,11 +1421,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 on success or when it was already listed, 0 on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00932">932</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00971">971</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00932">toast_extensions_add()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00971">toast_extensions_add()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00932">toast_extensions_add()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00971">toast_extensions_add()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1420,11 +1471,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 on success </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00940">940</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00979">979</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00940">toast_extensions_remove()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00979">toast_extensions_remove()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00940">toast_extensions_remove()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00979">toast_extensions_remove()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1475,11 +1526,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if the extension exists (also when nothing changed) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00948">948</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00987">987</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00948">toast_extensions_set_enabled()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00987">toast_extensions_set_enabled()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00948">toast_extensions_set_enabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00987">toast_extensions_set_enabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1530,11 +1581,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 on success </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00956">956</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00995">995</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00956">toast_extensions_recompile()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00995">toast_extensions_recompile()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00956">toast_extensions_recompile()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00995">toast_extensions_recompile()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1585,11 +1636,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 on success, 0 if the folder's manifest has a different id </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00970">970</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01009">1009</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00970">toast_extensions_set_override()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l01009">toast_extensions_set_override()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00970">toast_extensions_set_override()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01009">toast_extensions_set_override()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1628,11 +1679,11 @@ Here is the caller graph for this function:</div>
 
 <p>Fetches every git-sourced extension and reports available updates through extension events; it's slow, so call it off the UI thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01091">1091</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01130">1130</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l01091">toast_extensions_check_updates()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l01130">toast_extensions_check_updates()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01091">toast_extensions_check_updates()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01130">toast_extensions_check_updates()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1678,11 +1729,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 on success, 0 if unknown or overridden </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00981">981</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01020">1020</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00981">toast_extensions_update()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l01020">toast_extensions_update()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00981">toast_extensions_update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01020">toast_extensions_update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1727,11 +1778,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00989">989</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01028">1028</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00182">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l00989">toast_extensions_skip_update()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l00186">toast::Engine::get()</a>, and <a class="el" href="engine_8cpp_source.html#l01028">toast_extensions_skip_update()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00989">toast_extensions_skip_update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01028">toast_extensions_skip_update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1794,11 +1845,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>JSON <span class="tt">{ok, error, outputs: [{path, type, uid}]}</span> in the thread-local buffer </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l00998">998</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01037">1037</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/create_directory.html">std::filesystem::create_directories()</a>, <a class="el" href="asset__type_8hpp_source.html#l00077">assets::ImportContext::dest_dir</a>, <a class="el" href="asset__type_8hpp_source.html#l00109">assets::ImportResult::error</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="uri__handler_8cpp_source.html#l00159">toast::uri::fromPath()</a>, <a class="el" href="asset__type_8hpp_source.html#l00108">assets::ImportResult::ok</a>, <a class="el" href="asset__type_8hpp_source.html#l00082">assets::ImportContext::outputs</a>, <a class="el" href="asset__type_8hpp_source.html#l00076">assets::ImportContext::source</a>, <a class="el" href="asset__type_8hpp_source.html#l00078">assets::ImportContext::source_uri</a>, and <a class="el" href="engine_8cpp_source.html#l00998">toast_asset_import()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/create_directory.html">std::filesystem::create_directories()</a>, <a class="el" href="asset__type_8hpp_source.html#l00077">assets::ImportContext::dest_dir</a>, <a class="el" href="asset__type_8hpp_source.html#l00109">assets::ImportResult::error</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format()</a>, <a class="el" href="uri__handler_8cpp_source.html#l00159">toast::uri::fromPath()</a>, <a class="el" href="asset__type_8hpp_source.html#l00108">assets::ImportResult::ok</a>, <a class="el" href="asset__type_8hpp_source.html#l00082">assets::ImportContext::outputs</a>, <a class="el" href="asset__type_8hpp_source.html#l00076">assets::ImportContext::source</a>, <a class="el" href="asset__type_8hpp_source.html#l00078">assets::ImportContext::source_uri</a>, and <a class="el" href="engine_8cpp_source.html#l01037">toast_asset_import()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l00998">toast_asset_import()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01037">toast_asset_import()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1849,11 +1900,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 on success </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01041">1041</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01080">1080</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/create_directory.html">std::filesystem::create_directories()</a>, and <a class="el" href="engine_8cpp_source.html#l01041">toast_asset_create()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/filesystem/create_directory.html">std::filesystem::create_directories()</a>, and <a class="el" href="engine_8cpp_source.html#l01080">toast_asset_create()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01041">toast_asset_create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01080">toast_asset_create()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1928,11 +1979,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 when the buffer was filled, 0 if the type has no thumbnailer, it failed or the buffer is too small </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01055">1055</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01094">1094</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="uid_8cpp_source.html#l00056">toast::UID::fromString()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/byte/memcpy.html">std::memcpy()</a>, <a class="el" href="asset__type_8hpp_source.html#l00132">assets::ThumbnailContext::rgba</a>, <a class="el" href="asset__type_8hpp_source.html#l00131">assets::ThumbnailContext::size</a>, <a class="el" href="asset__type_8hpp_source.html#l00129">assets::ThumbnailContext::source</a>, <a class="el" href="engine_8cpp_source.html#l01055">toast_asset_thumbnail()</a>, and <a class="el" href="asset__type_8hpp_source.html#l00130">assets::ThumbnailContext::uid</a>.</p>
+<p class="reference">References <a class="el" href="uid_8cpp_source.html#l00056">toast::UID::fromString()</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/string/byte/memcpy.html">std::memcpy()</a>, <a class="el" href="asset__type_8hpp_source.html#l00132">assets::ThumbnailContext::rgba</a>, <a class="el" href="asset__type_8hpp_source.html#l00131">assets::ThumbnailContext::size</a>, <a class="el" href="asset__type_8hpp_source.html#l00129">assets::ThumbnailContext::source</a>, <a class="el" href="engine_8cpp_source.html#l01094">toast_asset_thumbnail()</a>, and <a class="el" href="asset__type_8hpp_source.html#l00130">assets::ThumbnailContext::uid</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01055">toast_asset_thumbnail()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01094">toast_asset_thumbnail()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1972,11 +2023,11 @@ Here is the caller graph for this function:</div>
 <p>Lists registered asset types. </p>
 <dl class="section return"><dt>Returns</dt><dd>JSON array of <span class="tt">{type, cpp_type, lua_name, importer, creatable, thumbnail}</span> in the thread-local buffer </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01075">1075</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="engine_8cpp_source.html#l01114">1114</a> of file <a class="el" href="engine_8cpp_source.html">engine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="engine_8cpp_source.html#l01075">toast_asset_types_json()</a>.</p>
+<p class="reference">References <a class="el" href="engine_8cpp_source.html#l01114">toast_asset_types_json()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01075">toast_asset_types_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="engine_8cpp_source.html#l01114">toast_asset_types_json()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2005,7 +2056,7 @@ Here is the caller graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>ffi</b></li><li class="navelem"><a href="engine_8h.html">engine.h</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

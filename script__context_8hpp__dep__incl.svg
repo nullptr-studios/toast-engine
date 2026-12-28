@@ -47,16 +47,16 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="2296" data-view-height="181" data-section-id="dynsection-1">
+<svg id="graph" class="graph" data-view-width="2453" data-view-height="181" data-section-id="dynsection-1">
 <g id="viewport">
 <title>engine/src/toast/scripting/script_context.hpp</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Which node&#39;s script is running on this thread right now, and the token that says whether it&#39;s still a...">
-<polygon fill="#999999" stroke="#666666" points="537,-172.5 398,-172.5 398,-139 537,-139 537,-172.5"/>
-<text xml:space="preserve" text-anchor="start" x="406" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="467.5" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/script_context.hpp</text>
+<polygon fill="#999999" stroke="#666666" points="538,-172.5 399,-172.5 399,-139 538,-139 538,-172.5"/>
+<text xml:space="preserve" text-anchor="start" x="407" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
+<text xml:space="preserve" text-anchor="middle" x="468.5" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/script_context.hpp</text>
 </a>
 </g>
 </g>
@@ -64,9 +64,9 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="asset__proxy_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="223,-103 84,-103 84,-69.5 223,-69.5 223,-103"/>
-<text xml:space="preserve" text-anchor="start" x="92" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="153.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/asset_proxy.cpp</text>
+<polygon fill="white" stroke="#666666" points="224,-103 85,-103 85,-69.5 224,-69.5 224,-103"/>
+<text xml:space="preserve" text-anchor="start" x="93" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
+<text xml:space="preserve" text-anchor="middle" x="154.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/asset_proxy.cpp</text>
 </a>
 </g>
 </g>
@@ -74,8 +74,8 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M386.59,-137.36C336.03,-126.49 271.57,-112.63 223.26,-102.25"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="385.82,-140.77 396.33,-139.45 387.29,-133.93 385.82,-140.77"/>
+<path fill="none" stroke="#63b8ff" d="M387.59,-137.36C337.03,-126.49 272.57,-112.63 224.26,-102.25"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="386.82,-140.77 397.33,-139.45 388.29,-133.93 386.82,-140.77"/>
 </a>
 </g>
 </g>
@@ -83,9 +83,9 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="lua__callback_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="380,-103 241,-103 241,-69.5 380,-69.5 380,-103"/>
-<text xml:space="preserve" text-anchor="start" x="249" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="310.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/lua_callback.cpp</text>
+<polygon fill="white" stroke="#666666" points="381,-103 242,-103 242,-69.5 381,-69.5 381,-103"/>
+<text xml:space="preserve" text-anchor="start" x="250" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
+<text xml:space="preserve" text-anchor="middle" x="311.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/lua_callback.cpp</text>
 </a>
 </g>
 </g>
@@ -93,8 +93,8 @@
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node1&#45;&gt;Node3</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M419.35,-134.05C396.44,-124.2 369.44,-112.59 348.07,-103.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="417.93,-137.25 428.5,-137.98 420.7,-130.82 417.93,-137.25"/>
+<path fill="none" stroke="#63b8ff" d="M420.35,-134.05C397.44,-124.2 370.44,-112.59 349.07,-103.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="418.93,-137.25 429.5,-137.98 421.7,-130.82 418.93,-137.25"/>
 </a>
 </g>
 </g>
@@ -102,9 +102,9 @@
 <g id="Node000004" class="node">
 <title>Node4</title>
 <g id="a_Node000004"><a xlink:href="script__context_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="537,-103 398,-103 398,-69.5 537,-69.5 537,-103"/>
-<text xml:space="preserve" text-anchor="start" x="406" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="467.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/script_context.cpp</text>
+<polygon fill="white" stroke="#666666" points="538,-103 399,-103 399,-69.5 538,-69.5 538,-103"/>
+<text xml:space="preserve" text-anchor="start" x="407" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
+<text xml:space="preserve" text-anchor="middle" x="468.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/script_context.cpp</text>
 </a>
 </g>
 </g>
@@ -112,8 +112,8 @@
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node1&#45;&gt;Node4</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M467.5,-127.31C467.5,-119.09 467.5,-110.34 467.5,-103.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="464,-127.24 467.5,-137.24 471,-127.24 464,-127.24"/>
+<path fill="none" stroke="#63b8ff" d="M468.5,-127.31C468.5,-119.09 468.5,-110.34 468.5,-103.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="465,-127.24 468.5,-137.24 472,-127.24 465,-127.24"/>
 </a>
 </g>
 </g>
@@ -131,8 +131,8 @@
 <g id="edge4_Node000001_Node000005" class="edge">
 <title>Node1&#45;&gt;Node5</title>
 <g id="a_edge4_Node000001_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M516.61,-132.66C528.14,-125 538.96,-115.19 545.5,-103 552.54,-89.88 555.54,-80.49 545.5,-69.5 515.63,-36.8 192.34,-39.84 148.5,-33.5 145.45,-33.06 142.35,-32.58 139.22,-32.07"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="514.86,-129.63 508.13,-137.81 518.49,-135.61 514.86,-129.63"/>
+<path fill="none" stroke="#63b8ff" d="M517.61,-132.66C529.14,-125 539.96,-115.19 546.5,-103 553.54,-89.88 556.54,-80.49 546.5,-69.5 516.55,-36.72 192.45,-39.85 148.5,-33.5 145.45,-33.06 142.35,-32.58 139.22,-32.07"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="515.86,-129.63 509.13,-137.81 519.49,-135.61 515.86,-129.63"/>
 </a>
 </g>
 </g>
@@ -140,9 +140,9 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="script__runtime_8hpp.html" target="_top" xlink:title="ScriptInstance (one script on one node) and ScriptRuntime (all of a node&#39;s scripts).">
-<polygon fill="white" stroke="#666666" points="1151,-103 1012,-103 1012,-69.5 1151,-69.5 1151,-103"/>
-<text xml:space="preserve" text-anchor="start" x="1020" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="1081.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/script_runtime.hpp</text>
+<polygon fill="white" stroke="#666666" points="1230,-103 1091,-103 1091,-69.5 1230,-69.5 1230,-103"/>
+<text xml:space="preserve" text-anchor="start" x="1099" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
+<text xml:space="preserve" text-anchor="middle" x="1160.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/script_runtime.hpp</text>
 </a>
 </g>
 </g>
@@ -150,17 +150,17 @@
 <g id="edge5_Node000001_Node000006" class="edge">
 <title>Node1&#45;&gt;Node6</title>
 <g id="a_edge5_Node000001_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M548.76,-145.82C670.28,-132.46 897.28,-107.5 1011.73,-94.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="548.4,-142.34 538.84,-146.91 549.16,-149.29 548.4,-142.34"/>
+<path fill="none" stroke="#63b8ff" d="M549.56,-146.84C686.55,-133.48 961.53,-106.66 1090.59,-94.07"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="549.46,-143.34 539.85,-147.79 550.14,-150.3 549.46,-143.34"/>
 </a>
 </g>
 </g>
 <!-- Node6&#45;&gt;Node5 -->
-<g id="edge13_Node000006_Node000005" class="edge">
+<g id="edge14_Node000006_Node000005" class="edge">
 <title>Node6&#45;&gt;Node5</title>
-<g id="a_edge13_Node000006_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1000.39,-82.23C804.97,-74.7 312.21,-54.25 148.5,-33.5 145.45,-33.11 142.34,-32.68 139.2,-32.2"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1000.07,-85.72 1010.19,-82.6 1000.33,-78.72 1000.07,-85.72"/>
+<g id="a_edge14_Node000006_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1079.18,-82.62C871.98,-75.68 327.97,-55.86 148.5,-33.5 145.45,-33.12 142.34,-32.69 139.2,-32.22"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1078.94,-86.12 1089.05,-82.95 1079.17,-79.12 1078.94,-86.12"/>
 </a>
 </g>
 </g>
@@ -178,8 +178,8 @@
 <g id="edge6_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
 <g id="a_edge6_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1000.4,-83.84C857.24,-80.47 550.64,-69.35 294.5,-33.5 291.68,-33.1 288.8,-32.66 285.89,-32.18"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1000.08,-87.33 1010.15,-84.06 1000.24,-80.33 1000.08,-87.33"/>
+<path fill="none" stroke="#63b8ff" d="M1079.37,-84.53C925.56,-82.25 581.29,-72.77 294.5,-33.5 291.67,-33.11 288.79,-32.68 285.89,-32.2"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1078.99,-88.02 1089.04,-84.66 1079.09,-81.02 1078.99,-88.02"/>
 </a>
 </g>
 </g>
@@ -196,8 +196,8 @@
 <g id="edge7_Node000006_Node000008" class="edge">
 <title>Node6&#45;&gt;Node8</title>
 <g id="a_edge7_Node000006_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1000.14,-81.1C881.53,-74.45 654.35,-59.44 462.5,-33.5 450.74,-31.91 438.12,-29.78 426.34,-27.59"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="999.94,-84.59 1010.11,-81.65 1000.32,-77.6 999.94,-84.59"/>
+<path fill="none" stroke="#63b8ff" d="M1079.45,-82.17C949.04,-76.56 684.73,-62.48 462.5,-33.5 450.58,-31.95 437.8,-29.8 425.89,-27.59"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1079.24,-85.67 1089.38,-82.59 1079.53,-78.67 1079.24,-85.67"/>
 </a>
 </g>
 </g>
@@ -215,18 +215,18 @@
 <g id="edge8_Node000006_Node000009" class="edge">
 <title>Node6&#45;&gt;Node9</title>
 <g id="a_edge8_Node000006_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1000.13,-78.71C906.16,-70.6 747.1,-55.15 611.5,-33.5 608.35,-33 605.13,-32.45 601.88,-31.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="999.77,-82.19 1010.03,-79.56 1000.37,-75.22 999.77,-82.19"/>
+<path fill="none" stroke="#63b8ff" d="M1079.32,-80.56C971.69,-73.68 776.07,-58.82 610.5,-33.5 607.64,-33.06 604.73,-32.59 601.79,-32.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1079.01,-84.05 1089.21,-81.19 1079.45,-77.07 1079.01,-84.05"/>
 </a>
 </g>
 </g>
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="lua_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="debug__host_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="759,-33.5 620,-33.5 620,0 759,0 759,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="628" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="689.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lua.cpp</text>
+<text xml:space="preserve" text-anchor="middle" x="689.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/debug/debug_host.cpp</text>
 </a>
 </g>
 </g>
@@ -234,18 +234,18 @@
 <g id="edge9_Node000006_Node000010" class="edge">
 <title>Node6&#45;&gt;Node10</title>
 <g id="a_edge9_Node000006_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1000.67,-72.64C937.39,-62.58 847.22,-47.85 768.5,-33.5 765.47,-32.95 762.38,-32.37 759.26,-31.79"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="999.85,-76.05 1010.27,-74.16 1000.95,-69.14 999.85,-76.05"/>
+<path fill="none" stroke="#63b8ff" d="M1079.16,-76.09C999.72,-66.77 875.49,-51.21 768.5,-33.5 765.46,-33 762.37,-32.47 759.24,-31.91"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1078.71,-79.56 1089.04,-77.24 1079.52,-72.61 1078.71,-79.56"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="lua__event_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="lua_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="916,-33.5 777,-33.5 777,0 916,0 916,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="785" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="846.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lua_event.cpp</text>
+<text xml:space="preserve" text-anchor="middle" x="846.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lua.cpp</text>
 </a>
 </g>
 </g>
@@ -253,18 +253,18 @@
 <g id="edge10_Node000006_Node000011" class="edge">
 <title>Node6&#45;&gt;Node11</title>
 <g id="a_edge10_Node000006_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1014.51,-66.01C979.18,-55.86 936.32,-43.55 902.74,-33.9"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1013.18,-69.27 1023.76,-68.66 1015.11,-62.54 1013.18,-69.27"/>
+<path fill="none" stroke="#63b8ff" d="M1079.59,-67.86C1029.03,-56.99 964.57,-43.13 916.26,-32.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1078.82,-71.27 1089.33,-69.95 1080.29,-64.43 1078.82,-71.27"/>
 </a>
 </g>
 </g>
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="lua__state_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000012"><a xlink:href="lua__event_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1073,-33.5 934,-33.5 934,0 1073,0 1073,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="942" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="1003.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lua_state.cpp</text>
+<text xml:space="preserve" text-anchor="middle" x="1003.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lua_event.cpp</text>
 </a>
 </g>
 </g>
@@ -272,18 +272,18 @@
 <g id="edge11_Node000006_Node000012" class="edge">
 <title>Node6&#45;&gt;Node12</title>
 <g id="a_edge11_Node000006_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1054.44,-61.84C1043.78,-52.6 1031.79,-42.23 1022.12,-33.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1052.02,-64.37 1061.87,-68.26 1056.6,-59.07 1052.02,-64.37"/>
+<path fill="none" stroke="#63b8ff" d="M1112.35,-64.55C1089.44,-54.7 1062.44,-43.09 1041.07,-33.9"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1110.93,-67.75 1121.5,-68.48 1113.7,-61.32 1110.93,-67.75"/>
 </a>
 </g>
 </g>
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="node__proxy_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000013"><a xlink:href="lua__state_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1230,-33.5 1091,-33.5 1091,0 1230,0 1230,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="1099" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="1160.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/node_proxy.cpp</text>
+<text xml:space="preserve" text-anchor="middle" x="1160.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lua_state.cpp</text>
 </a>
 </g>
 </g>
@@ -291,37 +291,37 @@
 <g id="edge12_Node000006_Node000013" class="edge">
 <title>Node6&#45;&gt;Node13</title>
 <g id="a_edge12_Node000006_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1108.9,-61.84C1119.71,-52.6 1131.85,-42.23 1141.64,-33.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1106.7,-59.11 1101.37,-68.27 1111.25,-64.44 1106.7,-59.11"/>
+<path fill="none" stroke="#63b8ff" d="M1160.5,-57.81C1160.5,-49.59 1160.5,-40.84 1160.5,-33.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1157,-57.74 1160.5,-67.74 1164,-57.74 1157,-57.74"/>
 </a>
 </g>
 </g>
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="script__vars_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000014"><a xlink:href="node__proxy_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1387,-33.5 1248,-33.5 1248,0 1387,0 1387,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="1256" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="1317.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/script_vars.cpp</text>
+<text xml:space="preserve" text-anchor="middle" x="1317.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/node_proxy.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node6&#45;&gt;Node14 -->
-<g id="edge14_Node000006_Node000014" class="edge">
+<g id="edge13_Node000006_Node000014" class="edge">
 <title>Node6&#45;&gt;Node14</title>
-<g id="a_edge14_Node000006_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1148.78,-66.01C1184.26,-55.86 1227.3,-43.55 1261.02,-33.9"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1148.14,-62.55 1139.48,-68.67 1150.06,-69.28 1148.14,-62.55"/>
+<g id="a_edge13_Node000006_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1208.65,-64.55C1231.56,-54.7 1258.56,-43.09 1279.93,-33.9"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1207.3,-61.32 1199.5,-68.48 1210.07,-67.75 1207.3,-61.32"/>
 </a>
 </g>
 </g>
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="signal__proxy_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000015"><a xlink:href="script__vars_8cpp.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1544,-33.5 1405,-33.5 1405,0 1544,0 1544,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="1413" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
-<text xml:space="preserve" text-anchor="middle" x="1474.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/signal_proxy.cpp</text>
+<text xml:space="preserve" text-anchor="middle" x="1474.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/script_vars.cpp</text>
 </a>
 </g>
 </g>
@@ -329,18 +329,18 @@
 <g id="edge15_Node000006_Node000015" class="edge">
 <title>Node6&#45;&gt;Node15</title>
 <g id="a_edge15_Node000006_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1162.55,-72.77C1226.25,-62.75 1317.17,-48.02 1396.5,-33.5 1399.22,-33 1401.99,-32.49 1404.78,-31.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1162.21,-69.28 1152.87,-74.28 1163.29,-76.19 1162.21,-69.28"/>
+<path fill="none" stroke="#63b8ff" d="M1241.41,-67.86C1291.97,-56.99 1356.43,-43.13 1404.74,-32.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1240.71,-64.43 1231.67,-69.95 1242.18,-71.27 1240.71,-64.43"/>
 </a>
 </g>
 </g>
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="node__command_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1719.38,-33.5 1561.62,-33.5 1561.62,0 1719.38,0 1719.38,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="1569.62" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/settings</text>
-<text xml:space="preserve" text-anchor="middle" x="1640.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/console/node_command.cpp</text>
+<g id="a_Node000016"><a xlink:href="signal__proxy_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1701,-33.5 1562,-33.5 1562,0 1701,0 1701,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="1570" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/scripting</text>
+<text xml:space="preserve" text-anchor="middle" x="1631.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/signal_proxy.cpp</text>
 </a>
 </g>
 </g>
@@ -348,18 +348,18 @@
 <g id="edge16_Node000006_Node000016" class="edge">
 <title>Node6&#45;&gt;Node16</title>
 <g id="a_edge16_Node000006_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1162.71,-78.09C1256.93,-69.37 1416.84,-53.34 1553.5,-33.5 1556.08,-33.13 1558.71,-32.73 1561.35,-32.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1162.42,-74.6 1152.78,-79 1163.06,-81.57 1162.42,-74.6"/>
+<path fill="none" stroke="#63b8ff" d="M1241.7,-76.2C1321.34,-66.94 1446.1,-51.39 1553.5,-33.5 1556.23,-33.05 1559,-32.57 1561.8,-32.07"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1241.32,-72.72 1231.79,-77.35 1242.12,-79.67 1241.32,-72.72"/>
 </a>
 </g>
 </g>
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="node_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1861.5,-33.5 1737.5,-33.5 1737.5,0 1861.5,0 1861.5,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="1745.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
-<text xml:space="preserve" text-anchor="middle" x="1799.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/node.cpp</text>
+<g id="a_Node000017"><a xlink:href="node__command_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1876.38,-33.5 1718.62,-33.5 1718.62,0 1876.38,0 1876.38,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="1726.62" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/settings</text>
+<text xml:space="preserve" text-anchor="middle" x="1797.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/console/node_command.cpp</text>
 </a>
 </g>
 </g>
@@ -367,18 +367,18 @@
 <g id="edge17_Node000006_Node000017" class="edge">
 <title>Node6&#45;&gt;Node17</title>
 <g id="a_edge17_Node000006_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1162.44,-82.38C1285.34,-77.2 1526.15,-63.89 1728.5,-33.5 1731.37,-33.07 1734.3,-32.59 1737.25,-32.07"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1162.64,-78.87 1152.79,-82.78 1162.93,-85.86 1162.64,-78.87"/>
+<path fill="none" stroke="#63b8ff" d="M1241.57,-79.79C1349.08,-72.07 1544.57,-56.28 1710.5,-33.5 1713.09,-33.15 1715.71,-32.77 1718.36,-32.37"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1241.41,-76.3 1231.69,-80.5 1241.91,-83.28 1241.41,-76.3"/>
 </a>
 </g>
 </g>
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="node__owner_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2003.5,-33.5 1879.5,-33.5 1879.5,0 2003.5,0 2003.5,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="1887.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
-<text xml:space="preserve" text-anchor="middle" x="1941.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/node_owner.cpp</text>
+<g id="a_Node000018"><a xlink:href="node_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2018.5,-33.5 1894.5,-33.5 1894.5,0 2018.5,0 2018.5,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="1902.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
+<text xml:space="preserve" text-anchor="middle" x="1956.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/node.cpp</text>
 </a>
 </g>
 </g>
@@ -386,18 +386,18 @@
 <g id="edge18_Node000006_Node000018" class="edge">
 <title>Node6&#45;&gt;Node18</title>
 <g id="a_edge18_Node000006_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1162.55,-84.01C1305.99,-80.91 1613.65,-70.19 1870.5,-33.5 1873.37,-33.09 1876.31,-32.63 1879.26,-32.12"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1162.7,-80.51 1152.78,-84.22 1162.85,-87.51 1162.7,-80.51"/>
+<path fill="none" stroke="#63b8ff" d="M1241.74,-83.34C1376.26,-79.32 1653.45,-67.33 1885.5,-33.5 1888.37,-33.08 1891.3,-32.61 1894.26,-32.1"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1241.75,-79.84 1231.86,-83.63 1241.96,-86.84 1241.75,-79.84"/>
 </a>
 </g>
 </g>
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="tick__scheduler_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2145.5,-33.5 2021.5,-33.5 2021.5,0 2145.5,0 2145.5,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="2029.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
-<text xml:space="preserve" text-anchor="middle" x="2083.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/tick_scheduler.cpp</text>
+<g id="a_Node000019"><a xlink:href="node__owner_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2160.5,-33.5 2036.5,-33.5 2036.5,0 2160.5,0 2160.5,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="2044.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
+<text xml:space="preserve" text-anchor="middle" x="2098.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/node_owner.cpp</text>
 </a>
 </g>
 </g>
@@ -405,18 +405,18 @@
 <g id="edge19_Node000006_Node000019" class="edge">
 <title>Node6&#45;&gt;Node19</title>
 <g id="a_edge19_Node000006_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1162.67,-85.17C1324.91,-84.03 1700.46,-76.49 2012.5,-33.5 2015.38,-33.1 2018.31,-32.65 2021.27,-32.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1162.85,-81.67 1152.88,-85.23 1162.9,-88.67 1162.85,-81.67"/>
+<path fill="none" stroke="#63b8ff" d="M1241.46,-84.69C1395.33,-82.69 1740.31,-73.67 2027.5,-33.5 2030.38,-33.1 2033.31,-32.64 2036.26,-32.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1241.74,-81.19 1231.78,-84.81 1241.82,-88.19 1241.74,-81.19"/>
 </a>
 </g>
 </g>
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="world_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="2287.5,-33.5 2163.5,-33.5 2163.5,0 2287.5,0 2287.5,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="2171.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
-<text xml:space="preserve" text-anchor="middle" x="2225.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/world.cpp</text>
+<g id="a_Node000020"><a xlink:href="tick__scheduler_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2302.5,-33.5 2178.5,-33.5 2178.5,0 2302.5,0 2302.5,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="2186.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
+<text xml:space="preserve" text-anchor="middle" x="2240.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/tick_scheduler.cpp</text>
 </a>
 </g>
 </g>
@@ -424,8 +424,27 @@
 <g id="edge20_Node000006_Node000020" class="edge">
 <title>Node6&#45;&gt;Node20</title>
 <g id="a_edge20_Node000006_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1162.67,-86.03C1342.29,-86.73 1786.64,-82.81 2154.5,-33.5 2157.38,-33.11 2160.31,-32.67 2163.27,-32.18"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1162.76,-82.53 1152.74,-85.98 1162.72,-89.53 1162.76,-82.53"/>
+<path fill="none" stroke="#63b8ff" d="M1241.76,-85.67C1413.76,-85.55 1826.92,-79.95 2169.5,-33.5 2172.38,-33.11 2175.31,-32.66 2178.27,-32.17"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1241.81,-82.17 1231.81,-85.67 1241.81,-89.17 1241.81,-82.17"/>
+</a>
+</g>
+</g>
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="world_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="2444.5,-33.5 2320.5,-33.5 2320.5,0 2444.5,0 2444.5,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="2328.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
+<text xml:space="preserve" text-anchor="middle" x="2382.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/world.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node21 -->
+<g id="edge21_Node000006_Node000021" class="edge">
+<title>Node6&#45;&gt;Node21</title>
+<g id="a_edge21_Node000006_Node000021"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1241.72,-83.43C1468.3,-78.06 2104.29,-60.93 2311.5,-33.5 2314.38,-33.12 2317.31,-32.68 2320.27,-32.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1241.7,-79.93 1231.79,-83.66 1241.87,-86.93 1241.7,-79.93"/>
 </a>
 </g>
 </g>

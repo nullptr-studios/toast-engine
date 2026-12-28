@@ -1,0 +1,13 @@
+<map id="scripting::debug::LuaDebugger::callers" name="scripting::debug::LuaDebugger::callers">
+<area shape="rect" id="Node000001" title="Lists the Lua frames that lead to the running C function, innermost first." alt="" coords="5,109,225,154"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a2130dd7f73b1d75dc4ec453f3c27f3c9" title="Counts the active calls on a state." alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,106,272,60,294,54,289,57,274,65,166,111"/>
+<area shape="rect" id="Node000003" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Vm.html#aba412dccb6c45e72a206ba426221fe70" title=" " alt="" coords="273,75,492,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,115,260,112,255,114,226,120"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#aa1583dbe76c0061ad8cb5c17a95ba0b7" title="Names the function of a frame." alt="" coords="273,144,492,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="225,143,260,150,255,151,225,149"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="273,213,492,258"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="165,152,274,199,294,208,289,208,272,203,164,157"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="540,152,633,180"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="492,164,527,166,522,167,492,169"/>
+</map>

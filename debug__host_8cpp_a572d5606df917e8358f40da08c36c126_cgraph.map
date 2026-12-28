@@ -1,0 +1,5 @@
+<map id="scripting::debug::tick" name="scripting::debug::tick">
+<area shape="rect" id="Node000001" title="Publishes the live nodes for toast&#45;dap, at most twice a second and only while a debugger is attached ..." alt="" coords="5,5,163,33"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#a442d3cd89a5dddd19b10241062bb3388" title="Returns the raw value." alt="" coords="211,5,334,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,17,198,19,192,19,163,22"/>
+</map>

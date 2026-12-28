@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -499,10 +499,10 @@ A complete example</h3>
 <div class="line">    <span class="keywordtype">void</span> drag(toast::Node&amp; node, <a class="code hl_typedef" href="types_8hpp.html#a090e14ab721404d80f4404634d5c79cc">i8</a> handle, <span class="keyword">const</span> gizmo::SizeDrag&amp; step)<span class="keyword"> override </span>{</div>
 <div class="line">        <span class="keyword">auto</span>&amp; door = <span class="keyword">static_cast&lt;</span>Door&amp;<span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>);</div>
 <div class="line">        <span class="keywordflow">if</span> (handle == gizmo::size_pos_y) {</div>
-<div class="line">            door.open_angle = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/clamp.html">std::clamp</a>(<a class="code hl_function" href="namespacetoast_1_1gizmo__drag.html#a703c32a66ac3da0dcdd5b310da0b3dc1">snapped</a>(step.start.y + step.delta, step.snap), -170.0F, 170.0F);</div>
+<div class="line">            door.open_angle = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/clamp.html">std::clamp</a>(<a class="code hl_function" href="namespacetoast_1_1gizmo__drag.html#a703c32a66ac3da0dcdd5b310da0b3dc1">snapped</a>(<a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>.start.y + <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>.delta, <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>.snap), -170.0F, 170.0F);</div>
 <div class="line">        } <span class="keywordflow">else</span> {</div>
-<div class="line">            <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> growth = <a class="code hl_function" href="namespacetoast_1_1gizmo__drag.html#a703c32a66ac3da0dcdd5b310da0b3dc1">snapped</a>(step.delta * gizmo::sizeSign(handle), step.snap);</div>
-<div class="line">            door.width = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/max.html">std::max</a>(step.start.x + growth, 0.2F);</div>
+<div class="line">            <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> growth = <a class="code hl_function" href="namespacetoast_1_1gizmo__drag.html#a703c32a66ac3da0dcdd5b310da0b3dc1">snapped</a>(<a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>.delta * gizmo::sizeSign(handle), <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>.snap);</div>
+<div class="line">            door.width = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/max.html">std::max</a>(<a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>.start.x + growth, 0.2F);</div>
 <div class="line">        }</div>
 <div class="line">    }</div>
 <div class="line"> </div>
@@ -521,6 +521,7 @@ A complete example</h3>
 <div class="ttc" id="aclamp_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/algorithm/clamp.html">std::clamp</a></div><div class="ttdeci">T clamp(T... args)</div></div>
 <div class="ttc" id="aclasstoast_1_1Node_html"><div class="ttname"><a href="classtoast_1_1Node.html">toast::Node</a></div><div class="ttdoc">Base class of every object in a world: a named, reflected, scriptable entry in a tree.</div><div class="ttdef"><b>Definition</b> <a href="node_8hpp_source.html#l00168">node.hpp:168</a></div></div>
 <div class="ttc" id="acos_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/numeric/math/cos.html">std::cos</a></div><div class="ttdeci">T cos(T... args)</div></div>
+<div class="ttc" id="alua__debugger_8hpp_html_ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b"><div class="ttname"><a href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">scripting::debug::StopReason::step</a></div><div class="ttdeci">@ step</div><div class="ttdoc">A step finished.</div><div class="ttdef"><b>Definition</b> <a href="lua__debugger_8hpp_source.html#l00067">lua_debugger.hpp:67</a></div></div>
 <div class="ttc" id="amax_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/algorithm/max.html">std::max</a></div><div class="ttdeci">T max(T... args)</div></div>
 <div class="ttc" id="amodel_8hpp_html_af585567252c4270d1a3b056a3e785432a06e3d36fa30cea095545139854ad1fb9"><div class="ttname"><a href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a06e3d36fa30cea095545139854ad1fb9">toast::console::EntryKind::field</a></div><div class="ttdeci">@ field</div><div class="ttdoc">A variable of a node: reflected field, enabled, or Lua script variable.</div><div class="ttdef"><b>Definition</b> <a href="model_8hpp_source.html#l00034">model.hpp:34</a></div></div>
 <div class="ttc" id="amodel_8hpp_html_af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc"><div class="ttname"><a href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">toast::console::EntryKind::node</a></div><div class="ttdeci">@ node</div><div class="ttdoc">A node in the world tree, or a URI scheme or folder when completing asset paths.</div><div class="ttdef"><b>Definition</b> <a href="model_8hpp_source.html#l00033">model.hpp:33</a></div></div>
@@ -667,14 +668,15 @@ An editor tool with undo</h3>
 <div class="line">    <span class="keywordtype">void</span> commit(editor::IWorkspace&amp; ws, Path&amp; path) {</div>
 <div class="line">        <span class="comment">// record() snapshots, runs the lambda, snapshots again. Put the old value</span></div>
 <div class="line">        <span class="comment">// back first so the &quot;before&quot; snapshot really is from before the drag</span></div>
-<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> after = path.points;</div>
+<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba632a2406bbcbcd553eec45ac14b40a0a">after</a> = path.points;</div>
 <div class="line">        path.points = m_before;</div>
 <div class="line">        <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/io/manip/ws.html">ws</a>.record({.operation = <a class="code hl_enumvalue" href="group__api__editor__sdk.html#gga554708cfb154d11f5f71de1c43e8ef92a985601f631878e469dbe9ef2f64d61d0">editor::HistoryOperation::change_value</a>, .node = path.uid(), .subject = <span class="stringliteral">&quot;Path point moved&quot;</span>},</div>
-<div class="line">                  [&amp;] { path.points = after; });</div>
+<div class="line">                  [&amp;] { path.points = <a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba632a2406bbcbcd553eec45ac14b40a0a">after</a>; });</div>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    std::vector&lt;glm::vec3&gt; m_before;</div>
 <div class="line">};</div>
+<div class="ttc" id="acapture__hooks_8hpp_html_a0b7e18cf905ae7358e7016066dc6cb1ba632a2406bbcbcd553eec45ac14b40a0a"><div class="ttname"><a href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba632a2406bbcbcd553eec45ac14b40a0a">editor::CapturePhase::after</a></div><div class="ttdeci">@ after</div><div class="ttdoc">The tree has been read.</div><div class="ttdef"><b>Definition</b> <a href="capture__hooks_8hpp_source.html#l00031">capture_hooks.hpp:31</a></div></div>
 <div class="ttc" id="aclasseditor_1_1IWorkspaceTool_html"><div class="ttname"><a href="classeditor_1_1IWorkspaceTool.html">editor::IWorkspaceTool</a></div><div class="ttdoc">A viewport tool from an extension, fed with input before the transform gizmo sees it.</div><div class="ttdef"><b>Definition</b> <a href="workspace__host_8hpp_source.html#l00317">workspace_host.hpp:317</a></div></div>
 <div class="ttc" id="aclasseditor_1_1IWorkspace_html"><div class="ttname"><a href="classeditor_1_1IWorkspace.html">editor::IWorkspace</a></div><div class="ttdoc">One open workspace (a scene or prefab tab) as an extension sees it.</div><div class="ttdef"><b>Definition</b> <a href="workspace__host_8hpp_source.html#l00115">workspace_host.hpp:115</a></div></div>
 <div class="ttc" id="agizmo_8hpp_html"><div class="ttname"><a href="gizmo_8hpp.html">gizmo.hpp</a></div><div class="ttdoc">Immediate-mode interactive gizmos: move, rotate and scale handles, custom handle shapes,...</div></div>
@@ -769,7 +771,7 @@ When something's wrong</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

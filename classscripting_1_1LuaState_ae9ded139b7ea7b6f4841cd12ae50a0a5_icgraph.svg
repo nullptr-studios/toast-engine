@@ -98,20 +98,20 @@
 </a>
 </g>
 </g>
-<!-- Node180 -->
-<g id="Node000180" class="node">
-<title>Node180</title>
-<g id="a_Node000180"><a xlink:href="classscripting_1_1LuaState.html#ad9003583bc66f2e4d060d535a3746ba4" target="_top" xlink:title=" ">
+<!-- Node182 -->
+<g id="Node000182" class="node">
+<title>Node182</title>
+<g id="a_Node000182"><a xlink:href="classscripting_1_1LuaState.html#ad9003583bc66f2e4d060d535a3746ba4" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="296,-51.5 159.25,-51.5 159.25,-18 296,-18 296,-51.5"/>
 <text xml:space="preserve" text-anchor="start" x="167.25" y="-38" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="227.62" y="-25.25" font-family="Helvetica,sans-Serif" font-size="10.00">::ownedByCurrentThread</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node180 -->
-<g id="edge16_Node000001_Node000180" class="edge">
-<title>Node1&#45;&gt;Node180</title>
-<g id="a_edge16_Node000001_Node000180"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node182 -->
+<g id="edge16_Node000001_Node000182" class="edge">
+<title>Node1&#45;&gt;Node182</title>
+<g id="a_edge16_Node000001_Node000182"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M332.36,-66.34C316.78,-61.6 300.33,-56.59 285.24,-51.99"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="330.96,-69.57 341.54,-69.14 333,-62.88 330.96,-69.57"/>
 </a>
@@ -306,29 +306,29 @@
 </a>
 </g>
 </g>
-<!-- Node164 -->
-<g id="Node000164" class="node">
-<title>Node164</title>
-<g id="a_Node000164"><a xlink:href="namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" target="_top" xlink:title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order.">
+<!-- Node166 -->
+<g id="Node000166" class="node">
+<title>Node166</title>
+<g id="a_Node000166"><a xlink:href="namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" target="_top" xlink:title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order.">
 <polygon fill="#fff0f0" stroke="red" points="110.12,-33.5 13.12,-33.5 13.12,0 110.12,0 110.12,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="21.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="61.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::lockForCall</text>
 </a>
 </g>
 </g>
-<!-- Node23&#45;&gt;Node164 -->
-<g id="edge14_Node000023_Node000164" class="edge">
-<title>Node23&#45;&gt;Node164</title>
-<g id="a_edge14_Node000023_Node000164"><a xlink:title=" ">
+<!-- Node23&#45;&gt;Node166 -->
+<g id="edge14_Node000023_Node000166" class="edge">
+<title>Node23&#45;&gt;Node166</title>
+<g id="a_edge14_Node000023_Node000166"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M170.79,-65.5C166.87,-63.92 163,-62.32 159.25,-60.75 139.2,-52.32 117.1,-42.32 99.11,-33.98"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="169.18,-68.63 179.77,-69.07 171.77,-62.12 169.18,-68.63"/>
 </a>
 </g>
 </g>
-<!-- Node164&#45;&gt;Node164 -->
-<g id="edge15_Node000164_Node000164" class="edge">
-<title>Node164&#45;&gt;Node164</title>
-<g id="a_edge15_Node000164_Node000164"><a xlink:title=" ">
+<!-- Node166&#45;&gt;Node166 -->
+<g id="edge15_Node000166_Node000166" class="edge">
+<title>Node166&#45;&gt;Node166</title>
+<g id="a_edge15_Node000166_Node000166"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M89.5,-44.89C84.96,-48.85 75.67,-51.5 61.62,-51.5 36.66,-51.5 26.71,-43.12 31.78,-33.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="92.88,-45.86 91.2,-35.4 85.99,-44.63 92.88,-45.86"/>
 </a>

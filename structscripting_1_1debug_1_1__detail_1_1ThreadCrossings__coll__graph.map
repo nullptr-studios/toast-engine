@@ -1,0 +1,9 @@
+<map id="scripting::debug::_detail::ThreadCrossings" name="scripting::debug::_detail::ThreadCrossings">
+<area shape="rect" id="Node000001" title="What a thread has open." alt="" coords="117,263,298,308"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,128,173,190"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,199,190,262,184,263,127,204"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="28,5,150,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,46,92,128,86,128,88,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="196,145,299,173"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="241,186,217,264,212,261,237,189"/>
+</map>

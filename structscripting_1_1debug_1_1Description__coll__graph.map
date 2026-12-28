@@ -1,0 +1,13 @@
+<map id="scripting::debug::Description" name="scripting::debug::Description">
+<area shape="rect" id="Node000001" title="What a value is to the engine." alt="" coords="108,263,315,291"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,143,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,176,200,261,195,263,106,180"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="19,14,121,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="72,54,76,123,71,122,70,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="168,132,254,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,173,214,263,209,261,209,176"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="145,5,283,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="215,64,214,132,209,130,212,68"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="279,132,328,159"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="294,172,278,207,256,241,231,265,228,260,252,237,274,205,290,175"/>
+</map>

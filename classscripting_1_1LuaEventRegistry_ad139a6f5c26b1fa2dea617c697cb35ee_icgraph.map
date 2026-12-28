@@ -8,8 +8,8 @@
 <area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="645,247,595,249,594,244,650,246"/>
 <area shape="rect" id="Node000008" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,295,148,339"/>
 <area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="658,273,616,284,487,299,358,310,149,319,148,313,358,304,486,294,615,278,663,272"/>
-<area shape="rect" id="Node000049" href="$classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" title="listener:subscribe(Events.X, &quot;method&quot; | fn)" alt="" coords="431,355,605,399"/>
-<area shape="poly" id="edge13_Node000001_Node000049" title=" " alt="" coords="717,277,617,338,577,357,576,351,614,333,712,278"/>
+<area shape="rect" id="Node000050" href="$classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" title="listener:subscribe(Events.X, &quot;method&quot; | fn)" alt="" coords="431,355,605,399"/>
+<area shape="poly" id="edge13_Node000001_Node000050" title=" " alt="" coords="717,277,617,338,577,357,576,351,614,333,712,278"/>
 <area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="555,14,542,10,518,8,496,10,483,15,477,21,479,30,474,28,472,19,480,10,495,5,518,3,543,5,560,14"/>
 <area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#a978a3d4d59979d461f39cd9e1c9e9ba8" title="Drops every event subscription, runs pending destroyers and closes every interpreter." alt="" coords="213,27,356,71"/>
 <area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="403,51,357,52,355,47,408,49"/>
@@ -19,8 +19,8 @@
 <area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="555,209,542,205,518,203,496,205,483,209,477,215,478,225,474,222,472,214,480,205,495,199,518,197,543,200,560,209"/>
 <area shape="rect" id="Node000007" href="$classscripting_1_1ListenerProxy.html#a6288db5e4efdcf8918b369f822837f2c" title="listener:unsubscribe(Events.X): drops every subscription of this script to that event" alt="" coords="197,165,372,210"/>
 <area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="425,224,372,212,372,207,430,223"/>
-<area shape="rect" id="Node000162" href="$classscripting_1_1ListenerProxy.html#ad2cd1f0de5831a0cab80a8cc9f71fec6" title="listener:unsubscribe(Events.X, &quot;method&quot;): drops only the subscriptions calling that method" alt="" coords="197,235,372,279"/>
-<area shape="poly" id="edge11_Node000006_Node000162" title=" " alt="" coords="424,251,372,256,372,250,429,250"/>
+<area shape="rect" id="Node000164" href="$classscripting_1_1ListenerProxy.html#ad2cd1f0de5831a0cab80a8cc9f71fec6" title="listener:unsubscribe(Events.X, &quot;method&quot;): drops only the subscriptions calling that method" alt="" coords="197,235,372,279"/>
+<area shape="poly" id="edge11_Node000006_Node000164" title=" " alt="" coords="424,251,372,256,372,250,429,250"/>
 <area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="203,219,197,225,145,260,103,296,100,292,142,256,194,220,207,216"/>
-<area shape="poly" id="edge14_Node000049_Node000008" title=" " alt="" coords="414,367,195,338,148,331,148,326,196,333,417,363"/>
+<area shape="poly" id="edge14_Node000050_Node000008" title=" " alt="" coords="414,367,195,338,148,331,148,326,196,333,417,363"/>
 </map>

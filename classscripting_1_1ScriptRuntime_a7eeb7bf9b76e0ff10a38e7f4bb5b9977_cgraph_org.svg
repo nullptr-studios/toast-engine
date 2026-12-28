@@ -55,56 +55,56 @@
 </a>
 </g>
 </g>
-<!-- Node188 -->
-<g id="Node000188" class="node">
-<title>Node188</title>
-<g id="a_Node000188"><a xlink:href="classscripting_1_1LuaState.html#a23519d0062c64d1511f3209230ccda49" target="_top" xlink:title=" ">
+<!-- Node204 -->
+<g id="Node000204" class="node">
+<title>Node204</title>
+<g id="a_Node000204"><a xlink:href="classscripting_1_1LuaState.html#a23519d0062c64d1511f3209230ccda49" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="455.62,-111.12 348.88,-111.12 348.88,-77.62 455.62,-77.62 455.62,-111.12"/>
 <text xml:space="preserve" text-anchor="start" x="356.88" y="-97.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="402.25" y="-84.88" font-family="Helvetica,sans-Serif" font-size="10.00">::lastOwnedIndex</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node188 -->
-<g id="edge3_Node000002_Node000188" class="edge">
-<title>Node2&#45;&gt;Node188</title>
-<g id="a_edge3_Node000002_Node000188"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node204 -->
+<g id="edge3_Node000002_Node000204" class="edge">
+<title>Node2&#45;&gt;Node204</title>
+<g id="a_edge3_Node000002_Node000204"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M302.09,-80.53C313.66,-82.15 325.7,-83.83 337.23,-85.44"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="336.67,-88.89 347.06,-86.81 337.64,-81.96 336.67,-88.89"/>
 </a>
 </g>
 </g>
-<!-- Node109 -->
-<g id="Node000109" class="node">
-<title>Node109</title>
-<g id="a_Node000109"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html#" xlink:title=" ">
+<!-- Node111 -->
+<g id="Node000111" class="node">
+<title>Node111</title>
+<g id="a_Node000111"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="453.38,-59.75 351.12,-59.75 351.12,-39 453.38,-39 453.38,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="402.25" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::make_shared</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node109 -->
-<g id="edge4_Node000002_Node000109" class="edge">
-<title>Node2&#45;&gt;Node109</title>
-<g id="a_edge4_Node000002_Node000109"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node111 -->
+<g id="edge4_Node000002_Node000111" class="edge">
+<title>Node2&#45;&gt;Node111</title>
+<g id="a_edge4_Node000002_Node000111"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M302.09,-62.62C314.52,-60.96 327.49,-59.22 339.79,-57.58"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="339.92,-61.1 349.37,-56.3 338.99,-54.16 339.92,-61.1"/>
 </a>
 </g>
 </g>
-<!-- Node110 -->
-<g id="Node000110" class="node">
-<title>Node110</title>
-<g id="a_Node000110"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
+<!-- Node112 -->
+<g id="Node000112" class="node">
+<title>Node112</title>
+<g id="a_Node000112"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="453.38,-20.75 351.12,-20.75 351.12,0 453.38,0 453.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="402.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::make_unique</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node110 -->
-<g id="edge5_Node000002_Node000110" class="edge">
-<title>Node2&#45;&gt;Node110</title>
-<g id="a_edge5_Node000002_Node000110"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node112 -->
+<g id="edge5_Node000002_Node000112" class="edge">
+<title>Node2&#45;&gt;Node112</title>
+<g id="a_edge5_Node000002_Node000112"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M276.72,-54.29C295.25,-46.64 317.61,-37.7 338,-30.38 343.35,-28.45 348.99,-26.53 354.6,-24.67"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="355.42,-28.09 363.86,-21.68 353.26,-21.43 355.42,-28.09"/>
 </a>

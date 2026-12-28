@@ -1,0 +1,7 @@
+<map id="scripting::debug::DebugServer::Impl::Connection" name="scripting::debug::DebugServer::Impl::Connection">
+<area shape="rect" id="Node000001" title="One socket and what&#39;s queued for it." alt="" coords="5,217,223,262"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="17,123,211,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,181,116,218,112,216,112,185"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="42,5,186,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,64,117,123,111,122,113,68"/>
+</map>

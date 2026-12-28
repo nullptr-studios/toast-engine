@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -256,11 +256,11 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The addresses  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00248">248</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00288">288</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00248">captureBacktrace()</a>, <a class="el" href="backtrace_8hpp_source.html#l00021">logging::RawBacktrace::k_capture_depth</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/min.html">std::min()</a>, and <a class="el" href="log_8hpp_source.html#l00097">trace</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00288">captureBacktrace()</a>, <a class="el" href="backtrace_8hpp_source.html#l00021">logging::RawBacktrace::k_capture_depth</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/min.html">std::min()</a>, and <a class="el" href="log_8hpp_source.html#l00097">trace</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00248">captureBacktrace()</a>, <a class="el" href="diagnostics_8cpp_source.html#l00033">toast::diagnostics::captureBacktrace()</a>, <a class="el" href="logger_8cpp_source.html#l00357">logging::Logger::log()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00298">warmUpBacktrace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00288">captureBacktrace()</a>, <a class="el" href="diagnostics_8cpp_source.html#l00033">toast::diagnostics::captureBacktrace()</a>, <a class="el" href="logger_8cpp_source.html#l00357">logging::Logger::log()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00338">warmUpBacktrace()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -298,11 +298,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>One line per frame; whatever resolved if something throws  <span class="toast-badge threadsafe">thread-safe</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00274">274</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00314">314</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00206">logging::_detail::cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00274">formatBacktrace()</a>, <a class="el" href="backtrace_8cpp_source.html#l00235">logging::_detail::isLoggerFrame()</a>, <a class="el" href="backtrace_8cpp_source.html#l00024">logging::_detail::k_kept_frames</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/min.html">std::min()</a>, and <a class="el" href="log_8hpp_source.html#l00097">trace</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00246">logging::_detail::cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00314">formatBacktrace()</a>, <a class="el" href="backtrace_8cpp_source.html#l00275">logging::_detail::isLoggerFrame()</a>, <a class="el" href="backtrace_8cpp_source.html#l00037">logging::_detail::k_kept_frames</a>, <a class="elRef" href="https://en.cppreference.com/w/cpp/algorithm/min.html">std::min()</a>, and <a class="el" href="log_8hpp_source.html#l00097">trace</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="logger_8cpp_source.html#l00606">logging::Logger::collectQueue()</a>, <a class="el" href="logger_8cpp_source.html#l00716">logging::Logger::crashFlush()</a>, <a class="el" href="backtrace_8cpp_source.html#l00274">formatBacktrace()</a>, and <a class="el" href="diagnostics_8cpp_source.html#l00043">toast::diagnostics::formatBacktrace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="logger_8cpp_source.html#l00606">logging::Logger::collectQueue()</a>, <a class="el" href="logger_8cpp_source.html#l00716">logging::Logger::crashFlush()</a>, <a class="el" href="backtrace_8cpp_source.html#l00314">formatBacktrace()</a>, and <a class="el" href="diagnostics_8cpp_source.html#l00043">toast::diagnostics::formatBacktrace()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -341,11 +341,11 @@ Here is the caller graph for this function:</div>
 
 <p>Resolves one frame so the symbolizer's tables are loaded before the first real error needs them. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00298">298</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00338">338</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00206">logging::_detail::cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00248">captureBacktrace()</a>, <a class="el" href="log_8hpp_source.html#l00097">trace</a>, and <a class="el" href="backtrace_8cpp_source.html#l00298">warmUpBacktrace()</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00246">logging::_detail::cachedLine()</a>, <a class="el" href="backtrace_8cpp_source.html#l00288">captureBacktrace()</a>, <a class="el" href="log_8hpp_source.html#l00097">trace</a>, and <a class="el" href="backtrace_8cpp_source.html#l00338">warmUpBacktrace()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="logger_8cpp_source.html#l00228">logging::Logger::create()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00298">warmUpBacktrace()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="logger_8cpp_source.html#l00228">logging::Logger::create()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00338">warmUpBacktrace()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -384,15 +384,15 @@ Here is the caller graph for this function:</div>
 
 <p>Forgets cached backtrace symbols, see <span class="tt"><a class="el" href="log_8h.html#a6599f148a314edb9c45e87bc0cfd143d" title="Forgets cached backtrace symbols.">toast_log_invalidate_backtraces()</a></span>  <span class="toast-badge threadsafe">thread-safe</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00308">308</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="backtrace_8cpp_source.html#l00348">348</a> of file <a class="el" href="backtrace_8cpp_source.html">backtrace.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00032">logging::_detail::g_cache</a>, <a class="el" href="backtrace_8cpp_source.html#l00033">logging::_detail::g_cache_generation</a>, <a class="el" href="backtrace_8cpp_source.html#l00031">logging::_detail::g_cache_mutex</a>, <a class="el" href="backtrace_8cpp_source.html#l00035">logging::_detail::g_symbol_loaded_modules</a>, <a class="el" href="backtrace_8cpp_source.html#l00308">invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00047">logging::_detail::unloadDbghelpSymbols()</a>.</p>
+<p class="reference">References <a class="el" href="backtrace_8cpp_source.html#l00046">logging::_detail::g_cache</a>, <a class="el" href="backtrace_8cpp_source.html#l00047">logging::_detail::g_cache_generation</a>, <a class="el" href="backtrace_8cpp_source.html#l00045">logging::_detail::g_cache_mutex</a>, <a class="el" href="backtrace_8cpp_source.html#l00049">logging::_detail::g_symbol_loaded_modules</a>, <a class="el" href="backtrace_8cpp_source.html#l00348">invalidateBacktraceCache()</a>, and <a class="el" href="backtrace_8cpp_source.html#l00074">logging::_detail::unloadDbghelpSymbols()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00308">invalidateBacktraceCache()</a>, <a class="el" href="sources_8cpp_source.html#l00295">toast::extensions::Library::load()</a>, <a class="el" href="logger_8cpp_source.html#l00805">toast_log_invalidate_backtraces()</a>, and <a class="el" href="sources_8cpp_source.html#l00348">toast::extensions::Library::unload()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="backtrace_8cpp_source.html#l00348">invalidateBacktraceCache()</a>, <a class="el" href="sources_8cpp_source.html#l00295">toast::extensions::Library::load()</a>, <a class="el" href="logger_8cpp_source.html#l00805">toast_log_invalidate_backtraces()</a>, and <a class="el" href="sources_8cpp_source.html#l00348">toast::extensions::Library::unload()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_a208d6bbd9cd208b9613e38730ed20375_cgraph.svg" width="440" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacelogging_a208d6bbd9cd208b9613e38730ed20375_cgraph.svg" width="666" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -513,7 +513,7 @@ Here is the caller graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="namespacelogging.html">logging</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -313,7 +313,7 @@ Step 3: loading</h2>
 <div class="line">}</div>
 <div class="line"> </div>
 </div><!-- fragment --><div class="fragment"><div class="line"><span class="keyword">auto</span> Palette::parse(std::string_view text) -&gt; std::vector&lt;Swatch&gt; {</div>
-<div class="line">    std::vector&lt;Swatch&gt; out;</div>
+<div class="line">    std::vector&lt;Swatch&gt; <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;</div>
 <div class="line">    <a class="code hl_typedef" href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a> line_number = 0;</div>
 <div class="line">    <span class="keywordflow">while</span> (!<a class="code hl_function" href="namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca">text</a>.empty()) {</div>
 <div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> eol = <a class="code hl_function" href="namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca">text</a>.find(<span class="charliteral">&#39;\n&#39;</span>);</div>
@@ -329,9 +329,9 @@ Step 3: loading</h2>
 <div class="line">            <a class="code hl_define" href="log_8hpp.html#ab63a5bc8461f5f1c3fab37b7fb8627f9">TOAST_WARN</a>(<span class="stringliteral">&quot;Palettes&quot;</span>, <span class="stringliteral">&quot;line {}: &#39;{}&#39; is not a #rrggbb color, skipped&quot;</span>, line_number, line);</div>
 <div class="line">            <span class="keywordflow">continue</span>;</div>
 <div class="line">        }</div>
-<div class="line">        out.push_back({*color, std::string(space == std::string_view::npos ? std::string_view {} : trim(<a class="code hl_function" href="namespacetoast_1_1debug.html#a2ded68dedbffbceaafa6821ab8ba0dbd">line</a>.substr(space)))});</div>
+<div class="line">        <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.push_back({*color, std::string(space == std::string_view::npos ? std::string_view {} : trim(<a class="code hl_function" href="namespacetoast_1_1debug.html#a2ded68dedbffbceaafa6821ab8ba0dbd">line</a>.substr(space)))});</div>
 <div class="line">    }</div>
-<div class="line">    <span class="keywordflow">return</span> out;</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 </div><!-- fragment --><p><span class="tt">load</span> gets the file's bytes and returns a new object:</p>
@@ -389,7 +389,7 @@ Step 6: importing .hex files</h2>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; s : swatches) {</div>
 <div class="line">        <a class="code hl_function" href="namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca">text</a> += toHex(s.color) + <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">    }</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> out = ctx.dest_dir / (ctx.source.stem().<span class="keywordtype">string</span>() + <span class="stringliteral">&quot;.cpal&quot;</span>);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a> = ctx.dest_dir / (ctx.source.stem().<span class="keywordtype">string</span>() + <span class="stringliteral">&quot;.cpal&quot;</span>);</div>
 <div class="line">    std::ofstream(out, std::ios::binary) &lt;&lt; <a class="code hl_function" href="namespacetoast_1_1debug.html#ab18f3cf047db66b827435451890183ca">text</a>;</div>
 <div class="line">    ctx.wrote(out, <span class="stringliteral">&quot;palette&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="structassets_1_1ImportResult.html#ac608f3df7b1722bcbacc25d44d775650">assets::ImportResult::success</a>();</div>
@@ -589,7 +589,7 @@ Going further</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

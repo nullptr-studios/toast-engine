@@ -95,7 +95,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classtoast_1_1ProjectSettings.html#a33c26eb47e8da3b93ba79c645fd7561f" target="_top" xlink:title="Reads name and version from project.toast.bson in a baked configs.pak.">
+<g id="a_Node000004"><a xlink:href="classtoast_1_1ProjectSettings.html#a33c26eb47e8da3b93ba79c645fd7561f" target="_top" xlink:title="Reads the same keys from project.toast.bson in a baked configs.pak.">
 <polygon fill="#fff0f0" stroke="red" points="120.25,-72.12 0,-72.12 0,-38.62 120.25,-38.62 120.25,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::ProjectSettings</text>
 <text xml:space="preserve" text-anchor="middle" x="60.12" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">::fromPack</text>

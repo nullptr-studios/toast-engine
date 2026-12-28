@@ -14,8 +14,8 @@
 <area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="213,237,184,238,182,233,218,234"/>
 <area shape="rect" id="Node000008" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="12,283,176,327"/>
 <area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="257,256,171,284,169,280,261,253"/>
-<area shape="rect" id="Node000164" href="$classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,..." alt="" coords="23,352,165,397"/>
-<area shape="poly" id="edge8_Node000002_Node000164" title=" " alt="" coords="295,258,245,302,184,342,160,354,157,349,181,337,241,298,291,261"/>
-<area shape="rect" id="Node000114" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,421,183,466"/>
-<area shape="poly" id="edge9_Node000002_Node000114" title=" " alt="" coords="307,262,258,337,224,376,184,411,165,423,162,418,181,407,220,372,254,333,302,265"/>
+<area shape="rect" id="Node000166" href="$classscripting_1_1LuaState.html#a055ceb2d335d591955a5ac263a8c6649" title="Runs a chunk of Lua on one interpreter and throws away its results (console, tests,..." alt="" coords="23,352,165,397"/>
+<area shape="poly" id="edge8_Node000002_Node000166" title=" " alt="" coords="295,258,245,302,184,342,160,354,157,349,181,337,241,298,291,261"/>
+<area shape="rect" id="Node000116" href="$classscripting_1_1ScriptInstance.html#a68e15155b991562dee271549fb30a1fd" title="Runs the script chunk and wraps the table it returns." alt="" coords="5,421,183,466"/>
+<area shape="poly" id="edge9_Node000002_Node000116" title=" " alt="" coords="307,262,258,337,224,376,184,411,165,423,162,418,181,407,220,372,254,333,302,265"/>
 </map>

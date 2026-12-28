@@ -1,0 +1,20 @@
+<map id="scripting::debug::BreakpointTable::script" name="scripting::debug::BreakpointTable::script">
+<area shape="rect" id="Node000001" title="Compiles a source, or returns it from the cache." alt="" coords="762,92,967,137"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1BreakpointTable.html#abc3f6de5c9a1ec67ea2c23e7d242840f" title="Finds the first line of the function a breakpoint names." alt="" coords="510,23,714,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="763,87,696,71,696,65,769,87"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1BreakpointTable.html#a4e236bf6773d8ab3e3e4c4c7065dae62" title="Finds the line a line breakpoint stops on." alt="" coords="510,92,714,137"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="744,115,715,117,715,112,750,114"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1debug_1_1BreakpointTable.html#a5c6db475e7b54f0b817d755d7bd51b69" title="Name of the function declared at a line." alt="" coords="510,161,714,206"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="769,141,697,163,696,158,764,142"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1BreakpointTable.html#adbe3811c471c94b9ccfee0d1cae7b2c8" title="Builds a new Snapshot from the requests and hands it to the hooks, keeping hit counts." alt="" coords="258,61,462,106"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="492,100,463,99,462,93,497,100"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1debug_1_1BreakpointTable.html#a060b3c5f9c57df76713f4e5a0a11bc4a" title="Reads a source again and binds its breakpoints to the new text." alt="" coords="5,5,210,50"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="521,86,509,82,485,65,461,51,398,36,332,27,268,23,211,23,210,18,269,18,333,21,399,30,463,47,488,61,511,77,526,86"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1debug_1_1BreakpointTable.html#a69ce9ce11a3b28dc8e73d08533c8583c" title="Replaces every function breakpoint." alt="" coords="5,79,210,123"/>
+<area shape="poly" id="edge8_Node000003_Node000007" title=" " alt="" coords="492,120,380,124,258,121,210,117,210,112,258,116,380,119,497,119"/>
+<area shape="rect" id="Node000008" href="$classscripting_1_1debug_1_1BreakpointTable.html#a0e156d67301c50d363a5d13f06ba958a" title="Replaces the line breakpoints of one source." alt="" coords="5,156,210,201"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="495,132,210,168,210,163,495,126"/>
+<area shape="poly" id="edge4_Node000004_Node000006" title=" " alt="" coords="240,58,211,53,210,48,245,57"/>
+<area shape="poly" id="edge5_Node000004_Node000007" title=" " alt="" coords="240,93,211,97,210,91,245,91"/>
+<area shape="poly" id="edge6_Node000004_Node000008" title=" " alt="" coords="286,111,170,158,168,153,281,113"/>
+</map>

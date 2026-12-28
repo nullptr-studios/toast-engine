@@ -3,5 +3,8 @@
 <area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="64,28,62,19,70,10,86,5,109,3,135,5,152,14,146,14,133,10,109,8,87,10,73,15,67,21,69,30"/>
 <area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="261,29,434,74"/>
 <area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="213,49,248,51,242,52,213,54"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="302,27,301,19,308,10,324,5,347,3,373,5,390,14,385,14,372,10,347,8,325,10,311,15,306,21,307,30"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="305,27,303,19,310,10,325,5,347,3,372,5,388,14,382,14,370,10,347,8,326,10,314,15,308,21,309,30"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#acba474513a64a74dda74b1cfcfc43e26" title="Calls use with every dbghelp session of this process." alt="" coords="482,29,660,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="434,49,469,52,464,52,434,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="529,27,527,19,534,10,549,5,571,3,595,5,611,15,606,14,594,10,571,8,550,10,537,15,532,21,533,30"/>
 </map>

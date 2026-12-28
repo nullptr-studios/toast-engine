@@ -1,0 +1,10 @@
+<map id="scripting::debug::LuaDebugger::cancelStep" name="scripting::debug::LuaDebugger::cancelStep">
+<area shape="rect" id="Node000001" title="Forgets the step running on the interpreter." alt="" coords="540,52,759,97"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a41e2642ae71b3caaf8924e18ec087da1" title="Decides whether a line stops." alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,53,492,50,492,44,527,52"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1debug_1_1CrossingScope.html#aa3100bc4730ccc0d9074fb6b7fd6b1d9" title="Closes the crossing, unless it only refined an outer one, and does what toast&#45;dap asked for in DebugB..." alt="" coords="288,99,477,143"/>
+<area shape="poly" id="edge3_Node000001_Node000006" title=" " alt="" coords="527,96,478,107,477,102,522,96"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#a7f56610e03146261e98e57f9d6094fa7" title="The line hook installed on every armed state." alt="" coords="5,5,225,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,28,226,30,225,25,260,27"/>
+<area shape="poly" id="edge4_Node000006_Node000006" title=" " alt="" coords="425,83,410,80,382,77,357,79,342,84,335,90,336,100,332,97,330,88,339,80,356,74,382,72,411,74,430,84"/>
+</map>

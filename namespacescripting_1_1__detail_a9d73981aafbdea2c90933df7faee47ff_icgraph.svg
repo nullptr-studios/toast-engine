@@ -169,85 +169,85 @@
 </a>
 </g>
 </g>
-<!-- Node138 -->
-<g id="Node000138" class="node">
-<title>Node138</title>
-<g id="a_Node000138"><a xlink:href="namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" target="_top" xlink:title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle.">
+<!-- Node140 -->
+<g id="Node000140" class="node">
+<title>Node140</title>
+<g id="a_Node000140"><a xlink:href="namespacescripting_1_1__detail.html#aa485ac456accb1229de738fbb8d5d1a9" target="_top" xlink:title="Runs one of the list&#45;returning built&#45;ins (search, searchType, getChildren) on a node handle.">
 <polygon fill="#fff0f0" stroke="red" points="126.62,-173.5 6.38,-173.5 6.38,-140 126.62,-140 126.62,-173.5"/>
 <text xml:space="preserve" text-anchor="start" x="14.38" y="-160" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-147.25" font-family="Helvetica,sans-Serif" font-size="10.00">::dispatchNodeBuiltin</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node138 -->
-<g id="edge9_Node000007_Node000138" class="edge">
-<title>Node7&#45;&gt;Node138</title>
-<g id="a_edge9_Node000007_Node000138"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node140 -->
+<g id="edge9_Node000007_Node000140" class="edge">
+<title>Node7&#45;&gt;Node140</title>
+<g id="a_edge9_Node000007_Node000140"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M157.48,-156.75C147.14,-156.75 136.79,-156.75 127,-156.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="157.16,-160.25 167.16,-156.75 157.16,-153.25 157.16,-160.25"/>
 </a>
 </g>
 </g>
-<!-- Node139 -->
-<g id="Node000139" class="node">
-<title>Node139</title>
-<g id="a_Node000139"><a xlink:href="namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" target="_top" xlink:title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1.">
+<!-- Node141 -->
+<g id="Node000141" class="node">
+<title>Node141</title>
+<g id="a_Node000141"><a xlink:href="namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" target="_top" xlink:title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1.">
 <polygon fill="#fff0f0" stroke="red" points="131.12,-103.5 1.88,-103.5 1.88,-70 131.12,-70 131.12,-103.5"/>
 <text xml:space="preserve" text-anchor="start" x="9.88" y="-90" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-77.25" font-family="Helvetica,sans-Serif" font-size="10.00">::proxyMethodDispatch</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node139 -->
-<g id="edge12_Node000007_Node000139" class="edge">
-<title>Node7&#45;&gt;Node139</title>
-<g id="a_edge12_Node000007_Node000139"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node141 -->
+<g id="edge12_Node000007_Node000141" class="edge">
+<title>Node7&#45;&gt;Node141</title>
+<g id="a_edge12_Node000007_Node000141"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M192.83,-135.56C166.85,-125.44 136.15,-113.48 111.64,-103.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="191.28,-138.71 201.87,-139.08 193.82,-132.19 191.28,-138.71"/>
 </a>
 </g>
 </g>
-<!-- Node162 -->
-<g id="Node000162" class="node">
-<title>Node162</title>
-<g id="a_Node000162"><a xlink:href="namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" target="_top" xlink:title="C closure for self:method(...) on node methods; upvalues are the name and the binding.">
+<!-- Node164 -->
+<g id="Node000164" class="node">
+<title>Node164</title>
+<g id="a_Node000164"><a xlink:href="namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" target="_top" xlink:title="C closure for self:method(...) on node methods; upvalues are the name and the binding.">
 <polygon fill="#fff0f0" stroke="red" points="126.25,-33.5 6.75,-33.5 6.75,0 126.25,0 126.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="14.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::selfMethodDispatch</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node162 -->
-<g id="edge14_Node000007_Node000162" class="edge">
-<title>Node7&#45;&gt;Node162</title>
-<g id="a_edge14_Node000007_Node000162"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node164 -->
+<g id="edge14_Node000007_Node000164" class="edge">
+<title>Node7&#45;&gt;Node164</title>
+<g id="a_edge14_Node000007_Node000164"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M219.91,-132.35C197.18,-112.41 163.7,-83.86 133,-60.75 120.63,-51.44 106.42,-41.78 94.4,-33.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="217.41,-134.81 227.22,-138.79 222.04,-129.56 217.41,-134.81"/>
 </a>
 </g>
 </g>
-<!-- Node138&#45;&gt;Node138 -->
-<g id="edge10_Node000138_Node000138" class="edge">
-<title>Node138&#45;&gt;Node138</title>
-<g id="a_edge10_Node000138_Node000138"><a xlink:title=" ">
+<!-- Node140&#45;&gt;Node140 -->
+<g id="edge10_Node000140_Node000140" class="edge">
+<title>Node140&#45;&gt;Node140</title>
+<g id="a_edge10_Node000140_Node000140"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M97.02,-184.89C92.05,-188.85 81.88,-191.5 66.5,-191.5 39.17,-191.5 28.28,-183.12 33.83,-173.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="100.39,-185.89 98.88,-175.4 93.52,-184.54 100.39,-185.89"/>
 </a>
 </g>
 </g>
-<!-- Node139&#45;&gt;Node139 -->
-<g id="edge13_Node000139_Node000139" class="edge">
-<title>Node139&#45;&gt;Node139</title>
-<g id="a_edge13_Node000139_Node000139"><a xlink:title=" ">
+<!-- Node141&#45;&gt;Node141 -->
+<g id="edge13_Node000141_Node000141" class="edge">
+<title>Node141&#45;&gt;Node141</title>
+<g id="a_edge13_Node000141_Node000141"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M97.02,-114.89C92.05,-118.85 81.88,-121.5 66.5,-121.5 39.17,-121.5 28.28,-113.12 33.83,-103.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="100.39,-115.89 98.88,-105.4 93.52,-114.54 100.39,-115.89"/>
 </a>
 </g>
 </g>
-<!-- Node162&#45;&gt;Node162 -->
-<g id="edge15_Node000162_Node000162" class="edge">
-<title>Node162&#45;&gt;Node162</title>
-<g id="a_edge15_Node000162_Node000162"><a xlink:title=" ">
+<!-- Node164&#45;&gt;Node164 -->
+<g id="edge15_Node000164_Node000164" class="edge">
+<title>Node164&#45;&gt;Node164</title>
+<g id="a_edge15_Node000164_Node000164"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M97.02,-44.89C92.05,-48.85 81.88,-51.5 66.5,-51.5 39.17,-51.5 28.28,-43.12 33.83,-33.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="100.39,-45.89 98.88,-35.4 93.52,-44.54 100.39,-45.89"/>
 </a>

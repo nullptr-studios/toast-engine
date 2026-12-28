@@ -1,0 +1,11 @@
+<map id="scripting::debug::LuaDebugger::stack" name="scripting::debug::LuaDebugger::stack">
+<area shape="rect" id="Node000001" title="Lists the Lua frames of a thread." alt="" coords="5,28,225,72"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#aae98a6f5838b28541c8f381fff80b073" title="Runs a question on a parked thread and waits for the answer." alt="" coords="273,5,523,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,35,260,34,255,35,226,41"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#aa1583dbe76c0061ad8cb5c17a95ba0b7" title="Names the function of a frame." alt="" coords="288,57,508,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="225,59,275,66,270,66,225,64"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/shared_ptr/make_shared.html#" title=" " alt="" coords="571,5,707,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="523,17,558,19,553,19,524,22"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="592,65,686,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="508,77,579,79,574,79,508,82"/>
+</map>

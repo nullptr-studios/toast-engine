@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -147,6 +147,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('lua_8hpp.html'
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/string_view.html">string_view</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="assets_8hpp_source.html">toast/assets/assets.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="export_8hpp_source.html">toast/export.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="debug__block_8hpp_source.html">toast/scripting/debug/debug_block.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="types_8hpp_source.html">toast/types.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="uid_8hpp_source.html">toast/uid.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="box_8hpp_source.html">toast/world/box.hpp</a>&gt;</code><br />
@@ -158,7 +159,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('lua_8hpp.html'
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for lua.hpp:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="lua_8hpp__incl.svg" width="100%" height="569"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="lua_8hpp__incl.svg" width="100%" height="594"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -348,9 +349,9 @@ Functions</h2></td></tr>
 <tr class="memitem:aadeacb94a61a43e92fd95579a53d717f" id="r_aadeacb94a61a43e92fd95579a53d717f"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a> N&gt; </td></tr>
 <tr class="memitem:aadeacb94a61a43e92fd95579a53d717f template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetoast_1_1lua_1_1__detail.html#aadeacb94a61a43e92fd95579a53d717f">toast::lua::_detail::registerStruct</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a> cpp_type, const <a class="el" href="structtoast_1_1lua_1_1__detail_1_1StructField.html">StructField</a>(&amp;fields)[N])</td></tr>
 <tr class="memdesc:aadeacb94a61a43e92fd95579a53d717f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a <span class="tt">[[<a class="el" href="concepttoast_1_1lua_1_1ToastStruct.html" title="Types with a StructTraits specialization, converted to and from plain Lua tables.">ToastStruct</a>]]</span> for table conversion and <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/any.html">std::any</a> marshalling (generated code calls it).  <br /></td></tr>
-<tr class="memitem:a6b8eb071e22eb103dd37f5cf6377c905" id="r_a6b8eb071e22eb103dd37f5cf6377c905"><td class="memTemplParams" colspan="2">template&lt;typename R, typename... A, typename F&gt; </td></tr>
-<tr class="memitem:a6b8eb071e22eb103dd37f5cf6377c905 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacetoast_1_1lua_1_1__detail.html#a6b8eb071e22eb103dd37f5cf6377c905">toast::lua::_detail::invoke</a> (lua_State *l, <a class="el" href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a> first, F &amp;fn, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/tuple.html">std::tuple</a>&lt; A... &gt; *) -&gt; <a class="el" href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a></td></tr>
-<tr class="memdesc:a6b8eb071e22eb103dd37f5cf6377c905"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads every argument with <a class="el" href="structtoast_1_1lua_1_1Convert.html" title="How a C++ type crosses into and out of Lua, specialize it to teach the API a new type.">Convert</a>, calls <span class="tt">fn</span>, and pushes the result.  <br /></td></tr>
+<tr class="memitem:a9d524910c51bd2c08bfab688fb8db85c" id="r_a9d524910c51bd2c08bfab688fb8db85c"><td class="memTemplParams" colspan="2">template&lt;typename R, typename... A, typename F&gt; </td></tr>
+<tr class="memitem:a9d524910c51bd2c08bfab688fb8db85c template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacetoast_1_1lua_1_1__detail.html#a9d524910c51bd2c08bfab688fb8db85c">toast::lua::_detail::invoke</a> (lua_State *l, <a class="el" href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a> first, F &amp;fn, <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/tuple.html">std::tuple</a>&lt; A... &gt; *, <a class="el" href="types_8hpp.html#a66e1d499241ccae9a18a20a1f4f0590d">u64</a> target=0) -&gt; <a class="el" href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a></td></tr>
+<tr class="memdesc:a9d524910c51bd2c08bfab688fb8db85c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads every argument with <a class="el" href="structtoast_1_1lua_1_1Convert.html" title="How a C++ type crosses into and out of Lua, specialize it to teach the API a new type.">Convert</a>, calls <span class="tt">fn</span>, and pushes the result.  <br /></td></tr>
 <tr class="memitem:a6f163ffec807fb0bf20fc5262b66a187" id="r_a6f163ffec807fb0bf20fc5262b66a187"><td class="memTemplParams" colspan="2">template&lt;typename... A&gt; </td></tr>
 <tr class="memitem:a6f163ffec807fb0bf20fc5262b66a187 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacetoast_1_1lua_1_1__detail.html#a6f163ffec807fb0bf20fc5262b66a187">toast::lua::_detail::stubParams</a> (<a class="elRef" href="https://en.cppreference.com/w/cpp/utility/tuple.html">std::tuple</a>&lt; A... &gt; *) -&gt; <a class="elRef" href="https://en.cppreference.com/w/cpp/container/vector.html">std::vector</a>&lt; <a class="elRef" href="https://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &gt;</td></tr>
 <tr class="memdesc:a6f163ffec807fb0bf20fc5262b66a187"><td class="mdescLeft">&#160;</td><td class="mdescRight">LuaLS types of every argument in a signature.  <br /></td></tr>
@@ -390,7 +391,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>scripting</b></li><li class="navelem"><a href="lua_8hpp.html">lua.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -43,8 +43,8 @@
 <area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="770,319,875,312,870,315,773,323"/>
 <area shape="rect" id="Node000040" href="$classassets_1_1AssetManager.html#a8764ea4e9d7d1350b24d2301d959aa87" title="Tells you whether get() is safe to call." alt="" coords="902,344,1067,389"/>
 <area shape="poly" id="edge6_Node000003_Node000040" title=" " alt="" coords="770,338,889,353,885,356,772,343"/>
-<area shape="rect" id="Node000050" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="916,554,1053,582"/>
-<area shape="poly" id="edge7_Node000003_Node000050" title=" " alt="" coords="757,348,797,367,851,408,898,455,938,501,968,541,962,541,934,505,895,459,847,412,794,371,759,353"/>
+<area shape="rect" id="Node000051" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="916,554,1053,582"/>
+<area shape="poly" id="edge7_Node000003_Node000051" title=" " alt="" coords="757,348,797,367,851,408,898,455,938,501,968,541,962,541,934,505,895,459,847,412,794,371,759,353"/>
 <area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/find.html#" title=" " alt="" coords="1214,1592,1340,1620"/>
 <area shape="poly" id="edge11_Node000055_Node000011" title=" " alt="" coords="1089,816,1110,826,1128,841,1138,857,1149,884,1171,961,1214,1180,1251,1414,1274,1578,1269,1576,1245,1415,1209,1181,1165,962,1144,885,1133,859,1124,844,1107,831,1090,821"/>
 <area shape="poly" id="edge12_Node000055_Node000011" title=" " alt="" coords="1126,816,1139,834,1150,862,1172,942,1216,1168,1253,1409,1275,1578,1270,1576,1247,1410,1210,1169,1167,943,1144,863,1134,837,1126,821"/>
@@ -63,8 +63,8 @@
 <area shape="poly" id="edge25_Node000065_Node000066" title=" " alt="" coords="713,210,774,181,842,153,885,142,881,145,844,158,776,185,717,213"/>
 <area shape="rect" id="Node000067" href="$namespaceevent_1_1__detail.html#a2645219c2bafadc7e6e56caae19cdef8" title="Runs every delete that deferDelete() postponed while a dispatch was running." alt="" coords="1174,175,1380,203"/>
 <area shape="poly" id="edge29_Node000065_Node000067" title=" " alt="" coords="778,239,943,241,1035,237,1125,228,1174,218,1223,206,1218,209,1175,223,1126,233,1035,242,943,246,780,244"/>
-<area shape="rect" id="Node000049" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="914,5,1055,50"/>
-<area shape="poly" id="edge32_Node000065_Node000049" title=" " alt="" coords="685,210,748,136,792,95,842,60,869,47,901,39,897,43,871,52,845,65,796,99,752,139,689,213"/>
+<area shape="rect" id="Node000050" href="$classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" title="Frees the library if one is loaded, anything still pointing into it is now dangling." alt="" coords="914,5,1055,50"/>
+<area shape="poly" id="edge32_Node000065_Node000050" title=" " alt="" coords="685,210,748,136,792,95,842,60,869,47,901,39,897,43,871,52,845,65,796,99,752,139,689,213"/>
 <area shape="rect" id="Node000074" href="$namespacetoast_1_1modules.html#a69977d05157c222b6bd1be89ac090fa3" title="Runs every unload step for id, then drops the steps id registered." alt="" coords="899,191,1070,219"/>
 <area shape="poly" id="edge33_Node000065_Node000074" title=" " alt="" coords="778,222,886,213,882,216,781,226"/>
 <area shape="poly" id="edge26_Node000066_Node000066" title=" " alt="" coords="929,98,928,88,937,79,956,74,985,72,1016,74,1036,82,1031,84,1014,80,984,77,957,79,940,84,933,90,935,98"/>
@@ -87,7 +87,7 @@
 <area shape="rect" id="Node000083" href="$namespacetoast_1_1extensions.html#a526e56e8d3c8a498adb58f6def5f6c22" title="Parses one dependencies string." alt="" coords="914,1408,1055,1453"/>
 <area shape="poly" id="edge52_Node000081_Node000083" title=" " alt="" coords="720,965,762,992,781,1009,798,1029,813,1056,822,1081,827,1127,830,1174,835,1200,846,1229,870,1276,899,1321,956,1396,950,1396,895,1324,866,1279,841,1231,830,1202,825,1175,822,1128,817,1082,808,1058,793,1032,778,1013,759,997,721,971"/>
 <area shape="poly" id="edge53_Node000083_Node000083" title=" " alt="" coords="929,1406,928,1398,937,1389,956,1383,985,1381,1016,1384,1036,1392,1031,1393,1014,1389,984,1387,957,1389,940,1393,933,1399,934,1408"/>
-<area shape="poly" id="edge71_Node000084_Node000050" title=" " alt="" coords="381,1267,467,1031,514,908,541,847,572,819,602,800,632,788,661,781,723,765,757,752,794,732,842,697,888,659,962,590,958,594,891,663,846,701,797,737,759,757,725,770,663,786,633,793,605,805,575,823,545,851,518,910,472,1032,386,1269"/>
+<area shape="poly" id="edge71_Node000084_Node000051" title=" " alt="" coords="381,1267,467,1031,514,908,541,847,572,819,602,800,632,788,661,781,723,765,757,752,794,732,842,697,888,659,962,590,958,594,891,663,846,701,797,737,759,757,725,770,663,786,633,793,605,805,575,823,545,851,518,910,472,1032,386,1269"/>
 <area shape="poly" id="edge57_Node000084_Node000061" title=" " alt="" coords="381,1267,459,1055,505,944,525,905,541,884,568,871,604,861,696,850,798,847,895,850,890,852,798,852,696,855,605,867,570,876,545,888,530,908,510,946,464,1057,386,1269"/>
 <area shape="poly" id="edge60_Node000084_Node000076" title=" " alt="" coords="377,1311,387,1395,396,1451,411,1511,432,1573,460,1633,498,1687,545,1732,581,1755,620,1772,661,1784,704,1791,789,1796,870,1793,864,1794,789,1801,703,1797,660,1789,618,1777,578,1760,541,1736,493,1690,456,1635,427,1575,406,1513,391,1452,381,1396,376,1316"/>
 <area shape="poly" id="edge72_Node000084_Node000078" title=" " alt="" coords="380,1266,399,1215,432,1148,453,1114,479,1081,508,1052,542,1028,585,1007,631,993,679,984,726,979,819,980,901,990,896,992,818,985,727,984,679,989,632,998,587,1012,544,1033,512,1056,483,1085,458,1117,436,1151,404,1217,385,1268"/>

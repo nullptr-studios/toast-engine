@@ -1,0 +1,5 @@
+<map id="scripting::debug::scriptReloaded" name="scripting::debug::scriptReloaded">
+<area shape="rect" id="Node000001" title="Tells the debugger a script&#39;s text changed, before the new one runs." alt="" coords="5,5,175,50"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1DebugServer.html#aa0664060875a1b2e0df4266ed4fe0df7" title="Moves breakpoints to the new text of a script, call it before the script runs again." alt="" coords="223,5,440,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,25,210,27,204,28,175,30"/>
+</map>

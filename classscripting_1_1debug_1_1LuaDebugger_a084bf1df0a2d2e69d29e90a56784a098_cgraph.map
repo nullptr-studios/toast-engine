@@ -1,0 +1,25 @@
+<map id="scripting::debug::LuaDebugger::attach" name="scripting::debug::LuaDebugger::attach">
+<area shape="rect" id="Node000001" title="Starts debugging an interpreter." alt="" coords="5,124,225,168"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="273,80,526,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,123,307,110,302,112,226,128"/>
+<area shape="rect" id="Node000012" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="656,29,711,57"/>
+<area shape="poly" id="edge7_Node000001_Node000012" title=" " alt="" coords="150,121,206,91,272,66,374,46,478,37,570,36,643,40,638,41,570,41,478,43,375,51,273,71,208,96,154,125"/>
+<area shape="rect" id="Node000016" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="331,132,468,160"/>
+<area shape="poly" id="edge8_Node000001_Node000016" title=" " alt="" coords="225,143,318,145,313,147,226,148"/>
+<area shape="rect" id="Node000017" href="$classscripting_1_1debug_1_1LuaDebugger.html#a4970bffad4f09139de9cf9b1eb76a6a5" title="Replaces coroutine.resume, to know which coroutines are running and hook them." alt="" coords="290,184,509,228"/>
+<area shape="poly" id="edge9_Node000001_Node000017" title=" " alt="" coords="224,166,278,179,273,180,224,171"/>
+<area shape="rect" id="Node000018" href="$classscripting_1_1debug_1_1LuaDebugger.html#a7ea6bd2e90cc3d396abd2af03a9944f8" title="Replaces coroutine.wrap, so wrapped coroutines go through resumeCoroutine() too." alt="" coords="290,253,509,298"/>
+<area shape="poly" id="edge12_Node000001_Node000018" title=" " alt="" coords="148,166,206,203,274,238,292,247,287,247,272,243,203,207,147,171"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/for_each.html#" title=" " alt="" coords="605,81,762,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="526,92,592,94,587,95,527,97"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#a7f56610e03146261e98e57f9d6094fa7" title="The line hook installed on every armed state." alt="" coords="574,133,793,178"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="469,106,527,118,567,129,562,129,525,123,469,111"/>
+<area shape="poly" id="edge5_Node000002_Node000012" title=" " alt="" coords="480,77,644,50,639,51,482,82"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="841,164,1061,208"/>
+<area shape="poly" id="edge4_Node000004_Node000010" title=" " alt="" coords="794,165,828,171,823,172,794,170"/>
+<area shape="poly" id="edge6_Node000012_Node000012" title=" " alt="" coords="654,36,635,28,631,21,633,14,650,6,684,3,714,5,731,11,736,22,726,32,723,28,731,21,728,15,712,10,684,8,651,11,637,17,636,20,639,24,659,36"/>
+<area shape="poly" id="edge10_Node000017_Node000004" title=" " alt="" coords="509,184,561,177,556,178,510,189"/>
+<area shape="poly" id="edge11_Node000017_Node000010" title=" " alt="" coords="509,199,829,190,823,191,509,205"/>
+<area shape="rect" id="Node000019" href="$classscripting_1_1debug_1_1LuaDebugger.html#adccb71c7a31c76a6667b8f9fbf5e2ff1" title="The function wrapCoroutine() returns." alt="" coords="574,253,793,298"/>
+<area shape="poly" id="edge13_Node000018_Node000019" title=" " alt="" coords="510,273,561,275,556,275,510,278"/>
+</map>

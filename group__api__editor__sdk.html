@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -145,6 +145,8 @@ Collaboration diagram for Editor SDK (C++):</div>
 Files</h2></td></tr>
 <tr class="memitem:src_2Feditor_2Fcamera_5Fview_2Ehpp" id="r_src_2Feditor_2Fcamera_5Fview_2Ehpp"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="camera__view_8hpp.html">src/editor/camera_view.hpp</a></td></tr>
 <tr class="memdesc:camera__view_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The camera the editor works with: a plain view struct plus the matrix and ray helpers. <br /></td></tr>
+<tr class="memitem:src_2Feditor_2Fcapture_5Fhooks_2Ehpp" id="r_src_2Feditor_2Fcapture_5Fhooks_2Ehpp"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="capture__hooks_8hpp.html">src/editor/capture_hooks.hpp</a></td></tr>
+<tr class="memdesc:capture__hooks_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps an extension's previewed values out of saves and undo. <br /></td></tr>
 <tr class="memitem:src_2Feditor_2Fgizmo_5Fdraw_5Flist_2Ehpp" id="r_src_2Feditor_2Fgizmo_5Fdraw_5Flist_2Ehpp"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="gizmo__draw__list_8hpp.html">src/editor/gizmo_draw_list.hpp</a></td></tr>
 <tr class="memdesc:gizmo__draw__list_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeditor_1_1GizmoDrawList.html" title="Everything the transform gizmo draws in one frame.">editor::GizmoDrawList</a>, the renderer-neutral shape of the transform gizmo for one frame <br /></td></tr>
 <tr class="memitem:src_2Feditor_2Fviewport_2Ehpp" id="r_src_2Feditor_2Fviewport_2Ehpp"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="viewport_8hpp.html">src/editor/viewport.hpp</a></td></tr>
@@ -160,6 +162,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">World-space ray, as returned by <a class="el" href="camera__view_8hpp.html#a16439ebf603832fb50e7508e7f92ab29" title="Turns a pixel in the viewport into a world-space picking ray.">screenPointToRay()</a> and <a class="el" href="classeditor_1_1IWorkspace.html#a7f6cc4664e0a0706df4a333ee5f357b8" title="Builds a world-space ray through a viewport pixel.">IWorkspace::mouseRay()</a>.  <a href="structeditor_1_1Ray.html#details">More...</a><br /></td></tr>
 <tr class="memitem:editor_3A_3ACameraView" id="r_editor_3A_3ACameraView"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeditor_1_1CameraView.html">editor::CameraView</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position, rotation and lens of a camera, with no renderer behind it.  <a href="structeditor_1_1CameraView.html#details">More...</a><br /></td></tr>
+<tr class="memitem:editor_3A_3AICaptureHooks" id="r_editor_3A_3AICaptureHooks"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classeditor_1_1ICaptureHooks.html">editor::ICaptureHooks</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The editor's service for capture hooks.  <a href="classeditor_1_1ICaptureHooks.html#details">More...</a><br /></td></tr>
 <tr class="memitem:editor_3A_3AGizmoLine" id="r_editor_3A_3AGizmoLine"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeditor_1_1GizmoLine.html">editor::GizmoLine</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A world-space line segment with a thickness in pixels.  <a href="structeditor_1_1GizmoLine.html#details">More...</a><br /></td></tr>
 <tr class="memitem:editor_3A_3AGizmoTriangle" id="r_editor_3A_3AGizmoTriangle"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeditor_1_1GizmoTriangle.html">editor::GizmoTriangle</a></td></tr>
@@ -507,7 +511,7 @@ Enumerations</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="workspace__events_8hpp_source.html#l00781">781</a> of file <a class="el" href="workspace__events_8hpp_source.html">workspace_events.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__events_8hpp_source.html#l00782">782</a> of file <a class="el" href="workspace__events_8hpp_source.html">workspace_events.hpp</a>.</p>
 
 </div>
 </div>
@@ -569,7 +573,7 @@ Enumerations</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="workspace__events_8hpp_source.html#l01043">1043</a> of file <a class="el" href="workspace__events_8hpp_source.html">workspace_events.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__events_8hpp_source.html#l01044">1044</a> of file <a class="el" href="workspace__events_8hpp_source.html">workspace_events.hpp</a>.</p>
 
 </div>
 </div>
@@ -615,7 +619,7 @@ Enumerations</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="workspace__events_8hpp_source.html#l01255">1255</a> of file <a class="el" href="workspace__events_8hpp_source.html">workspace_events.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="workspace__events_8hpp_source.html#l01256">1256</a> of file <a class="el" href="workspace__events_8hpp_source.html">workspace_events.hpp</a>.</p>
 
 </div>
 </div>
@@ -696,7 +700,7 @@ Enumerations</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

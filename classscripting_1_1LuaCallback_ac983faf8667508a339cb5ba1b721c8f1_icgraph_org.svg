@@ -37,20 +37,20 @@
 </a>
 </g>
 </g>
-<!-- Node156 -->
-<g id="Node000156" class="node">
-<title>Node156</title>
-<g id="a_Node000156"><a xlink:href="namespacescripting.html#a74ed9ce52148058d701275eae0cc9c30" target="_top" xlink:title="Drops every Lua event subscription in the process, called when the interpreter pool shuts down.">
+<!-- Node158 -->
+<g id="Node000158" class="node">
+<title>Node158</title>
+<g id="a_Node000158"><a xlink:href="namespacescripting.html#a74ed9ce52148058d701275eae0cc9c30" target="_top" xlink:title="Drops every Lua event subscription in the process, called when the interpreter pool shuts down.">
 <polygon fill="white" stroke="#666666" points="455.25,-46.5 309.5,-46.5 309.5,-13 455.25,-13 455.25,-46.5"/>
 <text xml:space="preserve" text-anchor="start" x="317.5" y="-33" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::clearAllLuaEvent</text>
 <text xml:space="preserve" text-anchor="middle" x="382.38" y="-20.25" font-family="Helvetica,sans-Serif" font-size="10.00">Subscriptions</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node156 -->
-<g id="edge8_Node000001_Node000156" class="edge">
-<title>Node1&#45;&gt;Node156</title>
-<g id="a_edge8_Node000001_Node000156"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node158 -->
+<g id="edge8_Node000001_Node000158" class="edge">
+<title>Node1&#45;&gt;Node158</title>
+<g id="a_edge8_Node000001_Node000158"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M504.32,-85.02C477.92,-72.96 445.56,-58.17 420.96,-46.92"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="502.55,-88.06 513.1,-89.03 505.46,-81.69 502.55,-88.06"/>
 </a>
@@ -103,20 +103,20 @@
 </a>
 </g>
 </g>
-<!-- Node155 -->
-<g id="Node000155" class="node">
-<title>Node155</title>
-<g id="a_Node000155"><a xlink:href="classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" target="_top" xlink:title="listener:subscribe(Events.X, &quot;method&quot; | fn)">
+<!-- Node157 -->
+<g id="Node000157" class="node">
+<title>Node157</title>
+<g id="a_Node000157"><a xlink:href="classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" target="_top" xlink:title="listener:subscribe(Events.X, &quot;method&quot; | fn)">
 <polygon fill="white" stroke="#666666" points="273.5,-85.5 142.75,-85.5 142.75,-52 273.5,-52 273.5,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="150.75" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ListenerProxy</text>
 <text xml:space="preserve" text-anchor="middle" x="208.12" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::subscribe</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node155 -->
-<g id="edge6_Node000002_Node000155" class="edge">
-<title>Node2&#45;&gt;Node155</title>
-<g id="a_edge6_Node000002_Node000155"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node157 -->
+<g id="edge6_Node000002_Node000157" class="edge">
+<title>Node2&#45;&gt;Node157</title>
+<g id="a_edge6_Node000002_Node000157"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M309.5,-90.89C297.72,-88.29 285.58,-85.62 273.98,-83.06"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="308.65,-94.29 319.17,-93.03 310.16,-87.45 308.65,-94.29"/>
 </a>
@@ -131,38 +131,38 @@
 </a>
 </g>
 </g>
-<!-- Node155&#45;&gt;Node6 -->
-<g id="edge7_Node000155_Node000006" class="edge">
-<title>Node155&#45;&gt;Node6</title>
-<g id="a_edge7_Node000155_Node000006"><a xlink:title=" ">
+<!-- Node157&#45;&gt;Node6 -->
+<g id="edge7_Node000157_Node000006" class="edge">
+<title>Node157&#45;&gt;Node6</title>
+<g id="a_edge7_Node000157_Node000006"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M131.02,-79.71C122.97,-80.87 114.93,-82.03 107.24,-83.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="131.45,-83.19 140.85,-78.3 130.45,-76.26 131.45,-83.19"/>
 </a>
 </g>
 </g>
-<!-- Node156&#45;&gt;Node156 -->
-<g id="edge9_Node000156_Node000156" class="edge">
-<title>Node156&#45;&gt;Node156</title>
-<g id="a_edge9_Node000156_Node000156"><a xlink:title=" ">
+<!-- Node158&#45;&gt;Node158 -->
+<g id="edge9_Node000158_Node000158" class="edge">
+<title>Node158&#45;&gt;Node158</title>
+<g id="a_edge9_Node000158_Node000158"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M411,-57.89C406.34,-61.85 396.8,-64.5 382.38,-64.5 356.73,-64.5 346.52,-56.12 351.73,-46.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="414.38,-58.87 412.75,-48.4 407.5,-57.6 414.38,-58.87"/>
 </a>
 </g>
 </g>
-<!-- Node157 -->
-<g id="Node000157" class="node">
-<title>Node157</title>
-<g id="a_Node000157"><a xlink:href="classscripting_1_1LuaState.html#a978a3d4d59979d461f39cd9e1c9e9ba8" target="_top" xlink:title="Drops every event subscription, runs pending destroyers and closes every interpreter.">
+<!-- Node159 -->
+<g id="Node000159" class="node">
+<title>Node159</title>
+<g id="a_Node000159"><a xlink:href="classscripting_1_1LuaState.html#a978a3d4d59979d461f39cd9e1c9e9ba8" target="_top" xlink:title="Drops every event subscription, runs pending destroyers and closes every interpreter.">
 <polygon fill="white" stroke="#666666" points="261.5,-33.5 154.75,-33.5 154.75,0 261.5,0 261.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="162.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="208.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::~LuaState</text>
 </a>
 </g>
 </g>
-<!-- Node156&#45;&gt;Node157 -->
-<g id="edge10_Node000156_Node000157" class="edge">
-<title>Node156&#45;&gt;Node157</title>
-<g id="a_edge10_Node000156_Node000157"><a xlink:title=" ">
+<!-- Node158&#45;&gt;Node159 -->
+<g id="edge10_Node000158_Node000159" class="edge">
+<title>Node158&#45;&gt;Node159</title>
+<g id="a_edge10_Node000158_Node000159"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M298.03,-23.46C285.68,-22.53 273.25,-21.59 261.76,-20.72"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="297.58,-26.94 307.81,-24.2 298.11,-19.96 297.58,-26.94"/>
 </a>

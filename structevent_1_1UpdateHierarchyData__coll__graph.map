@@ -1,26 +1,28 @@
 <map id="event::UpdateHierarchyData" name="event::UpdateHierarchyData">
-<area shape="rect" id="Node000001" title="Engine to app: the whole node tree of the active workspace, for the Hierarchy panel." alt="" coords="1031,411,1239,438"/>
-<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="626,72,854,116"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="781,124,1119,410,1114,410,779,129"/>
+<area shape="rect" id="Node000001" title="Engine to app: the whole node tree of the active workspace, for the Hierarchy panel." alt="" coords="1046,172,1254,200"/>
+<area shape="rect" id="Node000002" href="$structevent_1_1Event.html" title=" " alt="" coords="641,48,869,92"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="879,94,1023,133,1119,171,1114,172,1022,138,879,99"/>
 <area shape="rect" id="Node000003" href="$structevent_1_1__detail_1_1IEvent.html" title="Type&#45;erased base of every event, so the queue can hold any of them." alt="" coords="5,5,165,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,10,270,6,376,7,490,16,603,34,652,49,698,70,693,71,650,54,601,39,489,21,376,13,270,12,181,14"/>
-<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="243,44,384,72"/>
-<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,33,245,44,241,47,181,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,12,382,10,500,15,617,29,688,46,683,48,617,34,500,21,382,15,181,16"/>
+<area shape="rect" id="Node000005" href="$structevent_1_1Event.html" title="Base class for an event type, using CRTP." alt="" coords="251,44,392,72"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="179,32,253,45,248,48,181,37"/>
 <area shape="rect" id="Node000004" href="$classfriend.html" title=" " alt="" coords="55,76,115,104"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="129,94,229,106,334,109,439,109,628,102,623,104,440,114,334,115,228,111,131,99"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,82,204,72,245,67,241,71,205,77,132,87"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="400,62,628,83,623,86,401,68"/>
-<area shape="rect" id="Node000006" href="$structevent_1_1UpdateHierarchyData_1_1HierarchyElement.html" title="One node and its children." alt="" coords="636,301,844,346"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="845,347,1080,410,1075,410,845,353"/>
-<area shape="rect" id="Node000007" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="271,175,357,202"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="372,188,499,198,560,206,603,217,637,234,669,255,720,301,714,300,666,260,635,238,601,222,559,211,499,203,373,194"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="271,247,357,274"/>
-<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="373,264,602,294,639,302,633,303,602,299,373,269"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="289,405,338,433"/>
-<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="354,417,1031,421,1031,426,354,422"/>
-<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="354,415,466,404,534,394,601,379,649,362,691,347,696,345,651,367,603,384,535,399,467,409,354,420"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="229,299,399,361"/>
-<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="414,326,639,324,634,326,415,331"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="703,493,777,521"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="793,507,893,505,951,499,1007,487,1064,464,1110,440,1115,438,1067,468,1008,492,951,504,894,510,793,513"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="129,94,229,106,338,108,448,104,643,86,638,88,448,109,338,113,228,111,131,99"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="129,82,204,72,253,67,248,70,205,77,132,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="407,58,643,65,638,68,408,63"/>
+<area shape="rect" id="Node000006" href="$structevent_1_1UpdateHierarchyData_1_1HierarchyElement.html" title="One node and its children." alt="" coords="652,255,859,300"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="869,249,1090,199,1085,201,870,254"/>
+<area shape="rect" id="Node000007" href="$structtoast_1_1UID.html" title="A 64&#45;bit id, 0 means &quot;none&quot;." alt="" coords="278,399,364,426"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="380,421,435,426,497,424,560,410,589,398,615,381,626,365,627,348,628,329,639,311,654,302,659,299,643,314,633,331,632,349,631,367,619,384,591,402,562,415,498,429,435,431,380,426"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="278,477,364,505"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="380,506,436,517,499,520,531,517,561,510,590,497,615,479,630,461,635,441,634,421,629,400,622,356,626,333,639,311,652,302,656,299,643,314,631,335,627,356,634,399,639,420,640,442,635,463,619,483,592,502,563,515,531,522,499,525,435,522,379,511"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="297,181,346,209"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="360,183,438,170,604,160,771,160,923,166,1049,176,1043,177,923,171,771,165,605,165,438,175,362,188"/>
+<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="360,201,439,217,617,249,654,257,648,258,617,254,437,222,361,206"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="229,327,414,354"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="429,329,617,306,659,300,654,301,617,311,430,334"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="236,240,406,302"/>
+<area shape="poly" id="edge12_Node000006_Node000014" title=" " alt="" coords="422,273,438,274,653,277,649,279,438,279,423,278"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="718,324,792,352"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="807,329,909,311,966,295,1021,274,1054,256,1084,236,1131,201,1136,199,1087,240,1056,261,1023,279,968,300,910,316,808,335"/>
 </map>

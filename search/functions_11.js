@@ -15,5 +15,6 @@ var searchData=
   ['quota_12',['quota',['../namespacesteam_1_1cloud.html#a592a7a8d9bc1a7946077bb0f00ec1113',1,'steam::cloud']]],
   ['quote_13',['quote',['../process_8cpp.html#aab2381b9abf566fe5016bc6134f1f03f',1,'toast::process::_detail::quote()'],['../text_8cpp.html#a7d17f21592520b4256d5e47734dc519f',1,'toast::params::_detail::quote()']]],
   ['quotearg_14',['quoteArg',['../upload_8cpp.html#af4102fb9a0b8b919894872f833b62985',1,'log_server::_detail']]],
-  ['quoted_15',['quoted',['https://en.cppreference.com/w/cpp/io/manip/quoted.html',1,'std']]]
+  ['quoted_15',['quoted',['https://en.cppreference.com/w/cpp/io/manip/quoted.html',1,'std']]],
+  ['quotetext_16',['quoteText',['../lua__debugger_8cpp.html#a8911b45d912a68f966bc6d0cfa1398dd',1,'scripting::debug::_detail']]]
 ];

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -153,9 +153,9 @@ struct toast::lua::Convert&lt; T, Enable &gt;</div><p>How a C++ type crosses int
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="#ad059c1438371b761e88e815a8d471535">push</a>(lua_State* l, game::Team value) { <a class="code hl_function" href="#ad059c1438371b761e88e815a8d471535">Convert&lt;std::string&gt;::push</a>(l, game::teamName(value)); }</div>
 <div class="line">};</div>
 <div class="ttc" id="abasic_string_view_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/string/basic_string_view.html">std::string_view</a></div></div>
-<div class="ttc" id="astructtoast_1_1lua_1_1Convert_html"><div class="ttname"><a href="structtoast_1_1lua_1_1Convert.html">toast::lua::Convert</a></div><div class="ttdoc">How a C++ type crosses into and out of Lua, specialize it to teach the API a new type.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00489">lua.hpp:489</a></div></div>
-<div class="ttc" id="astructtoast_1_1lua_1_1Convert_html_ab63d52fb65052fdb5586fcf0528ae3a5"><div class="ttname"><a href="#ab63d52fb65052fdb5586fcf0528ae3a5">toast::lua::Convert::get</a></div><div class="ttdeci">static auto get(lua_State *l, i32 index, std::string_view what) -&gt; T</div><div class="ttdoc">Reads a struct table, or copies a registered class object.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00498">lua.hpp:498</a></div></div>
-<div class="ttc" id="astructtoast_1_1lua_1_1Convert_html_ad059c1438371b761e88e815a8d471535"><div class="ttname"><a href="#ad059c1438371b761e88e815a8d471535">toast::lua::Convert::push</a></div><div class="ttdeci">static void push(lua_State *l, const T &amp;value)</div><div class="ttdoc">Pushes a struct table, or a heap copy as userdata.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00513">lua.hpp:513</a></div></div>
+<div class="ttc" id="astructtoast_1_1lua_1_1Convert_html"><div class="ttname"><a href="structtoast_1_1lua_1_1Convert.html">toast::lua::Convert</a></div><div class="ttdoc">How a C++ type crosses into and out of Lua, specialize it to teach the API a new type.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00490">lua.hpp:490</a></div></div>
+<div class="ttc" id="astructtoast_1_1lua_1_1Convert_html_ab63d52fb65052fdb5586fcf0528ae3a5"><div class="ttname"><a href="#ab63d52fb65052fdb5586fcf0528ae3a5">toast::lua::Convert::get</a></div><div class="ttdeci">static auto get(lua_State *l, i32 index, std::string_view what) -&gt; T</div><div class="ttdoc">Reads a struct table, or copies a registered class object.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00499">lua.hpp:499</a></div></div>
+<div class="ttc" id="astructtoast_1_1lua_1_1Convert_html_ad059c1438371b761e88e815a8d471535"><div class="ttname"><a href="#ad059c1438371b761e88e815a8d471535">toast::lua::Convert::push</a></div><div class="ttdeci">static void push(lua_State *l, const T &amp;value)</div><div class="ttdoc">Pushes a struct table, or a heap copy as userdata.</div><div class="ttdef"><b>Definition</b> <a href="lua_8hpp_source.html#l00514">lua.hpp:514</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_aec4a1429cc91fb7ff41599b263c348cc"><div class="ttname"><a href="types_8hpp.html#aec4a1429cc91fb7ff41599b263c348cc">i32</a></div><div class="ttdeci">std::int32_t i32</div><div class="ttdoc">Signed 32-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00017">types.hpp:17</a></div></div>
 </div><!-- fragment --> <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -165,7 +165,7 @@ struct toast::lua::Convert&lt; T, Enable &gt;</div><p>How a C++ type crosses int
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l00489">489</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l00490">490</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ab63d52fb65052fdb5586fcf0528ae3a5" name="ab63d52fb65052fdb5586fcf0528ae3a5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab63d52fb65052fdb5586fcf0528ae3a5">&#9670;&#160;</a></span>get()</h2>
@@ -218,11 +218,11 @@ template&lt;typename T, typename Enable = void&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l00498">498</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l00499">499</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/types/is_default_constructible.html">std::is_default_constructible_v</a>, <a class="el" href="lua_8cpp_source.html#l00933">toast::lua::_detail::readStruct()</a>, <a class="el" href="lua_8cpp_source.html#l00852">toast::lua::_detail::toObject()</a>, and <a class="el" href="lua_8hpp_source.html#l00456">toast::lua::_detail::typeKey()</a>.</p>
+<p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/types/is_default_constructible.html">std::is_default_constructible_v</a>, <a class="el" href="lua_8cpp_source.html#l00940">toast::lua::_detail::readStruct()</a>, <a class="el" href="lua_8cpp_source.html#l00859">toast::lua::_detail::toObject()</a>, and <a class="el" href="lua_8hpp_source.html#l00457">toast::lua::_detail::typeKey()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lua_8hpp_source.html#l01062">toast::lua::Convert&lt; T &gt;::get()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00118">scripting::_detail::luaArgToAny()</a>, <a class="el" href="lua_8hpp_source.html#l01602">toast::lua::Class&lt; T &gt;::property()</a>, <a class="el" href="lua__event_8hpp_source.html#l00515">scripting::_detail::readEventIndex()</a>, <a class="el" href="lua_8hpp_source.html#l01322">toast::lua::_detail::registerAny()</a>, and <a class="el" href="lua_8hpp_source.html#l01112">toast::lua::_detail::structField()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lua_8hpp_source.html#l01063">toast::lua::Convert&lt; T &gt;::get()</a>, <a class="el" href="node__proxy_8cpp_source.html#l00119">scripting::_detail::luaArgToAny()</a>, <a class="el" href="lua_8hpp_source.html#l01631">toast::lua::Class&lt; T &gt;::property()</a>, <a class="el" href="lua__event_8hpp_source.html#l00515">scripting::_detail::readEventIndex()</a>, <a class="el" href="lua_8hpp_source.html#l01332">toast::lua::_detail::registerAny()</a>, and <a class="el" href="lua_8hpp_source.html#l01113">toast::lua::_detail::structField()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -274,11 +274,11 @@ template&lt;typename T, typename Enable = void&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l00513">513</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lua_8hpp_source.html#l00514">514</a> of file <a class="el" href="lua_8hpp_source.html">lua.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lua_8cpp_source.html#l00837">toast::lua::_detail::pushObject()</a>, <a class="el" href="lua_8cpp_source.html#l00920">toast::lua::_detail::pushStruct()</a>, and <a class="el" href="lua_8hpp_source.html#l00456">toast::lua::_detail::typeKey()</a>.</p>
+<p class="reference">References <a class="el" href="lua_8cpp_source.html#l00844">toast::lua::_detail::pushObject()</a>, <a class="el" href="lua_8cpp_source.html#l00927">toast::lua::_detail::pushStruct()</a>, and <a class="el" href="lua_8hpp_source.html#l00457">toast::lua::_detail::typeKey()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="toast-discord_2src_2discord_2lua__bindings_8cpp_source.html#l00023">discord::_detail::field()</a>, <a class="el" href="lua_8hpp_source.html#l01602">toast::lua::Class&lt; T &gt;::property()</a>, <a class="el" href="lua__event_8hpp_source.html#l00594">scripting::_detail::pushEventValue()</a>, <a class="el" href="lua_8hpp_source.html#l01322">toast::lua::_detail::registerAny()</a>, and <a class="el" href="lua_8hpp_source.html#l01112">toast::lua::_detail::structField()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="toast-discord_2src_2discord_2lua__bindings_8cpp_source.html#l00023">discord::_detail::field()</a>, <a class="el" href="lua_8hpp_source.html#l01631">toast::lua::Class&lt; T &gt;::property()</a>, <a class="el" href="lua__event_8hpp_source.html#l00594">scripting::_detail::pushEventValue()</a>, <a class="el" href="lua_8hpp_source.html#l01332">toast::lua::_detail::registerAny()</a>, and <a class="el" href="lua_8hpp_source.html#l01113">toast::lua::_detail::structField()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -307,7 +307,7 @@ Here is the caller graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>toast</b></li><li class="navelem"><a href="namespacetoast_1_1lua.html">lua</a></li><li class="navelem"><a href="structtoast_1_1lua_1_1Convert.html">Convert</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

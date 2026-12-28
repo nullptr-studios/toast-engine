@@ -1,0 +1,14 @@
+<map id="scripting::debug::LuaDebugger::arm" name="scripting::debug::LuaDebugger::arm">
+<area shape="rect" id="Node000001" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="5,65,259,93"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/for_each.html#" title=" " alt="" coords="338,5,495,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,62,335,35,330,38,202,67"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#a7f56610e03146261e98e57f9d6094fa7" title="The line hook installed on every armed state." alt="" coords="307,57,526,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,77,294,79,289,80,259,82"/>
+<area shape="rect" id="Node000011" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="389,149,444,177"/>
+<area shape="poly" id="edge5_Node000001_Node000011" title=" " alt="" coords="182,91,376,149,372,153,181,96"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#a41e2642ae71b3caaf8924e18ec087da1" title="Decides whether a line stops." alt="" coords="574,22,793,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="526,62,561,60,556,61,527,68"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="574,92,793,136"/>
+<area shape="poly" id="edge4_Node000003_Node000009" title=" " alt="" coords="526,91,561,98,556,98,526,96"/>
+<area shape="poly" id="edge6_Node000011_Node000011" title=" " alt="" coords="386,156,368,148,364,141,365,134,382,126,416,123,446,125,464,131,469,142,459,152,456,148,464,141,461,135,445,130,416,128,384,131,370,137,369,140,371,144,391,157"/>
+</map>

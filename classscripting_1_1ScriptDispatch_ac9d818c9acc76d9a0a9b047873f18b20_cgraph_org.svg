@@ -55,75 +55,75 @@
 </a>
 </g>
 </g>
-<!-- Node134 -->
-<g id="Node000134" class="node">
-<title>Node134</title>
-<g id="a_Node000134"><a xlink:href="classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" target="_top" xlink:title=" ">
+<!-- Node136 -->
+<g id="Node000136" class="node">
+<title>Node136</title>
+<g id="a_Node000136"><a xlink:href="classscripting_1_1LuaState.html#af7235223c27b4015fd41c527c8b10fed" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="294.88,-180.5 188.12,-180.5 188.12,-147 294.88,-147 294.88,-180.5"/>
 <text xml:space="preserve" text-anchor="start" x="196.12" y="-167" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::LuaState</text>
 <text xml:space="preserve" text-anchor="middle" x="241.5" y="-154.25" font-family="Helvetica,sans-Serif" font-size="10.00">::ownsAnyState</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node134 -->
-<g id="edge5_Node000001_Node000134" class="edge">
-<title>Node1&#45;&gt;Node134</title>
-<g id="a_edge5_Node000001_Node000134"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node136 -->
+<g id="edge5_Node000001_Node000136" class="edge">
+<title>Node1&#45;&gt;Node136</title>
+<g id="a_edge5_Node000001_Node000136"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M134.85,-144.12C148.53,-146.66 162.91,-149.33 176.5,-151.86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="175.73,-155.28 186.2,-153.66 177.01,-148.4 175.73,-155.28"/>
 </a>
 </g>
 </g>
-<!-- Node187 -->
-<g id="Node000187" class="node">
-<title>Node187</title>
-<g id="a_Node000187"><a xlink:href="namespacescripting.html#abe6a80b36873b6e5457a828c803c94aa" target="_top" xlink:title="Returns the process&#45;wide scripting settings.">
+<!-- Node203 -->
+<g id="Node000203" class="node">
+<title>Node203</title>
+<g id="a_Node000203"><a xlink:href="namespacescripting.html#abe6a80b36873b6e5457a828c803c94aa" target="_top" xlink:title="Returns the process&#45;wide scripting settings.">
 <polygon fill="white" stroke="#666666" points="312.5,-111.12 170.5,-111.12 170.5,-90.38 312.5,-90.38 312.5,-111.12"/>
 <text xml:space="preserve" text-anchor="middle" x="241.5" y="-97.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::scriptingParams</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node187 -->
-<g id="edge6_Node000001_Node000187" class="edge">
-<title>Node1&#45;&gt;Node187</title>
-<g id="a_edge6_Node000001_Node000187"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node203 -->
+<g id="edge6_Node000001_Node000203" class="edge">
+<title>Node1&#45;&gt;Node203</title>
+<g id="a_edge6_Node000001_Node000203"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M134.85,-119.76C146.06,-117.75 157.75,-115.64 169.08,-113.6"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="169.56,-117.07 178.78,-111.86 168.32,-110.18 169.56,-117.07"/>
 </a>
 </g>
 </g>
-<!-- Node188 -->
-<g id="Node000188" class="node">
-<title>Node188</title>
-<g id="a_Node000188"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/stable_sort.html#" xlink:title=" ">
+<!-- Node204 -->
+<g id="Node000204" class="node">
+<title>Node204</title>
+<g id="a_Node000204"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/algorithm/ranges/stable_sort.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="306.5,-72.12 176.5,-72.12 176.5,-51.38 306.5,-51.38 306.5,-72.12"/>
 <text xml:space="preserve" text-anchor="middle" x="241.5" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::ranges::stable_sort</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node188 -->
-<g id="edge8_Node000001_Node000188" class="edge">
-<title>Node1&#45;&gt;Node188</title>
-<g id="a_edge8_Node000001_Node000188"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node204 -->
+<g id="edge8_Node000001_Node000204" class="edge">
+<title>Node1&#45;&gt;Node204</title>
+<g id="a_edge8_Node000001_Node000204"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M99.84,-114.5C119.72,-104.1 146.15,-91.1 170.5,-81.75 175.82,-79.71 181.44,-77.76 187.08,-75.95"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="187.93,-79.35 196.46,-73.06 185.87,-72.66 187.93,-79.35"/>
 </a>
 </g>
 </g>
-<!-- Node189 -->
-<g id="Node000189" class="node">
-<title>Node189</title>
-<g id="a_Node000189"><a xlink:href="classtoast_1_1ThreadPool.html#ae516937b2d95ad5ce9713f62b1b0c2cd" target="_top" xlink:title="Returns the number of workers.">
+<!-- Node205 -->
+<g id="Node000205" class="node">
+<title>Node205</title>
+<g id="a_Node000205"><a xlink:href="classtoast_1_1ThreadPool.html#ae516937b2d95ad5ce9713f62b1b0c2cd" target="_top" xlink:title="Returns the number of workers.">
 <polygon fill="white" stroke="#666666" points="295.25,-33.5 187.75,-33.5 187.75,0 295.25,0 295.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="195.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::ThreadPool::</text>
 <text xml:space="preserve" text-anchor="middle" x="241.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">workerCount</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node189 -->
-<g id="edge9_Node000001_Node000189" class="edge">
-<title>Node1&#45;&gt;Node189</title>
-<g id="a_edge9_Node000001_Node000189"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node205 -->
+<g id="edge9_Node000001_Node000205" class="edge">
+<title>Node1&#45;&gt;Node205</title>
+<g id="a_edge9_Node000001_Node000205"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M84.14,-114.59C103.09,-94.96 136.51,-62.94 170.5,-42.75 172.8,-41.38 175.19,-40.06 177.64,-38.8"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="179.04,-42.01 186.56,-34.55 176.03,-35.69 179.04,-42.01"/>
 </a>
@@ -157,10 +157,10 @@
 </a>
 </g>
 </g>
-<!-- Node187&#45;&gt;Node187 -->
-<g id="edge7_Node000187_Node000187" class="edge">
-<title>Node187&#45;&gt;Node187</title>
-<g id="a_edge7_Node000187_Node000187"><a xlink:title=" ">
+<!-- Node203&#45;&gt;Node203 -->
+<g id="edge7_Node000203_Node000203" class="edge">
+<title>Node203&#45;&gt;Node203</title>
+<g id="a_edge7_Node000203_Node000203"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M215.66,-111.52C205.32,-120.18 213.94,-129.12 241.5,-129.12 256.57,-129.12 265.98,-126.45 269.72,-122.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="273.18,-122.05 267.66,-113 266.33,-123.51 273.18,-122.05"/>
 </a>

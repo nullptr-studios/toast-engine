@@ -1,0 +1,20 @@
+<map id="toast::Engine::startScene" name="toast::Engine::startScene">
+<area shape="rect" id="Node000001" title="Loads a scene in place of the start scene." alt="" coords="5,141,189,169"/>
+<area shape="rect" id="Node000002" href="$structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" title="Decodes the text form, standard base64&#39;s + and / are accepted too." alt="" coords="240,89,403,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,138,246,119,241,123,161,143"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously." alt="" coords="237,141,406,169"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,153,223,154,218,156,190,158"/>
+<area shape="rect" id="Node000239" href="$structtoast_1_1UID.html#a3c14e1de9ab646c7076a2ada7ad19634" title="Makes the zero id, which means &quot;none&quot;." alt="" coords="262,193,380,221"/>
+<area shape="poly" id="edge9_Node000001_Node000239" title=" " alt="" coords="160,167,249,189,244,191,160,172"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/thread/async.html#" title=" " alt="" coords="487,5,574,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="384,138,404,126,421,107,428,86,435,65,452,44,470,36,475,33,456,48,440,68,433,88,425,109,408,131,387,143"/>
+<area shape="rect" id="Node000005" href="$structtoast_1_1UID.html#ab602137a774b807a69ceb6b81aec3d73" title="Returns the 11&#45;character text form." alt="" coords="473,57,588,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="375,138,405,126,429,110,453,94,464,92,469,90,455,99,432,115,407,131,377,143"/>
+<area shape="rect" id="Node000007" href="$classtoast_1_1INodeOwner.html#a355810be0f38823d417eb26cb8da1ff0" title="Builds a whole prefab, nested instances included, and runs load on every node." alt="" coords="456,133,606,178"/>
+<area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="406,153,442,155,437,156,407,158"/>
+<area shape="rect" id="Node000234" href="$classtoast_1_1World.html#aa2eafd8e39f7de46910b4084d33f33fd" title="Returns the current scene root." alt="" coords="464,201,597,229"/>
+<area shape="poly" id="edge7_Node000003_Node000234" title=" " alt="" coords="372,167,468,196,462,197,372,172"/>
+<area shape="rect" id="Node000235" href="$classtoast_1_1TickScheduler.html#aada3144d3daa1b70a00740d65f45a026" title="Runs a lifecycle stage (init, begin, onEnable, ...) over a subtree, parents before children." alt="" coords="454,253,607,298"/>
+<area shape="poly" id="edge8_Node000003_Node000235" title=" " alt="" coords="383,167,408,180,424,194,433,209,441,224,456,238,462,245,457,244,452,243,437,227,428,212,419,198,404,184,382,172"/>
+<area shape="poly" id="edge6_Node000007_Node000007" title=" " alt="" coords="491,131,489,123,496,114,510,108,531,106,553,109,568,118,563,118,552,114,531,111,511,113,499,118,494,124,495,134"/>
+</map>

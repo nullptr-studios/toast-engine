@@ -1,6 +1,7 @@
 var group__api__editor__sdk =
 [
     [ "camera_view.hpp", "camera__view_8hpp.html", null ],
+    [ "capture_hooks.hpp", "capture__hooks_8hpp.html", null ],
     [ "gizmo_draw_list.hpp", "gizmo__draw__list_8hpp.html", null ],
     [ "viewport.hpp", "viewport_8hpp.html", null ],
     [ "workspace_events.hpp", "workspace__events_8hpp.html", null ],
@@ -17,6 +18,10 @@ var group__api__editor__sdk =
       [ "ortho_height", "structeditor_1_1CameraView.html#adde15d4ac3685c1febb0aaaf15b16d51", null ],
       [ "near_plane", "structeditor_1_1CameraView.html#afd7954bc96569249f3ede43e9489d3f2", null ],
       [ "far_plane", "structeditor_1_1CameraView.html#af3f22311263e33629a8e39ca5651f876", null ]
+    ] ],
+    [ "editor::ICaptureHooks", "classeditor_1_1ICaptureHooks.html", [
+      [ "registerCaptureHook", "classeditor_1_1ICaptureHooks.html#a87eb79ab28b618213249a105cf8707d1", null ],
+      [ "unregisterCaptureHook", "classeditor_1_1ICaptureHooks.html#a6614db8e88b1019cbd7d2c09c028f0e4", null ]
     ] ],
     [ "editor::GizmoLine", "structeditor_1_1GizmoLine.html", [
       [ "a", "structeditor_1_1GizmoLine.html#a5269cd66896b3cc59458ea7de6284dc0", null ],
@@ -117,6 +122,7 @@ var group__api__editor__sdk =
       [ "enabled", "structevent_1_1UpdateHierarchyData_1_1HierarchyElement.html#aeb6ac1c3f4ef87070fac34b32cbb51bc", null ],
       [ "is_prefab", "structevent_1_1UpdateHierarchyData_1_1HierarchyElement.html#a95bd0d598b74d1f44f528fe9a91ef613", null ],
       [ "prefab_uid", "structevent_1_1UpdateHierarchyData_1_1HierarchyElement.html#a2df4840cd399a390ca760d3362c7bd56", null ],
+      [ "scripts", "structevent_1_1UpdateHierarchyData_1_1HierarchyElement.html#a798f52b41c8c5c16d78057846f3e8583", null ],
       [ "children", "structevent_1_1UpdateHierarchyData_1_1HierarchyElement.html#a4acf5aa383e0cfd8917b2650a0c239e1", null ]
     ] ],
     [ "event::RequestHierarchyUpdate", "structevent_1_1RequestHierarchyUpdate.html", null ],

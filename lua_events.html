@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -243,357 +243,442 @@ EventsTable</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">AssetReloaded</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;AssetReloaded&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">AssetReloaded</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;AssetReloaded&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent after any other asset type was hot reloaded, or after a live preview from the editor was applied Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">AssetReplaced</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;AssetReplaced&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">AssetReplaced</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;AssetReplaced&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent when hot reload swapped in a new object for an asset, node owners rebind their <span class="tt">Handle</span> fields to the new one Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">AttachNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;AttachNode&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">AttachNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;AttachNode&amp;gt;</span>  </td><td class="markdownTableBodyNone">Reparents a node under a node of the scene, starting it if it came from the cache Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">CacheNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;CacheNode&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">CacheNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;CacheNode&amp;gt;</span>  </td><td class="markdownTableBodyNone">Parks a tree in the cache, running onDisable and end; see <a class="el" href="classtoast_1_1World.html#a57d7f751ba531b2498fb382a5f5557f5" title="Takes a tree out of the scene (or the global list, or its parent) and parks it in the cache.">toast::World::cacheNode()</a> Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ClearEditorSignalConnections</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ClearEditorSignalConnections&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ClearEditorSignalConnections</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ClearEditorSignalConnections&amp;gt;</span>  </td><td class="markdownTableBodyNone">Editor to engine: remove every <span class="tt">editor</span> connection of one signal Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">ClearUnusedAssets</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ClearUnusedAssets&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ClearUnusedAssets</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ClearUnusedAssets&amp;gt;</span>  </td><td class="markdownTableBodyNone">Send it to free every cached asset nothing holds a handle to, the engine also does this every <span class="tt">assets.unload.interval</span> seconds Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">DebugOverlayCapture</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;DebugOverlayCapture&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DebugOverlayCapture</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;DebugOverlayCapture&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent by the debug overlay to say it's consuming mouse or keyboard input, so the game can ignore it Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">DebugOverlayCursor</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;DebugOverlayCursor&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DebugOverlayCursor</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;DebugOverlayCursor&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent by the debug overlay when it wants a free cursor (true) or gives it back (false), overrides WindowMouseLock while owned Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">DestroyNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;DestroyNode&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DestroyNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;DestroyNode&amp;gt;</span>  </td><td class="markdownTableBodyNone">Destroys a cached tree, see <a class="el" href="classtoast_1_1World.html#ab02f9d858ce6dccbffe5e78d205ed3e4" title="Runs destroy() over a cached tree and frees it at the start of the next tick().">toast::World::destroyNode()</a>, anything not in the cache is refused with a warning Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">ExitApplication</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExitApplication&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ExitApplication</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExitApplication&amp;gt;</span>  </td><td class="markdownTableBodyNone">Asks the whole application to quit Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ExtensionReloadProgress</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExtensionReloadProgress&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ExtensionReloadProgress</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExtensionReloadProgress&amp;gt;</span>  </td><td class="markdownTableBodyNone">Progress of a build, reload, enable or disable Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">ExtensionUpdateAvailable</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExtensionUpdateAvailable&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ExtensionUpdateAvailable</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExtensionUpdateAvailable&amp;gt;</span>  </td><td class="markdownTableBodyNone">A dependency tracking a branch or <span class="tt">latest</span> has a newer commit than the lock, sent by ExtensionManager::checkUpdates() Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ExtensionsChanged</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExtensionsChanged&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ExtensionsChanged</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ExtensionsChanged&amp;gt;</span>  </td><td class="markdownTableBodyNone">The set of active extensions changed (after activateAll(), a recompile, enable or disable), no payload Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">HierarchyChanged</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;HierarchyChanged&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">HierarchyChanged</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;HierarchyChanged&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent when nodes were created or spawned under a live tree, or the root changed, listen to it to refresh tree views Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">LoadNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;LoadNode&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">LoadNode</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;LoadNode&amp;gt;</span>  </td><td class="markdownTableBodyNone">Loads a prefab asynchronously as a new tree; see <a class="el" href="classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously.">toast::World::loadNode()</a> Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">LoadNodeByURI</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;LoadNodeByURI&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">LoadNodeByURI</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;LoadNodeByURI&amp;gt;</span>  </td><td class="markdownTableBodyNone">Loads a prefab by asset URI; a URI that doesn't resolve logs a warning Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">MakeNodeGlobal</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;MakeNodeGlobal&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">MakeNodeGlobal</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;MakeNodeGlobal&amp;gt;</span>  </td><td class="markdownTableBodyNone">Moves a cached tree into the global list and starts it Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">PrefabAssetReloaded</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;PrefabAssetReloaded&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">PrefabAssetReloaded</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;PrefabAssetReloaded&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent from Engine::tick() after a <span class="tt">.tnode</span> changed on disk; worlds rebuild the instances of that prefab Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">PreviewAsset</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;PreviewAsset&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">PreviewAsset</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;PreviewAsset&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent by the editor while you edit an asset, to show unsaved changes live Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">ReloadAssetsManifest</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ReloadAssetsManifest&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ReloadAssetsManifest</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ReloadAssetsManifest&amp;gt;</span>  </td><td class="markdownTableBodyNone">Send it to make the AssetManager re-read the asset database, the editor sends it after it rebuilds <span class="tt">assets.db</span> Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">RemoveSignalConnection</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;RemoveSignalConnection&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">RemoveSignalConnection</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;RemoveSignalConnection&amp;gt;</span>  </td><td class="markdownTableBodyNone">Editor to engine: remove one <span class="tt">editor</span> connection Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">RequestSignalCallables</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;RequestSignalCallables&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">RequestSignalCallables</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;RequestSignalCallables&amp;gt;</span>  </td><td class="markdownTableBodyNone">Editor to engine: which functions of the target could this signal connect to? Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">RequestSignalState</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;RequestSignalState&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">RequestSignalState</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;RequestSignalState&amp;gt;</span>  </td><td class="markdownTableBodyNone">Editor to engine: send me SignalState for this node Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">SceneChanged</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;SceneChanged&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">SceneChanged</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;SceneChanged&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent by the World when the scene root was replaced by another tree Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ScriptAssetReloaded</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ScriptAssetReloaded&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ScriptAssetReloaded</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;ScriptAssetReloaded&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent after a Lua script asset was reloaded in place; nodes using it rebuild their script runtimes (editing only) Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">SetWorldRoot</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;SetWorldRoot&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">SetWorldRoot</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;SetWorldRoot&amp;gt;</span>  </td><td class="markdownTableBodyNone">Makes a cached or global tree the scene root; see <a class="el" href="classtoast_1_1World.html#a0ff40001fd328c6cdc2c42603c9f98ab" title="Makes a cached or global tree the scene root.">toast::World::setRoot()</a> Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">StartupProgress</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;StartupProgress&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">StartupProgress</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;StartupProgress&amp;gt;</span>  </td><td class="markdownTableBodyNone">Long startup work (opening a project, first builds) for the splash screen or the editor overlay Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">WindowChar</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowChar&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowChar</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowChar&amp;gt;</span>  </td><td class="markdownTableBodyNone">One typed character, only while text input is on Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">WindowClose</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowClose&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowClose</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowClose&amp;gt;</span>  </td><td class="markdownTableBodyNone">The user clicked a window's close button Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">WindowDisplayScale</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowDisplayScale&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowDisplayScale</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowDisplayScale&amp;gt;</span>  </td><td class="markdownTableBodyNone">The display scale changed, such as after moving to another monitor, also sent once when the window is made Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">WindowDrop</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowDrop&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowDrop</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowDrop&amp;gt;</span>  </td><td class="markdownTableBodyNone">Files were dragged onto the window Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">WindowFocus</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowFocus&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowFocus</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowFocus&amp;gt;</span>  </td><td class="markdownTableBodyNone">The window gained or lost keyboard focus Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">WindowHdr</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowHdr&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowHdr</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowHdr&amp;gt;</span>  </td><td class="markdownTableBodyNone">The display's HDR state changed, same fields as <a class="el" href="structtoast_1_1window_1_1DisplayHdr.html" title="HDR state of the display the window is on.">toast::window::DisplayHdr</a> Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">WindowKey</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowKey&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowKey</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowKey&amp;gt;</span>  </td><td class="markdownTableBodyNone">A key changed state Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">WindowMouseButton</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMouseButton&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowMouseButton</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMouseButton&amp;gt;</span>  </td><td class="markdownTableBodyNone">A mouse button changed state Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">WindowMouseLock</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMouseLock&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowMouseLock</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMouseLock&amp;gt;</span>  </td><td class="markdownTableBodyNone">Sent by the game to lock (hide and confine) or free the mouse, for mouse-look Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">WindowMousePosition</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMousePosition&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowMousePosition</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMousePosition&amp;gt;</span>  </td><td class="markdownTableBodyNone">The mouse moved, at most one per frame from SDLWindow, while the mouse is locked it's a virtual position that isn't clamped Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">WindowMouseScroll</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMouseScroll&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowMouseScroll</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowMouseScroll&amp;gt;</span>  </td><td class="markdownTableBodyNone">The wheel or trackpad scrolled Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">WindowResize</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowResize&amp;gt;</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">WindowResize</span>  </td><td class="markdownTableBodyNone"><span class="tt">EventDescriptor&amp;lt;WindowResize&amp;gt;</span>  </td><td class="markdownTableBodyNone">The drawable size changed Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_assetreloaded"></a></p>
 <h2 class="doxsection"><a class="anchor" id="assetreloaded"></a>
 AssetReloaded</h2>
+<p>Sent after any other asset type was hot reloaded, or after a live preview from the editor was applied</p>
+<p>Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">The asset that changed  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Its type id  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">replaced</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">replaced</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">True if a new object replaced the old one (Reload::replace); false if it was rewritten in place  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_assetreplaced"></a></p>
 <h2 class="doxsection"><a class="anchor" id="assetreplaced"></a>
 AssetReplaced</h2>
+<p>Sent when hot reload swapped in a new object for an asset, node owners rebind their <span class="tt">Handle</span> fields to the new one</p>
+<p>Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">The asset that was replaced  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Its type id  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_attachnode"></a></p>
 <h2 class="doxsection"><a class="anchor" id="attachnode"></a>
 AttachNode</h2>
+<p>Reparents a node under a node of the scene, starting it if it came from the cache</p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone">The node to move  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">parent</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">parent</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone">The new parent  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_cachenode"></a></p>
 <h2 class="doxsection"><a class="anchor" id="cachenode"></a>
 CacheNode</h2>
+<p>Parks a tree in the cache, running onDisable and end; see <a class="el" href="classtoast_1_1World.html#a57d7f751ba531b2498fb382a5f5557f5" title="Takes a tree out of the scene (or the global list, or its parent) and parks it in the cache.">toast::World::cacheNode()</a></p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone">The node to cache  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_cleareditorsignalconnections"></a></p>
 <h2 class="doxsection"><a class="anchor" id="cleareditorsignalconnections"></a>
 ClearEditorSignalConnections</h2>
+<p>Editor to engine: remove every <span class="tt">editor</span> connection of one signal</p>
+<p>Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">source_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">source_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">Node that owns the signal  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">declaring_type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">declaring_type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Class declaring the signal  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">signal</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">signal</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Signal name  </td></tr>
 </table>
+<p><a class="anchor" id="lua_events_clearunusedassets"></a></p>
+<h2 class="doxsection"><a class="anchor" id="clearunusedassets"></a>
+ClearUnusedAssets</h2>
+<p>Send it to free every cached asset nothing holds a handle to, the engine also does this every <span class="tt">assets.unload.interval</span> seconds</p>
+<p>Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.</p>
 <p><a class="anchor" id="lua_events_debugoverlaycapture"></a></p>
 <h2 class="doxsection"><a class="anchor" id="debugoverlaycapture"></a>
 DebugOverlayCapture</h2>
+<p>Sent by the debug overlay to say it's consuming mouse or keyboard input, so the game can ignore it</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">mouse</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mouse</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">Overlay wants the mouse  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">keyboard</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">keyboard</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">Overlay wants the keyboard  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_debugoverlaycursor"></a></p>
 <h2 class="doxsection"><a class="anchor" id="debugoverlaycursor"></a>
 DebugOverlayCursor</h2>
+<p>Sent by the debug overlay when it wants a free cursor (true) or gives it back (false), overrides WindowMouseLock while owned</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">owned</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">owned</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">True while the overlay needs the cursor  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_destroynode"></a></p>
 <h2 class="doxsection"><a class="anchor" id="destroynode"></a>
 DestroyNode</h2>
+<p>Destroys a cached tree, see <a class="el" href="classtoast_1_1World.html#ab02f9d858ce6dccbffe5e78d205ed3e4" title="Runs destroy() over a cached tree and frees it at the start of the next tick().">toast::World::destroyNode()</a>, anything not in the cache is refused with a warning</p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone">Root of the cached tree  </td></tr>
 </table>
+<p><a class="anchor" id="lua_events_exitapplication"></a></p>
+<h2 class="doxsection"><a class="anchor" id="exitapplication"></a>
+ExitApplication</h2>
+<p>Asks the whole application to quit</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <p><a class="anchor" id="lua_events_extensionreloadprogress"></a></p>
 <h2 class="doxsection"><a class="anchor" id="extensionreloadprogress"></a>
 ExtensionReloadProgress</h2>
+<p>Progress of a build, reload, enable or disable</p>
+<p>A run starts with one <span class="tt">queued</span> event per extension that will build, then one <span class="tt">queued</span> with an empty <span class="tt">extension</span> to mark the end of the list. After that, events with an empty <span class="tt">extension</span> describe the whole run and events with an id describe that extension. A run ends with <span class="tt">done</span> or <span class="tt">failed</span> and an empty <span class="tt">extension</span>. Each build output line is forwarded as a <span class="tt">build</span> message, so there are a lot of these during a build.</p>
+<p>The manager calls <a class="el" href="namespaceevent.html#a072cd5a842b73a99ca0a79d266801737" title="Delivers every event queued since the last call.">event::pollEvents()</a> after each one so the editor sees them while the main thread is busy building.</p>
+<p>Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">extension</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">extension</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Manifest id, or empty for the run as a whole  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">stage</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">stage</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">Phase  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">fraction</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">fraction</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">Overall progress, 0 to 1  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">message</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">message</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Human-readable line, often a raw xmake output line  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_extensionupdateavailable"></a></p>
 <h2 class="doxsection"><a class="anchor" id="extensionupdateavailable"></a>
 ExtensionUpdateAvailable</h2>
+<p>A dependency tracking a branch or <span class="tt">latest</span> has a newer commit than the lock, sent by ExtensionManager::checkUpdates()</p>
+<p>Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">id</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">id</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Manifest id  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">name</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">name</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Display name  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">current</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">current</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Commit checked out now  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">latest</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">latest</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Commit available  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">version</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">version</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Requested version (<span class="tt">latest</span> or a branch)  </td></tr>
 </table>
+<p><a class="anchor" id="lua_events_extensionschanged"></a></p>
+<h2 class="doxsection"><a class="anchor" id="extensionschanged"></a>
+ExtensionsChanged</h2>
+<p>The set of active extensions changed (after activateAll(), a recompile, enable or disable), no payload</p>
+<p>Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.</p>
+<p><a class="anchor" id="lua_events_hierarchychanged"></a></p>
+<h2 class="doxsection"><a class="anchor" id="hierarchychanged"></a>
+HierarchyChanged</h2>
+<p>Sent when nodes were created or spawned under a live tree, or the root changed, listen to it to refresh tree views</p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <p><a class="anchor" id="lua_events_loadnode"></a></p>
 <h2 class="doxsection"><a class="anchor" id="loadnode"></a>
 LoadNode</h2>
+<p>Loads a prefab asynchronously as a new tree; see <a class="el" href="classtoast_1_1World.html#a6d15e1e0f5130f99dcf83a867e3a02b5" title="Loads a prefab as a new tree, asynchronously.">toast::World::loadNode()</a></p>
+<div class="fragment"><div class="line"><a class="code hl_function" href="namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7">event::send&lt;event::LoadNode&gt;</a>(level_uid);</div>
+<div class="ttc" id="anamespaceevent_html_acc1fea9594558b1c16eb39d778a226e7"><div class="ttname"><a href="namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7">event::send</a></div><div class="ttdeci">void send(Args &amp;&amp;... args) noexcept</div><div class="ttdoc">Queues an event of type T, built from args, for the next pollEvents().</div><div class="ttdef"><b>Definition</b> <a href="event_8inl_source.html#l00074">event.inl:74</a></div></div>
+</div><!-- fragment --><p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">The prefab asset  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_loadnodebyuri"></a></p>
 <h2 class="doxsection"><a class="anchor" id="loadnodebyuri"></a>
 LoadNodeByURI</h2>
+<p>Loads a prefab by asset URI; a URI that doesn't resolve logs a warning</p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">uri</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">uri</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Asset URI of the prefab  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_makenodeglobal"></a></p>
 <h2 class="doxsection"><a class="anchor" id="makenodeglobal"></a>
 MakeNodeGlobal</h2>
+<p>Moves a cached tree into the global list and starts it</p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone">Root of the cached tree  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_prefabassetreloaded"></a></p>
 <h2 class="doxsection"><a class="anchor" id="prefabassetreloaded"></a>
 PrefabAssetReloaded</h2>
+<p>Sent from Engine::tick() after a <span class="tt">.tnode</span> changed on disk; worlds rebuild the instances of that prefab</p>
+<p>Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">The prefab that changed  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_previewasset"></a></p>
 <h2 class="doxsection"><a class="anchor" id="previewasset"></a>
 PreviewAsset</h2>
+<p>Sent by the editor while you edit an asset, to show unsaved changes live</p>
+<p>The AssetManager hands <span class="tt">content</span> to the type's AssetTypeInfo::reload_in_place without touching the file, then sends AssetReloaded. Types without an in-place reload ignore it.</p>
+<p>Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">The asset's UID as its 11-character string  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">content</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">content</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">The unsaved file contents  </td></tr>
 </table>
+<p><a class="anchor" id="lua_events_reloadassetsmanifest"></a></p>
+<h2 class="doxsection"><a class="anchor" id="reloadassetsmanifest"></a>
+ReloadAssetsManifest</h2>
+<p>Send it to make the AssetManager re-read the asset database, the editor sends it after it rebuilds <span class="tt">assets.db</span></p>
+<p>Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.</p>
 <p><a class="anchor" id="lua_events_removesignalconnection"></a></p>
 <h2 class="doxsection"><a class="anchor" id="removesignalconnection"></a>
 RemoveSignalConnection</h2>
+<p>Editor to engine: remove one <span class="tt">editor</span> connection</p>
+<p>Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">source_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">source_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">Node that owns the signal  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">declaring_type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">declaring_type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Class declaring the signal  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">signal</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">signal</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Signal name  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">target_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">target_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">Connected node  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">function</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">function</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Connected function  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_requestsignalcallables"></a></p>
 <h2 class="doxsection"><a class="anchor" id="requestsignalcallables"></a>
 RequestSignalCallables</h2>
+<p>Editor to engine: which functions of the target could this signal connect to?</p>
+<p>Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">request</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">request</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">Echoed back in SignalCallables so stale answers can be dropped  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">source_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">source_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">Node that owns the signal  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">declaring_type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">declaring_type</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Class declaring the signal  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">signal</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">signal</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Signal name  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">target_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">target_node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">Candidate target  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_requestsignalstate"></a></p>
 <h2 class="doxsection"><a class="anchor" id="requestsignalstate"></a>
 RequestSignalState</h2>
+<p>Editor to engine: send me SignalState for this node</p>
+<p>Declared in <span class="tt"><a class="el" href="signals__events_8hpp.html" title="The events behind the editor&#39;s signal panel, mirrored in protos/signals.proto.">toast/events/signals_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">Node selected in the panel  </td></tr>
 </table>
+<p><a class="anchor" id="lua_events_scenechanged"></a></p>
+<h2 class="doxsection"><a class="anchor" id="scenechanged"></a>
+SceneChanged</h2>
+<p>Sent by the World when the scene root was replaced by another tree</p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <p><a class="anchor" id="lua_events_scriptassetreloaded"></a></p>
 <h2 class="doxsection"><a class="anchor" id="scriptassetreloaded"></a>
 ScriptAssetReloaded</h2>
+<p>Sent after a Lua script asset was reloaded in place; nodes using it rebuild their script runtimes (editing only)</p>
+<p>Declared in <span class="tt"><a class="el" href="assets_8hpp.html" title="The public asset API: load by UID or URI, look things up in the manifest, and the asset events.">toast/assets/assets.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">uid</span>  </td><td class="markdownTableBodyNone"><span class="tt">UID</span>  </td><td class="markdownTableBodyNone">The script that changed  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_setworldroot"></a></p>
 <h2 class="doxsection"><a class="anchor" id="setworldroot"></a>
 SetWorldRoot</h2>
+<p>Makes a cached or global tree the scene root; see <a class="el" href="classtoast_1_1World.html#a0ff40001fd328c6cdc2c42603c9f98ab" title="Makes a cached or global tree the scene root.">toast::World::setRoot()</a></p>
+<p>Declared in <span class="tt"><a class="el" href="world__events_8hpp.html" title="Events sent or received by the World (load, root swap, cache, destroy, attach).">toast/world/world_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">node</span>  </td><td class="markdownTableBodyNone"><span class="tt">Node</span>  </td><td class="markdownTableBodyNone">The new root  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_startupprogress"></a></p>
 <h2 class="doxsection"><a class="anchor" id="startupprogress"></a>
 StartupProgress</h2>
+<p>Long startup work (opening a project, first builds) for the splash screen or the editor overlay</p>
+<p>Declared in <span class="tt"><a class="el" href="extension__events_8hpp.html" title="Events the extension manager sends: build and reload progress, updates, missing types.">toast/extensions/extension_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">title</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">title</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">What's happening  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">finished</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">finished</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">Units done  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">total</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">total</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">Units in all, 0 when unknown  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">active</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">active</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">What's in progress right now  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ended</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ended</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">The work is over; hide the progress  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowchar"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowchar"></a>
 WindowChar</h2>
+<p>One typed character, only while text input is on</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">key</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">key</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">Unicode code point  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowclose"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowclose"></a>
 WindowClose</h2>
+<p>The user clicked a window's close button</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">window_id</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">window_id</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">SDL Window id  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowdisplayscale"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowdisplayscale"></a>
 WindowDisplayScale</h2>
+<p>The display scale changed, such as after moving to another monitor, also sent once when the window is made</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">scale</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">scale</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">New scale, 1.0 at 96 DPI  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowdrop"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowdrop"></a>
 WindowDrop</h2>
+<p>Files were dragged onto the window</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
@@ -603,6 +688,8 @@ WindowDrop</h2>
 <p><a class="anchor" id="lua_events_windowfocus"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowfocus"></a>
 WindowFocus</h2>
+<p>The window gained or lost keyboard focus</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
@@ -612,85 +699,101 @@ WindowFocus</h2>
 <p><a class="anchor" id="lua_events_windowhdr"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowhdr"></a>
 WindowHdr</h2>
+<p>The display's HDR state changed, same fields as <a class="el" href="structtoast_1_1window_1_1DisplayHdr.html" title="HDR state of the display the window is on.">toast::window::DisplayHdr</a></p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">enabled</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">enabled</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">HDR on  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">sdr_white</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">sdr_white</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">SDR white level  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">headroom</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">headroom</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">Headroom over SDR white  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowkey"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowkey"></a>
 WindowKey</h2>
+<p>A key changed state</p>
+<p>F11 and Alt + F4 are reserved by the window and won't arrive to the engine</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">key</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">key</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"><span class="tt">SDL_Keycode</span> (layout-dependent)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">scancode</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">scancode</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"><span class="tt">SDL_Scancode</span> (physical position)  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">action</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">action</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">window_input_released, _pressed or _repeated  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">mods</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mods</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"><span class="tt">SDL_Keymod</span> bits  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowmousebutton"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowmousebutton"></a>
 WindowMouseButton</h2>
+<p>A mouse button changed state</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">button</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">button</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">SDL button index: 1 left, 2 middle, 3 right  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">action</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">action</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">window_input_released or window_input_pressed; buttons never repeat  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">mods</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mods</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"><span class="tt">SDL_Keymod</span> bits held when the button changed  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowmouselock"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowmouselock"></a>
 WindowMouseLock</h2>
+<p>Sent by the game to lock (hide and confine) or free the mouse, for mouse-look</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">locked</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">locked</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">True to lock the mouse, false to free it  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowmouseposition"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowmouseposition"></a>
 WindowMousePosition</h2>
+<p>The mouse moved, at most one per frame from SDLWindow, while the mouse is locked it's a virtual position that isn't clamped</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">x</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">x</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">X position in pixels from the window's left edge  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">y</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">y</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">Y position in pixels from the window's top edge, growing downwards  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowmousescroll"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowmousescroll"></a>
 WindowMouseScroll</h2>
+<p>The wheel or trackpad scrolled</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">x</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">x</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">Horizontal scroll amount  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">y</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">y</span>  </td><td class="markdownTableBodyNone"><span class="tt">number</span>  </td><td class="markdownTableBodyNone">Vertical scroll amount, positive is away from the user  </td></tr>
 </table>
 <p><a class="anchor" id="lua_events_windowresize"></a></p>
 <h2 class="doxsection"><a class="anchor" id="windowresize"></a>
 WindowResize</h2>
+<p>The drawable size changed</p>
+<p>m_listener.<span class="tt">Subscribe&lt;WindowResize&gt;</span>([](WindowResize* e)-&gt;bool { glViewport(0, 0, e-&gt;width, e-&gt;height); });</p>
+<p>Declared in <span class="tt"><a class="el" href="window__events_8hpp.html" title="Window and raw input events.">toast/window/window_events.hpp</a></span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">width</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">width</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">New width in pixels  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">height</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><span class="tt">height</span>  </td><td class="markdownTableBodyNone"><span class="tt">integer</span>  </td><td class="markdownTableBodyNone">New height in pixels  </td></tr>
 </table>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
@@ -708,7 +811,7 @@ WindowResize</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="scripting.html">Scripting</a></li><li class="navelem"><a href="lua_api.html">Lua API reference</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -1,7 +1,11 @@
 <map id="toast::modules::namespaceOf" name="toast::modules::namespaceOf">
-<area shape="rect" id="Node000001" title="Returns the namespace recorded for id." alt="" coords="193,29,409,57"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="338,14,326,10,301,8,277,10,264,15,261,20,267,30,262,28,256,20,261,11,276,5,301,3,327,5,343,14"/>
-<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#a80dc8b6e6f3992dacdb70a4fca912c68" title=" " alt="" coords="5,29,145,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,43,145,46,145,41,180,43"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="112,14,100,10,75,8,51,10,39,15,35,20,41,29,36,29,30,20,35,11,50,5,75,3,102,5,117,14"/>
+<area shape="rect" id="Node000001" title="Returns the namespace recorded for id." alt="" coords="217,89,433,117"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="364,74,351,70,325,68,300,70,286,75,283,80,289,89,284,88,278,80,283,71,299,65,325,63,353,65,369,74"/>
+<area shape="rect" id="Node000002" href="$namespacetoast_1_1lua.html#a80dc8b6e6f3992dacdb70a4fca912c68" title=" " alt="" coords="17,29,157,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,86,145,60,145,55,255,84"/>
+<area shape="rect" id="Node000003" href="$window__graphics_8cpp.html#ae1aa6bcbf06bfa1d75167fe320051191" title="Records a request, or checks it against the window that&#39;s already there." alt="" coords="5,81,169,126"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="198,104,170,106,169,101,203,102"/>
+<area shape="rect" id="Node000004" href="$window__graphics_8cpp.html#ac3956ee7e3938bfdc39d609799e41086" title="Returns the state, leaked so no thread is joined while the DLL unloads." alt="" coords="5,150,169,195"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="263,121,167,152,165,147,258,123"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="126,15,114,10,87,8,62,10,48,15,45,20,51,28,46,29,40,20,45,11,61,5,87,3,115,5,131,13"/>
 </map>

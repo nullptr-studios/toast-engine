@@ -37,20 +37,20 @@
 </a>
 </g>
 </g>
-<!-- Node188 -->
-<g id="Node000188" class="node">
-<title>Node188</title>
-<g id="a_Node000188"><a xlink:href="classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd" target="_top" xlink:title=" ">
+<!-- Node204 -->
+<g id="Node000204" class="node">
+<title>Node204</title>
+<g id="a_Node000204"><a xlink:href="classtoast_1_1lua_1_1Namespace.html#a7d6647f5a0a2c9c3e2b86e6c602f33bd" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="287,-33.5 161.5,-33.5 161.5,0 287,0 287,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="169.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::Namespace</text>
 <text xml:space="preserve" text-anchor="middle" x="224.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::Namespace</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node188 -->
-<g id="edge4_Node000001_Node000188" class="edge">
-<title>Node1&#45;&gt;Node188</title>
-<g id="a_edge4_Node000001_Node000188"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node204 -->
+<g id="edge4_Node000001_Node000204" class="edge">
+<title>Node1&#45;&gt;Node204</title>
+<g id="a_edge4_Node000001_Node000204"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M125.87,-32.62C133.72,-31.34 141.81,-30.03 149.81,-28.72"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="150.23,-32.2 159.54,-27.14 149.11,-25.29 150.23,-32.2"/>
 </a>
@@ -84,20 +84,20 @@
 </a>
 </g>
 </g>
-<!-- Node189 -->
-<g id="Node000189" class="node">
-<title>Node189</title>
-<g id="a_Node000189"><a xlink:href="classtoast_1_1lua_1_1Namespace.html#aea1b828d90587fcceb00bbf5c5c7e6a9" target="_top" xlink:title=" ">
+<!-- Node205 -->
+<g id="Node000205" class="node">
+<title>Node205</title>
+<g id="a_Node000205"><a xlink:href="classtoast_1_1lua_1_1Namespace.html#aea1b828d90587fcceb00bbf5c5c7e6a9" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="448.5,-33.5 323,-33.5 323,0 448.5,0 448.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="331" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::Namespace</text>
 <text xml:space="preserve" text-anchor="middle" x="385.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::path</text>
 </a>
 </g>
 </g>
-<!-- Node188&#45;&gt;Node189 -->
-<g id="edge5_Node000188_Node000189" class="edge">
-<title>Node188&#45;&gt;Node189</title>
-<g id="a_edge5_Node000188_Node000189"><a xlink:title=" ">
+<!-- Node204&#45;&gt;Node205 -->
+<g id="edge5_Node000204_Node000205" class="edge">
+<title>Node204&#45;&gt;Node205</title>
+<g id="a_edge5_Node000204_Node000205"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M287.37,-16.75C295.13,-16.75 303.12,-16.75 311.04,-16.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="311.02,-20.25 321.02,-16.75 311.02,-13.25 311.02,-20.25"/>
 </a>

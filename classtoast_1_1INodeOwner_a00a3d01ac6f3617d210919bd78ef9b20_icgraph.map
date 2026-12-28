@@ -15,12 +15,12 @@
 <area shape="poly" id="edge8_Node000002_Node000017" title=" " alt="" coords="584,260,522,262,521,257,589,258"/>
 <area shape="rect" id="Node000009" href="$classtoast_1_1PlayWorkspace.html#abb44f2af5323ace711fefe851dbf16b3" title="Instantiates the prefab as a new world root and runs init on it." alt="" coords="356,297,517,342"/>
 <area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="585,282,518,302,517,297,590,281"/>
-<area shape="rect" id="Node000022" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="352,366,520,411"/>
-<area shape="poly" id="edge10_Node000002_Node000022" title=" " alt="" coords="643,291,602,327,555,356,522,370,520,365,553,351,599,322,638,293"/>
-<area shape="rect" id="Node000027" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="343,436,530,480"/>
-<area shape="poly" id="edge12_Node000002_Node000027" title=" " alt="" coords="660,294,618,362,589,396,556,425,531,439,529,434,552,421,586,393,614,359,656,297"/>
-<area shape="rect" id="Node000028" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="362,504,511,532"/>
-<area shape="poly" id="edge13_Node000002_Node000028" title=" " alt="" coords="669,295,655,343,632,397,599,450,579,474,556,495,535,507,512,514,511,509,533,502,552,490,575,470,595,447,627,394,650,342,665,299"/>
+<area shape="rect" id="Node000023" href="$classtoast_1_1INodeOwner.html#a8e3652bb262dbdb2fb78e9fe4dacae52" title="Implements Node::spawn(UID): instantiates a prefab under parent on the calling thread." alt="" coords="352,366,520,411"/>
+<area shape="poly" id="edge10_Node000002_Node000023" title=" " alt="" coords="643,291,602,327,555,356,522,370,520,365,553,351,599,322,638,293"/>
+<area shape="rect" id="Node000028" href="$classtoast_1_1Workspace.html#ac35803df623b7ec3d13add977724bc68" title="Replaces the whole tree with a snapshot (undo, redo, reload)." alt="" coords="343,436,530,480"/>
+<area shape="poly" id="edge12_Node000002_Node000028" title=" " alt="" coords="660,294,618,362,589,396,556,425,531,439,529,434,552,421,586,393,614,359,656,297"/>
+<area shape="rect" id="Node000029" href="$classtoast_1_1World.html#a71449336aadddae74f0505766640c7e5" title="Instantiates a prefab on a background thread and attaches it under parent on a later tick()." alt="" coords="362,504,511,532"/>
+<area shape="poly" id="edge13_Node000002_Node000029" title=" " alt="" coords="669,295,655,343,632,397,599,450,579,474,556,495,535,507,512,514,511,509,533,502,552,490,575,470,595,447,627,394,650,342,665,299"/>
 <area shape="poly" id="edge3_Node000003_Node000005" title=" " alt="" coords="334,38,225,58,222,53,338,34"/>
-<area shape="poly" id="edge11_Node000022_Node000005" title=" " alt="" coords="336,366,317,356,281,324,250,288,198,209,162,136,144,87,144,82,167,134,203,207,254,285,285,321,320,352,341,366"/>
+<area shape="poly" id="edge11_Node000023_Node000005" title=" " alt="" coords="336,366,317,356,281,324,250,288,198,209,162,136,144,87,144,82,167,134,203,207,254,285,285,321,320,352,341,366"/>
 </map>

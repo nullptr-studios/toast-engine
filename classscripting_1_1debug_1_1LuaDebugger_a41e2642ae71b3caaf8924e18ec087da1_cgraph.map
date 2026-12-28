@@ -1,0 +1,27 @@
+<map id="scripting::debug::LuaDebugger::onLine" name="scripting::debug::LuaDebugger::onLine">
+<area shape="rect" id="Node000001" title="Decides whether a line stops." alt="" coords="5,144,225,189"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#abe211338165ea1549a3b8c393c333d74" title="Checks the breakpoints on a line and writes the messages of those that only log." alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,141,201,101,271,60,289,54,285,58,274,65,204,105,147,145"/>
+<area shape="rect" id="Node000004" href="$classscripting_1_1debug_1_1LuaDebugger.html#a2130dd7f73b1d75dc4ec453f3c27f3c9" title="Counts the active calls on a state." alt="" coords="273,75,492,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="203,141,281,122,277,125,205,146"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1LuaDebugger.html#ae9598422917660d40cca12fce81864d8" title="Forgets the step running on the interpreter." alt="" coords="273,144,492,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="224,164,260,165,255,167,226,169"/>
+<area shape="rect" id="Node000012" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1027c83ed8c08481e8c9dd1912eb3937" title="Reports a stop and keeps the thread here until it&#39;s resumed." alt="" coords="273,213,492,258"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="204,187,281,208,276,210,204,192"/>
+<area shape="rect" id="Node000014" href="$classscripting_1_1debug_1_1LuaDebugger.html#aa1d9cb4c5d868e00dd40139cfb1174bf" title="Keeps the thread here, unreported, while another one is stopped." alt="" coords="273,283,492,327"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="146,187,204,228,274,268,290,277,284,276,271,273,201,232,145,192"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/utility/format/format.html#" title=" " alt="" coords="620,14,713,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="492,25,607,27,602,29,493,30"/>
+<area shape="rect" id="Node000006" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="540,175,793,203"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="492,172,527,177,522,178,493,178"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1debug_1_1LuaDebugger.html#a5a903dda109747d14df401988a0c6c42" title="Finds the interpreter a state belongs to." alt="" coords="557,107,776,151"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="492,149,544,145,539,146,493,155"/>
+<area shape="rect" id="Node000010" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="841,200,896,228"/>
+<area shape="poly" id="edge6_Node000006_Node000010" title=" " alt="" coords="782,201,828,209,823,209,782,206"/>
+<area shape="poly" id="edge7_Node000010_Node000010" title=" " alt="" coords="838,203,829,195,831,184,844,176,869,174,899,179,907,185,908,194,904,191,903,188,897,184,868,179,846,182,835,187,834,193,843,204"/>
+<area shape="poly" id="edge10_Node000012_Node000006" title=" " alt="" coords="492,215,566,205,561,206,493,220"/>
+<area shape="poly" id="edge11_Node000012_Node000010" title=" " alt="" coords="492,228,829,215,823,217,492,234"/>
+<area shape="rect" id="Node000013" href="$classscripting_1_1debug_1_1LuaDebugger.html#aebf137ed27bc9ae46aeb6d4885660bd8" title="Answers questions on a parked thread until it&#39;s released." alt="" coords="557,280,776,325"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="481,256,556,276,551,276,480,261"/>
+<area shape="poly" id="edge14_Node000014_Node000013" title=" " alt="" coords="492,301,544,303,539,304,493,307"/>
+</map>

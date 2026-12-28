@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -153,12 +153,8 @@ Step 1: get the project ready</h2>
 <p><b>A start scene.</b> A shipped game opens the scene in the <span class="tt">gameplay.init_scene</span> setting and nothing else. Without one, the player starts, logs <span class="tt">The project has no start scene (gameplay.init_scene)</span>, and shows an empty window. Set it in <b>Project Settings &gt; Game &gt; Gameplay &gt; Start scene</b>.</p>
 <p><b>A full SDK.</b> The build copies the player and runs the packer from the SDK the project uses. If either is missing, the build stops before doing anything and the log says:</p>
 <div class="fragment"><div class="line">Cannot build the game: the SDK (...) has no player or packer, pick a full SDK in Manage SDKs</div>
-</div><!-- fragment --><p>If you build the engine yourself, the default targets don't include them. From the engine repository:</p>
-<div class="fragment"><div class="line">xmake build packer</div>
-<div class="line">xmake build unpacker</div>
-<div class="line">xmake build pack_viewer</div>
-<div class="line">xmake build player</div>
-</div><!-- fragment --><p>The player is a small C# program, so building it needs the .NET SDK; xmake runs <span class="tt">dotnet publish</span> and produces a single self-contained <span class="tt">player.exe</span>.</p>
+</div><!-- fragment --><p>If you build the engine yourself, plain <span class="tt">xmake</span> in the engine repository makes both.</p>
+<p>The player is a small C# program, so building it needs the .NET SDK; xmake runs <span class="tt">dotnet publish</span> and produces a single self-contained <span class="tt">player.exe</span>.</p>
 <p><b>Saved files.</b> The build reads files from disk, not from the editor's memory. If anything is unsaved, the editor asks first:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -170,6 +166,8 @@ Step 1: get the project ready</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Cancel</b>  </td><td class="markdownTableBodyNone">Stops.  </td></tr>
 </table>
+<p><b>A last look with F6.</b> It runs the same player that the build copies, but on your project folder, so it starts in seconds. If the game doesn't work there, it won't work once it's packed either.</p>
+<p><b>The window's title.</b> By default it shows the version and the frame rate next to the name. Set <b>Project Settings &gt; Game &gt; Window &gt; Title</b> to <span class="tt">$project</span> if you don't want your players to see them. The size of the window and fullscreen are on the same page (<a class="el" href="manual_window.html" title="The window and window events">The window and window events</a>).</p>
 <h2 class="doxsection"><a class="anchor" id="step-2-run-the-build"></a>
 Step 2: run the build</h2>
 <p>Open <b>Build</b> in the main menu. There are two entries, and the only difference between them is debugging symbols:</p>
@@ -195,7 +193,7 @@ Step 3: what each step does</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>clean the output</b>  </td><td class="markdownTableBodyNone">Deletes everything in <span class="tt">&lt;project&gt;/build/</span> <em>except</em> <span class="tt">saveData/</span>, so your test saves survive rebuilds.  </td><td class="markdownTableBodyNone">A file is open in another program.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>copy the engine</b>  </td><td class="markdownTableBodyNone">Copies every file at the SDK's root into <span class="tt">build/</span>. Skips <span class="tt">packer</span>, <span class="tt">unpacker</span>, <span class="tt">pack_viewer</span>, <span class="tt">reflection_generator</span> and the dummy extension, dotfiles such as <span class="tt">.clang-format</span>, and <span class="tt">.pdb</span> files in a release build.  </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><b>copy the engine</b>  </td><td class="markdownTableBodyNone">Copies every file at the SDK's root, and the symbols in its <span class="tt">pdb/</span>, into <span class="tt">build/</span>. Skips <span class="tt">packer</span>, <span class="tt">unpacker</span>, <span class="tt">pack_viewer</span>, <span class="tt">reflection_generator</span>, <span class="tt">toast-dap</span> and the dummy extension, dotfiles such as <span class="tt">.clang-format</span>, and <span class="tt">.pdb</span> files in a release build.  </td><td class="markdownTableBodyNone"></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>copy the extensions</b>  </td><td class="markdownTableBodyNone">Copies the <span class="tt">bin/</span> folder of every extension that's loaded, enabled and built (except the editor's own) into <span class="tt">build/extensions/</span>. A <span class="tt">crash_reporter.exe</span> goes next to the player instead.  </td><td class="markdownTableBodyNone">Two extensions ship the same file with different contents: <span class="tt">extension &lt;id&gt; ships &lt;file&gt;, which another extension ships with other content</span>.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -298,8 +296,9 @@ Step 7: pack by hand</h2>
 </div><!-- fragment --><p>That's useful for patching one pak without a full rebuild: edit the stage in <span class="tt">.toast/pack_stage/&lt;db&gt;/</span>, repack it over the pak in <span class="tt">build/</span>, and run. Paths inside the pak are relative to the folder you pass, so pack the stage folder itself, not its parent. The packer packs files as they are; it doesn't bake scenes, so only patch stages the editor already baked.</p>
 <h2 class="doxsection"><a class="anchor" id="step-8-test-without-packing"></a>
 Step 8: test without packing</h2>
-<p>The player runs a project folder directly, too, without any of the steps above. That's the fastest way to check that a project starts outside the editor, and the flags make it scriptable:</p>
+<p>The player runs a project folder directly, too, without any of the steps above. <b>F6</b> in the editor does exactly that with the scene you have open. You can also start it from a terminal, which is useful for scripts:</p>
 <div class="fragment"><div class="line">player C:/games/sentries                          # run the project in a window</div>
+<div class="line">player C:/games/sentries --scene assets://levels/yard.tnode  # start in another scene</div>
 <div class="line">player C:/games/sentries --headless --frames 600  # no window, stop after 600 frames</div>
 <div class="line">player C:/games/sentries --editor-mode            # run with the editor run mode</div>
 <div class="line">player C:/games/sentries --reload-at 120          # recompile extensions at frame 120</div>
@@ -308,6 +307,10 @@ Step 8: test without packing</h2>
 <th class="markdownTableHeadNone">Flag  </th><th class="markdownTableHeadNone">Effect  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">(first argument)  </td><td class="markdownTableBodyNone">The project folder. Without one, the folder the player is in. A shipped game ignores it.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--scene &lt;uid or uri&gt;</span>  </td><td class="markdownTableBodyNone">Start in this scene instead of the start scene (project folders only).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--title &lt;text&gt;</span>  </td><td class="markdownTableBodyNone">Text for the title bar, instead of the one in the settings (project folders only).  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--headless</span>  </td><td class="markdownTableBodyNone">No window. The game still ticks.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -319,7 +322,7 @@ Step 8: test without packing</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--thumbnail</span>, <span class="tt">--import</span>  </td><td class="markdownTableBodyNone">One-shot tools the editor uses internally; they print one JSON line and exit.  </td></tr>
 </table>
-<dl class="section note"><dt>Note</dt><dd>Put the project path first. The player removes flag values from the argument list by matching their text, and the <span class="tt">--thumbnail</span> values aren't removed, so a project path after them would be misread.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Put the project path first. The player would take the values of <span class="tt">--thumbnail</span> for a path if they came before it.</dd></dl>
 <p><span class="tt">--headless --frames 600</span> exits with status 0 after 600 frames (about a second, since the player caps the frame rate at the project's maximum tick rate, 500 by default). That makes it a cheap smoke test in CI: if a scene's <span class="tt">begin</span> crashes, so does the run. A run on an empty project logs, among other lines:</p>
 <div class="fragment"><div class="line">[info] Project: Mini v0.1.0</div>
 <div class="line">[info] Extensions: 0 extension(s) in the project</div>
@@ -388,7 +391,7 @@ Going further</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

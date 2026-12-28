@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -253,7 +253,7 @@ Step 3: the manifest, line by line</h2>
 <td class="markdownTableBodyNone"><span class="tt">[Config] editor_only</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td><td class="markdownTableBodyNone">extension manager  </td><td class="markdownTableBodyNone">No library at all; only for extensions that carry editor tools. Don't set it on a game.  </td></tr>
 </table>
 <p>The dialog sets <span class="tt">order = 100</span> and <span class="tt">after_dependencies = true</span> for a reason. Your game code uses everything else (the renderer's nodes, the physics events, the input actions), so it should come last, and those two together make sure it does even when you add extensions it doesn't formally depend on. Extensions run their hooks in load order and unload in reverse, so last-loaded also means your game shuts down first, while everything it uses still exists.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> The project settings (<span class="tt"><a class="el" href="classtoast_1_1ProjectSettings.html" title="Name and version of the open project, read from its .toast file.">toast::ProjectSettings</a></span>) read only <span class="tt">name</span> and <span class="tt">version</span>. Everything else goes through the extension manifest parser, because the engine resolves the project's dependencies exactly like an extension's. When the project has a <span class="tt">lib/xmake.lua</span>, the extension manager adds a requirement for <span class="tt">lib</span> marked as the project itself, with this file as its manifest. xmake's own reader is a small pattern matcher, not a TOML parser: it only sees the top-level string keys before the first <span class="tt">[section]</span> and the <span class="tt">dependencies</span> array, so keep <span class="tt">id</span> and <span class="tt">namespace</span> as plain one-line strings near the top.  </div></p>
+<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> The project settings (<span class="tt"><a class="el" href="classtoast_1_1ProjectSettings.html" title="Name, version, author and id of the open project, read from its .toast file.">toast::ProjectSettings</a></span>) read only <span class="tt">name</span> and <span class="tt">version</span>. Everything else goes through the extension manifest parser, because the engine resolves the project's dependencies exactly like an extension's. When the project has a <span class="tt">lib/xmake.lua</span>, the extension manager adds a requirement for <span class="tt">lib</span> marked as the project itself, with this file as its manifest. xmake's own reader is a small pattern matcher, not a TOML parser: it only sees the top-level string keys before the first <span class="tt">[section]</span> and the <span class="tt">dependencies</span> array, so keep <span class="tt">id</span> and <span class="tt">namespace</span> as plain one-line strings near the top.  </div></p>
 <dl class="section note"><dt>Note</dt><dd>Don't put a second <span class="tt">.toast</span> file in <span class="tt">lib/</span>. Older projects had one, and the engine now refuses it: "lib\\game.toast is a second manifest, move what it
 has into sentries.toast and delete it". The game code isn't loaded until you do.</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="step-4-the-games-c-in-lib"></a>
@@ -312,7 +312,7 @@ Step 4: the game's C++ in lib/</h2>
 <div class="ttc" id="aclasstoast_1_1ExtensionContext_html_aa483c65992fa3283af9dd0b8a5822521"><div class="ttname"><a href="classtoast_1_1ExtensionContext.html#aa483c65992fa3283af9dd0b8a5822521">toast::ExtensionContext::manifest</a></div><div class="ttdeci">auto manifest() const -&gt; const ExtensionManifest &amp;</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00134">extension.hpp:134</a></div></div>
 <div class="ttc" id="aclasstoast_1_1Extension_html"><div class="ttname"><a href="classtoast_1_1Extension.html">toast::Extension</a></div><div class="ttdoc">Base class of the one object every extension library exports.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00245">extension.hpp:245</a></div></div>
 <div class="ttc" id="aextension_8hpp_html"><div class="ttname"><a href="extension_8hpp.html">extension.hpp</a></div><div class="ttdoc">What an extension is from the inside: the manifest, the context, the Extension class and TOAST_EXTENS...</div></div>
-<div class="ttc" id="aextension_8hpp_html_ad1b9d880606fdb35a6a123b668753762"><div class="ttname"><a href="extension_8hpp.html#ad1b9d880606fdb35a6a123b668753762">TOAST_EXTENSION</a></div><div class="ttdeci">#define TOAST_EXTENSION(Type)</div><div class="ttdoc">Declares Type as the extension class of this library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00391">extension.hpp:391</a></div></div>
+<div class="ttc" id="aextension_8hpp_html_ad1b9d880606fdb35a6a123b668753762"><div class="ttname"><a href="extension_8hpp.html#ad1b9d880606fdb35a6a123b668753762">TOAST_EXTENSION</a></div><div class="ttdeci">#define TOAST_EXTENSION(Type)</div><div class="ttdoc">Declares Type as the extension class of this library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00393">extension.hpp:393</a></div></div>
 <div class="ttc" id="alog_8hpp_html"><div class="ttname"><a href="log_8hpp.html">log.hpp</a></div><div class="ttdoc">Logging macros, asserts and the debugger break hook.</div></div>
 <div class="ttc" id="alog_8hpp_html_a81f3c60aa916507adc3fe5b33dbad9a6"><div class="ttname"><a href="log_8hpp.html#a81f3c60aa916507adc3fe5b33dbad9a6">TOAST_INFO</a></div><div class="ttdeci">#define TOAST_INFO(sink,...)</div><div class="ttdoc">Logs at info level.</div><div class="ttdef"><b>Definition</b> <a href="log_8hpp_source.html#l00228">log.hpp:228</a></div></div>
 </div><!-- fragment --><p>That's the smallest useful extension: one class deriving from <span class="tt"><a class="el" href="classtoast_1_1Extension.html" title="Base class of the one object every extension library exports.">toast::Extension</a></span>, and the <span class="tt"><a class="el" href="extension_8hpp.html#ad1b9d880606fdb35a6a123b668753762" title="Declares Type as the extension class of this library.">TOAST_EXTENSION</a></span> line that exports it. <span class="tt">init</span> runs once when the library loads. <a class="el" href="tutorial_engine_extension.html" title="2. Write an engine extension from scratch">2. Write an engine extension from scratch</a> explains every hook; for now it's enough that the log will say "Sentries is starting" when the project opens.</p>
@@ -412,7 +412,7 @@ Step 7: a scene and the start scene</h2>
 <object type="image/svg+xml" data="tutorial_project_first_scene.svg" style="pointer-events: none;"></object>
 <div class="caption">
 yard.tnode after step 7. (1) The Hierarchy: the yard root and its Spinner child. (2) The Inspector on Spinner: its Node3D transform, and the Node card with yard as parent. (3) yard in assets/levels. (4) Add, which made the child. The warning in the viewport is expected: this project has no renderer yet</div></div>
-<p><b>F5</b> (<b>Build &gt; Play</b>) plays the tab in front. A shipped game has no tabs, so it loads one scene at start: the one in the <span class="tt">gameplay.init_scene</span> setting. Open <b>Project Settings</b> (<b>Ctrl+,</b>), go to the <b>Game</b> page, and drag <span class="tt">yard.tnode</span> onto the <b>Start scene</b> slot. Save, and the editor writes <span class="tt">config/gameplay.toml</span>:</p>
+<p><b>F5</b> (<b>Build &gt; Play</b>) plays the tab in front, and so does <b>F6</b>, in a window of its own. A shipped game has no tabs, so it loads one scene at start: the one in the <span class="tt">gameplay.init_scene</span> setting. Open <b>Project Settings</b> (<b>Ctrl+,</b>), go to the <b>Game</b> page, and drag <span class="tt">yard.tnode</span> onto the <b>Start scene</b> slot. Save, and the editor writes <span class="tt">config/gameplay.toml</span>:</p>
 <div class="fragment"><div class="line">init_scene = &#39;assets://levels/yard.tnode&#39;</div>
 </div><!-- fragment --><p>If it's missing, the player logs "The project has no start scene
 (gameplay.init_scene)" and shows an empty world. The other <span class="tt">gameplay</span> setting, <span class="tt">player</span>, is declared as a "Prefab spawned when the game starts", but nothing in the engine reads it yet; spawn your player from the scene instead.</p>
@@ -438,7 +438,7 @@ Step 8: something to see</h2>
 <div class="line">end</div>
 <div class="line"> </div>
 <div class="line">return M</div>
-</div><!-- fragment --><p>Press F5. The cube turns at 90 degrees a second, and the magenta <b>spinner</b> card in the Inspector lets you change the speed while it runs. <a class="el" href="start_scripting.html" title="Scripting basics">Scripting basics</a> explains each line; <a class="el" href="tutorial_lua_object.html" title="5. A game object in Lua">5. A game object in Lua</a> goes much further.</p>
+</div><!-- fragment --><p>Press F5. (If your renderer can't draw in the viewport, press F6 and the game opens in its own window.) The cube turns at 90 degrees a second, and the magenta <b>spinner</b> card in the Inspector lets you change the speed while it runs. <a class="el" href="start_scripting.html" title="Scripting basics">Scripting basics</a> explains each line; <a class="el" href="tutorial_lua_object.html" title="5. A game object in Lua">5. A game object in Lua</a> goes much further.</p>
 <div class="image">
 <object type="image/svg+xml" data="tutorial_project_spinning.svg" style="pointer-events: none;"></object>
 <div class="caption">
@@ -492,7 +492,7 @@ When it goes wrong</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">Dependency cycle: a -&gt; b -&gt; a. Extensions can't depend on each other, remove one of the links</span>  </td><td class="markdownTableBodyNone">Two extensions list each other  </td><td class="markdownTableBodyNone">Move what they share into a third, or use a service (<a class="el" href="tutorial_extension.html" title="6. An extension other code builds on">6. An extension other code builds on</a>)  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="going-further-7"></a>
+<h2 class="doxsection"><a class="anchor" id="going-further-6"></a>
 Going further</h2>
 <p>John Mafia, the game this engine was written for, is a project of exactly this shape at full size. A few things it does that are worth copying:</p>
 <ul>
@@ -518,7 +518,7 @@ Going further</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

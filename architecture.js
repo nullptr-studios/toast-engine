@@ -4,7 +4,7 @@ var architecture =
       [ "One frame", "architecture.html#one-frame", null ],
       [ "Who owns what", "architecture.html#who-owns-what", null ],
       [ "The pages in this section", "architecture.html#the-pages-in-this-section", null ],
-      [ "Where to start reading the code", "architecture.html#where-to-start-reading-the-code-4", [
+      [ "Where to start reading the code", "architecture.html#where-to-start-reading-the-code-3", [
         [ "Module ids", "arch_modules.html#module-ids", null ],
         [ "currentModule() and ModuleScope", "arch_modules.html#currentmodule-and-modulescope", null ],
         [ "The unload steps", "arch_modules.html#the-unload-steps", [

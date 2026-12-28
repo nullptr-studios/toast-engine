@@ -1,0 +1,26 @@
+<map id="src/editor/capture_hooks.hpp" name="src/editor/capture_hooks.hpp">
+<area shape="rect" id="Node000001" title="Keeps an extension&#39;s previewed values out of saves and undo." alt="" coords="597,5,732,50"/>
+<area shape="rect" id="Node000002" href="$workspace__host_8hpp.html" title="editor::IWorkspaceHost and friends: how an extension reaches into the editor&#39;s open scenes" alt="" coords="393,98,547,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="615,50,516,94,514,89,610,52"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/functional.html" title=" " alt="" coords="5,174,92,201"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="594,46,381,101,107,173,106,168,380,95,599,44"/>
+<area shape="rect" id="Node000011" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="812,174,909,201"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="692,48,835,164,830,164,690,53"/>
+<area shape="rect" id="Node000012" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="575,249,698,277"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="733,42,811,67,851,83,886,102,915,124,933,147,937,161,937,174,932,189,923,203,909,215,889,225,836,240,774,252,713,259,713,254,773,246,835,235,887,220,906,210,918,200,927,186,931,174,931,161,928,150,911,127,884,107,849,88,810,72,732,48"/>
+<area shape="rect" id="Node000003" href="$camera__view_8hpp.html" title="The camera the editor works with: a plain view struct plus the matrix and ray helpers." alt="" coords="116,174,251,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="416,127,250,172,248,167,421,125"/>
+<area shape="poly" id="edge3_Node000002_Node000008" title=" " alt="" coords="392,127,108,176,106,170,392,122"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/optional.html" title=" " alt="" coords="275,174,350,201"/>
+<area shape="poly" id="edge4_Node000002_Node000009" title=" " alt="" coords="444,125,355,169,353,164,439,127"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="374,174,432,201"/>
+<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="460,125,427,164,424,160,456,128"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="543,124,800,173,795,174,543,129"/>
+<area shape="poly" id="edge7_Node000002_Node000012" title=" " alt="" coords="472,124,479,162,486,182,497,200,527,224,564,244,559,243,524,229,493,203,481,184,473,163,469,128"/>
+<area shape="rect" id="Node000014" href="$uid_8hpp.html" title="64&#45;bit unique ids for nodes and assets, written as 11&#45;character base64url text" alt="" coords="507,174,614,201"/>
+<area shape="poly" id="edge8_Node000002_Node000014" title=" " alt="" coords="487,124,535,164,530,163,485,129"/>
+<area shape="rect" id="Node000017" href="$box_8hpp.html" title="The handle you use to refer to a node." alt="" coords="637,174,788,201"/>
+<area shape="poly" id="edge10_Node000002_Node000017" title=" " alt="" coords="513,124,657,168,652,169,513,129"/>
+<area shape="poly" id="edge9_Node000014_Node000012" title=" " alt="" coords="575,199,615,239,610,238,573,204"/>
+<area shape="poly" id="edge11_Node000017_Node000012" title=" " alt="" coords="701,201,662,241,660,236,696,203"/>
+</map>

@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classtoast_1_1lua_1_1Namespace.html" title="A global Lua table path that bindings go into, e.g." alt="" coords="5,5,173,33"/>
+<area shape="rect" id="Node000000" href="$classtoast_1_1IBaseWindow.html" title="A window the engine can poll &#160;&lt;span class=&quot;toast&#45;badge mainthread&quot;&gt;main thread only&lt;/span&gt;." alt="" coords="5,5,156,33"/>
+<area shape="rect" id="Node000001" href="$classtoast_1_1SDLWindow.html" title="The player&#39;s window, made by Engine::createWindow() (toast_create_window)." alt="" coords="204,5,342,33"/>
+<area shape="poly" id="edge373_Node000000_Node000001" title=" " alt="" coords="171,17,206,19,201,19,171,22"/>
 </map>

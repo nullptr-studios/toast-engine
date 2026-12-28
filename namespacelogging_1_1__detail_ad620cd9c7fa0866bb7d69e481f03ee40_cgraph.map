@@ -1,0 +1,7 @@
+<map id="logging::_detail::loadNearbyPdb" name="logging::_detail::loadNearbyPdb">
+<area shape="rect" id="Node000001" title="Loads the PDB of module from its own folder or the pdb/ in it, if dbghelp didn&#39;t find one." alt="" coords="5,38,234,66"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="76,37,70,29,75,19,92,13,120,11,149,14,166,22,161,23,148,19,119,16,93,18,79,23,75,29,82,38"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#acba474513a64a74dda74b1cfcfc43e26" title="Calls use with every dbghelp session of this process." alt="" coords="282,29,460,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,49,269,52,263,52,234,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="323,27,322,19,330,10,346,5,371,3,398,5,416,14,410,14,397,10,371,8,347,10,333,15,327,21,328,30"/>
+</map>

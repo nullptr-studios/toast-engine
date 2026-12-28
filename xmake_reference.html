@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -235,6 +235,8 @@ rule("toast.reflect")</h4>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.reflect_input</span>  </td><td class="markdownTableBodyNone"><span class="tt">string[]</span>  </td><td class="markdownTableBodyNone">Folders to scan, relative to the xmake.lua; default "src"  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">toast.lua_sources</span>  </td><td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone">Link the Lua stubs to the headers by absolute path. Only for stubs that stay on the machine that built them, default off  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toast.reflect_root</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">Include root for the generated #include lines, default "src"  </td></tr>
 </table>
 <h3 class="doxsection"><a class="anchor" id="xmake_toast_engine_xmake_rules_sdk_lua"></a>
@@ -249,6 +251,17 @@ rule("toast.sdk")</h4>
 <div class="line">    set_kind(&quot;binary&quot;)</div>
 <div class="line">    add_rules(&quot;toast.sdk&quot;)</div>
 <div class="line">    add_files(&quot;src/main.cpp&quot;)</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="xmake_toast_engine_xmake_rules_symbols_lua"></a>
+toast-engine/xmake/rules/symbols.lua</h3>
+<p>The toast.symbols rule: one PDB per target, in a pdb/ folder next to lib/</p>
+<h4 class="doxsection"><a class="anchor" id="xmake_toast_engine_xmake_rules_symbols_lua_rule_toast_symbols"></a>
+rule("toast.symbols")</h4>
+<p>Keeps the PDBs of a Windows build in <span class="tt">pdb/</span>, one for each target</p>
+<p>toast.extension and toast.tests pull it in</p>
+<p>It does nothing on other platforms or in release mode</p>
+<div class="fragment"><div class="line">target(&quot;my_tool&quot;)</div>
+<div class="line">    set_kind(&quot;binary&quot;)</div>
+<div class="line">    add_rules(&quot;toast.symbols&quot;)</div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="xmake_toast_engine_xmake_rules_tests_lua"></a>
 toast-engine/xmake/rules/tests.lua</h3>
 <p>The toast.tests rule: a test executable for a module or extension</p>
@@ -783,14 +796,18 @@ toast-engine/docs/xmake/modules/docs/warnings.lua</h3>
 <p>Sorts doxygen's warnings.log into the ones that fail a strict build and the ones that don't.</p>
 <h4 class="doxsection"><a class="anchor" id="xmake_toast_engine_docs_xmake_modules_docs_warnings_lua_function_classify"></a>
 classify()</h4>
-<div class="fragment"><div class="line">classify(log)</div>
+<div class="fragment"><div class="line">classify(log, xml, editor)</div>
 </div><!-- fragment --><p>Sorts the warnings of a doxygen run</p>
-<p>Three kinds never fail a build: - the cppreference tag file lists symbols doxygen can't match (<a class="elRef" href="https://en.cppreference.com/w/namespacestd_1_1experimental.html">std::experimental</a> and friends); those are about the third-party file, not our docs - "graph not generated, too many nodes" is the Doxyfile's DOT_GRAPH_MAX_NODES cap doing its job: a graph of 100 boxes helps nobody - the engine's own tools and the extensions (which live in their own repos) don't have to document every item, so "not documented" is let through there; any other warning, like a broken reference, still fails</p>
+<p>Four kinds never fail a build: - the cppreference tag file lists symbols doxygen can't match (<a class="elRef" href="https://en.cppreference.com/w/namespacestd_1_1experimental.html">std::experimental</a> and friends); those are about the third-party file, not our docs - "graph not generated, too many nodes" is the Doxyfile's DOT_GRAPH_MAX_NODES cap doing its job: a graph of 100 boxes helps nobody - the engine's own tools, toast-editor and the extensions (which live in their own repos) don't have to document every item, so "not documented" is let through there; any other warning, like a broken reference, still fails - the same goes for what only exists in a .cpp file. What a header declares has to be documented, even when the warning points at its definition</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Parameter  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">log</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">path of warnings.log  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">xml</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">folder with doxygen's XML  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">editor</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">the toast-editor checkout  </td></tr>
 </table>
 <p><b>Returns</b> <span class="tt">table</span>: { failing = string[], noise = integer, capped = integer, relaxed = integer }</p>
 <h2 class="doxsection"><a class="anchor" id="build-scripts"></a>
@@ -856,7 +873,7 @@ main()</h4>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="tools.html">Tools</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

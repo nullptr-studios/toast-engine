@@ -14,12 +14,12 @@
 <area shape="poly" id="edge30_Node000001_Node000019" title=" " alt="" coords="143,739,272,801,267,804,143,744"/>
 <area shape="rect" id="Node000020" href="$namespacescripting.html#a0d37124aae3a1c285d6b332a95c3b859" title="Converts a Lua value to the std::any shapes the rest of the engine uses for script values." alt="" coords="231,902,433,930"/>
 <area shape="poly" id="edge32_Node000001_Node000020" title=" " alt="" coords="112,738,163,800,196,834,232,864,282,895,277,896,229,869,193,838,159,803,111,744"/>
-<area shape="rect" id="Node000108" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="293,954,371,982"/>
-<area shape="poly" id="edge39_Node000001_Node000108" title=" " alt="" coords="103,739,122,783,148,837,185,892,207,917,232,939,254,951,281,962,275,962,252,956,229,943,204,921,181,896,144,840,117,785,102,744"/>
-<area shape="rect" id="Node000200" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="243,1006,420,1050"/>
-<area shape="poly" id="edge40_Node000001_Node000200" title=" " alt="" coords="101,739,117,792,143,859,181,930,205,963,232,991,238,997,232,996,229,995,201,966,176,933,138,861,112,794,100,744"/>
-<area shape="rect" id="Node000201" href="$namespacescripting_1_1__detail.html#acaf2f863040411b18ab9bc98d826cad7" title="Sorts schema entries into source order (Lua table iteration order is random)." alt="" coords="259,666,405,710"/>
-<area shape="poly" id="edge41_Node000001_Node000201" title=" " alt="" coords="182,705,245,698,241,701,185,709"/>
+<area shape="rect" id="Node000110" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/max.html#" title=" " alt="" coords="293,954,371,982"/>
+<area shape="poly" id="edge39_Node000001_Node000110" title=" " alt="" coords="103,739,122,783,148,837,185,892,207,917,232,939,254,951,281,962,275,962,252,956,229,943,204,921,181,896,144,840,117,785,102,744"/>
+<area shape="rect" id="Node000216" href="$classscripting_1_1ScriptInstance.html#ad1afc8d27078bac52f11a531830d297a" title=" " alt="" coords="243,1006,420,1050"/>
+<area shape="poly" id="edge40_Node000001_Node000216" title=" " alt="" coords="101,739,117,792,143,859,181,930,205,963,232,991,238,997,232,996,229,995,201,966,176,933,138,861,112,794,100,744"/>
+<area shape="rect" id="Node000217" href="$namespacescripting_1_1__detail.html#acaf2f863040411b18ab9bc98d826cad7" title="Sorts schema entries into source order (Lua table iteration order is random)." alt="" coords="259,666,405,710"/>
+<area shape="poly" id="edge41_Node000001_Node000217" title=" " alt="" coords="182,705,245,698,241,701,185,709"/>
 <area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="286,193,285,183,293,175,308,169,332,167,358,169,374,177,369,179,356,175,332,172,310,174,296,179,290,185,292,193"/>
 <area shape="rect" id="Node000003" href="$namespacescripting_1_1__detail.html#aeebefbae58ccc43366bc672494a27eca" title="Annotation argument with one pair of surrounding quotes removed." alt="" coords="506,71,643,116"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="365,191,419,158,480,126,496,120,492,124,482,130,421,163,369,195"/>
@@ -61,8 +61,8 @@
 <area shape="poly" id="edge34_Node000021_Node000021" title=" " alt="" coords="532,934,530,926,537,917,552,912,575,910,599,912,615,921,610,921,598,917,575,915,554,917,540,922,535,928,536,937"/>
 <area shape="poly" id="edge35_Node000021_Node000022" title=" " alt="" coords="653,941,707,934,712,933,654,946"/>
 <area shape="poly" id="edge36_Node000022_Node000022" title=" " alt="" coords="762,901,756,893,761,883,776,878,801,875,828,878,843,887,838,887,826,883,801,881,777,883,764,888,761,893,767,903"/>
-<area shape="poly" id="edge42_Node000201_Node000017" title=" " alt="" coords="404,685,497,687,492,689,406,690"/>
-<area shape="poly" id="edge43_Node000201_Node000201" title=" " alt="" coords="286,664,285,655,293,647,308,641,332,639,358,641,374,650,369,651,356,647,332,644,310,646,296,651,290,657,292,666"/>
-<area shape="rect" id="Node000202" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="488,734,661,762"/>
-<area shape="poly" id="edge44_Node000201_Node000202" title=" " alt="" coords="405,703,503,729,498,731,406,709"/>
+<area shape="poly" id="edge42_Node000217_Node000017" title=" " alt="" coords="404,685,497,687,492,689,406,690"/>
+<area shape="poly" id="edge43_Node000217_Node000217" title=" " alt="" coords="286,664,285,655,293,647,308,641,332,639,358,641,374,650,369,651,356,647,332,644,310,646,296,651,290,657,292,666"/>
+<area shape="rect" id="Node000218" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/algorithm/ranges/stable_sort.html#" title=" " alt="" coords="488,734,661,762"/>
+<area shape="poly" id="edge44_Node000217_Node000218" title=" " alt="" coords="405,703,503,729,498,731,406,709"/>
 </map>

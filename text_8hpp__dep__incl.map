@@ -1,11 +1,13 @@
 <map id="engine/src/toast/settings/text.hpp" name="engine/src/toast/settings/text.hpp">
-<area shape="rect" id="Node000001" title="The one&#45;line text form of a Value, shared by the console, the editor and the FFI." alt="" coords="335,5,516,50"/>
+<area shape="rect" id="Node000001" title="The one&#45;line text form of a Value, shared by the console, the editor and the FFI." alt="" coords="445,5,627,50"/>
 <area shape="rect" id="Node000002" href="$model_8cpp.html" title=" " alt="" coords="5,98,187,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="335,54,176,100,174,95,329,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,53,188,103,187,98,429,48"/>
 <area shape="rect" id="Node000003" href="$node__command_8cpp.html" title=" " alt="" coords="211,98,421,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="390,59,343,100,341,95,385,61"/>
-<area shape="rect" id="Node000004" href="$params__ffi_8cpp.html" title="The editor calls these from its own threads." alt="" coords="445,98,627,143"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="464,57,512,98,507,97,462,62"/>
-<area shape="rect" id="Node000005" href="$text_8cpp.html" title=" " alt="" coords="651,98,832,143"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="516,52,668,97,663,98,515,57"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="472,56,369,100,368,95,467,57"/>
+<area shape="rect" id="Node000004" href="$files_8cpp.html" title=" " alt="" coords="445,98,627,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="538,64,538,100,534,96,534,67"/>
+<area shape="rect" id="Node000005" href="$params__ffi_8cpp.html" title="The editor calls these from its own threads." alt="" coords="651,98,832,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="600,54,695,98,690,97,598,59"/>
+<area shape="rect" id="Node000006" href="$text_8cpp.html" title=" " alt="" coords="856,98,1037,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="642,50,858,99,853,99,642,55"/>
 </map>

@@ -72,58 +72,58 @@
 </a>
 </g>
 </g>
-<!-- Node360 -->
-<g id="Node000360" class="node">
-<title>Node360</title>
-<g id="a_Node000360"><a xlink:href="classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" target="_top" xlink:title="Creates the history.">
+<!-- Node373 -->
+<g id="Node000373" class="node">
+<title>Node373</title>
+<g id="a_Node000373"><a xlink:href="classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" target="_top" xlink:title="Creates the history.">
 <polygon fill="#fff0f0" stroke="red" points="368.75,-1402.5 220.75,-1402.5 220.75,-1369 368.75,-1369 368.75,-1402.5"/>
 <text xml:space="preserve" text-anchor="start" x="228.75" y="-1389" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::initialize</text>
 <text xml:space="preserve" text-anchor="middle" x="294.75" y="-1376.25" font-family="Helvetica,sans-Serif" font-size="10.00">History</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node360 -->
-<g id="edge55_Node000001_Node000360" class="edge">
-<title>Node1&#45;&gt;Node360</title>
-<g id="a_edge55_Node000001_Node000360"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node373 -->
+<g id="edge55_Node000001_Node000373" class="edge">
+<title>Node1&#45;&gt;Node373</title>
+<g id="a_edge55_Node000001_Node000373"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M81.67,-143.2C88.88,-214.13 132.63,-632.46 195.25,-968.75 222.81,-1116.73 268.34,-1291.31 286.22,-1357.98"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="282.75,-1358.59 288.73,-1367.33 289.51,-1356.77 282.75,-1358.59"/>
 </a>
 </g>
 </g>
-<!-- Node229 -->
-<g id="Node000229" class="node">
-<title>Node229</title>
-<g id="a_Node000229"><a xlink:href="classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" target="_top" xlink:title="Allocates a node of a reflected type and registers its control block.">
+<!-- Node244 -->
+<g id="Node000244" class="node">
+<title>Node244</title>
+<g id="a_Node000244"><a xlink:href="classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" target="_top" xlink:title="Allocates a node of a reflected type and registers its control block.">
 <polygon fill="#fff0f0" stroke="red" points="351.12,-85.5 238.38,-85.5 238.38,-52 351.12,-52 351.12,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="246.38" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="294.75" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">nodeAllocation</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node229 -->
-<g id="edge57_Node000001_Node000229" class="edge">
-<title>Node1&#45;&gt;Node229</title>
-<g id="a_edge57_Node000001_Node000229"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node244 -->
+<g id="edge57_Node000001_Node000244" class="edge">
+<title>Node1&#45;&gt;Node244</title>
+<g id="a_edge57_Node000001_Node000244"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M116.78,-121.89C147.04,-112.8 191.02,-99.6 227.57,-88.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="228.13,-92.11 236.7,-85.88 226.12,-85.4 228.13,-92.11"/>
 </a>
 </g>
 </g>
-<!-- Node333 -->
-<g id="Node000333" class="node">
-<title>Node333</title>
-<g id="a_Node000333"><a xlink:href="classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" target="_top" xlink:title="Drops everything up to the last :: of a type name.">
+<!-- Node346 -->
+<g id="Node000346" class="node">
+<title>Node346</title>
+<g id="a_Node000346"><a xlink:href="classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" target="_top" xlink:title="Drops everything up to the last :: of a type name.">
 <polygon fill="white" stroke="#666666" points="351.12,-33.5 238.38,-33.5 238.38,0 351.12,0 351.12,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="246.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="294.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">stripNamespace</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node333 -->
-<g id="edge58_Node000001_Node000333" class="edge">
-<title>Node1&#45;&gt;Node333</title>
-<g id="a_edge58_Node000001_Node000333"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node346 -->
+<g id="edge58_Node000001_Node000346" class="edge">
+<title>Node1&#45;&gt;Node346</title>
+<g id="a_edge58_Node000001_Node000346"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M90.97,-122.16C109.92,-103.37 152.21,-64.17 195.25,-42.75 205.23,-37.78 216.26,-33.69 227.22,-30.33"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="228.01,-33.75 236.66,-27.64 226.09,-27.02 228.01,-33.75"/>
 </a>
@@ -470,94 +470,94 @@
 </a>
 </g>
 </g>
-<!-- Node242 -->
-<g id="Node000242" class="node">
-<title>Node242</title>
-<g id="a_Node000242"><a xlink:href="classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" target="_top" xlink:title="Returns true while the Box points at a live node.">
+<!-- Node257 -->
+<g id="Node000257" class="node">
+<title>Node257</title>
+<g id="a_Node000257"><a xlink:href="classtoast_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" target="_top" xlink:title="Returns true while the Box points at a live node.">
 <polygon fill="white" stroke="#666666" points="574.12,-660.12 473.38,-660.12 473.38,-639.38 574.12,-639.38 574.12,-660.12"/>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-646.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Box::exists</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node242 -->
-<g id="edge25_Node000002_Node000242" class="edge">
-<title>Node2&#45;&gt;Node242</title>
-<g id="a_edge25_Node000002_Node000242"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node257 -->
+<g id="edge25_Node000002_Node000257" class="edge">
+<title>Node2&#45;&gt;Node257</title>
+<g id="a_edge25_Node000002_Node000257"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M297.46,-939.06C304.72,-897.21 337.11,-743.24 430.25,-669.75 439.44,-662.5 450.68,-657.74 462.11,-654.64"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="462.62,-658.11 471.6,-652.48 461.07,-651.28 462.62,-658.11"/>
 </a>
 </g>
 </g>
-<!-- Node254 -->
-<g id="Node000254" class="node">
-<title>Node254</title>
-<g id="a_Node000254"><a xlink:href="classtoast_1_1Workspace.html#a207d83b9eedec388016c02cc0b8cf525" target="_top" xlink:title="Returns whether an extension gizmo is under the pointer and wants the press.">
+<!-- Node269 -->
+<g id="Node000269" class="node">
+<title>Node269</title>
+<g id="a_Node000269"><a xlink:href="classtoast_1_1Workspace.html#a207d83b9eedec388016c02cc0b8cf525" target="_top" xlink:title="Returns whether an extension gizmo is under the pointer and wants the press.">
 <polygon fill="#fff0f0" stroke="red" points="600.75,-621.5 446.75,-621.5 446.75,-588 600.75,-588 600.75,-621.5"/>
 <text xml:space="preserve" text-anchor="start" x="454.75" y="-608" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::extension</text>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-595.25" font-family="Helvetica,sans-Serif" font-size="10.00">GizmoCaptures</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node254 -->
-<g id="edge26_Node000002_Node000254" class="edge">
-<title>Node2&#45;&gt;Node254</title>
-<g id="a_edge26_Node000002_Node000254"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node269 -->
+<g id="edge26_Node000002_Node000269" class="edge">
+<title>Node2&#45;&gt;Node269</title>
+<g id="a_edge26_Node000002_Node000269"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M296.94,-939.04C302.53,-894.09 330.19,-719.02 430.25,-630.75 432.31,-628.93 434.48,-627.24 436.75,-625.67"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="438.44,-628.74 445.25,-620.62 434.87,-622.72 438.44,-628.74"/>
 </a>
 </g>
 </g>
-<!-- Node233 -->
-<g id="Node000233" class="node">
-<title>Node233</title>
-<g id="a_Node000233"><a xlink:href="structscripting_1_1ScriptSchema.html#aeca93039ba52b4e7526b2468367a8252" target="_top" xlink:title="Finds a var by its slash path, e.g.">
+<!-- Node248 -->
+<g id="Node000248" class="node">
+<title>Node248</title>
+<g id="a_Node000248"><a xlink:href="structscripting_1_1ScriptSchema.html#aeca93039ba52b4e7526b2468367a8252" target="_top" xlink:title="Finds a var by its slash path, e.g.">
 <polygon fill="#fff0f0" stroke="red" points="589.12,-569.5 458.38,-569.5 458.38,-536 589.12,-536 589.12,-569.5"/>
 <text xml:space="preserve" text-anchor="start" x="466.38" y="-556" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptSchema</text>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-543.25" font-family="Helvetica,sans-Serif" font-size="10.00">::find</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node233 -->
-<g id="edge27_Node000002_Node000233" class="edge">
-<title>Node2&#45;&gt;Node233</title>
-<g id="a_edge27_Node000002_Node000233"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node248 -->
+<g id="edge27_Node000002_Node000248" class="edge">
+<title>Node2&#45;&gt;Node248</title>
+<g id="a_edge27_Node000002_Node000248"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M296.24,-939.04C299.08,-889.83 317.55,-683.42 430.25,-578.75 435.38,-573.98 441.32,-570.08 447.66,-566.88"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="448.74,-570.23 456.52,-563.03 445.95,-563.81 448.74,-570.23"/>
 </a>
 </g>
 </g>
-<!-- Node255 -->
-<g id="Node000255" class="node">
-<title>Node255</title>
-<g id="a_Node000255"><a xlink:href="classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" target="_top" xlink:title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery()).">
+<!-- Node270 -->
+<g id="Node000270" class="node">
+<title>Node270</title>
+<g id="a_Node000270"><a xlink:href="classtoast_1_1Workspace.html#a19423633b94d6ac8e18c1204d194bcaf" target="_top" xlink:title="Finds a node by name path, with the same syntax as the World (INodeOwner::parseNodeQuery()).">
 <polygon fill="#fff0f0" stroke="red" points="598.12,-518.12 449.38,-518.12 449.38,-497.38 598.12,-497.38 598.12,-518.12"/>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-504.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::findFrom</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node255 -->
-<g id="edge30_Node000002_Node000255" class="edge">
-<title>Node2&#45;&gt;Node255</title>
-<g id="a_edge30_Node000002_Node000255"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node270 -->
+<g id="edge30_Node000002_Node000270" class="edge">
+<title>Node2&#45;&gt;Node270</title>
+<g id="a_edge30_Node000002_Node000270"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M295.53,-939.2C295.04,-885.85 300.22,-643.76 430.25,-526.75 432.91,-524.36 435.78,-522.24 438.82,-520.36"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="440.35,-523.51 447.65,-515.83 437.15,-517.28 440.35,-523.51"/>
 </a>
 </g>
 </g>
-<!-- Node258 -->
-<g id="Node000258" class="node">
-<title>Node258</title>
-<g id="a_Node000258"><a xlink:href="classtoast_1_1EditorCameraController.html#ae1a03347b988aa4ea85779f83cf8ea96" target="_top" xlink:title="Returns whether the fly camera is being steered.">
+<!-- Node273 -->
+<g id="Node000273" class="node">
+<title>Node273</title>
+<g id="a_Node000273"><a xlink:href="classtoast_1_1EditorCameraController.html#ae1a03347b988aa4ea85779f83cf8ea96" target="_top" xlink:title="Returns whether the fly camera is being steered.">
 <polygon fill="white" stroke="#666666" points="604.5,-461.5 443,-461.5 443,-428 604.5,-428 604.5,-461.5"/>
 <text xml:space="preserve" text-anchor="start" x="451" y="-448" font-family="Helvetica,sans-Serif" font-size="10.00">toast::EditorCameraController</text>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-435.25" font-family="Helvetica,sans-Serif" font-size="10.00">::flying</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node258 -->
-<g id="edge31_Node000002_Node000258" class="edge">
-<title>Node2&#45;&gt;Node258</title>
-<g id="a_edge31_Node000002_Node000258"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node273 -->
+<g id="edge31_Node000002_Node000273" class="edge">
+<title>Node2&#45;&gt;Node273</title>
+<g id="a_edge31_Node000002_Node000273"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M295.81,-938.89C296.7,-883.87 307.56,-632.85 430.25,-488.75 437.76,-479.93 447.45,-472.74 457.71,-466.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="459.05,-470.18 466.33,-462.48 455.84,-463.96 459.05,-470.18"/>
 </a>
@@ -581,183 +581,183 @@
 </a>
 </g>
 </g>
-<!-- Node235 -->
-<g id="Node000235" class="node">
-<title>Node235</title>
-<g id="a_Node000235"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/utility/from_chars.html#" xlink:title=" ">
+<!-- Node250 -->
+<g id="Node000250" class="node">
+<title>Node250</title>
+<g id="a_Node000250"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/utility/from_chars.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="569.62,-410.12 477.88,-410.12 477.88,-389.38 569.62,-389.38 569.62,-410.12"/>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-396.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::from_chars</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node235 -->
-<g id="edge34_Node000002_Node000235" class="edge">
-<title>Node2&#45;&gt;Node235</title>
-<g id="a_edge34_Node000002_Node000235"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node250 -->
+<g id="edge34_Node000002_Node000250" class="edge">
+<title>Node2&#45;&gt;Node250</title>
+<g id="a_edge34_Node000002_Node000250"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M296.92,-939.08C304.64,-870.76 350.32,-495.12 430.25,-418.75 440.07,-409.37 453.21,-404.07 466.5,-401.19"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="466.87,-404.68 476.14,-399.56 465.7,-397.78 466.87,-404.68"/>
 </a>
 </g>
 </g>
-<!-- Node238 -->
-<g id="Node000238" class="node">
-<title>Node238</title>
-<g id="a_Node000238"><a xlink:href="structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" target="_top" xlink:title="Decodes the text form, standard base64&#39;s + and / are accepted too.">
+<!-- Node253 -->
+<g id="Node000253" class="node">
+<title>Node253</title>
+<g id="a_Node000253"><a xlink:href="structtoast_1_1UID.html#acacbaf55d05dc4879045d48e05c0368d" target="_top" xlink:title="Decodes the text form, standard base64&#39;s + and / are accepted too.">
 <polygon fill="white" stroke="#666666" points="585,-371.12 462.5,-371.12 462.5,-350.38 585,-350.38 585,-371.12"/>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-357.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::UID::fromString</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node238 -->
-<g id="edge35_Node000002_Node000238" class="edge">
-<title>Node2&#45;&gt;Node238</title>
-<g id="a_edge35_Node000002_Node000238"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node253 -->
+<g id="edge35_Node000002_Node000253" class="edge">
+<title>Node2&#45;&gt;Node253</title>
+<g id="a_edge35_Node000002_Node000253"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M296.72,-939.26C303.48,-868.71 345.65,-463.74 430.25,-380.75 436.22,-374.9 443.47,-370.58 451.25,-367.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="452.31,-370.75 460.69,-364.27 450.1,-364.11 452.31,-370.75"/>
 </a>
 </g>
 </g>
-<!-- Node259 -->
-<g id="Node000259" class="node">
-<title>Node259</title>
-<g id="a_Node000259"><a xlink:href="namespacescripting.html#ab5f224abf718cee28d33e8404664a727" target="_top" xlink:title="Reads a script var by slash path.">
+<!-- Node274 -->
+<g id="Node000274" class="node">
+<title>Node274</title>
+<g id="a_Node000274"><a xlink:href="namespacescripting.html#ab5f224abf718cee28d33e8404664a727" target="_top" xlink:title="Reads a script var by slash path.">
 <polygon fill="white" stroke="#666666" points="585.38,-314.12 462.12,-314.12 462.12,-293.38 585.38,-293.38 585.38,-314.12"/>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-300.62" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::getScriptVar</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node259 -->
-<g id="edge37_Node000002_Node000259" class="edge">
-<title>Node2&#45;&gt;Node259</title>
-<g id="a_edge37_Node000002_Node000259"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node274 -->
+<g id="edge37_Node000002_Node000274" class="edge">
+<title>Node2&#45;&gt;Node274</title>
+<g id="a_edge37_Node000002_Node000274"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M296.76,-939.2C303.88,-866.38 348.83,-438.54 430.25,-341.75 438.63,-331.78 450.05,-324.39 462,-318.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="463.24,-322.2 471.17,-315.18 460.59,-315.72 463.24,-322.2"/>
-</a>
-</g>
-</g>
-<!-- Node260 -->
-<g id="Node000260" class="node">
-<title>Node260</title>
-<g id="a_Node000260"><a xlink:href="classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" target="_top" xlink:title="Starts a drag: records start state, opens a history step and picks the constraint.">
-<polygon fill="#fff0f0" stroke="red" points="617.25,-1275.12 430.25,-1275.12 430.25,-1254.38 617.25,-1254.38 617.25,-1275.12"/>
-<text xml:space="preserve" text-anchor="middle" x="523.75" y="-1261.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoBeginDrag</text>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node260 -->
-<g id="edge39_Node000002_Node000260" class="edge">
-<title>Node2&#45;&gt;Node260</title>
-<g id="a_edge39_Node000002_Node000260"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M297.17,-960.41C303.52,-1003.57 333.37,-1166.73 430.25,-1244.75 431.98,-1246.14 433.78,-1247.44 435.64,-1248.66"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="433.66,-1251.56 444.1,-1253.31 437.03,-1245.42 433.66,-1251.56"/>
-</a>
-</g>
-</g>
-<!-- Node273 -->
-<g id="Node000273" class="node">
-<title>Node273</title>
-<g id="a_Node000273"><a xlink:href="classtoast_1_1Workspace.html#a72350f8c0c2cc485d204eb0cec1c086e" target="_top" xlink:title="Ends a drag and closes its history step with the final value.">
-<polygon fill="#fff0f0" stroke="red" points="612.38,-1712.12 435.12,-1712.12 435.12,-1691.38 612.38,-1691.38 612.38,-1712.12"/>
-<text xml:space="preserve" text-anchor="middle" x="523.75" y="-1698.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoEndDrag</text>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node273 -->
-<g id="edge42_Node000002_Node000273" class="edge">
-<title>Node2&#45;&gt;Node273</title>
-<g id="a_edge42_Node000002_Node000273"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M298.83,-960.42C312.25,-1007.18 366.09,-1198.95 394.25,-1359.75 406.71,-1430.89 381.57,-1629.4 430.25,-1682.75 430.52,-1683.05 430.79,-1683.34 431.07,-1683.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="428.78,-1686.27 438.71,-1689.96 433.24,-1680.88 428.78,-1686.27"/>
 </a>
 </g>
 </g>
 <!-- Node275 -->
 <g id="Node000275" class="node">
 <title>Node275</title>
-<g id="a_Node000275"><a xlink:href="classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" target="_top" xlink:title="Steps the selection by one snap step along the last handle grabbed.">
+<g id="a_Node000275"><a xlink:href="classtoast_1_1Workspace.html#a63e84b88a14af4e71034d24ea9038911" target="_top" xlink:title="Starts a drag: records start state, opens a history step and picks the constraint.">
+<polygon fill="#fff0f0" stroke="red" points="617.25,-1275.12 430.25,-1275.12 430.25,-1254.38 617.25,-1254.38 617.25,-1275.12"/>
+<text xml:space="preserve" text-anchor="middle" x="523.75" y="-1261.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoBeginDrag</text>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node275 -->
+<g id="edge39_Node000002_Node000275" class="edge">
+<title>Node2&#45;&gt;Node275</title>
+<g id="a_edge39_Node000002_Node000275"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M297.17,-960.41C303.52,-1003.57 333.37,-1166.73 430.25,-1244.75 431.98,-1246.14 433.78,-1247.44 435.64,-1248.66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="433.66,-1251.56 444.1,-1253.31 437.03,-1245.42 433.66,-1251.56"/>
+</a>
+</g>
+</g>
+<!-- Node288 -->
+<g id="Node000288" class="node">
+<title>Node288</title>
+<g id="a_Node000288"><a xlink:href="classtoast_1_1Workspace.html#a72350f8c0c2cc485d204eb0cec1c086e" target="_top" xlink:title="Ends a drag and closes its history step with the final value.">
+<polygon fill="#fff0f0" stroke="red" points="612.38,-1712.12 435.12,-1712.12 435.12,-1691.38 612.38,-1691.38 612.38,-1712.12"/>
+<text xml:space="preserve" text-anchor="middle" x="523.75" y="-1698.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoEndDrag</text>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node288 -->
+<g id="edge42_Node000002_Node000288" class="edge">
+<title>Node2&#45;&gt;Node288</title>
+<g id="a_edge42_Node000002_Node000288"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M298.83,-960.42C312.25,-1007.18 366.09,-1198.95 394.25,-1359.75 406.71,-1430.89 381.57,-1629.4 430.25,-1682.75 430.52,-1683.05 430.79,-1683.34 431.07,-1683.62"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="428.78,-1686.27 438.71,-1689.96 433.24,-1680.88 428.78,-1686.27"/>
+</a>
+</g>
+</g>
+<!-- Node290 -->
+<g id="Node000290" class="node">
+<title>Node290</title>
+<g id="a_Node000290"><a xlink:href="classtoast_1_1Workspace.html#acf7511bf0b458cc010c0e0b7613f8a43" target="_top" xlink:title="Steps the selection by one snap step along the last handle grabbed.">
 <polygon fill="#fff0f0" stroke="red" points="607.5,-699.12 440,-699.12 440,-678.38 607.5,-678.38 607.5,-699.12"/>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-685.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoNudge</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node275 -->
-<g id="edge44_Node000002_Node000275" class="edge">
-<title>Node2&#45;&gt;Node275</title>
-<g id="a_edge44_Node000002_Node000275"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node290 -->
+<g id="edge44_Node000002_Node000290" class="edge">
+<title>Node2&#45;&gt;Node290</title>
+<g id="a_edge44_Node000002_Node000290"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M298.56,-939.02C308.97,-901.49 348.97,-775.08 430.25,-712.75 434.74,-709.3 439.68,-706.35 444.87,-703.82"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="445.88,-707.19 453.7,-700.05 443.13,-700.76 445.88,-707.19"/>
 </a>
 </g>
 </g>
-<!-- Node277 -->
-<g id="Node000277" class="node">
-<title>Node277</title>
-<g id="a_Node000277"><a xlink:href="classtoast_1_1Workspace.html#acff3beeda69279d46cca7b4d2d203adc" target="_top" xlink:title="Returns whether the active tool takes arrow&#45;key nudges.">
+<!-- Node292 -->
+<g id="Node000292" class="node">
+<title>Node292</title>
+<g id="a_Node000292"><a xlink:href="classtoast_1_1Workspace.html#acff3beeda69279d46cca7b4d2d203adc" target="_top" xlink:title="Returns whether the active tool takes arrow&#45;key nudges.">
 <polygon fill="white" stroke="#666666" points="844,-789.12 657,-789.12 657,-768.38 844,-768.38 844,-789.12"/>
 <text xml:space="preserve" text-anchor="middle" x="750.5" y="-775.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoNudgeTool</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node277 -->
-<g id="edge47_Node000002_Node000277" class="edge">
-<title>Node2&#45;&gt;Node277</title>
-<g id="a_edge47_Node000002_Node000277"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node292 -->
+<g id="edge47_Node000002_Node000292" class="edge">
+<title>Node2&#45;&gt;Node292</title>
+<g id="a_edge47_Node000002_Node000292"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M301.54,-939.01C317.57,-910.55 365.61,-833.17 430.25,-801.75 497.57,-769.02 582.44,-764.37 647.75,-767.3"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="647.2,-770.78 657.37,-767.81 647.56,-763.79 647.2,-770.78"/>
-</a>
-</g>
-</g>
-<!-- Node284 -->
-<g id="Node000284" class="node">
-<title>Node284</title>
-<g id="a_Node000284"><a xlink:href="classtoast_1_1Workspace.html#a3480ab4a3174c234b61556eb0914f669" target="_top" xlink:title="Tracks Shift and Ctrl, and re&#45;applies a drag when either changes.">
-<polygon fill="#fff0f0" stroke="red" points="599.62,-1673.5 447.88,-1673.5 447.88,-1640 599.62,-1640 599.62,-1673.5"/>
-<text xml:space="preserve" text-anchor="start" x="455.88" y="-1660" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoSet</text>
-<text xml:space="preserve" text-anchor="middle" x="523.75" y="-1647.25" font-family="Helvetica,sans-Serif" font-size="10.00">Modifiers</text>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node284 -->
-<g id="edge48_Node000002_Node000284" class="edge">
-<title>Node2&#45;&gt;Node284</title>
-<g id="a_edge48_Node000002_Node000284"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M298.74,-960.43C311.76,-1007.27 364.2,-1199.29 394.25,-1359.75 405.23,-1418.38 392.24,-1579.78 430.25,-1625.75 432.68,-1628.69 435.39,-1631.35 438.33,-1633.76"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="436.26,-1636.58 446.47,-1639.4 440.25,-1630.83 436.26,-1636.58"/>
-</a>
-</g>
-</g>
-<!-- Node285 -->
-<g id="Node000285" class="node">
-<title>Node285</title>
-<g id="a_Node000285"><a xlink:href="classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" target="_top" xlink:title="Applies the drag to the focused node, then the same delta to the rest of the selection.">
-<polygon fill="#fff0f0" stroke="red" points="847.75,-1644.12 653.25,-1644.12 653.25,-1623.38 847.75,-1623.38 847.75,-1644.12"/>
-<text xml:space="preserve" text-anchor="middle" x="750.5" y="-1630.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoUpdateDrag</text>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node285 -->
-<g id="edge50_Node000002_Node000285" class="edge">
-<title>Node2&#45;&gt;Node285</title>
-<g id="a_edge50_Node000002_Node000285"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M298.65,-960.45C311.28,-1007.37 362.32,-1199.65 394.25,-1359.75 404.2,-1409.62 394.13,-1549.95 430.25,-1585.75 459.57,-1614.82 560.87,-1626.32 641.59,-1630.86"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="641.16,-1634.34 651.33,-1631.37 641.53,-1627.35 641.16,-1634.34"/>
 </a>
 </g>
 </g>
 <!-- Node299 -->
 <g id="Node000299" class="node">
 <title>Node299</title>
-<g id="a_Node000299"><a xlink:href="classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" target="_top" xlink:title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag.">
+<g id="a_Node000299"><a xlink:href="classtoast_1_1Workspace.html#a3480ab4a3174c234b61556eb0914f669" target="_top" xlink:title="Tracks Shift and Ctrl, and re&#45;applies a drag when either changes.">
+<polygon fill="#fff0f0" stroke="red" points="599.62,-1673.5 447.88,-1673.5 447.88,-1640 599.62,-1640 599.62,-1673.5"/>
+<text xml:space="preserve" text-anchor="start" x="455.88" y="-1660" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoSet</text>
+<text xml:space="preserve" text-anchor="middle" x="523.75" y="-1647.25" font-family="Helvetica,sans-Serif" font-size="10.00">Modifiers</text>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node299 -->
+<g id="edge48_Node000002_Node000299" class="edge">
+<title>Node2&#45;&gt;Node299</title>
+<g id="a_edge48_Node000002_Node000299"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M298.74,-960.43C311.76,-1007.27 364.2,-1199.29 394.25,-1359.75 405.23,-1418.38 392.24,-1579.78 430.25,-1625.75 432.68,-1628.69 435.39,-1631.35 438.33,-1633.76"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="436.26,-1636.58 446.47,-1639.4 440.25,-1630.83 436.26,-1636.58"/>
+</a>
+</g>
+</g>
+<!-- Node300 -->
+<g id="Node000300" class="node">
+<title>Node300</title>
+<g id="a_Node000300"><a xlink:href="classtoast_1_1Workspace.html#a9580e0b9b1ece7823830be5b9d44b6cb" target="_top" xlink:title="Applies the drag to the focused node, then the same delta to the rest of the selection.">
+<polygon fill="#fff0f0" stroke="red" points="847.75,-1644.12 653.25,-1644.12 653.25,-1623.38 847.75,-1623.38 847.75,-1644.12"/>
+<text xml:space="preserve" text-anchor="middle" x="750.5" y="-1630.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoUpdateDrag</text>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node300 -->
+<g id="edge50_Node000002_Node000300" class="edge">
+<title>Node2&#45;&gt;Node300</title>
+<g id="a_edge50_Node000002_Node000300"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M298.65,-960.45C311.28,-1007.37 362.32,-1199.65 394.25,-1359.75 404.2,-1409.62 394.13,-1549.95 430.25,-1585.75 459.57,-1614.82 560.87,-1626.32 641.59,-1630.86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="641.16,-1634.34 651.33,-1631.37 641.53,-1627.35 641.16,-1634.34"/>
+</a>
+</g>
+</g>
+<!-- Node314 -->
+<g id="Node000314" class="node">
+<title>Node314</title>
+<g id="a_Node000314"><a xlink:href="classtoast_1_1Workspace.html#a504bab23e5691641f4053701b3cc4aef" target="_top" xlink:title="Updates m_gizmo_hover from the mouse; does nothing mid&#45;drag.">
 <polygon fill="#fff0f0" stroke="red" points="609.38,-1545.5 438.12,-1545.5 438.12,-1512 609.38,-1512 609.38,-1545.5"/>
 <text xml:space="preserve" text-anchor="start" x="446.12" y="-1532" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::gizmoUpdate</text>
 <text xml:space="preserve" text-anchor="middle" x="523.75" y="-1519.25" font-family="Helvetica,sans-Serif" font-size="10.00">Hover</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node299 -->
-<g id="edge51_Node000002_Node000299" class="edge">
-<title>Node2&#45;&gt;Node299</title>
-<g id="a_edge51_Node000002_Node000299"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node314 -->
+<g id="edge51_Node000002_Node000314" class="edge">
+<title>Node2&#45;&gt;Node314</title>
+<g id="a_edge51_Node000002_Node000314"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M298.27,-960.25C316.5,-1036.33 427.73,-1500.14 430.25,-1502.75 430.86,-1503.38 431.48,-1504 432.12,-1504.6"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="429.83,-1507.25 439.86,-1510.68 434.16,-1501.75 429.83,-1507.25"/>
 </a>
@@ -826,82 +826,82 @@
 </a>
 </g>
 </g>
-<!-- Node258&#45;&gt;Node258 -->
-<g id="edge32_Node000258_Node000258" class="edge">
-<title>Node258&#45;&gt;Node258</title>
-<g id="a_edge32_Node000258_Node000258"><a xlink:title=" ">
+<!-- Node273&#45;&gt;Node273 -->
+<g id="edge32_Node000273_Node000273" class="edge">
+<title>Node273&#45;&gt;Node273</title>
+<g id="a_edge32_Node000273_Node000273"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M482.99,-461.91C476.06,-471.12 489.65,-479.5 523.75,-479.5 542.93,-479.5 555.62,-476.85 561.82,-472.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="565.17,-473.93 564.15,-463.38 558.37,-472.26 565.17,-473.93"/>
 </a>
 </g>
 </g>
-<!-- Node259&#45;&gt;Node259 -->
-<g id="edge38_Node000259_Node000259" class="edge">
-<title>Node259&#45;&gt;Node259</title>
-<g id="a_edge38_Node000259_Node000259"><a xlink:title=" ">
+<!-- Node274&#45;&gt;Node274 -->
+<g id="edge38_Node000274_Node000274" class="edge">
+<title>Node274&#45;&gt;Node274</title>
+<g id="a_edge38_Node000274_Node000274"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M487.21,-314.52C472.6,-323.18 484.78,-332.12 523.75,-332.12 545.67,-332.12 559.12,-329.3 564.08,-325.28"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="567.42,-324.21 560.79,-315.95 560.82,-326.54 567.42,-324.21"/>
 </a>
 </g>
 </g>
-<!-- Node260&#45;&gt;Node41 -->
-<g id="edge41_Node000260_Node000041" class="edge">
-<title>Node260&#45;&gt;Node41</title>
-<g id="a_edge41_Node000260_Node000041"><a xlink:title=" ">
+<!-- Node275&#45;&gt;Node41 -->
+<g id="edge41_Node000275_Node000041" class="edge">
+<title>Node275&#45;&gt;Node41</title>
+<g id="a_edge41_Node000275_Node000041"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M606.61,-1253.96C610.54,-1251.4 614.13,-1248.35 617.25,-1244.75 655.71,-1200.27 645.09,-774.98 653.25,-716.75 676.67,-549.53 726.83,-351.73 743.77,-287.23"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="747.06,-288.5 746.23,-277.93 740.29,-286.71 747.06,-288.5"/>
 </a>
 </g>
 </g>
-<!-- Node260&#45;&gt;Node69 -->
-<g id="edge40_Node000260_Node000069" class="edge">
-<title>Node260&#45;&gt;Node69</title>
-<g id="a_edge40_Node000260_Node000069"><a xlink:title=" ">
+<!-- Node275&#45;&gt;Node69 -->
+<g id="edge40_Node000275_Node000069" class="edge">
+<title>Node275&#45;&gt;Node69</title>
+<g id="a_edge40_Node000275_Node000069"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M607.68,-1275.53C611.17,-1277.86 614.4,-1280.58 617.25,-1283.75 672.36,-1344.99 606.83,-1584.69 653.25,-1652.75 665.32,-1670.44 685.78,-1682.1 704.74,-1689.59"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="703.34,-1692.8 713.93,-1692.92 705.72,-1686.22 703.34,-1692.8"/>
 </a>
 </g>
 </g>
-<!-- Node273&#45;&gt;Node69 -->
-<g id="edge43_Node000273_Node000069" class="edge">
-<title>Node273&#45;&gt;Node69</title>
-<g id="a_edge43_Node000273_Node000069"><a xlink:title=" ">
+<!-- Node288&#45;&gt;Node69 -->
+<g id="edge43_Node000288_Node000069" class="edge">
+<title>Node288&#45;&gt;Node69</title>
+<g id="a_edge43_Node000288_Node000069"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M612.61,-1701.75C643.68,-1701.75 677.38,-1701.75 703.56,-1701.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="703.52,-1705.25 713.52,-1701.75 703.52,-1698.25 703.52,-1705.25"/>
 </a>
 </g>
 </g>
-<!-- Node275&#45;&gt;Node41 -->
-<g id="edge46_Node000275_Node000041" class="edge">
-<title>Node275&#45;&gt;Node41</title>
-<g id="a_edge46_Node000275_Node000041"><a xlink:title=" ">
+<!-- Node290&#45;&gt;Node41 -->
+<g id="edge46_Node000290_Node000041" class="edge">
+<title>Node290&#45;&gt;Node41</title>
+<g id="a_edge46_Node000290_Node000041"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M603.87,-677.92C608.69,-675.4 613.22,-672.38 617.25,-668.75 733.41,-564.1 747.86,-355.84 749.41,-287.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="752.91,-288.03 749.55,-277.98 745.91,-287.93 752.91,-288.03"/>
 </a>
 </g>
 </g>
-<!-- Node275&#45;&gt;Node277 -->
-<g id="edge45_Node000275_Node000277" class="edge">
-<title>Node275&#45;&gt;Node277</title>
-<g id="a_edge45_Node000275_Node000277"><a xlink:title=" ">
+<!-- Node290&#45;&gt;Node292 -->
+<g id="edge45_Node000290_Node000292" class="edge">
+<title>Node290&#45;&gt;Node292</title>
+<g id="a_edge45_Node000290_Node000292"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M542.45,-699.51C566.69,-713.85 611.93,-739.22 653.25,-754.75 663.59,-758.63 674.79,-762.08 685.76,-765.06"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="684.61,-768.37 695.16,-767.5 686.37,-761.6 684.61,-768.37"/>
 </a>
 </g>
 </g>
-<!-- Node284&#45;&gt;Node285 -->
-<g id="edge49_Node000284_Node000285" class="edge">
-<title>Node284&#45;&gt;Node285</title>
-<g id="a_edge49_Node000284_Node000285"><a xlink:title=" ">
+<!-- Node299&#45;&gt;Node300 -->
+<g id="edge49_Node000299_Node000300" class="edge">
+<title>Node299&#45;&gt;Node300</title>
+<g id="a_edge49_Node000299_Node000300"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M599.9,-1649.06C613.29,-1647.69 627.48,-1646.24 641.57,-1644.79"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="641.74,-1648.3 651.33,-1643.8 641.03,-1641.33 641.74,-1648.3"/>
 </a>
 </g>
 </g>
-<!-- Node360&#45;&gt;Node11 -->
-<g id="edge56_Node000360_Node000011" class="edge">
-<title>Node360&#45;&gt;Node11</title>
-<g id="a_edge56_Node000360_Node000011"><a xlink:title=" ">
+<!-- Node373&#45;&gt;Node11 -->
+<g id="edge56_Node000373_Node000011" class="edge">
+<title>Node373&#45;&gt;Node11</title>
+<g id="a_edge56_Node000373_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M296.61,-1402.66C300.5,-1460.9 321.46,-1654.99 430.25,-1753.75 440.23,-1762.81 453.19,-1768.54 466.24,-1772.13"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="465.15,-1775.47 475.68,-1774.34 466.74,-1768.66 465.15,-1775.47"/>
 </a>

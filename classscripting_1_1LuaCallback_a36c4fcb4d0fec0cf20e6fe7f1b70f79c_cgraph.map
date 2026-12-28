@@ -10,13 +10,13 @@
 <area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="384,187,432,180,532,172,633,180,668,188,662,188,632,185,532,178,432,185,385,192"/>
 <area shape="rect" id="Node000007" href="$classscripting_1_1LuaState.html#a50d5be5caba3f737f1c1e4a0e1b488ed" title=" " alt="" coords="446,194,618,222"/>
 <area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="383,205,434,207,428,208,385,210"/>
-<area shape="rect" id="Node000180" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="442,245,622,290"/>
-<area shape="poly" id="edge7_Node000002_Node000180" title=" " alt="" coords="384,226,432,240,427,241,384,232"/>
-<area shape="rect" id="Node000184" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="442,338,623,366"/>
-<area shape="poly" id="edge9_Node000002_Node000184" title=" " alt="" coords="332,228,379,264,433,300,488,331,482,331,431,305,376,268,331,233"/>
-<area shape="rect" id="Node000186" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="461,389,603,434"/>
-<area shape="poly" id="edge11_Node000002_Node000186" title=" " alt="" coords="316,228,362,300,395,340,434,375,450,387,445,386,430,379,391,344,358,304,314,233"/>
+<area shape="rect" id="Node000182" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="442,245,622,290"/>
+<area shape="poly" id="edge7_Node000002_Node000182" title=" " alt="" coords="384,226,432,240,427,241,384,232"/>
+<area shape="rect" id="Node000186" href="$namespacescripting.html#a24443d3ebf0c6d3dd5c055feea423279" title="lua_pcall with a message handler that appends luaL_traceback to the error" alt="" coords="442,338,623,366"/>
+<area shape="poly" id="edge9_Node000002_Node000186" title=" " alt="" coords="332,228,379,264,433,300,488,331,482,331,431,305,376,268,331,233"/>
+<area shape="rect" id="Node000202" href="$classscripting_1_1LuaState_1_1Lock.html#a6290bfa86aace0f2c704e649ffea0a0d" title=" " alt="" coords="461,389,603,434"/>
+<area shape="poly" id="edge11_Node000002_Node000202" title=" " alt="" coords="316,228,362,300,395,340,434,375,450,387,445,386,430,379,391,344,358,304,314,233"/>
 <area shape="poly" id="edge5_Node000006_Node000006" title=" " alt="" coords="710,189,708,181,715,172,730,166,752,164,775,167,791,176,786,175,774,172,751,169,731,171,718,176,713,182,714,191"/>
-<area shape="poly" id="edge8_Node000180_Node000006" title=" " alt="" coords="622,243,668,234,663,235,623,248"/>
-<area shape="poly" id="edge10_Node000184_Node000184" title=" " alt="" coords="494,336,488,329,493,319,508,313,532,311,558,314,573,323,568,322,557,319,532,316,509,318,497,323,494,329,499,338"/>
+<area shape="poly" id="edge8_Node000182_Node000006" title=" " alt="" coords="622,243,668,234,663,235,623,248"/>
+<area shape="poly" id="edge10_Node000186_Node000186" title=" " alt="" coords="494,336,488,329,493,319,508,313,532,311,558,314,573,323,568,322,557,319,532,316,509,318,497,323,494,329,499,338"/>
 </map>

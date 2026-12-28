@@ -102,56 +102,56 @@
 </a>
 </g>
 </g>
-<!-- Node111 -->
-<g id="Node000111" class="node">
-<title>Node111</title>
-<g id="a_Node000111"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
+<!-- Node113 -->
+<g id="Node000113" class="node">
+<title>Node113</title>
+<g id="a_Node000113"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="305.38,-111.12 203.12,-111.12 203.12,-90.38 305.38,-90.38 305.38,-111.12"/>
 <text xml:space="preserve" text-anchor="middle" x="254.25" y="-97.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::make_unique</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node111 -->
-<g id="edge7_Node000001_Node000111" class="edge">
-<title>Node1&#45;&gt;Node111</title>
-<g id="a_edge7_Node000001_Node000111"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node113 -->
+<g id="edge7_Node000001_Node000113" class="edge">
+<title>Node1&#45;&gt;Node113</title>
+<g id="a_edge7_Node000001_Node000113"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M118.97,-128.89C141.43,-124.18 167.91,-118.63 191.39,-113.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="192.09,-117.14 201.16,-111.66 190.66,-110.29 192.09,-117.14"/>
 </a>
 </g>
 </g>
-<!-- Node189 -->
-<g id="Node000189" class="node">
-<title>Node189</title>
-<g id="a_Node000189"><a xlink:href="classtoast_1_1Node.html#a04e96b6dfe562c1a432322121410255a" target="_top" xlink:title="Called before the script runtime is torn down for a rebuild; drop anything that points into the old s...">
+<!-- Node205 -->
+<g id="Node000205" class="node">
+<title>Node205</title>
+<g id="a_Node000205"><a xlink:href="classtoast_1_1Node.html#a04e96b6dfe562c1a432322121410255a" target="_top" xlink:title="Called before the script runtime is torn down for a rebuild; drop anything that points into the old s...">
 <polygon fill="white" stroke="#666666" points="340.25,-72.12 168.25,-72.12 168.25,-51.38 340.25,-51.38 340.25,-72.12"/>
 <text xml:space="preserve" text-anchor="middle" x="254.25" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Node::onScriptsReloading</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node189 -->
-<g id="edge8_Node000001_Node000189" class="edge">
-<title>Node1&#45;&gt;Node189</title>
-<g id="a_edge8_Node000001_Node000189"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node205 -->
+<g id="edge8_Node000001_Node000205" class="edge">
+<title>Node1&#45;&gt;Node205</title>
+<g id="a_edge8_Node000001_Node000205"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M82.52,-129.02C101.75,-116.07 136.06,-94.46 168.25,-81.75 173.89,-79.52 179.84,-77.5 185.87,-75.68"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="186.63,-79.11 195.3,-73.02 184.73,-72.37 186.63,-79.11"/>
 </a>
 </g>
 </g>
-<!-- Node190 -->
-<g id="Node000190" class="node">
-<title>Node190</title>
-<g id="a_Node000190"><a xlink:href="classscripting_1_1ScriptRuntime.html#a24a2e427ccab3a90b5066f1fdd854973" target="_top" xlink:title="Destroys a runtime, or parks it if it&#39;s still executing (a script that reloads its own node).">
+<!-- Node206 -->
+<g id="Node000206" class="node">
+<title>Node206</title>
+<g id="a_Node000206"><a xlink:href="classscripting_1_1ScriptRuntime.html#a24a2e427ccab3a90b5066f1fdd854973" target="_top" xlink:title="Destroys a runtime, or parks it if it&#39;s still executing (a script that reloads its own node).">
 <polygon fill="white" stroke="#666666" points="320.75,-33.5 187.75,-33.5 187.75,0 320.75,0 320.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="195.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::ScriptRuntime</text>
 <text xml:space="preserve" text-anchor="middle" x="254.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::retire</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node190 -->
-<g id="edge9_Node000001_Node000190" class="edge">
-<title>Node1&#45;&gt;Node190</title>
-<g id="a_edge9_Node000001_Node000190"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node206 -->
+<g id="edge9_Node000001_Node000206" class="edge">
+<title>Node1&#45;&gt;Node206</title>
+<g id="a_edge9_Node000001_Node000206"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M75.37,-129.03C91.23,-109.13 127.97,-66.39 168.25,-42.75 171.06,-41.1 173.98,-39.55 176.98,-38.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="178.31,-41.33 186.03,-34.07 175.47,-34.93 178.31,-41.33"/>
 </a>

@@ -1,0 +1,7 @@
+<map id="scripting::debug::LuaDebugger::Parked::describe" name="scripting::debug::LuaDebugger::Parked::describe">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,225,50"/>
+<area shape="rect" id="Node000002" href="$structscripting_1_1debug_1_1LuaDebugger_1_1Parked.html#a4ea8d3ed3fe6bdd92ee187d17749ef0f" title=" " alt="" coords="273,5,492,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,25,260,28,254,28,225,30"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#aae98a6f5838b28541c8f381fff80b073" title="Runs a question on a parked thread and waits for the answer." alt="" coords="540,14,790,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="492,25,527,28,522,28,492,30"/>
+</map>

@@ -28,12 +28,12 @@
 <area shape="poly" id="edge15_Node000029_Node000061" title=" " alt="" coords="366,586,424,553,461,536,499,524,582,508,666,501,746,499,818,504,813,505,746,505,666,506,583,514,501,529,463,541,427,557,369,590"/>
 <area shape="rect" id="Node000062" href="$classtoast_1_1Workspace.html#a746dd0543e2502d48ec32e1f0873830a" title="Returns the handle the app knows this workspace by." alt="" coords="813,568,999,596"/>
 <area shape="poly" id="edge16_Node000029_Node000062" title=" " alt="" coords="450,596,800,585,796,588,451,601"/>
-<area shape="rect" id="Node000372" href="$classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" title="Creates the history." alt="" coords="534,640,731,685"/>
-<area shape="poly" id="edge17_Node000029_Node000372" title=" " alt="" coords="414,614,521,638,516,639,415,619"/>
-<area shape="rect" id="Node000250" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="558,709,708,754"/>
-<area shape="poly" id="edge18_Node000029_Node000250" title=" " alt="" coords="365,614,425,654,501,695,545,712,540,712,499,699,422,658,364,619"/>
-<area shape="rect" id="Node000353" href="$classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" title="Drops everything up to the last :: of a type name." alt="" coords="558,779,708,823"/>
-<area shape="poly" id="edge19_Node000029_Node000353" title=" " alt="" coords="356,614,412,687,454,729,501,764,545,785,540,784,499,769,450,733,408,690,354,619"/>
+<area shape="rect" id="Node000385" href="$classtoast_1_1Workspace.html#a5ec7fd81ac2ec0826d2ec186903d9c97" title="Creates the history." alt="" coords="534,640,731,685"/>
+<area shape="poly" id="edge17_Node000029_Node000385" title=" " alt="" coords="414,614,521,638,516,639,415,619"/>
+<area shape="rect" id="Node000265" href="$classtoast_1_1INodeOwner.html#a0647eb16371fc38e00edfb2c9ed41a69" title="Allocates a node of a reflected type and registers its control block." alt="" coords="558,709,708,754"/>
+<area shape="poly" id="edge18_Node000029_Node000265" title=" " alt="" coords="365,614,425,654,501,695,545,712,540,712,499,699,422,658,364,619"/>
+<area shape="rect" id="Node000366" href="$classtoast_1_1INodeOwner.html#a75c3124246290b23ad1bffb56f6cd9f9" title="Drops everything up to the last :: of a type name." alt="" coords="558,779,708,823"/>
+<area shape="poly" id="edge19_Node000029_Node000366" title=" " alt="" coords="356,614,412,687,454,729,501,764,545,785,540,784,499,769,450,733,408,690,354,619"/>
 <area shape="poly" id="edge13_Node000030_Node000061" title=" " alt="" coords="731,535,818,524,813,526,733,540"/>
 <area shape="poly" id="edge14_Node000030_Node000062" title=" " alt="" coords="762,563,801,570,795,571,762,569"/>
 </map>

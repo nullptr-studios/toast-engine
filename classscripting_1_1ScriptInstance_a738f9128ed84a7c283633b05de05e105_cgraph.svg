@@ -79,7 +79,7 @@
 <g id="Node000004" class="node">
 <title>Node4</title>
 <g id="a_Node000004"><a xlink:href="namespacescripting_1_1__detail.html#a30cf05813db59b6cb006cd54dd780594" target="_top" xlink:title="Message handler for pcallTraceback(): turns the error into &quot;message + stack traceback&quot;.">
-<polygon fill="white" stroke="#666666" points="463.5,-33.5 355.25,-33.5 355.25,0 463.5,0 463.5,-33.5"/>
+<polygon fill="#fff0f0" stroke="red" points="463.5,-33.5 355.25,-33.5 355.25,0 463.5,0 463.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="363.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="409.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::tracebackHandler</text>
 </a>

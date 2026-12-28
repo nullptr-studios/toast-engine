@@ -1,0 +1,5 @@
+<map id="toast::window::WindowTitle::text" name="toast::window::WindowTitle::text">
+<area shape="rect" id="Node000001" title="Returns the title to show right now." alt="" coords="254,5,454,50"/>
+<area shape="rect" id="Node000002" href="$classtoast_1_1window_1_1WindowTitle.html#af4a95dca82bbdd93c48535f6ca1b5dc5" title="Counts a tick, and every half second updates $fps and the window." alt="" coords="5,5,206,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,28,206,30,206,25,241,27"/>
+</map>

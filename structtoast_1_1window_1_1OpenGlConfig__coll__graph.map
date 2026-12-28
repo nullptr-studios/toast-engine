@@ -1,0 +1,7 @@
+<map id="toast::window::OpenGlConfig" name="toast::window::OpenGlConfig">
+<area shape="rect" id="Node000001" title="Options for requestOpenGL()." alt="" coords="5,195,214,223"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="6,5,101,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="47,46,44,107,47,140,58,170,68,183,82,195,77,195,64,187,53,173,42,141,38,107,46,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="142,5,192,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,47,160,107,152,140,140,173,124,197,120,193,135,170,147,139,155,106,164,51"/>
+</map>

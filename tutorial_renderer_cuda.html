@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -132,32 +132,47 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tutorial_rende
   <div class="headertitle"><div class="title">9d. The software renderer on CUDA </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>The software rasterizer from <a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">9c. A software renderer</a> spends almost all its time in one loop: for each triangle, for each pixel in its bounding box, test, interpolate, compare depth, write. Every pixel's answer is independent of every other pixel's. That's the shape of problem GPUs are for, and CUDA lets us run that loop on an NVIDIA GPU while keeping everything else exactly as it was.</p>
-<p>So this page changes one stage. Setup (transform, clip, project, shade) stays on the CPU in the same <span class="tt">rasterizer.cpp</span>. Raster moves into a CUDA kernel. If there's no CUDA device at runtime, the extension falls back to the CPU rasterizer, so it still draws.</p>
-<p>The finished project is <span class="tt">docs/examples/renderer_cuda/</span>. You need an NVIDIA GPU, its driver, and the CUDA toolkit (nvcc) on <span class="tt">PATH</span>. The docs build skips this example where nvcc isn't installed:</p>
-<div class="fragment"><div class="line">-- needs the CUDA toolkit; `xmake docs examples` skips it where nvcc isn&#39;t on PATH</div>
-<div class="line">{ requires = { &quot;nvcc&quot; } }</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="where-the-line-goes"></a>
-Where the line goes</h2>
-<p> 
-<pre class="mermaid">
-flowchart LR
-  subgraph cpu["CPU (C++23, toast headers)"]
-    G["gatherScene()"] --> S["setupBoxes()<br/>clip, project, shade"]
-    S --> T["toGpu()<br/>flatten, bounding boxes, 1/area"]
-  end
-  subgraph gpu["GPU (nvcc, C++17)"]
-    K["rasterKernel<br/>one thread per pixel"]
-  end
-  T -->|"cudaMemcpy<br/>triangles"| K
-  K -->|"cudaMemcpy<br/>pixels"| P["Target.color"]
-  P --> W["SDL blit to window"]
-  S -.->|"no CUDA device"| R["rasterize()<br/>CPU fallback"]
-  R --> P
-</pre>
-</p>
-<p>There's a second line in that picture, between the compilers. The engine is C++23. nvcc has a <span class="tt">-<a class="el" href="namespacestd.html" title="STL namespace.">std</a>=c++23</span> flag, but with MSVC as its host compiler it prints a warning and ignores it. C++20 mode doesn't get you there either: the event and node headers stop with errors such as <span class="tt">namespace "<a class="el" href="namespacestd.html" title="STL namespace.">std</a>" has no member
-"move_only_function"</span>. So the CUDA code can't include <span class="tt">toast/...</span> or even our own <span class="tt">scene.hpp</span>. The boundary is a header with nothing in it but plain floats and four functions:</p>
+<div class="textblock"><p>Our <a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">software renderer</a> fills in one pixel after another, and no pixel ever needs to know about its neighbors. A graphics card is made for work like that. In this tutorial we'll use CUDA to move that one loop to an NVIDIA card and leave the rest of the renderer alone.</p>
+<div class="image">
+<object type="image/svg+xml" data="renderer_cuda_result.svg" style="pointer-events: none;"></object>
+<div class="caption">
+It looks the same as before, and it should. Only the hardware that fills in the pixels has changed</div></div>
+<p>You'll need an NVIDIA card and the <a href="https://developer.nvidia.com/cuda-downloads">CUDA Toolkit</a>, with <span class="tt">nvcc</span> on your <span class="tt">PATH</span>. Read the software renderer tutorial first, because we start from its code.</p>
+<dl class="section note"><dt>Note</dt><dd>The finished extension is in <span class="tt">docs/examples/renderer_cuda/</span>.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="setting-up-the-extension"></a>
+Setting up the extension</h2>
+<p>Copy the software renderer, rename its namespace to <span class="tt">cur</span>, and add two files: <span class="tt">cuda_raster.hpp</span> and <span class="tt">cuda_raster.cu</span>. Code in a <span class="tt">.cu</span> file is compiled by <span class="tt">nvcc</span>, NVIDIA's own compiler.</p>
+<div class="fragment"><div class="line">--[[</div>
+<div class="line"> * @file xmake.lua</div>
+<div class="line"> * @brief Tutorial 9d: the CUDA renderer extension.</div>
+<div class="line"> *</div>
+<div class="line"> * Needs the CUDA toolkit (nvcc on PATH, or `xmake f --cuda=&lt;path&gt;`).</div>
+<div class="line">]]</div>
+<div class="line"> </div>
+<div class="line">set_project(&quot;renderer-cuda&quot;)</div>
+<div class="line">set_xmakever(&quot;3.0.0&quot;)</div>
+<div class="line">add_rules(&quot;mode.debug&quot;, &quot;mode.releasedbg&quot;, &quot;mode.release&quot;)</div>
+<div class="line"> </div>
+<div class="line">includes(path.join(os.getenv(&quot;TOAST_SDK&quot;), &quot;xmake&quot;))</div>
+<div class="line"> </div>
+<div class="line">target(&quot;renderer_cuda&quot;, function()</div>
+<div class="line">    add_rules(&quot;toast.extension&quot;)</div>
+<div class="line">    add_files(&quot;src/**.cpp&quot;)</div>
+<div class="line">    -- .cu files go to nvcc; xmake links the CUDA runtime (cudart) for us</div>
+<div class="line">    add_files(&quot;src/**.cu&quot;)</div>
+<div class="line">    -- machine code for the GPU in this machine, plus PTX the driver can compile for newer ones</div>
+<div class="line">    add_cugencodes(&quot;native&quot;)</div>
+<div class="line">    add_cugencodes(&quot;compute_75&quot;)</div>
+<div class="line">    -- the target is C++23 for the toast headers; nvcc can&#39;t do that with MSVC as its host compiler, and</div>
+<div class="line">    -- the .cu file only needs C++17. nvcc warns that -std was given twice and uses this one, the last</div>
+<div class="line">    add_cuflags(&quot;-std=c++17&quot;, { force = true })</div>
+<div class="line">end)</div>
+</div><!-- fragment --><p>xmake knows what to do with <span class="tt">.cu</span> files. The two <span class="tt">add_cugencodes()</span> lines choose which cards we compile for: the one in your computer, and any newer one starting with the RTX 20 and GTX 16 series.</p>
+<dl class="section note"><dt>Note</dt><dd>Every build prints a warning about an "incompatible redefinition for option 'std'". You can ignore it. The engine's rule asks for C++23, <span class="tt">nvcc</span> can't do that on Windows, and we override it with C++17.</dd></dl>
+<h3 class="doxsection"><a class="anchor" id="keeping-the-two-compilers-apart"></a>
+Keeping the two compilers apart</h3>
+<p>Since <span class="tt">nvcc</span> can't read C++23, it can't read the engine's headers either. The <span class="tt">.cu</span> file has to do without them. It can't even use our own <span class="tt">scene.hpp</span>.</p>
+<p>We solve this with a header that contains nothing but numbers and four functions:</p>
 <div class="fragment"><div class="line"><span class="comment">/// A ScreenTriangle flattened for the GPU, with the per-triangle work done once on the CPU.</span></div>
 <div class="line"><span class="keyword">struct </span>GpuTriangle {</div>
 <div class="line">    <span class="keywordtype">float</span> x[3];        <span class="comment">///&lt; Corner x in pixels.</span></div>
@@ -173,56 +188,18 @@ flowchart LR
 <div class="line">    <span class="keywordtype">float</span> inv_area;    <span class="comment">///&lt; 1 / (2 * signed area): turns edge values into barycentric weights.</span></div>
 <div class="line">};</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">cuda_raster.hpp</span> is included by both sides. The extension's C++ never includes a CUDA header, and the CUDA file never includes a toast one.</p>
-<h2 class="doxsection"><a class="anchor" id="the-build"></a>
-The build</h2>
-<div class="fragment"><div class="line">--[[</div>
-<div class="line"> * @file xmake.lua</div>
-<div class="line"> * @brief Tutorial 9d: the CUDA renderer extension.</div>
-<div class="line"> *</div>
-<div class="line"> * Needs the CUDA toolkit (nvcc on PATH, or `xmake f --cuda=&lt;path&gt;`).</div>
-<div class="line">]]</div>
-<div class="line"> </div>
-<div class="line">set_project(&quot;renderer-cuda&quot;)</div>
-<div class="line">set_xmakever(&quot;3.0.0&quot;)</div>
-<div class="line">add_rules(&quot;mode.debug&quot;, &quot;mode.releasedbg&quot;, &quot;mode.release&quot;)</div>
-<div class="line"> </div>
-<div class="line">includes(path.join(os.getenv(&quot;TOAST_SDK&quot;), &quot;xmake&quot;))</div>
-<div class="line"> </div>
-<div class="line">add_requires(&quot;libsdl3&quot;)</div>
-<div class="line"> </div>
-<div class="line">target(&quot;renderer_cuda&quot;, function()</div>
-<div class="line">    add_rules(&quot;toast.extension&quot;)</div>
-<div class="line">    add_files(&quot;src/**.cpp&quot;)</div>
-<div class="line">    -- .cu files go to nvcc; xmake links the CUDA runtime (cudart) for us</div>
-<div class="line">    add_files(&quot;src/**.cu&quot;)</div>
-<div class="line">    -- machine code for the GPU in this machine, plus PTX the driver can compile for newer ones</div>
-<div class="line">    add_cugencodes(&quot;native&quot;)</div>
-<div class="line">    add_cugencodes(&quot;compute_75&quot;)</div>
-<div class="line">    -- the target is C++23 for the toast headers; nvcc can&#39;t do that with MSVC as its host compiler, and</div>
-<div class="line">    -- the .cu file only needs C++17. nvcc warns that -std was given twice and uses this one, the last</div>
-<div class="line">    add_cuflags(&quot;-std=c++17&quot;, { force = true })</div>
-<div class="line">    add_packages(&quot;libsdl3&quot;)</div>
-<div class="line">end)</div>
-</div><!-- fragment --><p>xmake knows <span class="tt">.cu</span> files: adding them sends them to nvcc and links the CUDA runtime. The three CUDA lines:</p>
-<ul>
-<li><span class="tt">add_cugencodes("native")</span> compiles machine code (SASS) for the GPU in the build machine.</li>
-<li><span class="tt">add_cugencodes("compute_75")</span> also embeds PTX, an intermediate form the driver compiles at load time, so the extension runs on newer GPUs too. Compute capability 7.5 is Turing (RTX 20 and GTX 16 series), and it's the lowest that CUDA 13 can target. For an older card, install a CUDA 12 toolkit and lower the number.</li>
-<li><span class="tt">add_cuflags("-<a class="el" href="namespacestd.html" title="STL namespace.">std</a>=c++17", { force = true })</span> because the <span class="tt">toast.extension</span> rule sets the target to C++23, and xmake passes that on to nvcc.</li>
-</ul>
-<p>Every build prints one warning, and it's harmless:</p>
-<div class="fragment"><div class="line">nvcc warning : incompatible redefinition for option &#39;std&#39;, the last value of this option was used</div>
-</div><!-- fragment --><p>nvcc received both <span class="tt">--<a class="el" href="namespacestd.html" title="STL namespace.">std</a> c++23</span> from the target and our <span class="tt">-<a class="el" href="namespacestd.html" title="STL namespace.">std</a>=c++17</span>. Ours comes last, so it wins.</p>
-<h2 class="doxsection"><a class="anchor" id="flattening-triangles-for-the-gpu"></a>
-Flattening triangles for the GPU</h2>
+</div><!-- fragment --><p>Both sides include it, and it's the only thing they share.</p>
+<h2 class="doxsection"><a class="anchor" id="preparing-the-triangles"></a>
+Preparing the triangles</h2>
+<p>The setup code from last time stays the way it is. It gives us a list of triangles in glm types, so we copy them into the plain struct:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> toGpu(std::span&lt;const ScreenTriangle&gt; triangles, std::vector&lt;GpuTriangle&gt;&amp; out) {</div>
-<div class="line">    out.clear();</div>
+<div class="line">    <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.clear();</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">const</span> ScreenTriangle&amp; tri : triangles) {</div>
 <div class="line">        <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> area = edge(tri.position[0], tri.position[1], tri.position[2]);</div>
 <div class="line">        <span class="keywordflow">if</span> (std::abs(area) &lt; 1e-6F) {</div>
 <div class="line">            <span class="keywordflow">continue</span>;</div>
 <div class="line">        }</div>
-<div class="line">        GpuTriangle&amp; g = out.emplace_back();</div>
+<div class="line">        GpuTriangle&amp; g = <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.emplace_back();</div>
 <div class="line">        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 3; ++i) {</div>
 <div class="line">            g.x[i] = tri.position[i].x;</div>
 <div class="line">            g.y[i] = tri.position[i].y;</div>
@@ -239,14 +216,10 @@ Flattening triangles for the GPU</h2>
 <div class="line">    }</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">ScreenTriangle</span> uses glm types, which the CUDA side can't see, so <span class="tt">toGpu()</span> copies each one into a <span class="tt">GpuTriangle</span> of plain arrays. While it's at it, it does the per-triangle work once on the CPU, so a thousand GPU threads don't each redo it:</p>
-<ul>
-<li>the <b>bounding box</b>, so a thread can reject most triangles with four comparisons;</li>
-<li><b>1 / area</b>, so each thread multiplies instead of dividing.</li>
-</ul>
-<p>Degenerate triangles (zero area) are dropped here.</p>
-<h2 class="doxsection"><a class="anchor" id="the-kernel"></a>
-The kernel</h2>
+</div><!-- fragment --><p>While we're here, we also calculate the rectangle around each triangle and one divided by its area. We'd otherwise repeat that for every pixel.</p>
+<h2 class="doxsection"><a class="anchor" id="writing-the-kernel"></a>
+Writing the kernel</h2>
+<p>A function that runs on the graphics card is called a <em>kernel</em>. The card starts thousands of threads, and each one runs the same function:</p>
 <div class="fragment"><div class="line">__global__ void rasterKernel(const GpuTriangle* triangles, int count, unsigned clear, unsigned* pixels, int width, int height) {</div>
 <div class="line">    const int x = static_cast&lt;int&gt;((blockIdx.x * blockDim.x) + threadIdx.x);</div>
 <div class="line">    const int y = static_cast&lt;int&gt;((blockIdx.y * blockDim.y) + threadIdx.y);</div>
@@ -283,23 +256,11 @@ The kernel</h2>
 <div class="line">    pixels[(y * width) + x] = color;    // one write per pixel, no matter how many triangles touched it</div>
 <div class="line">}</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Compare it with the CPU <span class="tt">rasterize()</span>. The loops have swapped places:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">CPU  </th><th class="markdownTableHeadNone">GPU  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">for each triangle → for each pixel in its box  </td><td class="markdownTableBodyNone">each thread <em>is</em> a pixel → for each triangle  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">depth buffer in memory, read and written per test  </td><td class="markdownTableBodyNone">depth is a local variable (<span class="tt">nearest</span>) in a register  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">a pixel may be written many times  </td><td class="markdownTableBodyNone">each pixel is written once, at the end  </td></tr>
-</table>
-<p>Turning the loops around is what makes the GPU version simple. Each thread owns one pixel, so no two threads ever touch the same memory: no atomics, no races, no depth buffer in global memory, and no clear pass (a pixel no triangle covers writes the clear color).</p>
-<p><span class="tt">blockIdx</span>, <span class="tt">blockDim</span> and <span class="tt">threadIdx</span> give each thread its pixel. The launch rounds the grid up to whole 16 × 16 blocks, so threads past the right or bottom edge return straight away.</p>
-<p>The rest is the CPU code line for line: the same edge function, the same barycentric weights, the same depth comparison, the same color packing. <span class="tt">__device__</span> marks the helpers as GPU functions.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> Every thread loops over <em>every</em> triangle, so the cost is pixels × triangles, with the bounding-box test as the only shortcut. That's fine for a few hundred triangles and bad for a million. Real GPU rasterizers in CUDA (and the hardware ones) first <em>bin</em> triangles into screen tiles, so each tile's threads only look at the triangles that touch it. That's the natural next step, and it's the same tiling idea as the multi-threaded CPU version.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="launching-it"></a>
-Launching it</h2>
+</div><!-- fragment --><p>The math is the same as before, but the loops have changed places. On the processor we took a triangle and went through its pixels. Here every thread takes one pixel and goes through all the triangles, and keeps the closest.</p>
+<p>That makes things simpler. No two threads ever write to the same pixel, so nothing needs a lock. The depth buffer is gone as well: a thread only has to remember the depth of its own pixel, and a local variable is enough.</p>
+<p><span class="tt">blockIdx</span> and <span class="tt">threadIdx</span> tell a thread which pixel is its own. Threads come in blocks of 16 by 16, and the picture's size usually isn't a multiple of that, so the ones that fall outside return right away.</p>
+<h2 class="doxsection"><a class="anchor" id="starting-it"></a>
+Starting it</h2>
 <div class="fragment"><div class="line">auto cudaRasterDraw(const GpuTriangle* triangles, int count, unsigned clear, unsigned* pixels, int width, int height) -&gt; bool {</div>
 <div class="line">    // grow the device buffers when the scene or the window outgrew them</div>
 <div class="line">    if (count &gt; g_triangle_capacity) {</div>
@@ -334,17 +295,10 @@ Launching it</h2>
 <div class="line">    return ok(cudaMemcpy(pixels, g_pixels, sizeof(unsigned) * pixel_count, cudaMemcpyDeviceToHost));</div>
 <div class="line">}</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Per frame:</p>
-<ol type="1">
-<li>Grow the device buffers if the scene or the window outgrew them (they're kept between frames, so a steady scene allocates nothing).</li>
-<li>Copy the triangles to the GPU (<span class="tt">cudaMemcpy</span> host to device).</li>
-<li>Launch <span class="tt">rasterKernel&lt;&lt;&lt;grid, block&gt;&gt;&gt;</span>. The launch itself returns immediately.</li>
-<li><span class="tt">cudaGetLastError()</span> catches a launch that failed (bad configuration, no device).</li>
-<li>Copy the pixels back (<span class="tt">cudaMemcpy</span> device to host). This copy waits for the kernel to finish, so it's also our synchronization point.</li>
-</ol>
-<p>Then the CPU blits the pixels to the window exactly as the software renderer did.</p>
-<h2 class="doxsection"><a class="anchor" id="the-frame"></a>
-The frame</h2>
+</div><!-- fragment --><p>The graphics card has its own memory. We copy the triangles there, start the kernel, and copy the finished picture back. The last copy also waits for the kernel to finish.</p>
+<p>The buffers on the card are only replaced when they're too small, so most frames don't allocate anything.</p>
+<h2 class="doxsection"><a class="anchor" id="putting-it-into-the-frame"></a>
+Putting it into the frame</h2>
 <div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="application_8cpp.html#a0fc3402e91281d38228d902d049e25a2">tick</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
 <div class="line">        <span class="keywordflow">if</span> (!m_running || m_target.width == 0 || m_target.height == 0) {</div>
 <div class="line">            <span class="keywordflow">return</span>;</div>
@@ -379,53 +333,34 @@ The frame</h2>
 <div class="line">            m_target.clear(clear);</div>
 <div class="line">            rasterize(m_triangles, m_target);</div>
 <div class="line">        }</div>
-<div class="line">        m_window.present(m_target.color, m_target.width, m_target.height);</div>
+<div class="line">        <a class="code hl_function" href="window_8hpp.html#ab10d030ae05d8376c7c5374146f92545">toast::window::presentPixels</a>(m_target.color, m_target.width, m_target.height);</div>
 <div class="line">    }</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">cudaRasterInit()</span> runs once at start and checks for a device. If any CUDA call fails later, the error is logged, the device buffers are released and the extension carries on with the CPU rasterizer. A renderer that stops drawing because of a driver hiccup is worse than a slow one.</p>
-<h2 class="doxsection"><a class="anchor" id="what-it-costs-1"></a>
-What it costs</h2>
-<p>We timed the raster stage alone at 1920 × 1080, on a laptop RTX 4060 with CUDA 13.5. The GPU column is everything <span class="tt">toGpu()</span> and <span class="tt">cudaRasterDraw()</span> do, copies included; the last column is how much of that went on copying the pixels back.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Cubes  </th><th class="markdownTableHeadNone">Triangles  </th><th class="markdownTableHeadNone">CPU <span class="tt">rasterize()</span>  </th><th class="markdownTableHeadNone">GPU, total  </th><th class="markdownTableHeadNone">of which copy back  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">12 (the scene below)  </td><td class="markdownTableBodyNone">144  </td><td class="markdownTableBodyNone">8.0 ms  </td><td class="markdownTableBodyNone">2.8 ms  </td><td class="markdownTableBodyNone">1.2 ms  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">100  </td><td class="markdownTableBodyNone">1,200  </td><td class="markdownTableBodyNone">43 ms  </td><td class="markdownTableBodyNone">20 ms  </td><td class="markdownTableBodyNone">1.4 ms  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">1,000  </td><td class="markdownTableBodyNone">12,000  </td><td class="markdownTableBodyNone">357 ms  </td><td class="markdownTableBodyNone">385 ms  </td><td class="markdownTableBodyNone">1.3 ms  </td></tr>
-</table>
-<dl class="section note"><dt>Note</dt><dd>Another program was using the same GPU while we measured, so expect better GPU times on an idle one. Read the table for how the costs grow.</dd></dl>
-<p>The copy costs the same whatever is in the scene, because it's always the whole frame: 8 MB at this size, about 500 MB/s at 60 fps. (The triangles going up are tiny next to it, 92 bytes each.) With a dozen cubes it's a big part of the frame. With a hundred, the kernel takes nearly all of it.</p>
-<p>The kernel grows with the triangle count, since every pixel walks the whole list. The CPU version only visits the pixels in each triangle's bounding box, so small triangles are cheap for it, and by a thousand cubes the GPU's lead was gone. Binning, from the note above, is the fix for that.</p>
-<p>For small scenes the copy is what's left to remove, and the way to do it is <b>graphics interop</b>: CUDA writes straight into an OpenGL or Vulkan image (<span class="tt">cudaGraphicsGLRegisterImage</span>, or importing Vulkan memory with <span class="tt">cudaImportExternalMemory</span>), and that API presents it. That needs a graphics API after all, which is why this tutorial doesn't do it; the Vulkan renderer plus external memory is the route if you want both.</p>
+</div><!-- fragment --><p>Not everyone has an NVIDIA card. When <span class="tt">cudaRasterInit()</span> doesn't find one, <span class="tt">m_cuda</span> is false and we use the old loop. We also go back to it if something fails while the game is running. A slow picture is better than none.</p>
+<p><span class="tt">presentPixels()</span> shows the result, no matter who made it.</p>
 <h2 class="doxsection"><a class="anchor" id="running-it"></a>
 Running it</h2>
-<p>Build, add to a project, play. The log says either <span class="tt">rasterizing on the GPU</span> or <span class="tt">no CUDA device, rasterizing on the CPU</span>. The window ("Toast Engine (CUDA)") shows the same scene either way.</p>
-<div class="image">
-<object type="image/svg+xml" data="renderer_cuda_result.svg" style="pointer-events: none;"></object>
-<div class="caption">
-The CUDA renderer's window. (1) The title says CUDA; the picture looks the same as the software renderer's, which is the point</div></div>
-<p>To check the GPU is really doing the work, look for the CUDA line in the log, or run <span class="tt">nvidia-smi</span> while the game is open: <span class="tt">player.exe</span> is in its process list with type <span class="tt">C</span>, for compute.</p>
-<p>To see the fallback on a machine that does have a GPU, hide it from CUDA by setting <span class="tt">CUDA_VISIBLE_DEVICES</span> to <span class="tt">-1</span> before you start the player.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> The two pictures aren't bit-for-bit equal. In this scene at 1920 × 1080, 2 pixels out of 2 million came out different, both on the edge of a face. The arithmetic isn't quite the same: nvcc fuses a multiply and an add into one operation with a single rounding, and the kernel multiplies by <span class="tt">1 / area</span> where the CPU divides. A pixel center that sits almost exactly on an edge can then land on the other side of it. If you compare renderers in a test, allow for a few such pixels.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="compared-with-the-others"></a>
-Compared with the others</h2>
+<p>Build the extension, add it to a project with a <b>Camera</b> and some <b>Cube</b> nodes, and press <b>F6</b>. The picture is the same as the software renderer's, so how do you know it's working? Look in the <b>Logs</b> panel for <span class="tt">rasterizing on the GPU</span>.</p>
+<p>As with the other renderers so far, F5 shows nothing because the editor's viewport isn't supported.</p>
+<p>To try the fallback, set the environment variable <span class="tt">CUDA_VISIBLE_DEVICES</span> to <span class="tt">-1</span> before you open the editor. The log will say <span class="tt">no CUDA device, rasterizing on the CPU</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="is-it-faster"></a>
+Is it faster?</h2>
+<p>That depends on the scene. We measured both versions at 1920x1080 on a laptop with an RTX 4060:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_opengl.html" title="9. A renderer from scratch (OpenGL)">OpenGL</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_vulkan.html" title="9a. The same renderer in Vulkan">Vulkan</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_dx12.html" title="9b. The same renderer in DirectX 12">DirectX 12</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">Software</a>  </th><th class="markdownTableHeadNone">CUDA (this page)  </th></tr>
+<th class="markdownTableHeadNone">Cubes  </th><th class="markdownTableHeadNone">Processor  </th><th class="markdownTableHeadNone">Graphics card  </th><th class="markdownTableHeadNone">Copying the picture back  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Drawing code  </td><td class="markdownTableBodyNone">~680 lines  </td><td class="markdownTableBodyNone">~750  </td><td class="markdownTableBodyNone">~730  </td><td class="markdownTableBodyNone">~450  </td><td class="markdownTableBodyNone">~650 (incl. the CPU fallback)  </td></tr>
+<td class="markdownTableBodyNone">12  </td><td class="markdownTableBodyNone">8.0 ms  </td><td class="markdownTableBodyNone">2.8 ms  </td><td class="markdownTableBodyNone">1.2 ms  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Who rasterizes  </td><td class="markdownTableBodyNone">GPU hardware  </td><td class="markdownTableBodyNone">GPU hardware  </td><td class="markdownTableBodyNone">GPU hardware  </td><td class="markdownTableBodyNone">one CPU core  </td><td class="markdownTableBodyNone">GPU, our kernel  </td></tr>
+<td class="markdownTableBodyNone">100  </td><td class="markdownTableBodyNone">43 ms  </td><td class="markdownTableBodyNone">20 ms  </td><td class="markdownTableBodyNone">1.4 ms  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Frame goes through CPU memory  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">yes (copied back every frame)  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Extra setup  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">Vulkan driver  </td><td class="markdownTableBodyNone">Windows SDK  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">CUDA toolkit, NVIDIA GPU  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Pick it when  </td><td class="markdownTableBodyNone">fast results  </td><td class="markdownTableBodyNone">the engine's window  </td><td class="markdownTableBodyNone">Windows only  </td><td class="markdownTableBodyNone">learning, no GPU  </td><td class="markdownTableBodyNone">you already have per-pixel CUDA work (ray marching, simulation) and want it on screen  </td></tr>
+<td class="markdownTableBodyNone">1,000  </td><td class="markdownTableBodyNone">357 ms  </td><td class="markdownTableBodyNone">385 ms  </td><td class="markdownTableBodyNone">1.3 ms  </td></tr>
 </table>
+<p>(Another program was using the card at the time, so yours may do better.)</p>
+<p>With a few cubes the card is well ahead. With a thousand it isn't, and the kernel is to blame. Each pixel looks at <em>every</em> triangle, even those on the other side of the screen, while the processor version only visits the pixels near each triangle.</p>
+<p>Real renderers sort the triangles into screen tiles first, so that each pixel only has to look at the ones nearby. If you want a challenge, that's the one to try.</p>
+<p>You may also wonder about copying the picture back, since it's going to the screen anyway. CUDA can write directly into an OpenGL or Vulkan image and save that trip. Look for <em>graphics interoperability</em> in the <a href="https://docs.nvidia.com/cuda/">CUDA documentation</a>.</p>
+<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> The two versions aren't identical down to the last pixel. In our test scene 2 out of 2 million were different, both on the edge of a cube. The card rounds a little differently when it multiplies and adds in one step. Keep that in mind if you write a test that compares the pictures.  </div> </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
@@ -442,7 +377,7 @@ Compared with the others</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

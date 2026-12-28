@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -150,7 +150,7 @@ Inheritance diagram for toast::Extension:</div>
 <li>The library loads; reflected node types are registered.</li>
 <li>The instance is created with <span class="tt">new</span>, then <a class="el" href="#a14133ff6a822257e175c2fe493443bd1" title="Called once, right after the library loads, register things here.">init()</a>.</li>
 <li><a class="el" href="#a7eefb4201af6ef10308857eb579c6008" title="Called when a project has been opened and the world exists.">load()</a> once a project is open (straight away after a hot reload if one is).</li>
-<li><a class="el" href="#a15e684a9b715b6369d9a6df894b3b5e5" title="Called after the engine creates its window (SDL, Vulkan-capable).">windowCreated()</a> when the engine opens its window, if it does.</li>
+<li><a class="el" href="#a15e684a9b715b6369d9a6df894b3b5e5" title="Called after the engine creates its window.">windowCreated()</a> when the engine opens its window, if it does.</li>
 <li>Every frame: <a class="el" href="#a1f6efc590cc1a152a0797c7324ae272a" title="Called every frame after events are dispatched and before nodes tick.">earlyTick()</a>, <a class="el" href="#a8e1995b46a1c776622c0ab51b3a004f0" title="Called once per fixed step of the accumulator, after the nodes&#39; fixedTick().">fixedTick()</a> zero or more times, <a class="el" href="#aaa49cde1fd545aa4b688ea62e57f83ab" title="Called every frame after all node ticks, before the layer stack ticks.">tick()</a>.</li>
 <li><a class="el" href="#ab86cb0ee38c8b68ed7bd37d9c9760fe5" title="Called when the project closes, or before this extension is unloaded while a project is open.">unload()</a> when the project closes or before a reload.</li>
 <li><a class="el" href="#a225f7ea76bd364f0c7f6734b0dbc3fde" title="Called last, just before the instance is deleted and the library freed.">destroy()</a>, then the instance is deleted and the library freed.</li>
@@ -309,10 +309,10 @@ Inheritance diagram for toast::Extension:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called after the engine creates its window (SDL, Vulkan-capable). </p>
-<p>The place for a renderer to create its surface. The window stays hidden until every extension has returned from this hook (except on Wayland, which can't show a window again), so you can set it up before the first frame shows. Call <span class="tt"><a class="el" href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688" title="Keeps the window hidden after creation until show() is called.">window::holdReveal()</a></span> here to keep it hidden longer, and <span class="tt"><a class="el" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c" title="Shows the window, cancels holdReveal().">window::show()</a></span> when you're ready. </p>
+<p>Called after the engine creates its window. </p>
+<p>The place for a renderer to create its surface, context or swapchain. The window is a Vulkan one unless somebody asked for another kind in <a class="el" href="#a14133ff6a822257e175c2fe493443bd1" title="Called once, right after the library loads, register things here.">init()</a>, see <span class="tt"><a class="el" href="window_8hpp.html#a4341e5da0f64338dcd33e5b413012e00" title="Asks for a window that OpenGL can draw into.">window::requestOpenGL()</a></span> and <span class="tt"><a class="el" href="window_8hpp.html#acf02670a7d04297cd985b22dff6b0f4d" title="Asks for a window with no graphics API attached.">window::requestPlain()</a></span>. It stays hidden until every extension has returned from this hook (except on Wayland, which can't show a window again), so you can set it up before the first frame shows. Call <span class="tt"><a class="el" href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688" title="Keeps the window hidden after creation until show() is called.">window::holdReveal()</a></span> here to keep it hidden longer, and <span class="tt"><a class="el" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c" title="Shows the window, cancels holdReveal().">window::show()</a></span> when you're ready. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00288">288</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00290">290</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -343,7 +343,7 @@ Inheritance diagram for toast::Extension:</div>
 
 <p>Reimplemented in <a class="el" href="classdiscord_1_1DiscordExtension.html#aedccd2a5f5788245dc6a45a4b8ceb2fa">discord::DiscordExtension</a>, <a class="el" href="classinput_1_1InputExtension.html#a682f5077aaee4907f25fb531c7f597d5">input::InputExtension</a>, and <a class="el" href="classsteam_1_1SteamExtension.html#a120a91144038951ea265a0ab2199a3b2">steam::SteamExtension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00293">293</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00295">295</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -374,7 +374,7 @@ Inheritance diagram for toast::Extension:</div>
 
 <p>Reimplemented in <a class="el" href="classaudio_1_1__detail_1_1AudioExtension.html#a07cf800a2756ca0b09530ec24c7e11d8">audio::_detail::AudioExtension</a>, <a class="el" href="classeditor_1_1EditorExtension.html#ad70ebb448017f672e769b4a1dc0e8568">editor::EditorExtension</a>, and <a class="el" href="classinput_1_1InputExtension.html#adf16d4beb0a037099f344a0fd206998a">input::InputExtension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00298">298</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00300">300</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -404,7 +404,7 @@ Inheritance diagram for toast::Extension:</div>
 <p>Called once per fixed step of the accumulator, after the nodes' <a class="el" href="#a8e1995b46a1c776622c0ab51b3a004f0" title="Called once per fixed step of the accumulator, after the nodes&#39; fixedTick().">fixedTick()</a>. </p>
 <p>Zero, one or several times per frame depending on frame time. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00305">305</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00307">307</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -435,7 +435,7 @@ Inheritance diagram for toast::Extension:</div>
 
 <p>Reimplemented in <a class="el" href="classaudio_1_1__detail_1_1AudioExtension.html#a879f8ad1dcfc9df91e99ca5a0f3502d5">audio::_detail::AudioExtension</a>, <a class="el" href="classdiscord_1_1DiscordExtension.html#afad7156d3eacab453b29ee863efd4572">discord::DiscordExtension</a>, <a class="el" href="classeditor_1_1EditorExtension.html#af72fa512f4b340886c951fa581588700">editor::EditorExtension</a>, <a class="el" href="classinput_1_1InputExtension.html#a0f9cac5ac52d767301e7687b75cf60ac">input::InputExtension</a>, and <a class="el" href="classsteam_1_1SteamExtension.html#aa0c41d9be198b9a7306c4dc0de3b9ee6">steam::SteamExtension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00310">310</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00312">312</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +467,7 @@ Inheritance diagram for toast::Extension:</div>
 
 <p>Reimplemented in <a class="el" href="classaudio_1_1__detail_1_1AudioExtension.html#aac41dd1d9199a44b963e2ec124935f31">audio::_detail::AudioExtension</a>, <a class="el" href="classdiscord_1_1DiscordExtension.html#aff50771519648af14597309c248b5711">discord::DiscordExtension</a>, <a class="el" href="classeditor_1_1EditorExtension.html#a5efc1dcc5b108f9c837f95744ee4767f">editor::EditorExtension</a>, <a class="el" href="classinput_1_1InputExtension.html#aa29be53ff33c5692655b56924c4ecde0">input::InputExtension</a>, and <a class="el" href="classsteam_1_1SteamExtension.html#a2eef883a720c8ece5bcea47fc0f1ba8b">steam::SteamExtension</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00318">318</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00320">320</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -486,7 +486,7 @@ Inheritance diagram for toast::Extension:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>toast</b></li><li class="navelem"><a href="classtoast_1_1Extension.html">Extension</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

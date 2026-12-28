@@ -1,6 +1,7 @@
 var dir_347a39eb90cc3c228f6dc5e33d09c6d8 =
 [
     [ "camera_view.hpp", "camera__view_8hpp.html", "camera__view_8hpp" ],
+    [ "capture_hooks.hpp", "capture__hooks_8hpp.html", "capture__hooks_8hpp" ],
     [ "editor_camera.cpp", "editor__camera_8cpp.html", null ],
     [ "editor_camera.hpp", "editor__camera_8hpp.html", null ],
     [ "editor_extension.cpp", "editor__extension_8cpp.html", "editor__extension_8cpp" ],

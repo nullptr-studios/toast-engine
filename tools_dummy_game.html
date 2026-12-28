@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tools_dummy_ga
   <div class="headertitle"><div class="title">The dummy game </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><span class="tt">tools/dummy_game</span> is the smallest extension we could write that still touches every kind of reflected type once. It's built with the engine, it lands in the build folder as <span class="tt">com_toast_dummy.dll</span>, and it exists so that a fresh engine build always comes with one extension that's known to work. When your own extension won't load, try the dummy game against the same SDK. If it loads, the problem is in your extension. If it doesn't, it's in the SDK or the engine.</p>
+<div class="textblock"><p><span class="tt">tools/dummy_game</span> is the smallest extension we could write that still touches every kind of reflected type once. <span class="tt">xmake build dummy_game</span> in the engine repo builds it into the build folder as <span class="tt">com_toast_dummy.dll</span>, and so does <span class="tt">xmake build -a</span>. The SDKs we release don't have it. It exists so there's always one extension that's known to work. When your own extension won't load, try the dummy game against the same SDK. If it loads, the problem is in your extension. If it doesn't, it's in the SDK or the engine.</p>
 <p>It's also a compact example to read. Two files, about 250 lines with comments: <span class="tt">src/dummy/dummy.hpp</span> and <span class="tt">src/dummy/dummy.cpp</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="whats-in-it"></a>
 What's in it</h2>
@@ -175,7 +175,7 @@ Loading it in a project</h2>
 <div class="line">    &quot;C:/Users/you/Dev/toast-engine/tools/dummy_game&quot;,</div>
 <div class="line">]</div>
 </div><!-- fragment --><p>The engine builds it into the project's extension cache and loads it. A <span class="tt">Counter</span> node is then in the node picker, <span class="tt">Note</span> appears in the asset browser's Create menu, and the two Lua functions exist under <span class="tt">dummy</span>.</p>
-<p>When the editor builds a game, it skips anything in the SDK whose name starts with <span class="tt">com_toast_dummy</span>, the same way it skips the packer and the reflection generator, so the copy in the SDK never ends up in a shipped game by accident. The same filter runs over extension files, so even a project that depends on it ships without it. It's a test extension; don't build a game on it.</p>
+<p>When the editor builds a game, it skips anything in the SDK whose name starts with <span class="tt">com_toast_dummy</span>, the same way it skips the packer and the reflection generator, so a copy in your build folder never ends up in a shipped game by accident. The same filter runs over extension files, so even a project that depends on it ships without it. It's a test extension; don't build a game on it.</p>
 <p>The generated stubs (<span class="tt">reflect/dummy_game/types.d.lua</span> in the build folder) are a good place to see what the language server learns from those types:</p>
 <div class="fragment"><div class="line">---@class Score</div>
 <div class="line">---@field points integer</div>
@@ -209,7 +209,7 @@ Loading it in a project</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="tools.html">Tools</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

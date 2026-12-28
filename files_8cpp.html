@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -134,6 +134,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('files_8cpp.htm
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="files_8hpp_source.html">files.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="registry_8hpp_source.html">registry.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="text_8hpp_source.html">text.hpp</a>&quot;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/charconv.html">charconv</a>&gt;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/fstream.html">fstream</a>&gt;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/sstream.html">sstream</a>&gt;</code><br />
@@ -207,7 +208,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The tidied number </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00029">29</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00030">30</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/from_chars.html">std::from_chars()</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/to_chars.html">std::to_chars()</a>.</p>
 <div class="dynheader">
@@ -251,7 +252,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The document node </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00050">50</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00051">51</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/types/is_same.html">std::is_same_v</a>, and <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/variant/visit.html">std::visit()</a>.</p>
 <div class="dynheader">
@@ -294,7 +295,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A node, or an array of nodes for a list </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00075">75</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00076">76</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 <p class="reference">References <a class="elRef" href="https://en.cppreference.com/w/cpp/utility/variant/get_if.html">std::get_if()</a>.</p>
 <div class="dynheader">
@@ -342,7 +343,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The numbers as floats, or nothing if the length or any element is wrong </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00092">92</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00093">93</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -384,7 +385,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The value, or nothing if the node doesn't fit </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00116">116</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00117">117</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -431,7 +432,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The value, or nothing if the node or any element doesn't fit </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00150">150</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00151">151</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +468,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>E.g. <span class="tt">{"hot_reload", "enabled"}</span> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00173">173</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00174">174</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -508,7 +509,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The node, or null if any key on the way is missing or isn't a table </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00193">193</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00194">194</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -555,7 +556,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00219">219</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00220">220</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="node_8hpp_source.html#l00072">child</a>.</p>
 
@@ -597,7 +598,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00237">237</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00238">238</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -633,7 +634,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ok with the document, or corrupt with the decoder's message if it fails or isn't an object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00269">269</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00270">270</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -669,7 +670,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its contents; empty if it can't be opened </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00284">284</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="files_8cpp_source.html#l00285">285</a> of file <a class="el" href="files_8cpp_source.html">files.cpp</a>.</p>
 
 </div>
 </div>
@@ -688,7 +689,7 @@ Here is the call graph for this function:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>settings</b></li><li class="navelem"><a href="files_8cpp.html">files.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

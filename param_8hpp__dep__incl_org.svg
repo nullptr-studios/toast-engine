@@ -56,20 +56,20 @@
 </a>
 </g>
 </g>
-<!-- Node22 -->
-<g id="Node000022" class="node">
-<title>Node22</title>
-<g id="a_Node000022"><a xlink:href="registry_8hpp.html" target="_top" xlink:title="The settings Registry.">
+<!-- Node23 -->
+<g id="Node000023" class="node">
+<title>Node23</title>
+<g id="a_Node000023"><a xlink:href="registry_8hpp.html" target="_top" xlink:title="The settings Registry.">
 <polygon fill="#fff0f0" stroke="red" points="2105.25,-103 1969.25,-103 1969.25,-69.5 2105.25,-69.5 2105.25,-103"/>
 <text xml:space="preserve" text-anchor="start" x="1977.25" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/settings</text>
 <text xml:space="preserve" text-anchor="middle" x="2037.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/registry.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node22 -->
-<g id="edge19_Node000001_Node000022" class="edge">
-<title>Node1&#45;&gt;Node22</title>
-<g id="a_edge19_Node000001_Node000022"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node23 -->
+<g id="edge19_Node000001_Node000023" class="edge">
+<title>Node1&#45;&gt;Node23</title>
+<g id="a_edge19_Node000001_Node000023"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2037.25,-196.87C2037.25,-168.79 2037.25,-126.07 2037.25,-103.13"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2033.75,-196.75 2037.25,-206.75 2040.75,-196.75 2033.75,-196.75"/>
 </a>
@@ -182,7 +182,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="project_8hpp.html" target="_top" xlink:title="The project file (&lt;name&gt;.toast) and the engine&#39;s project and gameplay param groups.">
+<g id="a_Node000020"><a xlink:href="project_8hpp.html" target="_top" xlink:title="The project file (&lt;name&gt;.toast) and the engine&#39;s project, gameplay and window param groups.">
 <polygon fill="#fff0f0" stroke="red" points="934.25,-103 798.25,-103 798.25,-69.5 934.25,-69.5 934.25,-103"/>
 <text xml:space="preserve" text-anchor="start" x="806.25" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/settings</text>
 <text xml:space="preserve" text-anchor="middle" x="866.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/project.hpp</text>
@@ -198,151 +198,151 @@
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node22 -->
-<g id="edge9_Node000002_Node000022" class="edge">
-<title>Node2&#45;&gt;Node22</title>
-<g id="a_edge9_Node000002_Node000022"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node23 -->
+<g id="edge9_Node000002_Node000023" class="edge">
+<title>Node2&#45;&gt;Node23</title>
+<g id="a_edge9_Node000002_Node000023"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1161.82,-153.86C1316.35,-151.29 1667.61,-141.35 1960.25,-103 1963.09,-102.63 1965.98,-102.21 1968.9,-101.76"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1162.05,-150.36 1152.1,-154.01 1162.16,-157.35 1162.05,-150.36"/>
 </a>
 </g>
 </g>
-<!-- Node28 -->
-<g id="Node000028" class="node">
-<title>Node28</title>
-<g id="a_Node000028"><a xlink:href="time__params_8hpp.html" target="_top" xlink:title="The time settings grou.">
+<!-- Node29 -->
+<g id="Node000029" class="node">
+<title>Node29</title>
+<g id="a_Node000029"><a xlink:href="time__params_8hpp.html" target="_top" xlink:title="The time settings grou.">
 <polygon fill="#fff0f0" stroke="red" points="1072,-103 952.5,-103 952.5,-69.5 1072,-69.5 1072,-103"/>
 <text xml:space="preserve" text-anchor="start" x="960.5" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/time</text>
 <text xml:space="preserve" text-anchor="middle" x="1012.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">_params.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node28 -->
-<g id="edge11_Node000002_Node000028" class="edge">
-<title>Node2&#45;&gt;Node28</title>
-<g id="a_edge11_Node000002_Node000028"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node29 -->
+<g id="edge11_Node000002_Node000029" class="edge">
+<title>Node2&#45;&gt;Node29</title>
+<g id="a_edge11_Node000002_Node000029"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1057.62,-131C1048.05,-121.77 1037.33,-111.44 1028.72,-103.13"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1054.94,-133.28 1064.57,-137.7 1059.8,-128.24 1054.94,-133.28"/>
 </a>
 </g>
 </g>
-<!-- Node31 -->
-<g id="Node000031" class="node">
-<title>Node31</title>
-<g id="a_Node000031"><a xlink:href="world__params_8hpp.html" target="_top" xlink:title="Settings of the world group.">
+<!-- Node32 -->
+<g id="Node000032" class="node">
+<title>Node32</title>
+<g id="a_Node000032"><a xlink:href="world__params_8hpp.html" target="_top" xlink:title="Settings of the world group.">
 <polygon fill="#fff0f0" stroke="red" points="1214.25,-103 1090.25,-103 1090.25,-69.5 1214.25,-69.5 1214.25,-103"/>
 <text xml:space="preserve" text-anchor="start" x="1098.25" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">engine/src/toast/world</text>
 <text xml:space="preserve" text-anchor="middle" x="1152.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/world_params.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node31 -->
-<g id="edge12_Node000002_Node000031" class="edge">
-<title>Node2&#45;&gt;Node31</title>
-<g id="a_edge12_Node000002_Node000031"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node32 -->
+<g id="edge12_Node000002_Node000032" class="edge">
+<title>Node2&#45;&gt;Node32</title>
+<g id="a_edge12_Node000002_Node000032"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1106.88,-131C1116.45,-121.77 1127.17,-111.44 1135.78,-103.13"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1104.7,-128.24 1099.93,-137.7 1109.56,-133.28 1104.7,-128.24"/>
 </a>
 </g>
 </g>
-<!-- Node34 -->
-<g id="Node000034" class="node">
-<title>Node34</title>
-<g id="a_Node000034"><a xlink:href="editor__params_8hpp.html" target="_top" xlink:title="The editor&#39;s user settings (the editor.* group in Preferences).">
+<!-- Node35 -->
+<g id="Node000035" class="node">
+<title>Node35</title>
+<g id="a_Node000035"><a xlink:href="editor__params_8hpp.html" target="_top" xlink:title="The editor&#39;s user settings (the editor.* group in Preferences).">
 <polygon fill="#fff0f0" stroke="red" points="1388.38,-96.62 1232.12,-96.62 1232.12,-75.88 1388.38,-75.88 1388.38,-96.62"/>
 <text xml:space="preserve" text-anchor="middle" x="1310.25" y="-83.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/editor/editor_params.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node34 -->
-<g id="edge13_Node000002_Node000034" class="edge">
-<title>Node2&#45;&gt;Node34</title>
-<g id="a_edge13_Node000002_Node000034"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node35 -->
+<g id="edge13_Node000002_Node000035" class="edge">
+<title>Node2&#45;&gt;Node35</title>
+<g id="a_edge13_Node000002_Node000035"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1147.9,-135.32C1190.11,-122.82 1243.17,-107.11 1276.91,-97.12"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1146.91,-131.96 1138.31,-138.15 1148.9,-138.67 1146.91,-131.96"/>
 </a>
 </g>
 </g>
-<!-- Node47 -->
-<g id="Node000047" class="node">
-<title>Node47</title>
-<g id="a_Node000047"><a xlink:href="toast-discord_2src_2discord_2settings_8hpp.html" target="_top" xlink:title="The discord settings group.">
+<!-- Node48 -->
+<g id="Node000048" class="node">
+<title>Node48</title>
+<g id="a_Node000048"><a xlink:href="toast-discord_2src_2discord_2settings_8hpp.html" target="_top" xlink:title="The discord settings group.">
 <polygon fill="#fff0f0" stroke="red" points="1541.88,-103 1406.62,-103 1406.62,-69.5 1541.88,-69.5 1541.88,-103"/>
 <text xml:space="preserve" text-anchor="start" x="1414.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">toast&#45;discord/src/discord</text>
 <text xml:space="preserve" text-anchor="middle" x="1474.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/settings.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node47 -->
-<g id="edge14_Node000002_Node000047" class="edge">
-<title>Node2&#45;&gt;Node47</title>
-<g id="a_edge14_Node000002_Node000047"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node48 -->
+<g id="edge14_Node000002_Node000048" class="edge">
+<title>Node2&#45;&gt;Node48</title>
+<g id="a_edge14_Node000002_Node000048"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1161.77,-142.56C1225.55,-132.58 1317.3,-117.74 1397.25,-103 1400.2,-102.46 1403.22,-101.89 1406.26,-101.31"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1161.43,-139.07 1152.08,-144.08 1162.5,-145.99 1161.43,-139.07"/>
-</a>
-</g>
-</g>
-<!-- Node56 -->
-<g id="Node000056" class="node">
-<title>Node56</title>
-<g id="a_Node000056"><a xlink:href="audio__extension_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1679,-103 1559.5,-103 1559.5,-69.5 1679,-69.5 1679,-103"/>
-<text xml:space="preserve" text-anchor="start" x="1567.5" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">toast&#45;fmod/src/audio</text>
-<text xml:space="preserve" text-anchor="middle" x="1619.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/audio_extension.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node56 -->
-<g id="edge15_Node000002_Node000056" class="edge">
-<title>Node2&#45;&gt;Node56</title>
-<g id="a_edge15_Node000002_Node000056"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1161.92,-148.83C1255.55,-141.22 1415.39,-126.15 1551.25,-103 1553.88,-102.55 1556.56,-102.07 1559.26,-101.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1161.76,-145.34 1152.07,-149.63 1162.32,-152.31 1161.76,-145.34"/>
 </a>
 </g>
 </g>
 <!-- Node57 -->
 <g id="Node000057" class="node">
 <title>Node57</title>
-<g id="a_Node000057"><a xlink:href="input__params_8hpp.html" target="_top" xlink:title="The player settings of the input extension.">
+<g id="a_Node000057"><a xlink:href="audio__extension_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1679,-103 1559.5,-103 1559.5,-69.5 1679,-69.5 1679,-103"/>
+<text xml:space="preserve" text-anchor="start" x="1567.5" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">toast&#45;fmod/src/audio</text>
+<text xml:space="preserve" text-anchor="middle" x="1619.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/audio_extension.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node57 -->
+<g id="edge15_Node000002_Node000057" class="edge">
+<title>Node2&#45;&gt;Node57</title>
+<g id="a_edge15_Node000002_Node000057"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1161.92,-148.83C1255.55,-141.22 1415.39,-126.15 1551.25,-103 1553.88,-102.55 1556.56,-102.07 1559.26,-101.55"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1161.76,-145.34 1152.07,-149.63 1162.32,-152.31 1161.76,-145.34"/>
+</a>
+</g>
+</g>
+<!-- Node58 -->
+<g id="Node000058" class="node">
+<title>Node58</title>
+<g id="a_Node000058"><a xlink:href="input__params_8hpp.html" target="_top" xlink:title="The player settings of the input extension.">
 <polygon fill="#fff0f0" stroke="red" points="1811.38,-103 1697.12,-103 1697.12,-69.5 1811.38,-69.5 1811.38,-103"/>
 <text xml:space="preserve" text-anchor="start" x="1705.12" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">toast&#45;input/src/input</text>
 <text xml:space="preserve" text-anchor="middle" x="1754.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/input_params.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node57 -->
-<g id="edge16_Node000002_Node000057" class="edge">
-<title>Node2&#45;&gt;Node57</title>
-<g id="a_edge16_Node000002_Node000057"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node58 -->
+<g id="edge16_Node000002_Node000058" class="edge">
+<title>Node2&#45;&gt;Node58</title>
+<g id="a_edge16_Node000002_Node000058"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1161.61,-151.75C1277.82,-146.5 1500.85,-133.19 1688.25,-103 1691.04,-102.55 1693.89,-102.05 1696.76,-101.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1161.71,-148.24 1151.87,-152.18 1162.02,-155.23 1161.71,-148.24"/>
 </a>
 </g>
 </g>
-<!-- Node64 -->
-<g id="Node000064" class="node">
-<title>Node64</title>
-<g id="a_Node000064"><a xlink:href="toast-steamworks_2src_2steam_2settings_8hpp.html" target="_top" xlink:title="The steam settings group.">
+<!-- Node65 -->
+<g id="Node000065" class="node">
+<title>Node65</title>
+<g id="a_Node000065"><a xlink:href="toast-steamworks_2src_2steam_2settings_8hpp.html" target="_top" xlink:title="The steam settings group.">
 <polygon fill="#fff0f0" stroke="red" points="1951.12,-103 1829.38,-103 1829.38,-69.5 1951.12,-69.5 1951.12,-103"/>
 <text xml:space="preserve" text-anchor="start" x="1837.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">toast&#45;steamworks/src</text>
 <text xml:space="preserve" text-anchor="middle" x="1890.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/steam/settings.hpp</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node64 -->
-<g id="edge17_Node000002_Node000064" class="edge">
-<title>Node2&#45;&gt;Node64</title>
-<g id="a_edge17_Node000002_Node000064"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node65 -->
+<g id="edge17_Node000002_Node000065" class="edge">
+<title>Node2&#45;&gt;Node65</title>
+<g id="a_edge17_Node000002_Node000065"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1162.03,-153.11C1297.85,-149.43 1582.4,-137.89 1820.25,-103 1823.08,-102.58 1825.98,-102.12 1828.89,-101.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1161.95,-149.61 1152.05,-153.37 1162.14,-156.6 1161.95,-149.61"/>
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node19 -->
-<g id="edge10_Node000022_Node000019" class="edge">
-<title>Node22&#45;&gt;Node19</title>
-<g id="a_edge10_Node000022_Node000019"><a xlink:title=" ">
+<!-- Node23&#45;&gt;Node19 -->
+<g id="edge10_Node000023_Node000019" class="edge">
+<title>Node23&#45;&gt;Node19</title>
+<g id="a_edge10_Node000023_Node000019"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2037.25,-57.81C2037.25,-49.59 2037.25,-40.84 2037.25,-33.63"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2033.75,-57.74 2037.25,-67.74 2040.75,-57.74 2033.75,-57.74"/>
 </a>

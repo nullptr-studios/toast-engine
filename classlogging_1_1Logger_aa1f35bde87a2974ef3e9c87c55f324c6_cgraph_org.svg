@@ -53,19 +53,19 @@
 </a>
 </g>
 </g>
-<!-- Node20 -->
-<g id="Node000020" class="node">
-<title>Node20</title>
-<g id="a_Node000020"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/thread/yield.html#" xlink:title=" ">
+<!-- Node22 -->
+<g id="Node000022" class="node">
+<title>Node22</title>
+<g id="a_Node000022"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/thread/yield.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="460.88,-20.75 339.12,-20.75 339.12,0 460.88,0 460.88,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="400" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::this_thread::yield</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node20 -->
-<g id="edge3_Node000002_Node000020" class="edge">
-<title>Node2&#45;&gt;Node20</title>
-<g id="a_edge3_Node000002_Node000020"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node22 -->
+<g id="edge3_Node000002_Node000022" class="edge">
+<title>Node2&#45;&gt;Node22</title>
+<g id="a_edge3_Node000002_Node000022"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M292.33,-22.68C303.71,-21.36 315.76,-19.97 327.51,-18.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="327.62,-22.13 337.15,-17.51 326.81,-15.18 327.62,-22.13"/>
 </a>

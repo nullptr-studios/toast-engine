@@ -107,6 +107,7 @@ var classtoast_1_1Workspace =
     [ "m_editor_camera", "classtoast_1_1Workspace.html#ad1016388a17f4df996e70c74fcae8d05", null ],
     [ "m_editor_camera_controller", "classtoast_1_1Workspace.html#a002b651a6fee7dd613bbf4921ea72131", null ],
     [ "m_history", "classtoast_1_1Workspace.html#a1582d94e158466aec21cb34900287803", null ],
+    [ "m_capture_depth", "classtoast_1_1Workspace.html#ae27ca40f82d5517f807e6b627db19ff6", null ],
     [ "m_enabled_changes_mutex", "classtoast_1_1Workspace.html#a2d71b8868cc09d290a4dd6b165e93737", null ],
     [ "m_enabled_changes", "classtoast_1_1Workspace.html#a661570e2f34aed8a11e9ff6d3c8b4ee2", null ],
     [ "m_gizmo_mouse_pos", "classtoast_1_1Workspace.html#a051c241c7f9611b6e06756c2bb08cc26", null ],

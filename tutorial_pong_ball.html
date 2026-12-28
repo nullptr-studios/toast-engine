@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -289,8 +289,8 @@ One fixed step</h2>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// fixedDelta, not Time::delta(): this may run twice in one frame, or not at all</span></div>
-<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> step = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="classtoast_1_1Accumulator.html#a9ea698f97c586a462a46d87bb5c23147">toast::Accumulator::fixedDelta</a>());</div>
-<div class="line">    glm::vec3 <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/next.html">next</a> = m_current + velocity * step;</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="classtoast_1_1Accumulator.html#a9ea698f97c586a462a46d87bb5c23147">toast::Accumulator::fixedDelta</a>());</div>
+<div class="line">    glm::vec3 <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/next.html">next</a> = m_current + velocity * <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#ae253d5cc78ad714222bd44fc1237e7e7a2764ca9d34e90313978d044f27ae433b">step</a>;</div>
 <div class="line"> </div>
 <div class="line">    bounceOffWalls(next);</div>
 <div class="line">    <span class="keywordflow">if</span> (!bounceOffPaddle(left_paddle, next)) {</div>
@@ -390,14 +390,14 @@ Bouncing off a paddle</h2>
 <div class="line">    <span class="comment">// A swept test instead of an overlap test: at 24 m/s and 60 steps a second the ball moves</span></div>
 <div class="line">    <span class="comment">// 0.4 m per step, more than the paddle is thick, so it could jump clean over it.</span></div>
 <div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> face = <a class="code hl_enumvalue" href="group__api__editor__native.html#gga97503304f8d31e85c7550dbe2d54ef47aadb115059e28d960fa8badfac5516667">center</a>.x + side * (half.x + radius);</div>
-<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> before = (m_current.x - face) * side;</div>
-<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> after = (<a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/next.html">next</a>.x - face) * side;</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> <a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba2f44417567bc123bd7c60de8c2a2b444">before</a> = (m_current.x - face) * side;</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> <a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba632a2406bbcbcd553eec45ac14b40a0a">after</a> = (<a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/next.html">next</a>.x - face) * side;</div>
 <div class="line">    <span class="keywordflow">if</span> (before &lt; 0.0F || after &gt;= 0.0F) {</div>
 <div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;    <span class="comment">// didn&#39;t cross the face this step</span></div>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// where along the step it crossed, and how high it was at that moment</span></div>
-<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> t = before / (before - after);</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> t = <a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba2f44417567bc123bd7c60de8c2a2b444">before</a> / (<a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba2f44417567bc123bd7c60de8c2a2b444">before</a> - <a class="code hl_enumvalue" href="capture__hooks_8hpp.html#a0b7e18cf905ae7358e7016066dc6cb1ba632a2406bbcbcd553eec45ac14b40a0a">after</a>);</div>
 <div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> z = m_current.z + (<a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/next.html">next</a>.z - m_current.z) * t;</div>
 <div class="line">    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> offset = (z - <a class="code hl_enumvalue" href="group__api__editor__native.html#gga97503304f8d31e85c7550dbe2d54ef47aadb115059e28d960fa8badfac5516667">center</a>.z) / (half.z + radius);    <span class="comment">// -1 bottom end, 0 middle, 1 top end</span></div>
 <div class="line">    <span class="keywordflow">if</span> (std::abs(offset) &gt; 1.0F) {</div>
@@ -552,7 +552,7 @@ The ball on its way back across the court (1) and its read-only Velocity field f
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li><li class="navelem"><a href="tutorial_pong.html">Make a game: Pong</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

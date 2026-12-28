@@ -1,0 +1,24 @@
+<map id="engine/src/toast/scripting/debug/debug_layout.hpp" name="engine/src/toast/scripting/debug/debug_layout.hpp">
+<area shape="rect" id="Node000001" title="The memory toast&#45;dap reads from a frozen process." alt="" coords="463,5,648,50"/>
+<area shape="rect" id="Node000002" href="$debug__block_8hpp.html" title="What the debugger can read about scripts while a native debugger has the whole process frozen." alt="" coords="463,98,648,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="557,63,558,99,553,96,554,68"/>
+<area shape="rect" id="Node000003" href="$debug__block_8cpp.html" title=" " alt="" coords="5,283,191,328"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="488,148,379,193,152,285,150,280,377,188,483,150"/>
+<area shape="rect" id="Node000004" href="$debug__host_8cpp.html" title=" " alt="" coords="215,283,400,328"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="505,150,441,193,381,241,331,285,328,281,377,237,438,188,500,152"/>
+<area shape="rect" id="Node000005" href="$debug__server_8cpp.html" title=" " alt="" coords="775,191,960,235"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="645,145,795,190,790,190,644,150"/>
+<area shape="rect" id="Node000006" href="$lua__debugger_8cpp.html" title=" " alt="" coords="424,283,609,328"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="492,150,470,170,454,192,448,213,454,234,469,260,490,284,485,282,465,263,449,236,442,213,449,189,466,167,488,152"/>
+<area shape="rect" id="Node000007" href="$lua_8hpp.html" title="The extension&#45;facing Lua binding API: namespaces, functions, values, enums, classes and node/asset ho..." alt="" coords="463,191,648,235"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="557,156,558,192,553,189,554,160"/>
+<area shape="rect" id="Node000022" href="$lua__util_8cpp.html" title=" " alt="" coords="633,283,819,328"/>
+<area shape="poly" id="edge12_Node000002_Node000022" title=" " alt="" coords="611,148,638,167,663,189,697,237,720,284,715,282,692,239,659,192,635,171,610,154"/>
+<area shape="rect" id="Node000014" href="$node__proxy_8cpp.html" title=" " alt="" coords="843,283,1028,328"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="617,147,697,188,731,211,765,233,820,259,876,283,870,282,818,264,762,238,728,216,694,193,616,152"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="448,238,203,286,192,288,190,283,201,281,447,233"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="484,241,367,285,366,280,479,242"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="542,248,527,285,524,281,538,251"/>
+<area shape="poly" id="edge10_Node000007_Node000022" title=" " alt="" coords="610,240,688,283,683,283,609,246"/>
+<area shape="poly" id="edge11_Node000007_Node000014" title=" " alt="" coords="661,237,847,283,842,283,661,242"/>
+</map>

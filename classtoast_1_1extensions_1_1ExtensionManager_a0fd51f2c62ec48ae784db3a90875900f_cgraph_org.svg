@@ -421,19 +421,19 @@
 </a>
 </g>
 </g>
-<!-- Node50 -->
-<g id="Node000050" class="node">
-<title>Node50</title>
-<g id="a_Node000050"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
+<!-- Node51 -->
+<g id="Node000051" class="node">
+<title>Node51</title>
+<g id="a_Node000051"><a target="_parent" xlink:href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html#" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="785.5,-1076.12 683.25,-1076.12 683.25,-1055.38 785.5,-1055.38 785.5,-1076.12"/>
 <text xml:space="preserve" text-anchor="middle" x="734.38" y="-1062.62" font-family="Helvetica,sans-Serif" font-size="10.00">std::make_unique</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node50 -->
-<g id="edge7_Node000003_Node000050" class="edge">
-<title>Node3&#45;&gt;Node50</title>
-<g id="a_edge7_Node000003_Node000050"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node51 -->
+<g id="edge7_Node000003_Node000051" class="edge">
+<title>Node3&#45;&gt;Node51</title>
+<g id="a_edge7_Node000003_Node000051"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M564.73,-1228.56C574.41,-1224.74 583.98,-1220.17 592.5,-1214.75 648.06,-1179.4 696.88,-1117.34 719.69,-1085.63"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="722.38,-1087.89 725.29,-1077.71 716.66,-1083.86 722.38,-1087.89"/>
 </a>
@@ -602,20 +602,20 @@
 </a>
 </g>
 </g>
-<!-- Node49 -->
-<g id="Node000049" class="node">
-<title>Node49</title>
-<g id="a_Node000049"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" target="_top" xlink:title="Frees the library if one is loaded, anything still pointing into it is now dangling.">
+<!-- Node50 -->
+<g id="Node000050" class="node">
+<title>Node50</title>
+<g id="a_Node000050"><a xlink:href="classtoast_1_1extensions_1_1Library.html#a26c5ea04e583ee9b5081a55a53cd255d" target="_top" xlink:title="Frees the library if one is loaded, anything still pointing into it is now dangling.">
 <polygon fill="#fff0f0" stroke="red" points="787.38,-1487.5 681.38,-1487.5 681.38,-1454 787.38,-1454 787.38,-1487.5"/>
 <text xml:space="preserve" text-anchor="start" x="689.38" y="-1474" font-family="Helvetica,sans-Serif" font-size="10.00">toast::extensions::</text>
 <text xml:space="preserve" text-anchor="middle" x="734.38" y="-1461.25" font-family="Helvetica,sans-Serif" font-size="10.00">Library::unload</text>
 </a>
 </g>
 </g>
-<!-- Node65&#45;&gt;Node49 -->
-<g id="edge32_Node000065_Node000049" class="edge">
-<title>Node65&#45;&gt;Node49</title>
-<g id="a_edge32_Node000065_Node000049"><a xlink:title=" ">
+<!-- Node65&#45;&gt;Node50 -->
+<g id="edge32_Node000065_Node000050" class="edge">
+<title>Node65&#45;&gt;Node50</title>
+<g id="a_edge32_Node000065_Node000050"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M511.11,-1332.91C531.93,-1360.8 577.05,-1415.77 628.5,-1444.75 641.2,-1451.9 655.85,-1457.11 670.1,-1460.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="668.86,-1464.19 679.41,-1463.16 670.52,-1457.39 668.86,-1464.19"/>
 </a>
@@ -821,10 +821,10 @@
 </a>
 </g>
 </g>
-<!-- Node84&#45;&gt;Node50 -->
-<g id="edge71_Node000084_Node000050" class="edge">
-<title>Node84&#45;&gt;Node50</title>
-<g id="a_edge71_Node000084_Node000050"><a xlink:title=" ">
+<!-- Node84&#45;&gt;Node51 -->
+<g id="edge71_Node000084_Node000051" class="edge">
+<title>Node84&#45;&gt;Node51</title>
+<g id="a_edge71_Node000084_Node000051"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M283.81,-540.81C307.31,-606.83 391.69,-842.42 403.25,-854.75 466.45,-922.14 515.03,-890.42 592.5,-940.75 641.52,-972.6 690.78,-1020.93 716.04,-1047.19"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="713.18,-1049.26 722.61,-1054.09 718.25,-1044.44 713.18,-1049.26"/>
 </a>

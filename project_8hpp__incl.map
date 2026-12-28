@@ -1,5 +1,5 @@
 <map id="engine/src/toast/settings/project.hpp" name="engine/src/toast/settings/project.hpp">
-<area shape="rect" id="Node000001" title="The project file (&lt;name&gt;.toast) and the engine&#39;s project and gameplay param groups." alt="" coords="680,5,861,50"/>
+<area shape="rect" id="Node000001" title="The project file (&lt;name&gt;.toast) and the engine&#39;s project, gameplay and window param groups." alt="" coords="680,5,861,50"/>
 <area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/array.html" title=" " alt="" coords="88,249,144,277"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="677,38,473,63,375,80,306,100,254,131,207,168,167,206,138,239,134,235,164,203,204,164,251,126,304,96,374,75,473,57,682,35"/>
 <area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/filesystem.html" title=" " alt="" coords="1111,98,1200,126"/>

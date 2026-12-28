@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -303,16 +303,16 @@ Adding commands from an extension</h2>
 <div class="line">            .description = <span class="stringliteral">&quot;Looks up an asset, or frees unused ones&quot;</span>,</div>
 <div class="line">            .run = assetCommand,</div>
 <div class="line">            .complete = [](std::string_view typed) {</div>
-<div class="line">                std::vector&lt;toast::console::Entry&gt; out;</div>
+<div class="line">                std::vector&lt;toast::console::Entry&gt; <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;</div>
 <div class="line">                <span class="keywordflow">if</span> (typed.contains(<span class="charliteral">&#39; &#39;</span>)) {</div>
-<div class="line">                    <span class="keywordflow">return</span> out;    <span class="comment">// only the first argument is completed</span></div>
+<div class="line">                    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;    <span class="comment">// only the first argument is completed</span></div>
 <div class="line">                }</div>
 <div class="line">                <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">char</span>* word : {<span class="stringliteral">&quot;info&quot;</span>, <span class="stringliteral">&quot;free&quot;</span>}) {</div>
 <div class="line">                    <span class="keywordflow">if</span> (std::string_view(word).starts_with(typed)) {</div>
-<div class="line">                        out.push_back({.label = word, .insert = word, .kind = toast::console::EntryKind::value});</div>
+<div class="line">                        <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>.push_back({.label = word, .insert = word, .kind = toast::console::EntryKind::value});</div>
 <div class="line">                    }</div>
 <div class="line">                }</div>
-<div class="line">                <span class="keywordflow">return</span> out;</div>
+<div class="line">                <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">out</a>;</div>
 <div class="line">            },</div>
 <div class="line">        });</div>
 <div class="line">    }</div>
@@ -327,8 +327,9 @@ Adding commands from an extension</h2>
 <div class="ttc" id="acommands_8cpp_html_a9b6e067abf8a57c14b17875485640438"><div class="ttname"><a href="commands_8cpp.html#a9b6e067abf8a57c14b17875485640438">toast::console::addCommand</a></div><div class="ttdeci">auto addCommand(Command command) -&gt; bool</div><div class="ttdoc">Adds a console command, owned by the module that calls it.</div><div class="ttdef"><b>Definition</b> <a href="commands_8cpp_source.html#l00061">commands.cpp:61</a></div></div>
 <div class="ttc" id="acommands_8hpp_html"><div class="ttname"><a href="commands_8hpp.html">commands.hpp</a></div><div class="ttdoc">Console commands that extensions add themselves.</div></div>
 <div class="ttc" id="aextension_8hpp_html"><div class="ttname"><a href="extension_8hpp.html">extension.hpp</a></div><div class="ttdoc">What an extension is from the inside: the manifest, the context, the Extension class and TOAST_EXTENS...</div></div>
-<div class="ttc" id="aextension_8hpp_html_ad1b9d880606fdb35a6a123b668753762"><div class="ttname"><a href="extension_8hpp.html#ad1b9d880606fdb35a6a123b668753762">TOAST_EXTENSION</a></div><div class="ttdeci">#define TOAST_EXTENSION(Type)</div><div class="ttdoc">Declares Type as the extension class of this library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00391">extension.hpp:391</a></div></div>
+<div class="ttc" id="aextension_8hpp_html_ad1b9d880606fdb35a6a123b668753762"><div class="ttname"><a href="extension_8hpp.html#ad1b9d880606fdb35a6a123b668753762">TOAST_EXTENSION</a></div><div class="ttdeci">#define TOAST_EXTENSION(Type)</div><div class="ttdoc">Declares Type as the extension class of this library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00393">extension.hpp:393</a></div></div>
 <div class="ttc" id="aformat_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/utility/format/format.html">std::format</a></div><div class="ttdeci">T format(T... args)</div></div>
+<div class="ttc" id="alua__debugger_8hpp_html_afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275"><div class="ttname"><a href="lua__debugger_8hpp.html#afcae8510d1de09c8626553bae93d3bd0ac68271a63ddbc431c307beb7d2918275">scripting::debug::Step::out</a></div><div class="ttdeci">@ out</div><div class="ttdoc">Next line of a caller.</div><div class="ttdef"><b>Definition</b> <a href="lua__debugger_8hpp_source.html#l00077">lua_debugger.hpp:77</a></div></div>
 <div class="ttc" id="anamespaceevent_html_acc1fea9594558b1c16eb39d778a226e7"><div class="ttname"><a href="namespaceevent.html#acc1fea9594558b1c16eb39d778a226e7">event::send</a></div><div class="ttdeci">void send(Args &amp;&amp;... args) noexcept</div><div class="ttdoc">Queues an event of type T, built from args, for the next pollEvents().</div><div class="ttdef"><b>Definition</b> <a href="event_8inl_source.html#l00074">event.inl:74</a></div></div>
 <div class="ttc" id="areflect__node_8hpp_html_a16c33527d41077b39fa5026cf712e97dae37f0136aa3ffaf149b351f6a4c948e9"><div class="ttname"><a href="reflect__node_8hpp.html#a16c33527d41077b39fa5026cf712e97dae37f0136aa3ffaf149b351f6a4c948e9">toast::TickFunctionList::init</a></div><div class="ttdeci">@ init</div><div class="ttdoc">After creation and field load.</div><div class="ttdef"><b>Definition</b> <a href="reflect__node_8hpp_source.html#l00077">reflect_node.hpp:77</a></div></div>
 <div class="ttc" id="astructtoast_1_1console_1_1Result_html"><div class="ttname"><a href="structtoast_1_1console_1_1Result.html">toast::console::Result</a></div><div class="ttdoc">The outcome of a command, shown in the console log.</div><div class="ttdef"><b>Definition</b> <a href="model_8hpp_source.html#l00056">model.hpp:56</a></div></div>
@@ -416,7 +417,7 @@ What layout() hands back, drawn by the voxel renderer in Coin Rush: bar (1), pop
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

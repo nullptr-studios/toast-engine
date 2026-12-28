@@ -63,7 +63,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="project_8hpp.html" target="_top" xlink:title="The project file (&lt;name&gt;.toast) and the engine&#39;s project and gameplay param groups.">
+<g id="a_Node000002"><a xlink:href="project_8hpp.html" target="_top" xlink:title="The project file (&lt;name&gt;.toast) and the engine&#39;s project, gameplay and window param groups.">
 <polygon fill="white" stroke="#666666" points="539.25,-191 468.5,-191 468.5,-170.25 539.25,-170.25 539.25,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="503.88" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">project.hpp</text>
 </a>

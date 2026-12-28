@@ -1,0 +1,21 @@
+<map id="engine/src/toast/window/window_graphics.hpp" name="engine/src/toast/window/window_graphics.hpp">
+<area shape="rect" id="Node000001" title="What Engine::createWindow() needs to know about the graphics API extensions asked for." alt="" coords="259,5,438,50"/>
+<area shape="rect" id="Node000002" href="$window_8hpp.html" title="Window access for extensions." alt="" coords="257,98,355,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="339,49,322,86,318,82,335,52"/>
+<area shape="rect" id="Node000008" href="$types_8hpp.html" title="Short integer and float aliases used everywhere in the engine." alt="" coords="549,174,671,201"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="385,48,578,165,573,166,383,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/cstddef.html" title=" " alt="" coords="266,249,335,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,118,192,125,121,136,58,153,35,163,20,175,11,189,8,200,10,210,16,219,39,234,74,245,164,257,253,262,247,263,164,262,73,250,37,238,12,222,5,212,3,200,6,186,16,172,32,159,56,148,120,131,191,120,258,115"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/span.html" title=" " alt="" coords="30,174,83,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="258,129,99,175,97,170,259,124"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string.html" title=" " alt="" coords="107,174,166,201"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="273,128,181,170,179,165,278,125"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/string_view.html" title=" " alt="" coords="190,174,286,201"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="296,125,262,164,258,160,291,128"/>
+<area shape="rect" id="Node000007" href="$export_8hpp.html" title="The TOAST_API export macro for symbols that live in toast_engine." alt="" coords="310,174,438,201"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="319,124,354,162,349,162,317,129"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="355,122,543,169,538,170,355,128"/>
+<area shape="rect" id="Node000010" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/header/vector.html" title=" " alt="" coords="463,174,525,201"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="340,124,451,168,446,169,339,129"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="557,202,351,253,350,247,551,202"/>
+</map>

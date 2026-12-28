@@ -4,8 +4,8 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="507,597,327,378,330,373,512,595"/>
 <area shape="rect" id="Node000023" href="$classscripting_1_1ScriptDispatch.html#a6ec070419ba2771f66e8fee1a1459f29" title="Says whether a call to vm_index has to queue to keep ordering." alt="" coords="219,608,398,653"/>
 <area shape="poly" id="edge12_Node000001_Node000023" title=" " alt="" coords="430,631,399,633,399,628,435,630"/>
-<area shape="rect" id="Node000180" href="$classscripting_1_1LuaState.html#ad9003583bc66f2e4d060d535a3746ba4" title=" " alt="" coords="218,677,400,722"/>
-<area shape="poly" id="edge16_Node000001_Node000180" title=" " alt="" coords="451,657,386,679,385,674,446,658"/>
+<area shape="rect" id="Node000182" href="$classscripting_1_1LuaState.html#ad9003583bc66f2e4d060d535a3746ba4" title=" " alt="" coords="218,677,400,722"/>
+<area shape="poly" id="edge16_Node000001_Node000182" title=" " alt="" coords="451,657,386,679,385,674,446,658"/>
 <area shape="rect" id="Node000003" href="$classscripting_1_1LuaState.html#aeb01d798273672d0ad55346e4b9160f0" title="Picks an interpreter for a new script runtime." alt="" coords="16,5,159,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,315,280,261,254,194,217,125,194,93,168,64,155,53,153,48,171,60,198,90,221,122,259,192,285,259,302,316"/>
 <area shape="rect" id="Node000004" href="$classscripting_1_1LuaState.html#a99abd7f567832bb69c4d28739758b61a" title="Runs two full GC cycles on every interpreter this thread can lock (two so finalizers&#39; garbage goes to..." alt="" coords="16,99,159,143"/>
@@ -26,7 +26,7 @@
 <area shape="poly" id="edge8_Node000019_Node000019" title=" " alt="" coords="122,317,110,312,87,309,67,311,54,316,49,322,50,330,45,330,44,321,51,312,66,306,88,304,112,307,127,314"/>
 <area shape="rect" id="Node000024" href="$classscripting_1_1LuaCallback.html#a4c6c9a85bec6eedfebaac8984f4e0deb" title="The common call path behind invoke(), invokeBool() and invokeWithArgument()." alt="" coords="5,608,170,653"/>
 <area shape="poly" id="edge13_Node000023_Node000024" title=" " alt="" coords="201,631,171,633,170,628,206,629"/>
-<area shape="rect" id="Node000164" href="$namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="23,701,152,746"/>
-<area shape="poly" id="edge14_Node000023_Node000164" title=" " alt="" coords="236,658,219,667,139,703,136,698,217,663,231,660"/>
-<area shape="poly" id="edge15_Node000164_Node000164" title=" " alt="" coords="122,686,110,682,87,680,67,682,54,687,49,693,50,701,45,700,44,691,51,682,66,677,88,675,112,677,127,686"/>
+<area shape="rect" id="Node000166" href="$namespacescripting_1_1__detail.html#a221dcdaf8891b78d1558962b7a41bf25" title="Locks for a fire&#45;and&#45;forget call, refusing when older queued jobs exist so calls stay in order." alt="" coords="23,701,152,746"/>
+<area shape="poly" id="edge14_Node000023_Node000166" title=" " alt="" coords="236,658,219,667,139,703,136,698,217,663,231,660"/>
+<area shape="poly" id="edge15_Node000166_Node000166" title=" " alt="" coords="122,686,110,682,87,680,67,682,54,687,49,693,50,701,45,700,44,691,51,682,66,677,88,675,112,677,127,686"/>
 </map>

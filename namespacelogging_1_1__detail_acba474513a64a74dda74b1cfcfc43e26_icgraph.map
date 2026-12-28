@@ -1,0 +1,16 @@
+<map id="logging::_detail::forEachDbghelpSession" name="logging::_detail::forEachDbghelpSession">
+<area shape="rect" id="Node000001" title="Calls use with every dbghelp session of this process." alt="" coords="576,64,754,108"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="705,48,691,45,665,42,642,44,627,49,621,55,622,64,618,61,616,53,624,44,641,39,665,37,692,39,710,49"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#ad620cd9c7fa0866bb7d69e481f03ee40" title="Loads the PDB of module from its own folder or the pdb/ in it, if dbghelp didn&#39;t find one." alt="" coords="300,29,528,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="558,68,499,60,500,55,563,68"/>
+<area shape="rect" id="Node000042" href="$namespacelogging_1_1__detail.html#a86842797df4691486455fdb14804db8d" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="327,105,500,150"/>
+<area shape="poly" id="edge6_Node000001_Node000042" title=" " alt="" coords="563,103,502,116,501,110,558,103"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="455,14,442,10,414,8,388,10,373,15,369,20,376,30,371,28,364,20,370,11,386,5,414,3,443,5,461,14"/>
+<area shape="rect" id="Node000003" href="$namespacelogging_1_1__detail.html#a5fd64482af7cd61fa177fe05b1453141" title="Asks cpptrace to load symbols for module, once per module base." alt="" coords="5,29,252,57"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="282,44,252,46,252,41,287,43"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="177,15,161,10,128,8,99,10,82,15,78,20,85,28,80,29,72,20,79,11,98,5,129,3,162,5,182,14"/>
+<area shape="poly" id="edge9_Node000042_Node000042" title=" " alt="" coords="453,89,440,86,414,83,390,85,376,90,370,96,371,106,366,103,365,95,373,86,389,80,414,78,441,81,459,90"/>
+<area shape="rect" id="Node000043" href="$namespacelogging.html#a208d6bbd9cd208b9613e38730ed20375" title="Forgets cached backtrace symbols, see toast_log_invalidate_backtraces() &#160;&lt;span class=&quot;toast&#45;badge thr..." alt="" coords="25,105,232,150"/>
+<area shape="poly" id="edge7_Node000042_Node000043" title=" " alt="" coords="309,127,233,130,233,125,314,127"/>
+<area shape="poly" id="edge8_Node000043_Node000043" title=" " alt="" coords="173,90,158,86,128,83,102,85,85,90,78,96,80,105,75,103,73,95,82,86,101,80,129,78,159,81,179,89"/>
+</map>

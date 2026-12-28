@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -135,79 +135,34 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('tutorial_rende
 </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Toast Engine doesn't come with a renderer. The engine owns the window, the world and the frame loop, and drawing is something an extension adds. mafia-voxels is the renderer most projects use, but it's a big Vulkan codebase, and reading it is a poor way to learn what a renderer extension actually has to do.</p>
-<p>So we'll write the smallest one that's still useful: <b>Docs OpenGL Renderer</b>, an extension that:</p>
-<ul>
-<li>opens a window with an OpenGL 3.3 context,</li>
-<li>clears it and draws a test triangle,</li>
-<li>adds two node types, <span class="tt">Camera</span> and <span class="tt">Cube</span>, that you place in the editor,</li>
-<li>draws every enabled <span class="tt">Cube</span> from the first enabled <span class="tt">Camera</span>, lit by one fixed light,</li>
-<li>follows the window when it's resized,</li>
-<li>provides the engine's debug-draw service, so <span class="tt"><a class="el" href="namespacetoast_1_1debug.html#a2ded68dedbffbceaafa6821ab8ba0dbd" title="Draws a line, see IDebugDraw::line().">toast::debug::line()</a></span>, node gizmos and anything else that draws debug shapes shows up,</li>
-<li>has one setting, <span class="tt">glr.vsync</span>.</li>
-</ul>
-<p>The OpenGL parts are short on purpose. Most of this page is about the parts every renderer needs no matter which graphics API it uses: where the extension hooks into the frame, how it finds out what to draw, and when it's allowed to read the world. The four pages after this one (Vulkan, DirectX 12, a software rasterizer, CUDA) keep all of that and swap only the drawing code.</p>
-<p>The finished project is <span class="tt">docs/examples/renderer_opengl/</span>. You need:</p>
-<ul>
-<li>An installed SDK with <span class="tt">TOAST_SDK</span> pointing at it (<a class="el" href="start_install.html" title="Installing Toast Engine">Installing Toast Engine</a>).</li>
-<li>xmake 3 and the compiler the SDK was built with.</li>
-<li>A GPU and driver with OpenGL 3.3, which is anything from the last fifteen years.</li>
-<li><a class="el" href="tutorial_engine_extension.html" title="2. Write an engine extension from scratch">2. Write an engine extension from scratch</a> done, or the equivalent knowledge: what a manifest is, what <span class="tt">init()</span> and <span class="tt">tick()</span> are, how hot reload works. This page doesn't repeat it.</li>
-<li>Ideally <a class="el" href="tutorial_node_type.html" title="4. A new node type">4. A new node type</a> too, since we add two node types and only explain the parts that matter to a renderer.</li>
-</ul>
+<div class="textblock"><p>Toast Engine doesn't draw anything on its own. It opens the window, loads your scenes and runs the frame loop, and leaves the picture to an extension. In this tutorial we'll write one of those extensions: a small OpenGL renderer that draws colored cubes through a camera you can place in the editor.</p>
 <div class="image">
 <object type="image/svg+xml" data="renderer_gl_result.svg" style="pointer-events: none;"></object>
 <div class="caption">
-The finished renderer in the player. (1) Our own window; the engine window stays hidden. (2) A green debug line. (3) A white debug box. The grid, the line and the box all go through the toast.debug_draw service this renderer provides, drawn by a small script</div></div>
-<h2 class="doxsection"><a class="anchor" id="how-a-renderer-fits-into-the-engine"></a>
-How a renderer fits into the engine</h2>
-<p>A renderer extension is an ordinary extension. Nothing in the engine knows it's a renderer: there's no "renderer" interface to implement and nothing to register as one. What makes it a renderer is what it does in its hooks.</p>
-<div class="dotgraph">
-<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_c78e55c517cf196f56ee6b4aa1921a6d.svg" width="595" height="712"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<p>Read it left to right. The engine's frame loop calls the extension's hooks. In those hooks the extension pumps its window, copies what it needs out of the world, and draws. Everything it touches in the engine goes through public API: the window functions in <span class="tt"><a class="el" href="window_8hpp.html" title="Window access for extensions.">toast/window/window.hpp</a></span>, the event bus, the service registry and the node classes.</p>
-<p>The one surprise in that picture is the second window. The engine creates a window of its own, and our renderer doesn't draw into it. <a class="el" href="tutorial_renderer_opengl_window.html" title="The renderer&#39;s own window">The renderer's own window</a> explains why in full; the short version is that the engine makes its window for Vulkan with its own private copy of SDL, and there's no way for an extension to put an OpenGL context on it. So the extension opens its own window, keeps the engine's hidden, and forwards input so the rest of the engine can't tell the difference. The Vulkan page draws straight into the engine's window, because that's what it was made for.</p>
-<h3 class="doxsection"><a class="anchor" id="one-frame-2"></a>
-One frame</h3>
-<p>Here's where the renderer runs inside one engine frame. The hooks in red are ours.</p>
-<p> 
-<pre class="mermaid">
-sequenceDiagram
-  participant L as Engine loop
-  participant W as Engine window
-  participant B as Event bus
-  participant R as Our extension
-  participant O as Node owners
-  L->>L: Time::tick, settings
-  L->>W: poll (nothing: it's hidden and idle)
-  L->>B: pollEvents() delivers last frame's queue
-  B-->>R: WindowResize (if we sent one last frame)
-  L->>R: earlyTick(): pump our SDL window, send input as window events
-  L->>O: tick owners: node earlyTick, transform sync, node tick
-  L->>O: fixed steps, lateTick
-  L->>R: tick(): runDrawers, gather scene, draw, swap
-  L->>L: layers tick
-</pre>
-</p>
-<p>Two things fall out of this order.</p>
-<p>First, input lags by one frame. We pump our window in <span class="tt">earlyTick</span>, after the engine already delivered this frame's events, so what we send arrives at the next <span class="tt">pollEvents()</span>. At 60 frames a second that's 16 ms. The engine's own window does better because it's polled before the bus. If you need that frame back, see <a class="el" href="tutorial_renderer_opengl_window.html#tutorial_renderer_opengl_window_latency" title="One frame of latency">One frame of latency</a>.</p>
-<p>Second, we draw in <span class="tt">tick</span>, after every owner has ticked. The world matrices we read there come from this frame's transform sync, which the owner runs between its nodes' <span class="tt">earlyTick</span> and <span class="tt">tick</span>. Drawing in our <span class="tt">earlyTick</span> instead would show the previous frame's sync. A node that moves in its own <span class="tt">tick()</span> is still drawn where it was at the sync, so its movement shows up one frame later; <a class="el" href="tutorial_renderer_opengl_scene.html#tutorial_renderer_opengl_scene_timing" title="Transform timing">Transform timing</a> has the details.</p>
-<h2 class="doxsection"><a class="anchor" id="step-1-the-project-1"></a>
-Step 1: the project</h2>
-<p>The layout:</p>
+What we're making. The cubes are nodes in the scene. The grid, the green line (1) and the white box (2) are debug shapes drawn from a script</div></div>
+<p>It's a good first renderer because OpenGL needs little setup, so most of the code you'll write is about the engine: how to get a window, when to draw, and how to find out what's in the scene. The Vulkan, DirectX 12, software and CUDA tutorials that come after this one reuse all of it and only swap the drawing.</p>
+<p>Before you start, you should have:</p>
+<ul>
+<li>written an extension before. <a class="el" href="tutorial_engine_extension.html" title="2. Write an engine extension from scratch">2. Write an engine extension from scratch</a> covers the manifest, <span class="tt">init()</span>, <span class="tt">tick()</span> and hot reload, and we won't repeat them here.</li>
+<li>the editor, an SDK and xmake 3 installed (<a class="el" href="start_install.html" title="Installing Toast Engine">Installing Toast Engine</a>).</li>
+<li>a graphics card with OpenGL 3.3, which is nearly every one made since 2010.</li>
+</ul>
+<p>You don't need to know OpenGL. If you'd like a gentler introduction to it on the side, <a href="https://learnopengl.com">Learn OpenGL</a> is excellent, and we'll point at the chapters that match.</p>
+<dl class="section note"><dt>Note</dt><dd>The finished extension is in <span class="tt">docs/examples/renderer_opengl/</span>. If something doesn't work, compare your code with it.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="setting-up-the-extension-3"></a>
+Setting up the extension</h2>
+<p>Make a folder called <span class="tt">renderer_opengl</span> with these files in it. Leave the <span class="tt">.cpp</span> and <span class="tt">.hpp</span> files empty for now; we'll fill them in as we go.</p>
 <div class="fragment"><div class="line">renderer_opengl/</div>
 <div class="line">  renderer_opengl.toast</div>
 <div class="line">  xmake.lua</div>
-<div class="line">  .gitignore</div>
-<div class="line">  src/</div>
-<div class="line">    glr/</div>
-<div class="line">      extension.cpp     the extension: hooks, start/stop, one frame</div>
-<div class="line">      window.hpp/.cpp   GlWindow: our SDL window, GL context, input forwarding</div>
-<div class="line">      gl.hpp/.cpp       loading OpenGL functions through SDL</div>
-<div class="line">      renderer.hpp/.cpp Renderer: shaders, buffers, draw calls</div>
-<div class="line">      scene.hpp/.cpp    Camera and Cube nodes, and the list that tracks them</div>
-<div class="line">      debug_draw.hpp/.cpp  DebugDraw: the toast.debug_draw service as lines</div>
-<div class="line">      settings.hpp      the glr.vsync setting</div>
-</div><!-- fragment --><p>The manifest:</p>
+<div class="line">  src/glr/</div>
+<div class="line">    extension.cpp</div>
+<div class="line">    gl.hpp, gl.cpp</div>
+<div class="line">    renderer.hpp, renderer.cpp</div>
+<div class="line">    scene.hpp, scene.cpp</div>
+<div class="line">    debug_draw.hpp, debug_draw.cpp</div>
+<div class="line">    settings.hpp</div>
+</div><!-- fragment --><p>The manifest looks like any other extension's. The engine has no special "renderer" type to declare:</p>
 <div class="fragment"><div class="line"># Tutorial 9: a renderer from scratch in OpenGL 3.3.</div>
 <div class="line">name = &quot;Docs OpenGL Renderer&quot;</div>
 <div class="line">author = &quot;Toast Engine&quot;</div>
@@ -223,12 +178,12 @@ Step 1: the project</h2>
 <div class="line">[Metadata]</div>
 <div class="line">color = &quot;Orange&quot;</div>
 <div class="line">icon = &quot;monitor&quot;</div>
-<div class="line">description = &quot;Draws every Cube node from the first Camera node, in an OpenGL window&quot;</div>
+<div class="line">description = &quot;Draws every Cube node from the first Camera node, with OpenGL&quot;</div>
 <div class="line"> </div>
 <div class="line">[Config]</div>
 <div class="line">order = 0</div>
-</div><!-- fragment --><p><span class="tt">namespace = "glr"</span> does two things. It's the prefix of everything the extension registers (the setting, for instance, is <span class="tt">glr.vsync</span>), and it names the export macro the build generates for us, <span class="tt">GLR_API</span>, which we'll put on the node classes.</p>
-<p>The build script:</p>
+</div><!-- fragment --><p>The namespace is <span class="tt">glr</span>, short for "GL renderer". It'll show up again in the name of our setting (<span class="tt">glr.vsync</span>) and in <span class="tt">GLR_API</span>, the export macro the build makes for us.</p>
+<p>And here's the build script:</p>
 <div class="fragment"><div class="line">--[[</div>
 <div class="line"> * @file xmake.lua</div>
 <div class="line"> * @brief Tutorial 9: the OpenGL renderer extension.</div>
@@ -240,29 +195,57 @@ Step 1: the project</h2>
 <div class="line"> </div>
 <div class="line">includes(path.join(os.getenv(&quot;TOAST_SDK&quot;), &quot;xmake&quot;))</div>
 <div class="line"> </div>
-<div class="line">-- our own copy of SDL: the engine links SDL statically and doesn&#39;t export it</div>
-<div class="line">add_requires(&quot;libsdl3&quot;)</div>
+<div class="line">-- GL/glcorearb.h, and the KHR/khrplatform.h it includes</div>
+<div class="line">add_requires(&quot;opengl-headers&quot;, &quot;egl-headers&quot;)</div>
 <div class="line"> </div>
 <div class="line">target(&quot;renderer_opengl&quot;, function()</div>
 <div class="line">    add_rules(&quot;toast.extension&quot;)</div>
 <div class="line">    add_files(&quot;src/**.cpp&quot;)</div>
-<div class="line">    add_packages(&quot;libsdl3&quot;)</div>
+<div class="line">    add_packages(&quot;opengl-headers&quot;, &quot;egl-headers&quot;)</div>
 <div class="line">end)</div>
-</div><!-- fragment --><p><span class="tt">includes(path.join(os.getenv("TOAST_SDK"), "xmake"))</span> pulls in the <span class="tt">toast.extension</span> rule, which does the compiling, linking against the engine, reflection and formatting (see <a class="el" href="tools_xmake.html" title="Building with xmake">Building with xmake</a>).</p>
-<p>The only package is <span class="tt">libsdl3</span>, and it needs a word. The engine uses SDL3 already, so why bring another copy? Because the engine links SDL <em>statically</em>. Its SDL lives inside <span class="tt">toast_engine.dll</span> and none of its functions are exported, so an extension can't call the engine's SDL even if it wanted to. We need our own to open a window and make a GL context. Two copies of SDL in one process work fine as long as they don't fight over the same resources, and the one place they do is the Windows window class, which we handle in step 3.</p>
-<h2 class="doxsection"><a class="anchor" id="step-2-getting-opengl-functions"></a>
-Step 2: getting OpenGL functions</h2>
-<p>OpenGL is unusual among APIs: you can't just link it. On Windows, <span class="tt">opengl32.dll</span> only exports OpenGL 1.1 from 1997. Everything newer (shaders, buffers, vertex arrays) lives in the driver and has to be looked up by name at runtime, after a context exists. Libraries like glad generate that lookup code for you. We don't have glad in our package cache, and it's a nice thing to see once anyway, so we write the loader ourselves. It's 30 lines.</p>
-<p>The list of functions we use, as an X-macro:</p>
+</div><!-- fragment --><p>The two packages are only headers. They declare OpenGL's types and constants, and there's nothing to link against, for a reason we'll get to in a moment.</p>
+<h2 class="doxsection"><a class="anchor" id="asking-for-an-opengl-window"></a>
+Asking for an OpenGL window</h2>
+<p>A window has to be created for the graphics API that will draw into it, and it can't be changed afterwards. The engine makes a Vulkan window unless an extension asks for something else, so asking is the first thing our renderer does.</p>
+<p>Open <span class="tt"><a class="el" href="extension_8cpp.html">extension.cpp</a></span> and add the extension class:</p>
+<div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_enumvalue" href="reflect__node_8hpp.html#a16c33527d41077b39fa5026cf712e97dae37f0136aa3ffaf149b351f6a4c948e9">init</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
+<div class="line">        settings();</div>
+<div class="line">        <span class="comment">// the window doesn&#39;t exist yet, so this is the time to say what we want</span></div>
+<div class="line">        <a class="code hl_function" href="window_8hpp.html#a4341e5da0f64338dcd33e5b413012e00">toast::window::requestOpenGL</a>({.major = 3, .minor = 3});</div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">// after a hot reload it does exist, and windowCreated() won&#39;t run again</span></div>
+<div class="line">        <span class="keywordflow">if</span> (toast::window::native() != <span class="keyword">nullptr</span>) {</div>
+<div class="line">            <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>();</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> windowCreated(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{ <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>(); }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="application_8cpp.html#a0fc3402e91281d38228d902d049e25a2">tick</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
+<div class="line">        <span class="keywordflow">if</span> (m_running) {</div>
+<div class="line">            drawFrame();</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/destroy.html">destroy</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{ <a class="code hl_function" href="discord_8hpp.html#aaec16f47a9a99cf877a137057bd76ed5">stop</a>(); }</div>
+<div class="line"><span class="comment"></span> </div>
+</div><!-- fragment --><p>When a game starts, the engine loads every extension and calls <span class="tt">init()</span>, and only then creates the window. That makes <span class="tt">init()</span> the right place for <span class="tt">requestOpenGL()</span>. Once the window exists the engine calls <span class="tt">windowCreated()</span>, and from there we can start drawing.</p>
+<p>The <span class="tt">if</span> in <span class="tt">init()</span> is for hot reload. When you recompile the extension while the game is running, the window is already open and <span class="tt">windowCreated()</span> won't be called a second time, so we start straight away.</p>
+<dl class="section note"><dt>Note</dt><dd>Only one renderer can own the window. If two extensions ask for different kinds, the first one gets its way and the second gets an error in the log. <a class="el" href="manual_window.html" title="The window and window events">The window and window events</a> has the details, along with everything else the window can do.</dd></dl>
+<p><span class="tt">settings()</span> belongs to the vsync setting we'll add at the end. Leave that line out until then.</p>
+<h2 class="doxsection"><a class="anchor" id="loading-the-opengl-functions"></a>
+Loading the OpenGL functions</h2>
+<p>You might expect to call <span class="tt">glClear()</span> and be done. Unfortunately, OpenGL functions live in the graphics driver, and a program has to look up each one by name while it's running. Most projects use a library such as <a href="https://glad.dav1d.de">glad</a> for this. We only need about thirty functions, so we'll do it by hand.</p>
+<p>In <span class="tt">gl.hpp</span>, list the functions we're going to use:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define GLR_GL_FUNCTIONS(X)                                    \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glClear), Clear)                               \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glClearColor), ClearColor)                     \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glViewport), Viewport)                         \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glEnable), Enable)                             \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glDisable), Disable)                           \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glDepthFunc), DepthFunc)                       \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glDrawArrays), DrawArrays)                     \</span></div>
-<div class="line"><span class="preprocessor">    X(decltype(&amp;::glGetString), GetString)                       \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLCLEARPROC, Clear)                                     \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLCLEARCOLORPROC, ClearColor)                           \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLVIEWPORTPROC, Viewport)                               \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLENABLEPROC, Enable)                                   \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLDISABLEPROC, Disable)                                 \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLDEPTHFUNCPROC, DepthFunc)                             \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLDRAWARRAYSPROC, DrawArrays)                           \</span></div>
+<div class="line"><span class="preprocessor">    X(PFNGLGETSTRINGPROC, GetString)                             \</span></div>
 <div class="line"><span class="preprocessor">    X(PFNGLCREATESHADERPROC, CreateShader)                       \</span></div>
 <div class="line"><span class="preprocessor">    X(PFNGLSHADERSOURCEPROC, ShaderSource)                       \</span></div>
 <div class="line"><span class="preprocessor">    X(PFNGLCOMPILESHADERPROC, CompileShader)                     \</span></div>
@@ -289,172 +272,54 @@ Step 2: getting OpenGL functions</h2>
 <div class="line"><span class="preprocessor">    X(PFNGLENABLEVERTEXATTRIBARRAYPROC, EnableVertexAttribArray) \</span></div>
 <div class="line"><span class="preprocessor">    X(PFNGLVERTEXATTRIBDIVISORPROC, VertexAttribDivisor)         \</span></div>
 <div class="line"><span class="preprocessor">    X(PFNGLDRAWELEMENTSINSTANCEDPROC, DrawElementsInstanced)</span><span class="comment"></span></div>
-</div><!-- fragment --><p>Each line is <span class="tt">X(type, name)</span>. The 1.1 functions are declared by SDL's <span class="tt">SDL_opengl.h</span>, so <span class="tt">decltype(&amp;::glClear)</span> gives us their pointer type for free. Newer ones only exist as typedefs in the same header, named <span class="tt">PFNGL&lt;NAME&gt;PROC</span>. The macro expands twice: once into a struct with one pointer per function, and once into the loader:</p>
+</div><!-- fragment --><p>Each line has the function's pointer type, which comes from the header, and its name without the <span class="tt">gl</span> in front. Keeping them in a macro means we only write the list once. The struct below it turns every line into a member, and in <span class="tt">gl.cpp</span> the loader turns every line into a lookup:</p>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> loadGl() -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    <span class="keywordtype">bool</span> <a class="code hl_enumvalue" href="files_8hpp.html#a565e8e3d5e607da8576da7d17a980ddea444bcb3a3fcf8389296c49467f27e1d6">ok</a> = <span class="keyword">true</span>;</div>
-<div class="line"><span class="preprocessor">#define GLR_GL_LOAD(type, name)                                                 \</span></div>
-<div class="line"><span class="preprocessor">    gl.name = reinterpret_cast&lt;type&gt;(SDL_GL_GetProcAddress(&quot;gl&quot; #name));          \</span></div>
-<div class="line"><span class="preprocessor">    if (gl.name == nullptr &amp;&amp; ok) {                                               \</span></div>
-<div class="line"><span class="preprocessor">        TOAST_ERROR(&quot;OpenGL&quot;, &quot;the driver has no gl&quot; #name &quot;: {}&quot;, SDL_GetError()); \</span></div>
-<div class="line"><span class="preprocessor">        ok = false;                                                                 \</span></div>
+<div class="line"><span class="preprocessor">#define GLR_GL_LOAD(type, name)                                               \</span></div>
+<div class="line"><span class="preprocessor">    gl.name = reinterpret_cast&lt;type&gt;(toast::window::glProcAddress(&quot;gl&quot; #name)); \</span></div>
+<div class="line"><span class="preprocessor">    if (gl.name == nullptr &amp;&amp; ok) {                                             \</span></div>
+<div class="line"><span class="preprocessor">        TOAST_ERROR(&quot;OpenGL&quot;, &quot;the driver has no gl&quot; #name);                      \</span></div>
+<div class="line"><span class="preprocessor">        ok = false;                                                               \</span></div>
 <div class="line"><span class="preprocessor">    }</span></div>
 <div class="line">    GLR_GL_FUNCTIONS(GLR_GL_LOAD)</div>
 <div class="line"><span class="preprocessor">#undef GLR_GL_LOAD</span></div>
 <div class="line">    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="files_8hpp.html#a565e8e3d5e607da8576da7d17a980ddea444bcb3a3fcf8389296c49467f27e1d6">ok</a>;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">SDL_GL_GetProcAddress</span> wraps <span class="tt">wglGetProcAddress</span> on Windows and <span class="tt">glXGetProcAddress</span>/<span class="tt">eglGetProcAddress</span> on Linux. We call through <span class="tt">gl.Clear(...)</span> instead of <span class="tt">glClear(...)</span> from then on.</p>
-<dl class="section note"><dt>Note</dt><dd>The pointers are only valid while a context from the same driver is current. With one context and one thread, which is our case, that's always. If you ever create a second context on a different GPU, load a second table.</dd></dl>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> Why <span class="tt">SDL_opengl.h</span> and not the Khronos headers? The cached <span class="tt">opengl-headers</span> package doesn't ship <span class="tt">KHR/khrplatform.h</span>, which <span class="tt">glcorearb.h</span> includes, and adding a package that downloads was off the table for these examples. SDL's copy of the GL headers is self-contained. In your own extension, glad2 or <span class="tt">glbinding</span> are fine choices and remove this file entirely.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="step-3-a-window-of-our-own"></a>
-Step 3: a window of our own</h2>
-<p><span class="tt">GlWindow</span> opens the window, makes the context, and turns SDL events into engine window events. The full story (why we can't use the engine's window, how the engine's window is kept hidden, how input is forwarded and what's lost) is on its own page:</p>
-<p><a class="el" href="tutorial_renderer_opengl_window.html" title="The renderer&#39;s own window">The renderer's own window</a></p>
-<p>Here's the opening half:</p>
-<div class="fragment"><div class="line"><span class="keyword">auto</span> GlWindow::open(<span class="keyword">const</span> <span class="keywordtype">char</span>* title, <a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> width, <a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> height) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="preprocessor">#ifdef _WIN32</span></div>
-<div class="line">    <span class="comment">// Both copies of SDL (the engine&#39;s and ours) would register the window class &quot;SDL_app&quot;</span></div>
-<div class="line">    <span class="comment">// for the same executable, and the second registration fails. A name of our own avoids that.</span></div>
-<div class="line">    <span class="comment">// The style is SDL&#39;s default: CS_BYTEALIGNCLIENT | CS_OWNDC, which GL needs.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> Uint32 cs_owndc = 0x0020;</div>
-<div class="line">    <span class="keyword">constexpr</span> Uint32 cs_bytealignclient = 0x1000;</div>
-<div class="line">    SDL_RegisterApp(<span class="stringliteral">&quot;ToastGlRenderer&quot;</span>, cs_owndc | cs_bytealignclient, <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line">    <span class="keywordflow">if</span> (!SDL_InitSubSystem(SDL_INIT_VIDEO)) {</div>
-<div class="line">        <a class="code hl_define" href="log_8hpp.html#a293821ed69c038c635ffd476cf37b34e">TOAST_ERROR</a>(<span class="stringliteral">&quot;OpenGL&quot;</span>, <span class="stringliteral">&quot;SDL video failed to start: {}&quot;</span>, SDL_GetError());</div>
-<div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line">    }</div>
+</div><!-- fragment --><p><span class="tt"><a class="el" href="window_8hpp.html#a72a6792d3d921d33677d58f35acd2278" title="Looks up an OpenGL function by name, with the signature that loaders such as glad expect.">toast::window::glProcAddress()</a></span> does the actual search. From here on we write <span class="tt">gl.Clear(...)</span> where OpenGL documentation says <span class="tt">glClear(...)</span>.</p>
+<dl class="section note"><dt>Note</dt><dd>If you'd rather use glad, pass <span class="tt"><a class="el" href="window_8hpp.html#a72a6792d3d921d33677d58f35acd2278" title="Looks up an OpenGL function by name, with the signature that loaders such as glad expect.">toast::window::glProcAddress</a></span> to <span class="tt">gladLoadGL()</span> and skip both files.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="drawing-a-triangle"></a>
+Drawing a triangle</h2>
+<p>It's tempting to go straight for the cubes, but when the screen stays black it's hard to tell which of twenty things went wrong. A triangle needs almost nothing, so let's get that on the screen first.</p>
+<p>Start with a small <span class="tt">Renderer</span> class in <span class="tt">renderer.hpp</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#pragma once</span></div>
 <div class="line"> </div>
-<div class="line">    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);</div>
-<div class="line">    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);</div>
-<div class="line">    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);</div>
-<div class="line">    SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);</div>
-<div class="line">    SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);</div>
+<div class="line"><span class="preprocessor">#include &quot;glr/gl.hpp&quot;</span></div>
 <div class="line"> </div>
-<div class="line">    <span class="keyword">const</span> SDL_WindowFlags flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;</div>
-<div class="line">    m_window = SDL_CreateWindow(title, <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(width), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(height), flags);</div>
-<div class="line">    <span class="keywordflow">if</span> (m_window == <span class="keyword">nullptr</span>) {</div>
-<div class="line">        <a class="code hl_define" href="log_8hpp.html#a293821ed69c038c635ffd476cf37b34e">TOAST_ERROR</a>(<span class="stringliteral">&quot;OpenGL&quot;</span>, <span class="stringliteral">&quot;SDL_CreateWindow failed: {}&quot;</span>, SDL_GetError());</div>
-<div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line">    }</div>
-<div class="line">    m_context = SDL_GL_CreateContext(m_window);</div>
-<div class="line">    <span class="keywordflow">if</span> (m_context == <span class="keyword">nullptr</span>) {</div>
-<div class="line">        <a class="code hl_define" href="log_8hpp.html#a293821ed69c038c635ffd476cf37b34e">TOAST_ERROR</a>(<span class="stringliteral">&quot;OpenGL&quot;</span>, <span class="stringliteral">&quot;no OpenGL 3.3 core context: {}&quot;</span>, SDL_GetError());</div>
-<div class="line">        <a class="code hl_function" href="namespacesteam_1_1net.html#aebbf88b0971800003336bf97f790b568">close</a>();</div>
-<div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line">    }</div>
-<div class="line">    SDL_GL_MakeCurrent(m_window, m_context);</div>
-<div class="line">    <span class="comment">// typed characters arrive as SDL_EVENT_TEXT_INPUT only while text input is on</span></div>
-<div class="line">    SDL_StartTextInput(m_window);</div>
-<div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="preprocessor">#include &lt;glm/glm.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="types_8hpp.html">toast/types.hpp</a>&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span>glr {</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">class </span>Renderer {</div>
+<div class="line"><span class="keyword">public</span>:</div>
+<div class="line">    <span class="keyword">auto</span> create() -&gt; bool;</div>
+<div class="line">    <span class="keywordtype">void</span> destroy();</div>
+<div class="line">    <span class="keywordtype">void</span> resize(<a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> width, <a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> height);</div>
+<div class="line">    <span class="keywordtype">void</span> beginFrame(glm::vec4 color);</div>
+<div class="line">    <span class="keywordtype">void</span> drawTriangle();</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">private</span>:</div>
+<div class="line">    <a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> m_width = 1;</div>
+<div class="line">    <a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> m_height = 1;</div>
+<div class="line">    GLuint m_triangle_program = 0;</div>
+<div class="line">    GLuint m_empty_vao = 0;</div>
+<div class="line">};</div>
+<div class="line"> </div>
 <div class="line">}</div>
-<div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>In order:</p>
-<ol type="1">
-<li><b><span class="tt">SDL_RegisterApp</span></b> with a class name of our own. Both copies of SDL would register a Win32 window class named <span class="tt">SDL_app</span> for the same executable, and the second registration fails. Giving ours a different name avoids it. This must come before <span class="tt">SDL_InitSubSystem</span>.</li>
-<li><b><span class="tt">SDL_InitSubSystem(SDL_INIT_VIDEO)</span></b> starts our SDL's video system. It's reference counted, and <span class="tt">close()</span> balances it with <span class="tt">SDL_QuitSubSystem</span>.</li>
-<li><b>Context attributes</b> ask for a 3.3 core profile with a 24-bit depth buffer. Core profile means no fixed-function leftovers: everything goes through shaders and vertex arrays.</li>
-<li><b><span class="tt">SDL_CreateWindow</span></b> with <span class="tt">SDL_WINDOW_OPENGL</span>. <span class="tt">HIGH_PIXEL_DENSITY</span> makes the drawable size match real pixels on high-DPI displays, which is what the engine reports as the window size too.</li>
-<li><b><span class="tt">SDL_GL_CreateContext</span></b> and make it current on this thread. Every GL call from now on goes to this context, so every GL call has to come from this thread, which is the engine's main thread.</li>
-<li><b><span class="tt">SDL_StartTextInput</span></b> so typed characters arrive as text events. The console and UI text fields need those, not raw key codes.</li>
-</ol>
-<p><span class="tt">present()</span> is <span class="tt">SDL_GL_SwapWindow</span>, and <span class="tt">setVsync()</span> is <span class="tt">SDL_GL_SetSwapInterval(1 or 0)</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="step-4-the-extension-and-its-hooks"></a>
-Step 4: the extension and its hooks</h2>
-<p>Now the extension itself. It's small because the work lives in the other files:</p>
-<div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_enumvalue" href="reflect__node_8hpp.html#a16c33527d41077b39fa5026cf712e97dae37f0136aa3ffaf149b351f6a4c948e9">init</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
-<div class="line">        settings();</div>
-<div class="line">        <span class="comment">// After a hot reload windowCreated() doesn&#39;t run again, so a window that</span></div>
-<div class="line">        <span class="comment">// already exists means we start right away.</span></div>
-<div class="line">        <span class="keywordflow">if</span> (toast::window::native() != <span class="keyword">nullptr</span>) {</div>
-<div class="line">            <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>();</div>
-<div class="line">        }</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> windowCreated(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{ <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>(); }</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> earlyTick(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
-<div class="line">        <span class="keywordflow">if</span> (m_running) {</div>
-<div class="line">            m_window.pumpEvents();</div>
-<div class="line">        }</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="application_8cpp.html#a0fc3402e91281d38228d902d049e25a2">tick</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{</div>
-<div class="line">        <span class="keywordflow">if</span> (m_running) {</div>
-<div class="line">            drawFrame();</div>
-<div class="line">        }</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/destroy.html">destroy</a>(toast::ExtensionContext&amp; <span class="comment">/*ctx*/</span>)<span class="keyword"> override </span>{ <a class="code hl_function" href="discord_8hpp.html#aaec16f47a9a99cf877a137057bd76ed5">stop</a>(); }</div>
-<div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Five hooks, all called on the main thread.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Hook  </th><th class="markdownTableHeadNone">When  </th><th class="markdownTableHeadNone">What we do  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">init</span>  </td><td class="markdownTableBodyNone">the extension loaded (first start, or after a hot reload)  </td><td class="markdownTableBodyNone">create the settings group; if a window already exists, start  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">windowCreated</span>  </td><td class="markdownTableBodyNone">the engine made its window, before showing it  </td><td class="markdownTableBodyNone">start  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">earlyTick</span>  </td><td class="markdownTableBodyNone">every frame, before nodes tick  </td><td class="markdownTableBodyNone">pump our window's events  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">tick</span>  </td><td class="markdownTableBodyNone">every frame, after nodes and late ticks  </td><td class="markdownTableBodyNone">draw  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">destroy</span>  </td><td class="markdownTableBodyNone">the extension is going away  </td><td class="markdownTableBodyNone">stop  </td></tr>
-</table>
-<p>Why start in two places? On a normal launch the engine loads extensions, calls <span class="tt">init</span>, and only later creates its window and calls <span class="tt">windowCreated</span>. But after a hot reload the window already exists and <span class="tt">windowCreated</span> won't come again, so <span class="tt">init</span> checks <span class="tt"><a class="el" href="engine_8cpp.html#af33066d979089cfb90338f87d5bdd404" title="Returns the native window.">toast::window::native()</a></span> (non-null when the engine has a window) and starts right away. In the editor there's no engine window at all and neither path starts: this extension draws nothing in the editor. <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> fixes that.</p>
-<p>Starting and stopping:</p>
-<div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>() {</div>
-<div class="line">        <span class="comment">// The engine&#39;s window can&#39;t take a GL context. Keep it hidden and show ours instead.</span></div>
-<div class="line">        <a class="code hl_function" href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688">toast::window::holdReveal</a>();</div>
-<div class="line">        <span class="keyword">const</span> toast::window::PixelSize <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a> = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
-<div class="line">        <span class="keywordflow">if</span> (!m_window.open(<span class="stringliteral">&quot;Toast Engine (OpenGL)&quot;</span>, <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.width, <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.height) || !loadGl() || !m_renderer.create()) {</div>
-<div class="line">            <a class="code hl_function" href="discord_8hpp.html#aaec16f47a9a99cf877a137057bd76ed5">stop</a>();</div>
-<div class="line">            <span class="comment">// better an empty engine window than no window to close</span></div>
-<div class="line">            <a class="code hl_function" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c">toast::window::show</a>();</div>
-<div class="line">            <span class="keywordflow">return</span>;</div>
-<div class="line">        }</div>
-<div class="line">        <span class="keyword">const</span> glm::uvec2 pixels = m_window.pixelSize();</div>
-<div class="line">        m_renderer.resize(pixels.x, pixels.y);</div>
-<div class="line">        m_vsync = settings().vsync;</div>
-<div class="line">        m_window.setVsync(m_vsync);</div>
-<div class="line"> </div>
-<div class="line">        m_debug = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique&lt;DebugDraw&gt;</a>();</div>
-<div class="line">        <a class="code hl_function" href="namespacetoast_1_1services.html#a15abc33a6d7b63abc47497c59ae2658c">toast::services::provide&lt;toast::debug::IDebugDraw&gt;</a>(m_debug.get());</div>
-<div class="line"> </div>
-<div class="line">        m_listener = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique&lt;event::Listener&gt;</a>();</div>
-<div class="line">        m_listener-&gt;subscribe&lt;event::WindowResize&gt;([<span class="keyword">this</span>](<span class="keyword">const</span> event::WindowResize&amp; e) {</div>
-<div class="line">            m_renderer.resize(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.width), <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.height));</div>
-<div class="line">            <span class="keywordflow">return</span> <span class="keyword">false</span>;    <span class="comment">// others (UI, cameras) want it too</span></div>
-<div class="line">        });</div>
-<div class="line">        m_running = <span class="keyword">true</span>;</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="discord_8hpp.html#aaec16f47a9a99cf877a137057bd76ed5">stop</a>() {</div>
-<div class="line">        m_running = <span class="keyword">false</span>;</div>
-<div class="line">        m_listener.reset();</div>
-<div class="line">        <span class="keywordflow">if</span> (m_debug) {</div>
-<div class="line">            <a class="code hl_function" href="namespacetoast_1_1services.html#a063c7a7e2a2115e3ef778277254be1c3">toast::services::withdraw&lt;toast::debug::IDebugDraw&gt;</a>(m_debug.get());</div>
-<div class="line">            m_debug.reset();</div>
-<div class="line">        }</div>
-<div class="line">        m_renderer.destroy();</div>
-<div class="line">        m_window.close();</div>
-<div class="line">    }</div>
-<div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt"><a class="el" href="engine_8cpp.html#a749271a101b981be8a2a75f1cd801688" title="Keeps the window hidden after creation until show() is called.">toast::window::holdReveal()</a></span> is the important call. The engine creates its window hidden, calls every extension's <span class="tt">windowCreated</span>, and then shows it unless someone asked it not to. We ask, because we're about to open the window the player should see. If anything fails we call <span class="tt"><a class="el" href="engine_8cpp.html#a80c25e7c0df4cdfcc0b501f6082d842c" title="Shows the window, cancels holdReveal().">toast::window::show()</a></span> instead, so there's at least a window to close.</p>
-<p>The rest of <span class="tt">start()</span> makes the renderer, provides the debug-draw service (step 10) and subscribes to <span class="tt">WindowResize</span> (step 9).</p>
-<p><span class="tt">stop()</span> undoes it in reverse. Withdrawing the service by hand isn't strictly needed (the engine withdraws everything an extension provided when it unloads), but <span class="tt">stop()</span> also runs when <span class="tt">start()</span> fails halfway, and then the extension isn't unloading.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> <span class="tt"><a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr.html">std::unique_ptr</a>&lt;<a class="el" href="classevent_1_1Listener.html" title="Owns a set of event subscriptions and removes them all when destroyed.">event::Listener</a>&gt;</span> rather than a plain member is about timing: a Listener unsubscribes in its destructor, and we want that to happen in <span class="tt">stop()</span>, not whenever the extension object happens to be destroyed. The same goes for the DebugDraw: services hold raw pointers, so the object must outlive its registration.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="step-5-clear-the-screen-and-draw-a-triangle"></a>
-Step 5: clear the screen and draw a triangle</h2>
-<p>Before any scene, make sure pixels reach the window. <span class="tt">beginFrame</span> sets the viewport and clears color and depth:</p>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> Renderer::beginFrame(glm::vec4 color) {</div>
-<div class="line">    gl.Viewport(0, 0, <span class="keyword">static_cast&lt;</span>GLsizei<span class="keyword">&gt;</span>(m_width), <span class="keyword">static_cast&lt;</span>GLsizei<span class="keyword">&gt;</span>(m_height));</div>
-<div class="line">    gl.ClearColor(color.r, color.g, color.b, color.a);</div>
-<div class="line">    gl.Clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);</div>
-<div class="line">}</div>
-<div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>The triangle needs no vertex buffer. Its vertex shader makes its three corners from <span class="tt">gl_VertexID</span>, the index of the vertex being processed:</p>
+<div class="ttc" id="atypes_8hpp_html"><div class="ttname"><a href="types_8hpp.html">types.hpp</a></div><div class="ttdoc">Short integer and float aliases used everywhere in the engine.</div></div>
+<div class="ttc" id="atypes_8hpp_html_a65cf28726f89e62ccf2f1354bc2716df"><div class="ttname"><a href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a></div><div class="ttdeci">std::uint32_t u32</div><div class="ttdoc">Unsigned 32-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00022">types.hpp:22</a></div></div>
+</div><!-- fragment --><p>A triangle needs two shaders. The vertex shader decides where its corners go, and the fragment shader decides the color of each pixel inside. Add them at the top of <span class="tt">renderer.cpp</span>:</p>
 <div class="fragment"><div class="line"><span class="comment">// The triangle makes its own corners from gl_VertexID, so it needs no vertex buffer at all.</span></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* triangle_vs = R<span class="stringliteral">&quot;(#version 330 core</span></div>
 <div class="line"><span class="stringliteral">const vec2 corners[3] = vec2[](vec2(-0.6, -0.5), vec2(0.6, -0.5), vec2(0.0, 0.6));</span></div>
@@ -473,15 +338,8 @@ Step 5: clear the screen and draw a triangle</h2>
 <div class="line"><span class="stringliteral">    o_color = vec4(v_color, 1.0);</span></div>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;;</span><span class="comment"></span></div>
-</div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">void</span> Renderer::drawTriangle() {</div>
-<div class="line">    gl.Disable(GL_DEPTH_TEST);</div>
-<div class="line">    gl.UseProgram(m_triangle_program);</div>
-<div class="line">    gl.BindVertexArray(m_empty_vao);</div>
-<div class="line">    gl.DrawArrays(GL_TRIANGLES, 0, 3);</div>
-<div class="line">}</div>
-<div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">DrawArrays(GL_TRIANGLES, 0, 3)</span> runs the vertex shader three times with <span class="tt">gl_VertexID</span> 0, 1 and 2. Core profile insists that <em>some</em> vertex array object is bound for any draw, even one that reads nothing, so we bind an empty one.</p>
-<p>The shaders are compiled and linked by two small helpers that log the driver's message when something's wrong:</p>
+</div><!-- fragment --><p>Normally the corners come from a buffer we fill in ourselves. This shader has them written into it, and uses <span class="tt">gl_VertexID</span> to pick the first, second or third.</p>
+<p>The driver compiles shaders while the game runs, so a typo in one won't stop your build. These two helpers compile and link them, and put the driver's message in the log when it finds a mistake:</p>
 <div class="fragment"><div class="line"><span class="keyword">static</span> <span class="keyword">auto</span> compile(GLenum stage, <span class="keyword">const</span> <span class="keywordtype">char</span>* source) -&gt; GLuint {</div>
 <div class="line">    <span class="keyword">const</span> GLuint shader = gl.CreateShader(stage);</div>
 <div class="line">    gl.ShaderSource(shader, 1, &amp;source, <span class="keyword">nullptr</span>);</div>
@@ -525,16 +383,91 @@ Step 5: clear the screen and draw a triangle</h2>
 <div class="line">    <span class="keywordflow">return</span> program;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Build the extension, add it to a project (<a class="el" href="tutorial_engine_extension.html" title="2. Write an engine extension from scratch">2. Write an engine extension from scratch</a> shows how), build the project with <b>F8</b> (<b>Build &gt; Build project</b>) and run the <span class="tt">player.exe</span> it writes to the project's <span class="tt">build/</span> folder. Play in the editor won't do it, not even <b>Play in window</b>: the editor never creates an engine window, so <span class="tt">windowCreated</span> never fires and the renderer never starts (<a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> fixes that). You should get a dark window with a colored triangle in the middle.</p>
+</div><!-- fragment --><p>Now we can write the first version of the class:</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> Renderer::create() -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line">    m_triangle_program = link(triangle_vs, triangle_fs);</div>
+<div class="line">    gl.GenVertexArrays(1, &amp;m_empty_vao);</div>
+<div class="line">    <span class="keywordflow">return</span> m_triangle_program != 0;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> Renderer::destroy() {</div>
+<div class="line">    gl.DeleteProgram(m_triangle_program);</div>
+<div class="line">    gl.DeleteVertexArrays(1, &amp;m_empty_vao);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> Renderer::resize(<a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> width, <a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> height) {</div>
+<div class="line">    m_width = width;</div>
+<div class="line">    m_height = height;</div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">void</span> Renderer::beginFrame(glm::vec4 color) {</div>
+<div class="line">    gl.Viewport(0, 0, <span class="keyword">static_cast&lt;</span>GLsizei<span class="keyword">&gt;</span>(m_width), <span class="keyword">static_cast&lt;</span>GLsizei<span class="keyword">&gt;</span>(m_height));</div>
+<div class="line">    gl.ClearColor(color.r, color.g, color.b, color.a);</div>
+<div class="line">    gl.Clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">void</span> Renderer::drawTriangle() {</div>
+<div class="line">    gl.Disable(GL_DEPTH_TEST);</div>
+<div class="line">    gl.UseProgram(m_triangle_program);</div>
+<div class="line">    gl.BindVertexArray(m_empty_vao);</div>
+<div class="line">    gl.DrawArrays(GL_TRIANGLES, 0, 3);</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+</div><!-- fragment --><p><span class="tt">beginFrame()</span> wipes the last frame away and <span class="tt">drawTriangle()</span> asks for three vertices. The vertex array is empty. OpenGL insists that one is bound whenever you draw, even if the shader never reads from it.</p>
+<p>What's left is to call all this from the extension. Add these to the private part of <span class="tt">RendererExtension</span>:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> start() {</div>
+<div class="line">    m_context = <a class="code hl_function" href="window_8hpp.html#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a>();</div>
+<div class="line">    <span class="keywordflow">if</span> (m_context == <span class="keyword">nullptr</span>) {</div>
+<div class="line">        <span class="keywordflow">return</span>;    <span class="comment">// the engine has logged why</span></div>
+<div class="line">    }</div>
+<div class="line">    <span class="keywordflow">if</span> (!loadGl() || !m_renderer.create()) {</div>
+<div class="line">        stop();</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
+<div class="line">    }</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_struct" href="structtoast_1_1window_1_1PixelSize.html">toast::window::PixelSize</a> size = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
+<div class="line">    m_renderer.resize(size.width, size.height);</div>
+<div class="line">    m_running = <span class="keyword">true</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> stop() {</div>
+<div class="line">    m_running = <span class="keyword">false</span>;</div>
+<div class="line">    m_renderer.destroy();</div>
+<div class="line">    <a class="code hl_function" href="window_8hpp.html#a34b0a586d3ea9618921ce20f77a33d70">toast::window::destroyGlContext</a>(m_context);</div>
+<div class="line">    m_context = <span class="keyword">nullptr</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> drawFrame() {</div>
+<div class="line">    m_renderer.beginFrame({0.08F, 0.09F, 0.11F, 1.0F});</div>
+<div class="line">    m_renderer.drawTriangle();</div>
+<div class="line">    <a class="code hl_function" href="window_8hpp.html#a1493eb182b37caf95168e51e82243322">toast::window::swapBuffers</a>();</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span>* m_context = <span class="keyword">nullptr</span>;</div>
+<div class="line">Renderer m_renderer;</div>
+<div class="line"><span class="keywordtype">bool</span> m_running = <span class="keyword">false</span>;</div>
+<div class="ttc" id="aengine_8cpp_html_a55d12e693ca02dbff318df4b868e63f5"><div class="ttname"><a href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a></div><div class="ttdeci">auto pixelSize() -&gt; PixelSize</div><div class="ttdoc">Returns the drawable size in pixels, which is what the swapchain should use.</div><div class="ttdef"><b>Definition</b> <a href="engine_8cpp_source.html#l01145">engine.cpp:1145</a></div></div>
+<div class="ttc" id="astructtoast_1_1window_1_1PixelSize_html"><div class="ttname"><a href="structtoast_1_1window_1_1PixelSize.html">toast::window::PixelSize</a></div><div class="ttdoc">Drawable size in physical pixels.</div><div class="ttdef"><b>Definition</b> <a href="window_8hpp_source.html#l00048">window.hpp:48</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_a1493eb182b37caf95168e51e82243322"><div class="ttname"><a href="window_8hpp.html#a1493eb182b37caf95168e51e82243322">toast::window::swapBuffers</a></div><div class="ttdeci">void swapBuffers()</div><div class="ttdoc">Shows what OpenGL drew in the window; does nothing when there&#39;s no window.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00360">window_graphics.cpp:360</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_a34b0a586d3ea9618921ce20f77a33d70"><div class="ttname"><a href="window_8hpp.html#a34b0a586d3ea9618921ce20f77a33d70">toast::window::destroyGlContext</a></div><div class="ttdeci">void destroyGlContext(void *context)</div><div class="ttdoc">Destroys a context from createGlContext().</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00313">window_graphics.cpp:313</a></div></div>
+<div class="ttc" id="awindow_8hpp_html_ac6e73a55818b13fee70b2c7e383a3c64"><div class="ttname"><a href="window_8hpp.html#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a></div><div class="ttdeci">auto createGlContext() -&gt; void *</div><div class="ttdoc">Creates an OpenGL context and makes it current on the calling thread.</div><div class="ttdef"><b>Definition</b> <a href="window__graphics_8cpp_source.html#l00276">window_graphics.cpp:276</a></div></div>
+</div><!-- fragment --><p>The order in <span class="tt">start()</span> matters. A <em>context</em> is OpenGL's connection to our window, and no OpenGL function works without one, so we create it first, load the functions second, and only then make our shaders. <span class="tt">stop()</span> goes the other way around.</p>
+<p>We draw into a hidden copy of the picture, called the back buffer, so nobody sees it half finished. <span class="tt">swapBuffers()</span> puts it in the window.</p>
+<h3 class="doxsection"><a class="anchor" id="running-it-3"></a>
+Running it</h3>
+<p>Build the extension once from its folder to catch any typos:</p>
+<div class="fragment"><div class="line">xmake f -P . -p windows -a x64 -m releasedbg</div>
+<div class="line">xmake -P .</div>
+</div><!-- fragment --><p>Then open a project in the editor and add the folder in <b>Toast Engine &gt; Extensions</b>, the same way as in <a class="el" href="tutorial_engine_extension.html" title="2. Write an engine extension from scratch">2. Write an engine extension from scratch</a>. An empty project is fine. Open or create a scene, save it, and press <b>F6</b> (<b>Build &gt; Play in player</b>).</p>
+<p>The game opens in a window of its own, with our triangle in the middle:</p>
 <div class="image">
 <object type="image/svg+xml" data="renderer_gl_triangle.svg" style="pointer-events: none;"></object>
 <div class="caption">
-The test triangle in our window: red, green and blue corners blended across the face. If you see this, the context, the shaders and the swap all work</div></div>
-<p>If you don't, the log says why. <span class="tt">OpenGL: 3.3.0 NVIDIA ... on NVIDIA GeForce
-...</span> at startup means the context works; a shader error means a typo in the GLSL; nothing at all from <span class="tt">OpenGL</span> means <span class="tt">start()</span> never ran, which usually means you're in the editor (no engine window there yet).</p>
-<h2 class="doxsection"><a class="anchor" id="step-6-something-to-draw"></a>
-Step 6: something to draw</h2>
-<p>A renderer needs to know what's in the world. That's harder than it sounds: the World class isn't exported to extensions, and an owner's list of nodes is protected, so there's no public "give me every node" call. Instead, the renderer defines the node types it can draw, and each one adds itself to a list when it enters a world. This is also how mafia-voxels finds its meshes, lights and cameras.</p>
+Our first picture. OpenGL blends the three corner colors across the triangle by itself</div></div>
+<p>Press <b>F6</b> again, or close the window, to go back to work.</p>
+<dl class="section note"><dt>Note</dt><dd>Why F6 and not F5? F5 plays the scene inside the editor's viewport, and our renderer doesn't know how to draw there yet. F6 starts the real player, where any renderer works. We'll use it for the rest of this tutorial, and <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> adds support for the viewport later.</dd></dl>
+<p>If you get an empty window, look at the <b>Logs</b> panel. The game logs there too, and a shader that doesn't compile or a function the driver doesn't have will both show up as an error from <span class="tt">OpenGL</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="adding-a-camera-and-a-cube"></a>
+Adding a camera and a cube</h2>
+<p>We want to place things in the editor, so the renderer needs node types. Two are enough: a <span class="tt">Camera</span> to look through, and a <span class="tt">Cube</span> to look at. Put them in <span class="tt">scene.hpp</span>:</p>
 <div class="fragment"><div class="line"><span class="comment">/// Where the picture is taken from. The first enabled camera in a drawn world wins.</span></div>
 <div class="line"><span class="keyword">class </span>[[ToastNode, Icon(<span class="stringliteral">&quot;Camera&quot;</span>), Color(<span class="stringliteral">&quot;Magenta&quot;</span>)]] GLR_API Camera : <span class="keyword">public</span> toast::Node3D {</div>
 <div class="line"><span class="keyword">public</span>:</div>
@@ -561,9 +494,10 @@ Step 6: something to draw</h2>
 <div class="line">    <span class="keywordtype">void</span> <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/destroy.html">destroy</a>();</div>
 <div class="line">};</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Both derive from <span class="tt"><a class="el" href="classtoast_1_1Node3D.html" title="A node that exists in the world with a position, rotation and scale.">toast::Node3D</a></span>, so they get a position, rotation, scale and a gizmo in the editor for free. The attributes in double brackets are read by the reflection generator (<a class="el" href="manual_reflection.html" title="Reflection">Reflection</a>): <span class="tt">[[ToastNode]]</span> registers the class as a node type, <span class="tt">[[Reflect]]</span> makes a field show in the inspector and save with the scene, and <span class="tt">Unit</span>, <span class="tt">Range</span> and <span class="tt">Color</span> shape how the inspector shows it. <span class="tt">GLR_API</span> exports the class so the engine can create it.</p>
-<p><span class="tt">Cube</span> is a unit cube from -0.5 to 0.5 on each axis; its node scale sets its size. Its <span class="tt">color</span> gets a color picker in the inspector.</p>
-<p>The list, and the <span class="tt">init</span>/<span class="tt">destroy</span> that keep it current:</p>
+</div><!-- fragment --><p>Both inherit from <span class="tt"><a class="el" href="classtoast_1_1Node3D.html" title="A node that exists in the world with a position, rotation and scale.">toast::Node3D</a></span>, which already has a position, a rotation and a scale, and can be moved around with the gizmo. We only add what's missing. Fields marked with <span class="tt">[[Reflect]]</span> appear in the Inspector and are saved with the scene. <a class="el" href="tutorial_node_type.html" title="4. A new node type">4. A new node type</a> explains these attributes properly, if you haven't met them before.</p>
+<h3 class="doxsection"><a class="anchor" id="finding-the-nodes-again"></a>
+Finding the nodes again</h3>
+<p>Later, when it's time to draw, we'll need to know which cubes exist. An extension can't ask the world for a list of all its nodes. What we can do is have every cube and camera sign up when it's created, and sign off when it's destroyed:</p>
 <div class="fragment"><div class="line"><span class="comment">// init() runs on a loader thread when a scene loads asynchronously, destroy()</span></div>
 <div class="line"><span class="comment">// on the main thread, and gatherScene() on the main thread every frame. One</span></div>
 <div class="line"><span class="comment">// mutex covers both lists.</span></div>
@@ -584,10 +518,37 @@ Step 6: something to draw</h2>
 <div class="line">    std::erase(list, box);</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Every gotcha in a renderer's relationship with the world shows up in these twenty lines: which thread runs <span class="tt">init</span>, why the list holds <span class="tt">Box</span>es instead of pointers, what happens when a scene is cached or a node is disabled. They have their own page:</p>
-<p><a class="el" href="tutorial_renderer_opengl_scene.html" title="Reading the world from a renderer">Reading the world from a renderer</a></p>
-<p>Each frame we copy what we need out of the list:</p>
-<div class="fragment"><div class="line"><span class="keyword">auto</span> gatherScene(<span class="keyword">const</span> toast::INodeOwner* only) -&gt; SceneFrame {</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">void</span> Cube::init() {</div>
+<div class="line">    track(g_cubes, *<span class="keyword">this</span>);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> Cube::destroy() {</div>
+<div class="line">    untrack(g_cubes, *<span class="keyword">this</span>);</div>
+<div class="line">}</div>
+</div><!-- fragment --><p><span class="tt">Camera</span> does the same with <span class="tt">g_cameras</span>.</p>
+<p>There are two things to watch out for. Scenes can load on another thread while the game keeps drawing, so the lists need a mutex. And we store a <span class="tt"><a class="el" href="classtoast_1_1Box.html" title="Handle to a node that knows when the node is gone.">toast::Box</a></span>, which knows when its node is gone, because a plain pointer would keep pointing at freed memory.</p>
+<h3 class="doxsection"><a class="anchor" id="copying-the-scene"></a>
+Copying the scene</h3>
+<p>Once per frame we go through both lists and copy out what we need. The structs for that also go in <span class="tt">scene.hpp</span>:</p>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>View {</div>
+<div class="line">    glm::vec3 position {0.0F};</div>
+<div class="line">    glm::quat rotation {1.0F, 0.0F, 0.0F, 0.0F};</div>
+<div class="line">    <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> fov = 70.0F;</div>
+<div class="line">    <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> near_plane = 0.1F;</div>
+<div class="line">    <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> far_plane = 500.0F;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>BoxInstance {</div>
+<div class="line">    glm::mat4 world {1.0F};</div>
+<div class="line">    glm::vec4 color {1.0F};</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>SceneFrame {</div>
+<div class="line">    std::vector&lt;BoxInstance&gt; boxes;</div>
+<div class="line">    std::optional&lt;View&gt; camera;</div>
+<div class="line">};</div>
+<div class="ttc" id="atypes_8hpp_html_ad34d88453d37b65a09797bad37f2f527"><div class="ttname"><a href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a></div><div class="ttdeci">float f32</div><div class="ttdoc">32-bit float</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00028">types.hpp:28</a></div></div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keyword">auto</span> gatherScene(<span class="keyword">const</span> toast::INodeOwner* only) -&gt; SceneFrame {</div>
 <div class="line">    SceneFrame frame;</div>
 <div class="line">    <span class="keyword">const</span> std::scoped_lock <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/thread/lock.html">lock</a>(g_mutex);</div>
 <div class="line"> </div>
@@ -619,7 +580,8 @@ Step 6: something to draw</h2>
 <div class="line">    <span class="keywordflow">return</span> frame;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">drawable()</span> filters out nodes that shouldn't be seen: disabled ones, ones in a cached or loading tree, ones whose owner doesn't render.</p>
+</div><!-- fragment --><p>After this function returns, we never touch a node again until the next frame. That saves a lot of headaches, since a node that's destroyed halfway through drawing can't hurt us.</p>
+<p>Not every cube in the list should be drawn. Someone may have disabled it, or it may belong to a scene that's loaded but not on screen yet:</p>
 <div class="fragment"><div class="line"><span class="comment">/// True when the node is in a live tree, enabled, and its owner is one we draw.</span></div>
 <div class="line"><span class="keyword">static</span> <span class="keyword">auto</span> drawable(<span class="keyword">const</span> toast::Node&amp; node, <span class="keyword">const</span> toast::INodeOwner* only) -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">    <span class="keywordflow">if</span> (only != <span class="keyword">nullptr</span> &amp;&amp; <a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>.owner() != only) {</div>
@@ -632,21 +594,17 @@ Step 6: something to draw</h2>
 <div class="line">    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>.enabled() &amp;&amp; <a class="code hl_enumvalue" href="model_8hpp.html#af585567252c4270d1a3b056a3e785432a36c4536996ca5615dcf9911f068786dc">node</a>.participatesIn(toast::NodeOwnerParticipation::render);</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>The result is a <span class="tt">SceneFrame</span>: a vector of <span class="tt">BoxInstance { mat4 world; vec4
-color; }</span> and an optional camera. It's a plain copy. Once we have it, the world can do what it likes; we draw from our copy.</p>
-<h2 class="doxsection"><a class="anchor" id="step-7-from-world-to-screen"></a>
-Step 7: from world to screen</h2>
-<p>Three matrices take a cube's corner to a pixel.</p>
-<p> 
-<pre class="mermaid">
-flowchart LR
-  A["corner of the unit cube<br/>(-0.5 .. 0.5)"] -->|"world<br/>(node transform)"| B["world space<br/>Z up, +Y forward"]
-  B -->|"view<br/>(camera inverse)"| C["view space<br/>camera at origin,<br/>looking down -Z"]
-  C -->|"projection<br/>(fov, aspect, near, far)"| D["clip space<br/>x, y, z, w"]
-  D -->|"divide by w,<br/>viewport"| E["pixel + depth"]
-</pre>
-</p>
-<p>The <b>world</b> matrix is the node's <span class="tt">getWorldTransform()</span>. The <b>view</b> and <b>projection</b> come from the camera:</p>
+</div><!-- fragment --><p>You can take this function as it is for now. When you want to know what each check is for, or you're wondering whether you need a lock, read:</p>
+<p><a class="el" href="tutorial_renderer_opengl_scene.html" title="Reading the world from a renderer">Reading the world from a renderer</a></p>
+<h2 class="doxsection"><a class="anchor" id="looking-through-the-camera"></a>
+Looking through the camera</h2>
+<p>The graphics card only knows about its own screen, which goes from -1 to 1 in both directions. To get a cube there we multiply its corners by three matrices, one after the other:</p>
+<ul>
+<li>The <em>world</em> matrix puts the cube where the node is. We've already copied it.</li>
+<li>The <em>view</em> matrix moves everything so that the camera is at the origin.</li>
+<li>The <em>projection</em> matrix adds perspective, so far things look small.</li>
+</ul>
+<p>The last two depend on the camera, and glm can build both:</p>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> viewMatrix(<span class="keyword">const</span> View&amp; view) -&gt; glm::mat4 {</div>
 <div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/utility/forward.html">forward</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#af526fe992b806cac3e0e10eccdf8f97d">toast::Node3D::world_forward</a>;    <span class="comment">// +Y</span></div>
 <div class="line">    <span class="keyword">const</span> glm::vec3 <a class="code hl_function" href="camera__view_8hpp.html#ac9bfcf67564463a665bd342662f96124">up</a> = <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.rotation * <a class="code hl_variable" href="classtoast_1_1Node3D.html#aaa5413dea5ff37b7034cb121a76df74f">toast::Node3D::world_up</a>;              <span class="comment">// +Z</span></div>
@@ -657,13 +615,11 @@ flowchart LR
 <div class="line">    <span class="keywordflow">return</span> glm::perspective(glm::radians(<a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.fov), aspect, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.near_plane, <a class="code hl_function" href="camera__view_8hpp.html#a16195155bf04cd0e39ca06179b7daaae">view</a>.far_plane);</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>Toast Engine's world is Z-up with +Y forward and +X right, and a <span class="tt">Node3D</span> with no rotation looks down +Y. <span class="tt">glm::lookAt</span> builds a view matrix from an eye, a point to look at and an up direction, so we rotate the engine's forward (<span class="tt">world_forward</span>, +Y) and up (<span class="tt">world_up</span>, +Z) by the camera's rotation and hand those over. That's the whole conversion from Toast Engine's conventions to OpenGL's; there's no axis swapping anywhere else.</p>
-<p><span class="tt">glm::perspective</span> takes the <em>vertical</em> field of view, the aspect ratio (width over height) and the two clip planes, and produces OpenGL's clip space where depth runs from -1 at the near plane to 1 at the far plane.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> Other APIs want depth from 0 to 1 instead, and Vulkan also points clip-space Y down. The Vulkan and DirectX pages change this one function and nothing else: <span class="tt">glm::perspectiveRH_ZO</span>, plus a flipped Y for Vulkan. The editor's own <span class="tt">CameraView</span> uses reversed Z (near at 1, far at 0), which gives far better depth precision. For a tutorial-sized scene with a far plane of 500 m, 24-bit depth and the classic mapping are fine.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="step-8-drawing-every-cube-in-one-call"></a>
-Step 8: drawing every cube in one call</h2>
-<p>Drawing each cube with its own draw call works, and is fine for a dozen. We do something better that's barely more code: <b>instancing</b>. One mesh (the cube), one buffer of per-instance data (world matrix and color for each cube), one draw call that tells the GPU "draw the mesh N times".</p>
-<p>The mesh first. A cube has 8 corners, but for flat shading every face needs its own normal, so each face gets its own four vertices: 24 vertices and 36 indices.</p>
+</div><!-- fragment --><p>In Toast Engine, Z is up and a node with no rotation looks along +Y. We turn those two directions by the camera's rotation and <span class="tt">glm::lookAt()</span> takes care of the rest.</p>
+<p>If matrices are still a bit of a mystery, the <a href="https://learnopengl.com/Getting-started/Coordinate-Systems">Coordinate Systems</a> chapter of Learn OpenGL has pictures of every step.</p>
+<h2 class="doxsection"><a class="anchor" id="drawing-the-cubes"></a>
+Drawing the cubes</h2>
+<p>A cube has eight corners, but we'll send 24. A corner is shared by three faces that point in different directions, and since the lighting depends on that direction, each face needs its own copy.</p>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>MeshVertex {</div>
 <div class="line">    glm::vec3 position;</div>
 <div class="line">    glm::vec3 <a class="code hl_enumvalue" href="engine_2src_2toast_2settings_2value_8hpp.html#aeda7b8de13830271690f17372c53b92cafea087517c26fadd409bd4b9dc642555">normal</a>;</div>
@@ -710,9 +666,9 @@ Step 8: drawing every cube in one call</h2>
 <div class="line">    <span class="keywordflow">return</span> indices;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>For each face we pick two axes <span class="tt">u</span> and <span class="tt">v</span> lying in the face so that <span class="tt">u × v</span> points the same way as the normal. Walking the corners <span class="tt">(-1,-1), (1,-1),
-(1,1), (-1,1)</span> in that frame then goes counter-clockwise seen from outside, which is OpenGL's default front face. That's what lets us turn on back-face culling and skip the inside faces.</p>
-<p>Now the vertex layout. A vertex array object (VAO) records which buffer feeds which shader input:</p>
+</div><!-- fragment --><p>The indices list which corners make up each triangle, two triangles per face.</p>
+<p>All cubes have the same shape. The only things that change are the world matrix and the color, so we upload the shape once and let OpenGL repeat it for every <span class="tt">BoxInstance</span> we have. This is called <a href="https://learnopengl.com/Advanced-OpenGL/Instancing">instancing</a>, and it means a thousand cubes still take a single draw call.</p>
+<p>Add this to <span class="tt">Renderer::create()</span>. It makes the buffers and describes what's in them:</p>
 <div class="fragment"><div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> vertices = cubeVertices();</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> indices = cubeIndices();</div>
 <div class="line">    gl.GenVertexArrays(1, &amp;m_box_vao);</div>
@@ -749,8 +705,8 @@ Step 8: drawing every cube in one call</h2>
 <div class="line">    gl.EnableVertexAttribArray(6);</div>
 <div class="line">    gl.VertexAttribPointer(6, 4, GL_FLOAT, GL_FALSE, <span class="keyword">sizeof</span>(BoxInstance), <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">void</span>*<span class="keyword">&gt;</span>(offsetof(BoxInstance, color)));</div>
 <div class="line">    gl.VertexAttribDivisor(6, 1);<span class="comment"></span></div>
-</div><!-- fragment --><p>Attributes 0 and 1 (position, normal) come from the mesh buffer and advance per vertex. Attributes 2 to 6 come from the instance buffer. A <span class="tt">mat4</span> attribute takes four slots, one per column, so the world matrix is 2, 3, 4 and 5, and the color is 6. <span class="tt">VertexAttribDivisor(slot, 1)</span> is the instancing switch: it makes the attribute advance once per instance instead of once per vertex. <span class="tt">BoxInstance</span> is laid out exactly as the shader reads it, so the vector we gathered goes to the GPU as is.</p>
-<p>The shaders:</p>
+</div><!-- fragment --><p>It's a long block, but it's the same call over and over. Slots 0 and 1 are the position and the normal of a corner. The world matrix takes slots 2 to 5, one for each column, and slot 6 is the color. Those numbers match the <span class="tt">location</span> numbers in the shader below. <span class="tt">VertexAttribDivisor(slot, 1)</span> tells OpenGL to move on to the next value once per cube, when it would otherwise do so at every corner.</p>
+<p>The shaders come next:</p>
 <div class="fragment"><div class="line"><span class="comment">// a_world takes four attribute slots (2 to 5), one per column. It and a_color advance once per instance.</span></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* box_vs = R<span class="stringliteral">&quot;(#version 330 core</span></div>
 <div class="line"><span class="stringliteral">layout(location = 0) in vec3 a_position;</span></div>
@@ -778,10 +734,12 @@ Step 8: drawing every cube in one call</h2>
 <div class="line"><span class="stringliteral">    o_color = vec4(v_color * lit, 1.0);</span></div>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;;</span><span class="comment"></span></div>
-</div><!-- fragment --><p>The vertex shader places the corner with <span class="tt">u_view_projection * a_world *
-position</span>, turns the normal with the upper 3×3 of the world matrix, and passes the color along. The fragment shader does the simplest lighting that still reads as 3D: a fixed direction, the cosine between it and the normal, and a 30% floor so faces turned away aren't black.</p>
-<dl class="section note"><dt>Note</dt><dd>Turning normals with <span class="tt">mat3(a_world)</span> is only exact for uniform scale. With a non-uniform scale (a cube stretched to 1 × 1 × 4) the normals tilt a little. The proper fix is the inverse-transpose; for flat-shaded boxes the error doesn't show, so we skip it.</dd></dl>
-<p>And the draw:</p>
+</div><!-- fragment --><p>The lighting is as simple as it gets. A face that points at the light is bright, one that points away gets 30%, and everything else is somewhere in between.</p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt">mat3(a_world) * a_normal</span> is slightly off when a cube is stretched more in one direction than another. You won't notice on flat boxes. If you add round shapes, use the inverse transpose of the matrix.</dd></dl>
+<p>Compile the new shaders in <span class="tt">create()</span> with <span class="tt">link()</span>, like we did for the triangle, and ask for the location of the matrix:</p>
+<div class="fragment"><div class="line">m_box_program = link(box_vs, box_fs);</div>
+<div class="line">m_box_view_projection = gl.GetUniformLocation(m_box_program, <span class="stringliteral">&quot;u_view_projection&quot;</span>);</div>
+</div><!-- fragment --><p>And finally, the function that draws them:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> Renderer::drawBoxes(<span class="keyword">const</span> glm::mat4&amp; view_projection, std::span&lt;const BoxInstance&gt; boxes) {</div>
 <div class="line">    <span class="keywordflow">if</span> (boxes.empty()) {</div>
 <div class="line">        <span class="keywordflow">return</span>;</div>
@@ -799,13 +757,104 @@ position</span>, turns the normal with the upper 3×3 of the world matrix, and p
 <div class="line">    gl.Disable(GL_CULL_FACE);</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">BufferData</span> with the new contents every frame is called <em>orphaning</em>: we hand the driver a fresh block of memory instead of overwriting the one last frame's draw might still be reading, so nothing waits. <span class="tt">DrawElementsInstanced</span> draws 36 indices, <span class="tt">boxes.size()</span> times.</p>
-<h3 class="doxsection"><a class="anchor" id="putting-the-frame-together"></a>
-Putting the frame together</h3>
+</div><!-- fragment --><p>Two of these calls are easy to forget. Without the depth test, cubes appear in the order they were created, and the ones at the back cover the ones at the front. Face culling skips the inside of each cube, which nobody can see anyway.</p>
+<p>Now use it in <span class="tt">drawFrame()</span>:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> drawFrame() {</div>
+<div class="line">    <span class="keyword">const</span> SceneFrame scene = gatherScene(<span class="keyword">nullptr</span>);</div>
+<div class="line"> </div>
+<div class="line">    m_renderer.beginFrame({0.08F, 0.09F, 0.11F, 1.0F});</div>
+<div class="line">    <span class="keywordflow">if</span> (!scene.camera) {</div>
+<div class="line">        m_renderer.drawTriangle();</div>
+<div class="line">    } <span class="keywordflow">else</span> {</div>
+<div class="line">        <span class="keyword">const</span> glm::mat4 view_projection =</div>
+<div class="line">            projectionMatrix(*scene.camera, m_renderer.aspect()) * viewMatrix(*scene.camera);</div>
+<div class="line">        m_renderer.drawBoxes(view_projection, scene.boxes);</div>
+<div class="line">    }</div>
+<div class="line">    <a class="code hl_function" href="window_8hpp.html#a1493eb182b37caf95168e51e82243322">toast::window::swapBuffers</a>();</div>
+<div class="line">}</div>
+</div><!-- fragment --><p><span class="tt">aspect()</span> is the width divided by the height. We keep the triangle around for scenes that have no camera. If you see it later, you know that the renderer is fine and you only forgot the camera.</p>
+<h3 class="doxsection"><a class="anchor" id="trying-it-out"></a>
+Trying it out</h3>
+<p>Press <b>F7</b> in the editor to recompile the extension, then build a scene to look at:</p>
+<ol type="1">
+<li>Add a <b>Camera</b> and move it to <span class="tt">0 -10 2</span>. It'll look along +Y, towards the origin.</li>
+<li>Add a few <b>Cube</b> nodes around the origin.</li>
+<li>Give them different colors, and rotate and scale some of them.</li>
+</ol>
+<div class="image">
+<object type="image/svg+xml" data="renderer_gl_cubes_editor.svg" style="pointer-events: none;"></object>
+<div class="caption">
+Our two node types in the Select Node type dialog, ready to be added</div></div>
+<p>Save the scene and press <b>F6</b>. There are your cubes!</p>
+<div class="image">
+<object type="image/svg+xml" data="renderer_gl_inspector.svg" style="pointer-events: none;"></object>
+<div class="caption">
+A Cube in the Inspector. Its type (1) and color (2) are ours. The transform (3) comes from Node3D</div></div>
+<p>You'll notice that you're placing cubes without seeing them, because the viewport is still empty. That's fixed in <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a>. Until then, keep the player open on the side: press F6, look, press F6 again, move something.</p>
+<h2 class="doxsection"><a class="anchor" id="following-the-window-size"></a>
+Following the window size</h2>
+<p>Drag a corner of the game's window and the cubes get squashed. We told the renderer how big the window is at the start and never told it again.</p>
+<p>The engine sends a <span class="tt">WindowResize</span> event whenever the size changes. Subscribe to it in <span class="tt">start()</span>, after creating the renderer:</p>
+<div class="fragment"><div class="line">m_listener = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique&lt;event::Listener&gt;</a>();</div>
+<div class="line">m_listener-&gt;subscribe&lt;<a class="code hl_struct" href="structevent_1_1WindowResize.html">event::WindowResize</a>&gt;([<span class="keyword">this</span>](<span class="keyword">const</span> <a class="code hl_struct" href="structevent_1_1WindowResize.html">event::WindowResize</a>&amp; e) {</div>
+<div class="line">    m_renderer.resize(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.width), <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.height));</div>
+<div class="line">    <span class="keywordflow">return</span> <span class="keyword">false</span>;    <span class="comment">// others (UI, cameras) want it too</span></div>
+<div class="line">});</div>
+<div class="ttc" id="amake_unique_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique</a></div><div class="ttdeci">T make_unique(T... args)</div></div>
+<div class="ttc" id="astructevent_1_1WindowResize_html"><div class="ttname"><a href="structevent_1_1WindowResize.html">event::WindowResize</a></div><div class="ttdoc">The drawable size changed.</div><div class="ttdef"><b>Definition</b> <a href="window__events_8hpp_source.html#l00165">window_events.hpp:165</a></div></div>
+</div><!-- fragment --><p>Returning <span class="tt">true</span> would stop the event there, and a UI extension waiting for it would never find out.</p>
+<p><span class="tt">m_listener</span> is a <span class="tt"><a class="elRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr.html">std::unique_ptr</a>&lt;<a class="el" href="classevent_1_1Listener.html" title="Owns a set of event subscriptions and removes them all when destroyed.">event::Listener</a>&gt;</span> member. Reset it at the top of <span class="tt">stop()</span>, so that no event can reach a renderer that's already gone.</p>
+<dl class="section warning"><dt>Warning</dt><dd>A minimized window can have a height of zero, and dividing by it fills the projection matrix with garbage. That's why <span class="tt">resize()</span> in the finished example never goes below 1.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="drawing-debug-lines"></a>
+Drawing debug lines</h2>
+<p>The engine has functions like <span class="tt"><a class="el" href="namespacetoast_1_1debug.html#a2ded68dedbffbceaafa6821ab8ba0dbd" title="Draws a line, see IDebugDraw::line().">toast::debug::line()</a></span> and <span class="tt"><a class="el" href="namespacetoast_1_1debug.html#ac2db64c9cfac5fa98ffb84d48675f8b4" title="Draws a transformed unit cube, see IDebugDraw::box().">toast::debug::box()</a></span> for drawing quick shapes from C++ and Lua (see <a class="el" href="manual_debug_draw.html" title="Debug drawing, gizmos and node handles">Debug drawing, gizmos and node handles</a>). Try one now and nothing happens. They hand their shapes to whichever extension offers to draw them, and so far nobody does.</p>
+<p>To volunteer, we implement the <span class="tt"><a class="el" href="structtoast_1_1debug_1_1IDebugDraw.html" title="The service a renderer implements, gameplay code calls the free functions below instead.">toast::debug::IDebugDraw</a></span> interface. Our version is in <span class="tt">debug_draw.cpp</span>. It turns every shape into colored line segments: a box becomes twelve of them, a sphere becomes three circles. There's a good amount of geometry in there and not much to learn about the engine, so copy <span class="tt">debug_draw.hpp</span> and <span class="tt">debug_draw.cpp</span> from the example.</p>
+<p> <span class="toast-badge threadsafe">thread-safe</span> Nodes tick on several threads, and any of them may draw a line. That's why every method in <span class="tt">DebugDraw</span> locks a mutex.</p>
+<p>You'll also need <span class="tt">drawLines()</span> from the example's <span class="tt">renderer.cpp</span>. It works like <span class="tt">drawBoxes()</span> with a simpler shader.</p>
+<p>With those in place, <span class="tt">start()</span> and <span class="tt">stop()</span> get their final form:</p>
+<div class="fragment"><div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="discord_8hpp.html#a9fee8bf9cfcd1f0cb802b045167b84d2">start</a>() {</div>
+<div class="line">        m_context = <a class="code hl_function" href="window_8hpp.html#ac6e73a55818b13fee70b2c7e383a3c64">toast::window::createGlContext</a>();</div>
+<div class="line">        <span class="keywordflow">if</span> (m_context == <span class="keyword">nullptr</span>) {</div>
+<div class="line">            <span class="keywordflow">return</span>;    <span class="comment">// the engine has logged why</span></div>
+<div class="line">        }</div>
+<div class="line">        <span class="keywordflow">if</span> (!loadGl() || !m_renderer.create()) {</div>
+<div class="line">            <a class="code hl_function" href="discord_8hpp.html#aaec16f47a9a99cf877a137057bd76ed5">stop</a>();</div>
+<div class="line">            <span class="keywordflow">return</span>;</div>
+<div class="line">        }</div>
+<div class="line">        <span class="keyword">const</span> toast::window::PixelSize <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a> = <a class="code hl_function" href="engine_8cpp.html#a55d12e693ca02dbff318df4b868e63f5">toast::window::pixelSize</a>();</div>
+<div class="line">        m_renderer.resize(<a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.width, <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/iterator/size.html">size</a>.height);</div>
+<div class="line">        m_vsync = settings().vsync;</div>
+<div class="line">        <a class="code hl_function" href="window_8hpp.html#ad68f374f7ff8e3a4c8f7612d490dad4f">toast::window::setSwapInterval</a>(m_vsync ? 1 : 0);</div>
+<div class="line"> </div>
+<div class="line">        m_debug = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique&lt;DebugDraw&gt;</a>();</div>
+<div class="line">        <a class="code hl_function" href="namespacetoast_1_1services.html#a15abc33a6d7b63abc47497c59ae2658c">toast::services::provide&lt;toast::debug::IDebugDraw&gt;</a>(m_debug.get());</div>
+<div class="line"> </div>
+<div class="line">        m_listener = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html">std::make_unique&lt;event::Listener&gt;</a>();</div>
+<div class="line">        m_listener-&gt;subscribe&lt;event::WindowResize&gt;([<span class="keyword">this</span>](<span class="keyword">const</span> event::WindowResize&amp; e) {</div>
+<div class="line">            m_renderer.resize(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.width), <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.height));</div>
+<div class="line">            <span class="keywordflow">return</span> <span class="keyword">false</span>;    <span class="comment">// others (UI, cameras) want it too</span></div>
+<div class="line">        });</div>
+<div class="line">        m_running = <span class="keyword">true</span>;</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="discord_8hpp.html#aaec16f47a9a99cf877a137057bd76ed5">stop</a>() {</div>
+<div class="line">        m_running = <span class="keyword">false</span>;</div>
+<div class="line">        m_listener.reset();</div>
+<div class="line">        <span class="keywordflow">if</span> (m_debug) {</div>
+<div class="line">            <a class="code hl_function" href="namespacetoast_1_1services.html#a063c7a7e2a2115e3ef778277254be1c3">toast::services::withdraw&lt;toast::debug::IDebugDraw&gt;</a>(m_debug.get());</div>
+<div class="line">            m_debug.reset();</div>
+<div class="line">        }</div>
+<div class="line">        m_renderer.destroy();</div>
+<div class="line">        <a class="code hl_function" href="window_8hpp.html#a34b0a586d3ea9618921ce20f77a33d70">toast::window::destroyGlContext</a>(m_context);</div>
+<div class="line">        m_context = <span class="keyword">nullptr</span>;</div>
+<div class="line">    }</div>
+<div class="line"><span class="comment"></span> </div>
+</div><!-- fragment --><p><span class="tt"><a class="el" href="namespacetoast_1_1services.html#a15abc33a6d7b63abc47497c59ae2658c" title="Publishes impl as the implementation of I.">toast::services::provide()</a></span> announces that we're the ones who draw debug shapes, and <span class="tt">withdraw()</span> takes it back before the object goes away.</p>
+<p>And this is the finished frame:</p>
 <div class="fragment"><div class="line">    <span class="keywordtype">void</span> drawFrame() {</div>
 <div class="line">        <span class="keywordflow">if</span> (settings().vsync != m_vsync) {</div>
 <div class="line">            m_vsync = settings().vsync;</div>
-<div class="line">            m_window.setVsync(m_vsync);</div>
+<div class="line">            <a class="code hl_function" href="window_8hpp.html#ad68f374f7ff8e3a4c8f7612d490dad4f">toast::window::setSwapInterval</a>(m_vsync ? 1 : 0);</div>
 <div class="line">        }</div>
 <div class="line"> </div>
 <div class="line">        <span class="comment">// nodes like Volume draw their gizmo lines through registered drawers</span></div>
@@ -823,41 +872,19 @@ Putting the frame together</h3>
 <div class="line">            m_renderer.drawLines(view_projection, lines.depth_tested, <span class="keyword">true</span>);</div>
 <div class="line">            m_renderer.drawLines(view_projection, lines.on_top, <span class="keyword">false</span>);</div>
 <div class="line">        }</div>
-<div class="line">        m_window.present();</div>
+<div class="line">        <a class="code hl_function" href="window_8hpp.html#a1493eb182b37caf95168e51e82243322">toast::window::swapBuffers</a>();</div>
 <div class="line">    }</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p>No camera means nothing to look through, so we show the test triangle; that's a quick way to tell "the renderer works but my scene has no camera" apart from "the renderer is broken". With a camera, it's view-projection, boxes, then debug lines (step 10), then swap.</p>
-<p>Try it: in the editor, add a <span class="tt">Camera</span> and a few <span class="tt">Cube</span>s to a scene, move the camera back so it sees them, and play.</p>
-<div class="image">
-<object type="image/svg+xml" data="renderer_gl_cubes_editor.svg" style="pointer-events: none;"></object>
-<div class="caption">
-The Select Node type dialog with the extension's Camera and Cube under Node3D, each tagged Docs OpenGL Renderer</div></div>
-<h2 class="doxsection"><a class="anchor" id="step-9-resizing"></a>
-Step 9: resizing</h2>
-<p>When the window changes size, three things need to follow: the GL viewport, the aspect ratio in the projection, and nothing else (the default framebuffer resizes itself). Our window sends <span class="tt">WindowResize</span> with the new pixel size whenever SDL reports <span class="tt">SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED</span>, and the extension listens for it:</p>
-<div class="fragment"><div class="line">m_listener-&gt;subscribe&lt;<a class="code hl_struct" href="structevent_1_1WindowResize.html">event::WindowResize</a>&gt;([<span class="keyword">this</span>](<span class="keyword">const</span> <a class="code hl_struct" href="structevent_1_1WindowResize.html">event::WindowResize</a>&amp; e) {</div>
-<div class="line">    m_renderer.resize(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.width), <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a><span class="keyword">&gt;</span>(e.height));</div>
-<div class="line">    <span class="keywordflow">return</span> <span class="keyword">false</span>;    <span class="comment">// others (UI, cameras) want it too</span></div>
-<div class="line">});</div>
-<div class="ttc" id="astructevent_1_1WindowResize_html"><div class="ttname"><a href="structevent_1_1WindowResize.html">event::WindowResize</a></div><div class="ttdoc">The drawable size changed.</div><div class="ttdef"><b>Definition</b> <a href="window__events_8hpp_source.html#l00165">window_events.hpp:165</a></div></div>
-<div class="ttc" id="atypes_8hpp_html_a65cf28726f89e62ccf2f1354bc2716df"><div class="ttname"><a href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a></div><div class="ttdeci">std::uint32_t u32</div><div class="ttdoc">Unsigned 32-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00022">types.hpp:22</a></div></div>
-</div><!-- fragment --><p>Returning <span class="tt">false</span> lets the event continue to other listeners. UI layers and camera code listen for the same event, and returning <span class="tt">true</span> would hide it from them (see <a class="el" href="manual_events.html" title="Events">Events</a> for priorities and consumption).</p>
-<p>Why go through the event bus at all, when <span class="tt">GlWindow</span> could call <span class="tt">m_renderer.resize()</span> directly? Because the event is the engine's contract: everything else that cares about the window size (an RmlUi layer, a script listening for <span class="tt">WindowResize</span>) only hears about it through the event, so we have to send it anyway. Listening to our own event keeps one source of truth.</p>
-<h2 class="doxsection"><a class="anchor" id="step-10-debug-drawing"></a>
-Step 10: debug drawing</h2>
-<p>The engine has a debug-drawing API: <span class="tt"><a class="el" href="namespacetoast_1_1debug.html#a2ded68dedbffbceaafa6821ab8ba0dbd" title="Draws a line, see IDebugDraw::line().">toast::debug::line()</a></span>, <span class="tt">box()</span>, <span class="tt">sphere()</span>, <span class="tt">frustum()</span> and more, from C++ and from Lua (<a class="el" href="manual_debug_draw.html" title="Debug drawing, gizmos and node handles">Debug drawing, gizmos and node handles</a>). Those functions don't draw anything themselves. They look up a service called <span class="tt">toast.debug_draw</span> (<span class="tt"><a class="el" href="structtoast_1_1debug_1_1IDebugDraw.html" title="The service a renderer implements, gameplay code calls the free functions below instead.">toast::debug::IDebugDraw</a></span>) and forward to it, and do nothing if nobody provides it. Providing it is the renderer's job.</p>
-<p>Our <span class="tt">DebugDraw</span> turns every shape into colored line segments. Boxes become 12 edges, spheres three circles, frustums the 12 edges of the inverse view-projection's corners. Text, billboards and meshes draw nothing in this tutorial. Shapes are stored in batches with an expiry time: <span class="tt">Style::duration</span> of 0 means "this frame only", anything else keeps the shape that many seconds. Each frame, <span class="tt">take(Time::uptime())</span> hands back the lines to draw and drops the expired ones. It splits them into depth-tested lines and on-top lines (<span class="tt">Style::depth_test = false</span>), which we draw in two passes.</p>
-<p>The implementation is ordinary geometry and lives in <span class="tt">src/glr/debug_draw.cpp</span>; the interface it implements is in <span class="tt"><a class="el" href="draw_8hpp.html" title="Immediate-mode debug shapes (lines, boxes, spheres, text...) drawn by whichever extension provides th...">toast/debug/draw.hpp</a></span>.</p>
-<p>Two calls make it work:</p>
-<ul>
-<li><span class="tt"><a class="el" href="namespacetoast_1_1services.html#a15abc33a6d7b63abc47497c59ae2658c" title="Publishes impl as the implementation of I.">toast::services::provide</a>&lt;<a class="el" href="structtoast_1_1debug_1_1IDebugDraw.html" title="The service a renderer implements, gameplay code calls the free functions below instead.">toast::debug::IDebugDraw</a>&gt;(m_debug.get())</span> in <span class="tt">start()</span>, so the free functions find us.</li>
-<li><span class="tt"><a class="el" href="namespacetoast_1_1debug.html#a9213184510d83ff93f3b6a3859856fea" title="Runs the registered drawers, called by the debug-draw provider, usually once a frame.">toast::debug::runDrawers()</a></span> at the start of each frame. Node types can register a <em>drawer</em>, a callback that draws their gizmo (a Volume's box, a light's range). The engine doesn't call them on its own because only the renderer knows when a frame starts and which owners it draws.</li>
-</ul>
-<p> <span class="toast-badge threadsafe">thread-safe</span> The <span class="tt">IDebugDraw</span> methods can be called from any thread: node ticks run on worker threads and a script may draw from there. That's why <span class="tt">DebugDraw</span> locks a mutex in every method. <span class="tt">take()</span> runs on the main thread.</p>
-<p> <div class="toast-hood"><div class="toast-hood-title">Under the hood</div> <span class="tt">IDebugDraw::frustum()</span> gets a view-projection matrix and has to invert it to find the corners, which means it has to assume a depth range. Ours assumes OpenGL's -1 to 1, which is right when the matrix came from our own <span class="tt">projectionMatrix()</span>. A matrix built for a 0-to-1 API would come out with its near face in the wrong place. The engine's newer <span class="tt">toast::debug::frustum(position, rotation, fov, aspect, near, far)</span> overload sidesteps that: it works out the eight corners itself and sends plain lines, so no renderer ever has to guess. Prefer it in gameplay code.  </div></p>
-<h2 class="doxsection"><a class="anchor" id="step-11-a-setting"></a>
-Step 11: a setting</h2>
-<p>Vsync is the classic renderer setting. Settings in Toast Engine are declared as a group of params (<a class="el" href="manual_settings.html" title="Settings">Settings</a>):</p>
+</div><!-- fragment --><p><span class="tt">runDrawers()</span> gives nodes a chance to draw their own helpers, such as the outline of a Volume. After that we take this frame's lines and draw them in two batches: the ones that can be hidden behind a cube, and the ones that should always show.</p>
+<p>To see it work, attach this script to any node and press <b>F6</b>:</p>
+<div class="fragment"><div class="line">local M = {}</div>
+<div class="line">function M:tick()</div>
+<div class="line">    Debug.drawLine(vec3(-3, 0, 0), vec3(3, 0, 3), vec4(0, 1, 0, 1))</div>
+<div class="line">end</div>
+<div class="line">return M</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="adding-a-vsync-setting"></a>
+Adding a vsync setting</h2>
+<p>You may have seen <span class="tt">settings()</span> in the last few snippets. Players expect to be able to turn vsync off, so let's give them the option. This is all of <span class="tt">settings.hpp</span>:</p>
 <div class="fragment"><div class="line"><span class="comment">/// Shows up under project settings and in the console as `glr.vsync`.</span></div>
 <div class="line"><span class="keyword">struct </span>Settings : toast::params::Group&lt;&quot;glr&quot;&gt; {</div>
 <div class="line">    <span class="keywordtype">bool</span> vsync = param(</div>
@@ -872,57 +899,31 @@ Step 11: a setting</h2>
 <div class="line">    <span class="keywordflow">return</span> s;</div>
 <div class="line">}</div>
 <div class="line"><span class="comment"></span> </div>
-</div><!-- fragment --><p><span class="tt">Group&lt;"glr"&gt;</span> names the group, so the param is <span class="tt">glr.vsync</span> in the console and in project settings. <span class="tt">Kind::user</span> puts it among the settings a player can change (graphics options), as opposed to project settings. The group must exist before settings files are read, which is why <span class="tt">init()</span> calls <span class="tt">settings()</span> once even though nothing reads it yet.</p>
-<p>The frame checks it every time and calls <span class="tt">SDL_GL_SetSwapInterval</span> when it changes. Type <span class="tt">set glr.vsync false</span> in the console and the frame rate is no longer capped to the display.</p>
-<h2 class="doxsection"><a class="anchor" id="running-it-4"></a>
-Running it</h2>
-<ol type="1">
-<li>Build: <span class="tt">xmake f -m releasedbg &amp;&amp; xmake</span> in <span class="tt">renderer_opengl/</span>.</li>
-<li>Add the folder to a project's extensions.</li>
-<li>Make a scene with one <span class="tt">Camera</span> and some <span class="tt">Cube</span>s. Give the cubes different colors, rotations and scales.</li>
-<li>Build with <b>F8</b> and run <span class="tt">build/player.exe</span>. The engine's window stays hidden and a window called "Toast Engine (OpenGL)" opens instead: that's ours. Move nodes in a script and watch them move.</li>
-</ol>
-<div class="image">
-<object type="image/svg+xml" data="renderer_gl_inspector.svg" style="pointer-events: none;"></object>
-<div class="caption">
-The Inspector on a Cube. (1) The node type, glr::Cube. (2) The color field: the Color attribute turns a vec4 into a swatch with a picker. (3) Position, rotation and scale come from Node3D, and are all the renderer reads to place the cube</div></div>
-<p>What you won't see in the editor's viewport is anything at all. The editor doesn't create an engine window, so our renderer never starts there. <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> teaches it to draw into the viewport.</p>
-<h2 class="doxsection"><a class="anchor" id="what-this-renderer-doesnt-do"></a>
-What this renderer doesn't do</h2>
-<p>It's a tutorial renderer, and it's honest about it:</p>
+</div><!-- fragment --><p>That one declaration gets you a checkbox in Project Settings and a <span class="tt">glr.vsync</span> variable in the console. <span class="tt">Kind::user</span> marks it as something a player may change, which also puts it on the <b>Editor</b> page of Project Settings, with your other personal preferences.</p>
+<p>Settings files are read right after <span class="tt">init()</span>, and the group has to exist by then. This is why <span class="tt">init()</span> calls <span class="tt">settings()</span> and ignores the result.</p>
+<p><span class="tt">drawFrame()</span> compares the setting with the last value it saw and calls <span class="tt">setSwapInterval()</span> when it's different. To try it, turn Vsync off, save, and press <b>F6</b>. The game now runs as fast as your graphics card allows.</p>
+<dl class="section note"><dt>Note</dt><dd>The console (<b>F12</b>) works in our game, but you can't see it: drawing it is one more job for the renderer. <a class="el" href="manual_console.html" title="The console">The console</a> shows how, if you'd like to add it.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="where-to-go-from-here-1"></a>
+Where to go from here</h2>
+<p>You now have a working renderer, and every part of it can be extended. Loading a mesh in place of the built-in cube is a good next exercise. So is a second light, or a texture.</p>
 <ul>
-<li><b>One light, no shadows, no textures, no meshes.</b> Each of those is a chapter of its own and has nothing to do with the extension side.</li>
-<li><b>Its own window.</b> Because of the SDL situation above. If the engine grows a way to create its window for OpenGL, this extension can draw straight into it like the Vulkan one does.</li>
-<li><b>One frame of input lag</b> from forwarding input in <span class="tt">earlyTick</span>.</li>
-<li><b>Mouse lock isn't forwarded.</b> A script that locks the mouse (<span class="tt">WindowMouseLock</span>) locks the hidden engine window. Handling that event in <span class="tt">GlWindow</span> with <span class="tt">SDL_SetWindowRelativeMouseMode</span> is a good exercise.</li>
-<li><b>Draws nothing in the editor</b> until <a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a>.</li>
+<li><a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a> continues with this extension and makes it draw in the editor's viewport, with selection and gizmos.</li>
+<li>If you're curious how other graphics APIs compare, pick one from the table below. They all draw the same scene.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="the-same-renderer-in-other-apis"></a>
-The same renderer in other APIs</h2>
-<p>Everything above the drawing code stays the same in the next four pages: the extension hooks, the node types, the tracked list, the gather, the matrices, the resize event. Only <span class="tt">Renderer</span> (and, where needed, <span class="tt">GlWindow</span>) changes. To compare, here's how they stack up. "Drawing code" is the backend-specific part: renderer, API loading and window, without the shared scene code.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone">OpenGL (this page)  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_vulkan.html" title="9a. The same renderer in Vulkan">Vulkan</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_dx12.html" title="9b. The same renderer in DirectX 12">DirectX 12</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">Software</a>  </th><th class="markdownTableHeadNone"><a class="el" href="tutorial_renderer_cuda.html" title="9d. The software renderer on CUDA">CUDA</a>  </th></tr>
+<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone">Runs on  </th><th class="markdownTableHeadNone">You'll also need  </th><th class="markdownTableHeadNone">Good to know  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Drawing code  </td><td class="markdownTableBodyNone">~680 lines (+240 debug draw)  </td><td class="markdownTableBodyNone">~750  </td><td class="markdownTableBodyNone">~730  </td><td class="markdownTableBodyNone">~450  </td><td class="markdownTableBodyNone">~650  </td></tr>
+<td class="markdownTableBodyNone">OpenGL  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">The shortest way to a picture on the screen  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Window  </td><td class="markdownTableBodyNone">its own (SDL + GL context)  </td><td class="markdownTableBodyNone">the engine's  </td><td class="markdownTableBodyNone">its own (SDL, HWND)  </td><td class="markdownTableBodyNone">its own (SDL surface)  </td><td class="markdownTableBodyNone">its own (SDL surface)  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="tutorial_renderer_vulkan.html" title="9a. The same renderer in Vulkan">Vulkan</a>  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone">The Vulkan SDK, if you edit the shaders  </td><td class="markdownTableBodyNone">You manage memory and synchronization yourself  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Extra setup  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">Vulkan driver; SDK only to recompile shaders  </td><td class="markdownTableBodyNone">Windows SDK (comes with Visual Studio)  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">CUDA toolkit, NVIDIA GPU  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="tutorial_renderer_dx12.html" title="9b. The same renderer in DirectX 12">DirectX 12</a>  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">The Windows SDK, which Visual Studio installs  </td><td class="markdownTableBodyNone">Close to Vulkan in spirit, with good debugging tools  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Platforms  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone">Windows, Linux  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">anywhere SDL runs  </td><td class="markdownTableBodyNone">Windows, Linux with NVIDIA  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="tutorial_renderer_software.html" title="9c. A software renderer">Software</a>  </td><td class="markdownTableBodyNone">Anywhere  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">No graphics API: we fill in the pixels ourselves  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Hardest part  </td><td class="markdownTableBodyNone">function loading  </td><td class="markdownTableBodyNone">synchronization  </td><td class="markdownTableBodyNone">resource states and fences  </td><td class="markdownTableBodyNone">clipping and edge rules  </td><td class="markdownTableBodyNone">host/device split  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Pick it when  </td><td class="markdownTableBodyNone">you want results fast, or teach  </td><td class="markdownTableBodyNone">you want the engine's window and modern GPU features  </td><td class="markdownTableBodyNone">you target Windows/Xbox and know D3D  </td><td class="markdownTableBodyNone">you want to understand rasterization or have no GPU  </td><td class="markdownTableBodyNone">you have per-pixel work that's naturally parallel  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="tutorial_renderer_cuda.html" title="9d. The software renderer on CUDA">CUDA</a>  </td><td class="markdownTableBodyNone">Computers with an NVIDIA card  </td><td class="markdownTableBodyNone">The CUDA toolkit  </td><td class="markdownTableBodyNone">The software renderer, moved to the graphics card  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="next"></a>
-Next</h2>
-<ul>
-<li><a class="el" href="tutorial_renderer_vulkan.html" title="9a. The same renderer in Vulkan">9a. The same renderer in Vulkan</a>. The same extension on the engine's own window.</li>
-<li><a class="el" href="tutorial_renderer_editor.html" title="10. Put your renderer in the editor">10. Put your renderer in the editor</a>. Show this renderer's picture in the editor viewport, with camera control, selection outlines and view modes.</li>
-<li><a class="el" href="manual_debug_draw.html" title="Debug drawing, gizmos and node handles">Debug drawing, gizmos and node handles</a> for everything the debug-draw API can do, and <a class="el" href="manual_window.html" title="The window and window events">The window and window events</a> for the window functions and events. </li>
-</ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
@@ -939,7 +940,7 @@ Next</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="tutorials.html">Tutorials</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,7 @@
+<map id="toast::window::WindowTitle::tick" name="toast::window::WindowTitle::tick">
+<area shape="rect" id="Node000001" title="Counts a tick, and every half second updates $fps and the window." alt="" coords="5,40,206,85"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/chrono/steady_clock/now.html#" title=" " alt="" coords="281,5,426,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,46,268,39,263,41,207,51"/>
+<area shape="rect" id="Node000003" href="$classtoast_1_1window_1_1WindowTitle.html#afc72a56a1652bbc05c0d50e4d7414c05" title="Returns the title to show right now." alt="" coords="254,75,454,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,74,241,81,236,81,206,79"/>
+</map>

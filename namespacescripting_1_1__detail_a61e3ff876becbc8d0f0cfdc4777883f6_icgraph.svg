@@ -172,65 +172,65 @@
 </a>
 </g>
 </g>
-<!-- Node145 -->
-<g id="Node000145" class="node">
-<title>Node145</title>
-<g id="a_Node000145"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#add777cb38deb2394fc2aa21a20771204" target="_top" xlink:title="Reads a Node or a script self; nil gives an empty box.">
+<!-- Node147 -->
+<g id="Node000147" class="node">
+<title>Node147</title>
+<g id="a_Node000147"><a xlink:href="namespacetoast_1_1lua_1_1__detail.html#add777cb38deb2394fc2aa21a20771204" target="_top" xlink:title="Reads a Node or a script self; nil gives an empty box.">
 <polygon fill="#fff0f0" stroke="red" points="259.62,-90.12 158.88,-90.12 158.88,-56.62 259.62,-56.62 259.62,-90.12"/>
 <text xml:space="preserve" text-anchor="start" x="166.88" y="-76.62" font-family="Helvetica,sans-Serif" font-size="10.00">toast::lua::_detail</text>
 <text xml:space="preserve" text-anchor="middle" x="209.25" y="-63.88" font-family="Helvetica,sans-Serif" font-size="10.00">::toNode</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node145 -->
-<g id="edge7_Node000008_Node000145" class="edge">
-<title>Node8&#45;&gt;Node145</title>
-<g id="a_edge7_Node000008_Node000145"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node147 -->
+<g id="edge7_Node000008_Node000147" class="edge">
+<title>Node8&#45;&gt;Node147</title>
+<g id="a_edge7_Node000008_Node000147"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M342.15,-121.62C316.76,-112.33 283.89,-100.31 257.31,-90.59"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="340.87,-124.88 351.47,-125.03 343.28,-118.3 340.87,-124.88"/>
 </a>
 </g>
 </g>
-<!-- Node148 -->
-<g id="Node000148" class="node">
-<title>Node148</title>
-<g id="a_Node000148"><a xlink:href="namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" target="_top" xlink:title="Reads a Lua value as a node: a node handle, or a script&#39;s self.">
+<!-- Node150 -->
+<g id="Node000150" class="node">
+<title>Node150</title>
+<g id="a_Node000150"><a xlink:href="namespacescripting.html#ad64405f31c6063f4e04f7327580cbfb4" target="_top" xlink:title="Reads a Lua value as a node: a node handle, or a script&#39;s self.">
 <polygon fill="#fff0f0" stroke="red" points="272.75,-20.75 145.75,-20.75 145.75,0 272.75,0 272.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="209.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">scripting::toNodeProxy</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node148 -->
-<g id="edge9_Node000008_Node000148" class="edge">
-<title>Node8&#45;&gt;Node148</title>
-<g id="a_edge9_Node000008_Node000148"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node150 -->
+<g id="edge9_Node000008_Node000150" class="edge">
+<title>Node8&#45;&gt;Node150</title>
+<g id="a_edge9_Node000008_Node000150"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M362.91,-118.18C342.13,-99.34 307.91,-69.6 275.75,-47.38 261.57,-37.58 244.6,-28.04 231.48,-21.11"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="360.35,-120.58 370.09,-124.75 365.07,-115.42 360.35,-120.58"/>
 </a>
 </g>
 </g>
-<!-- Node145&#45;&gt;Node145 -->
-<g id="edge8_Node000145_Node000145" class="edge">
-<title>Node145&#45;&gt;Node145</title>
-<g id="a_edge8_Node000145_Node000145"><a xlink:title=" ">
+<!-- Node147&#45;&gt;Node147 -->
+<g id="edge8_Node000147_Node000147" class="edge">
+<title>Node147&#45;&gt;Node147</title>
+<g id="a_edge8_Node000147_Node000147"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M235.42,-101.51C231.16,-105.47 222.44,-108.12 209.25,-108.12 185.81,-108.12 176.47,-99.74 181.23,-90.54"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="238.81,-102.47 237.02,-92.03 231.91,-101.31 238.81,-102.47"/>
 </a>
 </g>
 </g>
-<!-- Node148&#45;&gt;Node10 -->
-<g id="edge10_Node000148_Node000010" class="edge">
-<title>Node148&#45;&gt;Node10</title>
-<g id="a_edge10_Node000148_Node000010"><a xlink:title=" ">
+<!-- Node150&#45;&gt;Node10 -->
+<g id="edge10_Node000150_Node000010" class="edge">
+<title>Node150&#45;&gt;Node10</title>
+<g id="a_edge10_Node000150_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M171.29,-25.51C148.74,-34.74 119.84,-46.57 96.41,-56.16"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="172.47,-28.81 180.4,-21.78 169.82,-22.33 172.47,-28.81"/>
 </a>
 </g>
 </g>
-<!-- Node148&#45;&gt;Node148 -->
-<g id="edge11_Node000148_Node000148" class="edge">
-<title>Node148&#45;&gt;Node148</title>
-<g id="a_edge11_Node000148_Node000148"><a xlink:title=" ">
+<!-- Node150&#45;&gt;Node150 -->
+<g id="edge11_Node000150_Node000150" class="edge">
+<title>Node150&#45;&gt;Node150</title>
+<g id="a_edge11_Node000150_Node000150"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M236.68,-32.24C233.04,-36.08 223.9,-38.75 209.25,-38.75 182.46,-38.75 174.09,-29.81 184.13,-21.15"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="240.14,-31.7 234.68,-22.63 233.29,-33.13 240.14,-31.7"/>
 </a>

@@ -1,4 +1,7 @@
 <map id="logging::_detail::unloadDbghelpSymbols" name="logging::_detail::unloadDbghelpSymbols">
 <area shape="rect" id="Node000001" title="Unloads every module dbghelp has symbols loaded for, so rebuilt PDBs can be overwritten." alt="" coords="5,29,179,74"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="58,28,57,19,63,10,75,5,92,3,111,5,123,14,118,14,109,10,92,8,76,10,66,14,62,21,63,30"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="49,28,48,19,55,10,70,5,92,3,116,5,132,14,127,14,115,10,92,8,71,10,58,15,53,21,54,29"/>
+<area shape="rect" id="Node000002" href="$namespacelogging_1_1__detail.html#acba474513a64a74dda74b1cfcfc43e26" title="Calls use with every dbghelp session of this process." alt="" coords="227,29,405,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,49,214,51,208,52,179,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="273,27,272,19,279,10,294,5,316,3,340,5,356,14,351,14,339,10,316,8,295,10,282,15,277,21,278,30"/>
 </map>

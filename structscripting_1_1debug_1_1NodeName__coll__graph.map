@@ -1,0 +1,9 @@
+<map id="scripting::debug::NodeName" name="scripting::debug::NodeName">
+<area shape="rect" id="Node000001" title="A node for publishUids()." alt="" coords="5,222,212,250"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="17,99,120,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,140,92,197,103,222,98,221,87,199,72,144"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="144,99,230,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,139,141,200,122,224,119,220,137,197,171,142"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="118,5,256,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="188,63,190,100,185,98,186,68"/>
+</map>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -135,7 +135,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('workspace__hos
 
 <p>The editor's own implementation of <a class="el" href="classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks.">editor::IWorkspaceHost</a>.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="workspace__host_8hpp_source.html">workspace_host.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="capture__hooks_8hpp_source.html">capture_hooks.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="workspace__host_8hpp_source.html">workspace_host.hpp</a>&quot;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/atomic.html">atomic</a>&gt;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/memory.html">memory</a>&gt;</code><br />
 <code>#include &lt;<a class="elRef" href="https://en.cppreference.com/w/cpp/header/mutex.html">mutex</a>&gt;</code><br />
@@ -159,6 +160,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks.">IWorkspaceHost</a> the editor extension creates in <span class="tt">init</span> and provides as a service.  <a href="classeditor_1_1WorkspaceHost.html#details">More...</a><br /></td></tr>
 <tr class="memitem:editor_3A_3AWorkspaceHost_3A_3AEntry_3C_20F_20_3E" id="r_editor_3A_3AWorkspaceHost_3A_3AEntry_3C_20F_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeditor_1_1WorkspaceHost_1_1Entry.html">editor::WorkspaceHost::Entry&lt; F &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A registered callback with the id <a class="el" href="classeditor_1_1WorkspaceHost.html#aa70102bd4639c52108aaf6f76f1fa83b" title="Removes a preview ticker or play hook.">unregister()</a> takes.  <a href="structeditor_1_1WorkspaceHost_1_1Entry.html#details">More...</a><br /></td></tr>
+<tr class="memitem:editor_3A_3ACaptureScope" id="r_editor_3A_3ACaptureScope"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classeditor_1_1CaptureScope.html">editor::CaptureScope</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the capture hooks around a read of a workspace's live tree.  <a href="classeditor_1_1CaptureScope.html#details">More...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The editor's own implementation of <a class="el" href="classeditor_1_1IWorkspaceHost.html" title="The editor&#39;s service for extensions: workspaces, tools, previews, play hooks.">editor::IWorkspaceHost</a>. </p>
@@ -181,7 +184,7 @@ Classes</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>src</b></li><li class="navelem"><b>editor</b></li><li class="navelem"><a href="workspace__host__impl_8hpp.html">workspace_host_impl.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

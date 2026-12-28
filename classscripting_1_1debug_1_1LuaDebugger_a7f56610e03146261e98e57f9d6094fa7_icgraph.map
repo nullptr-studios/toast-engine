@@ -1,0 +1,32 @@
+<map id="scripting::debug::LuaDebugger::hook" name="scripting::debug::LuaDebugger::hook">
+<area shape="rect" id="Node000001" title="The line hook installed on every armed state." alt="" coords="574,560,793,605"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="273,395,526,423"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="630,553,423,426,424,421,635,551"/>
+<area shape="rect" id="Node000185" href="$classscripting_1_1debug_1_1LuaDebugger.html#a4970bffad4f09139de9cf9b1eb76a6a5" title="Replaces coroutine.resume, to know which coroutines are running and hook them." alt="" coords="290,699,509,743"/>
+<area shape="poly" id="edge13_Node000001_Node000185" title=" " alt="" coords="625,611,448,701,446,696,620,613"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#a4df9006073dfc50ed1a1aeff5a408b4c" title="Makes the interpreter stop at its next line." alt="" coords="5,5,225,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="389,380,371,316,338,230,316,185,290,141,259,100,223,64,208,53,207,48,226,60,263,97,294,138,321,183,343,228,376,314,394,380"/>
+<area shape="rect" id="Node000005" href="$classscripting_1_1debug_1_1LuaDebugger.html#a084bf1df0a2d2e69d29e90a56784a098" title="Starts debugging an interpreter." alt="" coords="5,699,225,743"/>
+<area shape="poly" id="edge3_Node000002_Node000005" title=" " alt="" coords="390,435,368,491,334,558,286,628,258,660,226,688,207,700,204,696,223,684,254,656,282,625,329,556,364,489,387,439"/>
+<area shape="rect" id="Node000007" href="$classscripting_1_1debug_1_1LuaDebugger.html#ae9598422917660d40cca12fce81864d8" title="Forgets the step running on the interpreter." alt="" coords="5,75,225,119"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="385,381,364,329,329,262,282,193,254,162,223,134,207,122,205,117,226,130,258,158,286,190,334,260,368,327,391,381"/>
+<area shape="rect" id="Node000009" href="$classscripting_1_1debug_1_1LuaDebugger.html#a9292ca3b6a66622c732139ca8f440d38" title="Drops every breakpoint." alt="" coords="5,144,225,189"/>
+<area shape="poly" id="edge5_Node000002_Node000009" title=" " alt="" coords="380,382,355,344,319,295,275,246,223,203,204,192,203,187,226,199,278,242,323,292,359,341,385,382"/>
+<area shape="rect" id="Node000010" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1027c83ed8c08481e8c9dd1912eb3937" title="Reports a stop and keeps the thread here until it&#39;s resumed." alt="" coords="5,213,225,258"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="371,385,307,330,267,299,223,273,200,261,198,256,226,268,270,295,311,325,376,384"/>
+<area shape="rect" id="Node000179" href="$classscripting_1_1debug_1_1LuaDebugger.html#a58025c7c8e13253b29231b8e9edc16e4" title="Stops the first script that reaches a line, does nothing during a stop." alt="" coords="5,283,225,327"/>
+<area shape="poly" id="edge7_Node000002_Node000179" title=" " alt="" coords="348,390,224,342,192,330,190,326,226,337,353,388"/>
+<area shape="rect" id="Node000180" href="$classscripting_1_1debug_1_1LuaDebugger.html#a1c8e8a360f3db1976ee4fcac52746eee" title="Reads a source again and binds its breakpoints to the new text." alt="" coords="5,352,225,397"/>
+<area shape="poly" id="edge8_Node000002_Node000180" title=" " alt="" coords="263,394,226,390,224,385,268,391"/>
+<area shape="rect" id="Node000181" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac0aa3241a93cae44c9eb8894650c00f4" title="Ends the current stop." alt="" coords="5,421,225,466"/>
+<area shape="poly" id="edge9_Node000002_Node000181" title=" " alt="" coords="263,427,226,433,224,428,268,424"/>
+<area shape="rect" id="Node000182" href="$classscripting_1_1debug_1_1LuaDebugger.html#a44aefbfb010ab7b2f495871c4873ce1c" title="Ends the current stop and drops steps, a pending pause() and stops that wait to be reported." alt="" coords="5,491,225,535"/>
+<area shape="poly" id="edge10_Node000002_Node000182" title=" " alt="" coords="349,431,226,481,192,492,189,488,224,476,352,427"/>
+<area shape="rect" id="Node000183" href="$classscripting_1_1debug_1_1LuaDebugger.html#a31c569f7d8c8ad52b910b575f0147b7c" title="Replaces the line breakpoints of one source." alt="" coords="5,560,225,605"/>
+<area shape="poly" id="edge11_Node000002_Node000183" title=" " alt="" coords="371,436,311,493,270,523,226,550,200,562,197,557,223,545,267,519,307,488,375,432"/>
+<area shape="rect" id="Node000184" href="$classscripting_1_1debug_1_1LuaDebugger.html#a054615a968f9ed805d216209c0b31500" title="Replaces every function breakpoint." alt="" coords="5,629,225,674"/>
+<area shape="poly" id="edge12_Node000002_Node000184" title=" " alt="" coords="385,434,359,477,323,526,278,576,226,619,205,631,202,627,223,615,275,572,319,523,355,474,381,438"/>
+<area shape="poly" id="edge14_Node000185_Node000005" title=" " alt="" coords="272,722,225,724,225,718,277,720"/>
+<area shape="rect" id="Node000186" href="$classscripting_1_1debug_1_1LuaDebugger.html#a0f48c448cb3140912c2f9e47bde59e99" title="Stops debugging an interpreter and puts its coroutine library back." alt="" coords="5,768,225,813"/>
+<area shape="poly" id="edge15_Node000185_Node000186" title=" " alt="" coords="293,747,210,770,209,765,287,748"/>
+</map>

@@ -11,8 +11,8 @@
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="161,206,473,230,469,234,163,211"/>
 <area shape="rect" id="Node000008" href="$namespacescripting.html#aabea8441cd1fcfba30e918ccbf2cf8bf" title="__index for Node: everything after LuaBridge&#39;s own methods (see NodeProxy for the order)" alt="" coords="210,695,400,722"/>
 <area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="96,223,294,680,289,681,93,228"/>
-<area shape="rect" id="Node000185" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="225,294,384,339"/>
-<area shape="poly" id="edge35_Node000001_Node000185" title=" " alt="" coords="128,224,248,285,244,288,130,229"/>
+<area shape="rect" id="Node000201" href="$namespacescripting_1_1__detail.html#ab07bea41e312e58e773675fcf28b739f" title="C closure for self:method(...) on node methods; upvalues are the name and the binding." alt="" coords="225,294,384,339"/>
+<area shape="poly" id="edge35_Node000001_Node000201" title=" " alt="" coords="128,224,248,285,244,288,130,229"/>
 <area shape="rect" id="Node000004" href="$classeditor_1_1__detail_1_1Box.html#af359d9d88225675aac24ab83d4809eeb" title="Returns true while the Box points at a live node." alt="" coords="479,57,623,102"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="382,77,466,78,461,81,385,81"/>
 <area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="262,149,261,140,268,131,283,126,305,124,329,126,344,134,340,136,327,131,305,129,284,131,271,135,266,141,268,150"/>
@@ -39,12 +39,12 @@
 <area shape="poly" id="edge21_Node000008_Node000042" title=" " alt="" coords="343,720,479,773,474,775,344,726"/>
 <area shape="rect" id="Node000045" href="$namespacescripting_1_1__detail.html#afc4a73867f7b55d4a19d93059748b12f" title="C closure for node:someMethod(...); the method name is upvalue 1 and the proxy is argument 1." alt="" coords="465,422,637,467"/>
 <area shape="poly" id="edge24_Node000008_Node000045" title=" " alt="" coords="309,693,325,651,354,593,394,531,419,502,446,477,455,473,452,477,450,481,423,506,398,534,359,596,330,654,313,695"/>
-<area shape="rect" id="Node000182" href="$classtoast_1_1Node.html#afbe29fa80d57b5c7c6a4bfa6c75fc6d0" title="Returns the runtime that holds this node&#39;s Lua script instances." alt="" coords="962,512,1157,540"/>
-<area shape="poly" id="edge31_Node000008_Node000182" title=" " alt="" coords="315,692,366,635,404,603,447,578,487,565,541,554,672,538,816,529,948,526,943,528,817,535,673,544,541,559,489,570,449,583,407,607,370,639,319,696"/>
-<area shape="rect" id="Node000183" href="$classscripting_1_1SignalProxy.html#af9a18cbd3f3ba988ecf73d6ab0adb919" title=" " alt="" coords="470,849,632,894"/>
-<area shape="poly" id="edge32_Node000008_Node000183" title=" " alt="" coords="319,720,373,775,410,807,449,834,461,842,455,842,447,839,406,811,369,779,318,726"/>
-<area shape="rect" id="Node000184" href="$classscripting_1_1Vec3FieldProxy.html#a326e0d4e8ec3dfa29cc4d551c6dff513" title=" " alt="" coords="459,1012,643,1056"/>
-<area shape="poly" id="edge33_Node000008_Node000184" title=" " alt="" coords="310,720,325,774,351,848,370,888,392,928,419,965,450,997,455,1003,449,1002,446,1001,415,968,387,931,365,890,346,850,320,776,308,726"/>
+<area shape="rect" id="Node000198" href="$classtoast_1_1Node.html#afbe29fa80d57b5c7c6a4bfa6c75fc6d0" title="Returns the runtime that holds this node&#39;s Lua script instances." alt="" coords="962,512,1157,540"/>
+<area shape="poly" id="edge31_Node000008_Node000198" title=" " alt="" coords="315,692,366,635,404,603,447,578,487,565,541,554,672,538,816,529,948,526,943,528,817,535,673,544,541,559,489,570,449,583,407,607,370,639,319,696"/>
+<area shape="rect" id="Node000199" href="$classscripting_1_1SignalProxy.html#af9a18cbd3f3ba988ecf73d6ab0adb919" title=" " alt="" coords="470,849,632,894"/>
+<area shape="poly" id="edge32_Node000008_Node000199" title=" " alt="" coords="319,720,373,775,410,807,449,834,461,842,455,842,447,839,406,811,369,779,318,726"/>
+<area shape="rect" id="Node000200" href="$classscripting_1_1Vec3FieldProxy.html#a326e0d4e8ec3dfa29cc4d551c6dff513" title=" " alt="" coords="459,1012,643,1056"/>
+<area shape="poly" id="edge33_Node000008_Node000200" title=" " alt="" coords="310,720,325,774,351,848,370,888,392,928,419,965,450,997,455,1003,449,1002,446,1001,415,968,387,931,365,890,346,850,320,776,308,726"/>
 <area shape="poly" id="edge13_Node000010_Node000009" title=" " alt="" coords="616,978,742,1012,737,1013,616,983"/>
 <area shape="poly" id="edge14_Node000010_Node000010" title=" " alt="" coords="505,940,503,932,511,923,527,917,551,916,578,918,595,927,590,927,576,923,551,921,528,923,514,928,508,934,509,943"/>
 <area shape="poly" id="edge20_Node000041_Node000041" title=" " alt="" coords="504,685,503,676,511,667,527,661,551,660,578,662,595,671,590,671,576,667,551,665,528,667,514,672,508,678,509,686"/>
@@ -55,8 +55,8 @@
 <area shape="poly" id="edge26_Node000046_Node000035" title=" " alt="" coords="825,465,1044,819,1039,819,822,470"/>
 <area shape="poly" id="edge27_Node000046_Node000039" title=" " alt="" coords="913,425,982,415,977,417,915,430"/>
 <area shape="poly" id="edge28_Node000046_Node000046" title=" " alt="" coords="760,421,759,412,767,403,783,397,808,396,835,398,853,406,848,407,834,403,808,401,784,403,770,408,764,414,765,422"/>
-<area shape="poly" id="edge29_Node000046_Node000182" title=" " alt="" coords="879,465,1002,506,997,507,880,470"/>
-<area shape="poly" id="edge36_Node000185_Node000006" title=" " alt="" coords="376,291,473,261,470,265,379,296"/>
-<area shape="poly" id="edge37_Node000185_Node000046" title=" " alt="" coords="384,326,513,349,655,383,742,415,737,417,654,388,512,354,386,331"/>
-<area shape="poly" id="edge38_Node000185_Node000185" title=" " alt="" coords="262,293,261,284,268,275,283,270,305,268,329,270,344,278,340,280,327,275,305,273,284,275,271,279,266,285,268,294"/>
+<area shape="poly" id="edge29_Node000046_Node000198" title=" " alt="" coords="879,465,1002,506,997,507,880,470"/>
+<area shape="poly" id="edge36_Node000201_Node000006" title=" " alt="" coords="376,291,473,261,470,265,379,296"/>
+<area shape="poly" id="edge37_Node000201_Node000046" title=" " alt="" coords="384,326,513,349,655,383,742,415,737,417,654,388,512,354,386,331"/>
+<area shape="poly" id="edge38_Node000201_Node000201" title=" " alt="" coords="262,293,261,284,268,275,283,270,305,268,329,270,344,278,340,280,327,275,305,273,284,275,271,279,266,285,268,294"/>
 </map>

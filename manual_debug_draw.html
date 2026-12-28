@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -404,8 +404,8 @@ Node handles</h2>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// step.delta is the total drag so far, so apply it to the start value, never accumulate</span></div>
 <div class="line">    <span class="keywordtype">void</span> drag(<a class="code hl_class" href="classtoast_1_1Node.html">toast::Node</a>&amp; node, <a class="code hl_typedef" href="types_8hpp.html#a090e14ab721404d80f4404634d5c79cc">i8</a> handle, <span class="keyword">const</span> <a class="code hl_struct" href="structtoast_1_1gizmo_1_1SizeDrag.html">gizmo::SizeDrag</a>&amp; step)<span class="keyword"> override </span>{</div>
-<div class="line">        <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> growth = step.<a class="code hl_variable" href="structtoast_1_1gizmo_1_1SizeDrag.html#a6dd1308e053e142519a7ad613eb43b05">delta</a> * <a class="code hl_function" href="namespacetoast_1_1gizmo.html#abea41248a2d2b37ddbc398b7a78ebcd9">gizmo::sizeSign</a>(handle);</div>
-<div class="line">        <span class="keyword">static_cast&lt;</span>SphereCollider&amp;<span class="keyword">&gt;</span>(node).radius = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/max.html">std::max</a>(step.<a class="code hl_variable" href="structtoast_1_1gizmo_1_1SizeDrag.html#ac253f1f761a350e4d3f4ef86ee87401f">start</a>.x + growth, 0.01F);</div>
+<div class="line">        <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a> growth = step.delta * <a class="code hl_function" href="namespacetoast_1_1gizmo.html#abea41248a2d2b37ddbc398b7a78ebcd9">gizmo::sizeSign</a>(handle);</div>
+<div class="line">        <span class="keyword">static_cast&lt;</span>SphereCollider&amp;<span class="keyword">&gt;</span>(node).radius = <a class="code hl_functionRef" href="https://en.cppreference.com/w/cpp/algorithm/max.html">std::max</a>(step.start.x + growth, 0.01F);</div>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// the reflected field this edits, for undo and the inspector</span></div>
@@ -424,8 +424,6 @@ Node handles</h2>
 <div class="ttc" id="anamespacetoast_1_1gizmo_html_abea41248a2d2b37ddbc398b7a78ebcd9"><div class="ttname"><a href="namespacetoast_1_1gizmo.html#abea41248a2d2b37ddbc398b7a78ebcd9">toast::gizmo::sizeSign</a></div><div class="ttdeci">constexpr auto sizeSign(i8 handle) noexcept -&gt; f32</div><div class="ttdoc">Direction of a size handle along its axis.</div><div class="ttdef"><b>Definition</b> <a href="node__handles_8hpp_source.html#l00061">node_handles.hpp:61</a></div></div>
 <div class="ttc" id="anode__handles_8hpp_html"><div class="ttname"><a href="node__handles_8hpp.html">node_handles.hpp</a></div><div class="ttdoc">Per-node-type editing handles, such as the face handles that resize a box collider or a light&#39;s range...</div></div>
 <div class="ttc" id="astructtoast_1_1gizmo_1_1SizeDrag_html"><div class="ttname"><a href="structtoast_1_1gizmo_1_1SizeDrag.html">toast::gizmo::SizeDrag</a></div><div class="ttdoc">One drag update passed to INodeHandles::drag().</div><div class="ttdef"><b>Definition</b> <a href="node__handles_8hpp_source.html#l00081">node_handles.hpp:81</a></div></div>
-<div class="ttc" id="astructtoast_1_1gizmo_1_1SizeDrag_html_a6dd1308e053e142519a7ad613eb43b05"><div class="ttname"><a href="structtoast_1_1gizmo_1_1SizeDrag.html#a6dd1308e053e142519a7ad613eb43b05">toast::gizmo::SizeDrag::delta</a></div><div class="ttdeci">f32 delta</div><div class="ttdoc">Total movement since the drag started (units or degrees).</div><div class="ttdef"><b>Definition</b> <a href="node__handles_8hpp_source.html#l00082">node_handles.hpp:82</a></div></div>
-<div class="ttc" id="astructtoast_1_1gizmo_1_1SizeDrag_html_ac253f1f761a350e4d3f4ef86ee87401f"><div class="ttname"><a href="structtoast_1_1gizmo_1_1SizeDrag.html#ac253f1f761a350e4d3f4ef86ee87401f">toast::gizmo::SizeDrag::start</a></div><div class="ttdeci">glm::vec3 start</div><div class="ttdoc">What begin() returned.</div><div class="ttdef"><b>Definition</b> <a href="node__handles_8hpp_source.html#l00084">node_handles.hpp:84</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_a090e14ab721404d80f4404634d5c79cc"><div class="ttname"><a href="types_8hpp.html#a090e14ab721404d80f4404634d5c79cc">i8</a></div><div class="ttdeci">std::int8_t i8</div><div class="ttdoc">Signed 8-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00015">types.hpp:15</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_a65cf28726f89e62ccf2f1354bc2716df"><div class="ttname"><a href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a></div><div class="ttdeci">std::uint32_t u32</div><div class="ttdoc">Unsigned 32-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00022">types.hpp:22</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_ad34d88453d37b65a09797bad37f2f527"><div class="ttname"><a href="types_8hpp.html#ad34d88453d37b65a09797bad37f2f527">f32</a></div><div class="ttdeci">float f32</div><div class="ttdoc">32-bit float</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00028">types.hpp:28</a></div></div>
@@ -453,7 +451,7 @@ A BoxCollider with its six face handles. Dragging the -X handle (1) grew Size X 
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="manual.html">The manual</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

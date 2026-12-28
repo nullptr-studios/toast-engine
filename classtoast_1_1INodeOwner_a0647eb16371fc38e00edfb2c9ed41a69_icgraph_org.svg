@@ -93,57 +93,57 @@
 </a>
 </g>
 </g>
-<!-- Node31 -->
-<g id="Node000031" class="node">
-<title>Node31</title>
-<g id="a_Node000031"><a xlink:href="classtoast_1_1INodeOwner.html#a0c177f9ba648e5d916519bc7e8c358e8" target="_top" xlink:title="Allocates a node from a prefab chunk: type, name, fields and scripts.">
+<!-- Node32 -->
+<g id="Node000032" class="node">
+<title>Node32</title>
+<g id="a_Node000032"><a xlink:href="classtoast_1_1INodeOwner.html#a0c177f9ba648e5d916519bc7e8c358e8" target="_top" xlink:title="Allocates a node from a prefab chunk: type, name, fields and scripts.">
 <polygon fill="white" stroke="#666666" points="737.88,-192.77 625.12,-192.77 625.12,-159.27 737.88,-159.27 737.88,-192.77"/>
 <text xml:space="preserve" text-anchor="start" x="633.12" y="-179.27" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="681.5" y="-166.52" font-family="Helvetica,sans-Serif" font-size="10.00">nodeAllocation</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node31 -->
-<g id="edge8_Node000001_Node000031" class="edge">
-<title>Node1&#45;&gt;Node31</title>
-<g id="a_edge8_Node000001_Node000031"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node32 -->
+<g id="edge8_Node000001_Node000032" class="edge">
+<title>Node1&#45;&gt;Node32</title>
+<g id="a_edge8_Node000001_Node000032"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M787.5,-203.51C771.23,-199.25 754.01,-194.74 738.32,-190.64"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="786.55,-206.88 797.11,-206.03 788.32,-200.11 786.55,-206.88"/>
 </a>
 </g>
 </g>
-<!-- Node32 -->
-<g id="Node000032" class="node">
-<title>Node32</title>
-<g id="a_Node000032"><a xlink:href="classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" target="_top" xlink:title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable.">
+<!-- Node33 -->
+<g id="Node000033" class="node">
+<title>Node33</title>
+<g id="a_Node000033"><a xlink:href="classtoast_1_1INodeOwner.html#acc8260995c499b04fb2c237dd2328181" target="_top" xlink:title="Implements Node::create(): allocates a child, links it and runs init, begin and onEnable.">
 <polygon fill="white" stroke="#666666" points="744.62,-86.77 618.38,-86.77 618.38,-53.27 744.62,-53.27 744.62,-86.77"/>
 <text xml:space="preserve" text-anchor="start" x="626.38" y="-73.27" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="681.5" y="-60.52" font-family="Helvetica,sans-Serif" font-size="10.00">requestRuntimeCreate</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node32 -->
-<g id="edge9_Node000001_Node000032" class="edge">
-<title>Node1&#45;&gt;Node32</title>
-<g id="a_edge9_Node000001_Node000032"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node33 -->
+<g id="edge9_Node000001_Node000033" class="edge">
+<title>Node1&#45;&gt;Node33</title>
+<g id="a_edge9_Node000001_Node000033"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M836.82,-194.65C819.99,-170.84 792.81,-135.98 763,-112.02 750.96,-102.34 736.34,-93.92 722.88,-87.21"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="833.94,-196.64 842.51,-202.87 839.69,-192.65 833.94,-196.64"/>
 </a>
 </g>
 </g>
-<!-- Node34 -->
-<g id="Node000034" class="node">
-<title>Node34</title>
-<g id="a_Node000034"><a xlink:href="classtoast_1_1Workspace.html#aa072f61e2d63f28581f50ed97cdf26bf" target="_top" xlink:title="Replaces a node with one of another type, keeping UID, name, children and, optionally,...">
+<!-- Node35 -->
+<g id="Node000035" class="node">
+<title>Node35</title>
+<g id="a_Node000035"><a xlink:href="classtoast_1_1Workspace.html#aa072f61e2d63f28581f50ed97cdf26bf" target="_top" xlink:title="Replaces a node with one of another type, keeping UID, name, children and, optionally,...">
 <polygon fill="white" stroke="#666666" points="763,-141.4 600,-141.4 600,-120.65 763,-120.65 763,-141.4"/>
 <text xml:space="preserve" text-anchor="middle" x="681.5" y="-127.9" font-family="Helvetica,sans-Serif" font-size="10.00">toast::Workspace::retypeNode</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node34 -->
-<g id="edge13_Node000001_Node000034" class="edge">
-<title>Node1&#45;&gt;Node34</title>
-<g id="a_edge13_Node000001_Node000034"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node35 -->
+<g id="edge13_Node000001_Node000035" class="edge">
+<title>Node1&#45;&gt;Node35</title>
+<g id="a_edge13_Node000001_Node000035"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M828.65,-196.12C811.38,-180.7 787.38,-161.69 763,-150.02 756.26,-146.8 748.94,-144.1 741.55,-141.85"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="826.19,-198.61 835.93,-202.77 830.91,-193.44 826.19,-198.61"/>
 </a>
@@ -194,76 +194,76 @@
 </a>
 </g>
 </g>
-<!-- Node32&#45;&gt;Node7 -->
-<g id="edge11_Node000032_Node000007" class="edge">
-<title>Node32&#45;&gt;Node7</title>
-<g id="a_edge11_Node000032_Node000007"><a xlink:title=" ">
+<!-- Node33&#45;&gt;Node7 -->
+<g id="edge11_Node000033_Node000007" class="edge">
+<title>Node33&#45;&gt;Node7</title>
+<g id="a_edge11_Node000033_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M643.84,-47.15C593.12,-18.7 499.94,21.89 430.25,-15.02 351.29,-56.84 310.09,-168.07 298.92,-202.63"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="641.97,-50.11 652.38,-52.07 645.46,-44.05 641.97,-50.11"/>
 </a>
 </g>
 </g>
-<!-- Node33 -->
-<g id="Node000033" class="node">
-<title>Node33</title>
-<g id="a_Node000033"><a xlink:href="classtoast_1_1WorkspaceAccess.html#a1bc7f8c5978dcfc494669d506808ec07" target="_top" xlink:title="Creates a node of a registered type under parent, initialized and enabled.">
+<!-- Node34 -->
+<g id="Node000034" class="node">
+<title>Node34</title>
+<g id="a_Node000034"><a xlink:href="classtoast_1_1WorkspaceAccess.html#a1bc7f8c5978dcfc494669d506808ec07" target="_top" xlink:title="Creates a node of a registered type under parent, initialized and enabled.">
 <polygon fill="white" stroke="#666666" points="564,-57.77 430.25,-57.77 430.25,-24.27 564,-24.27 564,-57.77"/>
 <text xml:space="preserve" text-anchor="start" x="438.25" y="-44.27" font-family="Helvetica,sans-Serif" font-size="10.00">toast::WorkspaceAccess</text>
 <text xml:space="preserve" text-anchor="middle" x="497.12" y="-31.52" font-family="Helvetica,sans-Serif" font-size="10.00">::createNode</text>
 </a>
 </g>
 </g>
-<!-- Node32&#45;&gt;Node33 -->
-<g id="edge10_Node000032_Node000033" class="edge">
-<title>Node32&#45;&gt;Node33</title>
-<g id="a_edge10_Node000032_Node000033"><a xlink:title=" ">
+<!-- Node33&#45;&gt;Node34 -->
+<g id="edge10_Node000033_Node000034" class="edge">
+<title>Node33&#45;&gt;Node34</title>
+<g id="a_edge10_Node000033_Node000034"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M606.85,-58.31C592.77,-56.07 578.11,-53.74 564.28,-51.54"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="606.07,-61.73 616.5,-59.84 607.17,-54.82 606.07,-61.73"/>
 </a>
 </g>
 </g>
-<!-- Node28 -->
-<g id="Node000028" class="node">
-<title>Node28</title>
-<g id="a_Node000028"><a xlink:href="classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" target="_top" xlink:title="Implements Node::search().">
+<!-- Node29 -->
+<g id="Node000029" class="node">
+<title>Node29</title>
+<g id="a_Node000029"><a xlink:href="classtoast_1_1INodeOwner.html#aaf73ee5097e6c1ade0c35dfd8efd81e6" target="_top" xlink:title="Implements Node::search().">
 <polygon fill="white" stroke="#666666" points="553.5,-109.77 440.75,-109.77 440.75,-76.27 553.5,-76.27 553.5,-109.77"/>
 <text xml:space="preserve" text-anchor="start" x="448.75" y="-96.27" font-family="Helvetica,sans-Serif" font-size="10.00">toast::INodeOwner::</text>
 <text xml:space="preserve" text-anchor="middle" x="497.12" y="-83.52" font-family="Helvetica,sans-Serif" font-size="10.00">searchFrom</text>
 </a>
 </g>
 </g>
-<!-- Node32&#45;&gt;Node28 -->
-<g id="edge12_Node000032_Node000028" class="edge">
-<title>Node32&#45;&gt;Node28</title>
-<g id="a_edge12_Node000032_Node000028"><a xlink:title=" ">
+<!-- Node33&#45;&gt;Node29 -->
+<g id="edge12_Node000033_Node000029" class="edge">
+<title>Node33&#45;&gt;Node29</title>
+<g id="a_edge12_Node000033_Node000029"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M606.58,-79.34C588.97,-81.57 570.47,-83.9 553.83,-86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="607.01,-82.82 616.49,-78.09 606.13,-75.87 607.01,-82.82"/>
 </a>
 </g>
 </g>
-<!-- Node34&#45;&gt;Node7 -->
-<g id="edge14_Node000034_Node000007" class="edge">
-<title>Node34&#45;&gt;Node7</title>
-<g id="a_edge14_Node000034_Node000007"><a xlink:title=" ">
+<!-- Node35&#45;&gt;Node7 -->
+<g id="edge14_Node000035_Node000007" class="edge">
+<title>Node35&#45;&gt;Node7</title>
+<g id="a_edge14_Node000035_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M614.16,-145.01C609.31,-146.54 604.55,-148.21 600,-150.02 582.8,-156.89 581.45,-164.82 564,-171.02 509.7,-190.33 446.09,-200.78 394.44,-206.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="614.77,-148.47 623.38,-142.3 612.8,-141.76 614.77,-148.47"/>
 </a>
 </g>
 </g>
-<!-- Node35 -->
-<g id="Node000035" class="node">
-<title>Node35</title>
-<g id="a_Node000035"><a xlink:href="classtoast_1_1WorkspaceAccess.html#a861d62fb1a965e546ec2b2abf103903e" target="_top" xlink:title="Replaces a node with one of another type in the same place.">
+<!-- Node36 -->
+<g id="Node000036" class="node">
+<title>Node36</title>
+<g id="a_Node000036"><a xlink:href="classtoast_1_1WorkspaceAccess.html#a861d62fb1a965e546ec2b2abf103903e" target="_top" xlink:title="Replaces a node with one of another type in the same place.">
 <polygon fill="white" stroke="#666666" points="564,-161.77 430.25,-161.77 430.25,-128.27 564,-128.27 564,-161.77"/>
 <text xml:space="preserve" text-anchor="start" x="438.25" y="-148.27" font-family="Helvetica,sans-Serif" font-size="10.00">toast::WorkspaceAccess</text>
 <text xml:space="preserve" text-anchor="middle" x="497.12" y="-135.52" font-family="Helvetica,sans-Serif" font-size="10.00">::retypeNode</text>
 </a>
 </g>
 </g>
-<!-- Node34&#45;&gt;Node35 -->
-<g id="edge15_Node000034_Node000035" class="edge">
-<title>Node34&#45;&gt;Node35</title>
-<g id="a_edge15_Node000034_Node000035"><a xlink:title=" ">
+<!-- Node35&#45;&gt;Node36 -->
+<g id="edge15_Node000035_Node000036" class="edge">
+<title>Node35&#45;&gt;Node36</title>
+<g id="a_edge15_Node000035_Node000036"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M588.31,-138.1C580.24,-138.72 572.17,-139.34 564.37,-139.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="588.5,-141.59 598.2,-137.34 587.96,-134.62 588.5,-141.59"/>
 </a>

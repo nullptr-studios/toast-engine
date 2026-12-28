@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -465,7 +465,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signal__bindin
 <div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    }</div>
 <div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <span class="comment">// one binding per parameter, no defaults. An unknown function has zero parameters, so only an</span></div>
 <div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="comment">// empty list passes for it</span></div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a> expected = method ? method-&gt;<a class="code hl_variable" href="structtoast_1_1FunctionInfo.html#a65eb4b8bfc24b8ec06d532ef88575ff1">parameters</a>.size() : lua_types.size();</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a> expected = method ? method-&gt;parameters.size() : lua_types.size();</div>
 <div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keywordflow">if</span> (bindings.size() != expected) {</div>
 <div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        <span class="keywordflow">return</span> std::nullopt;</div>
 <div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    }</div>
@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signal__bindin
 <div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    <span class="comment">// parameter type or the Lua annotation, so a typo fails the connection instead of every fire</span></div>
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="types_8hpp.html#ac47ac2e28dd2cb38fbf05ce10f810407">usize</a> i = 0; i &lt; bindings.size(); ++i) {</div>
 <div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        <a class="code hl_struct" href="structsignals_1_1ResolvedBinding.html">ResolvedBinding</a> resolved;</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        resolved.<a class="code hl_variable" href="structsignals_1_1ResolvedBinding.html#ad93ac0dd28f9180b0c914025b209911b">param_type</a> = method ? method-&gt;<a class="code hl_variable" href="structtoast_1_1FunctionInfo.html#a65eb4b8bfc24b8ec06d532ef88575ff1">parameters</a>[i].type_id : <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        resolved.<a class="code hl_variable" href="structsignals_1_1ResolvedBinding.html#ad93ac0dd28f9180b0c914025b209911b">param_type</a> = method ? method-&gt;parameters[i].type_id : <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>        <span class="keywordflow">if</span> (bindings[i].kind == <a class="code hl_enumvalue" href="structsignals_1_1ParamBinding.html#aebd3433404b53f0a01c2fec6a29575f1abee5b00a661fd94fd3d8fbbd98f4d13c">ParamBinding::Kind::signal_arg</a>) {</div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>            <span class="keywordflow">if</span> (bindings[i].signal_arg &gt;= signal_arg_count) {</div>
 <div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>                <span class="keywordflow">return</span> std::nullopt;</div>
@@ -573,7 +573,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signal__bindin
 <div class="ttc" id="astructsignals_1_1ResolvedBinding_html_a9ba7ce34e2841b7a5d296d9ddb3f8b48"><div class="ttname"><a href="structsignals_1_1ResolvedBinding.html#a9ba7ce34e2841b7a5d296d9ddb3f8b48">signals::ResolvedBinding::from_signal</a></div><div class="ttdeci">bool from_signal</div><div class="ttdoc">Take the value from the signal; otherwise use value.</div><div class="ttdef"><b>Definition</b> <a href="signal__bindings_8hpp_source.html#l00041">signal_bindings.hpp:41</a></div></div>
 <div class="ttc" id="astructsignals_1_1ResolvedBinding_html_ad93ac0dd28f9180b0c914025b209911b"><div class="ttname"><a href="structsignals_1_1ResolvedBinding.html#ad93ac0dd28f9180b0c914025b209911b">signals::ResolvedBinding::param_type</a></div><div class="ttdeci">const std::type_info * param_type</div><div class="ttdoc">C++ parameter type to coerce to; null for Lua targets.</div><div class="ttdef"><b>Definition</b> <a href="signal__bindings_8hpp_source.html#l00043">signal_bindings.hpp:43</a></div></div>
 <div class="ttc" id="astructtoast_1_1FunctionInfo_html"><div class="ttname"><a href="structtoast_1_1FunctionInfo.html">toast::FunctionInfo</a></div><div class="ttdoc">A reflected method, callable with static or dynamic arguments.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00174">reflect.hpp:174</a></div></div>
-<div class="ttc" id="astructtoast_1_1FunctionInfo_html_a65eb4b8bfc24b8ec06d532ef88575ff1"><div class="ttname"><a href="structtoast_1_1FunctionInfo.html#a65eb4b8bfc24b8ec06d532ef88575ff1">toast::FunctionInfo::parameters</a></div><div class="ttdeci">std::span&lt; const ParameterInfo &gt; parameters</div><div class="ttdoc">Parameters in order.</div><div class="ttdef"><b>Definition</b> <a href="reflect_8hpp_source.html#l00185">reflect.hpp:185</a></div></div>
 <div class="ttc" id="atype_info_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/types/type_info.html">std::type_info</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_a090e14ab721404d80f4404634d5c79cc"><div class="ttname"><a href="types_8hpp.html#a090e14ab721404d80f4404634d5c79cc">i8</a></div><div class="ttdeci">std::int8_t i8</div><div class="ttdoc">Signed 8-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00015">types.hpp:15</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_a254d32383658e016368673396e7afc1b"><div class="ttname"><a href="types_8hpp.html#a254d32383658e016368673396e7afc1b">u8</a></div><div class="ttdeci">std::uint8_t u8</div><div class="ttdoc">Unsigned 8-bit integer.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00020">types.hpp:20</a></div></div>
@@ -595,7 +594,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signal__bindin
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>events</b></li><li class="navelem"><a href="signal__bindings_8cpp.html">signal_bindings.cpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

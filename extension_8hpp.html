@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -193,7 +193,7 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a613fc9bb898a8afb504598c2f9d4aaca" id="r_a613fc9bb898a8afb504598c2f9d4aaca"><td class="memItemLeft">constexpr <a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a>&#160;</td><td class="memItemRight"><a class="el" href="#a613fc9bb898a8afb504598c2f9d4aaca">toast::extension_abi_version</a> = 2</td></tr>
+<tr class="memitem:a613fc9bb898a8afb504598c2f9d4aaca" id="r_a613fc9bb898a8afb504598c2f9d4aaca"><td class="memItemLeft">constexpr <a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a>&#160;</td><td class="memItemRight"><a class="el" href="#a613fc9bb898a8afb504598c2f9d4aaca">toast::extension_abi_version</a> = 3</td></tr>
 <tr class="memdesc:a613fc9bb898a8afb504598c2f9d4aaca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bumped when the <a class="el" href="classtoast_1_1Extension.html" title="Base class of the one object every extension library exports.">Extension</a> vtable or <a class="el" href="structtoast_1_1ExtensionEntry.html" title="What toast_extension_entry() returns: the ABI check and the three functions the engine needs.">ExtensionEntry</a> layout changes, a library built against another value is refused.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -243,7 +243,7 @@ Variables</h2></td></tr>
 
 <p>Compiler half of the ABI tag: <span class="tt">msvc</span>, <span class="tt">clang</span> or <span class="tt">gcc</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00333">333</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00335">335</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -261,7 +261,7 @@ Variables</h2></td></tr>
 
 <p>Runtime half of the ABI tag: <span class="tt">debug</span> when <span class="tt">_DEBUG</span> is defined, else <span class="tt">release</span> (releasedbg counts as release). </p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00340">340</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00342">342</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -279,7 +279,7 @@ Variables</h2></td></tr>
 
 <p>Full ABI tag, e.g. <span class="tt">"msvc-release"</span>; engine and extension must match exactly. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00343">343</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00345">345</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="extension_8cpp_source.html#l00071">toast::engineAbiTag()</a>.</p>
 
@@ -299,9 +299,9 @@ Variables</h2></td></tr>
 
 <p>Exports <span class="tt">toast_extension_entry</span> from the library. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00367">367</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00369">369</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00724">toast_bake_asset()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00697">toast_create_tnode()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00541">toast_create_workspace()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00078">toast_discord_hold()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00105">toast_discord_presence()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00089">toast_discord_sign()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00068">toast_discord_snapshot()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00782">toast_generate_asset_type_stubs()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00765">toast_generate_data_schema_stubs()</a>, <a class="el" href="toast-input_2src_2input_2ffi_8cpp_source.html#l00023">toast_haptics_test()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00558">toast_open_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00584">toast_open_workspace_from()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00610">toast_play_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00645">toast_rename_prefab_root()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00151">toast_steam_achievement()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00141">toast_steam_hold()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00126">toast_steam_image()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00176">toast_steam_reset()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00170">toast_steam_set_stat()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00109">toast_steam_snapshot()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00160">toast_steam_watch_stat()</a>, <a class="el" href="trackpad_8cpp_source.html#l00566">toast_trackpad_active()</a>, <a class="el" href="trackpad_8cpp_source.html#l00373">toast_trackpad_create()</a>, <a class="el" href="trackpad_8cpp_source.html#l00424">toast_trackpad_destroy()</a>, <a class="el" href="trackpad_8cpp_source.html#l00538">toast_trackpad_drain()</a>, <a class="el" href="trackpad_8cpp_source.html#l00504">toast_trackpad_set_rect()</a>, <a class="el" href="trackpad_8cpp_source.html#l00355">toast_trackpad_supported()</a>, <a class="el" href="trackpad_8cpp_source.html#l00519">toast_trackpad_update()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00928">toast_viewport_available()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00859">toast_viewport_disable_shared()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00853">toast_viewport_enable_shared()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00823">toast_viewport_get_frame()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00870">toast_viewport_get_shared_frame()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00895">toast_viewport_hold_shared_slot()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00907">toast_viewport_release_shared_slot()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00830">toast_viewport_request_readback()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00841">toast_viewport_resize()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00918">toast_viewport_set_window_state()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="editor__extension_8cpp_source.html#l00730">toast_bake_asset()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00703">toast_create_tnode()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00545">toast_create_workspace()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00078">toast_discord_hold()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00105">toast_discord_presence()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00089">toast_discord_sign()</a>, <a class="el" href="toast-discord_2src_2discord_2ffi_8cpp_source.html#l00068">toast_discord_snapshot()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00788">toast_generate_asset_type_stubs()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00771">toast_generate_data_schema_stubs()</a>, <a class="el" href="toast-input_2src_2input_2ffi_8cpp_source.html#l00023">toast_haptics_test()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00562">toast_open_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00588">toast_open_workspace_from()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00614">toast_play_workspace()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00651">toast_rename_prefab_root()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00151">toast_steam_achievement()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00141">toast_steam_hold()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00126">toast_steam_image()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00176">toast_steam_reset()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00170">toast_steam_set_stat()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00109">toast_steam_snapshot()</a>, <a class="el" href="toast-steamworks_2src_2steam_2ffi_8cpp_source.html#l00160">toast_steam_watch_stat()</a>, <a class="el" href="trackpad_8cpp_source.html#l00566">toast_trackpad_active()</a>, <a class="el" href="trackpad_8cpp_source.html#l00373">toast_trackpad_create()</a>, <a class="el" href="trackpad_8cpp_source.html#l00424">toast_trackpad_destroy()</a>, <a class="el" href="trackpad_8cpp_source.html#l00538">toast_trackpad_drain()</a>, <a class="el" href="trackpad_8cpp_source.html#l00504">toast_trackpad_set_rect()</a>, <a class="el" href="trackpad_8cpp_source.html#l00355">toast_trackpad_supported()</a>, <a class="el" href="trackpad_8cpp_source.html#l00519">toast_trackpad_update()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00934">toast_viewport_available()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00865">toast_viewport_disable_shared()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00859">toast_viewport_enable_shared()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00829">toast_viewport_get_frame()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00876">toast_viewport_get_shared_frame()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00901">toast_viewport_hold_shared_slot()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00913">toast_viewport_release_shared_slot()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00836">toast_viewport_request_readback()</a>, <a class="el" href="editor__extension_8cpp_source.html#l00847">toast_viewport_resize()</a>, and <a class="el" href="editor__extension_8cpp_source.html#l00924">toast_viewport_set_window_state()</a>.</p>
 
 </div>
 </div>
@@ -333,9 +333,9 @@ Variables</h2></td></tr>
 <div class="line">    <span class="keywordflow">return</span> &amp;entry;                                                                                   \</div>
 <div class="line">}</div>
 <div class="ttc" id="aclasstoast_1_1Extension_html"><div class="ttname"><a href="classtoast_1_1Extension.html">toast::Extension</a></div><div class="ttdoc">Base class of the one object every extension library exports.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00245">extension.hpp:245</a></div></div>
-<div class="ttc" id="aextension_8hpp_html_a613fc9bb898a8afb504598c2f9d4aaca"><div class="ttname"><a href="#a613fc9bb898a8afb504598c2f9d4aaca">toast::extension_abi_version</a></div><div class="ttdeci">constexpr u32 extension_abi_version</div><div class="ttdoc">Bumped when the Extension vtable or ExtensionEntry layout changes, a library built against another va...</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00322">extension.hpp:322</a></div></div>
-<div class="ttc" id="aextension_8hpp_html_a68ad7afdd9c6057cbc2d0ba7d186ae67"><div class="ttname"><a href="#a68ad7afdd9c6057cbc2d0ba7d186ae67">TOAST_ABI_TAG</a></div><div class="ttdeci">#define TOAST_ABI_TAG</div><div class="ttdoc">Full ABI tag, e.g. &quot;msvc-release&quot;; engine and extension must match exactly.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00343">extension.hpp:343</a></div></div>
-<div class="ttc" id="aextension_8hpp_html_ad5da3e74c41ba5d9b8de704a85ceb54d"><div class="ttname"><a href="#ad5da3e74c41ba5d9b8de704a85ceb54d">TOAST_EXTENSION_EXPORT</a></div><div class="ttdeci">#define TOAST_EXTENSION_EXPORT</div><div class="ttdoc">Exports toast_extension_entry from the library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00367">extension.hpp:367</a></div></div>
+<div class="ttc" id="aextension_8hpp_html_a613fc9bb898a8afb504598c2f9d4aaca"><div class="ttname"><a href="#a613fc9bb898a8afb504598c2f9d4aaca">toast::extension_abi_version</a></div><div class="ttdeci">constexpr u32 extension_abi_version</div><div class="ttdoc">Bumped when the Extension vtable or ExtensionEntry layout changes, a library built against another va...</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00324">extension.hpp:324</a></div></div>
+<div class="ttc" id="aextension_8hpp_html_a68ad7afdd9c6057cbc2d0ba7d186ae67"><div class="ttname"><a href="#a68ad7afdd9c6057cbc2d0ba7d186ae67">TOAST_ABI_TAG</a></div><div class="ttdeci">#define TOAST_ABI_TAG</div><div class="ttdoc">Full ABI tag, e.g. &quot;msvc-release&quot;; engine and extension must match exactly.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00345">extension.hpp:345</a></div></div>
+<div class="ttc" id="aextension_8hpp_html_ad5da3e74c41ba5d9b8de704a85ceb54d"><div class="ttname"><a href="#ad5da3e74c41ba5d9b8de704a85ceb54d">TOAST_EXTENSION_EXPORT</a></div><div class="ttdeci">#define TOAST_EXTENSION_EXPORT</div><div class="ttdoc">Exports toast_extension_entry from the library.</div><div class="ttdef"><b>Definition</b> <a href="extension_8hpp_source.html#l00369">extension.hpp:369</a></div></div>
 </div><!-- fragment -->
 <p>Declares <span class="tt">Type</span> as the extension class of this library. </p>
 <p>Use it exactly once per extension, at global scope in one .cpp file. It defines the exported <span class="tt">extern "C"</span> function <span class="tt">toast_extension_entry</span>, which the engine looks up after loading the library. <span class="tt">Type</span> must derive from <a class="el" href="classtoast_1_1Extension.html" title="Base class of the one object every extension library exports.">toast::Extension</a> and be default constructible.</p>
@@ -350,7 +350,7 @@ no toast_extension_entry (TOAST_EXTENSION missing)".</p>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classtoast_1_1Extension.html" title="Base class of the one object every extension library exports.">toast::Extension</a>, <a class="el" href="manual_extensions.html" title="Extensions">Extensions</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00391">391</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00393">393</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -381,7 +381,7 @@ no toast_extension_entry (TOAST_EXTENSION missing)".</p>
 
 <p class="definition">Definition at line <a class="el" href="extension_8cpp_source.html#l00071">71</a> of file <a class="el" href="extension_8cpp_source.html">extension.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="extension_8hpp_source.html#l00343">TOAST_ABI_TAG</a>.</p>
+<p class="reference">References <a class="el" href="extension_8hpp_source.html#l00345">TOAST_ABI_TAG</a>.</p>
 
 </div>
 </div>
@@ -396,7 +396,7 @@ no toast_extension_entry (TOAST_EXTENSION missing)".</p>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> toast::extension_abi_version = 2</td>
+          <td class="memname"><a class="el" href="types_8hpp.html#a65cf28726f89e62ccf2f1354bc2716df">u32</a> toast::extension_abi_version = 3</td>
         </tr>
       </table>
   </td>
@@ -408,7 +408,7 @@ no toast_extension_entry (TOAST_EXTENSION missing)".</p>
 
 <p>Bumped when the Extension vtable or ExtensionEntry layout changes, a library built against another value is refused. </p>
 
-<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00322">322</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extension_8hpp_source.html#l00324">324</a> of file <a class="el" href="extension_8hpp_source.html">extension.hpp</a>.</p>
 
 </div>
 </div>
@@ -427,7 +427,7 @@ no toast_extension_entry (TOAST_EXTENSION missing)".</p>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><b>extensions</b></li><li class="navelem"><a href="extension_8hpp.html">extension.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

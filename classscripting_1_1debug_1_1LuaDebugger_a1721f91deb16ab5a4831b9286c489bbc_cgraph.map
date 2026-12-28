@@ -1,0 +1,25 @@
+<map id="scripting::debug::LuaDebugger::~LuaDebugger" name="scripting::debug::LuaDebugger::~LuaDebugger">
+<area shape="rect" id="Node000001" title="Every interpreter must be detached before." alt="" coords="5,284,225,328"/>
+<area shape="rect" id="Node000002" href="$classscripting_1_1debug_1_1LuaDebugger.html#a084bf1df0a2d2e69d29e90a56784a098" title="Starts debugging an interpreter." alt="" coords="273,129,492,174"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,281,330,179,328,184,157,285"/>
+<area shape="rect" id="Node000013" href="$pack__viewer_8cpp.html#a808f40e2e9d6eb5463165c031dfa3eb1" title="Entry point: runs run() and turns any exception into Error: &lt;message&gt; and exit code 1." alt="" coords="841,176,896,204"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="225,320,371,337,537,349,616,350,688,347,748,337,792,321,817,300,836,273,849,244,859,220,863,217,854,246,840,276,821,304,795,325,750,342,689,352,617,356,537,355,371,342,225,325"/>
+<area shape="rect" id="Node000021" href="$classscripting_1_1debug_1_1LuaDebugger.html#a0f48c448cb3140912c2f9e47bde59e99" title="Stops debugging an interpreter and puts its coroutine library back." alt="" coords="273,253,492,298"/>
+<area shape="poly" id="edge9_Node000001_Node000021" title=" " alt="" coords="224,291,260,289,255,291,226,296"/>
+<area shape="rect" id="Node000022" href="$classscripting_1_1debug_1_1LuaDebugger.html#aa0668a80178203375397420b5d359080" title=" " alt="" coords="273,398,492,443"/>
+<area shape="poly" id="edge13_Node000001_Node000022" title=" " alt="" coords="163,326,274,377,307,392,302,392,272,382,162,331"/>
+<area shape="rect" id="Node000003" href="$classscripting_1_1debug_1_1LuaDebugger.html#ac57f7cc7410e93e23d228b783a9e29ea" title="Installs or removes the hooks, depending on whether anything could stop. Needs m_mutex." alt="" coords="540,5,793,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="412,126,469,87,539,49,580,36,576,39,541,54,472,91,415,130"/>
+<area shape="poly" id="edge5_Node000002_Node000013" title=" " alt="" coords="429,126,503,98,596,74,646,68,697,68,747,76,795,93,815,106,832,124,857,163,852,161,828,127,811,110,792,98,746,81,697,73,647,73,597,79,505,103,432,131"/>
+<area shape="rect" id="Node000017" href="/home/runner/work/toast-engine/toast-engine/docs/theme/cppreference-doxygen-web.tag.xml$cpp/memory/unique_ptr/make_unique.html#" title=" " alt="" coords="598,107,735,134"/>
+<area shape="poly" id="edge6_Node000002_Node000017" title=" " alt="" coords="492,137,586,128,581,130,493,142"/>
+<area shape="rect" id="Node000018" href="$classscripting_1_1debug_1_1LuaDebugger.html#a4970bffad4f09139de9cf9b1eb76a6a5" title="Replaces coroutine.resume, to know which coroutines are running and hook them." alt="" coords="557,228,776,272"/>
+<area shape="poly" id="edge7_Node000002_Node000018" title=" " alt="" coords="435,171,541,213,566,222,560,223,539,218,435,177"/>
+<area shape="rect" id="Node000019" href="$classscripting_1_1debug_1_1LuaDebugger.html#a7ea6bd2e90cc3d396abd2af03a9944f8" title="Replaces coroutine.wrap, so wrapped coroutines go through resumeCoroutine() too." alt="" coords="557,158,776,203"/>
+<area shape="poly" id="edge8_Node000002_Node000019" title=" " alt="" coords="492,160,544,167,539,168,493,165"/>
+<area shape="poly" id="edge3_Node000003_Node000013" title=" " alt="" coords="761,31,795,49,819,74,838,103,862,162,857,160,834,106,815,77,792,53,761,36"/>
+<area shape="poly" id="edge4_Node000013_Node000013" title=" " alt="" coords="838,178,829,170,831,159,844,152,869,149,899,154,907,160,908,169,904,166,903,163,897,159,868,155,846,157,835,162,834,169,843,180"/>
+<area shape="poly" id="edge10_Node000021_Node000013" title=" " alt="" coords="465,295,539,309,623,315,666,314,710,308,752,298,792,282,811,269,828,253,852,219,857,216,832,256,815,273,795,287,754,303,711,313,667,319,623,320,538,314,465,301"/>
+<area shape="poly" id="edge11_Node000021_Node000018" title=" " alt="" coords="492,263,544,260,539,262,493,268"/>
+<area shape="poly" id="edge12_Node000021_Node000019" title=" " alt="" coords="439,250,539,213,566,207,561,209,541,218,441,255"/>
+</map>

@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -142,7 +142,7 @@ What you need on top</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Tool  </th><th class="markdownTableHeadNone">For  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Doxygen and Graphviz  </td><td class="markdownTableBodyNone">Building this site (<a class="el" href="contributing_docs.html" title="Working on these docs">Working on these docs</a>)  </td></tr>
+<td class="markdownTableBodyNone">Doxygen and Graphviz  </td><td class="markdownTableBodyNone">Building this site  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">LLVM 23  </td><td class="markdownTableBodyNone"><span class="tt">clang-format</span> and <span class="tt">clang-tidy</span>, which CI runs on pull requests  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -162,9 +162,9 @@ Getting the source</h2>
 Building the engine</h2>
 <p>From <span class="tt">toast-engine</span>:</p>
 <div class="fragment"><div class="line">xmake f -y -m releasedbg</div>
-<div class="line">xmake build -a</div>
+<div class="line">xmake</div>
 </div><!-- fragment --><p>The first line configures. <span class="tt">-m releasedbg</span> picks optimized code with full debug symbols, which is what we use day to day. <span class="tt">-y</span> answers yes to every package download, and there are a lot of them on the first run: protobuf (with abseil), SDL3, Lua 5.4 and LuaBridge3, Tracy, toml++, nlohmann_json, lz4, sqlite3, cpptrace, asio, glm and a few the tools need. They go into xmake's global package cache and every later project reuses them.</p>
-<p>The second line builds every target. <span class="tt">xmake</span> on its own builds only the default ones (the engine and the <span class="tt">layout</span> step), which is enough to load the engine but not enough for the editor to do everything:</p>
+<p>The second line builds everything an SDK has: the engine, the player and the tools. <span class="tt">xmake build -a</span> adds the self-tests and the dummy game, which you only need when you work on the engine itself:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Target  </th><th class="markdownTableHeadNone">Built by <span class="tt">xmake</span>  </th><th class="markdownTableHeadNone">Built by <span class="tt">xmake build -a</span>  </th><th class="markdownTableHeadNone">What it is  </th></tr>
@@ -173,25 +173,28 @@ Building the engine</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">layout</span>  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">Copies headers, rules, assets and protos into the build folder so it can be used as an SDK  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">reflection_generator</span>  </td><td class="markdownTableBodyNone">as a dependency  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">The C# tool that reads <span class="tt">[[ToastNode]]</span>, <span class="tt">[[Reflect]]</span> and friends and writes the reflection code  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">reflection_generator</span>  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">The C# tool that reads <span class="tt">[[ToastNode]]</span>, <span class="tt">[[Reflect]]</span> and friends and writes the reflection code  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">dummy_game</span>  </td><td class="markdownTableBodyNone">as a dependency  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">A tiny test extension (<span class="tt">com_toast_dummy.dll</span>)  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">dummy_game</span>  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">A tiny test extension (<span class="tt">com_toast_dummy.dll</span>)  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">log_server</span>  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">The process logs go to. Without it the editor's Logs panel stays empty  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">log_server</span>  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">The process logs go to. Without it the editor's Logs panel stays empty  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">packer</span>, <span class="tt">unpacker</span>, <span class="tt">pack_viewer</span>  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">Asset pak tools. The editor's Build menu refuses to ship a game without <span class="tt">packer</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">toast_dap</span>  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone"><span class="tt">toast-dap.exe</span>, which connects code editors to the C++ and Lua debuggers  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">player</span>  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">The C# launcher that runs a game outside the editor  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">packer</span>, <span class="tt">unpacker</span>, <span class="tt">pack_viewer</span>  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">Asset pak tools. The editor's Build menu refuses to ship a game without <span class="tt">packer</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">log_server_checks</span>  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">The log server's self-tests  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">player</span>  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">The C# launcher that runs a game outside the editor  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">log_server_checks</span>, <span class="tt">toast_dap_checks</span>, <span class="tt">debug_checks</span>, <span class="tt">backtrace_checks</span>  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">Self-tests of the log server, the debugger and log backtraces. They go to <span class="tt">tests/</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">reflection_checks</span>  </td><td class="markdownTableBodyNone">no  </td><td class="markdownTableBodyNone">yes  </td><td class="markdownTableBodyNone">Self-test of the Lua stubs the reflection generator writes. Run it with <span class="tt">xmake test</span>  </td></tr>
 </table>
-<p>So use <span class="tt">-a</span> unless you know you only need the DLL.</p>
 <p>When it finishes, everything is in <span class="tt">build/windows/x64/releasedbg/</span>. That folder is laid out like an installed SDK, which is why the editor and extensions can point at it directly:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Path in the build folder  </th><th class="markdownTableHeadNone">What's there  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">toast_engine.dll</span>, <span class="tt">.pdb</span>  </td><td class="markdownTableBodyNone">The engine  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">toast_engine.dll</span>  </td><td class="markdownTableBodyNone">The engine  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">TracyClient.dll</span>  </td><td class="markdownTableBodyNone">The Tracy profiler client. Most other packages are linked in statically  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -200,6 +203,10 @@ Building the engine</h2>
 <td class="markdownTableBodyNone"><span class="tt">include/</span>  </td><td class="markdownTableBodyNone">The public headers, the C API (<span class="tt">toast/ffi/*.h</span>), and the headers of glm, Tracy, toml++ and nlohmann_json, which appear in our public API  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">lib/</span>  </td><td class="markdownTableBodyNone"><span class="tt">toast_engine.lib</span> and <span class="tt">TracyClient.lib</span>, the import libraries extensions link against  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">pdb/</span>  </td><td class="markdownTableBodyNone">The debug symbols of the engine and the tools, one <span class="tt">.pdb</span> each (Windows)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">tests/</span>  </td><td class="markdownTableBodyNone">The self-tests, after <span class="tt">xmake build -a</span>. The SDKs we release leave them out  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">xmake/</span>  </td><td class="markdownTableBodyNone">The <span class="tt">toast.*</span> xmake rules every extension uses (<a class="el" href="tools_xmake.html" title="Building with xmake">Building with xmake</a>)  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -283,9 +290,9 @@ When a build goes wrong</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">xmake can't find <span class="tt">tracy v0.15.0</span>  </td><td class="markdownTableBodyNone">Your copy of the xmake-repo package index is older than December 2026  </td><td class="markdownTableBodyNone">Run <span class="tt">xmake repo -u</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">"Log Server in ... not found" in the editor's output, and an empty Logs panel  </td><td class="markdownTableBodyNone">The build has no <span class="tt">log_server.exe</span>  </td><td class="markdownTableBodyNone">Rebuild the engine with <span class="tt">xmake build -a</span>  </td></tr>
+<td class="markdownTableBodyNone">"Log Server in ... not found" in the editor's output, and an empty Logs panel  </td><td class="markdownTableBodyNone">The build has no <span class="tt">log_server.exe</span>  </td><td class="markdownTableBodyNone">Rebuild the engine with <span class="tt">xmake</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">"Cannot build the game: the SDK (...) has no player or packer"  </td><td class="markdownTableBodyNone">Same thing, for shipping  </td><td class="markdownTableBodyNone"><span class="tt">xmake build -a</span>  </td></tr>
+<td class="markdownTableBodyNone">"Cannot build the game: the SDK (...) has no player or packer"  </td><td class="markdownTableBodyNone">Same thing, for shipping  </td><td class="markdownTableBodyNone"><span class="tt">xmake</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">"no editor.toast above ..."  </td><td class="markdownTableBodyNone"><span class="tt">editor.exe</span> was moved out of the checkout  </td><td class="markdownTableBodyNone">Run it from <span class="tt">build/windows/x64/&lt;mode&gt;/</span>  </td></tr>
 </table>
@@ -305,7 +312,7 @@ When a build goes wrong</h2>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="index.html">Toast Engine</a></li><li class="navelem"><a href="getting_started.html">Getting started</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

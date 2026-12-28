@@ -1,47 +1,49 @@
 <map id="toast::Engine::get" name="toast::Engine::get">
-<area shape="rect" id="Node000001" title="Returns the live engine." alt="" coords="259,800,394,828"/>
+<area shape="rect" id="Node000001" title="Returns the live engine." alt="" coords="259,843,394,870"/>
 <area shape="rect" id="Node000002" href="$engine_8cpp.html#af33066d979089cfb90338f87d5bdd404" title="Returns the native window." alt="" coords="28,5,188,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,785,318,632,302,410,288,296,268,191,242,106,226,73,209,48,190,32,188,28,213,44,231,70,247,104,273,190,293,295,307,410,323,632,327,785"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,827,319,667,305,432,291,311,271,200,243,109,227,74,209,48,189,32,187,27,213,44,232,71,248,107,276,199,296,310,310,432,325,666,328,827"/>
 <area shape="rect" id="Node000003" href="$run__mode_8cpp.html#ae7765abf10a1b45a45c12da653d64115" title="Asks the engine to close at the end of this frame." alt="" coords="39,57,177,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="322,784,316,641,299,435,284,329,265,232,240,153,225,123,209,100,194,88,179,80,176,75,197,83,213,96,230,120,245,151,270,231,290,328,304,434,321,640,327,785"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="322,827,317,676,302,457,287,344,267,241,241,157,226,124,209,100,194,88,179,80,176,75,197,83,213,96,231,121,246,155,273,240,292,343,307,456,323,675,327,827"/>
 <area shape="rect" id="Node000004" href="$engine_8cpp.html#a36cbb18ca1a01949ee276eb7dff5cdbf" title="Opens the game window, the player skips this with &#45;&#45;headless; the editor never calls it." alt="" coords="28,133,188,161"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="321,784,313,654,294,471,279,378,261,292,237,223,223,196,209,176,189,160,187,156,213,172,228,193,242,221,266,291,285,377,300,470,318,654,326,785"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="322,827,315,689,297,493,282,393,263,301,239,226,224,197,209,176,189,160,187,155,213,172,229,195,244,224,268,300,288,392,302,493,320,689,327,827"/>
 <area shape="rect" id="Node000005" href="$engine_8cpp.html#af5889b9de0aceef48ab671532ce1163d" title="Adds an extension to the project file, then resolves, builds and activates." alt="" coords="26,209,190,237"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="320,784,310,668,290,507,275,426,256,352,234,291,222,268,209,250,191,236,189,231,213,247,226,265,239,289,261,350,280,425,295,506,316,667,326,785"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="321,827,312,703,292,529,278,441,259,360,236,294,223,269,209,250,191,236,189,231,213,247,227,266,241,292,264,359,283,440,298,528,317,702,326,827"/>
 <area shape="rect" id="Node000006" href="$engine_8cpp.html#a4e1dc0ef7315ca6e945a83a796894807" title="Fetches every git&#45;sourced extension and reports available updates through extension events; it&#39;s slow..." alt="" coords="19,285,197,330"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="319,785,305,687,282,554,267,488,250,427,230,377,209,344,198,332,196,327,213,340,235,375,255,425,272,486,287,553,311,686,324,785"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="320,827,307,721,285,576,270,503,252,436,232,381,209,344,198,333,196,328,213,340,236,379,257,434,275,501,290,575,313,720,325,828"/>
 <area shape="rect" id="Node000007" href="$engine_8cpp.html#adfedae4d6679dbfa7110b89e722db34f" title="Lists every known extension as a JSON array." alt="" coords="25,377,191,405"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="323,784,320,711,305,612,290,560,270,509,243,461,209,420,192,407,190,402,212,416,248,458,275,507,296,558,310,611,325,710,328,785"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="319,828,305,735,281,613,249,495,230,450,209,420,193,407,191,402,213,416,234,448,254,494,286,611,310,734,324,828"/>
 <area shape="rect" id="Node000008" href="$engine_8cpp.html#ab8517334d872cff9547024752ae83856" title="Rebuilds and hot&#45;reloads extensions and everything that depends on them." alt="" coords="6,453,210,481"/>
-<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="321,784,313,724,295,646,280,605,262,565,238,528,209,496,194,484,192,479,212,492,242,525,266,562,285,603,300,644,318,723,326,785"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="322,827,317,759,300,670,286,622,267,576,241,533,209,496,194,484,192,479,212,492,245,530,271,574,291,621,306,669,322,759,327,827"/>
 <area shape="rect" id="Node000009" href="$engine_8cpp.html#ac93ba01d236f17f642b5252347c9ffaa" title="Removes an extension from the project file and unloads it." alt="" coords="13,529,203,557"/>
-<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="317,785,305,738,285,680,253,620,233,594,209,571,194,560,192,555,212,566,237,590,258,618,290,677,311,736,323,785"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="319,827,310,773,291,703,276,667,258,631,236,599,209,571,195,560,193,555,212,566,240,595,263,629,281,665,296,701,315,772,325,828"/>
 <area shape="rect" id="Node000010" href="$engine_8cpp.html#a4f941ce50ad0dc06bde5a755c0584f7a" title="Enables or disables an extension without removing it." alt="" coords="28,605,188,650"/>
-<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="308,786,269,725,241,692,209,664,189,651,187,646,212,660,245,689,273,722,313,786"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="313,828,298,792,276,747,246,703,209,664,189,650,187,645,212,660,250,699,280,745,303,790,318,828"/>
 <area shape="rect" id="Node000011" href="$engine_8cpp.html#a5810557c2f22dfa76e1d5fb3b984d77e" title="Points an extension at a local folder instead of its git checkout, for working on it." alt="" coords="28,698,188,743"/>
-<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="284,793,210,758,182,746,180,741,212,753,289,791"/>
+<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="300,832,260,795,209,757,188,746,185,741,212,753,263,790,305,831"/>
 <area shape="rect" id="Node000012" href="$engine_8cpp.html#a96c9e30e6030ad5977d115d02aa00ab7" title="Remembers the current newest commit as skipped so it isn&#39;t offered again." alt="" coords="25,792,191,836"/>
-<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="241,816,193,816,190,812,245,812"/>
+<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="242,842,193,832,190,828,246,839"/>
 <area shape="rect" id="Node000013" href="$engine_8cpp.html#ad4b8a1272e4cef13e7b1101304dc7645" title="Moves one extension to its newest commit or tag and rebuilds it." alt="" coords="16,884,200,912"/>
-<area shape="poly" id="edge21_Node000001_Node000013" title=" " alt="" coords="272,836,148,885,144,881,275,832"/>
+<area shape="poly" id="edge21_Node000001_Node000013" title=" " alt="" coords="242,874,186,885,183,881,246,870"/>
 <area shape="rect" id="Node000014" href="$engine_8cpp.html#a73f5e5ee4485856d35c9539e2e375443" title="Opens the project and starts every subsystem, see toast::Engine::init()." alt="" coords="67,960,149,988"/>
-<area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="301,842,263,883,212,925,179,946,147,961,143,958,176,941,209,921,260,879,304,837"/>
+<area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="287,881,212,926,141,961,137,958,209,921,290,877"/>
 <area shape="rect" id="Node000015" href="$engine_8cpp.html#ae6c61926e82460341bb01f94fb6a7bde" title="Re&#45;reads the project file, see toast::Engine::reloadProjectSettings()." alt="" coords="31,1036,185,1080"/>
-<area shape="poly" id="edge25_Node000001_Node000015" title=" " alt="" coords="312,844,276,919,247,962,213,1001,188,1021,162,1037,158,1033,185,1017,209,997,242,959,271,916,314,839"/>
+<area shape="poly" id="edge25_Node000001_Node000015" title=" " alt="" coords="307,886,269,942,242,973,212,1001,159,1037,155,1033,209,997,238,969,265,938,309,881"/>
 <area shape="rect" id="Node000016" href="$engine_8cpp.html#a95a0f36648ae1805232f36ba07aab20e" title="Makes toast_should_close() return 1." alt="" coords="32,1128,184,1156"/>
-<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="321,840,311,895,290,962,258,1031,237,1064,213,1094,186,1115,158,1129,154,1126,183,1111,209,1091,233,1061,253,1029,285,960,306,894,319,845"/>
+<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="319,882,306,930,284,985,253,1043,213,1094,185,1115,156,1129,152,1126,182,1111,209,1091,249,1040,279,983,301,928,317,887"/>
 <area shape="rect" id="Node000017" href="$engine_8cpp.html#a79c2320e3c3993df3b8dd744b5a1c88e" title="Allows (1) or forbids (0) network access while resolving extensions, call before toast_init()." alt="" coords="37,1204,179,1232"/>
-<area shape="poly" id="edge29_Node000001_Node000017" title=" " alt="" coords="324,841,317,909,299,994,284,1040,265,1086,242,1129,213,1169,187,1191,158,1205,154,1202,184,1186,209,1165,237,1127,260,1084,279,1038,294,993,312,908,322,846"/>
+<area shape="poly" id="edge29_Node000001_Node000017" title=" " alt="" coords="322,883,314,944,294,1018,261,1097,239,1135,213,1169,186,1191,157,1205,154,1202,183,1186,209,1165,234,1132,256,1095,289,1017,309,943,321,888"/>
 <area shape="rect" id="Node000018" href="$engine_8cpp.html#aa9ed02eedb8593d8a2fc04566b68177d" title="Sets the project folders, call before toast_init(), see toast::EnginePaths." alt="" coords="5,1280,211,1308"/>
-<area shape="poly" id="edge31_Node000001_Node000018" title=" " alt="" coords="326,841,323,921,307,1026,293,1083,273,1141,247,1195,213,1245,188,1267,160,1281,156,1277,185,1262,209,1241,242,1193,268,1139,288,1082,302,1025,318,920,324,846"/>
+<area shape="poly" id="edge31_Node000001_Node000018" title=" " alt="" coords="325,883,320,956,303,1050,288,1101,269,1152,244,1201,213,1245,187,1267,159,1281,155,1278,184,1262,209,1241,239,1198,264,1150,283,1100,298,1049,315,955,323,888"/>
 <area shape="rect" id="Node000019" href="$engine_8cpp.html#a3d8ff7a7fa8e969b9e01b512eec9bb6b" title="Returns whether the host should stop ticking." alt="" coords="35,1356,181,1384"/>
-<area shape="poly" id="edge33_Node000001_Node000019" title=" " alt="" coords="322,841,311,948,287,1089,254,1227,234,1282,213,1321,188,1343,160,1357,157,1353,185,1338,209,1318,230,1280,249,1226,282,1088,305,947,321,846"/>
+<area shape="poly" id="edge33_Node000001_Node000019" title=" " alt="" coords="326,883,326,968,311,1082,297,1145,276,1207,249,1267,213,1321,188,1343,160,1357,156,1354,185,1338,209,1317,244,1264,271,1205,292,1143,306,1081,320,968,325,888"/>
 <area shape="rect" id="Node000020" href="$engine_8cpp.html#af0aa9bb832055109f332eba9e92a6ad8" title="Closes the project and unloads extensions, see toast::Engine::shutdown(), safe to call twice." alt="" coords="46,1432,170,1460"/>
-<area shape="poly" id="edge35_Node000001_Node000020" title=" " alt="" coords="323,841,313,962,291,1126,276,1210,258,1287,237,1351,213,1397,189,1419,161,1433,158,1429,186,1414,209,1394,232,1349,253,1286,271,1209,286,1125,308,961,322,846"/>
+<area shape="poly" id="edge35_Node000001_Node000020" title=" " alt="" coords="323,883,312,997,289,1148,274,1225,256,1296,236,1355,213,1397,188,1419,160,1433,157,1429,185,1414,209,1394,231,1353,251,1294,268,1224,284,1147,307,996,321,888"/>
 <area shape="rect" id="Node000021" href="$engine_8cpp.html#abca6cd854ee63b9232f4e98c33517c72" title="Loads the start scene from the gameplay.init_scene setting." alt="" coords="40,1508,176,1536"/>
-<area shape="poly" id="edge37_Node000001_Node000021" title=" " alt="" coords="324,840,316,975,296,1162,281,1258,262,1346,240,1420,213,1473,189,1495,161,1510,158,1505,186,1491,209,1470,235,1418,257,1345,275,1257,290,1161,311,974,323,845"/>
-<area shape="rect" id="Node000022" href="$engine_8cpp.html#a2aab8ce4025e03873d533926a8536d93" title="Runs one frame, always from the same thread, see toast::Engine::tick() for the order." alt="" coords="65,1584,151,1612"/>
-<area shape="poly" id="edge39_Node000001_Node000022" title=" " alt="" coords="325,841,319,989,300,1198,285,1306,266,1406,242,1490,228,1523,213,1549,185,1574,152,1590,150,1585,182,1569,209,1545,223,1520,237,1488,261,1405,280,1306,294,1198,313,989,323,846"/>
+<area shape="poly" id="edge37_Node000001_Node000021" title=" " alt="" coords="324,883,315,1010,293,1184,278,1273,260,1356,238,1424,213,1473,189,1495,161,1510,158,1505,186,1490,209,1470,233,1422,255,1354,273,1272,288,1183,309,1009,322,888"/>
+<area shape="rect" id="Node000022" href="$engine_8cpp.html#ab98b1341e74bf7722ca3eadcc9ce5c38" title="Loads another scene in place of the start scene, for the player&#39;s &#45;&#45;scene." alt="" coords="40,1584,176,1612"/>
+<area shape="poly" id="edge39_Node000001_Node000022" title=" " alt="" coords="324,883,317,1024,297,1220,282,1322,264,1415,241,1493,227,1524,213,1549,189,1571,161,1586,158,1581,186,1567,209,1545,223,1522,236,1492,259,1414,277,1321,292,1220,312,1023,323,888"/>
+<area shape="rect" id="Node000023" href="$engine_8cpp.html#a2aab8ce4025e03873d533926a8536d93" title="Runs one frame, always from the same thread, see toast::Engine::tick() for the order." alt="" coords="65,1660,151,1688"/>
+<area shape="poly" id="edge41_Node000001_Node000023" title=" " alt="" coords="325,884,320,1038,301,1257,287,1370,268,1475,243,1563,229,1597,213,1625,185,1650,152,1666,150,1661,182,1645,209,1621,224,1595,238,1561,262,1474,281,1370,296,1256,314,1037,323,889"/>
 <area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="144,119,132,114,108,112,85,114,73,119,70,124,75,132,70,134,64,124,69,115,84,109,108,107,134,109,149,117"/>
 <area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="144,195,132,190,108,188,85,190,73,195,70,200,75,208,70,210,64,200,69,191,84,185,108,183,134,185,149,193"/>
 <area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="142,271,130,266,108,263,88,265,75,270,70,276,71,284,66,284,65,275,72,266,86,260,108,258,132,261,147,268"/>
@@ -54,11 +56,12 @@
 <area shape="poly" id="edge22_Node000013_Node000013" title=" " alt="" coords="144,870,132,865,108,863,85,865,73,869,70,875,75,883,70,884,64,875,69,865,84,859,108,857,134,860,149,867"/>
 <area shape="poly" id="edge24_Node000014_Node000014" title=" " alt="" coords="144,946,132,941,108,939,85,941,73,945,70,951,75,959,70,960,64,951,69,941,84,935,108,933,134,936,149,943"/>
 <area shape="poly" id="edge26_Node000015_Node000015" title=" " alt="" coords="142,1022,130,1016,108,1014,88,1016,75,1021,70,1027,71,1035,66,1035,65,1025,72,1016,86,1011,108,1009,132,1011,147,1019"/>
-<area shape="poly" id="edge28_Node000016_Node000016" title=" " alt="" coords="144,1114,132,1109,108,1107,85,1109,73,1113,70,1119,75,1127,70,1128,64,1119,69,1109,84,1103,108,1101,134,1104,149,1112"/>
+<area shape="poly" id="edge28_Node000016_Node000016" title=" " alt="" coords="144,1114,132,1109,108,1107,85,1109,73,1113,70,1119,75,1127,70,1128,64,1119,69,1109,84,1103,108,1101,134,1104,149,1111"/>
 <area shape="poly" id="edge30_Node000017_Node000017" title=" " alt="" coords="144,1190,132,1185,108,1183,85,1185,73,1189,70,1195,75,1203,70,1204,64,1195,69,1185,84,1179,108,1177,134,1180,149,1188"/>
 <area shape="poly" id="edge32_Node000018_Node000018" title=" " alt="" coords="144,1266,132,1261,108,1259,85,1261,73,1265,70,1271,75,1279,70,1280,64,1271,69,1261,84,1255,108,1253,134,1256,149,1264"/>
 <area shape="poly" id="edge34_Node000019_Node000019" title=" " alt="" coords="144,1342,132,1337,108,1335,85,1337,73,1341,70,1347,75,1355,70,1356,64,1347,69,1337,84,1331,108,1329,134,1332,149,1340"/>
 <area shape="poly" id="edge36_Node000020_Node000020" title=" " alt="" coords="144,1418,132,1413,108,1411,85,1413,73,1417,70,1423,75,1431,70,1432,64,1423,69,1413,84,1407,108,1405,134,1408,149,1416"/>
-<area shape="poly" id="edge38_Node000021_Node000021" title=" " alt="" coords="144,1493,132,1489,108,1487,85,1489,73,1493,70,1499,75,1507,70,1508,64,1499,69,1489,84,1483,108,1481,134,1484,149,1492"/>
-<area shape="poly" id="edge40_Node000022_Node000022" title=" " alt="" coords="144,1569,132,1565,108,1563,85,1565,73,1569,70,1575,75,1584,70,1583,64,1575,69,1565,84,1559,108,1557,134,1560,149,1569"/>
+<area shape="poly" id="edge38_Node000021_Node000021" title=" " alt="" coords="144,1494,132,1489,108,1487,85,1489,73,1493,70,1499,75,1507,70,1508,64,1499,69,1489,84,1483,108,1481,134,1484,149,1492"/>
+<area shape="poly" id="edge40_Node000022_Node000022" title=" " alt="" coords="144,1569,132,1565,108,1563,85,1565,73,1569,70,1575,75,1583,70,1584,64,1575,69,1565,84,1559,108,1557,134,1560,149,1568"/>
+<area shape="poly" id="edge42_Node000023_Node000023" title=" " alt="" coords="144,1645,132,1641,108,1639,85,1641,73,1645,70,1651,75,1660,70,1659,64,1651,69,1641,84,1635,108,1633,134,1636,149,1645"/>
 </map>

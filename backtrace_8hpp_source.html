@@ -46,7 +46,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Toast Engine" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.0.0</span>
+   <div id="projectname"><a href="index.html">Toast Engine</a><span id="projectnumber">&#160;3.1.0</span>
    </div>
   </td>
  </tr>
@@ -186,10 +186,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('backtrace_8hpp
 <div class="ttc" id="aarray_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/array.html">array</a></div></div>
 <div class="ttc" id="acstddef_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/cstddef.html">cstddef</a></div></div>
 <div class="ttc" id="acstdint_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/cstdint.html">cstdint</a></div></div>
-<div class="ttc" id="anamespacelogging_html"><div class="ttname"><a href="namespacelogging.html">logging</a></div><div class="ttdoc">The engine&#39;s logging front end, the macros below are the usual way in.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00020">backtrace.cpp:20</a></div></div>
-<div class="ttc" id="anamespacelogging_html_ad056346234b0083926239a49efd834a3"><div class="ttname"><a href="namespacelogging.html#ad056346234b0083926239a49efd834a3">logging::warmUpBacktrace</a></div><div class="ttdeci">void warmUpBacktrace() noexcept</div><div class="ttdoc">Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00298">backtrace.cpp:298</a></div></div>
-<div class="ttc" id="anamespacelogging_html_ae9a1309f136c7dac59aada924c2b3707"><div class="ttname"><a href="namespacelogging.html#ae9a1309f136c7dac59aada924c2b3707">logging::captureBacktrace</a></div><div class="ttdeci">CPPTRACE_FORCE_NO_INLINE auto captureBacktrace(usize skip) noexcept -&gt; RawBacktrace</div><div class="ttdoc">Captures the calling thread&#39;s stack.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00248">backtrace.cpp:248</a></div></div>
-<div class="ttc" id="anamespacelogging_html_afb865a3a586f7c0edff1122cba0cd2e9"><div class="ttname"><a href="namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9">logging::formatBacktrace</a></div><div class="ttdeci">auto formatBacktrace(const RawBacktrace &amp;trace) -&gt; std::string</div><div class="ttdoc">Symbolizes trace into at most 16 lines, skipping leading logger frames.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00274">backtrace.cpp:274</a></div></div>
+<div class="ttc" id="anamespacelogging_html"><div class="ttname"><a href="namespacelogging.html">logging</a></div><div class="ttdoc">The engine&#39;s logging front end, the macros below are the usual way in.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00033">backtrace.cpp:33</a></div></div>
+<div class="ttc" id="anamespacelogging_html_ad056346234b0083926239a49efd834a3"><div class="ttname"><a href="namespacelogging.html#ad056346234b0083926239a49efd834a3">logging::warmUpBacktrace</a></div><div class="ttdeci">void warmUpBacktrace() noexcept</div><div class="ttdoc">Resolves one frame so the symbolizer&#39;s tables are loaded before the first real error needs them.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00338">backtrace.cpp:338</a></div></div>
+<div class="ttc" id="anamespacelogging_html_ae9a1309f136c7dac59aada924c2b3707"><div class="ttname"><a href="namespacelogging.html#ae9a1309f136c7dac59aada924c2b3707">logging::captureBacktrace</a></div><div class="ttdeci">CPPTRACE_FORCE_NO_INLINE auto captureBacktrace(usize skip) noexcept -&gt; RawBacktrace</div><div class="ttdoc">Captures the calling thread&#39;s stack.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00288">backtrace.cpp:288</a></div></div>
+<div class="ttc" id="anamespacelogging_html_afb865a3a586f7c0edff1122cba0cd2e9"><div class="ttname"><a href="namespacelogging.html#afb865a3a586f7c0edff1122cba0cd2e9">logging::formatBacktrace</a></div><div class="ttdeci">auto formatBacktrace(const RawBacktrace &amp;trace) -&gt; std::string</div><div class="ttdoc">Symbolizes trace into at most 16 lines, skipping leading logger frames.</div><div class="ttdef"><b>Definition</b> <a href="backtrace_8cpp_source.html#l00314">backtrace.cpp:314</a></div></div>
 <div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astring_html"><div class="ttname"><a href="https://en.cppreference.com/w/cpp/header/string.html">string</a></div></div>
 <div class="ttc" id="astructlogging_1_1RawBacktrace_html"><div class="ttname"><a href="structlogging_1_1RawBacktrace.html">logging::RawBacktrace</a></div><div class="ttdoc">Raw return addresses.</div><div class="ttdef"><b>Definition</b> <a href="#l00020">backtrace.hpp:20</a></div></div>
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('backtrace_8hpp
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>engine</b></li><li class="navelem"><b>src</b></li><li class="navelem"><b>toast</b></li><li class="navelem"><a href="backtrace_8hpp.html">backtrace.hpp</a></li>
-    <li class="footer">Toast Engine 3.0.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
+    <li class="footer">Toast Engine 3.1.0 built <span class="datetime"></span> with <a href="https://www.doxygen.nl/">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

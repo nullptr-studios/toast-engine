@@ -9,9 +9,9 @@
 <area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="400,130,366,132,365,127,405,129"/>
 <area shape="rect" id="Node000009" href="$classscripting_1_1LuaState.html#a6f930d01f702027b420718cd701170cb" title="Installs every engine global on a fresh interpreter." alt="" coords="5,189,148,234"/>
 <area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="401,148,371,158,148,202,147,197,369,153,406,147"/>
-<area shape="rect" id="Node000158" href="$classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" title="listener:subscribe(Events.X, &quot;method&quot; | fn)" alt="" coords="196,219,370,263"/>
-<area shape="poly" id="edge7_Node000002_Node000158" title=" " alt="" coords="454,151,371,202,335,221,333,215,369,197,449,152"/>
+<area shape="rect" id="Node000160" href="$classscripting_1_1ListenerProxy.html#a10c9a54ebae60a6a6466ee10e693a520" title="listener:subscribe(Events.X, &quot;method&quot; | fn)" alt="" coords="196,219,370,263"/>
+<area shape="poly" id="edge7_Node000002_Node000160" title=" " alt="" coords="454,151,371,202,335,221,333,215,369,197,449,152"/>
 <area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="314,14,303,10,283,8,264,10,252,15,247,21,248,30,243,28,242,19,249,10,262,5,283,3,305,5,320,13"/>
 <area shape="poly" id="edge5_Node000006_Node000002" title=" " alt="" coords="380,109,420,112,415,113,381,115"/>
-<area shape="poly" id="edge8_Node000158_Node000009" title=" " alt="" coords="177,227,148,224,148,219,183,226"/>
+<area shape="poly" id="edge8_Node000160_Node000009" title=" " alt="" coords="177,227,148,224,148,219,183,226"/>
 </map>
