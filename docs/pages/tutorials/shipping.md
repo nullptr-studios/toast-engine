@@ -94,6 +94,15 @@ memory. If anything is unsaved, the editor asks first:
 | **Don't Save** | Builds what's on disk; your unsaved edits won't be in the game. |
 | **Cancel** | Stops. |
 
+**A last look with F6.** It runs the same player that the build copies, but on
+your project folder, so it starts in seconds. If the game doesn't work there, it
+won't work once it's packed either.
+
+**The window's title.** By default it shows the version and the frame rate next
+to the name. Set **Project Settings > Game > Window > Title** to `$project` if you
+don't want your players to see them. The size of the window and fullscreen are on
+the same page (@ref manual_window).
+
 ## Step 2: run the build
 
 Open **Build** in the main menu. There are two entries, and the only
@@ -260,11 +269,12 @@ bake scenes, so only patch stages the editor already baked.
 ## Step 8: test without packing
 
 The player runs a project folder directly, too, without any of the steps
-above. That's the fastest way to check that a project starts outside the
-editor, and the flags make it scriptable:
+above. **F6** in the editor does exactly that with the scene you have open. You
+can also start it from a terminal, which is useful for scripts:
 
 ```sh
 player C:/games/sentries                          # run the project in a window
+player C:/games/sentries --scene assets://levels/yard.tnode  # start in another scene
 player C:/games/sentries --headless --frames 600  # no window, stop after 600 frames
 player C:/games/sentries --editor-mode            # run with the editor run mode
 player C:/games/sentries --reload-at 120          # recompile extensions at frame 120
@@ -273,15 +283,16 @@ player C:/games/sentries --reload-at 120          # recompile extensions at fram
 | Flag | Effect |
 |---|---|
 | (first argument) | The project folder. Without one, the folder the player is in. A shipped game ignores it. |
+| `--scene <uid or uri>` | Start in this scene instead of the start scene (project folders only). |
+| `--title <text>` | Text for the title bar, instead of the one in the settings (project folders only). |
 | `--headless` | No window. The game still ticks. |
 | `--frames N` | Stop after N frames. Without it, run until the window closes. |
 | `--editor-mode` | Use the editor run mode instead of the game one (project folders only). |
 | `--reload-at N` | Recompile and hot-reload the extensions at frame N, to test hot reload. |
 | `--thumbnail`, `--import` | One-shot tools the editor uses internally; they print one JSON line and exit. |
 
-\note Put the project path first. The player removes flag values from the
-argument list by matching their text, and the `--thumbnail` values aren't
-removed, so a project path after them would be misread.
+\note Put the project path first. The player would take the values of
+`--thumbnail` for a path if they came before it.
 
 `--headless --frames 600` exits with status 0 after 600 frames (about a
 second, since the player caps the frame rate at the project's maximum tick

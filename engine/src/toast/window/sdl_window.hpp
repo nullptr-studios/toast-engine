@@ -24,8 +24,8 @@ namespace toast {
  * @brief The player's window, made by Engine::createWindow() (`toast_create_window`)
  *
  * pollEvents() turns SDL events into `event::Window*` events, all in pixel
- * units. It also handles a few things itself: F11 toggles fullscreen, the
- * console gets text input while it's open, and `WindowMouseLock` switches to
+ * units. It also handles a few things itself: F11 toggles fullscreen, Alt + F4
+ * closes the window, the console gets text input while it's open, and `WindowMouseLock` switches to
  * relative mouse mode (unless the debug overlay owns the cursor).
  *
  * @mainthread
@@ -55,7 +55,8 @@ public:
 	/**
 	 * @brief Starts SDL video and creates the window, asserts on failure
 	 *
-	 * Always adds RESIZABLE and HIGH_PIXEL_DENSITY to @p flags. Sends an
+	 * Always adds RESIZABLE and HIGH_PIXEL_DENSITY to @p flags. If a VULKAN or
+	 * OPENGL window can't be made it falls back to a plain one. Sends an
 	 * initial `WindowDisplayScale`.
 	 *
 	 * @param title   Window title
@@ -65,7 +66,8 @@ public:
 	 */
 	SDLWindow(const char* title, unsigned width = 1080, unsigned height = 720, u64 flags = 0);
 
-	~SDLWindow() override = default;
+	/// Destroys the window
+	~SDLWindow() override;
 
 	/**
 	 * @brief True after `ExitApplication` or a `WindowClose` for this window

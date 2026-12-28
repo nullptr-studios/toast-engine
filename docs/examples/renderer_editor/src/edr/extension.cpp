@@ -4,10 +4,9 @@
  *
  * Two modes, picked by whether the engine has a window:
  *
- * - Game: exactly the OpenGL tutorial. Our own window, input forwarded, swap buffers.
- * - Editor: no engine window (the editor never makes one). A hidden window
- *   for its GL context, an offscreen framebuffer at the viewport's size,
- *   and every frame read back and handed to EditorViewport.
+ * - Game: the same as in the OpenGL tutorial.
+ * - Editor: there's no window, so we draw into an offscreen framebuffer at the
+ *   viewport's size, read every frame back and hand it to EditorViewport.
  */
 
 #include "edr/debug_draw.hpp"
@@ -17,7 +16,6 @@
 #include "edr/scene.hpp"
 #include "edr/settings.hpp"
 #include "edr/viewport.hpp"
-#include "edr/window.hpp"
 
 #include <glm/gtc/matrix_transform.hpp>
 #include <memory>
@@ -40,6 +38,7 @@ public:
 	//! [ext_hooks]
 	void init(toast::ExtensionContext& /*ctx*/) override {
 		settings();
+		toast::window::requestOpenGL({.major = 3, .minor = 3});
 		// clicks in the editor and picking::pick() in game code both need someone who knows our shapes
 		m_picker = toast::picking::add(&pickCube);
 #if EDR_HAS_EDITOR
@@ -47,7 +46,7 @@ public:
 			// The editor never makes an engine window, so there's nothing to wait for.
 			// tick() borrows the GL context each frame.
 			startEditor();
-			m_window.releaseCurrent();
+			toast::window::makeGlCurrent(nullptr);
 			return;
 		}
 #endif
@@ -58,27 +57,22 @@ public:
 
 	void windowCreated(toast::ExtensionContext& /*ctx*/) override { start(); }
 
-	void earlyTick(toast::ExtensionContext& /*ctx*/) override {
-		if (m_running && !m_editor) {
-			m_window.pumpEvents();
-		}
-	}
-
 	void tick(toast::ExtensionContext& /*ctx*/) override {
-#if EDR_HAS_EDITOR
-		if (m_running && m_editor) {
-			// take the context for this frame only: destroy() may come from another thread
-			m_window.makeCurrent();
-			drawEditorFrame();
-			m_window.releaseCurrent();
+		if (!m_running) {
 			return;
 		}
-#endif
-		if (m_running) {
-			m_window.makeCurrent();
+		// take the context for this frame only: the editor may call destroy() from another thread
+		toast::window::makeGlCurrent(m_context);
+#if EDR_HAS_EDITOR
+		if (m_editor) {
+			drawEditorFrame();
+		} else {
 			drawFrame();
-			m_window.releaseCurrent();
 		}
+#else
+		drawFrame();
+#endif
+		toast::window::makeGlCurrent(nullptr);
 	}
 
 	void destroy(toast::ExtensionContext& /*ctx*/) override {
@@ -91,19 +85,18 @@ public:
 private:
 	//! [ext_start]
 	void start() {
-		// The engine's window can't take a GL context. Keep it hidden and show ours instead.
-		toast::window::holdReveal();
-		const toast::window::PixelSize size = toast::window::pixelSize();
-		if (!m_window.open("Toast Engine (OpenGL)", size.width, size.height) || !loadGl() || !m_renderer.create()) {
+		m_context = toast::window::createGlContext();
+		if (m_context == nullptr) {
+			return;    // the engine has logged why
+		}
+		if (!loadGl() || !m_renderer.create()) {
 			stop();
-			// better an empty engine window than no window to close
-			toast::window::show();
 			return;
 		}
-		const glm::uvec2 pixels = m_window.pixelSize();
-		m_renderer.resize(pixels.x, pixels.y);
+		const toast::window::PixelSize size = toast::window::pixelSize();
+		m_renderer.resize(size.width, size.height);
 		m_vsync = settings().vsync;
-		m_window.setVsync(m_vsync);
+		toast::window::setSwapInterval(m_vsync ? 1 : 0);
 
 		m_debug = std::make_unique<DebugDraw>();
 		toast::services::provide<toast::debug::IDebugDraw>(m_debug.get());
@@ -111,9 +104,9 @@ private:
 		m_listener = std::make_unique<event::Listener>();
 		m_listener->subscribe<event::WindowResize>([this](const event::WindowResize& e) {
 			m_renderer.resize(static_cast<u32>(e.width), static_cast<u32>(e.height));
-			return false;               // others (UI, cameras) want it too
+			return false;                           // others (UI, cameras) want it too
 		});
-		m_window.releaseCurrent();    // tick() takes it back on whichever thread draws
+		toast::window::makeGlCurrent(nullptr);    // tick() takes it back
 		m_running = true;
 	}
 
@@ -131,12 +124,16 @@ private:
 			toast::services::withdraw<toast::debug::IDebugDraw>(m_debug.get());
 			m_debug.reset();
 		}
-		m_window.makeCurrent();    // the gl deletes below need the context on this thread
+		if (m_context == nullptr) {
+			return;
+		}
+		toast::window::makeGlCurrent(m_context);    // the gl deletes below need the context on this thread
 #if EDR_HAS_EDITOR
 		m_gizmo.destroy();
 #endif
 		m_renderer.destroy();
-		m_window.close();
+		toast::window::destroyGlContext(m_context);
+		m_context = nullptr;
 	}
 
 	//! [ext_start]
@@ -145,7 +142,7 @@ private:
 	void drawFrame() {
 		if (settings().vsync != m_vsync) {
 			m_vsync = settings().vsync;
-			m_window.setVsync(m_vsync);
+			toast::window::setSwapInterval(m_vsync ? 1 : 0);
 		}
 
 		// nodes like Volume draw their gizmo lines through registered drawers
@@ -163,7 +160,7 @@ private:
 			m_renderer.drawLines(view_projection, lines.depth_tested, true);
 			m_renderer.drawLines(view_projection, lines.on_top, false);
 		}
-		m_window.present();
+		toast::window::swapBuffers();
 	}
 
 	//! [ext_frame]
@@ -171,18 +168,15 @@ private:
 #if EDR_HAS_EDITOR
 	//! [editor_start]
 	void startEditor() {
-		// The window is never shown; it exists because SDL needs one to make a GL context.
-		// openHidden() keeps the window on a thread of its own, so destroy() can close it from
-		// whichever thread the editor calls it on
-		if (!m_window.openHidden("Toast Engine (OpenGL, editor)")) {
+		// the editor has no window, so the engine makes a hidden one for this context
+		m_context = toast::window::createGlContext();
+		if (m_context == nullptr) {
 			return;
 		}
-		m_window.makeCurrent();
 		if (!loadGl() || !m_renderer.create()) {
 			stop();
 			return;
 		}
-		m_window.setVsync(false);    // we never swap, but don't let the driver wait on a hidden window either
 
 		m_debug = std::make_unique<DebugDraw>();
 		toast::services::provide<toast::debug::IDebugDraw>(m_debug.get());
@@ -312,7 +306,7 @@ private:
 	glm::uvec2 m_offscreen_size {0, 0};
 #endif
 
-	GlWindow m_window;
+	void* m_context = nullptr;
 	Renderer m_renderer;
 	std::unique_ptr<DebugDraw> m_debug;
 	std::unique_ptr<event::Listener> m_listener;

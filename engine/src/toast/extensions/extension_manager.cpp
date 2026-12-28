@@ -6,7 +6,8 @@
  * - `extensions/<id>/src`: the git checkout (not used for local folders or overrides)
  * - `extensions/<id>/out`: `xmake install` output: `bin/`, `lib/`, `include/`, `assets/`, the manifest, `reflect.json`,
  * `dependencies.json`
- * - `extensions/<id>/.loaded/<n>`: shadow copies of `out/bin` that are actually loaded
+ * - `extensions/<id>/.loaded/<pid>-<n>`: shadow copies of `out/bin` that are actually loaded. The process id keeps the
+ * editor and a player running the same project apart
  * - `extensions/.fetch/<hash>`: staging for a clone before its id is known
  *
  * @ingroup api_extensions
@@ -20,6 +21,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <format>
 #include <fstream>
 #include <functional>
@@ -35,7 +37,79 @@
 #include <toast/settings/registry.hpp>
 #include <toast/uri_handler.hpp>
 
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <csignal>
+#include <unistd.h>
+#endif
+
 namespace toast::extensions {
+
+namespace _detail {
+
+/**
+ * @brief Returns the id of this process, which names its shadow copies
+ * @return The id
+ */
+static auto processId() -> u32 {
+#ifdef _WIN32
+	return GetCurrentProcessId();
+#else
+	return static_cast<u32>(getpid());
+#endif
+}
+
+/**
+ * @brief Tells whether a process is still running
+ * @param id  Process id
+ * @return False once it's gone
+ */
+static auto processRunning(u32 id) -> bool {
+#ifdef _WIN32
+	HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, id);
+	if (process == nullptr) {
+		// it exists but belongs to someone else
+		return GetLastError() == ERROR_ACCESS_DENIED;
+	}
+	const bool running = WaitForSingleObject(process, 0) == WAIT_TIMEOUT;
+	CloseHandle(process);
+	return running;
+#else
+	return kill(static_cast<pid_t>(id), 0) == 0 || errno == EPERM;
+#endif
+}
+
+/**
+ * @brief Deletes the shadow copies left by processes that are gone
+ * @param extensions The cache's `extensions` folder
+ */
+static void removeOldShadows(const std::filesystem::path& extensions) {
+	std::error_code ec;
+	std::vector<std::filesystem::path> old;
+	for (const auto& extension : std::filesystem::directory_iterator(extensions, ec)) {
+		std::error_code inner;
+		for (const auto& shadow : std::filesystem::directory_iterator(extension.path() / ".loaded", inner)) {
+			// names without a dash come from versions that didn't write the process id
+			const std::string name = shadow.path().filename().string();
+			const auto dash = name.find('-');
+			u32 id = 0;
+			if (dash != std::string::npos) {
+				std::from_chars(name.data(), name.data() + dash, id);
+			}
+			if (id == 0 || !processRunning(id)) {
+				old.push_back(shadow.path());
+			}
+		}
+	}
+	for (const auto& path : old) {
+		std::filesystem::remove_all(path, ec);
+	}
+}
+
+}
+
+using namespace _detail;
 
 /// Everything the manager knows about one extension, from where it comes from to its live instance
 struct ExtensionManager::Entry {
@@ -166,6 +240,7 @@ ExtensionManager::ExtensionManager(Paths paths) : m_paths(std::move(paths)) {
 		}
 	}
 
+	removeOldShadows(m_paths.cache / "extensions");
 	m_lock = readLock(m_paths.cache / "extensions_lock.json");
 	m_overrides = readOverrides(m_paths.cache / "extensions_overrides.json");
 	m_disabled = readDisabled(m_paths.cache / "extensions_disabled.json");
@@ -857,7 +932,8 @@ auto ExtensionManager::activate(Entry& e) -> bool {
 	std::optional<Library> lib;
 	{
 		ModuleScope scope(e.module);
-		lib = Library::load(lib_file, m_paths.cache / "extensions" / e.manifest.id / ".loaded" / std::to_string(++m_load_counter));
+		const std::string shadow = std::format("{}-{}", processId(), ++m_load_counter);
+		lib = Library::load(lib_file, m_paths.cache / "extensions" / e.manifest.id / ".loaded" / shadow);
 	}
 	if (!lib) {
 		e.error = "the library could not be loaded";

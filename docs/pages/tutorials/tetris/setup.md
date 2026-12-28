@@ -65,8 +65,8 @@ There's no text and no texture anywhere, which turns out to suit the genre.
 the editor variant draws in the editor's viewport, so that's the one we want.
 Its node types are saved by full name (`edr::Cube`) in scenes, so pick it before
 you build anything. It finds the editor SDK headers through `TOAST_EDITOR_SDK`,
-which the editor sets when it starts; without them it still runs in the player
-but the viewport stays empty. @ref tutorial_pong_setup has the
+which the editor sets when it starts; without them the viewport stays empty and
+you have to play with F6, which opens the game in its own window. @ref tutorial_pong_setup has the
 longer version of this, with a comparison table.
 
 ## Load order

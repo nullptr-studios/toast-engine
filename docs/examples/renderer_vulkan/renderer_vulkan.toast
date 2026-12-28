@@ -13,7 +13,7 @@ dependencies = []
 [Metadata]
 color = "Red"
 icon = "monitor"
-description = "Draws every Cube node from the first Camera node, with Vulkan on the engine's window"
+description = "Draws every Cube node from the first Camera node, with Vulkan"
 
 [Config]
 order = 0

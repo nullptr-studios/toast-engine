@@ -83,6 +83,9 @@ oddly calming and a good way to watch the bounce math.
 The finished example ships with the right paddle on AI. Untick it for two
 players.
 
+You've been playing inside the editor until now. Press **F6** to see Pong the way
+someone else would: it opens in its own window, and **F11** makes it fullscreen.
+
 @image html tutorial_pong_ai_rally.svg "A serve heading for the AI (1). The orange paddle has already gone down to meet it (2), and its card shows Ai on, tracking Ball, at skill 0.75 (3)"
 
 ## The finished project

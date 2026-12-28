@@ -380,7 +380,7 @@ A scene is a node file (`.tnode`): a tree of nodes saved as text. Make one:
 
 @image html tutorial_project_first_scene.svg "yard.tnode after step 7. (1) The Hierarchy: the yard root and its Spinner child. (2) The Inspector on Spinner: its Node3D transform, and the Node card with yard as parent. (3) yard in assets/levels. (4) Add, which made the child. The warning in the viewport is expected: this project has no renderer yet"
 
-**F5** (**Build > Play**) plays the tab in front. A shipped game has no tabs,
+**F5** (**Build > Play**) plays the tab in front, and so does **F6**, in a window of its own. A shipped game has no tabs,
 so it loads one scene at start: the one in the `gameplay.init_scene` setting.
 Open **Project Settings** (**Ctrl+,**), go to the **Game** page, and drag
 `yard.tnode` onto the **Start scene** slot. Save, and the editor writes
@@ -423,7 +423,8 @@ in its Node card:
 
 @include game_project/assets/scripts/spinner.lua
 
-Press F5. The cube turns at 90 degrees a second, and the magenta **spinner**
+Press F5. (If your renderer can't draw in the viewport, press F6 and the game opens in its own window.) The cube turns
+at 90 degrees a second, and the magenta **spinner**
 card in the Inspector lets you change the speed while it runs.
 @ref start_scripting explains each line; @ref tutorial_lua_object goes much
 further.

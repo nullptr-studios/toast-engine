@@ -1,39 +1,39 @@
 /**
  * @file gl.hpp
- * @brief The OpenGL functions the renderer calls, loaded at runtime through SDL.
+ * @brief The OpenGL functions the renderer calls, loaded at runtime.
  *
- * There's no loader library here (glad, glew). SDL's header already declares
- * every GL type, constant and function pointer type, and SDL_GL_GetProcAddress
- * finds the functions in the driver. The list below is the whole API surface
- * the renderer uses, so it's also a good index of what a minimal GL renderer
- * needs.
+ * There's no loader library here (glad, glew). The Khronos header declares every
+ * GL type, constant and function pointer type, and toast::window::glProcAddress()
+ * finds the functions in the driver. The list below has every OpenGL function the
+ * renderer uses.
  */
 
 #pragma once
 
-#include <SDL3/SDL_opengl.h>
+// on Windows this includes windows.h, whose min and max macros break the standard library
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <GL/glcorearb.h>
 
 namespace edr {
 
 // X(type, name): the function `gl<name>` stored as `gl.<name>`.
-// OpenGL 1.1 functions are exported by the system library and SDL's header
-// declares them, so we take their type with decltype. Everything newer only
-// exists as a PFNGL...PROC pointer type.
 //! [gl_list]
 #define EDR_GL_FUNCTIONS(X)                                    \
-	X(decltype(&::glClear), Clear)                               \
-	X(decltype(&::glClearColor), ClearColor)                     \
-	X(decltype(&::glViewport), Viewport)                         \
-	X(decltype(&::glEnable), Enable)                             \
-	X(decltype(&::glDisable), Disable)                           \
-	X(decltype(&::glDepthFunc), DepthFunc)                       \
-	X(decltype(&::glDepthMask), DepthMask)                       \
-	X(decltype(&::glBlendFunc), BlendFunc)                       \
-	X(decltype(&::glDrawArrays), DrawArrays)                     \
-	X(decltype(&::glGetString), GetString)                       \
-	X(decltype(&::glReadPixels), ReadPixels)                     \
-	X(decltype(&::glPixelStorei), PixelStorei)                   \
-	X(decltype(&::glPolygonMode), PolygonMode)                   \
+	X(PFNGLCLEARPROC, Clear)                                     \
+	X(PFNGLCLEARCOLORPROC, ClearColor)                           \
+	X(PFNGLVIEWPORTPROC, Viewport)                               \
+	X(PFNGLENABLEPROC, Enable)                                   \
+	X(PFNGLDISABLEPROC, Disable)                                 \
+	X(PFNGLDEPTHFUNCPROC, DepthFunc)                             \
+	X(PFNGLDEPTHMASKPROC, DepthMask)                             \
+	X(PFNGLBLENDFUNCPROC, BlendFunc)                             \
+	X(PFNGLDRAWARRAYSPROC, DrawArrays)                           \
+	X(PFNGLGETSTRINGPROC, GetString)                             \
+	X(PFNGLREADPIXELSPROC, ReadPixels)                           \
+	X(PFNGLPIXELSTOREIPROC, PixelStorei)                         \
+	X(PFNGLPOLYGONMODEPROC, PolygonMode)                         \
 	X(PFNGLCREATESHADERPROC, CreateShader)                       \
 	X(PFNGLSHADERSOURCEPROC, ShaderSource)                       \
 	X(PFNGLCOMPILESHADERPROC, CompileShader)                     \
@@ -86,7 +86,7 @@ struct GlFunctions {
 extern GlFunctions gl;
 
 /**
- * @brief Looks up every function in EDR_GL_FUNCTIONS with SDL_GL_GetProcAddress.
+ * @brief Looks up every function in EDR_GL_FUNCTIONS in the driver.
  *
  * A context has to be current on the calling thread. Logs the first missing
  * function and returns false if any is missing.

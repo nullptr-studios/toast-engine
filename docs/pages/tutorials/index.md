@@ -11,6 +11,10 @@ They assume you've read @ref getting_started. At the least you need the editor a
 SDK installed (@ref start_install) and know what a node and a script are
 (@ref start_nodes, @ref start_scripting).
 
+To run what you've made, press **F5** to play inside the editor or **F6** to play
+in a separate window. The renderers of tutorial 9 only show up with F6.
+@ref editor_manual_play explains the difference.
+
 There are two kinds. The first three are whole games, built from nodes and
 scripts on top of extensions that already exist: start there if you want to make
 something playable. The rest each build one piece of the engine or the editor in C++, from a node

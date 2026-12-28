@@ -6,6 +6,7 @@
 #include "files.hpp"
 
 #include "registry.hpp"
+#include "text.hpp"
 
 #include <charconv>
 #include <fstream>
@@ -393,7 +394,15 @@ void Files::load(GroupBase& group, bool keep_unsaved) {
 				continue;
 			}
 			// A bad value is warned about once per path per run, not on every reload, and then treated as if the key weren't there
-			auto value = jsonToValue(*node, param->type(), param->isArray());
+			std::optional<Value> value;
+			if (node->is_string() && param->type() == Type::integer && !param->isArray() && !param->options().empty()) {
+				// an option written by its name
+				if (auto parsed = fromText(node->get<std::string>(), Type::integer, false, param->options())) {
+					value = std::move(*parsed);
+				}
+			} else {
+				value = jsonToValue(*node, param->type(), param->isArray());
+			}
 			if (!value || !param->accepts(*value)) {
 				if (m_reported.insert(std::string {group.name()} + "." + std::string {param->id()}).second) {
 					TOAST_WARN(

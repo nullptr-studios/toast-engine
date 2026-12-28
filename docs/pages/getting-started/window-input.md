@@ -9,9 +9,10 @@ window, the input events it produces, then debug drawing.
 ## There's one window, and sometimes none
 
 The engine owns at most one window, and only when whoever started it asks for
-one. The player does: it opens a 1600x900 SDL3 window right after the engine
-starts, lets every extension's `windowCreated()` hook build its surface, and only
-then shows it, so the first frame you see is a real one.
+one. The player does: it opens a window right after the engine starts, lets
+every extension's `windowCreated()` hook get ready to draw, and only then shows
+it, so the first frame you see is a real one. Its size and title are in
+**Project Settings > Game > Window**.
 
 The editor never asks. It draws its viewports inside its own UI and forwards the
 keys and mouse of whichever viewport has focus into the engine. That one fact
@@ -133,7 +134,7 @@ against them runs unchanged in both places. Two differences to know about:
   `WindowFocus` with `focused = false`, like a real window would.
 
 A few keys are taken before your code sees them. **F12** opens the console.
-**F11** toggles fullscreen in the player. In the editor, the backtick key (left
+**F11** toggles fullscreen in the player and **Alt+F4** closes it. In the editor, the backtick key (left
 of 1) gets the mouse back from a game that locked it.
 
 ### Locking the mouse

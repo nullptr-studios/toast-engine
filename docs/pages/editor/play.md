@@ -10,13 +10,13 @@ That second part is the one to remember: nothing you do while playing is kept.
 |---|---|---|---|
 | Play | F5 | in the tab's viewport | the game's camera |
 | Simulate | Shift+F5 | in the tab's viewport | the editor camera |
-| Play on external window | F6 | in a separate 1280×720 window | the game's camera there; the tab says "Node opened in another window" |
+| Play in player | F6 | in the player, with a window of its own | the game's camera |
 
 All three are on the right of the scene toolbar and in the **Build** menu. The
-button of the running mode turns into a stop square; the other two are disabled
-until you stop. Closing the external window by hand is the same as pressing stop.
+button of the running mode turns into a stop square. Only one can run at a time,
+so the other two are disabled until you stop.
 
-@image html editor_play_toolbar.svg "Simulate running. From the left: Play is disabled, the Simulate button has become the stop square, Pause is live, and Play on external window is disabled"
+@image html editor_play_toolbar.svg "Simulate running. From the left: Play is disabled, the Simulate button has become the stop square, Pause is live, and Play in player is disabled"
 
 Simulate is the one people overlook. Gameplay runs, physics settles, scripts tick,
 and you fly around with the editor camera watching it from outside. You can flip
@@ -27,14 +27,47 @@ Breakpoints from your code editor work in Play and Simulate. While a debugger is
 connected, a red **DAP Attached** shows in the title bar, left of the git branch.
 @ref tools_toast_dap has the setup.
 
-Code can tell the three apart. A node's `playMode()` (`self:playMode()` in Lua)
+Code can tell what's running it. A node's `playMode()` (`self:playMode()` in Lua)
 is `PlayMode.editor` in the tab you're editing, and `PlayMode.play` or
 `PlayMode.simulate` in the copy that runs, depending on which button started it.
-F5 and F6 both count as `play`. A script that should behave differently under
+In the player it's always `play`. A script that should behave differently under
 Simulate, say skip the intro cutscene, checks for `simulate`.
 @ref scripting_globals_playmode has the Lua side.
 
-## What happens when you press play
+## Playing in the player
+
+F5 is the quickest way to try something. **F6** shows you the game as your
+players will get it. It starts the player, the program that ends up next to a
+finished game, and opens the scene of the front tab in it. If no tab is open, you
+get the start scene from Project Settings.
+
+The game runs on its own, apart from the editor, so you can keep editing and
+switch tabs while it's open. Play and Simulate come back when it closes. To stop
+it, press F6 again or close its window. It also stops when you close the project.
+
+Use it for:
+
+- renderers that can't draw in the editor's viewport. If yours says "This project
+  does not have a renderer", F6 is how you see your game;
+- anything about the window, like fullscreen, resizing or how the mouse is locked;
+- checking the frame rate, since the editor's panels need time too.
+
+The player reads your files from disk. If you have unsaved changes, the editor
+asks whether to save them first. With **Don't Save** you play the last version
+you saved, and **Cancel** doesn't start anything. A scene that has never been
+saved can't be played this way.
+
+Because it's another program, the editor can't look inside. The Hierarchy and the
+Inspector keep showing your scene and not the running one, and **Pause** has no
+effect on it. Its messages do arrive in the **Logs** panel, together with the
+editor's.
+
+In code, `toast::runMode()` returns `dev` there. In the viewport it's `editor`.
+
+\note F6 needs a full SDK. If the editor says that your SDK has no player, choose
+another one in **Manage SDKs**.
+
+## What happens when you press F5
 
 A small "Starting play mode" loader shows while the engine:
 
@@ -90,17 +123,19 @@ saves) before you play if a change should stick.
 
 ## The play states
 
-Put together, the buttons and the rules above make a small state machine. This is what's enabled in each state:
+Put together, the buttons and the rules above make a small state machine. A game in the player isn't in it. While one
+is open, Play and Simulate are disabled and the rest of the editor works as in Editing. This is what's enabled in each
+state:
 
 @htmlonly
 <pre class="mermaid">
 stateDiagram-v2
   direction LR
   [*] --> Editing
-  Editing --> Playing: F5 / F6 (play)<br/>Shift+F5 (simulate)
+  Editing --> Playing: F5 (play)<br/>Shift+F5 (simulate)
   Playing --> Paused: Pause
   Paused --> Playing: Pause again
-  Playing --> Editing: F5 / stop square<br/>or close the external window
+  Playing --> Editing: F5 / stop square
   Editing --> Editing: F7 recompiles at once
   Playing --> Editing: F7 stops, then recompiles
 </pre>
@@ -108,7 +143,8 @@ stateDiagram-v2
 
 | | Editing | Playing | Paused |
 |---|---|---|---|
-| Play / Simulate / Play in window | all three | only the running one, shown as stop | none (unpause first) |
+| Play, Simulate | both | only the running one, shown as stop | none (unpause first) |
+| Play in player | yes | no | no |
 | Pause | disabled | yes | yes (unpauses) |
 | Save, Save all | yes | no | no |
 | Undo, redo, History panel | yes | no | no |

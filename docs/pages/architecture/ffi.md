@@ -95,7 +95,7 @@ that returns a string, and the tick thread makes plenty of them.
 | Group | Functions |
 |---|---|
 | Before init | `toast_create`, `toast_set_working_directory`, `toast_set_network`, `toast_set_run_mode`, `toast_set_load_mode`, `toast_open_asset_database`, `toast_mount_pack` |
-| Lifecycle | `toast_init`, `toast_create_window`, `toast_start_game`, `toast_tick`, `toast_should_close`, `toast_request_close`, `toast_max_tick_rate`, `toast_shutdown`, `toast_destroy` |
+| Lifecycle | `toast_init`, `toast_create_window`, `toast_start_game`, `toast_start_scene`, `toast_tick`, `toast_should_close`, `toast_request_close`, `toast_max_tick_rate`, `toast_shutdown`, `toast_destroy` |
 | Project | `toast_reload_manifest`, `toast_reload_project_settings`, `toast_console_is_open` |
 | Extensions | `toast_extensions_json`, `_plan`, `_add_host`, `_add`, `_remove`, `_set_enabled`, `_recompile`, `_set_override`, `_check_updates`, `_update`, `_skip_update` |
 | Asset tools | `toast_asset_create`, `toast_asset_thumbnail`, `toast_asset_import`, `toast_asset_types_json` |

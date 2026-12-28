@@ -18,7 +18,7 @@ This page lists the three modes and everything that reads them, the two separate
 | Value | Name | Set by | Means |
 |---|---|---|---|
 | 0 | `editor` | Toast Editor; also `player --editor-mode` | Editing a source project. The default if nobody sets it |
-| 1 | `dev` | The player on a source project | Playing a source project with the engine's own window |
+| 1 | `dev` | The player on a source project, which is also what F6 starts | Playing a source project with the engine's own window |
 | 2 | `packed` | The player when the folder it runs contains `game.db` | A packaged, shipped game |
 
 It's a statement about the host, nothing more. Nothing in the engine changes behavior on its own because of it except
@@ -130,7 +130,7 @@ flowchart LR
     ONE -->|no| WIN{{"--headless?"}}
     WIN -->|no| CW["toast_create_window()"]
     WIN -->|yes| SG
-    CW --> SG["toast_start_game()"]
+    CW --> SG["toast_start_game()<br/>or toast_start_scene() with --scene"]
     SG --> LOOP["tick loop until close<br/>or --frames reached"]
     LOOP --> SD["toast_shutdown(), toast_destroy()"]
   end
@@ -141,8 +141,7 @@ A few steps deserve more than a box.
 
 **Which folder.** The project is the first argument that doesn't start with `--`, or the executable's own folder if
 there is none. That's why a packaged game, whose executable sits in the same folder as `game.db`, needs no arguments.
-Values of `--frames` and `--reload-at` are filtered out of the positional arguments by text, so a project folder
-literally named like one of those numbers is dropped too.
+The values of `--frames`, `--reload-at`, `--scene` and `--title` don't count.
 
 **Working directories.** The player passes five folders: the project, `artwork/` and `saveData/` under it, the cache
 and core (`<exe>/assets`, the SDK's built-in assets). It creates the cache and save folders if they're missing. A
@@ -158,15 +157,16 @@ print to), and exits with 1 before the engine has initialized anything.
 extensions (shipped ones are already built and copied next to the executable), creates the World and calls every
 extension's `load()`.
 
-**The window.** `toast_create_window()` opens a 1600 × 900 SDL window with Vulkan, resizable and high pixel density
-flags. It's created hidden (except on Wayland, which won't map a hidden window properly) and the engine sends
+**The window.** `toast_create_window()` opens an SDL window with the size, mode and title from the `window` settings. It's
+made for Vulkan, or for whatever a renderer requested in its `init()` (@ref manual_window). It's created hidden (except on Wayland, which won't map a hidden window properly) and the engine sends
 `WindowCreated` so a renderer can set up its surface. A renderer that needs a frame or two before the first picture
 asks for the reveal to wait (`holdReveal()`), so the player doesn't flash a black or garbage window; otherwise it's
 shown at once.
 
 **Starting the game.** `toast_start_game()` loads the scene named by `gameplay.init_scene` into the World. If that
 setting is empty you get "The project has no start scene (gameplay.init_scene)" and an empty world, not an error.
-You set it in the editor under **Project Settings > Game > Gameplay > Start scene**.
+You set it in the editor under **Project Settings > Game > Gameplay > Start scene**. With `--scene` the player calls
+`toast_start_scene()` and loads that one instead. The editor's F6 does this.
 
 **The loop.** Tick, check `toast_should_close()`, sleep to respect `toast_max_tick_rate()`. The pacing sleeps until
 about 1 ms before the next tick when more than 2 ms remain, spins the rest, and resets the schedule after a late frame

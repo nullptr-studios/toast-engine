@@ -5,7 +5,6 @@
 
 #include "swr/rasterizer.hpp"
 #include "swr/scene.hpp"
-#include "swr/window.hpp"
 
 #include <memory>
 #include <toast/events/listener.hpp>
@@ -17,7 +16,10 @@ namespace swr {
 
 class RendererExtension final : public toast::Extension {
 public:
+	//! [sw_init]
 	void init(toast::ExtensionContext& /*ctx*/) override {
+		// we only copy pixels into the window, so it doesn't need any graphics API
+		toast::window::requestPlain();
 		if (toast::window::native() != nullptr) {
 			start();
 		}
@@ -25,11 +27,7 @@ public:
 
 	void windowCreated(toast::ExtensionContext& /*ctx*/) override { start(); }
 
-	void earlyTick(toast::ExtensionContext& /*ctx*/) override {
-		if (m_running) {
-			m_window.pumpEvents();
-		}
-	}
+	//! [sw_init]
 
 	//! [sw_frame]
 	void tick(toast::ExtensionContext& /*ctx*/) override {
@@ -47,7 +45,7 @@ public:
 		}
 		m_target.clear({0.08F, 0.09F, 0.11F, 1.0F});
 		rasterize(m_triangles, m_target);
-		m_window.present(m_target.color, m_target.width, m_target.height);
+		toast::window::presentPixels(m_target.color, m_target.width, m_target.height);
 	}
 
 	//! [sw_frame]
@@ -55,19 +53,12 @@ public:
 	void destroy(toast::ExtensionContext& /*ctx*/) override {
 		m_running = false;
 		m_listener.reset();
-		m_window.close();
 	}
 
 private:
 	void start() {
-		toast::window::holdReveal();
 		const toast::window::PixelSize size = toast::window::pixelSize();
-		if (!m_window.open("Toast Engine (software)", size.width, size.height)) {
-			toast::window::show();
-			return;
-		}
-		const glm::uvec2 pixels = m_window.pixelSize();
-		m_target.resize(pixels.x, pixels.y);
+		m_target.resize(size.width, size.height);
 		m_listener = std::make_unique<event::Listener>();
 		m_listener->subscribe<event::WindowResize>([this](const event::WindowResize& e) {
 			m_target.resize(static_cast<u32>(e.width), static_cast<u32>(e.height));
@@ -76,7 +67,6 @@ private:
 		m_running = true;
 	}
 
-	PixelWindow m_window;
 	Target m_target;
 	std::vector<ScreenTriangle> m_triangles;
 	std::unique_ptr<event::Listener> m_listener;

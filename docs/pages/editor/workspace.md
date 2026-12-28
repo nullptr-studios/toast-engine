@@ -351,7 +351,7 @@ grayed out; they aren't built yet.
 |---|---|---|
 | Play | F5 | @ref editor_manual_play |
 | Simulate | Shift+F5 | |
-| Play in window | F6 | |
+| Play in player | F6 | |
 | Recompile extensions | F7 | Rebuilds and hot-reloads every extension (@ref editor_manual_tools) |
 | Build project (development, RelWithDebInfo) | F8 | A packaged build with debug info |
 | Build project (release) | Ctrl+F8 | A packaged release build |
@@ -396,7 +396,7 @@ Here's every keyboard shortcut outside the viewport. Viewport keys are on
 | Ctrl+S / Ctrl+Shift+S / Ctrl+Alt+S | Save / save as / save all |
 | Ctrl+Z | Undo |
 | Ctrl+Shift+Z or Ctrl+Y | Redo |
-| F5 / Shift+F5 / F6 | Play / simulate / play in a window |
+| F5 / Shift+F5 / F6 | Play / simulate / play in the player |
 | F7 | Recompile extensions |
 | F8 / Ctrl+F8 | Build the game (development / release) |
 | Ctrl+P / Ctrl+Shift+P | Git pull / push |

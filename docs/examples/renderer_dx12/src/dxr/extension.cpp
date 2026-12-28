@@ -5,7 +5,6 @@
 
 #include "dxr/dx12_renderer.hpp"
 #include "dxr/scene.hpp"
-#include "dxr/window.hpp"
 
 #include <memory>
 #include <toast/events/listener.hpp>
@@ -17,7 +16,10 @@ namespace dxr {
 
 class RendererExtension final : public toast::Extension {
 public:
+	//! [dx_init]
 	void init(toast::ExtensionContext& /*ctx*/) override {
+		// DXGI makes the swapchain itself, so the window doesn't need any graphics API
+		toast::window::requestPlain();
 		if (toast::window::native() != nullptr) {
 			start();
 		}
@@ -25,11 +27,7 @@ public:
 
 	void windowCreated(toast::ExtensionContext& /*ctx*/) override { start(); }
 
-	void earlyTick(toast::ExtensionContext& /*ctx*/) override {
-		if (m_running) {
-			m_window.pumpEvents();
-		}
-	}
+	//! [dx_init]
 
 	void tick(toast::ExtensionContext& /*ctx*/) override {
 		if (!m_running) {
@@ -48,24 +46,16 @@ public:
 	void destroy(toast::ExtensionContext& /*ctx*/) override {
 		m_running = false;
 		m_listener.reset();
-		m_renderer.destroy();    // before the window: the swapchain still points at its HWND
-		m_window.close();
+		m_renderer.destroy();
 	}
 
 private:
 	//! [dx_start]
 	void start() {
-		toast::window::holdReveal();
 		const toast::window::PixelSize size = toast::window::pixelSize();
-		if (!m_window.open("Toast Engine (Direct3D 12)", size.width, size.height)) {
-			toast::window::show();
-			return;
-		}
-		const glm::uvec2 pixels = m_window.pixelSize();
-		if (!m_renderer.create(m_window.hwnd(), pixels.x, pixels.y)) {
+		// on Windows the native window is its HWND
+		if (!m_renderer.create(toast::window::nativeHandle().window, size.width, size.height)) {
 			m_renderer.destroy();
-			m_window.close();
-			toast::window::show();    // fall back to the engine's (empty) window rather than none at all
 			return;
 		}
 		m_listener = std::make_unique<event::Listener>();
@@ -78,7 +68,6 @@ private:
 
 	//! [dx_start]
 
-	NativeWindow m_window;
 	Dx12Renderer m_renderer;
 	std::unique_ptr<event::Listener> m_listener;
 	bool m_running = false;

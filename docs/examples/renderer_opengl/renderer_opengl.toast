@@ -13,7 +13,7 @@ dependencies = []
 [Metadata]
 color = "Orange"
 icon = "monitor"
-description = "Draws every Cube node from the first Camera node, in an OpenGL window"
+description = "Draws every Cube node from the first Camera node, with OpenGL"
 
 [Config]
 order = 0
